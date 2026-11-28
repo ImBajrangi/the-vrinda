@@ -543,7 +543,16 @@ export function App({
   }, []);
 
   const [activeFeedTab, setActiveFeedTab] = useState<FeedTabType>('विशेष दर्शन');
-  const { showChrome } = useScrollDirection();
+  const isReadingChromeMode =
+    activeTab === 'padavali' ||
+    activeTab === 'granthas' ||
+    activeTab === 'rituals' ||
+    activeTab === 'stories' ||
+    activeTab === 'biographies' ||
+    activeTab === 'places' ||
+    Boolean(activeGuideSlug) ||
+    Boolean(specialView);
+  const { showChrome } = useScrollDirection({ autoRevealOnIdle: !isReadingChromeMode });
   // Two-tier cache: synchronous initial pre-warm (0ms cold render) prevents null flash / layout shift
   const [sadhana, setSadhana] = useState<SadhanaState>(() => loadCachedSadhanaSync());
   const [feedVersion, setFeedVersion] = useState<number>(0);
@@ -1341,9 +1350,10 @@ export function App({
         isVisibleOnMobile={false}
       />
 
-      {/* Sticky Solid Porcelain Header — glides smoothly flush to top:0 as announcement scrolls away (zero transparency bleed) */}
+      {/* Sticky Solid Porcelain Header — consistently visible across mobile & desktop so navigation stays familiar everywhere */}
       <DynamicNotchNavbar
         activeTab={activeTab}
+        activeSpecialView={specialView?.type || (activeGuideSlug ? 'guide' : null)}
         onSelectTab={handleTabSwitch}
         onNavigatePath={handleNavigatePath}
         isKnowledgeActive={Boolean(activeGuideSlug || specialView)}
@@ -1358,11 +1368,12 @@ export function App({
         onOpenFocus={() => setIsFocusModalOpen(true)}
         sadhana={sadhana}
         onQuickJapa={incrementJapa}
-        isVisibleOnMobile={!isReaderTab}
+        isVisibleOnMobile={true}
+        hideOnScroll={isReadingChromeMode && !showChrome}
       />
 
       {/* Outer Adaptive Wrapper (overflow-x-clip keeps position:sticky smooth on Safari/WebKit) */}
-      <div className={`w-full max-w-full overflow-x-clip md:max-w-6xl xl:max-w-[1440px] 2xl:max-w-[1680px] flex-1 relative px-3 sm:px-6 lg:px-8 2xl:px-12 ${isReaderTab ? 'pt-2 sm:pt-4 pb-6 md:pb-16' : 'pt-3 sm:pt-4 pb-36 md:pb-24'} box-border`}>
+      <div className={`w-full max-w-full overflow-x-clip md:max-w-6xl xl:max-w-[1440px] 2xl:max-w-[1680px] flex-1 relative px-3 sm:px-6 lg:px-8 2xl:px-12 ${isReaderTab ? 'pt-2 sm:pt-4 pb-24 md:pb-16' : 'pt-3 sm:pt-4 pb-36 md:pb-24'} box-border`}>
         {/* Main Tab Content */}
         <main className="w-full max-w-full">
           {specialView?.type === 'knowledge-base' ? (
@@ -2518,6 +2529,7 @@ export function App({
         {/* Floating Navbar (Mobile Only < md, with Auto-Hide on Scroll) */}
         <FloatingNavbar
           activeTab={activeTab}
+          activeSpecialView={specialView?.type || (activeGuideSlug ? 'guide' : null)}
           onSelectTab={handleTabSwitch}
           onOpenFab={handleFabClick}
           isPlayingAudio={isPlayingAudio}

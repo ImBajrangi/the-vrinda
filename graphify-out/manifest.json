@@ -1,7 +1,7 @@
 {
   "functions/[[path]].ts": {
-    "mtime": 1795870943.7697742,
-    "ast_hash": "ba5fb04c8cddfa3b41ec711458099bba",
+    "mtime": 1795878729.9676533,
+    "ast_hash": "c637cf920e971157b72f72b32a5765e9",
     "semantic_hash": ""
   },
   "package.json": {
@@ -2210,8 +2210,8 @@
     "semantic_hash": ""
   },
   "src/App.tsx": {
-    "mtime": 1795877007.4872375,
-    "ast_hash": "d995a5ca31d8fa9c065e5437fcbdd5a8",
+    "mtime": 1795880127.7444558,
+    "ast_hash": "5baec1749f51fbb1505b373a766baddb",
     "semantic_hash": ""
   },
   "src/components/common/ArtworkGraphicSlot.tsx": {
@@ -2230,13 +2230,13 @@
     "semantic_hash": ""
   },
   "src/components/common/DynamicNotchNavbar.tsx": {
-    "mtime": 1795877513.7313063,
-    "ast_hash": "aa6346886bacec80fc035f3e02a80f9a",
+    "mtime": 1795880271.1227272,
+    "ast_hash": "9404bd9602225e89cb3ff682c56de516",
     "semantic_hash": ""
   },
   "src/components/common/FloatingNavbar.tsx": {
-    "mtime": 1795795918.1912942,
-    "ast_hash": "fada5ccb0929e6ea3f159507601f5069",
+    "mtime": 1795880080.7772546,
+    "ast_hash": "20649a6714d0ef92be53cbd93637472e",
     "semantic_hash": ""
   },
   "src/components/common/GlassIconButton.tsx": {
@@ -2315,8 +2315,8 @@
     "semantic_hash": ""
   },
   "src/components/reader/MobileReaderHeader.tsx": {
-    "mtime": 1795861535.5893345,
-    "ast_hash": "499d1016e63f4e2ea86d590224b85433",
+    "mtime": 1795880059.3707674,
+    "ast_hash": "21358a0bd60a690deac7deaab2696f6a",
     "semantic_hash": ""
   },
   "src/components/reader/MobileScriptureDrawer.tsx": {
@@ -2325,8 +2325,8 @@
     "semantic_hash": ""
   },
   "src/components/reader/PadavaliReader.tsx": {
-    "mtime": 1795864003.5905192,
-    "ast_hash": "c41addc1c0820e5f6f42502f3ad7e207",
+    "mtime": 1795878852.2809346,
+    "ast_hash": "4ed49f769b22ef16b1a5e5cf2450a339",
     "semantic_hash": ""
   },
   "src/components/smaran/AshtayamaTimelineDeck.tsx": {
@@ -2465,8 +2465,8 @@
     "semantic_hash": ""
   },
   "src/entry-server.tsx": {
-    "mtime": 1795864471.5835578,
-    "ast_hash": "ec43e3e3d945e655e91b1908b166114a",
+    "mtime": 1795878570.9518778,
+    "ast_hash": "6cbf37e0f2328e3cdd33a7e82a6663df",
     "semantic_hash": ""
   },
   "src/hooks/useScrollDirection.ts": {
@@ -2515,13 +2515,13 @@
     "semantic_hash": ""
   },
   "src/services/sacredDatabase.ts": {
-    "mtime": 1795864532.127179,
-    "ast_hash": "362357acdf526d39af3618545e4937f0",
+    "mtime": 1795878850.8526103,
+    "ast_hash": "b7e275ed33d1b1662c08f8b7c23ddede",
     "semantic_hash": ""
   },
   "src/services/seoService.ts": {
-    "mtime": 1795795848.1230261,
-    "ast_hash": "d94f4be6e28fdf3f59b84d69939c574f",
+    "mtime": 1795878465.8436575,
+    "ast_hash": "785c63619a30dce9c88b59cd731d92d2",
     "semantic_hash": ""
   },
   "src/services/sitemapService.ts": {
@@ -2760,8 +2760,8 @@
     "semantic_hash": ""
   },
   "vite.config.ts": {
-    "mtime": 1795872648.94241,
-    "ast_hash": "0438eb6353188b46aa15389d0f837835",
+    "mtime": 1795879014.2365315,
+    "ast_hash": "4aef9a2b78615e95ccb05f9c6194d889",
     "semantic_hash": ""
   },
   ".agents/teamwork/ORIGINAL_REQUEST.md": {
@@ -6560,8 +6560,8 @@
     "semantic_hash": ""
   },
   "src/components/sections/NityaUpasanaReader.tsx": {
-    "mtime": 1795877838.7196445,
-    "ast_hash": "bed1670e1a3254b95a42f32a3bba56b7",
+    "mtime": 1795879505.3793325,
+    "ast_hash": "49823992c6da3ae827dfd185e1ba7509",
     "semantic_hash": ""
   },
   "src/components/sections/index.ts": {
@@ -7285,8 +7285,8 @@
     "semantic_hash": ""
   },
   "src/utils/transliterate.ts": {
-    "mtime": 1795792465.8723927,
-    "ast_hash": "15d190bc435456f63161ae97a90b6606",
+    "mtime": 1795878849.5545073,
+    "ast_hash": "60fc28f394c841e065355a594294b715",
     "semantic_hash": ""
   },
   "src/hooks/useSoftPresence.ts": {
@@ -7345,8 +7345,8 @@
     "semantic_hash": ""
   },
   "src/components/reader/DedicatedPadReadingView.tsx": {
-    "mtime": 1795877008.9230382,
-    "ast_hash": "2686f1db82439262ed81e01710006d93",
+    "mtime": 1795878478.4697075,
+    "ast_hash": "d8f33e59b227961c8a7973eb0948f35e",
     "semantic_hash": ""
   },
   "src/components/reader/EntityOverviewBanner.tsx": {
@@ -7382,6 +7382,11 @@
   "src/components/common/SanctuaryHubNav.tsx": {
     "mtime": 1795877423.1622355,
     "ast_hash": "5d3ac586a3751f4432b833dc634d51bd",
+    "semantic_hash": ""
+  },
+  "src/utils/saintSlug.ts": {
+    "mtime": 1795878847.9957027,
+    "ast_hash": "23a996e11c209a9d487ebf81697712d7",
     "semantic_hash": ""
   }
 }

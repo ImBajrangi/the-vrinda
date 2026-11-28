@@ -14,6 +14,7 @@ export type NavTab =
 
 interface FloatingNavbarProps {
   activeTab: NavTab;
+  activeSpecialView?: string | null;
   onSelectTab: (tab: NavTab) => void;
   onOpenFab: () => void;
   isPlayingAudio?: boolean;
@@ -100,6 +101,7 @@ export const SacredFluteIcon: React.FC<{ className?: string; size?: number }> = 
 
 export const FloatingNavbar: React.FC<FloatingNavbarProps> = ({
   activeTab,
+  activeSpecialView = null,
   onSelectTab,
   onOpenFab,
   isPlayingAudio = false,
@@ -113,7 +115,16 @@ export const FloatingNavbar: React.FC<FloatingNavbarProps> = ({
     { id: 'milestones' as NavTab, label: 'Streaks', icon: Award },
   ];
 
-  const activeIndex = Math.max(0, tabs.findIndex((tab) => tab.id === activeTab));
+  // Never falsely highlight Sadhana (Home) when inside Explore collections or Knowledge Hubs
+  const resolvedBottomTab: NavTab | null =
+    activeSpecialView === 'ragas' || activeSpecialView === 'themes' || activeSpecialView === 'pad-page'
+      ? 'padavali'
+      : activeSpecialView
+        ? null
+        : tabs.some((t) => t.id === activeTab)
+          ? activeTab
+          : null;
+  const activeIndex = resolvedBottomTab ? tabs.findIndex((tab) => tab.id === resolvedBottomTab) : -1;
 
   return (
     // Single unified compact bottom pill on mobile (< md) with inline flush Shravan button
@@ -126,33 +137,35 @@ export const FloatingNavbar: React.FC<FloatingNavbarProps> = ({
         className="relative pointer-events-auto w-full max-w-[376px] h-[52px] rounded-[26px] bg-white border border-neutral-900/[0.06] shadow-[0_8px_28px_rgba(24,24,27,0.10),0_2px_6px_rgba(0,0,0,0.03)] flex items-center p-1 gap-1 box-border transform-gpu touch-manipulation select-none"
       >
         <div className="relative flex-1 min-w-0 h-full flex items-center">
-          {/* Sliding Indicator Bar across the 5 route tabs */}
+          {/* Sliding Indicator Bar across the 5 primary tabs (hidden cleanly when inside Explore Collections) */}
           <span
             aria-hidden="true"
-            className="absolute top-0 bottom-0 rounded-[22px] bg-[#FEF08A] shadow-2xs pointer-events-none transition-transform duration-[220ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+            className={`absolute top-0 bottom-0 rounded-[22px] bg-[#FEF08A] shadow-2xs pointer-events-none transition-[transform,opacity] duration-[220ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
+              activeIndex >= 0 ? 'opacity-100' : 'opacity-0'
+            }`}
             style={{
               width: '20%',
               left: 0,
-              transform: `translateX(${activeIndex * 100}%)`,
+              transform: `translateX(${Math.max(0, activeIndex) * 100}%)`,
             }}
           />
 
           {tabs.map((tab) => {
             const Icon = tab.icon;
-            const isActive = activeTab === tab.id;
+            const isActive = resolvedBottomTab === tab.id;
 
             return (
               <button
                 key={tab.id}
                 type="button"
                 onPointerDown={() => {
-                  if (activeTab !== tab.id) {
+                  if (resolvedBottomTab !== tab.id || activeSpecialView) {
                     onSelectTab(tab.id);
                   }
                 }}
                 onClick={(e) => {
                   e.stopPropagation();
-                  if (activeTab !== tab.id) {
+                  if (resolvedBottomTab !== tab.id || activeSpecialView) {
                     onSelectTab(tab.id);
                   }
                 }}

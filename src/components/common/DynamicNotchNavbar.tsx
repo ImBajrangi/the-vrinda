@@ -19,10 +19,14 @@ import {
   Users,
   MapPin,
   Bot,
+  Music,
+  BookOpen,
+  CalendarHeart,
+  HelpCircle,
 } from 'lucide-react';
 import { NavTab } from './FloatingNavbar';
 import { SacredLogo } from './SacredLogo';
-import { computeAshtayamaPhase, formatDevanagariNumerals } from '../../services/cacheService';
+import { computeAshtayamaPhase } from '../../services/cacheService';
 import { SadhanaState } from '../../types/devotional';
 import { useSoftPresence } from '../../hooks/useSoftPresence';
 import { extractPurePadaTitle } from '../../utils/padaTitle';
@@ -30,6 +34,7 @@ import { queueAgentEvent } from '../../utils/agentQueue';
 
 interface DynamicNotchNavbarProps {
   activeTab: NavTab;
+  activeSpecialView?: string | null;
   onSelectTab: (tab: NavTab) => void;
   streakDays?: number;
   isPlayingAudio?: boolean;
@@ -46,10 +51,43 @@ interface DynamicNotchNavbarProps {
   isKnowledgeActive?: boolean;
   isMarqueeVisible?: boolean;
   isVisibleOnMobile?: boolean;
+  hideOnScroll?: boolean;
 }
+
+const COLLECTION_ITEMS: ReadonlyArray<{
+  id: NavTab;
+  label: string;
+  shortMobile: string;
+  sublabel: string;
+  enCue: string;
+  icon: React.ComponentType<{ className?: string }>;
+  tone: string;
+}> = [
+  { id: 'rituals', label: 'नित्य आरती व चालीसा', shortMobile: 'आरती', sublabel: 'आरती, चालीसा, स्तोत्र', enCue: 'Aarti & Stotra', icon: Bell, tone: 'bg-amber-50 text-amber-800' },
+  { id: 'stories', label: 'दिव्य कथा व लीला', shortMobile: 'कथा', sublabel: 'पौराणिक प्रसंग व शिक्षा', enCue: 'Sacred Stories', icon: BookMarked, tone: 'bg-sky-50 text-sky-800' },
+  { id: 'biographies', label: 'संत व ऋषि चरित्र', shortMobile: 'चरित्र', sublabel: 'पावन जीवन दर्शन', enCue: 'Saint Lives', icon: Users, tone: 'bg-rose-50 text-rose-800' },
+  { id: 'places', label: 'पावन तीर्थ व धाम', shortMobile: 'तीर्थ', sublabel: 'तीर्थ, मंदिर व परिक्रमा', enCue: 'Holy Temples', icon: MapPin, tone: 'bg-emerald-50 text-emerald-800' },
+];
+
+const STUDY_HUB_ITEMS: ReadonlyArray<{
+  path: string;
+  viewType: string;
+  label: string;
+  shortMobile: string;
+  sub: string;
+  icon: React.ComponentType<{ className?: string }>;
+}> = [
+  { path: '/ragas', viewType: 'ragas', label: 'शास्त्रीय राग कोष', shortMobile: 'राग कोष', sub: '२९४ राग व पद', icon: Music },
+  { path: '/themes', viewType: 'themes', label: 'ब्रज लीला प्रसंग', shortMobile: 'लीला प्रसंग', sub: 'होली, राधाष्टमी, झूलन', icon: Sparkles },
+  { path: '/knowledge-base', viewType: 'knowledge-base', label: 'सनातन ज्ञानकोश विकी', shortMobile: 'ज्ञानकोश', sub: '३५+ मार्गदर्शिकाएँ', icon: BookOpen },
+  { path: '/glossary', viewType: 'glossary', label: 'ब्रजभाषा शब्दकोश', shortMobile: 'शब्दकोश', sub: 'सिद्धान्त व शब्दार्थ', icon: BookMarked },
+  { path: '/festivals', viewType: 'festivals', label: 'ब्रज महोत्सव धरोहर', shortMobile: 'महोत्सव', sub: 'उत्सव कैलेंडर', icon: CalendarHeart },
+  { path: '/faq', viewType: 'guide', label: 'साधक प्रश्नोत्तरी', shortMobile: 'FAQ', sub: 'शंका समाधान', icon: HelpCircle },
+];
 
 export const DynamicNotchNavbar: React.FC<DynamicNotchNavbarProps> = ({
   activeTab,
+  activeSpecialView = null,
   onSelectTab,
   streakDays: _streakDays = 1,
   isPlayingAudio = false,
@@ -58,11 +96,12 @@ export const DynamicNotchNavbar: React.FC<DynamicNotchNavbarProps> = ({
   onOpenPlayer,
   onOpenSearch,
   onOpenFocus,
-  sadhana,
-  onQuickJapa,
+  sadhana: _sadhana,
+  onQuickJapa: _onQuickJapa,
   onNavigatePath,
   isKnowledgeActive = false,
   isVisibleOnMobile = true,
+  hideOnScroll = false,
 }) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isMenuRendered, setIsMenuRendered] = useState(false);
@@ -181,75 +220,32 @@ export const DynamicNotchNavbar: React.FC<DynamicNotchNavbarProps> = ({
     { id: 'milestones', label: 'Devotion', shortLabel: 'Sadhana', icon: Trophy },
   ];
 
-  const mobileNavItems: {
-    id: NavTab;
+  const activeStudyHub = activeSpecialView
+    ? STUDY_HUB_ITEMS.find((h) => h.viewType === activeSpecialView)
+    : undefined;
+  const activeCollection = !isKnowledgeActive
+    ? COLLECTION_ITEMS.find((c) => c.id === activeTab)
+    : undefined;
+  const activeMobileContext: {
     label: string;
-    sublabel: string;
-    badge?: string;
     icon: React.ComponentType<{ className?: string }>;
-  }[] = [
-    {
-      id: 'smaran',
-      label: 'गृह स्मरण',
-      sublabel: 'Home • नित्य सेवा',
-      icon: Compass,
-    },
-    {
-      id: 'granthas',
-      label: 'सनातन महाग्रंथ',
-      sublabel: 'Epics • रामायण, भागवत, गीता',
-      badge: '५ महाग्रंथ',
-      icon: ScrollText,
-    },
-    {
-      id: 'padavali',
-      label: 'रसिक पद्यावली व छंद',
-      sublabel: 'Vani • पद, दोहा, सवैया',
-      badge: '१३१ संत',
-      icon: Feather,
-    },
-    {
-      id: 'feed',
-      label: 'नित्य दर्शन',
-      sublabel: 'Darshan Feed • उत्सव',
-      badge: 'Live',
-      icon: Sparkles,
-    },
-    {
-      id: 'milestones',
-      label: 'साधना सोपान',
-      sublabel: 'Devotion • अखंड निष्ठा',
-      icon: Trophy,
-    },
-    {
-      id: 'rituals',
-      label: 'नित्य आरती व चालीसा',
-      sublabel: 'Aarti • आरती, चालीसा, स्तोत्र',
-      badge: 'उपासना',
-      icon: Bell,
-    },
-    {
-      id: 'stories',
-      label: 'दिव्य कथा व लीला',
-      sublabel: 'Stories • पावन प्रसंग व शिक्षा',
-      badge: 'कथा',
-      icon: BookMarked,
-    },
-    {
-      id: 'biographies',
-      label: 'संत व ऋषि चरित्र',
-      sublabel: 'Charitra • पावन जीवन व परंपरा',
-      badge: 'चरित्र',
-      icon: Users,
-    },
-    {
-      id: 'places',
-      label: 'पावन तीर्थ व धाम',
-      sublabel: 'Tirtha • मंदिर, परिक्रमा, महिमा',
-      badge: 'तीर्थ',
-      icon: MapPin,
-    },
-  ];
+    isExplore: boolean;
+  } | null = activeStudyHub
+    ? { label: activeStudyHub.shortMobile, icon: activeStudyHub.icon, isExplore: true }
+    : activeSpecialView === 'pad-page'
+      ? { label: 'पद पाठ', icon: Feather, isExplore: false }
+      : activeCollection
+        ? { label: activeCollection.shortMobile, icon: activeCollection.icon, isExplore: true }
+        : activeTab === 'granthas'
+          ? { label: 'महाग्रंथ', icon: ScrollText, isExplore: false }
+          : activeTab === 'padavali'
+            ? { label: 'पद्यावली', icon: Feather, isExplore: false }
+            : activeTab === 'feed'
+              ? { label: 'दर्शन', icon: Sparkles, isExplore: false }
+              : activeTab === 'milestones'
+                ? { label: 'साधना', icon: Trophy, isExplore: false }
+                : null;
+  const ActiveCtxIcon = activeMobileContext?.icon;
 
   useEffect(() => {
     const updateIndicator = () => {
@@ -282,7 +278,7 @@ export const DynamicNotchNavbar: React.FC<DynamicNotchNavbarProps> = ({
       {/* Subtle dark backdrop when mobile menu is open - tap outside closes menu with fadeout */}
       {isMenuRendered && (
         <div
-          className={`fixed inset-0 z-40 bg-black/35 md:hidden pointer-events-auto transition-opacity ${
+          className={`fixed inset-0 z-[45] bg-black/35 md:hidden pointer-events-auto transition-opacity ${
             isMenuClosing ? 'modal-backdrop-exit' : 'modal-backdrop-enter'
           }`}
           onClick={() => {
@@ -293,11 +289,15 @@ export const DynamicNotchNavbar: React.FC<DynamicNotchNavbarProps> = ({
         />
       )}
       <header
-        className={`sticky top-0 z-50 w-full bg-white shadow-[0_2px_18px_rgba(24,24,27,0.045)] select-none ${
+        className={`sticky top-0 z-50 w-full bg-white shadow-[0_2px_18px_rgba(24,24,27,0.045)] select-none transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
           !isVisibleOnMobile ? 'hidden md:block' : 'block'
+        } ${
+          hideOnScroll && !isMenuRendered
+            ? '-translate-y-full pointer-events-none md:translate-y-0 md:pointer-events-auto'
+            : 'translate-y-0'
         }`}
       >
-      <div className="w-full max-w-full md:max-w-6xl xl:max-w-[1440px] 2xl:max-w-[1680px] mx-auto px-3 sm:px-6 lg:px-8 2xl:px-12 flex flex-col">
+      <div className="relative w-full max-w-full md:max-w-6xl xl:max-w-[1440px] 2xl:max-w-[1680px] mx-auto px-3 sm:px-6 lg:px-8 2xl:px-12 flex flex-col">
         
         {/* Clean Borderless Solid Header Row — FarmDirect Sticky Flow + Apple Spatial Rhythm */}
         <div className="w-full py-2 sm:py-2.5">
@@ -309,15 +309,15 @@ export const DynamicNotchNavbar: React.FC<DynamicNotchNavbarProps> = ({
               tabIndex={0}
               onClick={() => handleSelectNav('smaran')}
               onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && handleSelectNav('smaran')}
-              className="flex items-center gap-2.5 cursor-pointer select-none shrink-0 py-0.5"
+              className="flex items-center gap-2 sm:gap-2.5 cursor-pointer select-none shrink-0 py-0.5 min-w-0"
               title="श्री वृन्दोपनिषद् 2.0 • Daily Sadhana Sanctuary"
             >
-              <SacredLogo size={32} className="shrink-0" />
-              <div className="flex items-baseline gap-1.5 leading-none">
-                <span className="font-devanagari font-bold text-[16px] sm:text-[18px] text-[#1C140D] tracking-tight">
+              <SacredLogo size={30} className="shrink-0 sm:w-8 sm:h-8" />
+              <div className="flex items-baseline gap-1.5 leading-none min-w-0">
+                <span className="font-devanagari font-bold text-[15px] sm:text-[18px] text-[#1C140D] tracking-tight truncate">
                   वृन्दोपनिषद्
                 </span>
-                <span className="font-mono font-bold text-[10px] text-amber-800/80 uppercase shrink-0">
+                <span className="hidden min-[420px]:inline font-mono font-bold text-[10px] text-amber-800/80 uppercase shrink-0">
                   2.0
                 </span>
               </div>
@@ -401,14 +401,9 @@ export const DynamicNotchNavbar: React.FC<DynamicNotchNavbarProps> = ({
                       <div className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-neutral-400 font-mono">
                         पावन संकलन
                       </div>
-                      {[
-                        { id: 'rituals' as NavTab, label: 'नित्य आरती व चालीसा', sublabel: 'आरती, चालीसा, स्तोत्र', icon: Bell },
-                        { id: 'stories' as NavTab, label: 'दिव्य कथा व लीला', sublabel: 'पौराणिक प्रसंग व शिक्षा', icon: BookMarked },
-                        { id: 'biographies' as NavTab, label: 'संत व ऋषि चरित्र', sublabel: 'पावन जीवन दर्शन', icon: Users },
-                        { id: 'places' as NavTab, label: 'पावन तीर्थ व धाम', sublabel: 'तीर्थ, मंदिर व परिक्रमा', icon: MapPin },
-                      ].map((item) => {
+                      {COLLECTION_ITEMS.map((item) => {
                         const ItemIcon = item.icon;
-                        const isItemActive = activeTab === item.id;
+                        const isItemActive = !isKnowledgeActive && activeTab === item.id;
                         return (
                           <button
                             key={item.id}
@@ -439,33 +434,36 @@ export const DynamicNotchNavbar: React.FC<DynamicNotchNavbarProps> = ({
                       <div className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-neutral-400 font-mono">
                         राग व ज्ञानकोश
                       </div>
-                      {[
-                        { path: '/ragas', label: 'शास्त्रीय राग कोष', sub: '२९४ राग व पद' },
-                        { path: '/themes', label: 'ब्रज लीला प्रसंग', sub: 'होली, राधाष्टमी, झूलन' },
-                        { path: '/knowledge-base', label: 'सनातन ज्ञानकोश विकी', sub: '३५+ मार्गदर्शिकाएँ' },
-                        { path: '/glossary', label: 'ब्रजभाषा शब्दकोश', sub: 'सिद्धान्त व शब्दार्थ' },
-                        { path: '/festivals', label: 'ब्रज महोत्सव धरोहर', sub: 'उत्सव कैलेंडर' },
-                        { path: '/faq', label: 'साधक प्रश्नोत्तरी', sub: 'FAQ शंका समाधान' },
-                      ].map((linkItem) => (
-                        <a
-                          key={linkItem.path}
-                          href={linkItem.path}
-                          onClick={(e) => {
-                            if (onNavigatePath && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
-                              e.preventDefault();
-                              onNavigatePath(linkItem.path);
-                              setIsSangrahaOpen(false);
-                            }
-                          }}
-                          className="w-full text-left flex items-center justify-between gap-1.5 px-2.5 py-1.5 rounded-[10px] hover:bg-[#FAF8F4] text-neutral-800 transition-colors no-underline"
-                        >
-                          <div className="min-w-0">
-                            <div className="text-xs font-serif font-semibold truncate">{linkItem.label}</div>
-                            <div className="text-[10px] text-neutral-500 truncate">{linkItem.sub}</div>
-                          </div>
-                          <ChevronRight className="w-3 h-3 text-neutral-400 shrink-0" />
-                        </a>
-                      ))}
+                      {STUDY_HUB_ITEMS.map((linkItem) => {
+                        const HubIcon = linkItem.icon;
+                        const isHubActive = activeSpecialView === linkItem.viewType;
+                        return (
+                          <a
+                            key={linkItem.path}
+                            href={linkItem.path}
+                            aria-current={isHubActive ? 'page' : undefined}
+                            onClick={(e) => {
+                              if (onNavigatePath && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
+                                e.preventDefault();
+                                onNavigatePath(linkItem.path);
+                                setIsSangrahaOpen(false);
+                              }
+                            }}
+                            className={`w-full text-left flex items-center gap-2 px-2 py-1.5 rounded-[10px] transition-colors no-underline ${
+                              isHubActive
+                                ? 'bg-[#FEF08A] text-[#78350F] font-bold'
+                                : 'hover:bg-[#FAF8F4] text-neutral-800'
+                            }`}
+                          >
+                            <HubIcon className={`w-3.5 h-3.5 shrink-0 ${isHubActive ? 'text-amber-900' : 'text-amber-700/80'}`} />
+                            <div className="min-w-0 flex-1">
+                              <div className="text-xs font-serif font-semibold truncate">{linkItem.label}</div>
+                              <div className="text-[10px] text-neutral-500 truncate">{linkItem.sub}</div>
+                            </div>
+                            <ChevronRight className="w-3 h-3 text-neutral-400 shrink-0" />
+                          </a>
+                        );
+                      })}
                     </div>
                   </div>
                 )}
@@ -473,7 +471,7 @@ export const DynamicNotchNavbar: React.FC<DynamicNotchNavbarProps> = ({
             </nav>
 
             {/* 3. Right: Borderless Tonal Actions Deck */}
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
 
               {/* FarmDirect 14-Bot Interactive Hub Trigger */}
               <button
@@ -484,7 +482,7 @@ export const DynamicNotchNavbar: React.FC<DynamicNotchNavbarProps> = ({
                 }}
                 aria-label="Open 14 Interactive Bots Hub"
                 title="AI Sakha • 14 Interactive Bots"
-                className="flex items-center justify-center gap-1.5 w-9 h-9 sm:w-auto sm:px-3 sm:h-9 rounded-full bg-[#FEF08A] hover:bg-[#FDE047] text-[#78350F] text-xs font-bold transition-colors cursor-pointer shrink-0"
+                className="flex items-center justify-center gap-1.5 w-8 h-8 sm:w-auto sm:px-3 sm:h-9 rounded-full bg-[#FEF08A] hover:bg-[#FDE047] text-[#78350F] text-xs font-bold transition-colors cursor-pointer shrink-0"
               >
                 <Bot className="w-3.5 h-3.5 stroke-[2.3]" />
                 <span className="hidden lg:inline text-xs">14 Bots</span>
@@ -497,7 +495,7 @@ export const DynamicNotchNavbar: React.FC<DynamicNotchNavbarProps> = ({
                   onClick={onOpenSearch}
                   aria-label="Search (Cmd+K)"
                   title="Search: Verses, Saints, Scriptures (Cmd+K)"
-                  className="w-9 h-9 sm:w-auto flex items-center justify-center gap-2 sm:px-3.5 sm:h-9 rounded-full bg-[#F5F1E8] hover:bg-[#EDE6D6] text-[#1C140D] text-xs font-semibold transition-colors cursor-pointer shrink-0"
+                  className="w-8 h-8 sm:w-auto flex items-center justify-center gap-2 sm:px-3.5 sm:h-9 rounded-full bg-[#F5F1E8] hover:bg-[#EDE6D6] text-[#1C140D] text-xs font-semibold transition-colors cursor-pointer shrink-0"
                 >
                   <Search className="w-3.5 h-3.5 text-amber-900 stroke-[2.2]" />
                   <span className="hidden sm:inline text-xs">Search</span>
@@ -507,10 +505,10 @@ export const DynamicNotchNavbar: React.FC<DynamicNotchNavbarProps> = ({
 
               {/* Audio Shravan Pill */}
               <div
-                className={`flex items-center justify-center gap-1.5 h-9 rounded-full transition-colors shrink-0 ${
+                className={`flex items-center justify-center gap-1.5 h-8 sm:h-9 rounded-full transition-colors shrink-0 ${
                   isPlayingAudio
                     ? 'bg-[#FEF08A] text-[#78350F] px-2 sm:px-3.5 font-bold'
-                    : 'bg-[#1C140D] hover:bg-[#2F2217] text-[#FEF08A] w-9 sm:w-auto sm:px-3.5 font-semibold'
+                    : 'bg-[#1C140D] hover:bg-[#2F2217] text-[#FEF08A] w-8 sm:w-auto sm:px-3.5 font-semibold'
                 }`}
               >
                 <button
@@ -541,31 +539,53 @@ export const DynamicNotchNavbar: React.FC<DynamicNotchNavbarProps> = ({
                 </button>
               </div>
 
-              {/* Mobile Menu Hamburger Button (< md only) */}
+              {/* Mobile Recognizable Location & Explore Drawer Trigger (< md only) */}
               <button
                 ref={mobileToggleRef}
                 type="button"
                 onClick={handleToggleMenu}
-                aria-label={isMobileMenuOpen ? 'Close Menu' : 'Open Menu'}
-                className="md:hidden w-9 h-9 rounded-full bg-[#F5F1E8] hover:bg-[#EDE6D6] flex items-center justify-center text-[#1C140D] transition-colors cursor-pointer shrink-0"
+                aria-label={isMobileMenuOpen ? 'Close Menu' : 'Open Explore & Collections Menu'}
+                aria-expanded={isMobileMenuOpen}
+                className={`md:hidden h-8 sm:h-9 px-2.5 rounded-full flex items-center justify-center gap-1 text-xs font-serif font-bold transition-colors cursor-pointer shrink-0 ${
+                  isMobileMenuOpen
+                    ? 'bg-[#1C140D] text-[#FEF08A]'
+                    : activeMobileContext?.isExplore
+                      ? 'bg-[#FEF08A] text-[#78350F]'
+                      : 'bg-[#F5F1E8] hover:bg-[#EDE6D6] text-[#1C140D]'
+                }`}
               >
-                {isMobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+                {isMobileMenuOpen ? (
+                  <>
+                    <X className="w-3.5 h-3.5 shrink-0" />
+                    <span className="text-[11px] font-sans font-semibold">Close</span>
+                  </>
+                ) : activeMobileContext && ActiveCtxIcon ? (
+                  <>
+                    <ActiveCtxIcon className="w-3.5 h-3.5 shrink-0" />
+                    <span className="max-w-[68px] truncate text-[11px]">{activeMobileContext.label}</span>
+                    <ChevronDown className="w-3 h-3 opacity-75 shrink-0" />
+                  </>
+                ) : (
+                  <>
+                    <Menu className="w-3.5 h-3.5 shrink-0" />
+                    <span className="text-[11px] font-sans font-semibold">Explore</span>
+                  </>
+                )}
               </button>
             </div>
           </div>
         </div>
 
-        {/* Mobile Dropdown Menu Card (Pure, Ascetic Simplicity & High Utility with Smooth Exit) */}
+        {/* Mobile Structured 3-Shelf Explore Drawer (Floats cleanly as true overlay with 0px background layout shift) */}
         {isMenuRendered && (
           <div
             ref={mobileMenuRef}
             onClick={(e) => e.stopPropagation()}
-            className={`pointer-events-auto w-full max-w-[96vw] mt-2 p-3 sm:p-4 rounded-3xl bg-white md:hidden border border-neutral-200/90 shadow-[0_12px_36px_-8px_rgba(24,24,27,0.12),inset_0_1px_0_rgba(255,255,255,1)] space-y-2.5 max-h-[85vh] overflow-y-auto no-scrollbar text-[#18181B] origin-top ${
+            className={`md:hidden absolute top-full left-3 right-3 sm:left-6 sm:right-6 z-50 pointer-events-auto mt-2 p-3 sm:p-4 rounded-[24px] bg-white border border-amber-900/10 shadow-[0_14px_40px_rgba(24,24,27,0.16)] space-y-3.5 max-h-[calc(100dvh-76px)] overflow-y-auto no-scrollbar text-[#18181B] origin-top ${
               isMenuClosing ? 'apple-view-exit' : 'apple-view-enter'
             }`}
           >
-            
-            {/* 1. Minimalist Search Bar (Clean White) */}
+            {/* Global Search Trigger */}
             {onOpenSearch && (
               <button
                 type="button"
@@ -573,240 +593,167 @@ export const DynamicNotchNavbar: React.FC<DynamicNotchNavbarProps> = ({
                   onOpenSearch();
                   setIsMobileMenuOpen(false);
                 }}
-                className="w-full h-10 px-3.5 rounded-2xl bg-white hover:bg-neutral-50/90 border border-neutral-200/80 shadow-2xs text-neutral-700 flex items-center justify-between text-xs font-medium cursor-pointer transition-colors"
+                className="w-full h-10 px-3.5 rounded-[14px] bg-[#FAF8F4] hover:bg-[#F5EFE3] text-neutral-700 flex items-center justify-between text-xs font-medium cursor-pointer transition-colors"
               >
-                <div className="flex items-center gap-2">
-                  <Search className="w-4 h-4 text-neutral-400" />
-                  <span className="text-neutral-500">पद, संत, राग या ग्रंथ खोजें...</span>
+                <div className="flex items-center gap-2 min-w-0">
+                  <Search className="w-4 h-4 text-amber-800 shrink-0" />
+                  <span className="text-neutral-600 truncate">पद, संत, राग या ग्रंथ खोजें...</span>
                 </div>
-                <kbd className="text-[10px] font-mono text-neutral-500 bg-neutral-100/90 px-1.5 py-0.5 rounded-md shadow-2xs border border-neutral-200/60">
+                <kbd className="text-[10px] font-mono text-amber-900/70 bg-white px-1.5 py-0.5 rounded-[6px] shrink-0">
                   ⌘K
                 </kbd>
               </button>
             )}
 
-            {/* 2. Primary 4 Sanctuary Portals (Pure, Luminous White Cards) */}
-            <div className="grid grid-cols-2 gap-2">
-              {mobileNavItems.map((item) => {
-                const Icon = item.icon;
-                const isActive = activeTab === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => handleSelectNav(item.id)}
-                    className={`relative flex flex-col justify-between p-3 rounded-2xl text-left transition-colors cursor-pointer border ${
-                      isActive
-                        ? 'bg-amber-100/90 border-amber-300 text-amber-950 font-bold shadow-2xs ring-1 ring-amber-300/40'
-                        : 'bg-white hover:bg-neutral-50/80 border-neutral-200/80 text-neutral-800 shadow-2xs'
-                    }`}
-                  >
-                    <div className="flex items-center justify-between w-full mb-1">
-                      <div
-                        className={`w-7 h-7 rounded-xl flex items-center justify-center ${
-                          isActive
-                            ? 'bg-amber-300/80 text-amber-950'
-                            : 'bg-[#FAF9F5] text-neutral-600 border border-neutral-200/60'
-                        }`}
-                      >
-                        <Icon className="w-3.5 h-3.5 stroke-[2.2]" />
+            {/* Shelf 1: पावन संग्रह · Explore Collections (Symmetric 2x2) */}
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between px-1">
+                <span className="text-[10.5px] font-bold uppercase tracking-wider text-amber-900/70 font-mono">
+                  पावन संग्रह · Collections
+                </span>
+                <span className="text-[10px] text-neutral-400 font-serif">उपासना · कथा · तीर्थ</span>
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                {COLLECTION_ITEMS.map((item) => {
+                  const Icon = item.icon;
+                  const isItemActive = !isKnowledgeActive && activeTab === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => handleSelectNav(item.id)}
+                      className={`flex items-center gap-2.5 p-2.5 rounded-[16px] text-left transition-colors cursor-pointer ${
+                        isItemActive
+                          ? 'bg-[#FEF08A] text-[#78350F] font-bold shadow-2xs'
+                          : 'bg-[#FAF8F4] hover:bg-[#F5EFE3] text-[#18181B]'
+                      }`}
+                    >
+                      <div className={`w-8 h-8 rounded-[11px] flex items-center justify-center shrink-0 ${isItemActive ? 'bg-white text-amber-900' : item.tone}`}>
+                        <Icon className="w-4 h-4 stroke-[2.1]" />
                       </div>
-                      {item.badge && (
-                        <span
-                          className={`text-[10px] font-mono font-bold px-1.5 py-0.2 rounded-full ${
-                            isActive
-                              ? 'bg-amber-200/80 text-amber-950'
-                              : 'bg-neutral-100 text-neutral-600 border border-neutral-200/60'
-                          }`}
-                        >
-                          {item.badge}
-                        </span>
-                      )}
-                    </div>
-                    <div>
-                      <div className="font-devanagari font-bold text-xs leading-tight">
-                        {item.label}
+                      <div className="min-w-0">
+                        <div className="font-devanagari font-bold text-xs leading-tight truncate">
+                          {item.shortMobile}
+                        </div>
+                        <div className="text-[10px] text-neutral-500 font-medium truncate mt-0.5">
+                          {item.enCue}
+                        </div>
                       </div>
-                      <div className="text-[10px] text-neutral-500 font-medium truncate mt-0.5">
-                        {item.sublabel}
-                      </div>
-                    </div>
-                  </button>
-                );
-              })}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
-            {/* 2B. Ragas, Themes, Knowledge Base, Glossary & Festivals Quick Pills */}
-            <div className="flex flex-wrap gap-1.5 pt-0.5">
-              {[
-                { path: '/ragas', label: 'शास्त्रीय राग' },
-                { path: '/themes', label: 'लीला प्रसंग' },
-                { path: '/knowledge-base', label: 'ज्ञानकोश विकी' },
-                { path: '/glossary', label: 'ब्रज शब्दकोश' },
-                { path: '/festivals', label: 'ब्रज महोत्सव' },
-                { path: '/faq', label: 'प्रश्नोत्तरी' },
-              ].map((linkItem) => (
-                <a
-                  key={linkItem.path}
-                  href={linkItem.path}
-                  onClick={(e) => {
-                    if (onNavigatePath && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
-                      e.preventDefault();
-                      onNavigatePath(linkItem.path);
-                      setIsMobileMenuOpen(false);
-                    }
+            {/* Shelf 2: अध्ययन व कोष · Study & Reference Hubs (Symmetric 2x3 with Shared Icons) */}
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between px-1">
+                <span className="text-[10.5px] font-bold uppercase tracking-wider text-amber-900/70 font-mono">
+                  अध्ययन कोष · Study Hubs
+                </span>
+                <span className="text-[10px] text-neutral-400 font-serif">राग · शब्दकोश · पर्व</span>
+              </div>
+              <div className="grid grid-cols-2 gap-1.5">
+                {STUDY_HUB_ITEMS.map((linkItem) => {
+                  const HubIcon = linkItem.icon;
+                  const isHubActive = activeSpecialView === linkItem.viewType;
+                  return (
+                    <a
+                      key={linkItem.path}
+                      href={linkItem.path}
+                      aria-current={isHubActive ? 'page' : undefined}
+                      onClick={(e) => {
+                        if (onNavigatePath && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
+                          e.preventDefault();
+                          onNavigatePath(linkItem.path);
+                          setIsMobileMenuOpen(false);
+                        }
+                      }}
+                      className={`flex items-center gap-2 p-2 rounded-[14px] no-underline transition-colors ${
+                        isHubActive
+                          ? 'bg-[#FEF08A] text-[#78350F] font-bold'
+                          : 'bg-[#FAF8F4] hover:bg-[#F5EFE3] text-[#18181B]'
+                      }`}
+                    >
+                      <div className={`w-7 h-7 rounded-[9px] flex items-center justify-center shrink-0 ${isHubActive ? 'bg-white text-amber-900' : 'bg-white text-amber-800'}`}>
+                        <HubIcon className="w-3.5 h-3.5" />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <div className="text-xs font-serif font-bold truncate leading-tight">
+                          {linkItem.shortMobile}
+                        </div>
+                        <div className="text-[9.5px] text-neutral-500 truncate">
+                          {linkItem.sub}
+                        </div>
+                      </div>
+                    </a>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Shelf 3: मुख्य मार्ग (Bottom Bar Mirror) + Quick Utilities */}
+            <div className="pt-2.5 border-t border-amber-900/[0.08] space-y-2.5">
+              <div className="flex items-center gap-1 overflow-x-auto no-scrollbar p-1 rounded-[14px] bg-[#FAF8F4]">
+                {navItems.map((item) => {
+                  const Icon = item.icon;
+                  const isActive = !isKnowledgeActive && activeTab === item.id;
+                  return (
+                    <button
+                      key={`mob-core-${item.id}`}
+                      type="button"
+                      onClick={() => handleSelectNav(item.id)}
+                      className={`flex-1 min-w-[58px] py-1.5 px-2 rounded-[10px] flex flex-col items-center gap-0.5 text-[10px] font-sans whitespace-nowrap cursor-pointer transition-colors ${
+                        isActive
+                          ? 'bg-white text-[#78350F] font-bold shadow-2xs'
+                          : 'text-neutral-600 font-semibold'
+                      }`}
+                    >
+                      <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-amber-700' : 'text-neutral-500'}`} />
+                      <span>{item.shortLabel}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    queueAgentEvent('open-agent-hub', {});
+                    window.dispatchEvent(new CustomEvent('open-agent-hub', { detail: {} }));
+                    setIsMobileMenuOpen(false);
                   }}
-                  className="px-3 py-1.5 rounded-full bg-[#FAF8F4] hover:bg-[#F5EFE3] text-xs font-serif font-bold text-amber-950 no-underline transition-colors"
+                  className="px-3 py-2 rounded-[14px] bg-[#FEF08A] hover:bg-[#FDE047] text-xs font-serif font-bold text-[#78350F] flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
                 >
-                  {linkItem.label}
-                </a>
-              ))}
-              <button
-                type="button"
-                onClick={() => {
-                  queueAgentEvent('open-agent-hub', {});
-                  window.dispatchEvent(new CustomEvent('open-agent-hub', { detail: {} }));
-                  setIsMobileMenuOpen(false);
-                }}
-                className="px-3 py-1.5 rounded-full bg-[#FEF08A] hover:bg-[#FDE047] text-xs font-serif font-bold text-[#78350F] inline-flex items-center gap-1 cursor-pointer transition-colors"
-              >
-                <Bot className="w-3 h-3" />
-                <span>Sakhi · Sakha (14)</span>
-              </button>
-            </div>
+                  <Bot className="w-3.5 h-3.5 shrink-0" />
+                  <span className="truncate">Sakhi · Sakha (14)</span>
+                </button>
 
-            {/* 3. Live Presence Strip: Ashtayama Period + Audio Player (Radiant White Card with Gold Trim) */}
-            <div className="rounded-2xl bg-white border border-amber-200/80 shadow-2xs p-3 space-y-2.5">
-              {/* Row A: Ashtayama Period */}
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-7 h-7 rounded-full bg-amber-100 flex items-center justify-center shrink-0 text-amber-800 border border-amber-200/60">
-                    {['शयन', 'मंगला'].includes(ashtayama.nameDevanagari) ? (
-                      <Moon className="w-3.5 h-3.5" />
-                    ) : (
-                      <Sun className="w-3.5 h-3.5" />
-                    )}
-                  </div>
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-1.5">
-                      <span className="font-devanagari font-bold text-xs text-amber-950 truncate">
-                        {ashtayama.nameDevanagari} वेला ({ashtayama.nameEnglish})
-                      </span>
-                      <span className="text-[10px] font-mono text-amber-800/80 bg-amber-100/70 px-1.5 py-0.2 rounded-full shrink-0">
-                        {ashtayama.timeRange}
-                      </span>
-                    </div>
-                    <p className="text-[10.5px] text-amber-900/70 font-devanagari truncate">
-                      {ashtayama.descriptionDevanagari || ashtayama.bhava}
-                    </p>
-                  </div>
-                </div>
-
-                {onOpenFocus && (
+                {onOpenFocus ? (
                   <button
                     type="button"
                     onClick={() => {
                       onOpenFocus();
                       setIsMobileMenuOpen(false);
                     }}
-                    className="h-7 px-2.5 rounded-full text-[11px] font-semibold bg-amber-200/90 hover:bg-amber-300 text-amber-950 shrink-0 flex items-center gap-0.5 cursor-pointer transition-colors"
+                    className="px-3 py-2 rounded-[14px] bg-[#1C140D] text-[#FEF08A] text-xs font-serif font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
                   >
-                    <span>ध्यान कक्ष</span>
-                    <ChevronRight className="w-3 h-3" />
+                    {['शयन', 'मंगला'].includes(ashtayama.nameDevanagari) ? (
+                      <Moon className="w-3.5 h-3.5 shrink-0" />
+                    ) : (
+                      <Sun className="w-3.5 h-3.5 shrink-0" />
+                    )}
+                    <span className="truncate">ध्यान कक्ष</span>
                   </button>
+                ) : (
+                  <div className="px-3 py-2 rounded-[14px] bg-[#FAF8F4] text-xs font-serif font-bold text-amber-900 flex items-center justify-center gap-1.5">
+                    <Sparkles className="w-3.5 h-3.5 shrink-0" />
+                    <span className="truncate">{ashtayama.nameDevanagari} वेला</span>
+                  </div>
                 )}
               </div>
-
-              {/* Row B: Audio Track (if active or loaded) */}
-              {currentTrackTitle && (
-                <div className="pt-2 border-t border-amber-200/40 flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 min-w-0">
-                    <button
-                      type="button"
-                      onClick={onToggleAudio}
-                      className="w-6 h-6 rounded-full bg-amber-400 hover:bg-amber-500 text-neutral-900 flex items-center justify-center shrink-0 cursor-pointer shadow-2xs"
-                    >
-                      {isPlayingAudio ? (
-                        <Pause className="w-2.5 h-2.5 fill-current" />
-                      ) : (
-                        <Play className="w-2.5 h-2.5 fill-current ml-0.5" />
-                      )}
-                    </button>
-                    <div className="min-w-0">
-                      <div className="text-xs font-semibold text-neutral-900 truncate">
-                        {currentTrackTitle ? extractPurePadaTitle(currentTrackTitle).title : ''}
-                      </div>
-                      <div className="text-[10px] text-amber-800/80 font-mono">
-                        {isPlayingAudio ? '● Recitation Active' : 'Paused • Sacred Audio'}
-                      </div>
-                    </div>
-                  </div>
-
-                  {onOpenPlayer && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        onOpenPlayer();
-                        setIsMobileMenuOpen(false);
-                      }}
-                      className="h-6 px-2 rounded-full text-[10px] font-medium bg-white text-amber-900 border border-amber-200/80 shrink-0 hover:bg-amber-50 cursor-pointer"
-                    >
-                      Player ↗
-                    </button>
-                  )}
-                </div>
-              )}
             </div>
-
-            {/* 4. Daily Sadhana Snapshot (Pure White Card with Sacred Accents) */}
-            {sadhana && (
-              <div className="rounded-2xl bg-white border border-neutral-200/80 shadow-2xs p-3 space-y-2.5">
-                <div className="flex items-center justify-between text-xs px-0.5">
-                  <div className="flex items-center gap-1.5 font-semibold text-neutral-700">
-                    <Sparkles className="w-3.5 h-3.5 text-amber-600" />
-                    <span>दैनिक साधना • Daily Progress</span>
-                  </div>
-                  <span className="text-[11px] font-laila font-bold text-amber-800 bg-amber-100/80 px-2 py-0.5 rounded-full border border-amber-200/60">
-                    🔥 {formatDevanagariNumerals(sadhana.currentStreakDays)} दिवसीय नियम
-                  </span>
-                </div>
-
-                {/* 3 Metric Tiles (Pure, clean porcelain tiles) */}
-                <div className="grid grid-cols-3 gap-2">
-                  <div className="p-2 rounded-xl bg-[#FAF9F5] border border-neutral-200/60 shadow-2xs text-center">
-                    <div className="text-[10px] text-neutral-500 font-medium font-laila">नाम जप</div>
-                    <div className="text-xs font-bold text-neutral-800 font-laila mt-0.5">
-                      {formatDevanagariNumerals(sadhana.japaCompleted)} / {formatDevanagariNumerals(sadhana.japaTarget)} <span className="text-[9px] font-normal text-neutral-400">माला</span>
-                    </div>
-                  </div>
-
-                  <div className="p-2 rounded-xl bg-[#FAF9F5] border border-neutral-200/60 shadow-2xs text-center">
-                    <div className="text-[10px] text-neutral-500 font-medium font-laila">वाणी श्रवण</div>
-                    <div className="text-xs font-bold text-neutral-800 font-laila mt-0.5">
-                      {formatDevanagariNumerals(sadhana.shravanMinutes)} / {formatDevanagariNumerals(sadhana.shravanTarget)} <span className="text-[9px] font-normal text-neutral-400">मिनट</span>
-                    </div>
-                  </div>
-
-                  <div className="p-2 rounded-xl bg-[#FAF9F5] border border-neutral-200/60 shadow-2xs text-center">
-                    <div className="text-[10px] text-neutral-500 font-medium font-laila">स्वाध्याय</div>
-                    <div className="text-xs font-bold text-neutral-800 font-laila mt-0.5">
-                      {formatDevanagariNumerals(sadhana.svadhyayaPadas)} / {formatDevanagariNumerals(sadhana.svadhyayaTarget)} <span className="text-[9px] font-normal text-neutral-400">पद</span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* 1-Tap Quick Mala Bead */}
-                {onQuickJapa && (
-                  <button
-                    type="button"
-                    onClick={onQuickJapa}
-                    className="w-full h-8 rounded-xl bg-amber-100/90 hover:bg-amber-200 text-amber-950 text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer border border-amber-200/70 shadow-2xs"
-                  >
-                    <span>📿 +१ माला जप पूर्ण (+1 Mala Japa)</span>
-                  </button>
-                )}
-              </div>
-            )}
           </div>
         )}
       </div>

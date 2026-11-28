@@ -48,8 +48,8 @@ export const MobileReaderHeader: React.FC<MobileReaderHeaderProps> = ({
 }) => {
   return (
     <div
-      className={`md:hidden sticky top-0 z-30 w-full mb-3 select-none bg-white border-b border-stone-200/70 shadow-[0_1px_4px_rgba(0,0,0,0.03)] pt-[max(0.35rem,env(safe-area-inset-top,0.35rem))] transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-        isVisible ? 'translate-y-0 opacity-100 pointer-events-auto' : '-translate-y-full opacity-0 pointer-events-none'
+      className={`md:hidden relative z-20 w-full mb-3 select-none rounded-[18px] bg-white border border-amber-900/[0.08] shadow-[0_2px_10px_rgba(24,24,27,0.03)] transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        isVisible ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
       }`}
     >
       <div className="w-full px-2.5 py-1.5 flex items-center justify-between gap-1.5">

@@ -7,6 +7,8 @@ interface UseScrollDirectionOptions {
   threshold?: number;
   /** If true, auto-hide returns 'down' when scrolling down (chrome should hide). Default: true */
   enabled?: boolean;
+  /** Whether pausing scroll for 1.5s automatically reveals hidden chrome (false keeps reading calm until user scrolls back up). Default: true */
+  autoRevealOnIdle?: boolean;
 }
 
 interface ScrollDirectionState {
@@ -25,7 +27,7 @@ interface ScrollDirectionState {
  * Avoids layout thrashing — reads scrollY only, never triggers reflows.
  */
 export function useScrollDirection(options: UseScrollDirectionOptions = {}): ScrollDirectionState {
-  const { threshold = 8, enabled = true } = options;
+  const { threshold = 8, enabled = true, autoRevealOnIdle = true } = options;
 
   const [state, setState] = useState<ScrollDirectionState>({
     direction: 'idle',
@@ -72,9 +74,9 @@ export function useScrollDirection(options: UseScrollDirectionOptions = {}): Scr
     });
     ticking.current = false;
 
-    // Reset to idle / visible chrome after 1.5s of reading inactivity
+    // Reset to idle / visible chrome after 1.5s only when autoRevealOnIdle is enabled
     if (idleTimer.current) clearTimeout(idleTimer.current);
-    if (!showChrome) {
+    if (!showChrome && autoRevealOnIdle) {
       idleTimer.current = setTimeout(() => {
         lastDirection.current = 'idle';
         setState((prev) => {
@@ -83,7 +85,7 @@ export function useScrollDirection(options: UseScrollDirectionOptions = {}): Scr
         });
       }, 1500);
     }
-  }, [threshold, enabled]);
+  }, [threshold, enabled, autoRevealOnIdle]);
 
   useEffect(() => {
     if (!enabled) {

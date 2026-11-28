@@ -15,7 +15,8 @@ import {
   Volume2,
   X,
   Share2,
-  Check
+  Check,
+  SlidersHorizontal
 } from 'lucide-react';
 import {
   SacredRitual,
@@ -49,6 +50,7 @@ export const NityaUpasanaReader: React.FC<NityaUpasanaReaderProps> = ({
   // Reader state
   const [fontSize, setFontSize] = useState<'normal' | 'large' | 'huge'>('large');
   const [showVidhiDrawer, setShowVidhiDrawer] = useState<boolean>(false);
+  const [showMobileOptions, setShowMobileOptions] = useState<boolean>(false);
   const [isChimeMuted, setIsChimeMuted] = useState<boolean>(() => chimeService.getMuted());
   const [isAutoScrolling, setIsAutoScrolling] = useState<boolean>(false);
   const [scrollSpeed, setScrollSpeed] = useState<number>(1); // 1 = slow, 2 = medium, 3 = fast
@@ -241,143 +243,318 @@ export const NityaUpasanaReader: React.FC<NityaUpasanaReaderProps> = ({
         aria-label={`${selectedRitual.titleDevanagari} पाठ`}
         className="w-full max-w-4xl mx-auto px-4 py-6 sm:py-8 pb-36 text-[#18181B]"
       >
-        {/* Sticky Control Header (Clear, Self-Explanatory, Concentric Pill Architecture) */}
+        {/* Control Header: Minimal 1-row tranquil bar on mobile; sleek 2-row sticky workspace on md+ */}
         <div
           style={{ cornerShape: 'squircle' } as React.CSSProperties}
-          className="sticky top-4 z-40 rounded-[24px] bg-white p-3 sm:p-4 shadow-[0_6px_24px_rgba(24,24,27,0.06)] mb-5 space-y-2.5"
+          className="relative md:sticky md:top-4 z-40 rounded-[20px] md:rounded-[24px] bg-white p-2 sm:p-2.5 md:p-4 shadow-[0_4px_20px_rgba(24,24,27,0.05)] mb-4 sm:mb-5"
         >
-          {/* Row 1: Navigation Back + Grouped Bell Sound & Vidhi Actions */}
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <button
-              type="button"
-              onClick={handleBackToDirectory}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-serif font-bold text-[#78350F] bg-[#FEF08A] hover:bg-[#FDE047] rounded-full transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span>उपासना सूची</span>
-            </button>
+          {/* Mobile Minimal Reading Chrome (< md): single clean bar (~44px), optional drawer on tap */}
+          <div className="md:hidden">
+            <div className="flex items-center justify-between gap-1.5">
+              <button
+                type="button"
+                onClick={handleBackToDirectory}
+                aria-label="उपासना सूची"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-serif font-bold text-[#78350F] bg-[#FEF08A] hover:bg-[#FDE047] rounded-full transition-colors cursor-pointer shrink-0"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" />
+                <span>सूची</span>
+              </button>
 
-            <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
-              {/* Bell Chime + Mute grouped together so Speaker clearly belongs to Bell */}
-              <div className="inline-flex items-center p-1 rounded-[14px] bg-[#FAF6EE] gap-1">
+              <div className="flex items-center gap-1.5 shrink-0">
                 <button
                   type="button"
                   onClick={ringSacredBell}
-                  className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-serif font-bold rounded-[10px] bg-[#FEF08A] text-[#78350F] hover:bg-[#FDE047] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
-                  title="शुभ मन्दिर घण्टी बजाएं"
+                  aria-label="शुभ मन्दिर घण्टी बजाएं"
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-serif font-bold rounded-full bg-[#FAF6EE] text-[#78350F] transition-colors cursor-pointer"
                 >
                   <Bell className="w-3.5 h-3.5" />
-                  <span>घण्टी नाद</span>
+                  <span>घण्टी</span>
                 </button>
 
                 <button
                   type="button"
-                  onClick={toggleChimeMute}
-                  aria-label={isChimeMuted ? 'घण्टी ध्वनि चालू करें' : 'घण्टी ध्वनि म्यूट करें'}
-                  title={isChimeMuted ? 'घण्टी ध्वनि चालू करें' : 'घण्टी ध्वनि म्यूट करें'}
-                  className={`w-7 h-7 rounded-[10px] flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 ${
-                    isChimeMuted
-                      ? 'text-neutral-400 bg-white/70'
-                      : 'text-[#78350F] bg-white shadow-[0_1px_2px_rgba(24,24,27,0.04)]'
+                  onClick={toggleAutoScroll}
+                  aria-pressed={isAutoScrolling}
+                  aria-label={isAutoScrolling ? 'स्क्रॉल रोकें' : 'स्वचालित स्क्रॉल'}
+                  className={`inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-serif font-bold rounded-full transition-colors cursor-pointer ${
+                    isAutoScrolling
+                      ? 'bg-[#1C140D] text-[#FEF08A]'
+                      : 'bg-[#FAF6EE] text-neutral-800'
                   }`}
                 >
-                  {isChimeMuted ? <BellOff className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
+                  {isAutoScrolling ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 ml-0.5" />}
+                  <span>{isAutoScrolling ? 'रोकें' : 'स्क्रॉल'}</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setShowMobileOptions((prev) => !prev)}
+                  aria-expanded={showMobileOptions}
+                  aria-label="पठन व पूजा विकल्प"
+                  className={`inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-serif font-bold rounded-full transition-colors cursor-pointer ${
+                    showMobileOptions
+                      ? 'bg-[#1C140D] text-[#FEF08A]'
+                      : 'bg-[#FAF6EE] text-[#5C4B3B]'
+                  }`}
+                >
+                  <SlidersHorizontal className="w-3.5 h-3.5" />
+                  <span>विकल्प</span>
                 </button>
               </div>
-
-              <button
-                type="button"
-                onClick={() => setShowVidhiDrawer((prev) => !prev)}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-serif font-bold rounded-full transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 ${
-                  showVidhiDrawer
-                    ? 'bg-[#1C140D] text-[#FEF08A]'
-                    : 'bg-[#FAF6EE] text-[#78350F] hover:bg-[#EFE7D8]'
-                }`}
-              >
-                <Flame className="w-3.5 h-3.5" />
-                <span>पूजा-विधि</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={handleShare}
-                aria-label="शेयर लिंक कॉपी करें"
-                title="शेयर लिंक कॉपी करें"
-                className="w-8 h-8 rounded-full bg-[#FAF6EE] hover:bg-[#EFE7D8] text-stone-700 flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
-              >
-                {copiedLink ? <Check className="w-4 h-4 text-emerald-600" /> : <Share2 className="w-4 h-4" />}
-              </button>
             </div>
+
+            {showMobileOptions && (
+              <div className="mt-2.5 pt-2.5 border-t border-[#EFE7D8] space-y-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div
+                    role="group"
+                    aria-label="अक्षर आकार"
+                    className="inline-flex items-center bg-[#FAF8F4] rounded-[10px] p-0.5"
+                  >
+                    <span className="text-[11px] font-serif text-neutral-500 pl-2 pr-1">अक्षर:</span>
+                    {(['normal', 'large', 'huge'] as const).map((sz, i) => (
+                      <button
+                        key={sz}
+                        type="button"
+                        onClick={() => setFontSize(sz)}
+                        className={`px-2.5 py-1 text-xs font-serif font-bold rounded-[7px] cursor-pointer transition-colors ${
+                          fontSize === sz ? 'bg-[#FEF08A] text-[#78350F]' : 'text-neutral-600'
+                        }`}
+                      >
+                        {i === 0 ? 'अ' : i === 1 ? 'आ' : 'बड़ा'}
+                      </button>
+                    ))}
+                  </div>
+
+                  <div
+                    role="group"
+                    aria-label="स्क्रॉल गति"
+                    className="inline-flex items-center gap-0.5 bg-[#FAF8F4] rounded-[10px] p-0.5"
+                  >
+                    <span className="text-[11px] font-serif text-neutral-500 pl-2 pr-1">गति:</span>
+                    {([
+                      { spd: 1, label: 'मंद' },
+                      { spd: 2, label: 'मध्य' },
+                      { spd: 3, label: 'तीव्र' },
+                    ] as const).map(({ spd, label }) => (
+                      <button
+                        key={spd}
+                        type="button"
+                        onClick={() => setScrollSpeed(spd)}
+                        className={`px-2 py-1 text-[11px] font-serif font-bold rounded-[7px] cursor-pointer transition-colors ${
+                          scrollSpeed === spd ? 'bg-[#FEF08A] text-[#78350F]' : 'text-neutral-600'
+                        }`}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowVidhiDrawer((prev) => !prev);
+                      setShowMobileOptions(false);
+                    }}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-serif font-bold rounded-full cursor-pointer transition-colors ${
+                      showVidhiDrawer ? 'bg-[#1C140D] text-[#FEF08A]' : 'bg-[#FAF6EE] text-[#78350F]'
+                    }`}
+                  >
+                    <Flame className="w-3.5 h-3.5" />
+                    <span>पूजा-विधि</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={toggleChimeMute}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-serif font-bold rounded-full bg-[#FAF6EE] text-[#78350F] cursor-pointer"
+                  >
+                    {isChimeMuted ? <BellOff className="w-3.5 h-3.5 text-neutral-400" /> : <Volume2 className="w-3.5 h-3.5" />}
+                    <span>{isChimeMuted ? 'घण्टी म्यूट' : 'घण्टी ध्वनि चालू'}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={handleShare}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-serif font-bold rounded-full bg-[#FAF6EE] text-stone-700 cursor-pointer ml-auto"
+                  >
+                    {copiedLink ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Share2 className="w-3.5 h-3.5" />}
+                    <span>{copiedLink ? 'कॉपी हुआ' : 'शेयर'}</span>
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
 
-          {/* Row 2: Unified Reading Comfort Strip (Auto-Scroll + Readable Speed + Font Scale) */}
-          <div className="rounded-[14px] bg-[#FAF8F4] p-1.5 flex flex-wrap items-center justify-between gap-2">
-            <div className="flex flex-wrap items-center gap-1.5">
+          {/* Desktop / Tablet Full Workspace Header (md+) */}
+          <div className="hidden md:block space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <button
                 type="button"
-                onClick={toggleAutoScroll}
-                aria-pressed={isAutoScrolling}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-serif font-bold rounded-[10px] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 ${
-                  isAutoScrolling
-                    ? 'bg-[#1C140D] text-[#FEF08A]'
-                    : 'bg-white text-neutral-800 hover:bg-[#F5EFE3] shadow-[0_1px_2px_rgba(24,24,27,0.03)]'
-                }`}
-                title="आरती थाल पकड़े-पकड़े पृष्ठ अपने-आप नीचे स्क्रॉल करें"
+                onClick={handleBackToDirectory}
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-serif font-bold text-[#78350F] bg-[#FEF08A] hover:bg-[#FDE047] rounded-full transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
               >
-                {isAutoScrolling ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 ml-0.5" />}
-                <span>{isAutoScrolling ? 'स्क्रॉल रोकें' : 'स्वचालित स्क्रॉल'}</span>
+                <ArrowLeft className="w-3.5 h-3.5" />
+                <span>उपासना सूची</span>
               </button>
 
-              {isAutoScrolling && (
-                <div
-                  role="group"
-                  aria-label="स्क्रॉल गति"
-                  className="inline-flex items-center gap-0.5 bg-white rounded-[10px] p-0.5 shadow-[0_1px_2px_rgba(24,24,27,0.03)]"
-                >
-                  <span className="text-[10.5px] font-serif text-neutral-500 pl-2 pr-1">गति:</span>
-                  {([
-                    { spd: 1, label: 'मंद' },
-                    { spd: 2, label: 'मध्य' },
-                    { spd: 3, label: 'तीव्र' },
-                  ] as const).map(({ spd, label }) => (
-                    <button
-                      key={spd}
-                      type="button"
-                      onClick={() => setScrollSpeed(spd)}
-                      className={`px-2.5 py-1 text-[11px] font-serif font-bold rounded-[7px] cursor-pointer transition-colors ${
-                        scrollSpeed === spd
-                          ? 'bg-[#FEF08A] text-[#78350F]'
-                          : 'text-neutral-600 hover:text-neutral-900'
-                      }`}
-                    >
-                      {label}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
+              <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+                <div className="inline-flex items-center p-1 rounded-[14px] bg-[#FAF6EE] gap-1">
+                  <button
+                    type="button"
+                    onClick={ringSacredBell}
+                    className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-serif font-bold rounded-[10px] bg-[#FEF08A] text-[#78350F] hover:bg-[#FDE047] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+                    title="शुभ मन्दिर घण्टी बजाएं"
+                  >
+                    <Bell className="w-3.5 h-3.5" />
+                    <span>घण्टी नाद</span>
+                  </button>
 
-            <div
-              role="group"
-              aria-label="अक्षर आकार"
-              className="inline-flex items-center bg-white rounded-[10px] p-0.5 shadow-[0_1px_2px_rgba(24,24,27,0.03)]"
-            >
-              <span className="text-[10.5px] font-serif text-neutral-500 pl-2 pr-1">अक्षर:</span>
-              {(['normal', 'large', 'huge'] as const).map((sz, i) => (
+                  <button
+                    type="button"
+                    onClick={toggleChimeMute}
+                    aria-label={isChimeMuted ? 'घण्टी ध्वनि चालू करें' : 'घण्टी ध्वनि म्यूट करें'}
+                    title={isChimeMuted ? 'घण्टी ध्वनि चालू करें' : 'घण्टी ध्वनि म्यूट करें'}
+                    className={`w-7 h-7 rounded-[10px] flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 ${
+                      isChimeMuted
+                        ? 'text-neutral-400 bg-white/70'
+                        : 'text-[#78350F] bg-white shadow-[0_1px_2px_rgba(24,24,27,0.04)]'
+                    }`}
+                  >
+                    {isChimeMuted ? <BellOff className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
+                  </button>
+                </div>
+
                 <button
-                  key={sz}
                   type="button"
-                  onClick={() => setFontSize(sz)}
-                  className={`px-2.5 py-1 text-xs font-serif font-bold rounded-[7px] cursor-pointer transition-colors ${
-                    fontSize === sz ? 'bg-[#FEF08A] text-[#78350F]' : 'text-neutral-600 hover:text-neutral-900'
+                  onClick={() => setShowVidhiDrawer((prev) => !prev)}
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-serif font-bold rounded-full transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 ${
+                    showVidhiDrawer
+                      ? 'bg-[#1C140D] text-[#FEF08A]'
+                      : 'bg-[#FAF6EE] text-[#78350F] hover:bg-[#EFE7D8]'
                   }`}
                 >
-                  {i === 0 ? 'अ' : i === 1 ? 'आ' : 'बड़ा'}
+                  <Flame className="w-3.5 h-3.5" />
+                  <span>पूजा-विधि</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleShare}
+                  aria-label="शेयर लिंक कॉपी करें"
+                  title="शेयर लिंक कॉपी करें"
+                  className="w-8 h-8 rounded-full bg-[#FAF6EE] hover:bg-[#EFE7D8] text-stone-700 flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+                >
+                  {copiedLink ? <Check className="w-4 h-4 text-emerald-600" /> : <Share2 className="w-4 h-4" />}
+                </button>
+              </div>
+            </div>
+
+            <div className="rounded-[14px] bg-[#FAF8F4] p-1.5 flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={toggleAutoScroll}
+                  aria-pressed={isAutoScrolling}
+                  aria-label={isAutoScrolling ? 'स्क्रॉल रोकें' : 'स्वचालित स्क्रॉल'}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-serif font-bold rounded-[10px] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 ${
+                    isAutoScrolling
+                      ? 'bg-[#1C140D] text-[#FEF08A]'
+                      : 'bg-white text-neutral-800 hover:bg-[#F5EFE3] shadow-[0_1px_2px_rgba(24,24,27,0.03)]'
+                  }`}
+                  title="आरती थाल पकड़े-पकड़े पृष्ठ अपने-आप नीचे स्क्रॉल करें"
+                >
+                  {isAutoScrolling ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 ml-0.5" />}
+                  <span>{isAutoScrolling ? 'स्क्रॉल रोकें' : 'स्वचालित स्क्रॉल'}</span>
+                </button>
+
+                {isAutoScrolling && (
+                  <div
+                    role="group"
+                    aria-label="स्क्रॉल गति"
+                    className="inline-flex items-center gap-0.5 bg-white rounded-[10px] p-0.5 shadow-[0_1px_2px_rgba(24,24,27,0.03)]"
+                  >
+                    <span className="text-[10.5px] font-serif text-neutral-500 pl-2 pr-1">गति:</span>
+                    {([
+                      { spd: 1, label: 'मंद' },
+                      { spd: 2, label: 'मध्य' },
+                      { spd: 3, label: 'तीव्र' },
+                    ] as const).map(({ spd, label }) => (
+                      <button
+                        key={spd}
+                        type="button"
+                        onClick={() => setScrollSpeed(spd)}
+                        className={`px-2.5 py-1 text-[11px] font-serif font-bold rounded-[7px] cursor-pointer transition-colors ${
+                          scrollSpeed === spd
+                            ? 'bg-[#FEF08A] text-[#78350F]'
+                            : 'text-neutral-600 hover:text-neutral-900'
+                        }`}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <div
+                role="group"
+                aria-label="अक्षर आकार"
+                className="inline-flex items-center bg-white rounded-[10px] p-0.5 shadow-[0_1px_2px_rgba(24,24,27,0.03)]"
+              >
+                <span className="text-[10.5px] font-serif text-neutral-500 pl-2 pr-1">अक्षर:</span>
+                {(['normal', 'large', 'huge'] as const).map((sz, i) => (
+                  <button
+                    key={sz}
+                    type="button"
+                    onClick={() => setFontSize(sz)}
+                    className={`px-2.5 py-1 text-xs font-serif font-bold rounded-[7px] cursor-pointer transition-colors ${
+                      fontSize === sz ? 'bg-[#FEF08A] text-[#78350F]' : 'text-neutral-600 hover:text-neutral-900'
+                    }`}
+                  >
+                    {i === 0 ? 'अ' : i === 1 ? 'आ' : 'बड़ा'}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Mobile Floating Auto-Scroll Pause Pill (visible ONLY while auto-scroll runs on < md) */}
+        {isAutoScrolling && (
+          <div className="fixed bottom-[86px] left-1/2 -translate-x-1/2 z-50 md:hidden max-w-[calc(100vw-24px)] rounded-full bg-[#1C140D] text-[#FEF08A] p-1 shadow-[0_8px_24px_rgba(24,24,27,0.25)] flex items-center gap-1 whitespace-nowrap">
+            <button
+              type="button"
+              onClick={toggleAutoScroll}
+              aria-label="स्क्रॉल रोकें"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-serif font-bold whitespace-nowrap cursor-pointer"
+            >
+              <Pause className="w-3.5 h-3.5 shrink-0" />
+              <span>रोकें</span>
+            </button>
+            <div className="inline-flex items-center gap-0.5 bg-white/10 rounded-full p-0.5 shrink-0">
+              {([
+                { spd: 1, label: 'मंद' },
+                { spd: 2, label: 'मध्य' },
+                { spd: 3, label: 'तीव्र' },
+              ] as const).map(({ spd, label }) => (
+                <button
+                  key={spd}
+                  type="button"
+                  onClick={() => setScrollSpeed(spd)}
+                  className={`px-2 py-1 text-[11px] font-serif font-bold rounded-full whitespace-nowrap cursor-pointer transition-colors ${
+                    scrollSpeed === spd ? 'bg-[#FEF08A] text-[#1C140D]' : 'text-[#FEF08A]/80'
+                  }`}
+                >
+                  {label}
                 </button>
               ))}
             </div>
           </div>
-        </div>
+        )}
 
         {/* Puja Vidhi Drawer */}
         {showVidhiDrawer && (
