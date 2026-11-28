@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, useCallback, useMemo } from 'react';
+import React, { useState, useRef, useEffect, useLayoutEffect, useCallback, useMemo } from 'react';
 import {
   Search,
   Sun,
@@ -182,6 +182,14 @@ export const AgentHub: React.FC<AgentHubProps> = ({
   });
 
   const listRef = useRef<HTMLDivElement | null>(null);
+  const listItemRefs = useRef<Map<string, HTMLButtonElement | null>>(new Map());
+  const [railSlider, setRailSlider] = useState<{
+    left: number;
+    top: number;
+    width: number;
+    height: number;
+    ready: boolean;
+  }>({ left: 0, top: 0, width: 0, height: 0, ready: false });
   const threadRef = useRef<HTMLDivElement | null>(null);
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
   const closeSheetBtnRef = useRef<HTMLButtonElement | null>(null);
@@ -280,6 +288,42 @@ export const AgentHub: React.FC<AgentHubProps> = ({
       abortControllersRef.current.delete(agentId);
     }
   }, []);
+
+  const syncRailSlider = useCallback(() => {
+    const el = listItemRefs.current.get(selectedId);
+    if (!el || el.offsetWidth <= 0 || el.offsetHeight <= 0) {
+      setRailSlider((prev) => (prev.ready ? { ...prev, ready: false } : prev));
+      return;
+    }
+    const next = {
+      left: el.offsetLeft,
+      top: el.offsetTop,
+      width: el.offsetWidth,
+      height: el.offsetHeight,
+      ready: true,
+    };
+    setRailSlider((prev) =>
+      prev.ready &&
+      prev.left === next.left &&
+      prev.top === next.top &&
+      prev.width === next.width &&
+      prev.height === next.height
+        ? prev
+        : next
+    );
+  }, [selectedId]);
+
+  useLayoutEffect(() => {
+    syncRailSlider();
+  }, [syncRailSlider, searchQuery]);
+
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list || typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(() => syncRailSlider());
+    ro.observe(list);
+    return () => ro.disconnect();
+  }, [syncRailSlider]);
 
   const selectAgent = useCallback(
     (nextId: string) => {
@@ -532,6 +576,18 @@ export const AgentHub: React.FC<AgentHubProps> = ({
           aria-label="Sahayak Roster"
           onKeyDown={handleListKeyDown}
         >
+          {railSlider.ready && (
+            <span
+              data-testid="ag-list-slider"
+              aria-hidden="true"
+              className="ag-list-slider"
+              style={{
+                width: `${railSlider.width}px`,
+                height: `${railSlider.height}px`,
+                transform: `translate3d(${railSlider.left}px, ${railSlider.top}px, 0)`,
+              }}
+            />
+          )}
           {filteredAgents.length === 0 ? (
             <p className="ag-none">No sahayak match &ldquo;{searchQuery}&rdquo;.</p>
           ) : (
@@ -541,6 +597,9 @@ export const AgentHub: React.FC<AgentHubProps> = ({
               return (
                 <button
                   key={agent.id}
+                  ref={(el) => {
+                    listItemRefs.current.set(agent.id, el);
+                  }}
                   type="button"
                   role="option"
                   aria-selected={isSelected}
