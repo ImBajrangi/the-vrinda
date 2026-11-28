@@ -85,12 +85,18 @@ function recoverMissingPadSlug(rawId: string): string | null {
     if (prefMatch) return prefMatch;
   }
 
-  const sk = normPadKey(noHash);
+  const hasNonAscii = /[^\x00-\x7F]/.test(noHash);
+  const asciiSource = hasNonAscii ? toAsciiSlug(noHash) : noHash;
+  const sk = normPadKey(asciiSource);
   if (sk.length >= 20) {
     const skPrefix = sk.slice(0, Math.min(28, sk.length));
+    const skTail = hasNonAscii && sk.length >= 22 ? sk.slice(Math.min(8, Math.floor(sk.length * 0.3))) : '';
     for (const k of keys) {
       const kSk = normPadKey(k);
       if (kSk === sk || (kSk.length >= 20 && (kSk.startsWith(skPrefix) || sk.startsWith(kSk)))) {
+        return k;
+      }
+      if (skTail.length >= 16 && kSk.length >= 20 && kSk[0] === sk[0] && kSk.includes(skTail)) {
         return k;
       }
     }
