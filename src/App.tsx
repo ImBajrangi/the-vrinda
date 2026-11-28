@@ -19,6 +19,12 @@ import { SacredDatabase, CanonicalSaint, CanonicalGrantha, mapPadToEpicChapter }
 import { normalizeEpicChapterSlug } from './utils/epicSlugs';
 import { resetScrollToTop } from './utils/scrollTop';
 import { safeDecodeDeep } from './utils/saintSlug';
+import {
+  buildHitChaurasiQueue,
+  getHitChaurasiPadNumber,
+  loadStoredLastAudioPadId,
+  resolvePadAudioSrc,
+} from './utils/chaurasiAudio';
 import { seo } from './services/seoService';
 import { useScrollDirection } from './hooks/useScrollDirection';
 import {
@@ -751,6 +757,46 @@ export function App({
 
   const featuredPad = SacredDatabase.getAllPadas()[0];
 
+  const [isQueueLoading, setIsQueueLoading] = useState(false);
+  const [bookmarkedPadIds, setBookmarkedPadIds] = useState<Set<string>>(() => new Set());
+
+  const hitChaurasiQueue = useMemo(
+    () => buildHitChaurasiQueue(SacredDatabase.getAllPadas()),
+    [dbVersion]
+  );
+
+  const ensureHitChaurasiQueueLoaded = useCallback(async (): Promise<SacredPad[]> => {
+    const existing = buildHitChaurasiQueue(SacredDatabase.getAllPadas());
+    if (existing.length >= 84) return existing;
+    setIsQueueLoading(true);
+    try {
+      await SacredDatabase.fetchGranthaPadas('hit-chaurasi');
+      return buildHitChaurasiQueue(SacredDatabase.getAllPadas());
+    } catch {
+      return existing;
+    } finally {
+      setIsQueueLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    SacredDatabase.getBookmarkedPadIds()
+      .then((ids) => {
+        if (active && Array.isArray(ids)) setBookmarkedPadIds(new Set(ids));
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (showPlayer && hitChaurasiQueue.length < 84) {
+      ensureHitChaurasiQueueLoaded().catch(() => {});
+    }
+  }, [showPlayer, hitChaurasiQueue.length, ensureHitChaurasiQueueLoaded]);
+
   // Feed Category Tabs Elastic Indicator
   const feedTabRefs = useRef<{ [key: string]: HTMLButtonElement | null }>({});
   const [feedPillStyle, setFeedPillStyle] = useState<{ left: number; width: number; ready: boolean }>({
@@ -1176,19 +1222,126 @@ export function App({
     });
   };
 
+  const resolveDefaultPlayablePad = useCallback(
+    (queueOverride?: SacredPad[]): SacredPad | null => {
+      if (resolvePadAudioSrc(currentPad)) return currentPad;
+      const queue = queueOverride && queueOverride.length > 0 ? queueOverride : hitChaurasiQueue;
+      if (queue.length === 0) return SacredDatabase.getFallbackPad();
+      const storedId = loadStoredLastAudioPadId();
+      if (storedId) {
+        const matched = queue.find((p) => p.id === storedId);
+        if (matched) return matched;
+      }
+      return queue[0];
+    },
+    [currentPad, hitChaurasiQueue]
+  );
+
   const handleTogglePlay = () => {
     if (!showPlayer) {
       setShowPlayer(true);
     }
-    setIsPlayingAudio(prev => !prev);
+    if (!isPlayingAudio) {
+      const targetPad = resolveDefaultPlayablePad();
+      if (targetPad && targetPad.id !== currentPad?.id) {
+        setCurrentPad(targetPad);
+      }
+      if (hitChaurasiQueue.length < 84) {
+        ensureHitChaurasiQueueLoaded().then((loaded) => {
+          if (!resolvePadAudioSrc(currentPad) && loaded.length > 0) {
+            setCurrentPad(resolveDefaultPlayablePad(loaded));
+          }
+        }).catch(() => {});
+      }
+    }
+    setIsPlayingAudio((prev) => !prev);
   };
 
   const handleFabClick = () => {
-    setShowPlayer(prev => !prev);
-    if (!isPlayingAudio && !showPlayer) {
-      setIsPlayingAudio(true);
+    const nextOpen = !showPlayer;
+    setShowPlayer(nextOpen);
+    if (nextOpen) {
+      const targetPad = resolveDefaultPlayablePad();
+      if (targetPad && targetPad.id !== currentPad?.id) {
+        setCurrentPad(targetPad);
+      }
+      if (hitChaurasiQueue.length < 84) {
+        ensureHitChaurasiQueueLoaded().then((loaded) => {
+          if (!resolvePadAudioSrc(currentPad) && loaded.length > 0) {
+            setCurrentPad(resolveDefaultPlayablePad(loaded));
+          }
+        }).catch(() => {});
+      }
+      if (!isPlayingAudio) {
+        setIsPlayingAudio(true);
+      }
     }
   };
+
+  const handleStepAudioTrack = useCallback(
+    (delta: 1 | -1) => {
+      const queue = hitChaurasiQueue;
+      if (queue.length === 0) {
+        ensureHitChaurasiQueueLoaded().then((loaded) => {
+          if (loaded.length > 0) {
+            setCurrentPad(loaded[delta === 1 ? 0 : loaded.length - 1]);
+            setIsPlayingAudio(true);
+          }
+        }).catch(() => {});
+        return;
+      }
+      const activeNum = getHitChaurasiPadNumber(currentPad);
+      let idx = queue.findIndex((p) => p.id === currentPad?.id);
+      if (idx === -1 && activeNum !== null) {
+        idx = queue.findIndex((p) => getHitChaurasiPadNumber(p) === activeNum);
+      }
+      const nextIdx =
+        idx === -1
+          ? delta === 1
+            ? 0
+            : queue.length - 1
+          : (idx + delta + queue.length) % queue.length;
+      setCurrentPad(queue[nextIdx]);
+      setIsPlayingAudio(true);
+    },
+    [hitChaurasiQueue, currentPad, ensureHitChaurasiQueueLoaded]
+  );
+
+  const handleSelectAudioPad = useCallback((pad: SacredPad) => {
+    setCurrentPad(pad);
+    setShowPlayer(true);
+    setIsPlayingAudio(true);
+  }, []);
+
+  const handleToggleAudioBookmark = useCallback(async (pad: SacredPad) => {
+    try {
+      const nextState = await SacredDatabase.toggleBookmarkPad(pad.id);
+      setBookmarkedPadIds((prev) => {
+        const copy = new Set(prev);
+        if (nextState) copy.add(pad.id);
+        else copy.delete(pad.id);
+        return copy;
+      });
+    } catch {}
+  }, []);
+
+  const handleOpenLyricsFromPlayer = useCallback(
+    (pad?: SacredPad) => {
+      const target = pad || currentPad;
+      if (target) {
+        setCurrentPad(target);
+        if (target.collectionId && !SacredDatabase.isEpicGrantha(target.collectionId)) {
+          setSelectedPadavaliGranthaId(target.collectionId);
+        } else {
+          setSelectedPadavaliGranthaId('hit-chaurasi');
+        }
+        setSelectedAuthor(null);
+        setEntityLanding(undefined);
+      }
+      handleTabSwitch('padavali');
+    },
+    [currentPad]
+  );
 
   const incrementJapa = () => {
     const updated: SadhanaState = {
@@ -2510,18 +2663,27 @@ export function App({
           <Suspense fallback={null}>
             <LazyFloatingAudioPlayer
               currentPad={currentPad}
+              queue={hitChaurasiQueue}
+              queueLoading={isQueueLoading}
               isPlaying={isPlayingAudio}
+              isNavVisible={showChrome}
+              isBookmarked={Boolean(currentPad && bookmarkedPadIds.has(currentPad.id))}
+              bookmarkedIds={bookmarkedPadIds}
               onTogglePlay={handleTogglePlay}
               onClose={() => setShowPlayer(false)}
-              onOpenLyrics={() => handleTabSwitch('padavali')}
+              onNext={() => handleStepAudioTrack(1)}
+              onPrev={() => handleStepAudioTrack(-1)}
+              onSelectPad={handleSelectAudioPad}
+              onToggleBookmark={handleToggleAudioBookmark}
+              onOpenLyrics={handleOpenLyricsFromPlayer}
             />
           </Suspense>
         )}
 
         {/* Mobile Floating Bottom Ambient Scrim: Whisper-light parchment fade (Zero GPU blur overhead) */}
         <div
-          className={`md:hidden fixed bottom-0 left-0 right-0 ${showPlayer ? 'h-20' : 'h-14'} bg-gradient-to-t ${getScrimGradient()} pointer-events-none z-30 transition-all duration-300 ${
-            showChrome ? 'opacity-100' : 'opacity-0'
+          className={`md:hidden fixed bottom-0 left-0 right-0 ${showPlayer ? 'h-24' : 'h-14'} bg-gradient-to-t ${getScrimGradient()} pointer-events-none z-30 transition-all duration-300 ${
+            showChrome || showPlayer ? 'opacity-100' : 'opacity-0'
           }`}
           aria-hidden="true"
         />

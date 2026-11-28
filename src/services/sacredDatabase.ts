@@ -467,11 +467,21 @@ export const SacredDatabase = {
 
     normalized.forEach((pad) => {
       const slugLookup = pad.slug ? padasBySlug.get(pad.slug.toLowerCase()) : undefined;
-      const existing = padasById.get(pad.id) || (!BASE_EPIC_IDS.has(pad.collectionId) ? slugLookup : undefined);
+      const candidate = padasById.get(pad.id) || (!BASE_EPIC_IDS.has(pad.collectionId) ? slugLookup : undefined);
+      const isDifferentChapterCollision = Boolean(
+        candidate &&
+        candidate.chapterId &&
+        pad.chapterId &&
+        candidate.chapterId !== pad.chapterId &&
+        !candidate.isStub &&
+        !pad.isStub
+      );
+      const existing = isDifferentChapterCollision ? undefined : candidate;
 
       if (!existing) {
         allPadas.push(pad);
-        padasById.set(pad.id, pad);
+        const scopedKey = isDifferentChapterCollision ? `${pad.id}__${pad.chapterId}` : pad.id;
+        padasById.set(scopedKey, pad);
       } else {
         const previousId = existing.id;
         const existingHasFullVerses = Boolean(existing.verses && existing.verses.length > 0 && !existing.isStub);
@@ -488,8 +498,8 @@ export const SacredDatabase = {
         padasById.set(existing.id, existing);
       }
 
-      const canonicalRef = padasById.get(pad.id) || pad;
-      if (canonicalRef.slug) {
+      const canonicalRef = (!isDifferentChapterCollision ? padasById.get(pad.id) : undefined) || pad;
+      if (canonicalRef.slug && !isDifferentChapterCollision) {
         padasBySlug.set(canonicalRef.slug, canonicalRef);
         padasBySlug.set(canonicalRef.slug.toLowerCase(), canonicalRef);
       }

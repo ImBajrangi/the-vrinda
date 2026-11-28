@@ -35,6 +35,7 @@ import { SacredDatabase } from '../../services/sacredDatabase';
 import { extractPurePadaTitle } from '../../utils/padaTitle';
 import { safeDecodeDeep, compactSaintKey } from '../../utils/saintSlug';
 import { useSidebarState } from '../../hooks/useSidebarState';
+import { useSlidingIndicator } from '../../hooks/useSlidingIndicator';
 import { SacredPad, AuthorHierarchyInfo } from '../../types/devotional';
 import { InlinePurportCard } from './InlinePurportCard';
 import { DevotionalVersePresenter } from './DevotionalVersePresenter';
@@ -572,6 +573,18 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
     SacredDatabase.getFallbackPad();
 
   const [selectedPad, setSelectedPad] = useState<SacredPad>(initialPad);
+  const activeMobileVerseKey = activeScrollerVerseId || selectedPad.id;
+  const {
+    containerRef: mobileVerseTrackRef,
+    setItemRef: setMobileVerseRef,
+    pillStyle: mobileVersePillStyle,
+  } = useSlidingIndicator<string>(activeMobileVerseKey, [
+    streamLimit,
+    searchQuery,
+    selectedAuthor,
+    selectedChapter,
+    selectedGrantha,
+  ]);
 
   const lastExplicitGranthaIdRef = useRef<string | undefined>(undefined);
   const initialAppliedRef = useRef(false);
@@ -3066,9 +3079,9 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
             <div className="space-y-5 sm:space-y-6">
               {/* Mobile Story Context & Interactive Study Bar (< md) */}
               <div className="md:hidden space-y-2.5">
-                <div className="rounded-[20px] bg-[#FAF8F4] p-3 flex items-center justify-between gap-3">
+                <div className="rounded-[24px] bg-[#FAF8F4] p-3 flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-11 h-11 rounded-[10px] overflow-hidden bg-[#EFE7D8] shrink-0">
+                    <div className="w-11 h-11 rounded-full overflow-hidden bg-[#EFE7D8] shrink-0">
                       <img
                         src={getSaintPortrait({ name: authorName })}
                         alt={authorName}
@@ -3098,47 +3111,69 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                   </button>
                 </div>
 
-                {/* Mobile Word-Study, Guided Flow & Quick Verse Scrubber */}
-                <div className="flex items-center gap-1.5 rounded-[16px] bg-white p-1.5 shadow-[0_2px_10px_rgba(24,24,27,0.03)]">
+                {/* Mobile Icon-Only Word-Study, Guided Flow & Cylindrical Quick Verse Scrubber */}
+                <div className="flex items-center gap-1.5 rounded-full bg-white p-1.5 shadow-[0_2px_10px_rgba(24,24,27,0.03)] border border-neutral-900/[0.04]">
                   <button
                     type="button"
                     onClick={handleToggleWordStudy}
-                    className={`h-7 px-2.5 rounded-full text-[11px] font-serif font-bold inline-flex items-center gap-1 shrink-0 transition-colors cursor-pointer ${
+                    aria-label="ब्रज शब्दार्थ"
+                    title="ब्रज शब्दार्थ"
+                    className={`h-8 rounded-full text-[11px] font-serif font-bold inline-flex items-center justify-center gap-1.5 shrink-0 transition-[width,background-color,color,padding] duration-200 cursor-pointer active:scale-95 ${
                       isWordStudyOpen
-                        ? 'bg-[#1C140D] text-[#FEF08A]'
-                        : 'bg-[#FAF8F4] text-[#78350F]'
+                        ? 'min-w-[46px] px-3 bg-[#1C140D] text-[#FEF08A]'
+                        : 'min-w-[40px] px-2.5 sm:px-3 bg-[#FAF8F4] text-[#78350F]'
                     }`}
                   >
-                    <BookOpen className="w-3 h-3" />
-                    <span>शब्दार्थ</span>
+                    <BookOpen className="w-3.5 h-3.5 shrink-0" />
+                    <span className="hidden sm:inline">शब्दार्थ</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => setIsAutoScrolling(!isAutoScrolling)}
-                    className={`h-7 px-2.5 rounded-full text-[11px] font-serif font-bold inline-flex items-center gap-1 shrink-0 transition-colors cursor-pointer ${
+                    aria-label={isAutoScrolling ? 'स्वाध्याय रोकें' : 'स्वाध्याय प्रवाह शुरू करें'}
+                    title={isAutoScrolling ? 'स्वाध्याय प्रवाह रोकें' : 'स्वाध्याय प्रवाह (स्वचालित पाठ)'}
+                    className={`h-8 rounded-full text-[11px] font-serif font-bold inline-flex items-center justify-center gap-1.5 shrink-0 transition-[width,background-color,color,padding] duration-200 cursor-pointer active:scale-95 ${
                       isAutoScrolling
-                        ? 'bg-amber-600 text-white'
-                        : 'bg-[#FEF08A] text-[#78350F]'
+                        ? 'min-w-[46px] px-3 bg-amber-600 text-white'
+                        : 'min-w-[40px] px-2.5 sm:px-3 bg-[#FEF08A] text-[#78350F]'
                     }`}
                   >
-                    {isAutoScrolling ? <Pause className="w-3 h-3 fill-current" /> : <Play className="w-3 h-3 fill-current" />}
-                    <span>{isAutoScrolling ? 'विराम' : 'स्वाध्याय'}</span>
+                    {isAutoScrolling ? <Pause className="w-3.5 h-3.5 fill-current shrink-0" /> : <Play className="w-3.5 h-3.5 fill-current shrink-0" />}
+                    <span className="hidden sm:inline">{isAutoScrolling ? 'विराम' : 'स्वाध्याय'}</span>
                   </button>
-                  <div className="flex items-center gap-1 overflow-x-auto no-scrollbar flex-1 min-w-0 pl-0.5">
+                  <div
+                    ref={mobileVerseTrackRef}
+                    className="relative flex items-center gap-1 overflow-x-auto no-scrollbar flex-1 min-w-0 pl-0.5"
+                  >
+                    {mobileVersePillStyle.ready && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute top-0 bottom-0 left-0 z-[5] rounded-full bg-[#FEF08A] pointer-events-none transition-[transform,width] duration-[280ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+                        style={{
+                          width: `${mobileVersePillStyle.width}px`,
+                          transform: `translate3d(${mobileVersePillStyle.left}px, 0, 0)`,
+                        }}
+                      />
+                    )}
                     {filteredPads.slice(0, streamLimit).map((pad, idx) => {
                       const isActive = (activeScrollerVerseId || selectedPad.id) === pad.id;
                       return (
                         <button
                           key={pad.id}
+                          ref={setMobileVerseRef(pad.id)}
                           type="button"
                           onClick={() => handleSelectPad(pad)}
-                          className={`min-w-7 h-7 px-2 rounded-full text-[11px] font-mono font-bold flex items-center justify-center shrink-0 cursor-pointer transition-colors ${
+                          className={`relative h-8 rounded-full text-[11px] font-mono font-bold flex items-center justify-center shrink-0 cursor-pointer transition-[min-width,padding,color] duration-[260ms] ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-95 ${
                             isActive
-                              ? 'bg-[#FEF08A] text-[#78350F]'
-                              : 'bg-[#FAF8F4] text-neutral-600'
+                              ? 'min-w-[44px] px-3 text-[#78350F]'
+                              : 'w-8 text-neutral-600'
                           }`}
                         >
-                          {idx + 1}
+                          <span
+                            aria-hidden="true"
+                            className="absolute inset-0 z-0 rounded-full bg-[#FAF8F4] pointer-events-none"
+                          />
+                          <span className="relative z-10">{idx + 1}</span>
                         </button>
                       );
                     })}

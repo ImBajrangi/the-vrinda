@@ -2210,8 +2210,8 @@
     "semantic_hash": ""
   },
   "src/App.tsx": {
-    "mtime": 1795878878.797745,
-    "ast_hash": "1b2683e85faed5bfcccb27815186eb65",
+    "mtime": 1795882266.2699504,
+    "ast_hash": "058b89ee322dcae7005511fad2ffd677",
     "semantic_hash": ""
   },
   "src/components/common/ArtworkGraphicSlot.tsx": {
@@ -2230,13 +2230,13 @@
     "semantic_hash": ""
   },
   "src/components/common/DynamicNotchNavbar.tsx": {
-    "mtime": 1795877513.7313063,
-    "ast_hash": "aa6346886bacec80fc035f3e02a80f9a",
+    "mtime": 1795880976.3439534,
+    "ast_hash": "25906c5e77854d907e185a18c6fb4131",
     "semantic_hash": ""
   },
   "src/components/common/FloatingNavbar.tsx": {
-    "mtime": 1795795918.1912942,
-    "ast_hash": "fada5ccb0929e6ea3f159507601f5069",
+    "mtime": 1795882951.727116,
+    "ast_hash": "c78214221f8ff79db8dbc21b58ad6cc5",
     "semantic_hash": ""
   },
   "src/components/common/GlassIconButton.tsx": {
@@ -2295,8 +2295,8 @@
     "semantic_hash": ""
   },
   "src/components/player/FloatingAudioPlayer.tsx": {
-    "mtime": 1795860784.2276893,
-    "ast_hash": "b49bb61bfe97d9ac91d85f1fcacb1fc7",
+    "mtime": 1795882953.5454412,
+    "ast_hash": "02439f483e9275368b538ec66b9d6594",
     "semantic_hash": ""
   },
   "src/components/reader/DevotionalVersePresenter.tsx": {
@@ -2315,13 +2315,13 @@
     "semantic_hash": ""
   },
   "src/components/reader/MobileReaderHeader.tsx": {
-    "mtime": 1795861535.5893345,
-    "ast_hash": "499d1016e63f4e2ea86d590224b85433",
+    "mtime": 1795880059.3707674,
+    "ast_hash": "21358a0bd60a690deac7deaab2696f6a",
     "semantic_hash": ""
   },
   "src/components/reader/MobileScriptureDrawer.tsx": {
-    "mtime": 1795708469.9844093,
-    "ast_hash": "639ad8da0ebacff8c6bf3728f536fe95",
+    "mtime": 1795882774.723347,
+    "ast_hash": "d3728e2e98e042293e1e33a6450085d4",
     "semantic_hash": ""
   },
   "src/components/reader/PadavaliReader.tsx": {
@@ -2470,8 +2470,8 @@
     "semantic_hash": ""
   },
   "src/hooks/useScrollDirection.ts": {
-    "mtime": 1794400121.109386,
-    "ast_hash": "9ea89c2bcd79448689a3d4842d1c14eb",
+    "mtime": 1795880625.809804,
+    "ast_hash": "367349dbbd311b8ca9c40578aae24b83",
     "semantic_hash": ""
   },
   "src/main.tsx": {
@@ -2515,8 +2515,8 @@
     "semantic_hash": ""
   },
   "src/services/sacredDatabase.ts": {
-    "mtime": 1795878850.8526103,
-    "ast_hash": "b7e275ed33d1b1662c08f8b7c23ddede",
+    "mtime": 1795881953.5360532,
+    "ast_hash": "0a1c31fe974d0cbe155dcfeab78fc586",
     "semantic_hash": ""
   },
   "src/services/seoService.ts": {
@@ -7300,8 +7300,8 @@
     "semantic_hash": ""
   },
   "src/components/common/BotAvatarRoster.tsx": {
-    "mtime": 1795876975.3884854,
-    "ast_hash": "6d60eb7426b6d8c8bad75e80ddeb9b51",
+    "mtime": 1795882772.1349976,
+    "ast_hash": "4a85efec55945d12c68eebe7fbfc7902",
     "semantic_hash": ""
   },
   "src/components/common/LiquidBotSpeedDial.tsx": {
@@ -7387,6 +7387,21 @@
   "src/utils/saintSlug.ts": {
     "mtime": 1795878847.9957027,
     "ast_hash": "23a996e11c209a9d487ebf81697712d7",
+    "semantic_hash": ""
+  },
+  "src/utils/chaurasiAudio.ts": {
+    "mtime": 1795881643.4973185,
+    "ast_hash": "1e93349e2803479999f870839edd86cb",
+    "semantic_hash": ""
+  },
+  "src/hooks/useSlidingIndicator.ts": {
+    "mtime": 1795882732.1601503,
+    "ast_hash": "315d9c954bf48a218f54a55a77f7238a",
+    "semantic_hash": ""
+  },
+  ".agents/rules/ui-design-standards.md": {
+    "mtime": 1795882971.6015785,
+    "ast_hash": "347ea052573141169b0b073a823ad607",
     "semantic_hash": ""
   }
 }

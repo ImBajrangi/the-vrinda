@@ -10,6 +10,7 @@ import {
 } from '../../services/botGroqEngine';
 import { SanctuaryBotAvatar } from './SanctuaryBotAvatar';
 import { queueAgentEvent } from '../../utils/agentQueue';
+import { useSlidingIndicator } from '../../hooks/useSlidingIndicator';
 
 export { SANCTUARY_BOTS, type SanctuaryBotAgent };
 
@@ -117,6 +118,8 @@ export const BotAvatarRoster: React.FC<BotAvatarRosterProps> = ({
 export const BotFleetSection: React.FC = () => {
   const [selectedId, setSelectedId] = useState<string>(SANCTUARY_BOTS[0].id);
   const [activeCategory, setActiveCategory] = useState<BotCategoryId>('all');
+  const { containerRef: catTrackRef, setItemRef: setCatItemRef, pillStyle: catPillStyle } =
+    useSlidingIndicator<BotCategoryId>(activeCategory);
 
   const visibleBots = useMemo(() => {
     if (activeCategory === 'all') return SANCTUARY_BOTS;
@@ -156,24 +159,37 @@ export const BotFleetSection: React.FC = () => {
         </button>
       </div>
 
-      {/* Concentric Category Filter Strip */}
+      {/* Concentric Category Filter Strip with Smooth Matte Sliding Pill */}
       <div
-        className="flex items-center gap-1 p-1 rounded-full bg-[#FAF7F2] w-full sm:w-fit overflow-x-auto no-scrollbar pr-4 sm:pr-1 [mask-image:linear-gradient(to_right,black_calc(100%-16px),transparent)] sm:[mask-image:none]"
+        ref={catTrackRef}
+        className="relative flex items-center gap-1 p-1 rounded-full bg-[#FAF7F2] w-full sm:w-fit overflow-x-auto no-scrollbar pr-4 sm:pr-1 [mask-image:linear-gradient(to_right,black_calc(100%-16px),transparent)] sm:[mask-image:none]"
         role="tablist"
         aria-label="Filter bots by specialty"
       >
+        {catPillStyle.ready && (
+          <span
+            data-testid="bot-cat-slider"
+            aria-hidden="true"
+            className="absolute top-1 bottom-1 left-0 rounded-full bg-[#1C140D] pointer-events-none transition-[transform,width] duration-[300ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+            style={{
+              width: `${catPillStyle.width}px`,
+              transform: `translate3d(${catPillStyle.left}px, 0, 0)`,
+            }}
+          />
+        )}
         {BOT_CATEGORIES.map((cat) => {
           const isCurrent = activeCategory === cat.id;
           return (
             <button
               key={cat.id}
+              ref={setCatItemRef(cat.id)}
               type="button"
               role="tab"
               aria-selected={isCurrent}
               onClick={() => setActiveCategory(cat.id)}
-              className={`px-3.5 py-1.5 rounded-full text-[11.5px] font-semibold whitespace-nowrap transition-all active:scale-95 cursor-pointer shrink-0 ${
+              className={`relative z-10 px-3.5 py-1.5 rounded-full text-[11.5px] font-semibold whitespace-nowrap transition-colors duration-200 active:scale-95 cursor-pointer shrink-0 ${
                 isCurrent
-                  ? 'bg-[#1C140D] text-[#FFFDF9] shadow-2xs'
+                  ? 'text-[#FFFDF9]'
                   : 'text-[#5C4B3B] hover:text-[#1C140D]'
               }`}
             >

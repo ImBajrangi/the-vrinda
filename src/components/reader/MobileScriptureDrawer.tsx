@@ -648,16 +648,23 @@ export const MobileScriptureDrawer: React.FC<MobileScriptureDrawerProps> = ({
             </div>
           )}
 
-          {/* View Mode Toggle: List vs Compact Grid */}
-          <div className="flex items-center bg-stone-200/70 p-0.5 rounded-[10px] shrink-0">
+          {/* View Mode Toggle: List vs Compact Grid with Sliding Active Capsule */}
+          <div className="relative flex items-center bg-stone-200/70 p-0.5 rounded-[10px] shrink-0">
+            <span
+              aria-hidden="true"
+              className="absolute top-0.5 bottom-0.5 left-0.5 w-6 rounded-[8px] bg-white shadow-2xs pointer-events-none transition-transform duration-[260ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+              style={{
+                transform: `translate3d(${viewMode === 'grid' ? '24px' : '0px'}, 0, 0)`,
+              }}
+            />
             <button
               type="button"
               onClick={() => {
                 triggerHaptic(6);
                 setViewMode('list');
               }}
-              className={`w-6 h-6 rounded-[8px] flex items-center justify-center transition-colors cursor-pointer ${
-                viewMode === 'list' ? 'bg-white text-stone-900 shadow-2xs' : 'text-stone-500 hover:text-stone-800'
+              className={`relative z-10 w-6 h-6 rounded-[8px] flex items-center justify-center transition-colors cursor-pointer ${
+                viewMode === 'list' ? 'text-stone-900' : 'text-stone-500 hover:text-stone-800'
               }`}
               title="विस्तृत सूची (List View)"
             >
@@ -669,8 +676,8 @@ export const MobileScriptureDrawer: React.FC<MobileScriptureDrawerProps> = ({
                 triggerHaptic(6);
                 setViewMode('grid');
               }}
-              className={`w-6 h-6 rounded-[8px] flex items-center justify-center transition-colors cursor-pointer ${
-                viewMode === 'grid' ? 'bg-white text-stone-900 shadow-2xs' : 'text-stone-500 hover:text-stone-800'
+              className={`relative z-10 w-6 h-6 rounded-[8px] flex items-center justify-center transition-colors cursor-pointer ${
+                viewMode === 'grid' ? 'text-stone-900' : 'text-stone-500 hover:text-stone-800'
               }`}
               title="त्वरित संख्या ग्रिड (Grid View)"
             >

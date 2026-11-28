@@ -289,19 +289,25 @@ export const DynamicNotchNavbar: React.FC<DynamicNotchNavbarProps> = ({
         />
       )}
       <header
-        className={`sticky top-0 z-50 w-full bg-white shadow-[0_2px_18px_rgba(24,24,27,0.045)] select-none transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
+        style={{
+          transform: hideOnScroll && !isMenuRendered ? 'translate3d(0, -100%, 0)' : 'translate3d(0, 0, 0)',
+          transition: hideOnScroll && !isMenuRendered
+            ? 'transform 300ms cubic-bezier(0.4, 0, 0.2, 1), opacity 240ms ease'
+            : 'transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms ease',
+        }}
+        className={`sticky top-0 z-50 w-full bg-white shadow-[0_2px_18px_rgba(24,24,27,0.045)] select-none will-change-transform md:!transform-none ${
           !isVisibleOnMobile ? 'hidden md:block' : 'block'
         } ${
           hideOnScroll && !isMenuRendered
-            ? '-translate-y-full pointer-events-none md:translate-y-0 md:pointer-events-auto'
-            : 'translate-y-0'
+            ? 'pointer-events-none md:pointer-events-auto opacity-0 md:opacity-100'
+            : 'opacity-100'
         }`}
       >
       <div className="relative w-full max-w-full md:max-w-6xl xl:max-w-[1440px] 2xl:max-w-[1680px] mx-auto px-3 sm:px-6 lg:px-8 2xl:px-12 flex flex-col">
         
         {/* Clean Borderless Solid Header Row — FarmDirect Sticky Flow + Apple Spatial Rhythm */}
-        <div className="w-full py-2 sm:py-2.5">
-          <div className="flex items-center justify-between gap-3 h-10 sm:h-11">
+        <div className="w-full py-1.5 sm:py-2">
+          <div className="flex items-center justify-between gap-2 sm:gap-3 min-h-[44px]">
             
             {/* 1. Left: Brand Identity & Sacred Logo */}
             <div
@@ -309,15 +315,15 @@ export const DynamicNotchNavbar: React.FC<DynamicNotchNavbarProps> = ({
               tabIndex={0}
               onClick={() => handleSelectNav('smaran')}
               onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && handleSelectNav('smaran')}
-              className="flex items-center gap-2 sm:gap-2.5 cursor-pointer select-none shrink-0 py-0.5 min-w-0"
+              className="flex items-center gap-2 sm:gap-2.5 cursor-pointer select-none shrink-0 py-0.5"
               title="श्री वृन्दोपनिषद् 2.0 • Daily Sadhana Sanctuary"
             >
               <SacredLogo size={30} className="shrink-0 sm:w-8 sm:h-8" />
-              <div className="flex items-baseline gap-1.5 leading-none min-w-0">
-                <span className="font-devanagari font-bold text-[15px] sm:text-[18px] text-[#1C140D] tracking-tight truncate">
+              <div className="flex items-baseline gap-1.5">
+                <span className="font-devanagari font-bold text-[15px] sm:text-[18px] leading-[1.45] py-0.5 text-[#1C140D] tracking-tight whitespace-nowrap">
                   वृन्दोपनिषद्
                 </span>
-                <span className="hidden min-[420px]:inline font-mono font-bold text-[10px] text-amber-800/80 uppercase shrink-0">
+                <span className="hidden min-[420px]:inline font-mono font-bold text-[10px] leading-normal text-amber-800/80 uppercase shrink-0">
                   2.0
                 </span>
               </div>
