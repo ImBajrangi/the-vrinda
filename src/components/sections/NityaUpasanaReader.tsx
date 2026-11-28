@@ -241,9 +241,13 @@ export const NityaUpasanaReader: React.FC<NityaUpasanaReaderProps> = ({
         aria-label={`${selectedRitual.titleDevanagari} पाठ`}
         className="w-full max-w-4xl mx-auto px-4 py-6 sm:py-8 pb-36 text-[#18181B]"
       >
-        {/* Sticky Control Header */}
-        <div className="sticky top-4 z-40 rounded-[24px] bg-white/[0.98] p-3.5 sm:p-4 shadow-[0_6px_24px_rgba(24,24,27,0.06)] mb-5">
-          <div className="flex flex-wrap items-center justify-between gap-2.5">
+        {/* Sticky Control Header (Clear, Self-Explanatory, Concentric Pill Architecture) */}
+        <div
+          style={{ cornerShape: 'squircle' } as React.CSSProperties}
+          className="sticky top-4 z-40 rounded-[24px] bg-white p-3 sm:p-4 shadow-[0_6px_24px_rgba(24,24,27,0.06)] mb-5 space-y-2.5"
+        >
+          {/* Row 1: Navigation Back + Grouped Bell Sound & Vidhi Actions */}
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <button
               type="button"
               onClick={handleBackToDirectory}
@@ -254,87 +258,43 @@ export const NityaUpasanaReader: React.FC<NityaUpasanaReaderProps> = ({
             </button>
 
             <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
-              <button
-                type="button"
-                onClick={ringSacredBell}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-serif font-bold rounded-full bg-[#FEF08A] text-[#78350F] hover:bg-[#FDE047] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
-                title="शुभ मन्दिर घण्टी बजाएं"
-              >
-                <Bell className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">घण्टी नाद</span>
-              </button>
+              {/* Bell Chime + Mute grouped together so Speaker clearly belongs to Bell */}
+              <div className="inline-flex items-center p-1 rounded-[14px] bg-[#FAF6EE] gap-1">
+                <button
+                  type="button"
+                  onClick={ringSacredBell}
+                  className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-serif font-bold rounded-[10px] bg-[#FEF08A] text-[#78350F] hover:bg-[#FDE047] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+                  title="शुभ मन्दिर घण्टी बजाएं"
+                >
+                  <Bell className="w-3.5 h-3.5" />
+                  <span>घण्टी नाद</span>
+                </button>
 
-              <button
-                type="button"
-                onClick={toggleChimeMute}
-                className={`p-2 rounded-full transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 ${
-                  isChimeMuted
-                    ? 'text-neutral-400 bg-[#FAF6EE]'
-                    : 'text-[#78350F] bg-amber-50'
-                }`}
-                title={isChimeMuted ? 'ध्वनि चालू करें' : 'ध्वनि म्यूट करें'}
-              >
-                {isChimeMuted ? <BellOff className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
-              </button>
-
-              <button
-                type="button"
-                onClick={toggleAutoScroll}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-serif font-bold rounded-full transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 ${
-                  isAutoScrolling
-                    ? 'bg-emerald-600 text-white'
-                    : 'bg-[#FAF6EE] text-neutral-700 hover:bg-[#EFE7D8]'
-                }`}
-                title="आरती थाल पकड़े-पकड़े स्वचालित स्वाध्याय"
-              >
-                {isAutoScrolling ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-                <span className="hidden xs:inline">
-                  {isAutoScrolling ? 'रोकें' : 'स्वचालित पाठ'}
-                </span>
-              </button>
-
-              {isAutoScrolling && (
-                <div className="flex items-center bg-[#FAF6EE] rounded-full p-0.5">
-                  {[1, 2, 3].map((spd) => (
-                    <button
-                      key={spd}
-                      type="button"
-                      onClick={() => setScrollSpeed(spd)}
-                      className={`px-2 py-0.5 text-[11px] font-mono font-bold rounded-full cursor-pointer ${
-                        scrollSpeed === spd ? 'bg-white text-[#78350F] shadow-2xs' : 'text-neutral-500'
-                      }`}
-                    >
-                      {spd}x
-                    </button>
-                  ))}
-                </div>
-              )}
-
-              <div className="flex items-center bg-[#FAF6EE] rounded-full p-0.5">
-                {(['normal', 'large', 'huge'] as const).map((sz, i) => (
-                  <button
-                    key={sz}
-                    type="button"
-                    onClick={() => setFontSize(sz)}
-                    className={`px-2 py-0.5 text-xs font-serif font-semibold rounded-full cursor-pointer ${
-                      fontSize === sz ? 'bg-white text-[#78350F] shadow-2xs' : 'text-neutral-500'
-                    }`}
-                  >
-                    {i === 0 ? 'अ' : i === 1 ? 'अ+' : 'अ++'}
-                  </button>
-                ))}
+                <button
+                  type="button"
+                  onClick={toggleChimeMute}
+                  aria-label={isChimeMuted ? 'घण्टी ध्वनि चालू करें' : 'घण्टी ध्वनि म्यूट करें'}
+                  title={isChimeMuted ? 'घण्टी ध्वनि चालू करें' : 'घण्टी ध्वनि म्यूट करें'}
+                  className={`w-7 h-7 rounded-[10px] flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 ${
+                    isChimeMuted
+                      ? 'text-neutral-400 bg-white/70'
+                      : 'text-[#78350F] bg-white shadow-[0_1px_2px_rgba(24,24,27,0.04)]'
+                  }`}
+                >
+                  {isChimeMuted ? <BellOff className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
+                </button>
               </div>
 
               <button
                 type="button"
                 onClick={() => setShowVidhiDrawer((prev) => !prev)}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-serif font-bold rounded-full transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 ${
+                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-serif font-bold rounded-full transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 ${
                   showVidhiDrawer
-                    ? 'bg-[#FEF08A] text-[#78350F]'
-                    : 'bg-[#FAF6EE] text-neutral-700 hover:bg-[#EFE7D8]'
+                    ? 'bg-[#1C140D] text-[#FEF08A]'
+                    : 'bg-[#FAF6EE] text-[#78350F] hover:bg-[#EFE7D8]'
                 }`}
               >
-                <Flame className={`w-3.5 h-3.5 ${showVidhiDrawer ? 'text-[#78350F]' : 'text-amber-700'}`} />
+                <Flame className="w-3.5 h-3.5" />
                 <span>पूजा-विधि</span>
               </button>
 
@@ -342,10 +302,79 @@ export const NityaUpasanaReader: React.FC<NityaUpasanaReaderProps> = ({
                 type="button"
                 onClick={handleShare}
                 aria-label="शेयर लिंक कॉपी करें"
-                className="p-2 rounded-full bg-[#FAF6EE] hover:bg-[#EFE7D8] text-stone-700 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+                title="शेयर लिंक कॉपी करें"
+                className="w-8 h-8 rounded-full bg-[#FAF6EE] hover:bg-[#EFE7D8] text-stone-700 flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
               >
                 {copiedLink ? <Check className="w-4 h-4 text-emerald-600" /> : <Share2 className="w-4 h-4" />}
               </button>
+            </div>
+          </div>
+
+          {/* Row 2: Unified Reading Comfort Strip (Auto-Scroll + Readable Speed + Font Scale) */}
+          <div className="rounded-[14px] bg-[#FAF8F4] p-1.5 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <button
+                type="button"
+                onClick={toggleAutoScroll}
+                aria-pressed={isAutoScrolling}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-serif font-bold rounded-[10px] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 ${
+                  isAutoScrolling
+                    ? 'bg-[#1C140D] text-[#FEF08A]'
+                    : 'bg-white text-neutral-800 hover:bg-[#F5EFE3] shadow-[0_1px_2px_rgba(24,24,27,0.03)]'
+                }`}
+                title="आरती थाल पकड़े-पकड़े पृष्ठ अपने-आप नीचे स्क्रॉल करें"
+              >
+                {isAutoScrolling ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 ml-0.5" />}
+                <span>{isAutoScrolling ? 'स्क्रॉल रोकें' : 'स्वचालित स्क्रॉल'}</span>
+              </button>
+
+              {isAutoScrolling && (
+                <div
+                  role="group"
+                  aria-label="स्क्रॉल गति"
+                  className="inline-flex items-center gap-0.5 bg-white rounded-[10px] p-0.5 shadow-[0_1px_2px_rgba(24,24,27,0.03)]"
+                >
+                  <span className="text-[10.5px] font-serif text-neutral-500 pl-2 pr-1">गति:</span>
+                  {([
+                    { spd: 1, label: 'मंद' },
+                    { spd: 2, label: 'मध्य' },
+                    { spd: 3, label: 'तीव्र' },
+                  ] as const).map(({ spd, label }) => (
+                    <button
+                      key={spd}
+                      type="button"
+                      onClick={() => setScrollSpeed(spd)}
+                      className={`px-2.5 py-1 text-[11px] font-serif font-bold rounded-[7px] cursor-pointer transition-colors ${
+                        scrollSpeed === spd
+                          ? 'bg-[#FEF08A] text-[#78350F]'
+                          : 'text-neutral-600 hover:text-neutral-900'
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div
+              role="group"
+              aria-label="अक्षर आकार"
+              className="inline-flex items-center bg-white rounded-[10px] p-0.5 shadow-[0_1px_2px_rgba(24,24,27,0.03)]"
+            >
+              <span className="text-[10.5px] font-serif text-neutral-500 pl-2 pr-1">अक्षर:</span>
+              {(['normal', 'large', 'huge'] as const).map((sz, i) => (
+                <button
+                  key={sz}
+                  type="button"
+                  onClick={() => setFontSize(sz)}
+                  className={`px-2.5 py-1 text-xs font-serif font-bold rounded-[7px] cursor-pointer transition-colors ${
+                    fontSize === sz ? 'bg-[#FEF08A] text-[#78350F]' : 'text-neutral-600 hover:text-neutral-900'
+                  }`}
+                >
+                  {i === 0 ? 'अ' : i === 1 ? 'आ' : 'बड़ा'}
+                </button>
+              ))}
             </div>
           </div>
         </div>

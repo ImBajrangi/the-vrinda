@@ -1,7 +1,7 @@
 # Graph Report - vrindopnisad  (2026-11-28)
 
 ## Corpus Check
-- 1261 files · ~9,549,706 words
+- 1261 files · ~9,549,850 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
@@ -10,7 +10,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `8d618827`
+- Built from commit: `0cb39b0b`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -241,7 +241,7 @@
 - CFHTMLRewriter
 - IOSActivityIndicator.tsx
 - seo-edge-guardrails.md
-- KathaSanctuary.tsx
+- NityaUpasanaReader.tsx
 - agentQueue.ts
 - safeLocalStorageSet
 - SacredDatabase
@@ -898,8 +898,8 @@ Cohesion: 0.14
 Nodes (13): ChapterInfo, ContemplativeMetrics, EpicChapterItem, EpicManifestEntry, FeedInteractionData, FlowStage, GranthaHierarchyInfo, MultiTabSyncEvent (+5 more)
 
 ### Community 221 - "sacredSections.ts"
-Cohesion: 0.08
-Nodes (29): CharitraDarshanProps, DhamTirthaSectionProps, memoryBios, memoryPlaces, memoryRituals, memoryStories, SacredSectionService, SEED_BIOGRAPHIES (+21 more)
+Cohesion: 0.07
+Nodes (33): CharitraDarshanProps, DhamTirthaSectionProps, KathaSanctuaryProps, memoryBios, memoryPlaces, memoryRituals, memoryStories, SacredSectionService (+25 more)
 
 ### Community 222 - "FeedCard.tsx"
 Cohesion: 0.33
@@ -933,9 +933,9 @@ Nodes (23): HUB_ITEMS, SanctuaryHubId, SanctuaryHubNav(), SanctuaryHubNavProps, 
 Cohesion: 0.09
 Nodes (21): ArtworkGraphicSlot(), ArtworkGraphicSlotProps, GraphicAspectRatio, GraphicSlotTheme, IOSPillLoaderProps, IOSSpinner(), IOSSpinnerProps, IOSTopProgressBar() (+13 more)
 
-### Community 235 - "KathaSanctuary.tsx"
-Cohesion: 0.11
-Nodes (24): SacredDiscoveryShelf(), SSR_PRAHAR_DATE, KathaSanctuaryProps, NityaUpasanaReaderProps, CHIME_PATHS, chimeService, ChimeType, CorrelatedDiscovery (+16 more)
+### Community 235 - "NityaUpasanaReader.tsx"
+Cohesion: 0.12
+Nodes (20): SacredDiscoveryShelf(), SSR_PRAHAR_DATE, NityaUpasanaReaderProps, CHIME_PATHS, chimeService, ChimeType, CorrelatedDiscovery, correlationCache (+12 more)
 
 ### Community 236 - "agentQueue.ts"
 Cohesion: 0.28

@@ -103,6 +103,9 @@ export default defineConfig(({ isSsrBuild }) => ({
               if (id.includes('src/services/cacheService.ts')) {
                 return 'service-cache';
               }
+              if (id.includes('src/services/sacredDatabase.ts')) {
+                return 'service-database';
+              }
               if (id.includes('src/data/legacySlugRedirects.json')) {
                 return 'legacy-slugs';
               }

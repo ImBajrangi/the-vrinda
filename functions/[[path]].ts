@@ -24,6 +24,7 @@ import placeMetaData from '../src/data/placeMeta.json';
 import edgeCacheVersionData from '../src/data/edgeCacheVersion.json';
 import { FESTIVALS_BY_SLUG, FESTIVALS_LIST } from '../src/data/festivalsData';
 import { KNOWLEDGE_CATALOG } from '../src/data/knowledgeCatalog';
+import { stripSaintHonorifics, compactSaintKey, toAsciiSlug } from '../src/utils/transliterate';
 
 interface Env {
   GROQ_API_KEY?: string;
@@ -207,10 +208,46 @@ for (const g of granthasList) {
 }
 
 const SAINTS_MAP = new Map<string, { id: string; name: string; slug: string; tradition?: string; biography?: string }>();
+const SAINTS_COMPACT_MAP = new Map<string, { id: string; name: string; slug: string; tradition?: string; biography?: string }>();
 for (const s of saintsList) {
-  if (s.slug) SAINTS_MAP.set(s.slug, s);
-  if (s.nameEng) SAINTS_MAP.set(s.nameEng.toLowerCase().replace(/[^a-z0-9]+/g, '-'), s);
-  if (s.name) SAINTS_MAP.set(s.name, s);
+  if (s.slug) {
+    SAINTS_MAP.set(s.slug, s);
+    SAINTS_MAP.set(s.slug.toLowerCase(), s);
+    const cSlug = compactSaintKey(s.slug);
+    if (cSlug && !SAINTS_COMPACT_MAP.has(cSlug)) SAINTS_COMPACT_MAP.set(cSlug, s);
+  }
+  if (s.nameEng) {
+    const k = s.nameEng.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    SAINTS_MAP.set(k, s);
+    const cEng = compactSaintKey(s.nameEng);
+    if (cEng && !SAINTS_COMPACT_MAP.has(cEng)) SAINTS_COMPACT_MAP.set(cEng, s);
+  }
+  if (s.name) {
+    SAINTS_MAP.set(s.name, s);
+    SAINTS_MAP.set(s.name.toLowerCase(), s);
+    const cName = compactSaintKey(s.name);
+    if (cName && !SAINTS_COMPACT_MAP.has(cName)) SAINTS_COMPACT_MAP.set(cName, s);
+  }
+}
+
+function resolveEdgeSaint(raw: string | null | undefined) {
+  if (!raw) return undefined;
+  const decoded = safeDecodeURIComponent(raw).trim();
+  if (!decoded) return undefined;
+  const lower = decoded.toLowerCase();
+  const direct = SAINTS_MAP.get(decoded) || SAINTS_MAP.get(lower);
+  if (direct) return direct;
+  const stripped = stripSaintHonorifics(decoded);
+  if (stripped) {
+    const hit = SAINTS_MAP.get(stripped);
+    if (hit) return hit;
+  }
+  const compact = compactSaintKey(decoded);
+  if (compact) {
+    const compactHit = SAINTS_COMPACT_MAP.get(compact);
+    if (compactHit) return compactHit;
+  }
+  return undefined;
 }
 
 const CHAPTER_SNIPPETS = snippetsObj as Record<string, {
@@ -293,11 +330,19 @@ for (const item of ((biosIndexData as any)?.items || [])) {
 }
 
 function safeDecodeURIComponent(value: string): string {
-  try {
-    return decodeURIComponent(value);
-  } catch {
-    return value;
+  if (!value) return '';
+  let current = value;
+  for (let i = 0; i < 3; i++) {
+    if (!/%[0-9A-Fa-f]{2}/.test(current)) break;
+    try {
+      const next = decodeURIComponent(current);
+      if (next === current) break;
+      current = next;
+    } catch {
+      break;
+    }
   }
+  return current;
 }
 
 function notFoundResponse(message = 'Not Found'): Response {
@@ -1028,6 +1073,23 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
         padaAliasesObj[rawPad.toLowerCase()] ||
         recoverMissingPadSlug(rawPad) ||
         rawPad;
+      const rawAuthorParam = url.searchParams.get('author');
+      const hasDirtyPadQuery = Boolean(rawAuthorParam || url.searchParams.get('tab'));
+      if (hasDirtyPadQuery && !isPathDomain && !isStaging) {
+        if (rawAuthorParam) {
+          const matchedSaint = resolveEdgeSaint(rawAuthorParam);
+          if (matchedSaint?.slug) {
+            return buildCachedRedirect(
+              `https://bhav.vrindopnishad.in/sant/${encodeURIComponent(matchedSaint.slug)}`,
+              301
+            );
+          }
+        }
+        return buildCachedRedirect(
+          `https://bhav.vrindopnishad.in/pad/${encodeURIComponent(canonicalSingleHop)}`,
+          301
+        );
+      }
       const isCleanOnBhav = !isPathDomain && canonicalSingleHop === rawPad && (pathname === `/pad/${encodeURIComponent(rawPad)}` || pathname === `/pad/${rawPad}`);
       if (!isCleanOnBhav) {
         return buildCachedRedirect(
@@ -1149,20 +1211,30 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
   let isPaginatedSaint = false;
 
   if (pathname.startsWith('/pad/')) {
-    pathPad = decodeURIComponent(pathname.slice(5)).trim();
+    pathPad = safeDecodeURIComponent(pathname.slice(5)).trim();
   } else if (pathname.startsWith('/sant/') || pathname.startsWith('/author/')) {
     const sub = pathname.replace(/^\/(?:sant|author)\//, '');
-    const parts = sub.split('/').map((p) => decodeURIComponent(p).trim()).filter(Boolean);
+    const parts = sub.split('/').map((p) => safeDecodeURIComponent(p).trim()).filter(Boolean);
     if (parts.length === 3 && parts[1] === 'page' && /^\d+$/.test(parts[2])) {
       pathAuthor = parts[0];
       saintPageNum = Math.max(1, parseInt(parts[2], 10));
       isPaginatedSaint = true;
     } else {
-      pathAuthor = decodeURIComponent(sub).trim();
+      pathAuthor = safeDecodeURIComponent(sub).trim();
+    }
+    if (!isPathDomain && !isStaging && pathAuthor) {
+      const matchedPathSaint = resolveEdgeSaint(pathAuthor);
+      const rawSeg = sub.split('/').filter(Boolean)[0] || '';
+      if (matchedPathSaint?.slug && (rawSeg !== matchedPathSaint.slug || pathname.startsWith('/author/'))) {
+        return buildCachedRedirect(
+          `https://bhav.vrindopnishad.in/sant/${encodeURIComponent(matchedPathSaint.slug)}${isPaginatedSaint ? `/page/${saintPageNum}` : ''}`,
+          301
+        );
+      }
     }
   } else if (pathname.startsWith('/grantha/')) {
     const rawParts = pathname.slice(9).split('/').filter(Boolean);
-    const parts = pathname.slice(9).split('/').map((p) => decodeURIComponent(p).trim()).filter(Boolean);
+    const parts = pathname.slice(9).split('/').map((p) => safeDecodeURIComponent(p).trim()).filter(Boolean);
     if (parts.length === 3 && parts[1] === 'page' && /^\d+$/.test(parts[2])) {
       pathGrantha = parts[0];
       granthaPageNum = Math.max(1, parseInt(parts[2], 10));
@@ -1185,9 +1257,19 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
 
   // Parse queries and determine active domain & tab
   const qTab = url.searchParams.get('tab');
-  const qPad = url.searchParams.get('pad') || pathPad;
+  const qPad = safeDecodeURIComponent(url.searchParams.get('pad') || '').trim() || pathPad;
   const qGrantha = url.searchParams.get('grantha') || pathGrantha;
-  const qAuthor = url.searchParams.get('author') || pathAuthor;
+  const rawQueryAuthor = safeDecodeURIComponent(url.searchParams.get('author') || '').trim();
+  const qAuthor = rawQueryAuthor || pathAuthor;
+  if (!isPathDomain && !isStaging && rawQueryAuthor) {
+    const matchedQuerySaint = resolveEdgeSaint(rawQueryAuthor);
+    if (matchedQuerySaint?.slug) {
+      return buildCachedRedirect(
+        `https://bhav.vrindopnishad.in/sant/${encodeURIComponent(matchedQuerySaint.slug)}`,
+        301
+      );
+    }
+  }
   const qChapter = url.searchParams.get('chapter') || pathChapter;
 
   // 3b. Legacy Slug 301 Permanent Redirects (converts non-ASCII/encoded slugs to clean Hinglish ASCII)
@@ -1512,7 +1594,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
       });
     }
 
-    const authorSaint = SAINTS_MAP.get(padAuthor) || SAINTS_MAP.get(padAuthor.toLowerCase());
+    const authorSaint = resolveEdgeSaint(padAuthor);
     const saintLink = authorSaint?.slug ? `/sant/${encodeURIComponent(authorSaint.slug)}` : '/rasik-saints-of-vrindavan';
     const granthaLink = granthaId ? `/grantha/${encodeURIComponent(granthaId)}` : '/rasik-vani-granthas-list';
 
@@ -1728,25 +1810,36 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
       </article>
     `;
   } else if (qAuthor) {
-    const saint = SAINTS_MAP.get(qAuthor) || SAINTS_MAP.get(decodeURIComponent(qAuthor).trim()) || SAINTS_MAP.get(qAuthor.toLowerCase());
+    const saint = resolveEdgeSaint(qAuthor);
     const saintName = saint ? saint.name : formatSlug(qAuthor);
-    const saintCanonicalSlug = saint?.slug || qAuthor;
+    const saintCanonicalSlug = saint?.slug || toAsciiSlug(qAuthor);
     const tradition = saint?.tradition ? ` (${saint.tradition})` : '';
     const bio = saint?.biography ? `${saint.biography} ` : '';
 
     ensureCrawlIndex();
-    let saintPadas: [string, string][] = saintCrawlMap[saintName] || [];
-    if (saintPadas.length === 0 && saint?.name) {
-      saintPadas = saintCrawlMap[saint.name] || [];
-    }
-    if (saintPadas.length === 0) {
-      const targetClean = (saintName || '').replace(/^(श्री|जगद्गुरु|स्वामी|संत|गोस्वामी)\s*/g, '').trim().toLowerCase();
-      for (const [key, padas] of Object.entries(saintCrawlMap)) {
-        const keyClean = key.replace(/^(श्री|जगद्गुरु|स्वामी|संत|गोस्वामी)\s*/g, '').trim().toLowerCase();
-        if (keyClean && (keyClean.includes(targetClean) || targetClean.includes(keyClean))) {
-          saintPadas = padas;
-          break;
+    const saintSeenSlugs = new Set<string>();
+    const saintPadas: [string, string][] = [];
+    const appendCrawl = (entries?: [string, string][]) => {
+      if (!entries) return;
+      for (const entry of entries) {
+        if (!saintSeenSlugs.has(entry[0])) {
+          saintSeenSlugs.add(entry[0]);
+          saintPadas.push(entry);
         }
+      }
+    };
+    appendCrawl(saintCrawlMap[saintName]);
+    if (saint?.name && saint.name !== saintName) appendCrawl(saintCrawlMap[saint.name]);
+
+    const targetCompact = compactSaintKey(saintName);
+    const queryCompact = compactSaintKey(qAuthor);
+    for (const [key, padas] of Object.entries(saintCrawlMap)) {
+      const keyCompact = compactSaintKey(key);
+      if (
+        (targetCompact && (keyCompact === targetCompact || (keyCompact.length >= 4 && targetCompact.length >= 4 && (keyCompact.includes(targetCompact) || targetCompact.includes(keyCompact))))) ||
+        (queryCompact && (keyCompact === queryCompact || (keyCompact.length >= 4 && queryCompact.length >= 4 && (keyCompact.includes(queryCompact) || queryCompact.includes(keyCompact)))))
+      ) {
+        appendCrawl(padas);
       }
     }
 
@@ -1766,7 +1859,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
         return buildCachedRedirect(`https://bhav.vrindopnishad.in${dest}`, 301);
       }
       const noHonorific = strippedSaint.replace(/^(?:shri|sri|sant|goswami|swami)-/, '');
-      const matchedSaint = SAINTS_MAP.get(noHonorific) || SAINTS_MAP.get(`${noHonorific}-ji`);
+      const matchedSaint = resolveEdgeSaint(noHonorific) || resolveEdgeSaint(`${noHonorific}-ji`);
       if (matchedSaint) {
         return buildCachedRedirect(
           `https://bhav.vrindopnishad.in/sant/${encodeURIComponent(matchedSaint.slug || noHonorific)}`,

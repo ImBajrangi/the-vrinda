@@ -478,7 +478,7 @@ export function generateSEOMetadata(config: SEOConfig = {}): SEOMetadataResult {
           '@type': 'ListItem',
           position: 2,
           name: 'Saints & Acharyas',
-          item: `${DEFAULT_SEO.baseUrl}/?tab=padavali`,
+          item: `${DEFAULT_SEO.baseUrl}/rasik-saints-of-vrindavan`,
         },
         {
           '@type': 'ListItem',

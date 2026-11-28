@@ -86,3 +86,21 @@ export function transliterateDevanagari(text: string): string {
     .replace(/\s+/g, ' ')
     .trim();
 }
+
+import { safeDecodeDeep, stripSaintHonorifics, compactSaintKey } from './saintSlug';
+export { safeDecodeDeep, stripSaintHonorifics, compactSaintKey };
+
+/**
+ * Produces a clean lowercase ASCII SEO slug from any Devanagari or mixed input.
+ */
+export function toAsciiSlug(text: string): string {
+  const decoded = safeDecodeDeep(text).trim();
+  if (!decoded) return 'rasik-sant';
+  const asciiSource = /[\u0900-\u097F]/.test(decoded) ? transliterateDevanagari(decoded) : decoded;
+  const slug = asciiSource
+    .toLowerCase()
+    .replace(/['’"`.,।॥]+/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+  return slug || 'rasik-sant';
+}

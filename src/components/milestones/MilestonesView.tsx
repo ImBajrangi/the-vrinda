@@ -289,7 +289,7 @@ export const MilestonesView: React.FC<MilestonesViewProps> = ({ onBack }) => {
             title="साधना नियम व मर्यादा (Spiritual Rules & Guidelines)"
           >
             <ShieldCheck className="w-3.5 h-3.5 text-[#B84A28] shrink-0" />
-            <span className="hidden xs:inline">नियम</span>
+            <span>नियम</span>
             <span className="hidden md:inline">व मर्यादा</span>
           </button>
 
@@ -301,7 +301,7 @@ export const MilestonesView: React.FC<MilestonesViewProps> = ({ onBack }) => {
             title="साधना सिद्धि साझा करें (Share Milestones)"
           >
             <Share2 className="w-3.5 h-3.5 text-amber-700 shrink-0" />
-            <span className="hidden xs:inline">साझा</span>
+            <span>साझा</span>
             <span className="hidden md:inline">करें</span>
           </button>
 

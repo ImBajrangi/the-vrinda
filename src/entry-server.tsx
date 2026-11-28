@@ -8,6 +8,7 @@ import canonicalPadasData from './data/canonicalPadas.json';
 import chapterSnippetsData from './data/chapterSnippets.json';
 import padaSnippetsData from './data/padaSnippets.json';
 import { normalizeEpicChapterSlug } from './utils/epicSlugs';
+import { safeDecodeDeep, toAsciiSlug } from './utils/transliterate';
 import catalogData from '../public/data/catalog.json';
 import { SacredPad } from './types/devotional';
 
@@ -98,7 +99,8 @@ export function render(url: string = '/'): RenderResult {
     parsedPathname = parsed.pathname.replace(/\/+$/, '');
     const qTab = parsed.searchParams.get('tab') as NavTab;
     const qPad = parsed.searchParams.get('pad');
-    const qAuthor = parsed.searchParams.get('author');
+    const qAuthorRaw = parsed.searchParams.get('author');
+    const qAuthor = qAuthorRaw ? safeDecodeDeep(qAuthorRaw).trim() : null;
     const qGrantha = parsed.searchParams.get('grantha');
     const qChapter = parsed.searchParams.get('chapter');
     const qRitual = parsed.searchParams.get('ritual');
@@ -106,7 +108,10 @@ export function render(url: string = '/'): RenderResult {
     const qStory = parsed.searchParams.get('story');
     const qBio = parsed.searchParams.get('bio');
 
-    if (qAuthor) authorQuery = qAuthor;
+    if (qAuthor) {
+      const matchedAuthorSaint = SacredDatabase.getSaintBySlugOrName(qAuthor);
+      authorQuery = matchedAuthorSaint ? matchedAuthorSaint.name : qAuthor;
+    }
     if (qGrantha) granthaQuery = qGrantha;
     if (qChapter) {
       chapterQuery = qChapter;
@@ -152,8 +157,10 @@ export function render(url: string = '/'): RenderResult {
       }
     } else if (pathname.startsWith('/sant/') || pathname.startsWith('/author/')) {
       const sub = pathname.replace(/^\/(?:sant|author)\//, '');
-      const parts = sub.split('/').map((p) => decodeURIComponent(p).trim()).filter(Boolean);
-      authorQuery = parts.length === 3 && parts[1] === 'page' ? parts[0] : decodeURIComponent(sub).trim();
+      const parts = sub.split('/').map((p) => safeDecodeDeep(p).trim()).filter(Boolean);
+      const rawAuthorSlug = parts.length === 3 && parts[1] === 'page' ? parts[0] : safeDecodeDeep(sub).trim();
+      const matchedPathSaint = SacredDatabase.getSaintBySlugOrName(rawAuthorSlug);
+      authorQuery = matchedPathSaint ? matchedPathSaint.name : rawAuthorSlug;
       tab = 'padavali';
       if (pathname.startsWith('/sant/')) entityLanding = 'saint';
     } else if (pathname.startsWith('/grantha/')) {
@@ -312,7 +319,7 @@ export function render(url: string = '/'): RenderResult {
       tab: 'padavali',
       title: `${saintName}${tradition} • रसिक संत पदावली | वृन्दोपनिषद् 2.0`,
       description: `${bio}${saintName} की समस्त पावन पदों व वाणियों का प्रामाणिक संग्रह। वृन्दोपनिषद् 2.0`,
-      canonicalUrl: `https://bhav.vrindopnishad.in/sant/${saint?.slug || encodeURIComponent(authorQuery)}`,
+      canonicalUrl: `https://bhav.vrindopnishad.in/sant/${saint?.slug || toAsciiSlug(authorQuery)}`,
       author: saint ? {
         name: saint.name,
         slug: saint.slug,

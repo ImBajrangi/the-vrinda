@@ -2230,8 +2230,8 @@
     "semantic_hash": ""
   },
   "src/components/common/DynamicNotchNavbar.tsx": {
-    "mtime": 1795863469.7580462,
-    "ast_hash": "8b3f24b947b1876885258ed071b22414",
+    "mtime": 1795877513.7313063,
+    "ast_hash": "aa6346886bacec80fc035f3e02a80f9a",
     "semantic_hash": ""
   },
   "src/components/common/FloatingNavbar.tsx": {
@@ -6580,8 +6580,8 @@
     "semantic_hash": ""
   },
   "src/components/smaran/SacredSectionsBanner.tsx": {
-    "mtime": 1795859829.2585256,
-    "ast_hash": "a0ade12e2e9726dcceb90b5e6554a417",
+    "mtime": 1795877429.8314373,
+    "ast_hash": "9036ef728af1c10200f39e3e8d69a219",
     "semantic_hash": ""
   },
   "scripts/export_sacred_corpus_to_obsidian.py": {
@@ -7250,18 +7250,18 @@
     "semantic_hash": ""
   },
   "src/components/sections/FestivalGuideView.tsx": {
-    "mtime": 1795877019.8184993,
-    "ast_hash": "1591a9f64a25d69f89275f6598d13380",
+    "mtime": 1795877616.4270532,
+    "ast_hash": "5e589138f8061db184c23f9ba50ebdaf",
     "semantic_hash": ""
   },
   "src/components/sections/GlossaryView.tsx": {
-    "mtime": 1795877021.8038955,
-    "ast_hash": "0edb7bc1dffdc9841645f8656821e1d4",
+    "mtime": 1795877618.8711963,
+    "ast_hash": "c3243f64e77db9eeb7744437b78b669f",
     "semantic_hash": ""
   },
   "src/components/sections/KnowledgeBaseHubView.tsx": {
-    "mtime": 1795877017.7017033,
-    "ast_hash": "ddaed96f393656797381af9f8bf89f81",
+    "mtime": 1795877426.635778,
+    "ast_hash": "e250e9b3d73a292889ec793ae537198a",
     "semantic_hash": ""
   },
   "src/data/brajDictionary.ts": {
@@ -7355,13 +7355,13 @@
     "semantic_hash": ""
   },
   "src/components/sections/RagaDirectoryView.tsx": {
-    "mtime": 1795877026.2666962,
-    "ast_hash": "bd1d83673f19883797c78f8039dc4193",
+    "mtime": 1795877620.6347263,
+    "ast_hash": "680214a7dd89e09324caf46308531580",
     "semantic_hash": ""
   },
   "src/components/sections/ThemeHubView.tsx": {
-    "mtime": 1795877010.303472,
-    "ast_hash": "18279e8bbe85ffbde08a93f7e2fcf0de",
+    "mtime": 1795877517.3365161,
+    "ast_hash": "4bc9ec54360edc78e45118e5de52e8c0",
     "semantic_hash": ""
   },
   "src/services/botGroqEngine.ts": {
@@ -7377,6 +7377,11 @@
   "src/components/common/SectionBotCompanion.tsx": {
     "mtime": 1795873473.4675438,
     "ast_hash": "03bc243191ca94e7834667cc65e4fd9a",
+    "semantic_hash": ""
+  },
+  "src/components/common/SanctuaryHubNav.tsx": {
+    "mtime": 1795877423.1622355,
+    "ast_hash": "5d3ac586a3751f4432b833dc634d51bd",
     "semantic_hash": ""
   }
 }

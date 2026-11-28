@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useMemo, lazy, Suspense } from 'react';
+import { useState, useEffect, useRef, useMemo, useCallback, lazy, Suspense } from 'react';
 import { Radio, Sun, Heart, Check, Sparkles, ExternalLink, PanelRightClose, PanelRightOpen } from 'lucide-react';
 import { FloatingNavbar, NavTab } from './components/common/FloatingNavbar';
 import { useSidebarState } from './hooks/useSidebarState';
@@ -18,6 +18,7 @@ import { SacredPad, SadhanaState, DhyanaImpactState, DhyanaSessionRecord } from 
 import { SacredDatabase, CanonicalSaint, CanonicalGrantha, mapPadToEpicChapter } from './services/sacredDatabase';
 import { normalizeEpicChapterSlug } from './utils/epicSlugs';
 import { resetScrollToTop } from './utils/scrollTop';
+import { safeDecodeDeep } from './utils/saintSlug';
 import { seo } from './services/seoService';
 import { useScrollDirection } from './hooks/useScrollDirection';
 import {
@@ -284,8 +285,8 @@ function resolveCurrentRoute(): AppRouteState {
     const pathMatch = window.location.pathname.match(
       /^(?:\/(?:hi|en))?\/(?:lyrics|content|verse|pada|pad)\/([^/?#]+)/i
     );
-    const pathPad = pathMatch ? decodeURIComponent(pathMatch[1]).trim() : null;
-    const targetPad = qPad || pathPad;
+    const pathPad = pathMatch ? safeDecodeDeep(pathMatch[1]).trim() : null;
+    const targetPad = qPad ? safeDecodeDeep(qPad).trim() : pathPad;
 
     // Clean paths: /sant/:id, /author/:id, /grantha/:id, /grantha/:id/:ch
     const rawPath = window.location.pathname.replace(/\/+$/, '');
@@ -295,14 +296,14 @@ function resolveCurrentRoute(): AppRouteState {
 
     if (rawPath.startsWith('/sant/') || rawPath.startsWith('/author/')) {
       const sub = rawPath.replace(/^\/(?:sant|author)\//, '');
-      const parts = sub.split('/').map((p) => decodeURIComponent(p).trim()).filter(Boolean);
+      const parts = sub.split('/').map((p) => safeDecodeDeep(p).trim()).filter(Boolean);
       if (parts.length === 3 && parts[1] === 'page' && /^\d+$/.test(parts[2])) {
         pathAuthor = parts[0];
       } else {
-        pathAuthor = decodeURIComponent(sub).trim();
+        pathAuthor = safeDecodeDeep(sub).trim();
       }
     } else if (rawPath.startsWith('/grantha/')) {
-      const parts = rawPath.slice(9).split('/').map((p) => decodeURIComponent(p).trim()).filter(Boolean);
+      const parts = rawPath.slice(9).split('/').map((p) => safeDecodeDeep(p).trim()).filter(Boolean);
       if (parts.length === 3 && parts[1] === 'page' && /^\d+$/.test(parts[2])) {
         pathGrantha = parts[0];
       } else if (parts.length >= 2) {
@@ -322,7 +323,8 @@ function resolveCurrentRoute(): AppRouteState {
       ? normalizeEpicChapterSlug(resolvedGrantha, qChapter)
       : (pathChapter || (mappedEpic ? mappedEpic.chapter : undefined));
     let resolvedVerse = qVerse || (mappedEpic ? mappedEpic.verseId : undefined);
-    const resolvedAuthor = params.get('author') || pathAuthor;
+    const decodedQAuthor = safeDecodeDeep(params.get('author') || '').trim();
+    const resolvedAuthor = decodedQAuthor || pathAuthor;
 
     // Pillar route detection
     let pillarTab: NavTab | null = null;
@@ -621,8 +623,9 @@ export function App({
   });
   const [selectedAuthor, setSelectedAuthor] = useState<string | null>(() => {
     if (initialAuthor) {
-      const saint = SacredDatabase.getSaintBySlugOrName(initialAuthor);
-      return saint ? saint.name : initialAuthor;
+      const decodedInitial = safeDecodeDeep(initialAuthor).trim();
+      const saint = SacredDatabase.getSaintBySlugOrName(decodedInitial);
+      return saint ? saint.name : decodedInitial;
     }
     if (initialRoute.author) {
       return initialRoute.author;
@@ -630,7 +633,7 @@ export function App({
     if (typeof window !== 'undefined') {
       try {
         const params = new URLSearchParams(window.location.search);
-        const authorParam = params.get('author');
+        const authorParam = safeDecodeDeep(params.get('author') || '').trim();
         if (authorParam) {
           const saint = SacredDatabase.getSaintBySlugOrName(authorParam);
           return saint ? saint.name : authorParam;
@@ -639,6 +642,35 @@ export function App({
     }
     return null;
   });
+
+  // Self-canonicalize legacy or double-encoded author URLs (e.g. /pad/... ?tab=padavali&author=%25E0...)
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    try {
+      const url = new URL(window.location.href);
+      const rawAuthor =
+        url.searchParams.get('author') ||
+        (url.pathname.startsWith('/sant/') && /%[0-9A-Fa-f]{2}|[^\x00-\x7F]/.test(url.pathname)
+          ? url.pathname.slice(6).split('/')[0]
+          : '');
+      if (!rawAuthor) return;
+      const decodedAuthor = safeDecodeDeep(rawAuthor).trim();
+      if (!decodedAuthor) return;
+      const saint = SacredDatabase.getSaintBySlugOrName(decodedAuthor);
+      const applyCanonical = (slug: string) => {
+        setEntityLanding('saint');
+        setSelectedAuthor(saint ? saint.name : decodedAuthor);
+        window.history.replaceState({}, '', `/sant/${encodeURIComponent(slug)}`);
+      };
+      if (saint) {
+        applyCanonical(saint.slug);
+      } else {
+        import('./utils/transliterate')
+          .then((m) => applyCanonical(m.toAsciiSlug(decodedAuthor)))
+          .catch(() => {});
+      }
+    } catch {}
+  }, []);
   const [readerSearchQuery, setReaderSearchQuery] = useState<string>(() => {
     if (typeof window !== 'undefined') {
       try {
@@ -987,10 +1019,14 @@ export function App({
 
     if (SacredDatabase.isEpicGrantha(granthaId)) {
       setSelectedEpicGranthaId(granthaId);
+      setEntityLanding(undefined);
+      setSpecialView(null);
+      setActiveGuideSlug(null);
       setActiveTab('granthas');
       if (typeof window !== 'undefined') {
         try {
           const url = new URL(window.location.href);
+          url.pathname = '/';
           url.searchParams.set('tab', 'granthas');
           url.searchParams.set('grantha', granthaId);
           url.searchParams.delete('author');
@@ -1005,15 +1041,13 @@ export function App({
     }
 
     setSelectedPadavaliGranthaId(granthaId);
+    setEntityLanding('grantha');
+    setSpecialView(null);
+    setActiveGuideSlug(null);
     setActiveTab('padavali');
     if (typeof window !== 'undefined') {
       try {
-        const url = new URL(window.location.href);
-        url.searchParams.set('tab', 'padavali');
-        url.searchParams.set('grantha', granthaId);
-        url.searchParams.delete('author');
-        url.searchParams.delete('pad');
-        window.history.pushState({}, '', url.toString());
+        window.history.pushState({}, '', `/grantha/${encodeURIComponent(granthaId)}`);
       } catch {}
     }
     try {
@@ -1029,27 +1063,30 @@ export function App({
 
   const handleSelectAuthor = async (authorName: string) => {
     navigationProgress.start();
+    const decodedAuthor = safeDecodeDeep(authorName).trim();
+    const saint = SacredDatabase.getSaintBySlugOrName(decodedAuthor);
+    const canonicalName = saint ? saint.name : decodedAuthor;
+    const cleanSlug = saint
+      ? saint.slug
+      : (await import('./utils/transliterate')).toAsciiSlug(decodedAuthor);
+
     setSelectedPadavaliGranthaId('all');
-    setSelectedAuthor(authorName);
+    setSelectedAuthor(canonicalName);
+    setEntityLanding('saint');
+    setSpecialView(null);
+    setActiveGuideSlug(null);
     setReaderSearchQuery('');
     setActiveTab('padavali');
     resetScrollToTop();
 
     if (typeof window !== 'undefined') {
       try {
-        const saint = SacredDatabase.getSaintBySlugOrName(authorName);
-        const slug = saint ? saint.slug : encodeURIComponent(authorName);
-        const url = new URL(window.location.href);
-        url.searchParams.set('tab', 'padavali');
-        url.searchParams.set('author', slug);
-        url.searchParams.delete('grantha');
-        url.searchParams.delete('pad');
-        window.history.pushState({}, '', url.toString());
+        window.history.pushState({}, '', `/sant/${encodeURIComponent(cleanSlug)}`);
       } catch {}
     }
 
     try {
-      const loaded = await SacredDatabase.ensureAuthorPadasLoaded(authorName);
+      const loaded = await SacredDatabase.ensureAuthorPadasLoaded(canonicalName);
       if (loaded && loaded.length > 0) {
         setCurrentPad(loaded[0]);
       }
@@ -1070,6 +1107,50 @@ export function App({
     handleSelectBook(grantha.id);
     setIsSpotlightOpen(false);
   };
+
+  const handleReaderSelectGranthaId = useCallback((gId: string) => {
+    if (SacredDatabase.isEpicGrantha(gId)) {
+      setSelectedEpicGranthaId(gId);
+      setActiveTab('granthas');
+    } else {
+      setSelectedPadavaliGranthaId(gId);
+    }
+  }, []);
+
+  const handleReaderOpenPadPage = useCallback((slug: string, p?: SacredPad) => {
+    if (p) setCurrentPad(p);
+    const cleanSlug = safeDecodeDeep(slug).trim();
+    const pushCleanPad = (resolvedSlug: string) => {
+      if (typeof window !== 'undefined') {
+        try {
+          window.history.pushState({}, '', `/pad/${encodeURIComponent(resolvedSlug)}`);
+        } catch {}
+      }
+      const nextRoute = resolveCurrentRoute();
+      setActiveGuideSlug(nextRoute.guideSlug || null);
+      setSpecialView(nextRoute.specialView || null);
+      setEntityLanding(nextRoute.entityLanding);
+      setActiveTab(nextRoute.tab);
+      resetScrollToTop();
+    };
+    if (/[\u0900-\u097F]/.test(cleanSlug)) {
+      import('./utils/transliterate')
+        .then((m) => pushCleanPad(m.toAsciiSlug(cleanSlug)))
+        .catch(() => pushCleanPad(cleanSlug));
+    } else {
+      pushCleanPad(cleanSlug);
+    }
+  }, []);
+
+  const handleSwitchToMahagranth = useCallback(() => {
+    setActiveGuideSlug(null);
+    setSpecialView(null);
+    setEntityLanding(undefined);
+    setActiveTab('granthas');
+    resetScrollToTop();
+  }, []);
+
+  const handleOpenSpotlight = useCallback(() => setIsSpotlightOpen(true), []);
 
   const handleSelectRelation = (relationId: string) => {
     navigationProgress.start();
@@ -2084,33 +2165,23 @@ export function App({
                   activePlayingPadId={currentPad?.id}
                   isPlaying={isPlayingAudio}
                   selectedGranthaId={selectedPadavaliGranthaId}
-                  onSelectGranthaId={(gId) => {
-                    if (SacredDatabase.isEpicGrantha(gId)) {
-                      setSelectedEpicGranthaId(gId);
-                      handleTabSwitch('granthas');
-                    } else {
-                      setSelectedPadavaliGranthaId(gId);
-                    }
-                  }}
-                  onSelectPad={(p) => setCurrentPad(p)}
+                  onSelectGranthaId={handleReaderSelectGranthaId}
+                  onSelectPad={setCurrentPad}
                   selectedSearchQuery={readerSearchQuery}
                   selectedAuthor={selectedAuthor}
-                  onSelectAuthor={(author) => setSelectedAuthor(author)}
+                  onSelectAuthor={setSelectedAuthor}
                   selectedPadId={currentPad?.id}
                   entityLanding={entityLanding}
-                  onOpenPadPage={(slug: string, p?: SacredPad) => {
-                    if (p) setCurrentPad(p);
-                    handleNavigatePath(`/pad/${encodeURIComponent(slug)}`);
-                  }}
+                  onOpenPadPage={handleReaderOpenPadPage}
                   initialPadId={
                     initialPadId ||
                     initialRoute.pad ||
                     (typeof window !== 'undefined'
-                      ? new URLSearchParams(window.location.search).get('pad') || undefined
+                      ? safeDecodeDeep(new URLSearchParams(window.location.search).get('pad') || '') || undefined
                       : undefined)
                   }
-                  onSwitchToMahagranth={() => handleTabSwitch('granthas')}
-                  onOpenSearch={() => setIsSpotlightOpen(true)}
+                  onSwitchToMahagranth={handleSwitchToMahagranth}
+                  onOpenSearch={handleOpenSpotlight}
                 />
                 <LazySectionBotCompanion
                   agentId="tungavidya"

@@ -33,6 +33,7 @@ import {
 } from 'lucide-react';
 import { SacredDatabase } from '../../services/sacredDatabase';
 import { extractPurePadaTitle } from '../../utils/padaTitle';
+import { safeDecodeDeep, compactSaintKey } from '../../utils/saintSlug';
 import { useSidebarState } from '../../hooks/useSidebarState';
 import { SacredPad, AuthorHierarchyInfo } from '../../types/devotional';
 import { InlinePurportCard } from './InlinePurportCard';
@@ -576,8 +577,19 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
   const initialAppliedRef = useRef(false);
   const lastExplicitPadIdRef = useRef<string | undefined>(selectedPadId || initialPadId);
   const userInteractedPadRef = useRef<boolean>(false);
+  const onExternalSelectPadRef = useRef(onExternalSelectPad);
+  onExternalSelectPadRef.current = onExternalSelectPad;
+  const onSelectAuthorPropRef = useRef(onSelectAuthorProp);
+  onSelectAuthorPropRef.current = onSelectAuthorProp;
+  const selectedPadIdRef = useRef(selectedPadId);
+  selectedPadIdRef.current = selectedPadId;
+  const initialPadIdRef = useRef(initialPadId);
+  initialPadIdRef.current = initialPadId;
+  const lastFetchedAuthorKeyRef = useRef<string | null>(null);
+  const authorFetchSeqRef = useRef(0);
 
   useEffect(() => {
+    let isCancelled = false;
     if (selectedGranthaId && selectedGranthaId !== lastExplicitGranthaIdRef.current) {
       lastExplicitGranthaIdRef.current = selectedGranthaId;
 
@@ -599,7 +611,8 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
       setSelectedChapter('all');
       setSelectedRaga('all');
       setSelectedAuthor(null);
-      if (onSelectAuthorProp) onSelectAuthorProp(null);
+      lastFetchedAuthorKeyRef.current = null;
+      onSelectAuthorPropRef.current?.(null);
       const g = SacredDatabase.getGranthaById(selectedGranthaId);
       if (g?.category) {
         setGranthaCategory(g.category as GranthaCategory);
@@ -608,47 +621,84 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
       }
 
       if (selectedGranthaId !== 'all') {
-        setLoadingGranthaId(selectedGranthaId);
-        SacredDatabase.fetchGranthaPadas(selectedGranthaId).then((loaded) => {
-          setAllPadas([...SacredDatabase.getAllPadas()]);
-          setLoadingGranthaId(null);
-          if (loaded && loaded.length > 0) {
-            const targetId = selectedPadId || initialPadId;
-            const targetPad = targetId ? loaded.find((p) => p.id === targetId || p.slug === targetId) : null;
-            const chosenPad = targetPad || loaded[0];
-            setSelectedPad(chosenPad);
-            setActiveScrollerVerseId(chosenPad.id);
-            if (onExternalSelectPad) onExternalSelectPad(chosenPad);
-          }
-        });
-      }
-    }
-  }, [selectedGranthaId, selectedAuthorProp, entityLanding, onSelectAuthorProp, onExternalSelectPad, selectedPadId, initialPadId]);
-
-  useEffect(() => {
-    if (selectedAuthorProp !== undefined) {
-      setSelectedAuthor(selectedAuthorProp);
-      if (selectedAuthorProp) {
-        setSelectedGrantha('all');
-        setGranthaCategory('authors');
-        setSelectedChapter('all');
-        setSelectedRaga('all');
-        setLoadingAuthor(true);
-        SacredDatabase.ensureAuthorPadasLoaded(selectedAuthorProp)
+        const existing = SacredDatabase.getPadasByGrantha(selectedGranthaId);
+        if (!existing || existing.length === 0) {
+          setLoadingGranthaId(selectedGranthaId);
+        }
+        SacredDatabase.fetchGranthaPadas(selectedGranthaId)
           .then((loaded) => {
+            if (isCancelled) return;
             setAllPadas([...SacredDatabase.getAllPadas()]);
             if (loaded && loaded.length > 0) {
-              setSelectedPad(loaded[0]);
-              setActiveScrollerVerseId(loaded[0].id);
-              if (onExternalSelectPad) onExternalSelectPad(loaded[0]);
+              const targetId = selectedPadIdRef.current || initialPadIdRef.current;
+              const targetPad = targetId ? loaded.find((p) => p.id === targetId || p.slug === targetId) : null;
+              const chosenPad = targetPad || loaded[0];
+              setSelectedPad(chosenPad);
+              setActiveScrollerVerseId(chosenPad.id);
+              onExternalSelectPadRef.current?.(chosenPad);
             }
           })
           .finally(() => {
-            setLoadingAuthor(false);
+            if (!isCancelled) setLoadingGranthaId(null);
           });
       }
     }
-  }, [selectedAuthorProp, onExternalSelectPad]);
+    return () => {
+      isCancelled = true;
+    };
+  }, [selectedGranthaId, selectedAuthorProp, entityLanding]);
+
+  useEffect(() => {
+    if (selectedAuthorProp === undefined) return;
+    if (!selectedAuthorProp) {
+      lastFetchedAuthorKeyRef.current = null;
+      setSelectedAuthor(null);
+      setLoadingAuthor(false);
+      return;
+    }
+
+    const decodedAuthor = safeDecodeDeep(selectedAuthorProp).trim();
+    const matchedSaint = SacredDatabase.getSaintBySlugOrName(decodedAuthor);
+    const resolvedAuthor = matchedSaint ? matchedSaint.name : decodedAuthor;
+    const authorKey = compactSaintKey(resolvedAuthor) || resolvedAuthor.toLowerCase();
+
+    setSelectedAuthor(resolvedAuthor);
+    setSelectedGrantha('all');
+    setGranthaCategory('authors');
+    setSelectedChapter('all');
+    setSelectedRaga('all');
+
+    const alreadyInMemory = SacredDatabase.getPadasByAuthor(resolvedAuthor).filter(
+      (p) => !SacredDatabase.isEpicGrantha(p.collectionId)
+    );
+    if (alreadyInMemory.length >= 10 && lastFetchedAuthorKeyRef.current === authorKey) {
+      setLoadingAuthor(false);
+      return;
+    }
+
+    lastFetchedAuthorKeyRef.current = authorKey;
+    const seq = ++authorFetchSeqRef.current;
+    if (alreadyInMemory.length === 0) {
+      setLoadingAuthor(true);
+    }
+
+    SacredDatabase.ensureAuthorPadasLoaded(resolvedAuthor)
+      .then((loaded) => {
+        if (authorFetchSeqRef.current !== seq) return;
+        const freshList = SacredDatabase.getAllPadas();
+        setAllPadas([...freshList]);
+        if (loaded && loaded.length > 0) {
+          setSelectedPad(loaded[0]);
+          setActiveScrollerVerseId(loaded[0].id);
+          onExternalSelectPadRef.current?.(loaded[0]);
+        }
+      })
+      .finally(() => {
+        if (authorFetchSeqRef.current === seq) {
+          setLoadingAuthor(false);
+        }
+      });
+  }, [selectedAuthorProp]);
 
   // On-Demand Single Pada Fetcher (Only fetches 0.65 KB for active verse)
   useEffect(() => {
@@ -1405,16 +1455,27 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
 
   const handleSelectAuthor = async (authorName: string | null) => {
     navigationProgress.start();
-    setSelectedAuthor(authorName);
-    if (onSelectAuthorProp) onSelectAuthorProp(authorName);
+    const cleanAuthor = authorName ? safeDecodeDeep(authorName).trim() : null;
+    const authorKey = cleanAuthor ? (compactSaintKey(cleanAuthor) || cleanAuthor.toLowerCase()) : null;
+    lastFetchedAuthorKeyRef.current = authorKey;
+    const seq = ++authorFetchSeqRef.current;
+
+    setSelectedAuthor(cleanAuthor);
+    onSelectAuthorPropRef.current?.(cleanAuthor);
     setSelectedGrantha('all');
     setSelectedChapter('all');
     setSelectedRaga('all');
     setVisibleCount(30);
-    if (authorName) {
-      setLoadingAuthor(true);
+    if (cleanAuthor) {
+      const existing = SacredDatabase.getPadasByAuthor(cleanAuthor).filter(
+        (p) => !SacredDatabase.isEpicGrantha(p.collectionId)
+      );
+      if (existing.length === 0) {
+        setLoadingAuthor(true);
+      }
       try {
-        const loaded = await SacredDatabase.ensureAuthorPadasLoaded(authorName);
+        const loaded = await SacredDatabase.ensureAuthorPadasLoaded(cleanAuthor);
+        if (authorFetchSeqRef.current !== seq) return;
         setAllPadas([...SacredDatabase.getAllPadas()]);
         if (loaded && loaded.length > 0) {
           setSelectedPad(loaded[0]);
@@ -1423,8 +1484,12 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
       } catch (err) {
         console.warn('Failed to load author compositions:', err);
       } finally {
-        setLoadingAuthor(false);
+        if (authorFetchSeqRef.current === seq) {
+          setLoadingAuthor(false);
+        }
       }
+    } else {
+      setLoadingAuthor(false);
     }
     requestAnimationFrame(() => navigationProgress.done());
   };
@@ -2730,6 +2795,10 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                           setSidebarQuery('');
                           setSelectedRaga('all');
                           setSelectedGrantha('all');
+                          setGranthaCategory('all');
+                          setSelectedAuthor(null);
+                          lastFetchedAuthorKeyRef.current = null;
+                          onSelectAuthorPropRef.current?.(null);
                         }}
                         className="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#FEF08A] text-[#78350F] hover:bg-[#FDE047] cursor-pointer transition-colors"
                       >

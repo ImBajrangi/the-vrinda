@@ -7776,7 +7776,7 @@
       "_origin": "ast",
       "id": "src_components_common_sacreddiscoveryshelf",
       "community": 235,
-      "community_name": "KathaSanctuary.tsx",
+      "community_name": "NityaUpasanaReader.tsx",
       "norm_label": "sacreddiscoveryshelf.tsx"
     },
     {
@@ -7800,7 +7800,7 @@
       "_origin": "ast",
       "id": "src_components_common_sacreddiscoveryshelf_ssr_prahar_date",
       "community": 235,
-      "community_name": "KathaSanctuary.tsx",
+      "community_name": "NityaUpasanaReader.tsx",
       "norm_label": "ssr_prahar_date"
     },
     {
@@ -7812,7 +7812,7 @@
       "_origin": "ast",
       "id": "src_components_common_sacreddiscoveryshelf_sacreddiscoveryshelf",
       "community": 235,
-      "community_name": "KathaSanctuary.tsx",
+      "community_name": "NityaUpasanaReader.tsx",
       "norm_label": "sacreddiscoveryshelf()"
     },
     {
@@ -9144,8 +9144,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_sections_kathasanctuary",
-      "community": 235,
-      "community_name": "KathaSanctuary.tsx",
+      "community": 221,
+      "community_name": "sacredSections.ts",
       "norm_label": "kathasanctuary.tsx"
     },
     {
@@ -9157,8 +9157,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_components_sections_kathasanctuary_kathasanctuaryprops",
-      "community": 235,
-      "community_name": "KathaSanctuary.tsx",
+      "community": 221,
+      "community_name": "sacredSections.ts",
       "norm_label": "kathasanctuaryprops"
     },
     {
@@ -9217,7 +9217,7 @@
       "_origin": "ast",
       "id": "src_components_sections_nityaupasanareader",
       "community": 235,
-      "community_name": "KathaSanctuary.tsx",
+      "community_name": "NityaUpasanaReader.tsx",
       "norm_label": "nityaupasanareader.tsx"
     },
     {
@@ -9230,7 +9230,7 @@
       "_origin": "ast",
       "id": "src_components_sections_nityaupasanareader_nityaupasanareaderprops",
       "community": 235,
-      "community_name": "KathaSanctuary.tsx",
+      "community_name": "NityaUpasanaReader.tsx",
       "norm_label": "nityaupasanareaderprops"
     },
     {
@@ -11910,7 +11910,7 @@
       "_origin": "ast",
       "id": "src_services_chimeservice",
       "community": 235,
-      "community_name": "KathaSanctuary.tsx",
+      "community_name": "NityaUpasanaReader.tsx",
       "norm_label": "chimeservice.ts"
     },
     {
@@ -11923,7 +11923,7 @@
       "_origin": "ast",
       "id": "src_services_chimeservice_chimetype",
       "community": 235,
-      "community_name": "KathaSanctuary.tsx",
+      "community_name": "NityaUpasanaReader.tsx",
       "norm_label": "chimetype"
     },
     {
@@ -11934,7 +11934,7 @@
       "_origin": "ast",
       "id": "src_services_chimeservice_chime_paths",
       "community": 235,
-      "community_name": "KathaSanctuary.tsx",
+      "community_name": "NityaUpasanaReader.tsx",
       "norm_label": "chime_paths"
     },
     {
@@ -12114,7 +12114,7 @@
       "_origin": "ast",
       "id": "src_services_chimeservice_chimeservice",
       "community": 235,
-      "community_name": "KathaSanctuary.tsx",
+      "community_name": "NityaUpasanaReader.tsx",
       "norm_label": "chimeservice"
     },
     {
@@ -12736,7 +12736,7 @@
       "_origin": "ast",
       "id": "src_services_correlationservice",
       "community": 235,
-      "community_name": "KathaSanctuary.tsx",
+      "community_name": "NityaUpasanaReader.tsx",
       "norm_label": "correlationservice.ts"
     },
     {
@@ -12749,7 +12749,7 @@
       "_origin": "ast",
       "id": "src_services_correlationservice_correlateddiscovery",
       "community": 235,
-      "community_name": "KathaSanctuary.tsx",
+      "community_name": "NityaUpasanaReader.tsx",
       "norm_label": "correlateddiscovery"
     },
     {
@@ -12762,7 +12762,7 @@
       "_origin": "ast",
       "id": "src_services_correlationservice_currentpraharinfo",
       "community": 235,
-      "community_name": "KathaSanctuary.tsx",
+      "community_name": "NityaUpasanaReader.tsx",
       "norm_label": "currentpraharinfo"
     },
     {
@@ -12773,7 +12773,7 @@
       "_origin": "ast",
       "id": "src_services_correlationservice_correlationcache",
       "community": 235,
-      "community_name": "KathaSanctuary.tsx",
+      "community_name": "NityaUpasanaReader.tsx",
       "norm_label": "correlationcache"
     },
     {
@@ -12786,7 +12786,7 @@
       "_origin": "ast",
       "id": "src_services_correlationservice_nexuscluster",
       "community": 235,
-      "community_name": "KathaSanctuary.tsx",
+      "community_name": "NityaUpasanaReader.tsx",
       "norm_label": "nexuscluster"
     },
     {
@@ -12797,7 +12797,7 @@
       "_origin": "ast",
       "id": "src_services_correlationservice_nexus_clusters",
       "community": 235,
-      "community_name": "KathaSanctuary.tsx",
+      "community_name": "NityaUpasanaReader.tsx",
       "norm_label": "nexus_clusters"
     },
     {
@@ -12808,7 +12808,7 @@
       "_origin": "ast",
       "id": "src_services_correlationservice_correlationservice",
       "community": 235,
-      "community_name": "KathaSanctuary.tsx",
+      "community_name": "NityaUpasanaReader.tsx",
       "norm_label": "correlationservice"
     },
     {
@@ -13227,7 +13227,7 @@
       "_origin": "ast",
       "id": "src_services_devotionalvisuals",
       "community": 235,
-      "community_name": "KathaSanctuary.tsx",
+      "community_name": "NityaUpasanaReader.tsx",
       "norm_label": "devotionalvisuals.ts"
     },
     {
@@ -13240,7 +13240,7 @@
       "_origin": "ast",
       "id": "src_services_devotionalvisuals_bookcoverconfig",
       "community": 235,
-      "community_name": "KathaSanctuary.tsx",
+      "community_name": "NityaUpasanaReader.tsx",
       "norm_label": "bookcoverconfig"
     },
     {
@@ -13276,7 +13276,7 @@
       "_origin": "ast",
       "id": "src_services_devotionalvisuals_hashindex",
       "community": 235,
-      "community_name": "KathaSanctuary.tsx",
+      "community_name": "NityaUpasanaReader.tsx",
       "norm_label": "hashindex()"
     },
     {
@@ -13288,7 +13288,7 @@
       "_origin": "ast",
       "id": "src_services_devotionalvisuals_getdhamartwork",
       "community": 235,
-      "community_name": "KathaSanctuary.tsx",
+      "community_name": "NityaUpasanaReader.tsx",
       "norm_label": "getdhamartwork()"
     },
     {
@@ -13300,7 +13300,7 @@
       "_origin": "ast",
       "id": "src_services_devotionalvisuals_getritualartwork",
       "community": 235,
-      "community_name": "KathaSanctuary.tsx",
+      "community_name": "NityaUpasanaReader.tsx",
       "norm_label": "getritualartwork()"
     },
     {
@@ -13312,7 +13312,7 @@
       "_origin": "ast",
       "id": "src_services_devotionalvisuals_getkathaartwork",
       "community": 235,
-      "community_name": "KathaSanctuary.tsx",
+      "community_name": "NityaUpasanaReader.tsx",
       "norm_label": "getkathaartwork()"
     },
     {
@@ -13336,7 +13336,7 @@
       "_origin": "ast",
       "id": "src_services_devotionalvisuals_getepicdarshanvisual",
       "community": 235,
-      "community_name": "KathaSanctuary.tsx",
+      "community_name": "NityaUpasanaReader.tsx",
       "norm_label": "getepicdarshanvisual()"
     },
     {
@@ -14250,8 +14250,8 @@
       "source_location": "L50",
       "_origin": "ast",
       "id": "src_services_sacredsectionservice_seed_stories",
-      "community": 235,
-      "community_name": "KathaSanctuary.tsx",
+      "community": 221,
+      "community_name": "sacredSections.ts",
       "norm_label": "seed_stories"
     },
     {
@@ -14284,7 +14284,7 @@
       "_origin": "ast",
       "id": "src_services_sacredsectionservice_seed_rituals",
       "community": 235,
-      "community_name": "KathaSanctuary.tsx",
+      "community_name": "NityaUpasanaReader.tsx",
       "norm_label": "seed_rituals"
     },
     {
@@ -14332,8 +14332,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_services_sacredsectionservice_sacredsectionservice_getstorybyid",
-      "community": 235,
-      "community_name": "KathaSanctuary.tsx",
+      "community": 221,
+      "community_name": "sacredSections.ts",
       "norm_label": ".getstorybyid()"
     },
     {
@@ -14441,7 +14441,7 @@
       "_origin": "ast",
       "id": "src_services_sacredsectionservice_sacredsectionservice_getritualbyid",
       "community": 235,
-      "community_name": "KathaSanctuary.tsx",
+      "community_name": "NityaUpasanaReader.tsx",
       "norm_label": ".getritualbyid()"
     },
     {
@@ -15177,8 +15177,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_types_sacredsections_storychapter",
-      "community": 235,
-      "community_name": "KathaSanctuary.tsx",
+      "community": 221,
+      "community_name": "sacredSections.ts",
       "norm_label": "storychapter"
     },
     {
@@ -15190,8 +15190,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_types_sacredsections_sacredstory",
-      "community": 235,
-      "community_name": "KathaSanctuary.tsx",
+      "community": 221,
+      "community_name": "sacredSections.ts",
       "norm_label": "sacredstory"
     },
     {
@@ -15412,7 +15412,7 @@
       "_origin": "ast",
       "id": "src_types_sacredsections_sacredritual",
       "community": 235,
-      "community_name": "KathaSanctuary.tsx",
+      "community_name": "NityaUpasanaReader.tsx",
       "norm_label": "sacredritual"
     },
     {
@@ -44599,7 +44599,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/components/sections/NityaUpasanaReader.tsx",
-      "source_location": "L447",
+      "source_location": "L476",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_sections_nityaupasanareader_nityaupasanareader",
@@ -44611,7 +44611,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/components/sections/NityaUpasanaReader.tsx",
-      "source_location": "L423",
+      "source_location": "L452",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_sections_nityaupasanareader_nityaupasanareader",
@@ -67919,5 +67919,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "8d618827f74aee421cd1e53afa9e434f99b1613d"
+  "built_at_commit": "0cb39b0b70e0afd104403dd56b29b320270fb308"
 }

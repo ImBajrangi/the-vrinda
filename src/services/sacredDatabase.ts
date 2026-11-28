@@ -19,6 +19,7 @@ import sadhanaBadgesData from '../data/sadhanaBadges.json';
 import feedTabsData from '../data/feedTabs.json';
 import { SacredPad, ScriptureHierarchyData, ChapterInfo, AuthorHierarchyInfo, EpicIndexData } from '../types/devotional';
 import { normalizeEpicChapterSlug, REVERSE_KAND_MAP } from '../utils/epicSlugs';
+import { safeDecodeDeep, stripSaintHonorifics, compactSaintKey } from '../utils/saintSlug';
 import {
   cleanSacredString,
   extractPurePadaTitle,
@@ -601,22 +602,22 @@ export const SacredDatabase = {
         if (typeof window !== 'undefined') {
           try {
             const urlParams = new URLSearchParams(window.location.search);
-            requestedGrantha = urlParams.get('grantha');
-            requestedPad = urlParams.get('pad');
-            requestedAuthor = urlParams.get('author');
+            requestedGrantha = safeDecodeDeep(urlParams.get('grantha') || '');
+            requestedPad = safeDecodeDeep(urlParams.get('pad') || '');
+            requestedAuthor = safeDecodeDeep(urlParams.get('author') || '');
 
             const pathname = window.location.pathname;
             if (!requestedGrantha && pathname.startsWith('/grantha/')) {
               const segs = pathname.slice('/grantha/'.length).split('/').filter(Boolean);
-              if (segs.length > 0) requestedGrantha = decodeURIComponent(segs[0]);
+              if (segs.length > 0) requestedGrantha = safeDecodeDeep(segs[0]);
             }
             if (!requestedPad && pathname.startsWith('/pad/')) {
               const segs = pathname.slice('/pad/'.length).split('/').filter(Boolean);
-              if (segs.length > 0) requestedPad = decodeURIComponent(segs[0]);
+              if (segs.length > 0) requestedPad = safeDecodeDeep(segs[0]);
             }
             if (!requestedAuthor && pathname.startsWith('/sant/')) {
               const segs = pathname.slice('/sant/'.length).split('/').filter(Boolean);
-              if (segs.length > 0) requestedAuthor = decodeURIComponent(segs[0]);
+              if (segs.length > 0) requestedAuthor = safeDecodeDeep(segs[0]);
             }
           } catch {}
         }
@@ -1351,7 +1352,9 @@ export const SacredDatabase = {
 
   getSaintBySlugOrName(identifier: string): CanonicalSaint | undefined {
     if (!identifier) return undefined;
-    const clean = identifier.trim().toLowerCase();
+    const decoded = safeDecodeDeep(identifier).trim();
+    if (!decoded) return undefined;
+    const clean = decoded.toLowerCase();
     const direct = allSaints.find(
       (s) =>
         s.slug.toLowerCase() === clean ||
@@ -1360,16 +1363,31 @@ export const SacredDatabase = {
         (s.nameEng && s.nameEng.toLowerCase() === clean)
     );
     if (direct) return direct;
-    const stripped = clean
-      .replace(/^(?:shri|sri|sant|goswami|swami|mahakavi|bhakt|mahaprabhu)-+/g, '')
-      .replace(/-+(?:ji|mahaprabhu)$/g, '');
-    if (stripped && stripped !== clean) {
-      return allSaints.find(
-        (s) =>
-          s.slug.toLowerCase() === stripped ||
-          s.slug.toLowerCase() === `${stripped}-ji` ||
-          (s.nameEng && s.nameEng.toLowerCase() === stripped)
-      );
+
+    const stripped = stripSaintHonorifics(decoded);
+    const compactInput = compactSaintKey(decoded);
+    if (stripped || compactInput) {
+      const compactMatch = allSaints.find((s) => {
+        const sCompactSlug = compactSaintKey(s.slug);
+        const sCompactName = compactSaintKey(s.name);
+        const sCompactEng = s.nameEng ? compactSaintKey(s.nameEng) : '';
+        return (
+          (compactInput && (sCompactSlug === compactInput || sCompactName === compactInput || sCompactEng === compactInput)) ||
+          (stripped && (s.slug.toLowerCase() === stripped || s.name.toLowerCase() === stripped || (s.nameEng && s.nameEng.toLowerCase() === stripped)))
+        );
+      });
+      if (compactMatch) return compactMatch;
+
+      if (compactInput.length >= 4) {
+        return allSaints.find((s) => {
+          const sCompactName = compactSaintKey(s.name);
+          const sCompactSlug = compactSaintKey(s.slug);
+          return (
+            (sCompactName.length >= 4 && (sCompactName.includes(compactInput) || compactInput.includes(sCompactName))) ||
+            (sCompactSlug.length >= 4 && (sCompactSlug.includes(compactInput) || compactInput.includes(sCompactSlug)))
+          );
+        });
+      }
     }
     return undefined;
   },
@@ -1657,33 +1675,38 @@ export const SacredDatabase = {
    */
   getPadasByAuthor(authorName: string): SacredPad[] {
     if (!authorName) return [];
-    const rawClean = authorName.trim().toLowerCase();
+    const decoded = safeDecodeDeep(authorName).trim();
+    if (!decoded) return [];
+    const rawClean = decoded.toLowerCase();
     if (authorCache.has(rawClean)) {
       const cached = authorCache.get(rawClean)!;
       if (cached.length > 0) return cached;
     }
 
-    const coreName = rawClean
-      .replace(/\(.*?\)/g, '')
-      .replace(/^श्री\s+/, '')
-      .replace(/\s+जी$/, '')
-      .trim();
+    const saint = this.getSaintBySlugOrName(decoded);
+    const coreName = stripSaintHonorifics(decoded);
+    const compactCore = compactSaintKey(decoded);
+    const saintCore = saint ? stripSaintHonorifics(saint.name) : coreName;
+    const saintCompact = saint ? compactSaintKey(saint.name) : compactCore;
 
     const result = deduplicatePadas(allPadas.filter((p) => {
       const pAuthor = (p.author || '').toLowerCase();
+      if (!pAuthor) return false;
       if (pAuthor.includes(rawClean)) return true;
+      if (saintCore && pAuthor.includes(saintCore)) return true;
       if (coreName && pAuthor.includes(coreName)) return true;
-      const pCore = pAuthor
-        .replace(/\(.*?\)/g, '')
-        .replace(/^श्री\s+/, '')
-        .replace(/\s+जी$/, '')
-        .trim();
-      if (pCore === coreName || (coreName && pCore.includes(coreName)) || (pCore && coreName.includes(pCore))) return true;
+      const pCore = stripSaintHonorifics(p.author || '');
+      const pCompact = compactSaintKey(p.author || '');
+      if (pCore && (pCore === coreName || pCore === saintCore)) return true;
+      if (pCompact && (pCompact === compactCore || pCompact === saintCompact)) return true;
+      if (compactCore.length >= 4 && pCompact.length >= 4 && (pCompact.includes(compactCore) || compactCore.includes(pCompact))) return true;
+      if (saintCompact.length >= 4 && pCompact.length >= 4 && (pCompact.includes(saintCompact) || saintCompact.includes(pCompact))) return true;
       return false;
     }));
 
     if (result.length > 0) {
       authorCache.set(rawClean, result);
+      if (saintCompact) authorCache.set(saintCompact, result);
     }
     return result;
   },
@@ -1693,56 +1716,64 @@ export const SacredDatabase = {
    */
   async ensureAuthorPadasLoaded(authorName: string): Promise<SacredPad[]> {
     if (!authorName) return [];
-    const rawClean = authorName.trim().toLowerCase();
-    const coreName = rawClean
-      .replace(/\(.*?\)/g, '')
-      .replace(/^श्री\s+/, '')
-      .replace(/\s+जी$/, '')
-      .trim();
+    const decoded = safeDecodeDeep(authorName).trim();
+    if (!decoded) return [];
+    const rawClean = decoded.toLowerCase();
+    const saint = this.getSaintBySlugOrName(decoded);
+    const coreName = stripSaintHonorifics(decoded);
+    const compactCore = compactSaintKey(decoded);
+    const saintCompact = saint ? compactSaintKey(saint.name) : compactCore;
 
     // Check if we already have sufficient padas in memory
-    const existing = this.getPadasByAuthor(authorName);
+    const existing = this.getPadasByAuthor(decoded);
     if (existing && existing.length >= 10) {
       return existing;
     }
 
     const chunksToLoad = new Set<string>();
 
-    // 1. Direct relational lookup via scripture hierarchy (covers all 764 authors)
+    // 1. Relational lookup across ALL matching author spellings in hierarchy
     const hierarchy = cachedHierarchy || (await this.getScriptureHierarchy());
     if (hierarchy?.authors) {
-      const match =
-        hierarchy.authors[authorName] ||
-        Object.entries(hierarchy.authors).find(([k]) => {
-          const kClean = k.trim().toLowerCase();
-          const kCore = kClean.replace(/\(.*?\)/g, '').replace(/^श्री\s+/, '').replace(/\s+जी$/, '').trim();
-          return kClean === rawClean || kCore === coreName || (coreName && kCore.includes(coreName)) || (kCore && coreName.includes(kCore));
-        })?.[1];
+      for (const [k, info] of Object.entries(hierarchy.authors)) {
+        const kClean = k.trim().toLowerCase();
+        const kCore = stripSaintHonorifics(k);
+        const kCompact = compactSaintKey(k);
+        const matches =
+          kClean === rawClean ||
+          (coreName && (kCore === coreName || (kCore.length >= 4 && coreName.length >= 4 && (kCore.includes(coreName) || coreName.includes(kCore))))) ||
+          (compactCore && (kCompact === compactCore || (kCompact.length >= 4 && compactCore.length >= 4 && (kCompact.includes(compactCore) || compactCore.includes(kCompact))))) ||
+          (saintCompact && (kCompact === saintCompact || (kCompact.length >= 4 && saintCompact.length >= 4 && (kCompact.includes(saintCompact) || saintCompact.includes(kCompact)))));
 
-      if (match?.granthas && match.granthas.length > 0) {
-        match.granthas.forEach((g) => chunksToLoad.add(g));
+        if (matches && info?.granthas && info.granthas.length > 0) {
+          info.granthas.forEach((g) => chunksToLoad.add(g));
+        }
       }
     }
 
     // 2. Specific heuristic fallbacks if not matched in hierarchy
     if (chunksToLoad.size === 0) {
-      if (coreName.includes('रसखान')) chunksToLoad.add('raskhan-padavali');
-      else if (coreName.includes('नागरीदास')) chunksToLoad.add('nagaridas-vani');
-      else if (coreName.includes('सूरदास')) chunksToLoad.add('sur-sagar');
-      else if (coreName.includes('मीरा')) chunksToLoad.add('meera-padavali');
-      else if (coreName.includes('व्यास')) chunksToLoad.add('vyas-vani');
-      else if (coreName.includes('हरिवंश') || coreName.includes('हित')) chunksToLoad.add('hit-chaurasi');
-      else if (coreName.includes('हरिदास')) chunksToLoad.add('kelimal');
-      else if (coreName.includes('बिहारिन')) chunksToLoad.add('biharin-dev-vani');
-      else if (coreName.includes('नारायण स्वामी')) chunksToLoad.add('narayan-swami-vani');
-      else if (coreName.includes('ललित किशोरी')) chunksToLoad.add('lalit-kishori-vani');
-      else if (coreName.includes('ध्रुवदास')) chunksToLoad.add('bayalees-leela');
-      else if (coreName.includes('परमानन्द')) chunksToLoad.add('paramanand-sagar');
-      else if (coreName.includes('चन्द्रसखी')) chunksToLoad.add('chandrasakhi-padavali');
-      else if (coreName.includes('वाल्मीकि')) chunksToLoad.add('valmiki-ramayana');
-      else if (coreName.includes('वेदव्यास')) chunksToLoad.add('shrimad-bhagavatam');
-      else if (coreName.includes('तुलसीदास')) chunksToLoad.add('ramcharitmanas');
-      else if (coreName.includes('रसिक परंपरा')) chunksToLoad.add('stotras');
+      if (compactCore.includes('रसखान')) chunksToLoad.add('raskhan-padavali');
+      else if (compactCore.includes('नागरीदास')) chunksToLoad.add('nagaridas-vani');
+      else if (compactCore.includes('सूरदास')) chunksToLoad.add('sur-sagar');
+      else if (compactCore.includes('मीरा')) chunksToLoad.add('meera-padavali');
+      else if (compactCore.includes('व्यास')) chunksToLoad.add('vyas-vani');
+      else if (compactCore.includes('हरिवंश') || compactCore.includes('हित')) chunksToLoad.add('hit-chaurasi');
+      else if (compactCore.includes('हरिदास')) chunksToLoad.add('kelimal');
+      else if (compactCore.includes('बिहारिन')) chunksToLoad.add('biharin-dev-vani');
+      else if (compactCore.includes('नारायणस्वामी')) chunksToLoad.add('narayan-swami-vani');
+      else if (compactCore.includes('ललितकिशोरी')) chunksToLoad.add('lalit-kishori-vani');
+      else if (compactCore.includes('ध्रुवदास')) chunksToLoad.add('bayalees-leela');
+      else if (compactCore.includes('परमानन्द')) chunksToLoad.add('paramanand-sagar');
+      else if (compactCore.includes('चन्द्रसखी')) chunksToLoad.add('chandrasakhi-padavali');
+      else if (compactCore.includes('चतुर्भुज')) {
+        chunksToLoad.add('rasik-vani-sangrah');
+        chunksToLoad.add('braj-dham-mahatmya');
+      }
+      else if (compactCore.includes('वाल्मीकि')) chunksToLoad.add('valmiki-ramayana');
+      else if (compactCore.includes('वेदव्यास')) chunksToLoad.add('shrimad-bhagavatam');
+      else if (compactCore.includes('तुलसीदास')) chunksToLoad.add('ramcharitmanas');
+      else if (compactCore.includes('रसिकपरंपरा')) chunksToLoad.add('stotras');
       else {
         // General rasik saints (Kishori Ali, Vitthal Vipul, Giridhar Lal, Bhori Sakhi, etc.)
         chunksToLoad.add('rasik-vani-sangrah');
@@ -1760,8 +1791,10 @@ export const SacredDatabase = {
     // Invalidate authorCache so fresh hydrated padas are immediately indexed
     authorCache.delete(rawClean);
     if (coreName) authorCache.delete(coreName);
+    if (compactCore) authorCache.delete(compactCore);
+    if (saintCompact) authorCache.delete(saintCompact);
 
-    return this.getPadasByAuthor(authorName);
+    return this.getPadasByAuthor(decoded);
   },
 
   /**

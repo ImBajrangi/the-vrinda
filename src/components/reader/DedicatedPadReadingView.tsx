@@ -22,7 +22,7 @@ import {
 import { SacredPad } from '../../types/devotional';
 import { SacredDatabase } from '../../services/sacredDatabase';
 import { extractPurePadaTitle } from '../../utils/padaTitle';
-import { transliterateDevanagari } from '../../utils/transliterate';
+import { transliterateDevanagari, toAsciiSlug } from '../../utils/transliterate';
 import { BrajWordStudyPanel } from './BrajWordStudyPanel';
 import { SacredDiscoveryShelf } from '../common/SacredDiscoveryShelf';
 import {
@@ -141,7 +141,7 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
 
   const granthaLabel = granthaMeta?.name || 'रसिक वाणी संग्रह';
   const granthaId = pad?.collectionId || 'hit-chaurasi';
-  const saintSlug = saintMeta?.slug || encodeURIComponent(pad?.author || 'rasik-sant');
+  const saintSlug = saintMeta?.slug || toAsciiSlug(pad?.author || 'rasik-sant');
   const resolvedRagaSlug = useMemo(
     () => resolveRagaSlug(pad?.rag, pad?.slug || pad?.id),
     [pad?.rag, pad?.slug, pad?.id]
