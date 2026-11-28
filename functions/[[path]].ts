@@ -196,6 +196,60 @@ const EPICS_META: Record<string, { name: string; author: string; desc: string }>
   },
 };
 
+const EPIC_SECTIONS: Record<string, Array<{ slug: string; name: string; subtitle: string; unitPlural: string }>> = {
+  'shrimad-bhagavatam': [
+    { slug: 'skandh-1', name: 'प्रथम स्कन्ध', subtitle: 'सृष्टि एवं भक्त चरित्र लीला', unitPlural: 'अध्याय' },
+    { slug: 'skandh-2', name: 'द्वितीय स्कन्ध', subtitle: 'विराट रूप एवं भागवत धर्म', unitPlural: 'अध्याय' },
+    { slug: 'skandh-3', name: 'तृतीय स्कन्ध', subtitle: 'कपिल गीता एवं वराह अवतार', unitPlural: 'अध्याय' },
+    { slug: 'skandh-4', name: 'चतुर्थ स्कन्ध', subtitle: 'ध्रुव चरित्र एवं सती चरित्र', unitPlural: 'अध्याय' },
+    { slug: 'skandh-5', name: 'पञ्चम स्कन्ध', subtitle: 'ऋषभदेव एवं जड़भरत चरित्र', unitPlural: 'अध्याय' },
+    { slug: 'skandh-6', name: 'षष्ठ स्कन्ध', subtitle: 'अजामिल एवं वृत्रासुर चरित्र', unitPlural: 'अध्याय' },
+    { slug: 'skandh-7', name: 'सप्तम स्कन्ध', subtitle: 'प्रह्लाद चरित्र एवं नृसिंह अवतार', unitPlural: 'अध्याय' },
+    { slug: 'skandh-8', name: 'अष्टम स्कन्ध', subtitle: 'गजेन्द्र मोक्ष एवं वामन अवतार', unitPlural: 'अध्याय' },
+    { slug: 'skandh-9', name: 'नवम स्कन्ध', subtitle: 'सूर्यवंश एवं श्रीराम चरित्र', unitPlural: 'अध्याय' },
+    { slug: 'skandh-10', name: 'दशम स्कन्ध', subtitle: 'श्रीकृष्ण बाल, रास एवं द्वारका लीला', unitPlural: 'अध्याय' },
+    { slug: 'skandh-11', name: 'एकादश स्कन्ध', subtitle: 'उद्धव गीता एवं ज्ञानोपदेश', unitPlural: 'अध्याय' },
+    { slug: 'skandh-12', name: 'द्वादश स्कन्ध', subtitle: 'कलिधर्म एवं भागवत उपसंहार', unitPlural: 'अध्याय' },
+  ],
+  'valmiki-ramayana': [
+    { slug: 'bal-kand', name: 'बालकाण्ड', subtitle: 'श्रीराम अवतार एवं सीता विवाह', unitPlural: 'सर्ग' },
+    { slug: 'ayodhya-kand', name: 'अयोध्याकाण्ड', subtitle: 'वनगमन एवं भरत मिलाप', unitPlural: 'सर्ग' },
+    { slug: 'aranya-kand', name: 'अरण्यकाण्ड', subtitle: 'दण्डकवन, शबरी एवं सीता हरण', unitPlural: 'सर्ग' },
+    { slug: 'sundar-kand', name: 'सुन्दरकाण्ड', subtitle: 'हनुमान लंका गमन एवं अशोक वाटिका', unitPlural: 'सर्ग' },
+    { slug: 'yuddha-kand', name: 'युद्धकाण्ड', subtitle: 'रावण वध एवं श्रीराम राज्याभिषेक', unitPlural: 'सर्ग' },
+  ],
+};
+
+function getEpicChapterList(granthaId: string, sectionSlug?: string) {
+  const prefix = `${granthaId}:`;
+  const rows: Array<{ id: string; chapterName: string; verseCount: number; openingVerse: string }> = [];
+  for (const [k, raw] of Object.entries(CHAPTER_SNIPPETS)) {
+    if (!k.startsWith(prefix)) continue;
+    const ch = raw as any;
+    const id = ch.chapterId || k.slice(prefix.length);
+    if (sectionSlug && !id.startsWith(`${sectionSlug}-`)) continue;
+    rows.push({
+      id,
+      chapterName: ch.chapterName || id,
+      verseCount: ch.verseCount || 0,
+      openingVerse: ch.openingVerse || '',
+    });
+  }
+  const secOrder = EPIC_SECTIONS[granthaId] || [];
+  const secRank = new Map(secOrder.map((s, idx) => [s.slug, idx]));
+  rows.sort((a, b) => {
+    const aSec = secOrder.find((s) => a.id.startsWith(`${s.slug}-`))?.slug || '';
+    const bSec = secOrder.find((s) => b.id.startsWith(`${s.slug}-`))?.slug || '';
+    const ra = secRank.has(aSec) ? secRank.get(aSec)! : 999;
+    const rb = secRank.has(bSec) ? secRank.get(bSec)! : 999;
+    if (ra !== rb) return ra - rb;
+    const na = parseInt(a.id.match(/(\d+)$/)?.[1] || '0', 10);
+    const nb = parseInt(b.id.match(/(\d+)$/)?.[1] || '0', 10);
+    return na - nb;
+  });
+  return rows;
+}
+
 const saintsList: any[] = Array.isArray(canonicalSaintsData)
   ? canonicalSaintsData
   : (canonicalSaintsData as any)?.default || [];
@@ -1980,6 +2034,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     `;
   } else if (qGrantha && EPICS_META[qGrantha]) {
     const epic = EPICS_META[qGrantha];
+    const epicSections = EPIC_SECTIONS[qGrantha] || [];
     if (qChapter || epicPad?.chapter) {
       let targetChapter = qChapter || epicPad!.chapter;
       targetChapter = normalizeEpicChapterSlug(qGrantha, targetChapter);
@@ -1991,13 +2046,94 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
       } else if (qGrantha === 'valmiki-ramayana') {
         const decCh = decodeURIComponent(targetChapter).toLowerCase();
         if (/sundar|सुन्दर/i.test(decCh) && !decCh.includes('-sarga-')) {
-          targetChapter = 'sundar-kand-sarga-1';
+          targetChapter = 'sundar-kand';
         }
       }
+      const matchedSection = epicSections.find((s) => s.slug === targetChapter);
+      if (matchedSection) {
+        const secChapters = getEpicChapterList(qGrantha, matchedSection.slug);
+        const totalVerses = secChapters.reduce((sum, c) => sum + (c.verseCount || 0), 0);
+        title = `${matchedSection.name} (${matchedSection.subtitle}) — ${epic.name} • समस्त ${secChapters.length} ${matchedSection.unitPlural} | वृन्दोपनिषद्`;
+        description = `${epic.name} के ${matchedSection.name} (${matchedSection.subtitle}) के सभी ${secChapters.length} ${matchedSection.unitPlural} (${totalVerses.toLocaleString('en-US')} श्लोक) का संपूर्ण मूल संस्कृत पाठ एवं पारायण। प्रणेता: ${epic.author}।`;
+        canonicalUrl = `https://path.vrindopnishad.in/grantha/${encodeURIComponent(qGrantha)}/${encodeURIComponent(matchedSection.slug)}`;
+        customKeywords = [
+          `${epic.name} ${matchedSection.name}`,
+          matchedSection.name,
+          matchedSection.subtitle,
+          epic.name,
+          epic.author,
+          `${formatSlug(qGrantha)} ${formatSlug(matchedSection.slug)}`,
+          'sanatan mahagranth parayana',
+          'vrindopnisad path',
+        ].join(', ');
+        entitySchema = {
+          '@type': 'CollectionPage',
+          '@id': `${canonicalUrl}#section`,
+          'name': `${epic.name} — ${matchedSection.name} (${matchedSection.subtitle})`,
+          'description': description,
+          'url': canonicalUrl,
+          'inLanguage': ['hi', 'sa'],
+          'isPartOf': {
+            '@type': 'Book',
+            '@id': `https://path.vrindopnishad.in/grantha/${encodeURIComponent(qGrantha)}#book`,
+            'name': epic.name,
+          },
+        };
+        extraSchemas.push({
+          '@type': 'BreadcrumbList',
+          '@id': `${canonicalUrl}#breadcrumb`,
+          'itemListElement': [
+            { '@type': 'ListItem', 'position': 1, 'name': 'महाग्रंथ पारायण', 'item': 'https://path.vrindopnishad.in/' },
+            { '@type': 'ListItem', 'position': 2, 'name': epic.name, 'item': `https://path.vrindopnishad.in/grantha/${encodeURIComponent(qGrantha)}` },
+            { '@type': 'ListItem', 'position': 3, 'name': matchedSection.name, 'item': canonicalUrl },
+          ],
+        });
+        dynamicRootHtml = `
+          <article class="sanctuary-ssr-content" style="max-width: 920px; margin: 0 auto; padding: 2.5rem 1.25rem; font-family: 'Noto Serif Devanagari', Georgia, serif; color: #1c1917; line-height: 1.8;">
+            <nav aria-label="Breadcrumb" style="margin-bottom: 1.5rem; font-size: 0.875rem;">
+              <a href="https://path.vrindopnishad.in/" style="color: #b45309; text-decoration: none;">महाग्रंथ पारायण</a> &rsaquo;
+              <a href="https://path.vrindopnishad.in/grantha/${encodeURIComponent(qGrantha)}" style="color: #b45309; text-decoration: none;">${epic.name}</a> &rsaquo;
+              <span style="color: #78716c;">${matchedSection.name}</span>
+            </nav>
+            <header style="margin-bottom: 2rem; border-bottom: 2px solid #fef3c7; padding-bottom: 1.5rem;">
+              <h1 class="sanctuary-ssr-title" style="font-size: 2.1rem; font-weight: 700; color: #1c1917; margin: 0 0 0.5rem 0;">${epic.name} — ${matchedSection.name}</h1>
+              <p style="font-size: 1.05rem; color: #78716c; margin: 0;">${matchedSection.subtitle} • कुल ${secChapters.length} ${matchedSection.unitPlural} • ${totalVerses.toLocaleString('en-US')} श्लोक • प्रणेता: <strong>${epic.author}</strong></p>
+            </header>
+            <section style="margin-bottom: 2rem;">
+              <h2 style="font-size: 1.25rem; font-weight: 600; color: #78350f; margin: 0 0 1rem 0;">${matchedSection.name} के समस्त ${matchedSection.unitPlural} सूचकांक</h2>
+              <ul style="list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.75rem;">
+                ${secChapters.map((c) => `
+                  <li>
+                    <a href="https://path.vrindopnishad.in/grantha/${encodeURIComponent(qGrantha)}/${encodeURIComponent(c.id)}" style="display: block; padding: 0.75rem 1rem; background: #fffbeb; border: 1px solid #fde68a; border-radius: 0.5rem; color: #78350f; text-decoration: none; font-weight: 600;">
+                      <div>${c.chapterName}</div>
+                      <div style="font-size: 0.8rem; color: #a8a29e; font-weight: 400; margin-top: 0.15rem;">${c.verseCount} श्लोक &rarr;</div>
+                    </a>
+                  </li>
+                `).join('')}
+              </ul>
+            </section>
+            <section style="margin-top: 2rem; padding: 1.5rem; background: #fafaf9; border-radius: 0.75rem; border: 1px solid #e7e5e4;">
+              <h2 style="font-size: 1.15rem; font-weight: 600; color: #44403c; margin: 0 0 0.75rem 0;">${epic.name} के अन्य ${matchedSection.unitPlural === 'सर्ग' ? 'काण्ड' : 'स्कन्ध'}</h2>
+              <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                ${epicSections.map((sec) => `
+                  <a href="https://path.vrindopnishad.in/grantha/${encodeURIComponent(qGrantha)}/${encodeURIComponent(sec.slug)}" style="display: inline-block; padding: 0.4rem 0.85rem; background: ${sec.slug === matchedSection.slug ? '#fef08a' : '#fff'}; border: 1px solid #e7e5e4; border-radius: 9999px; color: #78350f; text-decoration: none; font-size: 0.875rem; font-weight: 600;">${sec.name}</a>
+                `).join('')}
+              </div>
+            </section>
+          </article>
+        `;
+      } else {
       const chSnippet = getChapterSnippet(qGrantha, targetChapter);
       const chName = chSnippet ? chSnippet.chapterName : targetChapter;
       const chOpeningVerse = chSnippet?.openingVerse || `${epic.name} का पावन अध्याय ${chName}`;
       const chVerseCount = chSnippet?.verseCount || 0;
+      const parentSection = epicSections.find((s) => targetChapter.startsWith(`${s.slug}-`)) || null;
+      const allEpicChapters = getEpicChapterList(qGrantha);
+      const chIdx = allEpicChapters.findIndex((c) => c.id === targetChapter);
+      const prevCh = chIdx > 0 ? allEpicChapters[chIdx - 1] : null;
+      const nextCh = chIdx >= 0 && chIdx < allEpicChapters.length - 1 ? allEpicChapters[chIdx + 1] : null;
+      const siblingStart = Math.max(0, chIdx - 6);
+      const siblingChapters = allEpicChapters.slice(siblingStart, siblingStart + 14).filter((c) => c.id !== targetChapter);
 
       title = `${chName} (${epic.name}) • प्रणेता: ${epic.author} | वृन्दोपनिषद् 2.0 (Vrindopnishad)`;
       description = `«${chOpeningVerse}» ${epic.name} का पावन अध्याय ${chName} (${chVerseCount} श्लोक)। मूल श्लोक, पाठ व पारायण। वृन्दोपनिषद् 2.0`;
@@ -2153,6 +2289,19 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
           </section>
 
           <!-- Internal Cross-Linking Grid (Zero Dead Ends for Crawlers) -->
+          ${(prevCh || nextCh || parentSection) ? `
+          <nav aria-label="Chapter Navigation" style="margin-top: 1.5rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; padding: 1rem; background: #fffbeb; border: 1px solid #fde68a; border-radius: 0.75rem;">
+            ${prevCh ? `<a href="https://path.vrindopnishad.in/grantha/${encodeURIComponent(qGrantha)}/${encodeURIComponent(prevCh.id)}" style="color: #b45309; font-weight: 600; text-decoration: none;">&larr; ${prevCh.chapterName}</a>` : '<span></span>'}
+            ${parentSection ? `<a href="https://path.vrindopnishad.in/grantha/${encodeURIComponent(qGrantha)}/${encodeURIComponent(parentSection.slug)}" style="color: #78350f; font-weight: 700; text-decoration: underline;">${parentSection.name} सूचकांक</a>` : ''}
+            ${nextCh ? `<a href="https://path.vrindopnishad.in/grantha/${encodeURIComponent(qGrantha)}/${encodeURIComponent(nextCh.id)}" style="color: #b45309; font-weight: 600; text-decoration: none;">${nextCh.chapterName} &rarr;</a>` : '<span></span>'}
+          </nav>` : ''}
+          ${siblingChapters.length > 0 ? `
+          <section style="margin-top: 1.5rem; padding: 1.25rem; background: #fff; border: 1px solid #e7e5e4; border-radius: 0.75rem;">
+            <h2 style="font-size: 1.1rem; font-weight: 600; color: #78350f; margin: 0 0 0.75rem 0;">${epic.name} — समीपवर्ती ${parentSection ? `${parentSection.name} ` : ''}अध्याय</h2>
+            <ul style="list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.5rem;">
+              ${siblingChapters.map((sc) => `<li><a href="https://path.vrindopnishad.in/grantha/${encodeURIComponent(qGrantha)}/${encodeURIComponent(sc.id)}" style="display: block; padding: 0.45rem 0.75rem; background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 0.45rem; color: #78350f; text-decoration: none; font-size: 0.9rem;">${sc.chapterName}</a></li>`).join('')}
+            </ul>
+          </section>` : ''}
           <section style="margin-top: 2rem; padding: 1.5rem; background-color: #fafaf9; border-radius: 0.75rem; border: 1px solid #e7e5e4;">
             <h2 style="font-size: 1.25rem; font-weight: 600; color: #44403c; margin: 0 0 1rem 0;">महाग्रंथ पारायण नेविगेशन</h2>
             <ul style="list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem;">
@@ -2170,9 +2319,12 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
           </footer>
         </article>
       `;
+      }
     } else {
-      title = `${epic.name} (${epic.author}) • संपूर्ण मूल पाठ व पारायण | वृन्दोपनिषद् 2.0 (Vrindopnishad)`;
-      description = `${epic.desc}। प्रणेता: ${epic.author}। वृन्दोपनिषद् 2.0`;
+      const epicChapters = getEpicChapterList(qGrantha);
+      const totalEpicVerses = epicChapters.reduce((s, c) => s + (c.verseCount || 0), 0);
+      title = `${epic.name} (${epic.author}) • संपूर्ण ${epicChapters.length} अध्याय व मूल पारायण | वृन्दोपनिषद् 2.0 (Vrindopnishad)`;
+      description = `${epic.desc}। कुल ${epicChapters.length} अध्याय व ${totalEpicVerses.toLocaleString('en-US')} श्लोक। प्रणेता: ${epic.author}। वृन्दोपनिषद् 2.0`;
       canonicalUrl = `https://path.vrindopnishad.in/grantha/${encodeURIComponent(qGrantha)}`;
 
       entitySchema = {
@@ -2182,6 +2334,51 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
         'author': { '@type': 'Person', 'name': epic.author },
         'description': epic.desc,
       };
+      extraSchemas.push({
+        '@type': 'BreadcrumbList',
+        '@id': `${canonicalUrl}#breadcrumb`,
+        'itemListElement': [
+          { '@type': 'ListItem', 'position': 1, 'name': 'महाग्रंथ पारायण', 'item': 'https://path.vrindopnishad.in/' },
+          { '@type': 'ListItem', 'position': 2, 'name': epic.name, 'item': canonicalUrl },
+        ],
+      });
+      dynamicRootHtml = `
+        <article class="sanctuary-ssr-content" style="max-width: 960px; margin: 0 auto; padding: 2.5rem 1.25rem; font-family: 'Noto Serif Devanagari', Georgia, serif; color: #1c1917; line-height: 1.8;">
+          <nav aria-label="Breadcrumb" style="margin-bottom: 1.5rem; font-size: 0.875rem;">
+            <a href="https://path.vrindopnishad.in/" style="color: #b45309; text-decoration: none;">महाग्रंथ पारायण</a> &rsaquo;
+            <span style="color: #78716c;">${epic.name}</span>
+          </nav>
+          <header style="margin-bottom: 2rem; border-bottom: 2px solid #fef3c7; padding-bottom: 1.5rem;">
+            <h1 class="sanctuary-ssr-title" style="font-size: 2.25rem; font-weight: 700; color: #1c1917; margin: 0 0 0.5rem 0;">${epic.name}</h1>
+            <p style="font-size: 1rem; color: #78716c; margin: 0;">${epic.desc} • कुल ${epicChapters.length} अध्याय • ${totalEpicVerses.toLocaleString('en-US')} श्लोक • प्रणेता: <strong>${epic.author}</strong></p>
+          </header>
+          ${epicSections.length > 0 ? `
+          <section style="margin-bottom: 2rem;">
+            <h2 style="font-size: 1.3rem; font-weight: 700; color: #78350f; margin: 0 0 1rem 0;">प्रमुख स्कन्ध / काण्ड सूचकांक</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0.75rem;">
+              ${epicSections.map((sec) => {
+                const cnt = epicChapters.filter((c) => c.id.startsWith(`${sec.slug}-`)).length;
+                return `<a href="https://path.vrindopnishad.in/grantha/${encodeURIComponent(qGrantha)}/${encodeURIComponent(sec.slug)}" style="display: block; padding: 0.85rem 1rem; background: #fffbeb; border: 1px solid #fde68a; border-radius: 0.65rem; color: #78350f; text-decoration: none;">
+                  <div style="font-weight: 700; font-size: 1rem;">${sec.name}</div>
+                  <div style="font-size: 0.85rem; color: #78716c;">${sec.subtitle} (${cnt} ${sec.unitPlural})</div>
+                </a>`;
+              }).join('')}
+            </div>
+          </section>` : ''}
+          <section>
+            <h2 style="font-size: 1.3rem; font-weight: 700; color: #78350f; margin: 0 0 1rem 0;">समस्त ${epicChapters.length} अध्याय व सर्ग पारायण सूची</h2>
+            <ul style="list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.6rem;">
+              ${epicChapters.map((c) => `
+                <li>
+                  <a href="https://path.vrindopnishad.in/grantha/${encodeURIComponent(qGrantha)}/${encodeURIComponent(c.id)}" style="display: block; padding: 0.6rem 0.85rem; background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 0.5rem; color: #78350f; text-decoration: none; font-size: 0.92rem;">
+                    <strong>${c.chapterName}</strong> <span style="color: #a8a29e; font-size: 0.8rem;">(${c.verseCount} श्लोक)</span>
+                  </a>
+                </li>
+              `).join('')}
+            </ul>
+          </section>
+        </article>
+      `;
     }
   } else if (qGrantha && (GRANTHAS_MAP.has(qGrantha) || GRANTHAS_MAP.has(decodeURIComponent(qGrantha).trim()))) {
     const g = GRANTHAS_MAP.get(qGrantha) || GRANTHAS_MAP.get(decodeURIComponent(qGrantha).trim())!;
@@ -3065,6 +3262,19 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
                   <a href="/grantha/${id}" style="display: inline-block; padding: 0.4rem 0.85rem; background: #fef3c7; color: #92400e; border-radius: 9999px; font-size: 0.85rem; font-weight: 600; text-decoration: none;">संपूर्ण अध्याय एवं पारायण &rarr;</a>
                 </div>
               `).join('')}
+            </section>
+            <section style="margin-top: 2rem; padding: 1.5rem; background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 0.75rem;">
+              <h2 style="font-size: 1.25rem; font-weight: 700; color: #78350f; margin: 0 0 1rem 0;">प्रमुख स्कन्ध, काण्ड व अध्याय सूचकांक</h2>
+              <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.5rem;">
+                ${(EPIC_SECTIONS['shrimad-bhagavatam'] || []).map((sec) => `<a href="/grantha/shrimad-bhagavatam/${sec.slug}" style="display: block; padding: 0.45rem 0.75rem; background: #fff; border: 1px solid #e7e5e4; border-radius: 0.45rem; color: #78350f; text-decoration: none; font-size: 0.9rem;">श्रीमद्भागवत — ${sec.name}</a>`).join('')}
+                ${(EPIC_SECTIONS['valmiki-ramayana'] || []).map((sec) => `<a href="/grantha/valmiki-ramayana/${sec.slug}" style="display: block; padding: 0.45rem 0.75rem; background: #fff; border: 1px solid #e7e5e4; border-radius: 0.45rem; color: #78350f; text-decoration: none; font-size: 0.9rem;">वाल्मीकि रामायण — ${sec.name}</a>`).join('')}
+                <a href="/grantha/ramcharitmanas/bal-kand" style="display: block; padding: 0.45rem 0.75rem; background: #fff; border: 1px solid #e7e5e4; border-radius: 0.45rem; color: #78350f; text-decoration: none; font-size: 0.9rem;">रामचरितमानस — बालकाण्ड</a>
+                <a href="/grantha/ramcharitmanas/sundar-kand" style="display: block; padding: 0.45rem 0.75rem; background: #fff; border: 1px solid #e7e5e4; border-radius: 0.45rem; color: #78350f; text-decoration: none; font-size: 0.9rem;">रामचरितमानस — सुन्दरकाण्ड</a>
+                <a href="/grantha/bhagavad-gita/adhyay-1" style="display: block; padding: 0.45rem 0.75rem; background: #fff; border: 1px solid #e7e5e4; border-radius: 0.45rem; color: #78350f; text-decoration: none; font-size: 0.9rem;">भगवद्गीता — अध्याय १ (अर्जुनविषादयोग)</a>
+                <a href="/grantha/bhagavad-gita/adhyay-12" style="display: block; padding: 0.45rem 0.75rem; background: #fff; border: 1px solid #e7e5e4; border-radius: 0.45rem; color: #78350f; text-decoration: none; font-size: 0.9rem;">भगवद्गीता — अध्याय १२ (भक्तियोग)</a>
+                <a href="/grantha/bhagavad-gita/adhyay-18" style="display: block; padding: 0.45rem 0.75rem; background: #fff; border: 1px solid #e7e5e4; border-radius: 0.45rem; color: #78350f; text-decoration: none; font-size: 0.9rem;">भगवद्गीता — अध्याय १८ (मोक्षसंन्यासयोग)</a>
+                <a href="/grantha/durga-saptashati/adhyay-1" style="display: block; padding: 0.45rem 0.75rem; background: #fff; border: 1px solid #e7e5e4; border-radius: 0.45rem; color: #78350f; text-decoration: none; font-size: 0.9rem;">दुर्गा सप्तशती — प्रथम अध्याय</a>
+              </div>
             </section>
           </article>
         `;

@@ -324,6 +324,19 @@ function createSitemapSuite(baseUrl, prefix = '') {
     // -------------------------------------------------------------
     const mainUrls = [
       { loc: `${baseUrl}/`, lastmod: today, changefreq: 'daily', priority: 1.0 },
+      // Dedicated Skandha (Bhagavatam) & Kanda (Valmiki Ramayana) section hubs for deeper crawl hierarchy & sitelinks
+      ...Array.from({ length: 12 }, (_, idx) => ({
+        loc: `${baseUrl}/grantha/shrimad-bhagavatam/skandh-${idx + 1}`,
+        lastmod: today,
+        changefreq: 'weekly',
+        priority: 0.9,
+      })),
+      ...['bal-kand', 'ayodhya-kand', 'aranya-kand', 'sundar-kand', 'yuddha-kand'].map((kandSlug) => ({
+        loc: `${baseUrl}/grantha/valmiki-ramayana/${kandSlug}`,
+        lastmod: today,
+        changefreq: 'weekly',
+        priority: 0.9,
+      })),
     ];
     const mainXml = buildUrlset(mainUrls);
 

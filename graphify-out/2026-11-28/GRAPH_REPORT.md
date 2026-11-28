@@ -1,11 +1,11 @@
 # Graph Report - vrindopnisad  (2026-11-28)
 
 ## Corpus Check
-- 1266 files · ~9,557,203 words
+- 1266 files · ~9,557,248 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 2351 nodes · 3789 edges · 254 communities (190 shown, 64 thin omitted)
+- 2351 nodes · 3790 edges · 255 communities (190 shown, 65 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 17 edges (avg confidence: 0.76)
 - Token cost: 0 input · 0 output
 
@@ -260,6 +260,7 @@
 - KathaSanctuary.tsx
 - CanonicalGrantha
 - resolveEdgeSaint
+- recoverMissingPadSlug
 
 ## God Nodes (most connected - your core abstractions)
 1. `SacredPad` - 52 edges
@@ -274,6 +275,8 @@
 10. `render()` - 24 edges
 
 ## Surprising Connections (you probably didn't know these)
+- `recoverMissingPadSlug()` --calls--> `toAsciiSlug()`  [EXTRACTED]
+  functions/[[path]].ts → src/utils/transliterate.ts
 - `resolveEdgeSaint()` --calls--> `compactSaintKey()`  [EXTRACTED]
   functions/[[path]].ts → src/utils/saintSlug.ts
 - `resolveEdgeSaint()` --calls--> `stripSaintHonorifics()`  [EXTRACTED]
@@ -282,17 +285,15 @@
   functions/[[path]].ts → src/utils/saintSlug.ts
 - `handleEdgeRequest()` --calls--> `toAsciiSlug()`  [EXTRACTED]
   functions/[[path]].ts → src/utils/transliterate.ts
-- `GlossaryView()` --references--> `react`  [EXTRACTED]
-  src/components/sections/GlossaryView.tsx → package.json
 
 ## Import Cycles
 - None detected.
 
-## Communities (254 total, 64 thin omitted)
+## Communities (255 total, 65 thin omitted)
 
 ### Community 0 - "[[path]].ts"
 Cohesion: 0.09
-Nodes (38): ALLOWED_GROQ_MODELS, BIOS_MAP, buildCachedRedirect(), CELEBRATED_PAD_SLUGS, CHAPTER_SNIPPETS, ensureCrawlIndex(), Env, EPICS_META (+30 more)
+Nodes (36): ALLOWED_GROQ_MODELS, BIOS_MAP, buildCachedRedirect(), CELEBRATED_PAD_SLUGS, CHAPTER_SNIPPETS, ensureCrawlIndex(), Env, EPICS_META (+28 more)
 
 ### Community 1 - "cacheService.ts"
 Cohesion: 0.07
@@ -1017,7 +1018,7 @@ Nodes (4): resolveEdgeSaint(), safeDecodeURIComponent(), SAINTS_COMPACT_MAP, SAI
 ## Knowledge Gaps
 - **1150 isolated node(s):** `Env`, `GRANTHA_ALIASES`, `SAINT_ALIASES`, `PagesFunction`, `EPICS_META` (+1145 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **64 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **65 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
@@ -1031,7 +1032,7 @@ _Questions this graph is uniquely positioned to answer:_
 - **What connects `Env`, `GRANTHA_ALIASES`, `SAINT_ALIASES` to the rest of the system?**
   _1150 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `[[path]].ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.08502024291497975 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.08858858858858859 - nodes in this community are weakly interconnected._
 - **Should `cacheService.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.06538461538461539 - nodes in this community are weakly interconnected._
 - **Should `devotionalSummaryService.ts` be split into smaller, more focused modules?**
