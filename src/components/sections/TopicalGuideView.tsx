@@ -566,9 +566,9 @@ export const TopicalGuideView: React.FC<TopicalGuideViewProps> = ({
       </div>
 
       <SectionBotCompanion
-        agentId="chintu"
+        agentId="rangadevi"
         className="mt-6"
-        heading="Chintu • Tradition & Guide Companion"
+        heading="Rangadevi Sakhi • Tradition & Guide Companion"
         subtitle={`Ask questions on ${guide.en.title} or explore Braj festivals & sampradayas`}
         quickPrompts={[`Summarize ${guide.en.title}`, 'Show upcoming Vrindavan festivals']}
       />

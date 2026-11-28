@@ -326,9 +326,9 @@ export const FestivalGuideView: React.FC<FestivalGuideViewProps> = ({
       </div>
 
       <SectionBotCompanion
-        agentId="chintu"
-        heading="Chintu • Festival & Rajbhog Guide"
-        subtitle="Ask Chintu about Ekadashi, Radhashtami, Sharad Purnima, Holi Utsav, and Rajbhog traditions"
+        agentId="rangadevi"
+        heading="Rangadevi Sakhi • Festival & Rajbhog Guide"
+        subtitle="Ask Rangadevi Sakhi about Ekadashi, Radhashtami, Sharad Purnima, Holi Utsav, and Rajbhog traditions"
         quickPrompts={['When is the next major Vrindavan festival?', 'Tell me about Radhashtami in Barsana']}
       />
     </div>

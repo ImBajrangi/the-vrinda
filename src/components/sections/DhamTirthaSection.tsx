@@ -531,10 +531,10 @@ export const DhamTirthaSection: React.FC<DhamTirthaSectionProps> = ({
       )}
 
       <SectionBotCompanion
-        agentId="moti"
+        agentId="indulekha"
         className="mt-6"
-        heading="Moti • Braj Parikrama & Dham Guide"
-        subtitle="Ask Moti for 84 Kos Parikrama halts, Seva Kunj guidelines, or temple darshan windows"
+        heading="Indulekha Sakhi • Braj Parikrama & Dham Guide"
+        subtitle="Ask Indulekha Sakhi for 84 Kos Parikrama halts, Seva Kunj guidelines, or temple darshan windows"
         quickPrompts={['Plan Vrindavan 1-day Parikrama', 'Banke Bihari Darshan open now?']}
       />
     </main>

@@ -372,9 +372,9 @@ export const ThemeHubView: React.FC<ThemeHubViewProps> = ({
       </div>
 
       <SectionBotCompanion
-        agentId="sita"
-        heading="Sita • Rasa & Theme Curator"
-        subtitle="Ask Sita about Seva, Nikunj Vihar, Ashtayama, or Virah Bhakti themes"
+        agentId="vishakha"
+        heading="Vishakha Sakhi • Rasa & Theme Curator"
+        subtitle="Ask Vishakha Sakhi about Seva, Nikunj Vihar, Ashtayama, or Virah Bhakti themes"
         quickPrompts={['Explain Nikunj Vihar theme', 'Explore Braj Glossary terms']}
       />
     </div>

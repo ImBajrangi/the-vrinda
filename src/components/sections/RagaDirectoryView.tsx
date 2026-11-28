@@ -444,12 +444,12 @@ export const RagaDirectoryView: React.FC<RagaDirectoryViewProps> = ({
       </div>
 
       <SectionBotCompanion
-        agentId="tara"
-        heading="Tara • Raga & Pad Sahayak"
+        agentId="tungavidya"
+        heading="Tungavidya Sakhi • Raga & Pad Sahayak"
         subtitle={
           activeSlug
-            ? `Ask Tara for Ashtayama time, mood & verses in Raga ${humanizeSlug(activeSlug)}`
-            : 'Ask Tara which Raga fits the current Ashtayama watch or explore any Rasik pad'
+            ? `Ask Tungavidya Sakhi for Ashtayama time, mood & verses in Raga ${humanizeSlug(activeSlug)}`
+            : 'Ask Tungavidya Sakhi which Raga fits the current Ashtayama watch or explore any Rasik pad'
         }
         quickPrompts={
           activeSlug

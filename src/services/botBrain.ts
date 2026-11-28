@@ -115,23 +115,23 @@ export function resolveBotReply(agent: SanctuaryBotAgent, rawQuery: string): Bot
     };
   }
 
-  // 6. FarmDirect / MyVilej & Offline Architecture Specific Knowledge
+  // 6. Seva / Prakriti & Offline Architecture Specific Knowledge
   if (lower.includes('harvest') || lower.includes('fresh')) {
     return {
-      text: 'Produce on MyVilej is harvested fresh at dawn across verified belts in Nashik, Niphad, and Pune and dispatched within 4–6 hours. In Vrindopnisad, dawn Mangala Seva begins at 5:00–5:30 AM.',
-      steps: ['Querying Kisan harvest desk', 'Checked dispatch windows', 'Response ready'],
+      text: 'Direct harvest lots open fresh at dawn and dispatch within 4–6 hours. In Vrindavan Dham, dawn Mangala Seva begins around 5:00–5:30 AM.',
+      steps: [`Querying ${agent.name} Seva desk`, 'Checked morning windows', 'Response ready'],
     };
   }
   if (lower.includes('order') || lower.includes('track') || lower.includes('delivery')) {
     return {
-      text: 'Order tracking monitors real-time harvest dispatch timestamps via India Post & local enablers. On Vrindopnisad, all your saved chapters and padas stay cached offline in IndexedDB.',
-      steps: ['Checking MyVilej Services telemetry', 'Verified delivery checkpoints', 'Formatted guidance'],
+      text: 'Seva dispatches track live morning timestamps, while all saved chapters and padas on Vrindopnisad stay cached offline in IndexedDB.',
+      steps: ['Checking Lavanga Sakha navigation telemetry', 'Verified checkpoints', 'Formatted guidance'],
     };
   }
-  if (lower.includes('organic') || lower.includes('verify') || lower.includes('payout') || lower.includes('split')) {
+  if (lower.includes('organic') || lower.includes('verify') || lower.includes('payout') || lower.includes('trust')) {
     return {
-      text: 'Verified farmers receive up to 78% of consumer value through 3-mode payouts (At Handover, Receiver Pays, or 50% Split + Balance Due) backed by NPOP / PGS-India audits.',
-      steps: ['Checking Trust & Platform verification rules', 'Validated escrow payout policy', 'Summary generated'],
+      text: 'Verified natural produce meets organic NPOP / PGS-India purity standards, and Vrindopnisad offline corpus verification runs locally in IndexedDB.',
+      steps: ['Checking Stoka-Krishna Sakha trust rules', 'Validated verification standards', 'Summary generated'],
     };
   }
   if (lower.includes('soil') || lower.includes('moisture') || lower.includes('drip') || lower.includes('water') || lower.includes('jeevamrit')) {

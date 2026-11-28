@@ -659,10 +659,10 @@ export const NityaUpasanaReader: React.FC<NityaUpasanaReaderProps> = ({
       )}
 
       <SectionBotCompanion
-        agentId="trishul"
+        agentId="madhumangal"
         className="mt-6"
-        heading="Trishul • Stotra & Daily Puja Guide"
-        subtitle="Ask Trishul about Rudrashtakam, Yamunashtakam, recitation times, or puja vidhi"
+        heading="Madhumangal Sakha • Stotra & Daily Puja Guide"
+        subtitle="Ask Madhumangal Sakha about Rudrashtakam, Yamunashtakam, recitation times, or puja vidhi"
         quickPrompts={['Explain Yamunashtakam significance', 'Best time to recite Stotras?']}
       />
     </main>

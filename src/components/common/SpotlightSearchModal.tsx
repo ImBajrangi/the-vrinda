@@ -783,15 +783,15 @@ export const SpotlightSearchModal: React.FC<SpotlightSearchModalProps> = ({
                     onClick={() => {
                       const prompt = query.trim();
                       onClose();
-                      queueAgentEvent('open-agent-hub', { agentId: 'tara', prompt });
+                      queueAgentEvent('open-agent-hub', { agentId: 'tungavidya', prompt });
                       window.dispatchEvent(
-                        new CustomEvent('open-agent-hub', { detail: { agentId: 'tara', prompt } })
+                        new CustomEvent('open-agent-hub', { detail: { agentId: 'tungavidya', prompt } })
                       );
                     }}
                     className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#1C140D] text-[#FFFDF9] text-xs font-semibold cursor-pointer"
                   >
                     <Sparkles className="w-3.5 h-3.5 text-[#FEF08A]" />
-                    <span>Tara से पूछें →</span>
+                    <span>Tungavidya Sakhi से पूछें →</span>
                   </button>
                 </div>
               )}

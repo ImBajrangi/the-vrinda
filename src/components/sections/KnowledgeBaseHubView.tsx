@@ -261,9 +261,9 @@ export const KnowledgeBaseHubView: React.FC<KnowledgeBaseHubViewProps> = ({
       )}
 
       <SectionBotCompanion
-        agentId="heera"
-        heading="Heera • Panchang & Knowledge Navigator"
-        subtitle="Ask Heera for today's Braj Tithi, Ekadashi calendar, or guidance across Vrindopnisad epics"
+        agentId="sudevi"
+        heading="Sudevi Sakhi • Panchang & Knowledge Navigator"
+        subtitle="Ask Sudevi Sakhi for today's Braj Tithi, Ekadashi calendar, or guidance across Vrindopnisad epics"
         quickPrompts={['Today Panchang Tithi & Nakshatra', 'Guide me through Braj Rasik Sampradayas']}
       />
     </div>

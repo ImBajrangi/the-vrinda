@@ -530,9 +530,9 @@ export const GlossaryView: React.FC<GlossaryViewProps> = ({
       )}
 
       <SectionBotCompanion
-        agentId="sita"
-        heading="Sita • Braj Vocabulary & Siddhanta"
-        subtitle="Ask Sita to explain Nikunj, Keli Vilas, Rasopasana, or any archaic Braj word"
+        agentId="vishakha"
+        heading="Vishakha Sakhi • Braj Vocabulary & Siddhanta"
+        subtitle="Ask Vishakha Sakhi to explain Nikunj, Keli Vilas, Rasopasana, or any archaic Braj word"
         quickPrompts={['Explain Nitya Nikunj & Keli Vilas', 'What does Sahachari Bhava mean?']}
       />
     </div>

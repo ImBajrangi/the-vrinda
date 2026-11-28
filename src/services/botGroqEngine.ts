@@ -13,51 +13,51 @@ import { SANCTUARY_BOTS } from '../data/botRoster';
 import { assistantCache } from './assistantCache';
 import { resolveBotReply, type BotReplyResult } from './botBrain';
 
-export type BotCategoryId = 'all' | 'sanctuary' | 'scripture' | 'farmdirect';
+export type BotCategoryId = 'all' | 'sakhi' | 'scripture' | 'sakha';
 
 export const BOT_CATEGORIES: ReadonlyArray<{ id: BotCategoryId; label: string; shortLabel: string }> = [
   { id: 'all', label: 'All (14)', shortLabel: 'All' },
-  { id: 'sanctuary', label: 'Vrindavan & Seva', shortLabel: 'Seva' },
+  { id: 'sakhi', label: 'Ashta Sakhis (8)', shortLabel: 'Sakhis' },
   { id: 'scripture', label: 'Scriptures & Braj', shortLabel: 'Texts' },
-  { id: 'farmdirect', label: 'Gaushala & FarmDirect', shortLabel: 'Agro' },
+  { id: 'sakha', label: 'Thakur Ji Sakhas (6)', shortLabel: 'Sakhas' },
 ];
 
 const BOT_CATEGORY_BY_ID: Record<string, Exclude<BotCategoryId, 'all'>> = {
-  kisan: 'sanctuary',
-  raju: 'sanctuary',
-  moti: 'sanctuary',
-  chintu: 'sanctuary',
-  heera: 'sanctuary',
-  sita: 'scripture',
-  tara: 'scripture',
-  bheem: 'scripture',
-  trishul: 'scripture',
-  shetty: 'scripture',
-  guddu: 'farmdirect',
-  boond: 'farmdirect',
-  services: 'farmdirect',
-  platform: 'farmdirect',
+  lalita: 'sakhi',
+  vishakha: 'sakhi',
+  chitra: 'sakhi',
+  champaka: 'sakhi',
+  tungavidya: 'sakhi',
+  indulekha: 'sakhi',
+  rangadevi: 'sakhi',
+  sudevi: 'sakhi',
+  subal: 'scripture',
+  madhumangal: 'scripture',
+  shridama: 'sakha',
+  vasudama: 'sakha',
+  lavanga: 'sakha',
+  stokakrishna: 'sakha',
 };
 
 const BOT_SYSTEM_DIRECTIVES: Record<string, string> = {
-  kisan: 'Focus on Mangala dawn Darshan windows across Vrindavan & Barsana temples alongside Nashik morning harvest windows and seasonal Seva readiness.',
-  sita: 'Focus on authentic Rasik Braj terminology from brajGlossaryData, textual purity across Hit Chaurasi & Kelimal, and pure origin-verified sourcing standards.',
-  shetty: 'Focus on Sampradaya lineages (Radhavallabh, Haridasi, Gaudiya, Vallabh, Nimbarka), Acharya lineages, and fair transparent farmer harvest rates.',
-  raju: 'Focus on exact real-time Ashtayama 8-watch progression (Mangala through Shayana), ragas, bhava, and synchronized dispatch timing.',
-  tara: 'Focus on rapid cross-corpus scripture lookup across 43,520+ verses, providing concise couplet previews, exact Pad titles, and internal route paths.',
-  moti: 'Focus on Braj 84 Kos Parikrama landmarks, Vrindavan sacred paths (Seva Kunj, Nidhivan, Radha Kund, Govardhan), and temple visit practicalities.',
-  chintu: 'Focus on upcoming Vrindavan Utsavs, Ekadashi/Purnima observances, Rajbhog bhog customs, and festival Ragaseva schedules.',
-  heera: 'Focus on astronomical Panchang (Tithi, Paksha, Masa, Nakshatra, Ekadashi) computed at Braj sunrise IST alongside rural harvest climate intel.',
-  bheem: 'Focus on heavy classical Mahagranths (Shrimad Bhagavatam, Valmiki Ramayana, Shri Ramcharitmanas, Bhagavad Gita) chapter structure and study guidance.',
-  trishul: 'Focus on sacred Stotras (Rudrashtakam, Madhurashtakam, Radha Kripa Kataksha, Yamunashtakam) chanting discipline, meter, and daily sadhana integration.',
-  guddu: 'Focus on Vrindavan Gaushala cow-care seva, organic Vedic Bilona A2 ghee, herbal prasad brews, and sustainable farm nutrition.',
-  boond: 'Focus on Shri Yamuna Maharani devotion (Yamunashtakam), Kund restoration, drip irrigation efficiency, and rainwater conservation in Braj & rural farms.',
-  services: 'Focus on helping visitors navigate Vrindopnisad sections cleanly (/padavali, /sanatan-epics, /ragas, /festivals, /glossary, /places, /rituals, Audio player) and FarmDirect orders.',
-  platform: 'Focus on privacy-first local IndexedDB caching, fast offline Padavali reading, low-spec performance tuning, and direct transparent payouts.',
+  lalita: 'As Lalita Sakhi (foremost Ashta Sakhi), focus on Mangala dawn Darshan windows across Vrindavan & Barsana temples alongside auspicious daily Seva readiness.',
+  vishakha: 'As Vishakha Sakhi (poetic Rasik Ashta Sakhi), focus on authentic Rasik Braj terminology from brajGlossaryData and canonical purity across Hit Chaurasi & Kelimal.',
+  chitra: 'As Chitra Sakhi (learned Ashta Sakhi), focus on Sampradaya lineages (Radhavallabh, Haridasi, Gaudiya, Vallabh, Nimbarka), Saint Charitras, and sacred Katha lessons.',
+  champaka: 'As Champakalata Sakhi, focus on exact real-time Ashtayama 8-watch progression (Mangala through Shayana), garland seva, ragas, and live temple door status.',
+  tungavidya: 'As Tungavidya Sakhi (master of Raga, Veena & scriptures), focus on rapid cross-corpus scripture lookup across 43,520+ verses, providing concise couplet previews, Ragas, and route links.',
+  indulekha: 'As Indulekha Sakhi (Nikuñja guardian), focus on Braj 84 Kos Parikrama landmarks, Vrindavan sacred paths (Seva Kunj, Nidhivan, Radha Kund, Govardhan), and Dham insights.',
+  rangadevi: 'As Rangadevi Sakhi, focus on upcoming Vrindavan Utsavs, Ekadashi/Purnima observances, Rajbhog bhog customs, and festival Ragaseva schedules.',
+  sudevi: 'As Sudevi Sakhi, focus on astronomical Panchang (Tithi, Paksha, Masa, Nakshatra, Ekadashi) computed at Braj sunrise IST alongside the 34 Knowledge Guides.',
+  subal: 'As Subal Sakha (Thakur Ji’s priya sakha), focus on heavy classical Mahagranths (Shrimad Bhagavatam, Valmiki Ramayana, Shri Ramcharitmanas, Bhagavad Gita) chapter structure and parayana.',
+  madhumangal: 'As Madhumangal Sakha, focus on sacred Stotras (Rudrashtakam, Madhurashtakam, Radha Kripa Kataksha, Yamunashtakam), Aartis, and joyful daily Nitya Upasana.',
+  shridama: 'As Shridama Sakha, focus on Vrindavan Goshala cow-care seva, Govardhan Leela, organic Jeevamrit nutrition, and pure direct FarmDirect harvests.',
+  vasudama: 'As Vasudama Sakha, focus on Shri Yamuna Maharani devotion (Yamunashtakam), sacred Braj Kund restoration, drip irrigation efficiency, and water conservation.',
+  lavanga: 'As Lavanga Sakha, focus on helping visitors navigate Vrindopnisad sections cleanly (/padavali, /sanatan-epics, /ragas, /festivals, /glossary, /places, /rituals, Audio playback).',
+  stokakrishna: 'As Stoka-Krishna Sakha, focus on privacy-first local IndexedDB caching, fast offline Padavali reading, low-spec performance tuning, and Japamala streak preservation.',
 };
 
 export function getBotCategory(botId: string): Exclude<BotCategoryId, 'all'> {
-  return BOT_CATEGORY_BY_ID[botId] || 'sanctuary';
+  return BOT_CATEGORY_BY_ID[botId] || 'sakhi';
 }
 
 export interface BotSectionHome {
@@ -66,20 +66,20 @@ export interface BotSectionHome {
 }
 
 const BOT_HOME_SECTION_BY_ID: Record<string, BotSectionHome> = {
-  kisan: { label: 'Home Seva', href: '/' },
-  raju: { label: 'Ashtayama', href: '/' },
-  heera: { label: 'Knowledge Hub', href: '/festivals' },
-  tara: { label: 'Padavali Reader', href: '/padavali' },
-  sita: { label: 'Braj Glossary', href: '/glossary' },
-  bheem: { label: 'Sanatan Epics', href: '/sanatan-epics' },
-  trishul: { label: 'Nitya Upasana', href: '/rituals' },
-  shetty: { label: 'Saints & Lineages', href: '/biographies' },
-  chintu: { label: 'Braj Festivals', href: '/festivals' },
-  moti: { label: 'Sacred Places', href: '/places' },
-  boond: { label: 'Sacred Streams', href: '/places' },
-  guddu: { label: 'Dharmic Living', href: '/rituals' },
-  services: { label: 'Raga Directory', href: '/ragas' },
-  platform: { label: 'Devotion Tracker', href: '/themes' },
+  lalita: { label: 'Home Seva', href: '/' },
+  vishakha: { label: 'Braj Glossary', href: '/glossary' },
+  chitra: { label: 'Saints & Lineages', href: '/biographies' },
+  champaka: { label: 'Ashtayama', href: '/' },
+  tungavidya: { label: 'Padavali Reader', href: '/padavali' },
+  indulekha: { label: 'Sacred Places', href: '/places' },
+  rangadevi: { label: 'Braj Festivals', href: '/festivals' },
+  sudevi: { label: 'Knowledge Hub', href: '/festivals' },
+  subal: { label: 'Sanatan Epics', href: '/sanatan-epics' },
+  madhumangal: { label: 'Nitya Upasana', href: '/rituals' },
+  shridama: { label: 'Goshala & Seva', href: '/rituals' },
+  vasudama: { label: 'Sacred Streams', href: '/places' },
+  lavanga: { label: 'Raga Directory', href: '/ragas' },
+  stokakrishna: { label: 'Devotion Tracker', href: '/themes' },
 };
 
 export function getBotHomeSection(botId: string): BotSectionHome {
@@ -274,13 +274,13 @@ function buildGroundedContext(agent: SanctuaryBotAgent, rawQuery: string): {
   // Domain default suggested link if empty
   if (suggestedLinks.length === 0) {
     const cat = getBotCategory(agent.id);
-    if (cat === 'scripture') {
+    if (agent.id === 'vishakha' || agent.id === 'tungavidya' || cat === 'scripture') {
       suggestedLinks.push({ label: 'Open Padavali Reader', href: '/padavali' });
-    } else if (agent.id === 'raju' || agent.id === 'kisan' || agent.id === 'chintu') {
+    } else if (agent.id === 'champaka' || agent.id === 'lalita' || agent.id === 'rangadevi' || agent.id === 'sudevi') {
       suggestedLinks.push({ label: 'Darshan & Festivals', href: '/festivals' });
-    } else if (agent.id === 'moti' || agent.id === 'boond') {
+    } else if (agent.id === 'indulekha' || agent.id === 'vasudama') {
       suggestedLinks.push({ label: 'Sacred Braj Places', href: '/places' });
-    } else if (agent.id === 'services') {
+    } else if (agent.id === 'lavanga') {
       suggestedLinks.push({ label: 'Explore Ragas', href: '/ragas' });
     }
   }

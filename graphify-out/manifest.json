@@ -2210,8 +2210,8 @@
     "semantic_hash": ""
   },
   "src/App.tsx": {
-    "mtime": 1795873559.2005634,
-    "ast_hash": "0135a8dd9e7d276a7e1b023d161fda90",
+    "mtime": 1795877007.4872375,
+    "ast_hash": "d995a5ca31d8fa9c065e5437fcbdd5a8",
     "semantic_hash": ""
   },
   "src/components/common/ArtworkGraphicSlot.tsx": {
@@ -2265,8 +2265,8 @@
     "semantic_hash": ""
   },
   "src/components/common/SpotlightSearchModal.tsx": {
-    "mtime": 1795874806.4195125,
-    "ast_hash": "0f62bf1ff37fd92e34a8a773f5eebc0f",
+    "mtime": 1795877027.7442498,
+    "ast_hash": "174be4c79974ba333ded3cdc21043440",
     "semantic_hash": ""
   },
   "src/components/common/TopAnnouncementMarquee.tsx": {
@@ -6545,23 +6545,23 @@
     "semantic_hash": ""
   },
   "src/components/sections/CharitraDarshan.tsx": {
-    "mtime": 1795872479.32676,
-    "ast_hash": "99464f29fdd54c9abc1d2078daa8818b",
+    "mtime": 1795877024.7772417,
+    "ast_hash": "1c4d7bb62bb41ca600df4df3e7494c9c",
     "semantic_hash": ""
   },
   "src/components/sections/DhamTirthaSection.tsx": {
-    "mtime": 1795872472.6583757,
-    "ast_hash": "43de31af0290a7a013658b593006baf2",
+    "mtime": 1795877012.5578287,
+    "ast_hash": "7cd5fb58970b8233b5481dc1591c0c9e",
     "semantic_hash": ""
   },
   "src/components/sections/KathaSanctuary.tsx": {
-    "mtime": 1795872482.2306936,
-    "ast_hash": "c30dc10e9375e843595973d4c7747e42",
+    "mtime": 1795877014.0967753,
+    "ast_hash": "b164fffa44efb1da7632625d1a3072fa",
     "semantic_hash": ""
   },
   "src/components/sections/NityaUpasanaReader.tsx": {
-    "mtime": 1795872476.2969065,
-    "ast_hash": "cef934b40d40396f33a659be51c9189e",
+    "mtime": 1795877023.317953,
+    "ast_hash": "f4b24dd6ae2d7b2f1854ddd5054c2e8a",
     "semantic_hash": ""
   },
   "src/components/sections/index.ts": {
@@ -6945,8 +6945,8 @@
     "semantic_hash": ""
   },
   "src/components/sections/TopicalGuideView.tsx": {
-    "mtime": 1795872656.6203308,
-    "ast_hash": "ffcb4d3045dad8e89ed44c69dc475285",
+    "mtime": 1795877015.5329473,
+    "ast_hash": "31294126fc171bf4952cc8170d76d1b6",
     "semantic_hash": ""
   },
   "src/data/topicalGuides.json": {
@@ -7250,18 +7250,18 @@
     "semantic_hash": ""
   },
   "src/components/sections/FestivalGuideView.tsx": {
-    "mtime": 1795872403.2336242,
-    "ast_hash": "8609f1609e0c12fb11767efb2eecbe73",
+    "mtime": 1795877019.8184993,
+    "ast_hash": "1591a9f64a25d69f89275f6598d13380",
     "semantic_hash": ""
   },
   "src/components/sections/GlossaryView.tsx": {
-    "mtime": 1795872397.0690951,
-    "ast_hash": "18d21812e9bdc53cafa166d154949775",
+    "mtime": 1795877021.8038955,
+    "ast_hash": "0edb7bc1dffdc9841645f8656821e1d4",
     "semantic_hash": ""
   },
   "src/components/sections/KnowledgeBaseHubView.tsx": {
-    "mtime": 1795872406.3961442,
-    "ast_hash": "0767642ee5239e00c8d7aa546910ec4e",
+    "mtime": 1795877017.7017033,
+    "ast_hash": "ddaed96f393656797381af9f8bf89f81",
     "semantic_hash": ""
   },
   "src/data/brajDictionary.ts": {
@@ -7300,8 +7300,8 @@
     "semantic_hash": ""
   },
   "src/components/common/BotAvatarRoster.tsx": {
-    "mtime": 1795874267.73057,
-    "ast_hash": "15c93ba3e520461232fc8ba44971f11a",
+    "mtime": 1795876975.3884854,
+    "ast_hash": "6d60eb7426b6d8c8bad75e80ddeb9b51",
     "semantic_hash": ""
   },
   "src/components/common/LiquidBotSpeedDial.tsx": {
@@ -7310,13 +7310,13 @@
     "semantic_hash": ""
   },
   "src/data/botRoster.ts": {
-    "mtime": 1795860645.112785,
-    "ast_hash": "4df8fbb790280e051ef5790da9c7d864",
+    "mtime": 1795877070.5424922,
+    "ast_hash": "55bd0557b2a7d6438bede3bdaf9af6a6",
     "semantic_hash": ""
   },
   "src/features/agents/AgentHub.tsx": {
-    "mtime": 1795875646.4937487,
-    "ast_hash": "a3ddf71fe05cf03c8a049ae6d48fed17",
+    "mtime": 1795877072.164527,
+    "ast_hash": "c4583fa69e9746e523049ac47bd6d4f5",
     "semantic_hash": ""
   },
   "src/features/agents/AgentHubModal.tsx": {
@@ -7330,8 +7330,8 @@
     "semantic_hash": ""
   },
   "src/services/botBrain.ts": {
-    "mtime": 1795861162.393374,
-    "ast_hash": "960ba41eb42afd2bea425554b593df88",
+    "mtime": 1795876973.8353422,
+    "ast_hash": "7d9f1d12ab198d58e57e858ebbe5b703",
     "semantic_hash": ""
   },
   "src/utils/agentQueue.ts": {
@@ -7345,8 +7345,8 @@
     "semantic_hash": ""
   },
   "src/components/reader/DedicatedPadReadingView.tsx": {
-    "mtime": 1795872652.054077,
-    "ast_hash": "0bf0144b2230584eebce55b6cfa0f7f7",
+    "mtime": 1795877008.9230382,
+    "ast_hash": "2686f1db82439262ed81e01710006d93",
     "semantic_hash": ""
   },
   "src/components/reader/EntityOverviewBanner.tsx": {
@@ -7355,18 +7355,18 @@
     "semantic_hash": ""
   },
   "src/components/sections/RagaDirectoryView.tsx": {
-    "mtime": 1795872736.0741038,
-    "ast_hash": "b9f17b4136edf4550b414f5262a33596",
+    "mtime": 1795877026.2666962,
+    "ast_hash": "bd1d83673f19883797c78f8039dc4193",
     "semantic_hash": ""
   },
   "src/components/sections/ThemeHubView.tsx": {
-    "mtime": 1795872737.565845,
-    "ast_hash": "7cc300c5f8bcb20ffa0e5774972dcf96",
+    "mtime": 1795877010.303472,
+    "ast_hash": "18279e8bbe85ffbde08a93f7e2fcf0de",
     "semantic_hash": ""
   },
   "src/services/botGroqEngine.ts": {
-    "mtime": 1795875123.8746285,
-    "ast_hash": "d76557bfc9a31d591d711688e78ce138",
+    "mtime": 1795876971.692639,
+    "ast_hash": "8c1c4d7b219d5bb5045061f0eadddc51",
     "semantic_hash": ""
   },
   "src/components/common/SanctuaryBotAvatar.tsx": {

@@ -2265,8 +2265,8 @@
     "semantic_hash": ""
   },
   "src/components/common/SpotlightSearchModal.tsx": {
-    "mtime": 1795872650.3940423,
-    "ast_hash": "1a8918616da46cc5d50896c657873cab",
+    "mtime": 1795874806.4195125,
+    "ast_hash": "0f62bf1ff37fd92e34a8a773f5eebc0f",
     "semantic_hash": ""
   },
   "src/components/common/TopAnnouncementMarquee.tsx": {
@@ -7305,8 +7305,8 @@
     "semantic_hash": ""
   },
   "src/components/common/LiquidBotSpeedDial.tsx": {
-    "mtime": 1795874284.0292828,
-    "ast_hash": "516b5a2abdcf29d79bda6c004a1e0490",
+    "mtime": 1795875140.3138103,
+    "ast_hash": "1f1e14d7920b0d586448149f9980a4c8",
     "semantic_hash": ""
   },
   "src/data/botRoster.ts": {
@@ -7315,8 +7315,8 @@
     "semantic_hash": ""
   },
   "src/features/agents/AgentHub.tsx": {
-    "mtime": 1795874278.3455682,
-    "ast_hash": "96172892db469770b9e5ac1ff6eab501",
+    "mtime": 1795875646.4937487,
+    "ast_hash": "a3ddf71fe05cf03c8a049ae6d48fed17",
     "semantic_hash": ""
   },
   "src/features/agents/AgentHubModal.tsx": {
@@ -7345,8 +7345,8 @@
     "semantic_hash": ""
   },
   "src/components/reader/DedicatedPadReadingView.tsx": {
-    "mtime": 1795872652.054077,
-    "ast_hash": "0bf0144b2230584eebce55b6cfa0f7f7",
+    "mtime": 1795876744.638397,
+    "ast_hash": "8450118f86ca063dfb5d050c614d1396",
     "semantic_hash": ""
   },
   "src/components/reader/EntityOverviewBanner.tsx": {
@@ -7365,13 +7365,13 @@
     "semantic_hash": ""
   },
   "src/services/botGroqEngine.ts": {
-    "mtime": 1795872193.4326115,
-    "ast_hash": "cd97c5555a78b564ffa864befdf2047e",
+    "mtime": 1795875123.8746285,
+    "ast_hash": "d76557bfc9a31d591d711688e78ce138",
     "semantic_hash": ""
   },
   "src/components/common/SanctuaryBotAvatar.tsx": {
-    "mtime": 1795874265.9334824,
-    "ast_hash": "5a014a85921f1a087bd22fbe838b27a3",
+    "mtime": 1795874804.9698927,
+    "ast_hash": "81dce6e9e2317b370630c98bf0181e57",
     "semantic_hash": ""
   },
   "src/components/common/SectionBotCompanion.tsx": {

@@ -780,10 +780,10 @@ export const KathaSanctuary: React.FC<KathaSanctuaryProps> = ({
       )}
 
       <SectionBotCompanion
-        agentId="shetty"
+        agentId="chitra"
         className="mt-6"
-        heading="Shetty • Braj Leela & Story Context"
-        subtitle="Ask for scriptural citations or Rasik lessons behind any Braj Katha"
+        heading="Chitra Sakhi • Braj Leela & Katha Scholar"
+        subtitle="Ask Chitra Sakhi for scriptural citations or Rasik lessons behind any Braj Katha"
         quickPrompts={['Govardhan Leela spiritual meaning', 'Find Katha from Shrimad Bhagavatam']}
       />
     </main>

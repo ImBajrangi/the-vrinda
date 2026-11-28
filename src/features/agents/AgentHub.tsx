@@ -501,16 +501,16 @@ export const AgentHub: React.FC<AgentHubProps> = ({
       onKeyDown={wakeBotFromIdle}
     >
       {/* 1. Material 3 Agents Directory Rail (becomes compact snap strip on <= 899px) */}
-      <aside className="ag-pane ag-rail" aria-label="Sahayak Directory">
-        <h1>Sahayak</h1>
+      <aside className="ag-pane ag-rail" aria-label="Sakhi and Sakha Directory">
+        <h1>Sakhi · Sakha</h1>
         <label className="ag-search">
           <Search className="ic" size={18} aria-hidden="true" />
           <input
             type="search"
-            placeholder="Find a sahayak"
+            placeholder="Find a sakhi or sakha"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            aria-label="Find a sahayak"
+            aria-label="Find a sakhi or sakha"
             autoComplete="off"
           />
           {searchQuery && (

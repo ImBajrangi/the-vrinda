@@ -2064,9 +2064,9 @@ export function App({
                   onOpenSearch={() => setIsSpotlightOpen(true)}
                 />
                 <LazySectionBotCompanion
-                  agentId="bheem"
+                  agentId="subal"
                   className="mt-5"
-                  heading="Bheem • Mahagranth Study Guide"
+                  heading="Subal Sakha • Mahagranth Parayana Guide"
                   subtitle="Explore chapter structure and verse meanings across Ramcharitmanas, Bhagavatam & Gita"
                   quickPrompts={['Summarize Sundarkand key message', 'Open Bhagavad Gita chapters']}
                 />
@@ -2113,9 +2113,9 @@ export function App({
                   onOpenSearch={() => setIsSpotlightOpen(true)}
                 />
                 <LazySectionBotCompanion
-                  agentId="tara"
+                  agentId="tungavidya"
                   className="mt-5"
-                  heading="Tara • Rasik Padavali & Verse Scout"
+                  heading="Tungavidya Sakhi • Rasik Padavali & Verse Scout"
                   subtitle="Search across 11,832 Rasik padas, Raga raginis, or Braj vocabulary"
                   quickPrompts={['Show Hit Chaurasi Pad 1', 'Which Raga is sung in Sandhya Aarti?']}
                 />
@@ -2331,8 +2331,8 @@ export function App({
               <div className="mt-5">
                 <Suspense fallback={null}>
                   <LazySectionBotCompanion
-                    agentId="boond"
-                    heading="Boond • Yamuna & Sacred Vrindavan Stream Guide"
+                    agentId="vasudama"
+                    heading="Vasudama Sakha • Yamuna & Sacred Vrindavan Guide"
                     subtitle="Ask about Shri Yamunashtakam, sacred Ghat darshan, or seasonal Vrindavan seva"
                     quickPrompts={['Share Yamunashtakam insight', 'Which temples are open right now?']}
                   />
@@ -2347,9 +2347,9 @@ export function App({
               <Suspense fallback={<ReaderLoadingSkeleton />}>
                 <MilestonesViewComp onBack={() => handleTabSwitch('smaran')} />
                 <LazySectionBotCompanion
-                  agentId="raju"
+                  agentId="champaka"
                   className="mt-5"
-                  heading="Raju • Ashtayama Watch & Daily Seva Companion"
+                  heading="Champakalata Sakhi • Ashtayama Watch Companion"
                   subtitle="Track 8-watch daily contemplation windows, Japa consistency & sadhana progress"
                   quickPrompts={['Current Ashtayama prahar now', 'Best evening devotion routine?']}
                 />

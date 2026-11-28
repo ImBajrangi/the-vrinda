@@ -139,10 +139,10 @@ export const BotFleetSection: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="min-w-0 space-y-1">
           <h3 className="font-rozha text-xl sm:text-2xl text-[#1C140D] leading-tight">
-            AI Sakha &amp; Sahayak Fleet ({SANCTUARY_BOTS.length})
+            Shri Ji Ashta Sakhis &amp; Thakur Ji Sakhas ({SANCTUARY_BOTS.length})
           </h3>
           <p className="text-xs sm:text-[13px] text-[#6B5B4D]">
-            Tap any Sahayak for live Darshan timings, Panchang, Rasik Padavali, or jump directly to their section.
+            Shri Radha Rani&apos;s Ashta Sakhis lead first—tap any Sakhi or Sakha for live Darshan timings, Panchang, Rasik Padavali, or their sacred section.
           </p>
         </div>
 

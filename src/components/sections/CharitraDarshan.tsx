@@ -608,9 +608,9 @@ export const CharitraDarshan: React.FC<CharitraDarshanProps> = ({
       )}
 
       <SectionBotCompanion
-        agentId="shetty"
+        agentId="chitra"
         className="mt-6"
-        heading="Shetty • Sampradaya & Acharya Lineage Guide"
+        heading="Chitra Sakhi • Sampradaya & Acharya Lineage Guide"
         subtitle="Explore Radhavallabh, Haridasi, Gaudiya, Vallabh, and Nimbarka lineages across 131 Saints"
         quickPrompts={['Explain Radhavallabh vs Haridasi', 'Tell me about Swami Haridas Ji']}
       />
