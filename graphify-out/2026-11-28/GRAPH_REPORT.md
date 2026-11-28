@@ -1,11 +1,11 @@
 # Graph Report - vrindopnisad  (2026-11-28)
 
 ## Corpus Check
-- 1265 files · ~9,555,344 words
+- 1265 files · ~9,555,551 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 2333 nodes · 3726 edges · 249 communities (183 shown, 66 thin omitted)
+- 2333 nodes · 3729 edges · 249 communities (183 shown, 66 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 17 edges (avg confidence: 0.76)
 - Token cost: 0 input · 0 output
 

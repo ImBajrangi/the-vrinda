@@ -267,7 +267,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
   const scrollTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState<boolean>(false);
   const [drawerMode, setDrawerMode] = useState<'padas' | 'granthas' | 'authors'>('padas');
-  const { showChrome } = useScrollDirection();
+  const { showChrome } = useScrollDirection({ autoRevealOnIdle: false });
   const {
     leftCollapsed: isLeftCollapsed,
     rightCollapsed: isRightCollapsed,
@@ -3077,8 +3077,8 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
           {/* ========================================================================= */}
           {readingMode === 'continuous' ? (
             <div className="space-y-5 sm:space-y-6">
-              {/* Mobile Story Context & Interactive Study Bar (< md) */}
-              <div className="md:hidden space-y-2.5">
+              {/* Mobile Story Context Card (< md) */}
+              <div className="md:hidden">
                 <div className="rounded-[24px] bg-[#FAF8F4] p-3 flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3 min-w-0">
                     <div className="w-11 h-11 rounded-full overflow-hidden bg-[#EFE7D8] shrink-0">
@@ -3110,40 +3110,47 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                     एकल कार्ड
                   </button>
                 </div>
+              </div>
 
-                {/* Mobile Icon-Only Word-Study, Guided Flow & Cylindrical Quick Verse Scrubber */}
-                <div className="flex items-center gap-1.5 rounded-full bg-white p-1.5 shadow-[0_2px_10px_rgba(24,24,27,0.03)] border border-neutral-900/[0.04]">
+              {/* Sticky Relative-Top Mobile Icon Bar & Quick Verse Scrubber (tracks top DynamicNotchNavbar seamlessly) */}
+              <div
+                data-testid="mobile-verse-scrubber-bar"
+                className="md:hidden sticky z-30 transition-[top] duration-[300ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+                style={{ top: showChrome ? '64px' : '10px' }}
+              >
+                <div className="flex items-center gap-1.5 rounded-full bg-white p-1.5 shadow-[0_6px_20px_rgba(24,24,27,0.06),0_1px_4px_rgba(24,24,27,0.03)] border border-neutral-900/[0.06]">
                   <button
                     type="button"
                     onClick={handleToggleWordStudy}
                     aria-label="ब्रज शब्दार्थ"
                     title="ब्रज शब्दार्थ"
-                    className={`h-8 rounded-full text-[11px] font-serif font-bold inline-flex items-center justify-center gap-1.5 shrink-0 transition-[width,background-color,color,padding] duration-200 cursor-pointer active:scale-95 ${
+                    className={`h-8 rounded-full inline-flex items-center justify-center shrink-0 transition-[min-width,background-color,color,padding] duration-200 cursor-pointer active:scale-95 ${
                       isWordStudyOpen
                         ? 'min-w-[46px] px-3 bg-[#1C140D] text-[#FEF08A]'
-                        : 'min-w-[40px] px-2.5 sm:px-3 bg-[#FAF8F4] text-[#78350F]'
+                        : 'min-w-[40px] px-2.5 bg-[#FAF8F4] text-[#78350F]'
                     }`}
                   >
                     <BookOpen className="w-3.5 h-3.5 shrink-0" />
-                    <span className="hidden sm:inline">शब्दार्थ</span>
+                    <span className="sr-only">शब्दार्थ</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => setIsAutoScrolling(!isAutoScrolling)}
                     aria-label={isAutoScrolling ? 'स्वाध्याय रोकें' : 'स्वाध्याय प्रवाह शुरू करें'}
                     title={isAutoScrolling ? 'स्वाध्याय प्रवाह रोकें' : 'स्वाध्याय प्रवाह (स्वचालित पाठ)'}
-                    className={`h-8 rounded-full text-[11px] font-serif font-bold inline-flex items-center justify-center gap-1.5 shrink-0 transition-[width,background-color,color,padding] duration-200 cursor-pointer active:scale-95 ${
+                    className={`h-8 rounded-full inline-flex items-center justify-center shrink-0 transition-[min-width,background-color,color,padding] duration-200 cursor-pointer active:scale-95 ${
                       isAutoScrolling
                         ? 'min-w-[46px] px-3 bg-amber-600 text-white'
-                        : 'min-w-[40px] px-2.5 sm:px-3 bg-[#FEF08A] text-[#78350F]'
+                        : 'min-w-[40px] px-2.5 bg-[#FEF08A] text-[#78350F]'
                     }`}
                   >
                     {isAutoScrolling ? <Pause className="w-3.5 h-3.5 fill-current shrink-0" /> : <Play className="w-3.5 h-3.5 fill-current shrink-0" />}
-                    <span className="hidden sm:inline">{isAutoScrolling ? 'विराम' : 'स्वाध्याय'}</span>
+                    <span className="sr-only">{isAutoScrolling ? 'विराम' : 'स्वाध्याय'}</span>
                   </button>
+                  <div className="h-5 w-px bg-neutral-900/[0.08] shrink-0 mx-0.5" aria-hidden="true" />
                   <div
                     ref={mobileVerseTrackRef}
-                    className="relative flex items-center gap-1 overflow-x-auto no-scrollbar flex-1 min-w-0 pl-0.5"
+                    className="relative flex items-center gap-1 overflow-x-auto no-scrollbar flex-1 min-w-0"
                   >
                     {mobileVersePillStyle.ready && (
                       <span

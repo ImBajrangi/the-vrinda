@@ -393,7 +393,7 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
                 {/* Played Active Pill Segment (locked 1:1 with Material capsule handle at 0ms latency) */}
                 <span
                   aria-hidden="true"
-                  className="h-[5px] rounded-full bg-[#D97706] shrink-0"
+                  className="h-[6px] rounded-full bg-[#D97706] shrink-0"
                   style={{ width: `calc((100% - 12px) * ${progressRatio / 100})` }}
                 />
 
@@ -405,11 +405,15 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
                   }`}
                 />
 
-                {/* Unplayed Remaining Track Segment */}
+                {/* Unplayed Remaining Track Segment + M3 End-Stop Dot */}
                 <span
                   aria-hidden="true"
-                  className="flex-1 h-[5px] rounded-full bg-[#EFECE6] min-w-0"
-                />
+                  className="relative flex-1 h-[6px] rounded-full bg-[#EAE4D9] min-w-0 flex items-center justify-end pr-[1.5px]"
+                >
+                  {progressRatio < 96 && (
+                    <span className="w-[3px] h-[3px] rounded-full bg-[#B45309]/55 shrink-0" />
+                  )}
+                </span>
               </div>
 
               <span className="text-[10px] font-mono text-neutral-500 tabular-nums w-8 text-right shrink-0">
@@ -580,45 +584,56 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
 
         {/* Calm Primary Cylindrical Bar (Exact 56px sibling to bottom nav dock) */}
         <div className="flex items-center justify-between gap-2 h-[44px]">
-          {/* Warm Sunlit Circular Verse/Equalizer Disc w/ Subtle Circular Progress Ring -> Tap opens Full Pad Lyrics */}
+          {/* Material 3 Circular Progress Track Framing Inner Sunlit Coin -> Tap opens Full Pad Lyrics */}
           <button
             type="button"
             onClick={() => onOpenLyrics?.(currentPad)}
             title="Open Pad & Lyrics"
             aria-label="Open Pad Lyrics"
-            className="w-[44px] h-[44px] rounded-full bg-[#FEF08A] flex items-center justify-center shrink-0 overflow-hidden relative cursor-pointer select-none active:scale-95 transition-transform"
+            className="w-[44px] h-[44px] rounded-full bg-[#FAF6EE] flex items-center justify-center shrink-0 relative cursor-pointer select-none active:scale-95 transition-transform"
           >
-            {duration > 0 && currentTime > 0 && (
-              <svg
-                viewBox="0 0 44 44"
-                className="absolute inset-0 w-full h-full -rotate-90 pointer-events-none"
-                aria-hidden="true"
-              >
+            <svg
+              viewBox="0 0 44 44"
+              className="absolute inset-0 w-full h-full -rotate-90 pointer-events-none"
+              aria-hidden="true"
+            >
+              {/* Material 3 Circular Track Underlay */}
+              <circle
+                cx="22"
+                cy="22"
+                r="19"
+                fill="none"
+                stroke="#E8DFCD"
+                strokeWidth="3"
+              />
+              {/* Material 3 Rounded Active Indicator Arc */}
+              {duration > 0 && currentTime > 0 && (
                 <circle
                   cx="22"
                   cy="22"
-                  r="20.5"
+                  r="19"
                   fill="none"
                   stroke="#D97706"
-                  strokeOpacity="0.85"
-                  strokeWidth="2.5"
+                  strokeWidth="3"
                   strokeLinecap="round"
-                  strokeDasharray={128.8}
-                  strokeDashoffset={128.8 * (1 - progressRatio / 100)}
+                  strokeDasharray={119.38}
+                  strokeDashoffset={119.38 * (1 - progressRatio / 100)}
                 />
-              </svg>
-            )}
-            {isPlaying ? (
-              <div className="flex items-end gap-1 h-4 relative z-10" aria-hidden="true">
-                <span className="w-1 bg-amber-700 rounded-full animate-apple-eq-1" />
-                <span className="w-1 bg-[#D97706] rounded-full animate-apple-eq-2" />
-                <span className="w-1 bg-amber-700 rounded-full animate-apple-eq-3" />
-              </div>
-            ) : (
-              <span className="relative z-10 font-serif font-bold text-xs text-[#78350F] tabular-nums">
-                {currentPadNumber !== null ? toDevanagariDigits(currentPadNumber) : 'राधे'}
-              </span>
-            )}
+              )}
+            </svg>
+            <span className="relative z-10 w-[32px] h-[32px] rounded-full bg-[#FEF08A] flex items-center justify-center">
+              {isPlaying ? (
+                <span className="flex items-end gap-[2.5px] h-3.5" aria-hidden="true">
+                  <span className="w-[2.5px] bg-amber-800 rounded-full animate-apple-eq-1" />
+                  <span className="w-[2.5px] bg-[#D97706] rounded-full animate-apple-eq-2" />
+                  <span className="w-[2.5px] bg-amber-800 rounded-full animate-apple-eq-3" />
+                </span>
+              ) : (
+                <span className="font-serif font-bold text-[11px] text-[#78350F] tabular-nums">
+                  {currentPadNumber !== null ? toDevanagariDigits(currentPadNumber) : 'राधे'}
+                </span>
+              )}
+            </span>
           </button>
 
           {/* Pad Meta & Mukhda Title -> Tap toggles Queue Sheet */}
