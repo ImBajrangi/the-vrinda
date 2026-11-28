@@ -1,7 +1,7 @@
 # Graph Report - vrindopnisad  (2026-11-28)
 
 ## Corpus Check
-- 1260 files · ~9,548,387 words
+- 1260 files · ~9,548,527 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary

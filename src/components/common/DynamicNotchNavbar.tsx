@@ -392,76 +392,81 @@ export const DynamicNotchNavbar: React.FC<DynamicNotchNavbarProps> = ({
 
                 {isSangrahaRendered && (
                   <div
-                    className={`absolute top-full right-0 mt-2 w-64 bg-white rounded-[20px] p-2 shadow-[0_12px_36px_rgba(24,24,27,0.12)] space-y-1 origin-top-right z-50 text-[#18181B] ${
+                    className={`absolute top-full right-0 mt-2 w-[390px] lg:w-[420px] bg-white rounded-[22px] p-3 shadow-[0_14px_40px_rgba(24,24,27,0.14)] grid grid-cols-2 gap-2.5 origin-top-right z-50 text-[#18181B] ${
                       isSangrahaClosing ? 'popover-exit' : 'popover-enter'
                     }`}
                     onClick={(e) => e.stopPropagation()}
                   >
-                    <div className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-neutral-400 font-mono">
-                      पावन संकलन
+                    <div className="space-y-1">
+                      <div className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-neutral-400 font-mono">
+                        पावन संकलन
+                      </div>
+                      {[
+                        { id: 'rituals' as NavTab, label: 'नित्य आरती व चालीसा', sublabel: 'आरती, चालीसा, स्तोत्र', icon: Bell },
+                        { id: 'stories' as NavTab, label: 'दिव्य कथा व लीला', sublabel: 'पौराणिक प्रसंग व शिक्षा', icon: BookMarked },
+                        { id: 'biographies' as NavTab, label: 'संत व ऋषि चरित्र', sublabel: 'पावन जीवन दर्शन', icon: Users },
+                        { id: 'places' as NavTab, label: 'पावन तीर्थ व धाम', sublabel: 'तीर्थ, मंदिर व परिक्रमा', icon: MapPin },
+                      ].map((item) => {
+                        const ItemIcon = item.icon;
+                        const isItemActive = activeTab === item.id;
+                        return (
+                          <button
+                            key={item.id}
+                            type="button"
+                            onClick={() => {
+                              handleSelectNav(item.id);
+                              setIsSangrahaOpen(false);
+                            }}
+                            className={`w-full text-left flex items-center gap-2 p-2 rounded-[12px] transition-colors cursor-pointer ${
+                              isItemActive
+                                ? 'bg-[#FEF08A] text-[#78350F] font-bold'
+                                : 'hover:bg-[#FAF8F4] text-neutral-800'
+                            }`}
+                          >
+                            <div className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 ${isItemActive ? 'bg-white text-amber-900' : 'bg-[#FAF8F4] text-neutral-600'}`}>
+                              <ItemIcon className="w-3.5 h-3.5" />
+                            </div>
+                            <div className="min-w-0 flex-1">
+                              <div className="text-xs leading-tight font-serif truncate">{item.label}</div>
+                              <div className="text-[10px] text-neutral-500 truncate">{item.sublabel}</div>
+                            </div>
+                          </button>
+                        );
+                      })}
                     </div>
-                    {[
-                      { id: 'rituals' as NavTab, label: 'नित्य आरती व चालीसा', sublabel: 'आरती, चालीसा, स्तोत्र', icon: Bell },
-                      { id: 'stories' as NavTab, label: 'दिव्य कथा व लीला', sublabel: 'पौराणिक प्रसंग व शिक्षा', icon: BookMarked },
-                      { id: 'biographies' as NavTab, label: 'संत व ऋषि चरित्र', sublabel: 'पावन जीवन दर्शन', icon: Users },
-                      { id: 'places' as NavTab, label: 'पावन तीर्थ व धाम', sublabel: 'तीर्थ, मंदिर व परिक्रमा', icon: MapPin },
-                    ].map((item) => {
-                      const ItemIcon = item.icon;
-                      const isItemActive = activeTab === item.id;
-                      return (
-                        <button
-                          key={item.id}
-                          type="button"
-                          onClick={() => {
-                            handleSelectNav(item.id);
-                            setIsSangrahaOpen(false);
+
+                    <div className="space-y-1 pl-2 border-l border-amber-900/[0.08]">
+                      <div className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-neutral-400 font-mono">
+                        राग व ज्ञानकोश
+                      </div>
+                      {[
+                        { path: '/ragas', label: 'शास्त्रीय राग कोष', sub: '२९४ राग व पद' },
+                        { path: '/themes', label: 'ब्रज लीला प्रसंग', sub: 'होली, राधाष्टमी, झूलन' },
+                        { path: '/knowledge-base', label: 'सनातन ज्ञानकोश विकी', sub: '३५+ मार्गदर्शिकाएँ' },
+                        { path: '/glossary', label: 'ब्रजभाषा शब्दकोश', sub: 'सिद्धान्त व शब्दार्थ' },
+                        { path: '/festivals', label: 'ब्रज महोत्सव धरोहर', sub: 'उत्सव कैलेंडर' },
+                        { path: '/faq', label: 'साधक प्रश्नोत्तरी', sub: 'FAQ शंका समाधान' },
+                      ].map((linkItem) => (
+                        <a
+                          key={linkItem.path}
+                          href={linkItem.path}
+                          onClick={(e) => {
+                            if (onNavigatePath && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
+                              e.preventDefault();
+                              onNavigatePath(linkItem.path);
+                              setIsSangrahaOpen(false);
+                            }
                           }}
-                          className={`w-full text-left flex items-center gap-2.5 p-2 rounded-[12px] transition-colors duration-150 cursor-pointer ${
-                            isItemActive
-                              ? 'bg-amber-100/90 text-amber-950 font-bold'
-                              : 'hover:bg-amber-50/80 text-neutral-800'
-                          }`}
+                          className="w-full text-left flex items-center justify-between gap-1.5 px-2.5 py-1.5 rounded-[10px] hover:bg-[#FAF8F4] text-neutral-800 transition-colors no-underline"
                         >
-                          <div className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 ${isItemActive ? 'bg-amber-200/80 text-amber-900' : 'bg-neutral-100 text-neutral-600'}`}>
-                            <ItemIcon className="w-3.5 h-3.5" />
+                          <div className="min-w-0">
+                            <div className="text-xs font-serif font-semibold truncate">{linkItem.label}</div>
+                            <div className="text-[10px] text-neutral-500 truncate">{linkItem.sub}</div>
                           </div>
-                          <div className="min-w-0 flex-1">
-                            <div className="text-xs leading-tight font-serif truncate">{item.label}</div>
-                            <div className="text-[10px] text-neutral-500 truncate">{item.sublabel}</div>
-                          </div>
-                        </button>
-                      );
-                    })}
-                    <div className="pt-1.5 mt-1 px-2.5 text-[10px] font-bold uppercase tracking-wider text-neutral-400 font-mono">
-                      ज्ञानकोश एवं उत्सव
+                          <ChevronRight className="w-3 h-3 text-neutral-400 shrink-0" />
+                        </a>
+                      ))}
                     </div>
-                    {[
-                      { path: '/ragas', label: 'शास्त्रीय राग कोष', sub: '२९४ राग व पद' },
-                      { path: '/themes', label: 'ब्रज लीला प्रसंग', sub: 'होली, राधाष्टमी, झूलन' },
-                      { path: '/knowledge-base', label: 'सनातन ज्ञानकोश विकी', sub: '३५+ मार्गदर्शिकाएँ' },
-                      { path: '/glossary', label: 'ब्रजभाषा शब्दकोश', sub: 'सिद्धान्त व शब्दार्थ' },
-                      { path: '/festivals', label: 'ब्रज महोत्सव धरोहर', sub: 'झूलन, राधाष्टमी, होरी' },
-                      { path: '/faq', label: 'साधक प्रश्नोत्तरी', sub: 'शंका समाधान (FAQ)' },
-                    ].map((linkItem) => (
-                      <a
-                        key={linkItem.path}
-                        href={linkItem.path}
-                        onClick={(e) => {
-                          if (onNavigatePath && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
-                            e.preventDefault();
-                            onNavigatePath(linkItem.path);
-                            setIsSangrahaOpen(false);
-                          }
-                        }}
-                        className="w-full text-left flex items-center justify-between gap-2 px-2.5 py-2 rounded-[12px] hover:bg-[#FAF8F4] text-neutral-800 transition-colors no-underline"
-                      >
-                        <div className="min-w-0">
-                          <div className="text-xs font-serif font-medium truncate">{linkItem.label}</div>
-                          <div className="text-[10px] text-neutral-500 truncate">{linkItem.sub}</div>
-                        </div>
-                        <ChevronRight className="w-3.5 h-3.5 text-neutral-400 shrink-0" />
-                      </a>
-                    ))}
                   </div>
                 )}
               </div>
@@ -631,13 +636,15 @@ export const DynamicNotchNavbar: React.FC<DynamicNotchNavbarProps> = ({
               })}
             </div>
 
-            {/* 2B. Knowledge Base, Glossary & Festivals Quick Pills */}
+            {/* 2B. Ragas, Themes, Knowledge Base, Glossary & Festivals Quick Pills */}
             <div className="flex flex-wrap gap-1.5 pt-0.5">
               {[
+                { path: '/ragas', label: 'शास्त्रीय राग' },
+                { path: '/themes', label: 'लीला प्रसंग' },
                 { path: '/knowledge-base', label: 'ज्ञानकोश विकी' },
                 { path: '/glossary', label: 'ब्रज शब्दकोश' },
                 { path: '/festivals', label: 'ब्रज महोत्सव' },
-                { path: '/faq', label: 'प्रश्नोत्तरी (FAQ)' },
+                { path: '/faq', label: 'प्रश्नोत्तरी' },
               ].map((linkItem) => (
                 <a
                   key={linkItem.path}
@@ -664,7 +671,7 @@ export const DynamicNotchNavbar: React.FC<DynamicNotchNavbarProps> = ({
                 className="px-3 py-1.5 rounded-full bg-[#FEF08A] hover:bg-[#FDE047] text-xs font-serif font-bold text-[#78350F] inline-flex items-center gap-1 cursor-pointer transition-colors"
               >
                 <Bot className="w-3 h-3" />
-                <span>AI Sakha • 14 Bots</span>
+                <span>Sakhi · Sakha (14)</span>
               </button>
             </div>
 

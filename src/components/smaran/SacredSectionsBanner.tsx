@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Bell, BookMarked, Users, MapPin, ChevronRight } from 'lucide-react';
 import { NavTab } from '../common/FloatingNavbar';
 import { IOSSpinner, navigationProgress } from '../common/IOSActivityIndicator';
+import { navigateSpaRoute } from '../../services/botGroqEngine';
 
 interface SacredSectionsBannerProps {
   onSelectTab: (tab: NavTab) => void;
@@ -236,6 +237,35 @@ export const SacredSectionsBanner: React.FC<SacredSectionsBannerProps> = ({ onSe
               </button>
             );
           })}
+        </div>
+      </div>
+
+      {/* Direct Quick Gateways to Knowledge Base, Classical Ragas, Themes, Glossary & Festivals */}
+      <div className="pt-2 border-t border-amber-900/[0.06] flex flex-wrap items-center justify-between gap-2">
+        <span className="text-[11px] font-laila font-bold text-amber-900">
+          ज्ञानकोश, राग एवं रस संग्रह:
+        </span>
+        <div className="flex flex-wrap items-center gap-1.5">
+          {[
+            { href: '/ragas', label: 'शास्त्रीय राग (२९४)' },
+            { href: '/themes', label: 'लीला प्रसंग' },
+            { href: '/knowledge-base', label: 'ज्ञानकोश विकी (३५+)' },
+            { href: '/glossary', label: 'ब्रज शब्दकोश' },
+            { href: '/festivals', label: 'ब्रज महोत्सव' },
+          ].map((hub) => (
+            <a
+              key={hub.href}
+              href={hub.href}
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+                e.preventDefault();
+                navigateSpaRoute(hub.href);
+              }}
+              className="px-3 py-1 rounded-full bg-[#FAF8F4] hover:bg-[#FEF08A] text-[11px] font-serif font-bold text-[#78350F] no-underline transition-colors"
+            >
+              {hub.label} →
+            </a>
+          ))}
         </div>
       </div>
     </section>

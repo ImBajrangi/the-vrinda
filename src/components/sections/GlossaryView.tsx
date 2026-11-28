@@ -13,6 +13,7 @@ import {
   X,
 } from 'lucide-react';
 import { SectionBotCompanion } from '../common/SectionBotCompanion';
+import { SanctuaryHubNav } from '../common/SanctuaryHubNav';
 import brajGlossaryRaw from '../../data/brajGlossary.json';
 import { BRAJ_DICTIONARY } from '../../data/brajDictionary';
 import { formatDevanagariNumerals } from '../../services/cacheService';
@@ -50,7 +51,7 @@ export const GlossaryView: React.FC<GlossaryViewProps> = ({
   initialTermSlug,
   onSelectTerm,
   onNavigateHome,
-  onOpenKnowledgeBase,
+  onOpenKnowledgeBase: _onOpenKnowledgeBase,
   onNavigateSaint,
   onNavigateGrantha,
 }) => {
@@ -334,40 +335,17 @@ export const GlossaryView: React.FC<GlossaryViewProps> = ({
   // Directory View: Glossary & Braj Word-Bank Dictionary
   // ---------------------------------------------------------------------------
   return (
-    <div className="w-full max-w-6xl mx-auto px-3 sm:px-6 pt-3 sm:pt-5 pb-20 space-y-6">
+    <div className="w-full max-w-6xl mx-auto px-3 sm:px-6 pt-3 sm:pt-5 pb-20 space-y-5">
+      <SanctuaryHubNav active="glossary" onNavigateHome={onNavigateHome} />
+
       <div className="rounded-[24px] bg-white p-5 sm:p-7 shadow-[0_2px_14px_rgba(24,24,27,0.025)] space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
-            {onNavigateHome && (
-              <a
-                href="/"
-                onClick={(e) => {
-                  if (!e.metaKey && !e.ctrlKey) {
-                    e.preventDefault();
-                    onNavigateHome();
-                  }
-                }}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FEF08A] hover:bg-[#FDE047] text-[#78350F] text-xs font-serif font-bold transition-colors no-underline"
-              >
-                <ArrowLeft className="w-3.5 h-3.5" />
-                <span>{lang === 'hi' ? 'होम सैंक्चुअरी' : 'Home'}</span>
-              </a>
-            )}
-            {onOpenKnowledgeBase && (
-              <a
-                href="/knowledge-base"
-                onClick={(e) => {
-                  if (!e.metaKey && !e.ctrlKey) {
-                    e.preventDefault();
-                    onOpenKnowledgeBase();
-                  }
-                }}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FAF8F4] hover:bg-[#F5EFE3] text-xs font-serif font-bold text-neutral-800 transition-colors no-underline"
-              >
-                <BookOpen className="w-3.5 h-3.5 text-amber-700" />
-                <span>{lang === 'hi' ? 'ज्ञानकोश विकी' : 'Knowledge Base'}</span>
-              </a>
-            )}
+          <div className="inline-flex items-center gap-1.5 text-xs font-serif font-bold text-amber-800">
+            <BookMarked className="w-3.5 h-3.5" />
+            <span>
+              ब्रज रस पारिभाषिक शब्दकोश • {formatDevanagariNumerals(GLOSSARY_LIST.length)} सिद्धांत एवं{' '}
+              {formatDevanagariNumerals(Object.keys(BRAJ_DICTIONARY).length)}+ ब्रज शब्द
+            </span>
           </div>
 
           <button
@@ -382,13 +360,6 @@ export const GlossaryView: React.FC<GlossaryViewProps> = ({
 
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-1.5 text-xs font-serif font-bold text-amber-800">
-              <BookMarked className="w-3.5 h-3.5" />
-              <span>
-                ब्रज रस पारिभाषिक शब्दकोश • {formatDevanagariNumerals(GLOSSARY_LIST.length)} सिद्धांत एवं{' '}
-                {formatDevanagariNumerals(Object.keys(BRAJ_DICTIONARY).length)}+ ब्रज शब्द
-              </span>
-            </div>
             <h1 className="font-rozha text-2xl sm:text-4xl font-bold text-neutral-900">
               {lang === 'hi' ? 'श्री वृन्दावाणि एवं ब्रजभाषा शब्दकोश' : 'Vrindavan Devotional Glossary & Braj Dictionary'}
             </h1>

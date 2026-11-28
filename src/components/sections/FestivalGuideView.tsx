@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { SectionBotCompanion } from '../common/SectionBotCompanion';
+import { SanctuaryHubNav } from '../common/SanctuaryHubNav';
 import {
   ArrowLeft,
   CalendarHeart,
@@ -25,7 +26,7 @@ export const FestivalGuideView: React.FC<FestivalGuideViewProps> = ({
   initialFestivalSlug,
   onSelectFestival,
   onNavigateHome,
-  onOpenKnowledgeBase,
+  onOpenKnowledgeBase: _onOpenKnowledgeBase,
 }) => {
   const [activeSlug, setActiveSlug] = useState<string | null>(initialFestivalSlug || null);
   const [lang, setLang] = useState<'hi' | 'en'>('hi');
@@ -218,39 +219,14 @@ export const FestivalGuideView: React.FC<FestivalGuideViewProps> = ({
   }
 
   return (
-    <div className="w-full max-w-6xl mx-auto px-3 sm:px-6 pt-3 sm:pt-5 pb-20 space-y-6">
+    <div className="w-full max-w-6xl mx-auto px-3 sm:px-6 pt-3 sm:pt-5 pb-20 space-y-5">
+      <SanctuaryHubNav active="festivals" onNavigateHome={onNavigateHome} />
+
       <div className="rounded-[24px] bg-white p-5 sm:p-7 shadow-[0_2px_14px_rgba(24,24,27,0.025)] space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
-            {onNavigateHome && (
-              <a
-                href="/"
-                onClick={(e) => {
-                  if (!e.metaKey && !e.ctrlKey) {
-                    e.preventDefault();
-                    onNavigateHome();
-                  }
-                }}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FEF08A] hover:bg-[#FDE047] text-[#78350F] text-xs font-serif font-bold no-underline transition-colors"
-              >
-                <ArrowLeft className="w-3.5 h-3.5" />
-                <span>{lang === 'hi' ? 'होम सैंक्चुअरी' : 'Home'}</span>
-              </a>
-            )}
-            {onOpenKnowledgeBase && (
-              <a
-                href="/knowledge-base"
-                onClick={(e) => {
-                  if (!e.metaKey && !e.ctrlKey) {
-                    e.preventDefault();
-                    onOpenKnowledgeBase();
-                  }
-                }}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FAF8F4] hover:bg-[#F5EFE3] text-xs font-serif font-bold text-neutral-800 no-underline transition-colors"
-              >
-                <span>{lang === 'hi' ? 'ज्ञानकोश विकी' : 'Knowledge Base'}</span>
-              </a>
-            )}
+          <div className="inline-flex items-center gap-1.5 text-xs font-serif font-bold text-amber-800">
+            <CalendarHeart className="w-3.5 h-3.5" />
+            <span>ब्रजमण्डल के पावन महोत्सव • {formatDevanagariNumerals(FESTIVALS_LIST.length)} प्रमुख उत्सव</span>
           </div>
 
           <button
@@ -264,10 +240,6 @@ export const FestivalGuideView: React.FC<FestivalGuideViewProps> = ({
         </div>
 
         <div className="space-y-1.5">
-          <div className="inline-flex items-center gap-1.5 text-xs font-serif font-bold text-amber-800">
-            <CalendarHeart className="w-3.5 h-3.5" />
-            <span>ब्रजमण्डल के पावन महोत्सव • {formatDevanagariNumerals(FESTIVALS_LIST.length)} प्रमुख उत्सव</span>
-          </div>
           <h1 className="font-rozha text-2xl sm:text-4xl font-bold text-neutral-900">
             {lang === 'hi' ? 'श्री वृन्दावन एवं ब्रज महोत्सव धरोहर' : 'Sacred Festivals of Vrindavan & Braj'}
           </h1>

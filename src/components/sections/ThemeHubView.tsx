@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { SectionBotCompanion } from '../common/SectionBotCompanion';
+import { SanctuaryHubNav } from '../common/SanctuaryHubNav';
 import { ArrowLeft, CalendarHeart, ChevronRight, Play, Sparkles } from 'lucide-react';
 import themeHubsData from '../../data/themeHubs.json';
 import { SacredDatabase } from '../../services/sacredDatabase';
@@ -306,23 +307,11 @@ export const ThemeHubView: React.FC<ThemeHubViewProps> = ({
   }
 
   return (
-    <div className="w-full max-w-6xl mx-auto px-3 sm:px-6 pt-3 sm:pt-5 pb-20 space-y-6">
+    <div className="w-full max-w-6xl mx-auto px-3 sm:px-6 pt-3 sm:pt-5 pb-20 space-y-5">
+      <SanctuaryHubNav active="themes" onNavigateHome={onNavigateHome} />
+
       <div className="rounded-[28px] bg-white p-5 sm:p-7 shadow-[0_2px_16px_rgba(24,24,27,0.025)] space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <a
-            href="/"
-            onClick={(e) => {
-              if (onNavigateHome && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
-                e.preventDefault();
-                onNavigateHome();
-              }
-            }}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FAF8F4] hover:bg-[#F5EFE3] text-xs font-serif font-bold text-amber-950 no-underline transition-colors"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Home Sanctuary</span>
-          </a>
-
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FEF08A] text-[#78350F] text-xs font-serif font-bold">
             <Sparkles className="w-3.5 h-3.5" />
             <span>{formatDevanagariNumerals(allThemes.length)} लीला एवं उत्सव संग्रह</span>
