@@ -25,6 +25,12 @@ import {
   loadStoredLastAudioPadId,
   resolvePadAudioSrc,
 } from './utils/chaurasiAudio';
+import {
+  playPadNow,
+  pauseAudioNow,
+  subscribeAudioEngine,
+  setAudioEndedHandler,
+} from './utils/sacredAudioEngine';
 import { seo } from './services/seoService';
 import { useScrollDirection } from './hooks/useScrollDirection';
 import {
@@ -1036,9 +1042,29 @@ export function App({
 
   const handlePlayPad = (pad: SacredPad) => {
     navigationProgress.start();
-    setCurrentPad(pad);
-    setIsPlayingAudio(true);
-    setShowPlayer(true);
+    const isSamePad = currentPad?.id === pad.id;
+    if (isSamePad && showPlayer && isPlayingAudio) {
+      pauseAudioNow();
+      setIsPlayingAudio(false);
+    } else {
+      setCurrentPad(pad);
+      setShowPlayer(true);
+      setIsPlayingAudio(true);
+      playPadNow(pad);
+      if (!resolvePadAudioSrc(pad) && (!pad.verses || pad.verses.length === 0)) {
+        const slug = pad.slug || pad.id;
+        if (slug) {
+          SacredDatabase.fetchPadBySlug(slug)
+            .then((full) => {
+              if (full && full.verses && full.verses.length > 0) {
+                setCurrentPad(full);
+                playPadNow(full);
+              }
+            })
+            .catch(() => {});
+        }
+      }
+    }
     requestAnimationFrame(() => {
       navigationProgress.done();
     });
@@ -1241,20 +1267,30 @@ export function App({
     if (!showPlayer) {
       setShowPlayer(true);
     }
-    if (!isPlayingAudio) {
-      const targetPad = resolveDefaultPlayablePad();
-      if (targetPad && targetPad.id !== currentPad?.id) {
-        setCurrentPad(targetPad);
-      }
-      if (hitChaurasiQueue.length < 84) {
-        ensureHitChaurasiQueueLoaded().then((loaded) => {
-          if (!resolvePadAudioSrc(currentPad) && loaded.length > 0) {
-            setCurrentPad(resolveDefaultPlayablePad(loaded));
-          }
-        }).catch(() => {});
-      }
+    if (isPlayingAudio) {
+      pauseAudioNow();
+      setIsPlayingAudio(false);
+      return;
     }
-    setIsPlayingAudio((prev) => !prev);
+    const playable = currentPad && (resolvePadAudioSrc(currentPad) || (currentPad.verses && currentPad.verses.length > 0))
+      ? currentPad
+      : resolveDefaultPlayablePad();
+    if (playable) {
+      if (playable.id !== currentPad?.id) setCurrentPad(playable);
+      setIsPlayingAudio(true);
+      playPadNow(playable);
+    }
+    if (hitChaurasiQueue.length < 84) {
+      ensureHitChaurasiQueueLoaded().then((loaded) => {
+        if (!currentPad && loaded.length > 0) {
+          const fallback = resolveDefaultPlayablePad(loaded);
+          if (fallback) {
+            setCurrentPad(fallback);
+            playPadNow(fallback);
+          }
+        }
+      }).catch(() => {});
+    }
   };
 
   const handleFabClick = () => {
@@ -1262,18 +1298,25 @@ export function App({
     setShowPlayer(nextOpen);
     if (nextOpen) {
       const targetPad = resolveDefaultPlayablePad();
-      if (targetPad && targetPad.id !== currentPad?.id) {
-        setCurrentPad(targetPad);
+      if (targetPad) {
+        if (targetPad.id !== currentPad?.id) {
+          setCurrentPad(targetPad);
+        }
+        if (!isPlayingAudio) {
+          setIsPlayingAudio(true);
+          playPadNow(targetPad);
+        }
       }
       if (hitChaurasiQueue.length < 84) {
         ensureHitChaurasiQueueLoaded().then((loaded) => {
           if (!resolvePadAudioSrc(currentPad) && loaded.length > 0) {
-            setCurrentPad(resolveDefaultPlayablePad(loaded));
+            const loadedDefault = resolveDefaultPlayablePad(loaded);
+            if (loadedDefault) {
+              setCurrentPad(loadedDefault);
+              playPadNow(loadedDefault);
+            }
           }
         }).catch(() => {});
-      }
-      if (!isPlayingAudio) {
-        setIsPlayingAudio(true);
       }
     }
   };
@@ -1284,8 +1327,10 @@ export function App({
       if (queue.length === 0) {
         ensureHitChaurasiQueueLoaded().then((loaded) => {
           if (loaded.length > 0) {
-            setCurrentPad(loaded[delta === 1 ? 0 : loaded.length - 1]);
+            const picked = loaded[delta === 1 ? 0 : loaded.length - 1];
+            setCurrentPad(picked);
             setIsPlayingAudio(true);
+            playPadNow(picked);
           }
         }).catch(() => {});
         return;
@@ -1301,16 +1346,33 @@ export function App({
             ? 0
             : queue.length - 1
           : (idx + delta + queue.length) % queue.length;
-      setCurrentPad(queue[nextIdx]);
+      const nextPad = queue[nextIdx];
+      setCurrentPad(nextPad);
       setIsPlayingAudio(true);
+      playPadNow(nextPad);
     },
     [hitChaurasiQueue, currentPad, ensureHitChaurasiQueueLoaded]
   );
+
+  const stepAudioTrackRef = useRef(handleStepAudioTrack);
+  stepAudioTrackRef.current = handleStepAudioTrack;
+
+  useEffect(() => {
+    setAudioEndedHandler(() => stepAudioTrackRef.current(1));
+    const unsub = subscribeAudioEngine((snap) => {
+      setIsPlayingAudio(snap.isPlaying);
+    });
+    return () => {
+      setAudioEndedHandler(null);
+      unsub();
+    };
+  }, []);
 
   const handleSelectAudioPad = useCallback((pad: SacredPad) => {
     setCurrentPad(pad);
     setShowPlayer(true);
     setIsPlayingAudio(true);
+    playPadNow(pad);
   }, []);
 
   const handleToggleAudioBookmark = useCallback(async (pad: SacredPad) => {
@@ -2670,7 +2732,11 @@ export function App({
               isBookmarked={Boolean(currentPad && bookmarkedPadIds.has(currentPad.id))}
               bookmarkedIds={bookmarkedPadIds}
               onTogglePlay={handleTogglePlay}
-              onClose={() => setShowPlayer(false)}
+              onClose={() => {
+                pauseAudioNow();
+                setIsPlayingAudio(false);
+                setShowPlayer(false);
+              }}
               onNext={() => handleStepAudioTrack(1)}
               onPrev={() => handleStepAudioTrack(-1)}
               onSelectPad={handleSelectAudioPad}

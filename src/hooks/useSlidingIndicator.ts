@@ -54,11 +54,13 @@ export function useSlidingIndicator<K extends string | number>(
 
   useEffect(() => {
     const container = containerRef.current;
-    if (!container || typeof ResizeObserver === 'undefined') return;
+    const target = activeKey !== null && activeKey !== undefined ? itemRefs.current.get(activeKey) : null;
+    if ((!container && !target) || typeof ResizeObserver === 'undefined') return;
     const ro = new ResizeObserver(() => measure());
-    ro.observe(container);
+    if (container) ro.observe(container);
+    if (target) ro.observe(target);
     return () => ro.disconnect();
-  }, [measure]);
+  }, [measure, activeKey]);
 
   return { containerRef, setItemRef, pillStyle, remeasure: measure };
 }

@@ -25,6 +25,12 @@ import {
   saveStoredRepeatMode,
   toDevanagariDigits,
 } from '../../utils/chaurasiAudio';
+import {
+  getAudioEngineSnapshot,
+  seekAudioNow,
+  subscribeAudioEngine,
+  type AudioEngineSnapshot,
+} from '../../utils/sacredAudioEngine';
 import { useSlidingIndicator } from '../../hooks/useSlidingIndicator';
 
 interface FloatingAudioPlayerProps {
@@ -72,13 +78,10 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
   const [queueFilter, setQueueFilter] = useState('');
   const [selectedRaga, setSelectedRaga] = useState<string>('ALL');
   const [repeatMode, setRepeatMode] = useState<AudioRepeatMode>(() => loadStoredRepeatMode());
-  const [currentTime, setCurrentTime] = useState(0);
-  const [duration, setDuration] = useState(0);
-  const [isBuffering, setIsBuffering] = useState(false);
   const [isScrubbing, setIsScrubbing] = useState(false);
-  const [audioError, setAudioError] = useState(false);
+  const [scrubOverrideTime, setScrubOverrideTime] = useState(0);
+  const [engineSnap, setEngineSnap] = useState<AudioEngineSnapshot>(() => getAudioEngineSnapshot());
 
-  const audioRef = useRef<HTMLAudioElement | null>(null);
   const activeRowRef = useRef<HTMLButtonElement | null>(null);
   const queueFilterInputRef = useRef<HTMLInputElement | null>(null);
   const scrubRailRef = useRef<HTMLDivElement | null>(null);
@@ -88,40 +91,17 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
   const totalQueued = queue.length;
 
   useEffect(() => {
-    setCurrentTime(0);
-    setDuration(0);
-    setAudioError(false);
+    setEngineSnap(getAudioEngineSnapshot());
+    return subscribeAudioEngine((snap) => {
+      setEngineSnap(snap);
+    });
+  }, []);
+
+  useEffect(() => {
     if (currentPad?.id) {
       saveStoredLastAudioPadId(currentPad.id);
     }
   }, [currentPad?.id]);
-
-  useEffect(() => {
-    const el = audioRef.current;
-    if (!el || !audioSrc) {
-      setIsBuffering(false);
-      return;
-    }
-    let cancelled = false;
-    if (isPlaying) {
-      if (el.readyState < 2) {
-        setIsBuffering(true);
-      }
-      el.play()
-        .then(() => {
-          if (!cancelled) setIsBuffering(false);
-        })
-        .catch(() => {
-          if (!cancelled) setIsBuffering(false);
-        });
-    } else {
-      el.pause();
-      setIsBuffering(false);
-    }
-    return () => {
-      cancelled = true;
-    };
-  }, [isPlaying, audioSrc]);
 
   useEffect(() => {
     if (!isQueueOpen) return;
@@ -177,6 +157,14 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
     });
   }, [queue, queueFilter, selectedRaga, bookmarkedIds]);
 
+  const isCurrentSnap = engineSnap.padId === currentPad?.id;
+  const duration = isCurrentSnap ? engineSnap.duration : 0;
+  const liveTime = isCurrentSnap ? engineSnap.currentTime : 0;
+  const currentTime = isScrubbing ? scrubOverrideTime : liveTime;
+  const isBuffering = isCurrentSnap ? engineSnap.isBuffering : false;
+  const audioError = isCurrentSnap ? engineSnap.error : false;
+  const isSpeechMode = isCurrentSnap ? engineSnap.mode === 'speech' : !audioSrc;
+
   const handleClose = () => {
     if (isClosing) return;
     setIsClosing(true);
@@ -198,38 +186,22 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
     if (rect.width <= 0) return;
     const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
     const nextTime = ratio * duration;
-    setCurrentTime(nextTime);
-    if (audioRef.current) {
-      audioRef.current.currentTime = nextTime;
-    }
+    setScrubOverrideTime(nextTime);
+    seekAudioNow(nextTime);
   };
 
   const handleScrubKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
     if (duration <= 0) return;
+    const step = isSpeechMode ? 1 : 5;
     let delta = 0;
-    if (e.key === 'ArrowRight') delta = 5;
-    else if (e.key === 'ArrowLeft') delta = -5;
+    if (e.key === 'ArrowRight') delta = step;
+    else if (e.key === 'ArrowLeft') delta = -step;
     else if (e.key === 'Home') delta = -duration;
     else if (e.key === 'End') delta = duration;
     if (delta !== 0) {
       e.preventDefault();
       const nextTime = Math.min(duration, Math.max(0, currentTime + delta));
-      setCurrentTime(nextTime);
-      if (audioRef.current) audioRef.current.currentTime = nextTime;
-    }
-  };
-
-  const handleTrackEnded = () => {
-    const el = audioRef.current;
-    if (repeatMode === 'one' && el) {
-      el.currentTime = 0;
-      el.play().catch(() => {});
-      return;
-    }
-    if (onNext) {
-      onNext();
-    } else if (isPlaying) {
-      onTogglePlay();
+      seekAudioNow(nextTime);
     }
   };
 
@@ -242,49 +214,26 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
     subtitleParts.push(
       `पद ${toDevanagariDigits(currentPadNumber)}/${totalQueued > 0 ? toDevanagariDigits(totalQueued) : '८४'}`
     );
+  } else if (isSpeechMode) {
+    subtitleParts.push('पावन वाणी वाचन');
   }
   if (currentPad.rag) subtitleParts.push(currentPad.rag);
   const subtitleText = subtitleParts.join(' • ') || currentPad.author || 'श्री हित चौरासी';
+  const hasPlayableVerses = Boolean(currentPad.verses && currentPad.verses.length > 0);
+  const canPlay = Boolean(audioSrc || hasPlayableVerses);
 
   return (
     // Relative GPU anchor: 8px gap above FloatingNavbar when visible, glides flush to bottom when dock hides
     <aside
       aria-label="Floating Audio Player"
       data-nav-visible={isNavVisible ? 'true' : 'false'}
+      data-audio-src={audioSrc || (isSpeechMode ? 'speech:hi-IN' : '')}
       className={`fixed bottom-2.5 min-[380px]:bottom-3.5 md:bottom-5 left-3 right-3 sm:left-4 sm:right-4 md:left-auto md:right-[88px] max-w-[366px] md:max-w-[396px] md:w-[396px] mx-auto md:mx-0 z-40 pointer-events-none transform-gpu will-change-transform ${
         isNavVisible
           ? '-translate-y-[64px] md:translate-y-0 duration-[320ms] ease-[cubic-bezier(0.22,1,0.36,1)]'
           : 'translate-y-0 duration-[300ms] ease-[cubic-bezier(0.4,0,0.2,1)]'
       } transition-transform`}
     >
-      {audioSrc && (
-        <audio
-          ref={audioRef}
-          src={audioSrc}
-          preload="metadata"
-          onLoadedMetadata={(e) => {
-            setDuration(e.currentTarget.duration || 0);
-            setIsBuffering(false);
-          }}
-          onTimeUpdate={(e) => {
-            if (!isScrubbing) {
-              setCurrentTime(e.currentTarget.currentTime || 0);
-            }
-          }}
-          onWaiting={() => setIsBuffering(true)}
-          onCanPlay={() => setIsBuffering(false)}
-          onPlaying={() => {
-            setIsBuffering(false);
-            setAudioError(false);
-          }}
-          onError={() => {
-            setIsBuffering(false);
-            setAudioError(true);
-          }}
-          onEnded={handleTrackEnded}
-        />
-      )}
-
       <div
         className={`pointer-events-auto relative bg-white border border-neutral-900/[0.06] shadow-[0_8px_28px_rgba(24,24,27,0.10),0_2px_6px_rgba(0,0,0,0.03)] text-[#18181B] overflow-hidden p-[6px] ${
           isQueueOpen ? 'rounded-[28px]' : 'rounded-full'
@@ -363,7 +312,7 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
             {/* Expressive Material 3 Playbar Scrubber (0ms Flex-Split Handle & Gap — zero fill delay on drag) */}
             <div className="px-3 py-1.5 rounded-full bg-white border border-amber-900/[0.06] flex items-center gap-2.5">
               <span className="text-[10px] font-mono text-neutral-500 tabular-nums w-8 text-left shrink-0">
-                {formatAudioTime(currentTime)}
+                {isSpeechMode ? `${Math.round(currentTime)}/${Math.round(duration)}` : formatAudioTime(currentTime)}
               </span>
 
               <div
@@ -417,7 +366,7 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
               </div>
 
               <span className="text-[10px] font-mono text-neutral-500 tabular-nums w-8 text-right shrink-0">
-                {formatAudioTime(duration)}
+                {isSpeechMode ? 'वाचन' : formatAudioTime(duration)}
               </span>
             </div>
 
@@ -598,14 +547,7 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
               aria-hidden="true"
             >
               {/* Material 3 Circular Track Underlay */}
-              <circle
-                cx="22"
-                cy="22"
-                r="19"
-                fill="none"
-                stroke="#E8DFCD"
-                strokeWidth="3"
-              />
+              <circle cx="22" cy="22" r="19" fill="none" stroke="#E8DFCD" strokeWidth="3" />
               {/* Material 3 Rounded Active Indicator Arc */}
               {duration > 0 && currentTime > 0 && (
                 <circle
@@ -647,7 +589,7 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
               <span className="text-[10px] font-bold tracking-wide text-[#B45309] truncate tabular-nums">
                 {subtitleText}
               </span>
-              {duration > 0 && (
+              {duration > 0 && !isSpeechMode && (
                 <span className="hidden sm:inline text-[10px] font-mono text-neutral-400 tabular-nums shrink-0">
                   {formatAudioTime(currentTime)}
                 </span>
@@ -674,7 +616,7 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
             <button
               type="button"
               onClick={onTogglePlay}
-              disabled={!audioSrc}
+              disabled={!canPlay}
               aria-busy={isBuffering}
               aria-label={isPlaying ? 'Pause' : 'Play'}
               className="w-10 h-10 rounded-full bg-[#FACC15] hover:bg-[#FDE047] text-[#18181B] flex items-center justify-center font-bold active:scale-95 transition-colors cursor-pointer disabled:opacity-50"

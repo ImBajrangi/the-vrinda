@@ -574,6 +574,10 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
 
   const [selectedPad, setSelectedPad] = useState<SacredPad>(initialPad);
   const activeMobileVerseKey = activeScrollerVerseId || selectedPad.id;
+  const activeScrollerVerseIdRef = useRef<string>(activeScrollerVerseId);
+  activeScrollerVerseIdRef.current = activeScrollerVerseId;
+  const selectedPadRef = useRef<SacredPad>(selectedPad);
+  selectedPadRef.current = selectedPad;
   const {
     containerRef: mobileVerseTrackRef,
     setItemRef: setMobileVerseRef,
@@ -585,6 +589,21 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
     selectedChapter,
     selectedGrantha,
   ]);
+  const mobileVerseBtnMapRef = useRef<Map<string, HTMLButtonElement | null>>(new Map());
+  const attachMobileVerseRef = useCallback(
+    (padId: string) => (el: HTMLButtonElement | null) => {
+      mobileVerseBtnMapRef.current.set(padId, el);
+      setMobileVerseRef(padId)(el);
+    },
+    [setMobileVerseRef]
+  );
+  const centerMobileScrubberBtn = useCallback((padId: string) => {
+    const track = mobileVerseTrackRef.current;
+    const btn = mobileVerseBtnMapRef.current.get(padId);
+    if (!track || !btn) return;
+    const targetLeft = Math.max(0, btn.offsetLeft - track.clientWidth / 2 + btn.offsetWidth / 2);
+    track.scrollTo({ left: targetLeft, behavior: 'smooth' });
+  }, [mobileVerseTrackRef]);
 
   const lastExplicitGranthaIdRef = useRef<string | undefined>(undefined);
   const initialAppliedRef = useRef(false);
@@ -1283,18 +1302,23 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
       }
     }
 
-    // Scroll scrubber button horizontally
+    // Scroll desktop scrubber & mobile track purely horizontally (never hijacking window scroll)
     const scrubEl = scrubberBtnRefs.current[padId];
-    if (scrubEl) {
-      scrubEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    if (scrubEl && scrubEl.offsetParent !== null) {
+      const parentTrack = scrubEl.parentElement;
+      if (parentTrack) {
+        const left = Math.max(0, scrubEl.offsetLeft - parentTrack.clientWidth / 2 + scrubEl.offsetWidth / 2);
+        parentTrack.scrollTo({ left, behavior: 'smooth' });
+      }
     }
+    centerMobileScrubberBtn(padId);
 
-    // Scroll sidebar item into view
+    // Scroll sidebar item into view cleanly on desktop only
     const sideEl = sidebarItemRefs.current[padId];
-    if (sideEl) {
+    if (sideEl && sideEl.offsetParent !== null) {
       sideEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
-  }, [readingMode]);
+  }, [readingMode, centerMobileScrubberBtn]);
 
   const handleSelectPad = async (pad: SacredPad, options: { scroll?: boolean } = { scroll: true }) => {
     // 1. Immediately sync active verse highlight for scrubber and sidebar
@@ -1731,51 +1755,64 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
     return () => clearTimeout(timer);
   }, [selectedPad.id, filteredPads, visibleCount]);
 
-  // Active Verse ScrollSpy: Synchronizes active bar, scrubber, and commentary with content currently visible in window
+  // Persistent Active Verse ScrollSpy: Zero observer teardown on active verse switch (eliminates boundary flicker)
   useEffect(() => {
     if (readingMode !== 'continuous' || typeof window === 'undefined' || !('IntersectionObserver' in window)) {
       return;
     }
 
+    let lastCommitAt = 0;
     const observer = new IntersectionObserver(
       (entries) => {
         if (isProgrammaticScrollRef.current) return;
+        const now = Date.now();
+        if (now - lastCommitAt < 110) return;
 
         const visibleEntries = entries.filter((e) => e.isIntersecting);
         if (visibleEntries.length === 0) return;
 
-        // Sort by closest to natural reading zone (~120px below top)
+        // Sort by closest to upper-third reading anchor (130px)
         visibleEntries.sort(
-          (a, b) => Math.abs(a.boundingClientRect.top - 120) - Math.abs(b.boundingClientRect.top - 120)
+          (a, b) => Math.abs(a.boundingClientRect.top - 130) - Math.abs(b.boundingClientRect.top - 130)
         );
         const topEntry = visibleEntries[0];
         const padId = topEntry.target.id.replace('verse-stream-', '');
+        const currentActiveId = activeScrollerVerseIdRef.current;
 
-        if (padId && padId !== activeScrollerVerseId) {
-          setActiveScrollerVerseId(padId);
-          const matched = filteredPads.find((p) => p.id === padId);
-          if (matched && matched.id !== selectedPad.id) {
-            setSelectedPad(matched);
-            saveReaderState({ lastPadId: padId });
+        if (!padId || padId === currentActiveId) return;
 
-            // Center scrubber button
-            const scrubEl = scrubberBtnRefs.current[padId];
-            if (scrubEl) {
-              scrubEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-            }
+        // Hysteresis: avoid jittering between adjacent padas when boundaries overlap equally
+        const currentEl = currentActiveId ? document.getElementById(`verse-stream-${currentActiveId}`) : null;
+        if (currentEl) {
+          const curRect = currentEl.getBoundingClientRect();
+          const curVisible = curRect.bottom > 100 && curRect.top < window.innerHeight * 0.5;
+          const nextDist = Math.abs(topEntry.boundingClientRect.top - 130);
+          const curDist = Math.abs(curRect.top - 130);
+          if (curVisible && curDist <= nextDist + 32) return;
+        }
 
-            // Keep sidebar item visible in sidebar container
-            const sideEl = sidebarItemRefs.current[padId];
-            if (sideEl) {
-              sideEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        lastCommitAt = now;
+        setActiveScrollerVerseId(padId);
+        const matched = filteredPads.find((p) => p.id === padId);
+        if (matched && matched.id !== selectedPadRef.current.id) {
+          setSelectedPad(matched);
+          saveReaderState({ lastPadId: padId });
+          centerMobileScrubberBtn(padId);
+
+          const scrubEl = scrubberBtnRefs.current[padId];
+          if (scrubEl && scrubEl.offsetParent !== null) {
+            const parentTrack = scrubEl.parentElement;
+            if (parentTrack) {
+              const left = Math.max(0, scrubEl.offsetLeft - parentTrack.clientWidth / 2 + scrubEl.offsetWidth / 2);
+              parentTrack.scrollTo({ left, behavior: 'smooth' });
             }
           }
         }
       },
       {
         root: null,
-        rootMargin: '-100px 0px -55% 0px',
-        threshold: [0, 0.1, 0.3],
+        rootMargin: '-110px 0px -55% 0px',
+        threshold: [0, 0.12, 0.3],
       }
     );
 
@@ -1785,7 +1822,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
     return () => {
       observer.disconnect();
     };
-  }, [readingMode, filteredPads, activeScrollerVerseId, selectedPad.id]);
+  }, [readingMode, filteredPads, streamLimit, centerMobileScrubberBtn]);
 
   // Current Pada Index in Filtered List for Prev/Next
   const currentIdx = filteredPads.findIndex((p) => p.id === selectedPad.id);
@@ -3112,13 +3149,21 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                 </div>
               </div>
 
-              {/* Sticky Relative-Top Mobile Icon Bar & Quick Verse Scrubber (tracks top DynamicNotchNavbar seamlessly) */}
+              {/* Sticky Relative-Top Mobile Icon Bar & Softly Masked Quick Verse Scrubber */}
               <div
                 data-testid="mobile-verse-scrubber-bar"
-                className="md:hidden sticky z-30 transition-[top] duration-[300ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
-                style={{ top: showChrome ? '64px' : '10px' }}
+                className="md:hidden sticky z-30 transition-[top,padding] duration-[300ms] ease-[cubic-bezier(0.22,1,0.36,1)] -mx-1 px-1 pb-1"
+                style={{
+                  top: showChrome ? '58px' : '0px',
+                  paddingTop: showChrome ? '6px' : '10px',
+                  background: currentTheme.canvasBg.includes('FAF7EE')
+                    ? 'linear-gradient(180deg, #FAF7EE 72%, rgba(250,247,238,0) 100%)'
+                    : currentTheme.canvasBg.includes('18181B')
+                      ? 'linear-gradient(180deg, #18181B 72%, rgba(24,24,27,0) 100%)'
+                      : 'linear-gradient(180deg, #FFFDF9 72%, rgba(255,253,249,0) 100%)',
+                }}
               >
-                <div className="flex items-center gap-1.5 rounded-full bg-white p-1.5 shadow-[0_6px_20px_rgba(24,24,27,0.06),0_1px_4px_rgba(24,24,27,0.03)] border border-neutral-900/[0.06]">
+                <div className="flex items-center gap-1 rounded-full bg-white p-1.5 shadow-[0_6px_20px_rgba(24,24,27,0.06),0_1px_4px_rgba(24,24,27,0.03)] border border-neutral-900/[0.06]">
                   <button
                     type="button"
                     onClick={handleToggleWordStudy}
@@ -3126,8 +3171,8 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                     title="ब्रज शब्दार्थ"
                     className={`h-8 rounded-full inline-flex items-center justify-center shrink-0 transition-[min-width,background-color,color,padding] duration-200 cursor-pointer active:scale-95 ${
                       isWordStudyOpen
-                        ? 'min-w-[46px] px-3 bg-[#1C140D] text-[#FEF08A]'
-                        : 'min-w-[40px] px-2.5 bg-[#FAF8F4] text-[#78350F]'
+                        ? 'min-w-[44px] px-3 bg-[#1C140D] text-[#FEF08A]'
+                        : 'w-9 bg-[#FAF8F4] text-[#78350F]'
                     }`}
                   >
                     <BookOpen className="w-3.5 h-3.5 shrink-0" />
@@ -3140,20 +3185,25 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                     title={isAutoScrolling ? 'स्वाध्याय प्रवाह रोकें' : 'स्वाध्याय प्रवाह (स्वचालित पाठ)'}
                     className={`h-8 rounded-full inline-flex items-center justify-center shrink-0 transition-[min-width,background-color,color,padding] duration-200 cursor-pointer active:scale-95 ${
                       isAutoScrolling
-                        ? 'min-w-[46px] px-3 bg-amber-600 text-white'
-                        : 'min-w-[40px] px-2.5 bg-[#FEF08A] text-[#78350F]'
+                        ? 'min-w-[44px] px-3 bg-amber-600 text-white'
+                        : 'w-9 bg-[#FEF08A] text-[#78350F]'
                     }`}
                   >
                     {isAutoScrolling ? <Pause className="w-3.5 h-3.5 fill-current shrink-0" /> : <Play className="w-3.5 h-3.5 fill-current shrink-0" />}
                     <span className="sr-only">{isAutoScrolling ? 'विराम' : 'स्वाध्याय'}</span>
                   </button>
-                  <div className="h-5 w-px bg-neutral-900/[0.08] shrink-0 mx-0.5" aria-hidden="true" />
+                  <div className="h-5 w-px bg-neutral-900/[0.08] shrink-0 ml-0.5" aria-hidden="true" />
                   <div
                     ref={mobileVerseTrackRef}
-                    className="relative flex items-center gap-1 overflow-x-auto no-scrollbar flex-1 min-w-0"
+                    className="relative flex items-center gap-1 overflow-x-auto no-scrollbar flex-1 min-w-0 px-2"
+                    style={{
+                      maskImage: 'linear-gradient(to right, transparent 0px, black 10px, black calc(100% - 12px), transparent 100%)',
+                      WebkitMaskImage: 'linear-gradient(to right, transparent 0px, black 10px, black calc(100% - 12px), transparent 100%)',
+                    }}
                   >
                     {mobileVersePillStyle.ready && (
                       <span
+                        data-testid="mobile-verse-slider"
                         aria-hidden="true"
                         className="absolute top-0 bottom-0 left-0 z-[5] rounded-full bg-[#FEF08A] pointer-events-none transition-[transform,width] duration-[280ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
                         style={{
@@ -3167,23 +3217,32 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                       return (
                         <button
                           key={pad.id}
-                          ref={setMobileVerseRef(pad.id)}
+                          ref={attachMobileVerseRef(pad.id)}
                           type="button"
                           onClick={() => handleSelectPad(pad)}
-                          className={`relative h-8 rounded-full text-[11px] font-mono font-bold flex items-center justify-center shrink-0 cursor-pointer transition-[min-width,padding,color] duration-[260ms] ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-95 ${
-                            isActive
-                              ? 'min-w-[44px] px-3 text-[#78350F]'
-                              : 'w-8 text-neutral-600'
+                          className={`relative h-8 min-w-[36px] px-2.5 rounded-full text-[11px] font-mono font-bold flex items-center justify-center shrink-0 cursor-pointer transition-colors duration-200 active:scale-95 ${
+                            isActive ? 'text-[#78350F]' : 'text-neutral-600'
                           }`}
                         >
                           <span
                             aria-hidden="true"
                             className="absolute inset-0 z-0 rounded-full bg-[#FAF8F4] pointer-events-none"
                           />
-                          <span className="relative z-10">{idx + 1}</span>
+                          <span className="relative z-10 tabular-nums">{idx + 1}</span>
                         </button>
                       );
                     })}
+                    {filteredPads.length > streamLimit && (
+                      <button
+                        type="button"
+                        onClick={() => setStreamLimit((prev) => Math.min(filteredPads.length, prev + 24))}
+                        aria-label={`और ${filteredPads.length - streamLimit} पद दिखाएँ`}
+                        title="और पद दिखाएँ"
+                        className="relative z-10 h-8 px-2.5 rounded-full bg-[#FAF8F4] text-[#78350F] text-[11px] font-mono font-bold shrink-0 cursor-pointer active:scale-95 hover:bg-[#FEF08A]/70 transition-colors"
+                      >
+                        +{filteredPads.length - streamLimit}
+                      </button>
+                    )}
                   </div>
                 </div>
               </div>
@@ -3390,8 +3449,10 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                             <button
                               type="button"
                               onClick={() => onPlayPad(pad)}
+                              aria-label={isPadPlaying ? `विराम करें — ${pad.titleDevanagari}` : `श्रवण करें — ${pad.titleDevanagari}`}
+                              aria-pressed={isPadPlaying}
                               className="w-7 h-7 rounded-full bg-[#FEF08A] hover:bg-amber-300 text-[#78350F] flex items-center justify-center cursor-pointer transition-transform active:scale-95"
-                              title="Play Audio Shravan"
+                              title={isPadPlaying ? 'विराम करें' : 'पावन वाणी श्रवण'}
                             >
                               {isPadPlaying ? <Pause className="w-3 h-3 fill-current" /> : <Play className="w-3 h-3 fill-current ml-0.5" />}
                             </button>
@@ -3913,8 +3974,8 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
             />
           )}
 
-          {/* Sacred Colophon / End-of-Pad Dedication Flourish */}
-          <div className="mt-12 pt-8 pb-4 text-center select-none flex flex-col items-center justify-center space-y-2.5 border-t border-amber-900/10">
+          {/* Sacred Colophon / End-of-Pad Dedication Flourish (soft mobile bottom breathing room above dock) */}
+          <div className="mt-12 pt-8 pb-20 sm:pb-6 text-center select-none flex flex-col items-center justify-center space-y-2.5 border-t border-amber-900/10">
             <div className="flex items-center gap-2 text-amber-800/60 text-xs font-serif">
               <span className="w-8 h-px bg-amber-900/20" />
               <span>॥ श्रीराधा ॥</span>
