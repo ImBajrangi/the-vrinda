@@ -555,7 +555,7 @@ export const SadhanaRingProgress: React.FC<SadhanaRingProgressProps> = ({
                       }`}
                     >
                       <img
-                        src={plate.src}
+                        src={plate.src.replace(/^(\/assets\/(?:darshan|temples|saints)\/)([^/]+\.webp)$/, '$1thumbs/$2')}
                         alt={plate.label}
                         className={`w-full h-full object-cover ${plate.pos}`}
                         loading={idx < 4 ? 'eager' : 'lazy'}

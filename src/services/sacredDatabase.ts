@@ -2130,6 +2130,19 @@ export const SacredDatabase = {
   async syncCloudBookmarks(): Promise<void> {
     if (typeof window === 'undefined') return;
     try {
+      // Skip importing the 223 KB Supabase SDK for anonymous visitors without an active auth session token
+      let hasSessionToken = false;
+      try {
+        for (let i = 0; i < window.localStorage.length; i++) {
+          const k = window.localStorage.key(i);
+          if (k && k.startsWith('sb-') && k.endsWith('-auth-token')) {
+            hasSessionToken = true;
+            break;
+          }
+        }
+      } catch {}
+      if (!hasSessionToken) return;
+
       const sb = await getSupabase();
       const { data: { session } } = await sb.auth.getSession();
       if (!session?.user?.id) return;

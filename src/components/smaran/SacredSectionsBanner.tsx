@@ -219,7 +219,7 @@ export const SacredSectionsBanner: React.FC<SacredSectionsBannerProps> = ({ onSe
                 className="group shrink-0 flex items-center gap-2.5 pr-3.5 pl-1.5 py-1.5 rounded-full bg-[#FAF8F3] hover:bg-[#FEF08A]/55 transition-colors cursor-pointer text-left disabled:opacity-75"
               >
                 <img
-                  src={saint.img}
+                  src={saint.img.replace(/^(\/assets\/(?:darshan|temples|saints)\/)([^/]+\.webp)$/, '$1thumbs/$2')}
                   alt={`${saint.name} — श्री वृन्दावन रसिक संत चित्र`}
                   className="w-9 h-9 rounded-full object-cover object-top shrink-0"
                   loading="lazy"
