@@ -27,7 +27,7 @@ interface ScrollDirectionState {
  * Avoids layout thrashing — reads scrollY only, never triggers reflows.
  */
 export function useScrollDirection(options: UseScrollDirectionOptions = {}): ScrollDirectionState {
-  const { threshold = 8, enabled = true, autoRevealOnIdle = true } = options;
+  const { threshold = 22, enabled = true, autoRevealOnIdle = true } = options;
 
   const [state, setState] = useState<ScrollDirectionState>({
     direction: 'idle',
@@ -42,21 +42,29 @@ export function useScrollDirection(options: UseScrollDirectionOptions = {}): Scr
   const idleTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const update = useCallback(() => {
-    const currentY = window.scrollY;
+    const rawY = window.scrollY;
+    // Ignore iOS Safari negative rubber-band overscroll so bounce never flips chrome state
+    const currentY = rawY < 0 ? 0 : rawY;
     const delta = currentY - lastScrollY.current;
-    const isNearTop = currentY < 80;
+    const isNearTop = currentY < 140;
 
-    // Check if user has reached or is near the bottom of the page (within 240px)
     const windowHeight = window.innerHeight;
     const documentHeight = typeof document !== 'undefined' ? document.documentElement.scrollHeight : 0;
-    const isNearBottom = documentHeight > 0 && windowHeight + currentY >= documentHeight - 240;
+    const isNearBottom = documentHeight > 0 && windowHeight + currentY >= documentHeight - 160;
 
     let direction: ScrollDirection = lastDirection.current;
+    const effectiveThreshold = direction === 'down' ? threshold : Math.max(threshold, 26);
 
-    if (Math.abs(delta) >= threshold) {
+    if (Math.abs(delta) >= effectiveThreshold) {
       direction = delta > 0 ? 'down' : 'up';
       lastScrollY.current = currentY;
       lastDirection.current = direction;
+    } else if (
+      (direction === 'down' && delta > 0) ||
+      (direction === 'up' && delta < 0)
+    ) {
+      // Advance anchor in active scroll direction so reverse jitter stays damped
+      lastScrollY.current = currentY;
     }
 
     // Always show chrome near top of page, near bottom of page, or when scrolling up

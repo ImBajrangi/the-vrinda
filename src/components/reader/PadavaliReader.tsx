@@ -275,6 +275,8 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
   const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState<boolean>(false);
   const [drawerMode, setDrawerMode] = useState<'padas' | 'granthas' | 'authors'>('padas');
   const { showChrome } = useScrollDirection({ autoRevealOnIdle: false });
+  const scrubberSentinelRef = useRef<HTMLDivElement | null>(null);
+  const [isMobileScrubberPinned, setIsMobileScrubberPinned] = useState(false);
   const {
     leftCollapsed: isLeftCollapsed,
     rightCollapsed: isRightCollapsed,
@@ -292,6 +294,23 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
     }
     return 'continuous';
   });
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof IntersectionObserver === 'undefined') return;
+    const sentinel = scrubberSentinelRef.current;
+    if (!sentinel) {
+      setIsMobileScrubberPinned(false);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsMobileScrubberPinned(!entry.isIntersecting && entry.boundingClientRect.top < 60);
+      },
+      { root: null, rootMargin: '-58px 0px 0px 0px', threshold: 0 }
+    );
+    observer.observe(sentinel);
+    return () => observer.disconnect();
+  }, [readingMode]);
 
   const handleSetReadingMode = (mode: ReadingMode) => {
     setReadingMode(mode);
@@ -3158,13 +3177,13 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                 </div>
               </div>
 
-              {/* Sticky Relative-Top Mobile Icon Bar & Softly Masked Quick Verse Scrubber */}
+              {/* Sticky GPU-Composited Mobile Icon Bar & Softly Masked Quick Verse Scrubber */}
+              <div ref={scrubberSentinelRef} className="md:hidden h-px w-full -mb-px pointer-events-none" aria-hidden="true" />
               <div
                 data-testid="mobile-verse-scrubber-bar"
-                className="md:hidden sticky z-30 transition-[top,padding] duration-[300ms] ease-[cubic-bezier(0.22,1,0.36,1)] -mx-1 px-1 pb-1"
+                className="md:hidden sticky top-[58px] z-30 pt-1.5 pb-1.5 -mx-1 px-1 transition-transform duration-[300ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform transform-gpu"
                 style={{
-                  top: showChrome ? '58px' : '0px',
-                  paddingTop: showChrome ? '6px' : '10px',
+                  transform: isMobileScrubberPinned && !showChrome ? 'translate3d(0, -52px, 0)' : 'translate3d(0, 0, 0)',
                   background: currentTheme.canvasBg.includes('FAF7EE')
                     ? 'linear-gradient(180deg, #FAF7EE 72%, rgba(250,247,238,0) 100%)'
                     : currentTheme.canvasBg.includes('18181B')

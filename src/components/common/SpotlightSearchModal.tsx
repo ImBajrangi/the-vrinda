@@ -162,9 +162,11 @@ export const SpotlightSearchModal: React.FC<SpotlightSearchModalProps> = ({
   const [isRendered, setIsRendered] = useState(isOpen);
   const [isClosing, setIsClosing] = useState(false);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const backdropPressedRef = useRef(false);
 
   // Modal Lifecycle & Focus
   useEffect(() => {
+    let focusTimer: ReturnType<typeof setTimeout> | null = null;
     if (isOpen) {
       if (closeTimerRef.current) {
         clearTimeout(closeTimerRef.current);
@@ -173,7 +175,7 @@ export const SpotlightSearchModal: React.FC<SpotlightSearchModalProps> = ({
       setIsRendered(true);
       setIsClosing(false);
       setSelectedIdx(0);
-      setTimeout(() => inputRef.current?.focus(), 60);
+      focusTimer = setTimeout(() => inputRef.current?.focus(), 60);
     } else if (isRendered) {
       setIsClosing(true);
       if (closeTimerRef.current) {
@@ -185,6 +187,9 @@ export const SpotlightSearchModal: React.FC<SpotlightSearchModalProps> = ({
         closeTimerRef.current = null;
       }, 280);
     }
+    return () => {
+      if (focusTimer) clearTimeout(focusTimer);
+    };
   }, [isOpen]);
 
   useEffect(() => {
@@ -240,8 +245,8 @@ export const SpotlightSearchModal: React.FC<SpotlightSearchModalProps> = ({
               collectionId: hit.collection || 'rasik-vani-sangrah',
               titleDevanagari: hit.title,
               titleEnglish: '',
-              author: hit.sub.split(' • राग ')[0] || 'रसिक संत',
-              rag: hit.sub.includes(' • राग ') ? hit.sub.split(' • राग ')[1] : '',
+              author: (hit.sub || '').split(' • राग ')[0] || 'रसिक संत',
+              rag: (hit.sub || '').includes(' • राग ') ? (hit.sub || '').split(' • राग ')[1] : '',
               index: 1,
               isStub: true,
               verses: hit.excerpt
@@ -459,6 +464,7 @@ export const SpotlightSearchModal: React.FC<SpotlightSearchModalProps> = ({
     if (!isOpen) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.isComposing || e.keyCode === 229) return;
       if (e.key === 'Escape') {
         e.preventDefault();
         handleDismiss();
@@ -530,7 +536,15 @@ export const SpotlightSearchModal: React.FC<SpotlightSearchModalProps> = ({
     <div
       role="dialog"
       aria-modal="true"
-      onClick={handleDismiss}
+      onMouseDown={(e) => {
+        backdropPressedRef.current = e.target === e.currentTarget;
+      }}
+      onClick={(e) => {
+        if (backdropPressedRef.current && e.target === e.currentTarget) {
+          handleDismiss();
+        }
+        backdropPressedRef.current = false;
+      }}
       className={`fixed inset-0 z-[100] flex items-stretch sm:items-start justify-center p-0 sm:pt-10 sm:px-4 bg-black/62 transition-opacity select-none ${
         isClosing ? 'modal-backdrop-exit' : 'modal-backdrop-enter'
       }`}
@@ -548,10 +562,28 @@ export const SpotlightSearchModal: React.FC<SpotlightSearchModalProps> = ({
             <input
               ref={inputRef}
               type="text"
+              autoComplete="off"
+              autoCorrect="off"
+              autoCapitalize="none"
+              spellCheck={false}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
+              onKeyDown={(e) => {
+                if (
+                  !e.metaKey &&
+                  !e.ctrlKey &&
+                  !e.altKey &&
+                  e.key !== 'Escape' &&
+                  e.key !== 'ArrowDown' &&
+                  e.key !== 'ArrowUp' &&
+                  e.key !== 'Enter' &&
+                  e.key !== 'Tab'
+                ) {
+                  e.stopPropagation();
+                }
+              }}
               placeholder="पद, संत, ग्रन्थ या राग खोजें..."
-              className="flex-1 min-w-0 bg-transparent text-[16px] sm:text-[17px] font-sans font-normal text-stone-850 dark:text-stone-100 placeholder:text-stone-400 placeholder:font-normal outline-none"
+              className="flex-1 min-w-0 bg-transparent text-[16px] sm:text-[17px] font-sans font-normal text-stone-850 dark:text-stone-100 placeholder:text-stone-400 placeholder:font-normal outline-none select-text"
             />
             {(query !== debouncedQuery || isSearchingUniversal) && (
               <IOSSpinner size="xs" theme="amber" className="shrink-0" />

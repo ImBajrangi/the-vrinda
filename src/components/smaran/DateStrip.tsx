@@ -127,7 +127,7 @@ export const DateStrip: React.FC<DateStripProps> = ({
                 suppressHydrationWarning
                 className="text-[11px] text-[#6B5B4D] truncate leading-tight mt-0.5"
               >
-                {panchang.masaDevanagari} {panchang.pakshaDevanagari} {panchang.tithiNameDevanagari} • {panchang.nakshatraDevanagari} नक्षत्र
+                {`${panchang.masaDevanagari} ${panchang.pakshaDevanagari} ${panchang.tithiNameDevanagari} • ${panchang.nakshatraDevanagari} नक्षत्र`}
               </p>
             )}
           </div>
