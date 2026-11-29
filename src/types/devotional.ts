@@ -176,6 +176,7 @@ export interface DhyanaImpactState {
 export interface EpicChapterItem {
   id: string;
   name: string;
+  openingLine?: string;
   section: string;
   verseCount: number;
   file: string;

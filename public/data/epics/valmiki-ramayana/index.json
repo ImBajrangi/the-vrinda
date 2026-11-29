@@ -9,6 +9,7 @@
     {
       "id": "bal-kand-sarga-1",
       "name": "बालकाण्ड, सर्ग 1",
+      "openingLine": "प्राप्तराज्यस्य रामस्य राक्षसानां वधे कृते",
       "section": "बालकाण्ड",
       "verseCount": 127,
       "file": "ch-001-bal-kand-sarga-1.json",
@@ -18,6 +19,7 @@
     {
       "id": "bal-kand-sarga-2",
       "name": "बालकाण्ड, सर्ग 2",
+      "openingLine": "तस्य तद् वचनं श्रुत्वा राघवस्य महात्मनः",
       "section": "बालकाण्ड",
       "verseCount": 40,
       "file": "ch-002-bal-kand-sarga-2.json",
@@ -27,6 +29,7 @@
     {
       "id": "bal-kand-sarga-3",
       "name": "बालकाण्ड, सर्ग 3",
+      "openingLine": "वचो विज्ञाय हनुमान् सुग्रीवस्य महात्मनः",
       "section": "बालकाण्ड",
       "verseCount": 39,
       "file": "ch-003-bal-kand-sarga-3.json",
@@ -36,6 +39,7 @@
     {
       "id": "bal-kand-sarga-4",
       "name": "बालकाण्ड, सर्ग 4",
+      "openingLine": "श्रुत्वागस्त्येरितं वाक्यं रामो विस्मयमागतः",
       "section": "बालकाण्ड",
       "verseCount": 36,
       "file": "ch-004-bal-kand-sarga-4.json",
@@ -45,6 +49,7 @@
     {
       "id": "bal-kand-sarga-5",
       "name": "बालकाण्ड, सर्ग 5",
+      "openingLine": "सुकेशं धार्मिकं दृष्ट्वा वरलब्धं च राक्षसम्",
       "section": "बालकाण्ड",
       "verseCount": 42,
       "file": "ch-005-bal-kand-sarga-5.json",
@@ -54,6 +59,7 @@
     {
       "id": "bal-kand-sarga-6",
       "name": "बालकाण्ड, सर्ग 6",
+      "openingLine": "पुनरेवाब्रवीत् प्रीतो राघवं रघुनन्दनम्",
       "section": "बालकाण्ड",
       "verseCount": 61,
       "file": "ch-006-bal-kand-sarga-6.json",
@@ -63,6 +69,7 @@
     {
       "id": "bal-kand-sarga-7",
       "name": "बालकाण्ड, सर्ग 7",
+      "openingLine": "नारायणगिरिं ते तु गर्जन्तो राक्षसाम्बुदाः",
       "section": "बालकाण्ड",
       "verseCount": 44,
       "file": "ch-007-bal-kand-sarga-7.json",
@@ -72,6 +79,7 @@
     {
       "id": "bal-kand-sarga-8",
       "name": "बालकाण्ड, सर्ग 8",
+      "openingLine": "हन्यमाने बले तस्मिन् पद्मनाभेन पृष्ठतः",
       "section": "बालकाण्ड",
       "verseCount": 46,
       "file": "ch-008-bal-kand-sarga-8.json",
@@ -81,6 +89,7 @@
     {
       "id": "bal-kand-sarga-9",
       "name": "बालकाण्ड, सर्ग 9",
+      "openingLine": "वाली नाम मम भ्राता ज्येष्ठः शत्रुनिषूदनः",
       "section": "बालकाण्ड",
       "verseCount": 44,
       "file": "ch-009-bal-kand-sarga-9.json",
@@ -90,6 +99,7 @@
     {
       "id": "bal-kand-sarga-10",
       "name": "बालकाण्ड, सर्ग 10",
+      "openingLine": "अथाब्रवीन्मुनिं रामः कथं ते भ्रातरो वने",
       "section": "बालकाण्ड",
       "verseCount": 45,
       "file": "ch-010-bal-kand-sarga-10.json",
@@ -99,6 +109,7 @@
     {
       "id": "bal-kand-sarga-11",
       "name": "बालकाण्ड, सर्ग 11",
+      "openingLine": "रामस्य वचनं श्रुत्वा हर्षपौरुषवर्धनम्",
       "section": "बालकाण्ड",
       "verseCount": 90,
       "file": "ch-011-bal-kand-sarga-11.json",
@@ -108,6 +119,7 @@
     {
       "id": "bal-kand-sarga-12",
       "name": "बालकाण्ड, सर्ग 12",
+      "openingLine": "एतच्च वचनं श्रुत्वा सुग्रीवस्य सुभाषितम्",
       "section": "बालकाण्ड",
       "verseCount": 40,
       "file": "ch-012-bal-kand-sarga-12.json",
@@ -117,6 +129,7 @@
     {
       "id": "bal-kand-sarga-13",
       "name": "बालकाण्ड, सर्ग 13",
+      "openingLine": "ऋष्यमूकात् स धर्मात्मा किष्किन्धां लक्ष्मणाग्रजः",
       "section": "बालकाण्ड",
       "verseCount": 40,
       "file": "ch-013-bal-kand-sarga-13.json",
@@ -126,6 +139,7 @@
     {
       "id": "bal-kand-sarga-14",
       "name": "बालकाण्ड, सर्ग 14",
+      "openingLine": "सर्वे ते त्वरितं गत्वा किष्किन्धां वालिनः पुरीम्",
       "section": "बालकाण्ड",
       "verseCount": 56,
       "file": "ch-014-bal-kand-sarga-14.json",
@@ -135,6 +149,7 @@
     {
       "id": "bal-kand-sarga-15",
       "name": "बालकाण्ड, सर्ग 15",
+      "openingLine": "अथ तस्य निनादं तं सुग्रीवस्य महात्मनः",
       "section": "बालकाण्ड",
       "verseCount": 38,
       "file": "ch-015-bal-kand-sarga-15.json",
@@ -144,6 +159,7 @@
     {
       "id": "bal-kand-sarga-16",
       "name": "बालकाण्ड, सर्ग 16",
+      "openingLine": "स जित्वा धनदं राम भ्रातरं राक्षसाधिपः",
       "section": "बालकाण्ड",
       "verseCount": 48,
       "file": "ch-016-bal-kand-sarga-16.json",
@@ -153,6 +169,7 @@
     {
       "id": "bal-kand-sarga-17",
       "name": "बालकाण्ड, सर्ग 17",
+      "openingLine": "अथ राजन् महाबाहुर्विचरन् पृथिवीतले",
       "section": "बालकाण्ड",
       "verseCount": 54,
       "file": "ch-017-bal-kand-sarga-17.json",
@@ -162,6 +179,7 @@
     {
       "id": "bal-kand-sarga-18",
       "name": "बालकाण्ड, सर्ग 18",
+      "openingLine": "प्रविष्टायां हुताशं तु वेदवत्यां स रावणः",
       "section": "बालकाण्ड",
       "verseCount": 63,
       "file": "ch-018-bal-kand-sarga-18.json",
@@ -171,6 +189,7 @@
     {
       "id": "bal-kand-sarga-19",
       "name": "बालकाण्ड, सर्ग 19",
+      "openingLine": "अथ जित्वा मरुत्तं स प्रययौ राक्षसाधिपः",
       "section": "बालकाण्ड",
       "verseCount": 32,
       "file": "ch-019-bal-kand-sarga-19.json",
@@ -180,6 +199,7 @@
     {
       "id": "bal-kand-sarga-20",
       "name": "बालकाण्ड, सर्ग 20",
+      "openingLine": "ततो वित्रासयन् मान् पृथिव्यां राक्षसाधिपः",
       "section": "बालकाण्ड",
       "verseCount": 31,
       "file": "ch-020-bal-kand-sarga-20.json",
@@ -189,6 +209,7 @@
     {
       "id": "bal-kand-sarga-21",
       "name": "बालकाण्ड, सर्ग 21",
+      "openingLine": "एवं संचिन्त्य विप्रेन्द्रो जगाम लघुविक्रमः",
       "section": "बालकाण्ड",
       "verseCount": 44,
       "file": "ch-021-bal-kand-sarga-21.json",
@@ -198,6 +219,7 @@
     {
       "id": "bal-kand-sarga-22",
       "name": "बालकाण्ड, सर्ग 22",
+      "openingLine": "स तस्य तु महानादं श्रुत्वा वैवस्वतः प्रभुः",
       "section": "बालकाण्ड",
       "verseCount": 50,
       "file": "ch-022-bal-kand-sarga-22.json",
@@ -207,6 +229,7 @@
     {
       "id": "bal-kand-sarga-23",
       "name": "बालकाण्ड, सर्ग 23",
+      "openingLine": "ततो जित्वा दशग्रीवो यमं त्रिदशपुङ्गवम्",
       "section": "बालकाण्ड",
       "verseCount": 52,
       "file": "ch-023-bal-kand-sarga-23.json",
@@ -216,6 +239,7 @@
     {
       "id": "bal-kand-sarga-24",
       "name": "बालकाण्ड, सर्ग 24",
+      "openingLine": "निवर्तमानः संहृष्टो रावणः स दुरात्मवान्",
       "section": "बालकाण्ड",
       "verseCount": 44,
       "file": "ch-024-bal-kand-sarga-24.json",
@@ -225,6 +249,7 @@
     {
       "id": "bal-kand-sarga-25",
       "name": "बालकाण्ड, सर्ग 25",
+      "openingLine": "स सुग्रीवं च तारां च साङ्गदां सहलक्ष्मणः",
       "section": "बालकाण्ड",
       "verseCount": 53,
       "file": "ch-025-bal-kand-sarga-25.json",
@@ -234,6 +259,7 @@
     {
       "id": "bal-kand-sarga-26",
       "name": "बालकाण्ड, सर्ग 26",
+      "openingLine": "स तु तत्र दशग्रीवः सह सैन्येन वीर्यवान्",
       "section": "बालकाण्ड",
       "verseCount": 59,
       "file": "ch-026-bal-kand-sarga-26.json",
@@ -243,6 +269,7 @@
     {
       "id": "bal-kand-sarga-27",
       "name": "बालकाण्ड, सर्ग 27",
+      "openingLine": "कैलासं लवयित्वा तु ससैन्यबलवाहनः",
       "section": "बालकाण्ड",
       "verseCount": 51,
       "file": "ch-027-bal-kand-sarga-27.json",
@@ -252,6 +279,7 @@
     {
       "id": "bal-kand-sarga-28",
       "name": "बालकाण्ड, सर्ग 28",
+      "openingLine": "स तदा वालिनं हत्वा सुग्रीवमभिषिच्य च",
       "section": "बालकाण्ड",
       "verseCount": 65,
       "file": "ch-028-bal-kand-sarga-28.json",
@@ -261,6 +289,7 @@
     {
       "id": "bal-kand-sarga-29",
       "name": "बालकाण्ड, सर्ग 29",
+      "openingLine": "समीक्ष्य विमलं व्योम गतविद्युबलाहकम्",
       "section": "बालकाण्ड",
       "verseCount": 42,
       "file": "ch-029-bal-kand-sarga-29.json",
@@ -270,6 +299,7 @@
     {
       "id": "bal-kand-sarga-30",
       "name": "बालकाण्ड, सर्ग 30",
+      "openingLine": "जिते महेन्द्रेऽतिबले रावणस्य सुतेन वै",
       "section": "बालकाण्ड",
       "verseCount": 82,
       "file": "ch-030-bal-kand-sarga-30.json",
@@ -279,6 +309,7 @@
     {
       "id": "bal-kand-sarga-31",
       "name": "बालकाण्ड, सर्ग 31",
+      "openingLine": "स कामिनं दीनमदीनसत्त्वं शोकाभिपन्नं समुदीर्णकोपम्",
       "section": "बालकाण्ड",
       "verseCount": 47,
       "file": "ch-031-bal-kand-sarga-31.json",
@@ -288,6 +319,7 @@
     {
       "id": "bal-kand-sarga-32",
       "name": "बालकाण्ड, सर्ग 32",
+      "openingLine": "अङ्गदस्य वचः श्रुत्वा सुग्रीवः सचिवैः सह",
       "section": "बालकाण्ड",
       "verseCount": 26,
       "file": "ch-032-bal-kand-sarga-32.json",
@@ -297,6 +329,7 @@
     {
       "id": "bal-kand-sarga-33",
       "name": "बालकाण्ड, सर्ग 33",
+      "openingLine": "तस्य तद् वचनं श्रुत्वा कुशनाभस्य धीमतः",
       "section": "बालकाण्ड",
       "verseCount": 64,
       "file": "ch-033-bal-kand-sarga-33.json",
@@ -306,6 +339,7 @@
     {
       "id": "bal-kand-sarga-34",
       "name": "बालकाण्ड, सर्ग 34",
+      "openingLine": "तमप्रतिहतं क्रुद्धं प्रविष्टं पुरुषर्षभम्",
       "section": "बालकाण्ड",
       "verseCount": 24,
       "file": "ch-034-bal-kand-sarga-34.json",
@@ -315,6 +349,7 @@
     {
       "id": "bal-kand-sarga-35",
       "name": "बालकाण्ड, सर्ग 35",
+      "openingLine": "तथा ब्रूवाणं सौमित्रिं प्रदीप्तमिव तेजसा",
       "section": "बालकाण्ड",
       "verseCount": 25,
       "file": "ch-035-bal-kand-sarga-35.json",
@@ -324,6 +359,7 @@
     {
       "id": "bal-kand-sarga-36",
       "name": "बालकाण्ड, सर्ग 36",
+      "openingLine": "इत्युक्तस्तारया वाक्यं प्रश्रितं धर्मसंहितम्",
       "section": "बालकाण्ड",
       "verseCount": 27,
       "file": "ch-036-bal-kand-sarga-36.json",
@@ -333,6 +369,7 @@
     {
       "id": "bal-kand-sarga-37",
       "name": "बालकाण्ड, सर्ग 37",
+      "openingLine": "एवमुक्तस्तु सुग्रीवो लक्ष्मणेन महात्मना",
       "section": "बालकाण्ड",
       "verseCount": 37,
       "file": "ch-037-bal-kand-sarga-37.json",
@@ -342,6 +379,7 @@
     {
       "id": "bal-kand-sarga-38",
       "name": "बालकाण्ड, सर्ग 38",
+      "openingLine": "प्रतिगृह्य च तत् सर्वमुपायनमुपाहृतम्",
       "section": "बालकाण्ड",
       "verseCount": 34,
       "file": "ch-038-bal-kand-sarga-38.json",
@@ -351,6 +389,7 @@
     {
       "id": "bal-kand-sarga-39",
       "name": "बालकाण्ड, सर्ग 39",
+      "openingLine": "विश्वामित्रवचः श्रुत्वा कथान्ते रघुनन्दनः",
       "section": "बालकाण्ड",
       "verseCount": 43,
       "file": "ch-039-bal-kand-sarga-39.json",
@@ -360,6 +399,7 @@
     {
       "id": "bal-kand-sarga-40",
       "name": "बालकाण्ड, सर्ग 40",
+      "openingLine": "अथ राजा समृद्धार्थः सुग्रीवः प्लवगेश्वरः",
       "section": "बालकाण्ड",
       "verseCount": 66,
       "file": "ch-040-bal-kand-sarga-40.json",
@@ -369,6 +409,7 @@
     {
       "id": "bal-kand-sarga-41",
       "name": "बालकाण्ड, सर्ग 41",
+      "openingLine": "ततः प्रस्थाप्य सुग्रीवस्तन्महद्वानरं बलम्",
       "section": "बालकाण्ड",
       "verseCount": 46,
       "file": "ch-041-bal-kand-sarga-41.json",
@@ -378,6 +419,7 @@
     {
       "id": "bal-kand-sarga-42",
       "name": "बालकाण्ड, सर्ग 42",
+      "openingLine": "अथ प्रस्थाप्य स हरीन् सुग्रीवो दक्षिणां दिशम्",
       "section": "बालकाण्ड",
       "verseCount": 51,
       "file": "ch-042-bal-kand-sarga-42.json",
@@ -387,6 +429,7 @@
     {
       "id": "bal-kand-sarga-43",
       "name": "बालकाण्ड, सर्ग 43",
+      "openingLine": "देवदेवे गते तस्मिन् सोऽङ्गुष्ठाग्रनिपीडिताम्",
       "section": "बालकाण्ड",
       "verseCount": 59,
       "file": "ch-043-bal-kand-sarga-43.json",
@@ -396,6 +439,7 @@
     {
       "id": "bal-kand-sarga-44",
       "name": "बालकाण्ड, सर्ग 44",
+      "openingLine": "अब्रवीच्च हनूमन्तं विक्रान्तमनिलात्मजम्",
       "section": "बालकाण्ड",
       "verseCount": 22,
       "file": "ch-044-bal-kand-sarga-44.json",
@@ -405,6 +449,7 @@
     {
       "id": "bal-kand-sarga-45",
       "name": "बालकाण्ड, सर्ग 45",
+      "openingLine": "सर्वांश्चाहूय सुग्रीवः प्लवगान् प्लवगर्षभः",
       "section": "बालकाण्ड",
       "verseCount": 38,
       "file": "ch-045-bal-kand-sarga-45.json",
@@ -414,6 +459,7 @@
     {
       "id": "bal-kand-sarga-46",
       "name": "बालकाण्ड, सर्ग 46",
+      "openingLine": "हतेषु तेषु पुत्रेषु दितिः परमदुःखिता",
       "section": "बालकाण्ड",
       "verseCount": 25,
       "file": "ch-046-bal-kand-sarga-46.json",
@@ -423,6 +469,7 @@
     {
       "id": "bal-kand-sarga-47",
       "name": "बालकाण्ड, सर्ग 47",
+      "openingLine": "दर्शनार्थं तु वैदेह्याः सर्वतः कपिकुञ्जराः",
       "section": "बालकाण्ड",
       "verseCount": 21,
       "file": "ch-047-bal-kand-sarga-47.json",
@@ -432,6 +479,7 @@
     {
       "id": "bal-kand-sarga-48",
       "name": "बालकाण्ड, सर्ग 48",
+      "openingLine": "सह ताराङ्गदाभ्यां तु सहसा हनुमान् कपिः",
       "section": "बालकाण्ड",
       "verseCount": 30,
       "file": "ch-048-bal-kand-sarga-48.json",
@@ -441,6 +489,7 @@
     {
       "id": "bal-kand-sarga-49",
       "name": "बालकाण्ड, सर्ग 49",
+      "openingLine": "अथाङ्गदस्तदा सर्वान् वानरानिदमब्रवीत्",
       "section": "बालकाण्ड",
       "verseCount": 23,
       "file": "ch-049-bal-kand-sarga-49.json",
@@ -450,6 +499,7 @@
     {
       "id": "bal-kand-sarga-50",
       "name": "बालकाण्ड, सर्ग 50",
+      "openingLine": "सह ताराङ्गदाभ्यां तु संगम्य हनुमान् कपिः",
       "section": "बालकाण्ड",
       "verseCount": 31,
       "file": "ch-050-bal-kand-sarga-50.json",
@@ -459,6 +509,7 @@
     {
       "id": "bal-kand-sarga-51",
       "name": "बालकाण्ड, सर्ग 51",
+      "openingLine": "इत्युक्त्वा हनुमांस्तत्र चीरकृष्णाजिनाम्बराम्",
       "section": "बालकाण्ड",
       "verseCount": 25,
       "file": "ch-051-bal-kand-sarga-51.json",
@@ -468,6 +519,7 @@
     {
       "id": "bal-kand-sarga-52",
       "name": "बालकाण्ड, सर्ग 52",
+      "openingLine": "अथ तानब्रवीत् सर्वान् विश्रान्तान् हरियूथपान्",
       "section": "बालकाण्ड",
       "verseCount": 31,
       "file": "ch-052-bal-kand-sarga-52.json",
@@ -477,6 +529,7 @@
     {
       "id": "bal-kand-sarga-53",
       "name": "बालकाण्ड, सर्ग 53",
+      "openingLine": "ततस्ते ददृशुर्घोरं सागरं वरुणालयम्",
       "section": "बालकाण्ड",
       "verseCount": 27,
       "file": "ch-053-bal-kand-sarga-53.json",
@@ -486,6 +539,7 @@
     {
       "id": "bal-kand-sarga-54",
       "name": "बालकाण्ड, सर्ग 54",
+      "openingLine": "तथा ब्रुवति तारे तु ताराधिपतिवर्चसि",
       "section": "बालकाण्ड",
       "verseCount": 24,
       "file": "ch-054-bal-kand-sarga-54.json",
@@ -495,6 +549,7 @@
     {
       "id": "bal-kand-sarga-55",
       "name": "बालकाण्ड, सर्ग 55",
+      "openingLine": "श्रुत्वा हनुमतो वाक्यं प्रश्रितं धर्मसंहितम्",
       "section": "बालकाण्ड",
       "verseCount": 28,
       "file": "ch-055-bal-kand-sarga-55.json",
@@ -504,6 +559,7 @@
     {
       "id": "bal-kand-sarga-56",
       "name": "बालकाण्ड, सर्ग 56",
+      "openingLine": "एवमुक्तो वसिष्ठेन विश्वामित्रो महाबलः",
       "section": "बालकाण्ड",
       "verseCount": 25,
       "file": "ch-056-bal-kand-sarga-56.json",
@@ -513,6 +569,7 @@
     {
       "id": "bal-kand-sarga-57",
       "name": "बालकाण्ड, सर्ग 57",
+      "openingLine": "शोकाद् भ्रष्टस्वरमपि श्रुत्वा वानरयूथपाः",
       "section": "बालकाण्ड",
       "verseCount": 21,
       "file": "ch-057-bal-kand-sarga-57.json",
@@ -522,6 +579,7 @@
     {
       "id": "bal-kand-sarga-58",
       "name": "बालकाण्ड, सर्ग 58",
+      "openingLine": "इत्युक्तः करुणं वाक्यं वानरैस्त्यक्तजीवितैः",
       "section": "बालकाण्ड",
       "verseCount": 36,
       "file": "ch-058-bal-kand-sarga-58.json",
@@ -531,6 +589,7 @@
     {
       "id": "bal-kand-sarga-59",
       "name": "बालकाण्ड, सर्ग 59",
+      "openingLine": "ततस्तदमृतास्वादं गृध्रराजेन भाषितम्",
       "section": "बालकाण्ड",
       "verseCount": 27,
       "file": "ch-059-bal-kand-sarga-59.json",
@@ -540,6 +599,7 @@
     {
       "id": "bal-kand-sarga-60",
       "name": "बालकाण्ड, सर्ग 60",
+      "openingLine": "ततः कृतोदकं स्नातं तं गृधं हरियूथपाः",
       "section": "बालकाण्ड",
       "verseCount": 29,
       "file": "ch-060-bal-kand-sarga-60.json",
@@ -549,6 +609,7 @@
     {
       "id": "bal-kand-sarga-61",
       "name": "बालकाण्ड, सर्ग 61",
+      "openingLine": "ततस्तद् दारुणं कर्म दुष्करं सहसा कृतम्",
       "section": "बालकाण्ड",
       "verseCount": 24,
       "file": "ch-061-bal-kand-sarga-61.json",
@@ -558,6 +619,7 @@
     {
       "id": "bal-kand-sarga-62",
       "name": "बालकाण्ड, सर्ग 62",
+      "openingLine": "एवमुक्त्वा मुनिश्रेष्ठमरुदं भृशदुःखितः",
       "section": "बालकाण्ड",
       "verseCount": 27,
       "file": "ch-062-bal-kand-sarga-62.json",
@@ -567,6 +629,7 @@
     {
       "id": "bal-kand-sarga-63",
       "name": "बालकाण्ड, सर्ग 63",
+      "openingLine": "कन्दरात् तु विसर्पित्वा पर्वतस्य शनैः शनैः",
       "section": "बालकाण्ड",
       "verseCount": 20,
       "file": "ch-063-bal-kand-sarga-63.json",
@@ -576,6 +639,7 @@
     {
       "id": "bal-kand-sarga-64",
       "name": "बालकाण्ड, सर्ग 64",
+      "openingLine": "आख्याता गृध्रराजेन समुत्प्लुत्य प्लवङ्गमाः",
       "section": "बालकाण्ड",
       "verseCount": 23,
       "file": "ch-064-bal-kand-sarga-64.json",
@@ -585,6 +649,7 @@
     {
       "id": "bal-kand-sarga-65",
       "name": "बालकाण्ड, सर्ग 65",
+      "openingLine": "अथाङ्गदवचः श्रुत्वा ते सर्वे वानरर्षभाः",
       "section": "बालकाण्ड",
       "verseCount": 41,
       "file": "ch-065-bal-kand-sarga-65.json",
@@ -594,6 +659,7 @@
     {
       "id": "bal-kand-sarga-66",
       "name": "बालकाण्ड, सर्ग 66",
+      "openingLine": "अनेकशतसाहस्री विषण्णां हरिवाहिनीम्",
       "section": "बालकाण्ड",
       "verseCount": 36,
       "file": "ch-066-bal-kand-sarga-66.json",
@@ -603,6 +669,7 @@
     {
       "id": "bal-kand-sarga-67",
       "name": "बालकाण्ड, सर्ग 67",
+      "openingLine": "तं दृष्ट्वा जृम्भमाणं ते क्रमितुं शतयोजनम्",
       "section": "बालकाण्ड",
       "verseCount": 41,
       "file": "ch-067-bal-kand-sarga-67.json",
@@ -612,6 +679,7 @@
     {
       "id": "bal-kand-sarga-68",
       "name": "बालकाण्ड, सर्ग 68",
+      "openingLine": "गोकुल बजत बधाई, गोकुल बाजत आज बधाई",
       "section": "बालकाण्ड",
       "verseCount": 18,
       "file": "ch-068-bal-kand-sarga-68.json",
@@ -621,6 +689,7 @@
     {
       "id": "bal-kand-sarga-69",
       "name": "बालकाण्ड, सर्ग 69",
+      "openingLine": "ततो रात्र्यां व्यतीतायां सोपाध्यायः सबान्धवः",
       "section": "बालकाण्ड",
       "verseCount": 16,
       "file": "ch-069-bal-kand-sarga-69.json",
@@ -630,6 +699,7 @@
     {
       "id": "bal-kand-sarga-70",
       "name": "बालकाण्ड, सर्ग 70",
+      "openingLine": "ततः प्रभाते जनकः कृतकर्मा महर्षिभिः",
       "section": "बालकाण्ड",
       "verseCount": 33,
       "file": "ch-070-bal-kand-sarga-70.json",
@@ -639,6 +709,7 @@
     {
       "id": "bal-kand-sarga-71",
       "name": "बालकाण्ड, सर्ग 71",
+      "openingLine": "एवं ब्रुवाणं जनकः प्रत्युवाच कृताञ्जलिः",
       "section": "बालकाण्ड",
       "verseCount": 16,
       "file": "ch-071-bal-kand-sarga-71.json",
@@ -648,6 +719,7 @@
     {
       "id": "bal-kand-sarga-72",
       "name": "बालकाण्ड, सर्ग 72",
+      "openingLine": "तमुक्तवन्तं वैदेहं विश्वामित्रो महामुनिः",
       "section": "बालकाण्ड",
       "verseCount": 22,
       "file": "ch-072-bal-kand-sarga-72.json",
@@ -657,6 +729,7 @@
     {
       "id": "bal-kand-sarga-73",
       "name": "बालकाण्ड, सर्ग 73",
+      "openingLine": "यस्मिंस्तु दिवसे राजा चक्रे गोदानमुत्तमम्",
       "section": "बालकाण्ड",
       "verseCount": 24,
       "file": "ch-073-bal-kand-sarga-73.json",
@@ -666,6 +739,7 @@
     {
       "id": "bal-kand-sarga-74",
       "name": "बालकाण्ड, सर्ग 74",
+      "openingLine": "अथ रात्र्यां व्यतीतायां विश्वामित्रो महामुनिः",
       "section": "बालकाण्ड",
       "verseCount": 15,
       "file": "ch-074-bal-kand-sarga-74.json",
@@ -675,6 +749,7 @@
     {
       "id": "bal-kand-sarga-75",
       "name": "बालकाण्ड, सर्ग 75",
+      "openingLine": "राम दाशरथे वीर वीर्यं ते श्रूयतेऽद्भुतम्",
       "section": "बालकाण्ड",
       "verseCount": 23,
       "file": "ch-075-bal-kand-sarga-75.json",
@@ -684,6 +759,7 @@
     {
       "id": "bal-kand-sarga-76",
       "name": "बालकाण्ड, सर्ग 76",
+      "openingLine": "श्रुत्वा तु जामदग्न्यस्य वाक्यं दाशरथिस्तदा",
       "section": "बालकाण्ड",
       "verseCount": 23,
       "file": "ch-076-bal-kand-sarga-76.json",
@@ -693,6 +769,7 @@
     {
       "id": "bal-kand-sarga-77",
       "name": "बालकाण्ड, सर्ग 77",
+      "openingLine": "गते रामे प्रशान्तात्मा रामो दाशरथिर्धनुः",
       "section": "बालकाण्ड",
       "verseCount": 17,
       "file": "ch-077-bal-kand-sarga-77.json",
@@ -702,6 +779,7 @@
     {
       "id": "ayodhya-kand-sarga-1",
       "name": "अयोध्याकाण्ड, सर्ग 1",
+      "openingLine": "अयोध्याकाण्डम्",
       "section": "अयोध्याकाण्ड",
       "verseCount": 47,
       "file": "ch-078-ayodhya-kand-sarga-1.json",
@@ -711,6 +789,7 @@
     {
       "id": "ayodhya-kand-sarga-2",
       "name": "अयोध्याकाण्ड, सर्ग 2",
+      "openingLine": "अयोध्याकाण्डम्",
       "section": "अयोध्याकाण्ड",
       "verseCount": 42,
       "file": "ch-079-ayodhya-kand-sarga-2.json",
@@ -720,6 +799,7 @@
     {
       "id": "ayodhya-kand-sarga-3",
       "name": "अयोध्याकाण्ड, सर्ग 3",
+      "openingLine": "तेषामञ्जलिपद्मानि प्रगृहीतानि सर्वशः",
       "section": "अयोध्याकाण्ड",
       "verseCount": 31,
       "file": "ch-080-ayodhya-kand-sarga-3.json",
@@ -729,6 +809,7 @@
     {
       "id": "ayodhya-kand-sarga-4",
       "name": "अयोध्याकाण्ड, सर्ग 4",
+      "openingLine": "अथान्तर्गृहमाविश्य राजा दशरथस्तदा",
       "section": "अयोध्याकाण्ड",
       "verseCount": 38,
       "file": "ch-081-ayodhya-kand-sarga-4.json",
@@ -738,6 +819,7 @@
     {
       "id": "ayodhya-kand-sarga-5",
       "name": "अयोध्याकाण्ड, सर्ग 5",
+      "openingLine": "संदिश्य रामं नृपतिः श्वोभाविन्यभिषेचने",
       "section": "अयोध्याकाण्ड",
       "verseCount": 24,
       "file": "ch-082-ayodhya-kand-sarga-5.json",
@@ -747,6 +829,7 @@
     {
       "id": "ayodhya-kand-sarga-6",
       "name": "अयोध्याकाण्ड, सर्ग 6",
+      "openingLine": "गते पुरोहिते रामः स्नातो नियतमानसः",
       "section": "अयोध्याकाण्ड",
       "verseCount": 24,
       "file": "ch-083-ayodhya-kand-sarga-6.json",
@@ -756,6 +839,7 @@
     {
       "id": "ayodhya-kand-sarga-7",
       "name": "अयोध्याकाण्ड, सर्ग 7",
+      "openingLine": "प्रासादं चन्द्रसंकाशमारुरोह यदृच्छया",
       "section": "अयोध्याकाण्ड",
       "verseCount": 31,
       "file": "ch-084-ayodhya-kand-sarga-7.json",
@@ -765,6 +849,7 @@
     {
       "id": "ayodhya-kand-sarga-8",
       "name": "अयोध्याकाण्ड, सर्ग 8",
+      "openingLine": "मन्थरा त्वभ्यसूय्यैनामुत्सृज्याभरणं हि तत्",
       "section": "अयोध्याकाण्ड",
       "verseCount": 37,
       "file": "ch-085-ayodhya-kand-sarga-8.json",
@@ -774,6 +859,7 @@
     {
       "id": "ayodhya-kand-sarga-9",
       "name": "अयोध्याकाण्ड, सर्ग 9",
+      "openingLine": "एवमुक्ता तु कैकेयी क्रोधेन ज्वलितानना",
       "section": "अयोध्याकाण्ड",
       "verseCount": 51,
       "file": "ch-086-ayodhya-kand-sarga-9.json",
@@ -783,6 +869,7 @@
     {
       "id": "ayodhya-kand-sarga-10",
       "name": "अयोध्याकाण्ड, सर्ग 10",
+      "openingLine": "विदर्शिता यदा देवी कुब्जया पापया भृशम्",
       "section": "अयोध्याकाण्ड",
       "verseCount": 26,
       "file": "ch-087-ayodhya-kand-sarga-10.json",
@@ -792,6 +879,7 @@
     {
       "id": "ayodhya-kand-sarga-11",
       "name": "अयोध्याकाण्ड, सर्ग 11",
+      "openingLine": "तं मन्मथशरैर्विद्धं कामवेगवशानुगम्",
       "section": "अयोध्याकाण्ड",
       "verseCount": 24,
       "file": "ch-088-ayodhya-kand-sarga-11.json",
@@ -801,6 +889,7 @@
     {
       "id": "ayodhya-kand-sarga-12",
       "name": "अयोध्याकाण्ड, सर्ग 12",
+      "openingLine": "ततः श्रुत्वा महाराजः कैकेय्या दारुणं वचः",
       "section": "अयोध्याकाण्ड",
       "verseCount": 89,
       "file": "ch-089-ayodhya-kand-sarga-12.json",
@@ -810,6 +899,7 @@
     {
       "id": "ayodhya-kand-sarga-13",
       "name": "अयोध्याकाण्ड, सर्ग 13",
+      "openingLine": "अतदर्ह महाराजं शयानमतथोचितम्",
       "section": "अयोध्याकाण्ड",
       "verseCount": 20,
       "file": "ch-090-ayodhya-kand-sarga-13.json",
@@ -819,6 +909,7 @@
     {
       "id": "ayodhya-kand-sarga-14",
       "name": "अयोध्याकाण्ड, सर्ग 14",
+      "openingLine": "पुत्रशोकार्दितं पापा विसंज्ञं पतितं भुवि",
       "section": "अयोध्याकाण्ड",
       "verseCount": 52,
       "file": "ch-091-ayodhya-kand-sarga-14.json",
@@ -828,6 +919,7 @@
     {
       "id": "ayodhya-kand-sarga-15",
       "name": "अयोध्याकाण्ड, सर्ग 15",
+      "openingLine": "ते तु तां रजनीमुष्य ब्राह्मणा वेदपारगाः",
       "section": "अयोध्याकाण्ड",
       "verseCount": 33,
       "file": "ch-092-ayodhya-kand-sarga-15.json",
@@ -837,6 +929,7 @@
     {
       "id": "ayodhya-kand-sarga-16",
       "name": "अयोध्याकाण्ड, सर्ग 16",
+      "openingLine": "स तदन्तःपुरद्वारं समतीत्य जनाकुलम्",
       "section": "अयोध्याकाण्ड",
       "verseCount": 39,
       "file": "ch-093-ayodhya-kand-sarga-16.json",
@@ -846,6 +939,7 @@
     {
       "id": "ayodhya-kand-sarga-17",
       "name": "अयोध्याकाण्ड, सर्ग 17",
+      "openingLine": "स रामो रथमास्थाय सम्प्रहृष्टसुहृज्जनः",
       "section": "अयोध्याकाण्ड",
       "verseCount": 16,
       "file": "ch-094-ayodhya-kand-sarga-17.json",
@@ -855,6 +949,7 @@
     {
       "id": "ayodhya-kand-sarga-18",
       "name": "अयोध्याकाण्ड, सर्ग 18",
+      "openingLine": "स ददर्शासने रामो विषण्णं पितरं शुभे",
       "section": "अयोध्याकाण्ड",
       "verseCount": 38,
       "file": "ch-095-ayodhya-kand-sarga-18.json",
@@ -864,6 +959,7 @@
     {
       "id": "ayodhya-kand-sarga-19",
       "name": "अयोध्याकाण्ड, सर्ग 19",
+      "openingLine": "तदप्रियममित्रघ्नो वचनं मरणोपमम",
       "section": "अयोध्याकाण्ड",
       "verseCount": 38,
       "file": "ch-096-ayodhya-kand-sarga-19.json",
@@ -873,6 +969,7 @@
     {
       "id": "ayodhya-kand-sarga-20",
       "name": "अयोध्याकाण्ड, सर्ग 20",
+      "openingLine": "तस्मिंस्तु पुरुषव्याघ्र निष्क्रामति कृताञ्जलौ",
       "section": "अयोध्याकाण्ड",
       "verseCount": 53,
       "file": "ch-097-ayodhya-kand-sarga-20.json",
@@ -882,6 +979,7 @@
     {
       "id": "ayodhya-kand-sarga-21",
       "name": "अयोध्याकाण्ड, सर्ग 21",
+      "openingLine": "तथा त विलपन्तीं तां कौसल्यां राममातरम्",
       "section": "अयोध्याकाण्ड",
       "verseCount": 60,
       "file": "ch-098-ayodhya-kand-sarga-21.json",
@@ -891,6 +989,7 @@
     {
       "id": "ayodhya-kand-sarga-22",
       "name": "अयोध्याकाण्ड, सर्ग 22",
+      "openingLine": "अथ तं व्यथया दीनं सविशेषममर्षितम्",
       "section": "अयोध्याकाण्ड",
       "verseCount": 28,
       "file": "ch-099-ayodhya-kand-sarga-22.json",
@@ -900,6 +999,7 @@
     {
       "id": "ayodhya-kand-sarga-23",
       "name": "अयोध्याकाण्ड, सर्ग 23",
+      "openingLine": "तदा तु बद्ध्वा भ्रुकुटी ध्रुवोर्मध्ये नरर्षभः",
       "section": "अयोध्याकाण्ड",
       "verseCount": 35,
       "file": "ch-100-ayodhya-kand-sarga-23.json",
@@ -909,6 +1009,7 @@
     {
       "id": "ayodhya-kand-sarga-24",
       "name": "अयोध्याकाण्ड, सर्ग 24",
+      "openingLine": "तं समीक्ष्य व्यवसितं पितुर्निर्देशपालने",
       "section": "अयोध्याकाण्ड",
       "verseCount": 28,
       "file": "ch-101-ayodhya-kand-sarga-24.json",
@@ -918,6 +1019,7 @@
     {
       "id": "ayodhya-kand-sarga-25",
       "name": "अयोध्याकाण्ड, सर्ग 25",
+      "openingLine": "सा विनीय तमायासमुपस्पृश्य जलं शुचि",
       "section": "अयोध्याकाण्ड",
       "verseCount": 42,
       "file": "ch-102-ayodhya-kand-sarga-25.json",
@@ -927,6 +1029,7 @@
     {
       "id": "ayodhya-kand-sarga-26",
       "name": "अयोध्याकाण्ड, सर्ग 26",
+      "openingLine": "अभिवाद्य तु कौसल्यां रामः सम्प्रस्थितो वनम्",
       "section": "अयोध्याकाण्ड",
       "verseCount": 35,
       "file": "ch-103-ayodhya-kand-sarga-26.json",
@@ -936,6 +1039,7 @@
     {
       "id": "ayodhya-kand-sarga-27",
       "name": "अयोध्याकाण्ड, सर्ग 27",
+      "openingLine": "एवमुक्ता तु वैदेही प्रियाय प्रियवादिनी",
       "section": "अयोध्याकाण्ड",
       "verseCount": 22,
       "file": "ch-104-ayodhya-kand-sarga-27.json",
@@ -945,6 +1049,7 @@
     {
       "id": "ayodhya-kand-sarga-28",
       "name": "अयोध्याकाण्ड, सर्ग 28",
+      "openingLine": "स एवं ब्रुवतीं सीतां धर्मज्ञां धर्मवत्सलः",
       "section": "अयोध्याकाण्ड",
       "verseCount": 26,
       "file": "ch-105-ayodhya-kand-sarga-28.json",
@@ -954,6 +1059,7 @@
     {
       "id": "ayodhya-kand-sarga-29",
       "name": "अयोध्याकाण्ड, सर्ग 29",
+      "openingLine": "एतत् तु वचनं श्रुत्वा सीता रामस्य दुःखिता",
       "section": "अयोध्याकाण्ड",
       "verseCount": 24,
       "file": "ch-106-ayodhya-kand-sarga-29.json",
@@ -963,6 +1069,7 @@
     {
       "id": "ayodhya-kand-sarga-30",
       "name": "अयोध्याकाण्ड, सर्ग 30",
+      "openingLine": "सान्त्व्यमाना तु रामेण मैथिली जनकात्मजा",
       "section": "अयोध्याकाण्ड",
       "verseCount": 44,
       "file": "ch-107-ayodhya-kand-sarga-30.json",
@@ -972,6 +1079,7 @@
     {
       "id": "ayodhya-kand-sarga-31",
       "name": "अयोध्याकाण्ड, सर्ग 31",
+      "openingLine": "एवं श्रुत्वा स संवादं लक्ष्मणः पूर्वमागतः",
       "section": "अयोध्याकाण्ड",
       "verseCount": 32,
       "file": "ch-108-ayodhya-kand-sarga-31.json",
@@ -981,6 +1089,7 @@
     {
       "id": "ayodhya-kand-sarga-32",
       "name": "अयोध्याकाण्ड, सर्ग 32",
+      "openingLine": "ततः शासनमाज्ञाय भ्रातुः प्रियकरं हितम्",
       "section": "अयोध्याकाण्ड",
       "verseCount": 36,
       "file": "ch-109-ayodhya-kand-sarga-32.json",
@@ -990,6 +1099,7 @@
     {
       "id": "ayodhya-kand-sarga-33",
       "name": "अयोध्याकाण्ड, सर्ग 33",
+      "openingLine": "दत्त्वा तु सह वैदेह्या ब्राह्मणेभ्यो धनं बहु",
       "section": "अयोध्याकाण्ड",
       "verseCount": 25,
       "file": "ch-110-ayodhya-kand-sarga-33.json",
@@ -999,6 +1109,7 @@
     {
       "id": "ayodhya-kand-sarga-34",
       "name": "अयोध्याकाण्ड, सर्ग 34",
+      "openingLine": "ततः कमलपत्राक्षः श्यामो निरुपमो महान्",
       "section": "अयोध्याकाण्ड",
       "verseCount": 52,
       "file": "ch-111-ayodhya-kand-sarga-34.json",
@@ -1008,6 +1119,7 @@
     {
       "id": "ayodhya-kand-sarga-35",
       "name": "अयोध्याकाण्ड, सर्ग 35",
+      "openingLine": "ततो निधूय सहसा शिरो निःश्वस्य चासकृत्",
       "section": "अयोध्याकाण्ड",
       "verseCount": 30,
       "file": "ch-112-ayodhya-kand-sarga-35.json",
@@ -1017,6 +1129,7 @@
     {
       "id": "ayodhya-kand-sarga-36",
       "name": "अयोध्याकाण्ड, सर्ग 36",
+      "openingLine": "ततः समन्त्रमैक्ष्वाकः पीडितोऽत्र प्रतिज्ञया",
       "section": "अयोध्याकाण्ड",
       "verseCount": 30,
       "file": "ch-113-ayodhya-kand-sarga-36.json",
@@ -1026,6 +1139,7 @@
     {
       "id": "ayodhya-kand-sarga-37",
       "name": "अयोध्याकाण्ड, सर्ग 37",
+      "openingLine": "महामात्रवचः श्रुत्वा रामो दशरथं तदा",
       "section": "अयोध्याकाण्ड",
       "verseCount": 31,
       "file": "ch-114-ayodhya-kand-sarga-37.json",
@@ -1035,6 +1149,7 @@
     {
       "id": "ayodhya-kand-sarga-38",
       "name": "अयोध्याकाण्ड, सर्ग 38",
+      "openingLine": "तेन तत्र प्रणादेन दुःखितः स महीपतिः",
       "section": "अयोध्याकाण्ड",
       "verseCount": 15,
       "file": "ch-115-ayodhya-kand-sarga-38.json",
@@ -1044,6 +1159,7 @@
     {
       "id": "ayodhya-kand-sarga-39",
       "name": "अयोध्याकाण्ड, सर्ग 39",
+      "openingLine": "रामस्य तु वचः श्रुत्वा मुनिवेषधरं च तम्",
       "section": "अयोध्याकाण्ड",
       "verseCount": 39,
       "file": "ch-116-ayodhya-kand-sarga-39.json",
@@ -1053,6 +1169,7 @@
     {
       "id": "ayodhya-kand-sarga-40",
       "name": "अयोध्याकाण्ड, सर्ग 40",
+      "openingLine": "अथ रामश्च सीता च लक्ष्मणश्च कृताञ्जलिः",
       "section": "अयोध्याकाण्ड",
       "verseCount": 50,
       "file": "ch-117-ayodhya-kand-sarga-40.json",
@@ -1062,6 +1179,7 @@
     {
       "id": "ayodhya-kand-sarga-41",
       "name": "अयोध्याकाण्ड, सर्ग 41",
+      "openingLine": "तस्मिंस्तु पुरुषव्याघ्र निष्क्रामति कृताञ्जलौ",
       "section": "अयोध्याकाण्ड",
       "verseCount": 19,
       "file": "ch-118-ayodhya-kand-sarga-41.json",
@@ -1071,6 +1189,7 @@
     {
       "id": "ayodhya-kand-sarga-42",
       "name": "अयोध्याकाण्ड, सर्ग 42",
+      "openingLine": "यावत् तु निर्यतस्तस्य रजोरूपमदृश्यत",
       "section": "अयोध्याकाण्ड",
       "verseCount": 32,
       "file": "ch-119-ayodhya-kand-sarga-42.json",
@@ -1080,6 +1199,7 @@
     {
       "id": "ayodhya-kand-sarga-43",
       "name": "अयोध्याकाण्ड, सर्ग 43",
+      "openingLine": "ततः समीक्ष्य शयने सन्नं शोकेन पार्थिवम्",
       "section": "अयोध्याकाण्ड",
       "verseCount": 22,
       "file": "ch-120-ayodhya-kand-sarga-43.json",
@@ -1089,6 +1209,7 @@
     {
       "id": "ayodhya-kand-sarga-44",
       "name": "अयोध्याकाण्ड, सर्ग 44",
+      "openingLine": "विलपन्ती तथा तां तु कौसल्यां प्रमदोत्तमाम्",
       "section": "अयोध्याकाण्ड",
       "verseCount": 30,
       "file": "ch-121-ayodhya-kand-sarga-44.json",
@@ -1098,6 +1219,7 @@
     {
       "id": "ayodhya-kand-sarga-45",
       "name": "अयोध्याकाण्ड, सर्ग 45",
+      "openingLine": "अनुरक्ता महात्मानं रामं सत्यपराक्रमम्",
       "section": "अयोध्याकाण्ड",
       "verseCount": 33,
       "file": "ch-122-ayodhya-kand-sarga-45.json",
@@ -1107,6 +1229,7 @@
     {
       "id": "ayodhya-kand-sarga-46",
       "name": "अयोध्याकाण्ड, सर्ग 46",
+      "openingLine": "ततस्तु तमसातीरं रम्यमाश्रित्य राघवः",
       "section": "अयोध्याकाण्ड",
       "verseCount": 32,
       "file": "ch-123-ayodhya-kand-sarga-46.json",
@@ -1116,6 +1239,7 @@
     {
       "id": "ayodhya-kand-sarga-47",
       "name": "अयोध्याकाण्ड, सर्ग 47",
+      "openingLine": "प्रभातायां तु शर्वर्यां पौरास्ते राघवं विना",
       "section": "अयोध्याकाण्ड",
       "verseCount": 19,
       "file": "ch-124-ayodhya-kand-sarga-47.json",
@@ -1125,6 +1249,7 @@
     {
       "id": "ayodhya-kand-sarga-48",
       "name": "अयोध्याकाण्ड, सर्ग 48",
+      "openingLine": "तेषामेवं विषण्णानां पीडितानामतीव च",
       "section": "अयोध्याकाण्ड",
       "verseCount": 32,
       "file": "ch-125-ayodhya-kand-sarga-48.json",
@@ -1134,6 +1259,7 @@
     {
       "id": "ayodhya-kand-sarga-49",
       "name": "अयोध्याकाण्ड, सर्ग 49",
+      "openingLine": "रामोऽपि रात्रिशेषेण तेनैव महदन्तरम्",
       "section": "अयोध्याकाण्ड",
       "verseCount": 19,
       "file": "ch-126-ayodhya-kand-sarga-49.json",
@@ -1143,6 +1269,7 @@
     {
       "id": "ayodhya-kand-sarga-50",
       "name": "अयोध्याकाण्ड, सर्ग 50",
+      "openingLine": "विशालान् कोसलान् रम्यान् यात्वा लक्ष्मणपूर्वजः",
       "section": "अयोध्याकाण्ड",
       "verseCount": 44,
       "file": "ch-127-ayodhya-kand-sarga-50.json",
@@ -1152,6 +1279,7 @@
     {
       "id": "ayodhya-kand-sarga-51",
       "name": "अयोध्याकाण्ड, सर्ग 51",
+      "openingLine": "तं जाग्रतमदम्भेन भ्रातुराय लक्ष्मणम्",
       "section": "अयोध्याकाण्ड",
       "verseCount": 24,
       "file": "ch-128-ayodhya-kand-sarga-51.json",
@@ -1161,6 +1289,7 @@
     {
       "id": "ayodhya-kand-sarga-52",
       "name": "अयोध्याकाण्ड, सर्ग 52",
+      "openingLine": "प्रभातायां तु शर्वर्यां पृथुवक्षा महायशाः",
       "section": "अयोध्याकाण्ड",
       "verseCount": 95,
       "file": "ch-129-ayodhya-kand-sarga-52.json",
@@ -1170,6 +1299,7 @@
     {
       "id": "ayodhya-kand-sarga-53",
       "name": "अयोध्याकाण्ड, सर्ग 53",
+      "openingLine": "अद्येयं प्रथमा रात्रिर्याता जनपदाद् बहिः",
       "section": "अयोध्याकाण्ड",
       "verseCount": 32,
       "file": "ch-130-ayodhya-kand-sarga-53.json",
@@ -1179,6 +1309,7 @@
     {
       "id": "ayodhya-kand-sarga-54",
       "name": "अयोध्याकाण्ड, सर्ग 54",
+      "openingLine": "यत्र भागीरथीं गङ्गां यमुनाभिप्रवर्तते",
       "section": "अयोध्याकाण्ड",
       "verseCount": 35,
       "file": "ch-131-ayodhya-kand-sarga-54.json",
@@ -1188,6 +1319,7 @@
     {
       "id": "ayodhya-kand-sarga-55",
       "name": "अयोध्याकाण्ड, सर्ग 55",
+      "openingLine": "उषित्वा रजनीं तत्र राजपुत्रावरिंदमौ",
       "section": "अयोध्याकाण्ड",
       "verseCount": 27,
       "file": "ch-132-ayodhya-kand-sarga-55.json",
@@ -1197,6 +1329,7 @@
     {
       "id": "ayodhya-kand-sarga-56",
       "name": "अयोध्याकाण्ड, सर्ग 56",
+      "openingLine": "अथ रात्र्यां व्यातीतायामवसुप्तमनन्तरम्",
       "section": "अयोध्याकाण्ड",
       "verseCount": 35,
       "file": "ch-133-ayodhya-kand-sarga-56.json",
@@ -1206,6 +1339,7 @@
     {
       "id": "ayodhya-kand-sarga-57",
       "name": "अयोध्याकाण्ड, सर्ग 57",
+      "openingLine": "कथयित्वा तु दुःखार्तः सुमन्त्रेण चिरं सह",
       "section": "अयोध्याकाण्ड",
       "verseCount": 28,
       "file": "ch-134-ayodhya-kand-sarga-57.json",
@@ -1215,6 +1349,7 @@
     {
       "id": "ayodhya-kand-sarga-58",
       "name": "अयोध्याकाण्ड, सर्ग 58",
+      "openingLine": "प्रत्याश्वस्तो यदा राजा मोहात् प्रत्यागतस्मृतिः",
       "section": "अयोध्याकाण्ड",
       "verseCount": 31,
       "file": "ch-135-ayodhya-kand-sarga-58.json",
@@ -1224,6 +1359,7 @@
     {
       "id": "ayodhya-kand-sarga-59",
       "name": "अयोध्याकाण्ड, सर्ग 59",
+      "openingLine": "मम त्वश्वा निवृत्तस्य न प्रावर्तन्त वर्त्मनि",
       "section": "अयोध्याकाण्ड",
       "verseCount": 29,
       "file": "ch-136-ayodhya-kand-sarga-59.json",
@@ -1233,6 +1369,7 @@
     {
       "id": "ayodhya-kand-sarga-60",
       "name": "अयोध्याकाण्ड, सर्ग 60",
+      "openingLine": "ततो भूतोपसृष्टेव वेपमाना पुनः पुनः",
       "section": "अयोध्याकाण्ड",
       "verseCount": 24,
       "file": "ch-137-ayodhya-kand-sarga-60.json",
@@ -1242,6 +1379,7 @@
     {
       "id": "ayodhya-kand-sarga-61",
       "name": "अयोध्याकाण्ड, सर्ग 61",
+      "openingLine": "वनं गते धर्मरते रामे रमयतां वरे",
       "section": "अयोध्याकाण्ड",
       "verseCount": 26,
       "file": "ch-138-ayodhya-kand-sarga-61.json",
@@ -1251,6 +1389,7 @@
     {
       "id": "ayodhya-kand-sarga-62",
       "name": "अयोध्याकाण्ड, सर्ग 62",
+      "openingLine": "चिन्तयित्वा स च नृपो मोहव्याकुलितेन्द्रियः",
       "section": "अयोध्याकाण्ड",
       "verseCount": 19,
       "file": "ch-139-ayodhya-kand-sarga-62.json",
@@ -1260,6 +1399,7 @@
     {
       "id": "ayodhya-kand-sarga-63",
       "name": "अयोध्याकाण्ड, सर्ग 63",
+      "openingLine": "प्रतिबुद्धो मुहूर्तेन शोकोपहतचेतनः",
       "section": "अयोध्याकाण्ड",
       "verseCount": 31,
       "file": "ch-140-ayodhya-kand-sarga-63.json",
@@ -1269,6 +1409,7 @@
     {
       "id": "ayodhya-kand-sarga-64",
       "name": "अयोध्याकाण्ड, सर्ग 64",
+      "openingLine": "वधमप्रतिरूपं तु महर्षेस्तस्य राघवः",
       "section": "अयोध्याकाण्ड",
       "verseCount": 67,
       "file": "ch-141-ayodhya-kand-sarga-64.json",
@@ -1278,6 +1419,7 @@
     {
       "id": "ayodhya-kand-sarga-65",
       "name": "अयोध्याकाण्ड, सर्ग 65",
+      "openingLine": "अथ रात्र्यां व्यतीतायां प्रातरेवापरेऽहनि",
       "section": "अयोध्याकाण्ड",
       "verseCount": 28,
       "file": "ch-142-ayodhya-kand-sarga-65.json",
@@ -1287,6 +1429,7 @@
     {
       "id": "ayodhya-kand-sarga-66",
       "name": "अयोध्याकाण्ड, सर्ग 66",
+      "openingLine": "तमग्निमिव संशान्तमम्बुहीनमिवार्णवम्",
       "section": "अयोध्याकाण्ड",
       "verseCount": 28,
       "file": "ch-143-ayodhya-kand-sarga-66.json",
@@ -1296,6 +1439,7 @@
     {
       "id": "ayodhya-kand-sarga-67",
       "name": "अयोध्याकाण्ड, सर्ग 67",
+      "openingLine": "आक्रन्दिता निरानन्दा सास्रकण्ठजनाविला",
       "section": "अयोध्याकाण्ड",
       "verseCount": 38,
       "file": "ch-144-ayodhya-kand-sarga-67.json",
@@ -1305,6 +1449,7 @@
     {
       "id": "ayodhya-kand-sarga-68",
       "name": "अयोध्याकाण्ड, सर्ग 68",
+      "openingLine": "यदसौ मातुलकुले दत्तराज्यः परं सुखी",
       "section": "अयोध्याकाण्ड",
       "verseCount": 21,
       "file": "ch-145-ayodhya-kand-sarga-68.json",
@@ -1314,6 +1459,7 @@
     {
       "id": "ayodhya-kand-sarga-69",
       "name": "अयोध्याकाण्ड, सर्ग 69",
+      "openingLine": "यामेव रात्रिं ते दताः प्रविशन्ति स्म तां पुरीम्",
       "section": "अयोध्याकाण्ड",
       "verseCount": 18,
       "file": "ch-146-ayodhya-kand-sarga-69.json",
@@ -1323,6 +1469,7 @@
     {
       "id": "ayodhya-kand-sarga-70",
       "name": "अयोध्याकाण्ड, सर्ग 70",
+      "openingLine": "भरते ब्रुवति स्वप्नं दूतास्ते क्लान्तवाहनाः",
       "section": "अयोध्याकाण्ड",
       "verseCount": 31,
       "file": "ch-147-ayodhya-kand-sarga-70.json",
@@ -1332,6 +1479,7 @@
     {
       "id": "ayodhya-kand-sarga-71",
       "name": "अयोध्याकाण्ड, सर्ग 71",
+      "openingLine": "ऐलधाने नदीं तीप्राप्य चापरपर्वतान्",
       "section": "अयोध्याकाण्ड",
       "verseCount": 34,
       "file": "ch-148-ayodhya-kand-sarga-71.json",
@@ -1341,6 +1489,7 @@
     {
       "id": "ayodhya-kand-sarga-72",
       "name": "अयोध्याकाण्ड, सर्ग 72",
+      "openingLine": "अपश्यंस्तु ततस्तत्र पितरं पितरालये",
       "section": "अयोध्याकाण्ड",
       "verseCount": 47,
       "file": "ch-149-ayodhya-kand-sarga-72.json",
@@ -1350,6 +1499,7 @@
     {
       "id": "ayodhya-kand-sarga-73",
       "name": "अयोध्याकाण्ड, सर्ग 73",
+      "openingLine": "श्रुत्वा च स पितुर्वृत्तं भ्रातरौ च विवासितौ",
       "section": "अयोध्याकाण्ड",
       "verseCount": 28,
       "file": "ch-150-ayodhya-kand-sarga-73.json",
@@ -1359,6 +1509,7 @@
     {
       "id": "ayodhya-kand-sarga-74",
       "name": "अयोध्याकाण्ड, सर्ग 74",
+      "openingLine": "तां तथा गर्हयित्वा तु मातरं भरतस्तदा",
       "section": "अयोध्याकाण्ड",
       "verseCount": 34,
       "file": "ch-151-ayodhya-kand-sarga-74.json",
@@ -1368,6 +1519,7 @@
     {
       "id": "ayodhya-kand-sarga-75",
       "name": "अयोध्याकाण्ड, सर्ग 75",
+      "openingLine": "दीर्घकालात् समुत्थाय संज्ञां लब्ध्वा स वीर्यवान्",
       "section": "अयोध्याकाण्ड",
       "verseCount": 63,
       "file": "ch-152-ayodhya-kand-sarga-75.json",
@@ -1377,6 +1529,7 @@
     {
       "id": "ayodhya-kand-sarga-76",
       "name": "अयोध्याकाण्ड, सर्ग 76",
+      "openingLine": "तमेवं शोकसंतप्तं भरतं कैकयीसुतम्",
       "section": "अयोध्याकाण्ड",
       "verseCount": 22,
       "file": "ch-153-ayodhya-kand-sarga-76.json",
@@ -1386,6 +1539,7 @@
     {
       "id": "ayodhya-kand-sarga-77",
       "name": "अयोध्याकाण्ड, सर्ग 77",
+      "openingLine": "ततो दशाहेऽतिगते कृतशौचो नृपात्मजः",
       "section": "अयोध्याकाण्ड",
       "verseCount": 26,
       "file": "ch-154-ayodhya-kand-sarga-77.json",
@@ -1395,6 +1549,7 @@
     {
       "id": "ayodhya-kand-sarga-78",
       "name": "अयोध्याकाण्ड, सर्ग 78",
+      "openingLine": "अथ यात्रां समीहन्तं शत्रुघ्नो लक्ष्मणानुजः",
       "section": "अयोध्याकाण्ड",
       "verseCount": 26,
       "file": "ch-155-ayodhya-kand-sarga-78.json",
@@ -1404,6 +1559,7 @@
     {
       "id": "ayodhya-kand-sarga-79",
       "name": "अयोध्याकाण्ड, सर्ग 79",
+      "openingLine": "ततः प्रभातसमये दिवसेऽथ चतुर्दशे",
       "section": "अयोध्याकाण्ड",
       "verseCount": 17,
       "file": "ch-156-ayodhya-kand-sarga-79.json",
@@ -1413,6 +1569,7 @@
     {
       "id": "ayodhya-kand-sarga-80",
       "name": "अयोध्याकाण्ड, सर्ग 80",
+      "openingLine": "अथ भूमिप्रदेशज्ञाः सूत्रकर्मविशारदाः",
       "section": "अयोध्याकाण्ड",
       "verseCount": 14,
       "file": "ch-157-ayodhya-kand-sarga-80.json",
@@ -1422,6 +1579,7 @@
     {
       "id": "ayodhya-kand-sarga-81",
       "name": "अयोध्याकाण्ड, सर्ग 81",
+      "openingLine": "ततो नान्दीमुखीं रात्रिं भरतं सूतमागधाः",
       "section": "अयोध्याकाण्ड",
       "verseCount": 15,
       "file": "ch-158-ayodhya-kand-sarga-81.json",
@@ -1431,6 +1589,7 @@
     {
       "id": "ayodhya-kand-sarga-82",
       "name": "अयोध्याकाण्ड, सर्ग 82",
+      "openingLine": "तामार्यगणसम्पूर्णां भरतः प्रग्रहां सभाम्",
       "section": "अयोध्याकाण्ड",
       "verseCount": 32,
       "file": "ch-159-ayodhya-kand-sarga-82.json",
@@ -1440,6 +1599,7 @@
     {
       "id": "ayodhya-kand-sarga-83",
       "name": "अयोध्याकाण्ड, सर्ग 83",
+      "openingLine": "ततः समुत्थितः कल्यमास्थाय स्यन्दनोत्तमम्",
       "section": "अयोध्याकाण्ड",
       "verseCount": 23,
       "file": "ch-160-ayodhya-kand-sarga-83.json",
@@ -1449,6 +1609,7 @@
     {
       "id": "ayodhya-kand-sarga-84",
       "name": "अयोध्याकाण्ड, सर्ग 84",
+      "openingLine": "महतीयमितः सेना सागराभा प्रदृश्यते",
       "section": "अयोध्याकाण्ड",
       "verseCount": 17,
       "file": "ch-161-ayodhya-kand-sarga-84.json",
@@ -1458,6 +1619,7 @@
     {
       "id": "ayodhya-kand-sarga-85",
       "name": "अयोध्याकाण्ड, सर्ग 85",
+      "openingLine": "एवमुक्तस्तु भरतो निषादाधिपतिं गुहम्",
       "section": "अयोध्याकाण्ड",
       "verseCount": 22,
       "file": "ch-162-ayodhya-kand-sarga-85.json",
@@ -1467,6 +1629,7 @@
     {
       "id": "ayodhya-kand-sarga-86",
       "name": "अयोध्याकाण्ड, सर्ग 86",
+      "openingLine": "आचचक्षेऽथ सद्भावं लक्ष्मणस्य महात्मनः",
       "section": "अयोध्याकाण्ड",
       "verseCount": 22,
       "file": "ch-163-ayodhya-kand-sarga-86.json",
@@ -1476,6 +1639,7 @@
     {
       "id": "ayodhya-kand-sarga-87",
       "name": "अयोध्याकाण्ड, सर्ग 87",
+      "openingLine": "गुहस्य वचनं श्रुत्वा भरतो भृशमप्रियम्",
       "section": "अयोध्याकाण्ड",
       "verseCount": 22,
       "file": "ch-164-ayodhya-kand-sarga-87.json",
@@ -1485,6 +1649,7 @@
     {
       "id": "ayodhya-kand-sarga-88",
       "name": "अयोध्याकाण्ड, सर्ग 88",
+      "openingLine": "तच्छ्रुत्वा निपुणं सर्वं भरतः सह मन्त्रिभिः",
       "section": "अयोध्याकाण्ड",
       "verseCount": 26,
       "file": "ch-165-ayodhya-kand-sarga-88.json",
@@ -1494,6 +1659,7 @@
     {
       "id": "ayodhya-kand-sarga-89",
       "name": "अयोध्याकाण्ड, सर्ग 89",
+      "openingLine": "व्युष्य रात्रिं तु तत्रैव गङ्गाकूले स राघवः",
       "section": "अयोध्याकाण्ड",
       "verseCount": 21,
       "file": "ch-166-ayodhya-kand-sarga-89.json",
@@ -1503,6 +1669,7 @@
     {
       "id": "ayodhya-kand-sarga-90",
       "name": "अयोध्याकाण्ड, सर्ग 90",
+      "openingLine": "भरद्वाजाश्रमं गत्वा क्रोशादेव नरर्षभः",
       "section": "अयोध्याकाण्ड",
       "verseCount": 22,
       "file": "ch-167-ayodhya-kand-sarga-90.json",
@@ -1512,6 +1679,7 @@
     {
       "id": "ayodhya-kand-sarga-91",
       "name": "अयोध्याकाण्ड, सर्ग 91",
+      "openingLine": "कृतबुद्धिं निवासाय तत्रैव स मुनिस्तदा",
       "section": "अयोध्याकाण्ड",
       "verseCount": 75,
       "file": "ch-168-ayodhya-kand-sarga-91.json",
@@ -1521,6 +1689,7 @@
     {
       "id": "ayodhya-kand-sarga-92",
       "name": "अयोध्याकाण्ड, सर्ग 92",
+      "openingLine": "ततस्तां रजनीं व्यष्य भरतः सपरिच्छदः",
       "section": "अयोध्याकाण्ड",
       "verseCount": 32,
       "file": "ch-169-ayodhya-kand-sarga-92.json",
@@ -1530,6 +1699,7 @@
     {
       "id": "ayodhya-kand-sarga-93",
       "name": "अयोध्याकाण्ड, सर्ग 93",
+      "openingLine": "तया महत्या यायिन्या ध्वजिन्या वनवासिनः",
       "section": "अयोध्याकाण्ड",
       "verseCount": 26,
       "file": "ch-170-ayodhya-kand-sarga-93.json",
@@ -1539,6 +1709,7 @@
     {
       "id": "ayodhya-kand-sarga-94",
       "name": "अयोध्याकाण्ड, सर्ग 94",
+      "openingLine": "दीर्घकालोषितस्तस्मिन् गिरौ गिरिवरप्रियः",
       "section": "अयोध्याकाण्ड",
       "verseCount": 22,
       "file": "ch-171-ayodhya-kand-sarga-94.json",
@@ -1548,6 +1719,7 @@
     {
       "id": "ayodhya-kand-sarga-95",
       "name": "अयोध्याकाण्ड, सर्ग 95",
+      "openingLine": "अथ शैलाद् विनिष्क्रम्य मैथिली कोसलेश्वरः",
       "section": "अयोध्याकाण्ड",
       "verseCount": 19,
       "file": "ch-172-ayodhya-kand-sarga-95.json",
@@ -1557,6 +1729,7 @@
     {
       "id": "ayodhya-kand-sarga-96",
       "name": "अयोध्याकाण्ड, सर्ग 96",
+      "openingLine": "तां तदा दर्शयित्वा तु मैथिली गिरिनिम्नगाम्",
       "section": "अयोध्याकाण्ड",
       "verseCount": 26,
       "file": "ch-173-ayodhya-kand-sarga-96.json",
@@ -1566,6 +1739,7 @@
     {
       "id": "ayodhya-kand-sarga-97",
       "name": "अयोध्याकाण्ड, सर्ग 97",
+      "openingLine": "सुसंरब्धं तु भरतं लक्ष्मणं क्रोधमूर्च्छितम्",
       "section": "अयोध्याकाण्ड",
       "verseCount": 30,
       "file": "ch-174-ayodhya-kand-sarga-97.json",
@@ -1575,6 +1749,7 @@
     {
       "id": "ayodhya-kand-sarga-98",
       "name": "अयोध्याकाण्ड, सर्ग 98",
+      "openingLine": "निवेश्य सेनां तु विभुः पद्भ्यां पादवतां वरः",
       "section": "अयोध्याकाण्ड",
       "verseCount": 16,
       "file": "ch-175-ayodhya-kand-sarga-98.json",
@@ -1584,6 +1759,7 @@
     {
       "id": "ayodhya-kand-sarga-99",
       "name": "अयोध्याकाण्ड, सर्ग 99",
+      "openingLine": "निविष्टायां तु सेनायामुत्सुको भरतस्ततः",
       "section": "अयोध्याकाण्ड",
       "verseCount": 37,
       "file": "ch-176-ayodhya-kand-sarga-99.json",
@@ -1593,6 +1769,7 @@
     {
       "id": "ayodhya-kand-sarga-100",
       "name": "अयोध्याकाण्ड, सर्ग 100",
+      "openingLine": "जटिलं चीरवसनं प्राञ्जलिं पतितं भुवि",
       "section": "अयोध्याकाण्ड",
       "verseCount": 64,
       "file": "ch-177-ayodhya-kand-sarga-100.json",
@@ -1602,6 +1779,7 @@
     {
       "id": "ayodhya-kand-sarga-101",
       "name": "अयोध्याकाण्ड, सर्ग 101",
+      "openingLine": "तं तु रामः समाज्ञाय भ्रातरं गुरुवत्सलम्",
       "section": "अयोध्याकाण्ड",
       "verseCount": 26,
       "file": "ch-178-ayodhya-kand-sarga-101.json",
@@ -1611,6 +1789,7 @@
     {
       "id": "ayodhya-kand-sarga-102",
       "name": "अयोध्याकाण्ड, सर्ग 102",
+      "openingLine": "शाश्वतोऽयं सदा धर्मः स्थितोऽस्मासु नरर्षभ",
       "section": "अयोध्याकाण्ड",
       "verseCount": 8,
       "file": "ch-179-ayodhya-kand-sarga-102.json",
@@ -1620,6 +1799,7 @@
     {
       "id": "ayodhya-kand-sarga-103",
       "name": "अयोध्याकाण्ड, सर्ग 103",
+      "openingLine": "तां श्रुत्वा करुणां वाचं पितुर्मरणसंहिताम्",
       "section": "अयोध्याकाण्ड",
       "verseCount": 43,
       "file": "ch-180-ayodhya-kand-sarga-103.json",
@@ -1629,6 +1809,7 @@
     {
       "id": "ayodhya-kand-sarga-104",
       "name": "अयोध्याकाण्ड, सर्ग 104",
+      "openingLine": "वसिष्ठः पुरतः कृत्वा दारान् दशरथस्य च",
       "section": "अयोध्याकाण्ड",
       "verseCount": 31,
       "file": "ch-181-ayodhya-kand-sarga-104.json",
@@ -1638,6 +1819,7 @@
     {
       "id": "ayodhya-kand-sarga-105",
       "name": "अयोध्याकाण्ड, सर्ग 105",
+      "openingLine": "ततः पुरुषसिंहानां वृतानां तैः सुहृद्गणैः",
       "section": "अयोध्याकाण्ड",
       "verseCount": 42,
       "file": "ch-182-ayodhya-kand-sarga-105.json",
@@ -1647,6 +1829,7 @@
     {
       "id": "ayodhya-kand-sarga-106",
       "name": "अयोध्याकाण्ड, सर्ग 106",
+      "openingLine": "एवमुक्त्वा तु विरते रामे वचनमर्थवत्",
       "section": "अयोध्याकाण्ड",
       "verseCount": 33,
       "file": "ch-183-ayodhya-kand-sarga-106.json",
@@ -1656,6 +1839,7 @@
     {
       "id": "ayodhya-kand-sarga-107",
       "name": "अयोध्याकाण्ड, सर्ग 107",
+      "openingLine": "उपपन्नमिदं वाक्यं यस्त्वमेवमभाषथाः",
       "section": "अयोध्याकाण्ड",
       "verseCount": 17,
       "file": "ch-184-ayodhya-kand-sarga-107.json",
@@ -1665,6 +1849,7 @@
     {
       "id": "ayodhya-kand-sarga-108",
       "name": "अयोध्याकाण्ड, सर्ग 108",
+      "openingLine": "आश्वासयन्तं भरतं जाबालिब्राह्मणोत्तमः",
       "section": "अयोध्याकाण्ड",
       "verseCount": 18,
       "file": "ch-185-ayodhya-kand-sarga-108.json",
@@ -1674,6 +1859,7 @@
     {
       "id": "ayodhya-kand-sarga-109",
       "name": "अयोध्याकाण्ड, सर्ग 109",
+      "openingLine": "जाबालेस्तु वचः श्रुत्वा रामः सत्यपराक्रमः",
       "section": "अयोध्याकाण्ड",
       "verseCount": 38,
       "file": "ch-186-ayodhya-kand-sarga-109.json",
@@ -1683,6 +1869,7 @@
     {
       "id": "ayodhya-kand-sarga-110",
       "name": "अयोध्याकाण्ड, सर्ग 110",
+      "openingLine": "निवर्तयितुकामस्तु त्वामेतद् वाक्यमब्रवीत्",
       "section": "अयोध्याकाण्ड",
       "verseCount": 33,
       "file": "ch-187-ayodhya-kand-sarga-110.json",
@@ -1692,6 +1879,7 @@
     {
       "id": "ayodhya-kand-sarga-111",
       "name": "अयोध्याकाण्ड, सर्ग 111",
+      "openingLine": "वसिष्ठः स तदा राममुक्त्वा राजपुरोहितः",
       "section": "अयोध्याकाण्ड",
       "verseCount": 31,
       "file": "ch-188-ayodhya-kand-sarga-111.json",
@@ -1701,6 +1889,7 @@
     {
       "id": "ayodhya-kand-sarga-112",
       "name": "अयोध्याकाण्ड, सर्ग 112",
+      "openingLine": "तमप्रतिमतेजोभ्यां भ्रातृभ्यां रोमहर्षणम्",
       "section": "अयोध्याकाण्ड",
       "verseCount": 29,
       "file": "ch-189-ayodhya-kand-sarga-112.json",
@@ -1710,6 +1899,7 @@
     {
       "id": "ayodhya-kand-sarga-113",
       "name": "अयोध्याकाण्ड, सर्ग 113",
+      "openingLine": "ततः शिरसि कृत्वा तु पादुके भरतस्तदा",
       "section": "अयोध्याकाण्ड",
       "verseCount": 25,
       "file": "ch-190-ayodhya-kand-sarga-113.json",
@@ -1719,6 +1909,7 @@
     {
       "id": "ayodhya-kand-sarga-114",
       "name": "अयोध्याकाण्ड, सर्ग 114",
+      "openingLine": "स्निग्धगम्भीरघोषेण स्यन्दनेनोपयान् प्रभुः",
       "section": "अयोध्याकाण्ड",
       "verseCount": 26,
       "file": "ch-191-ayodhya-kand-sarga-114.json",
@@ -1728,6 +1919,7 @@
     {
       "id": "ayodhya-kand-sarga-115",
       "name": "अयोध्याकाण्ड, सर्ग 115",
+      "openingLine": "ततो निक्षिप्य मातृस्ता अयोध्यायां दृढव्रतः",
       "section": "अयोध्याकाण्ड",
       "verseCount": 28,
       "file": "ch-192-ayodhya-kand-sarga-115.json",
@@ -1737,6 +1929,7 @@
     {
       "id": "ayodhya-kand-sarga-116",
       "name": "अयोध्याकाण्ड, सर्ग 116",
+      "openingLine": "प्रतियाते तु भरते वसन् रामस्तदा वने",
       "section": "अयोध्याकाण्ड",
       "verseCount": 23,
       "file": "ch-193-ayodhya-kand-sarga-116.json",
@@ -1746,6 +1939,7 @@
     {
       "id": "ayodhya-kand-sarga-117",
       "name": "अयोध्याकाण्ड, सर्ग 117",
+      "openingLine": "राघवस्त्वपयातेषु सर्वेष्वनुविचिन्तयन्",
       "section": "अयोध्याकाण्ड",
       "verseCount": 25,
       "file": "ch-194-ayodhya-kand-sarga-117.json",
@@ -1755,6 +1949,7 @@
     {
       "id": "ayodhya-kand-sarga-118",
       "name": "अयोध्याकाण्ड, सर्ग 118",
+      "openingLine": "सा त्वेवमुक्ता वैदेही त्वनसूयानसूयया",
       "section": "अयोध्याकाण्ड",
       "verseCount": 51,
       "file": "ch-195-ayodhya-kand-sarga-118.json",
@@ -1764,6 +1959,7 @@
     {
       "id": "ayodhya-kand-sarga-119",
       "name": "अयोध्याकाण्ड, सर्ग 119",
+      "openingLine": "अनसूया तु धर्मज्ञा श्रुत्वा तां महतीं कथाम्",
       "section": "अयोध्याकाण्ड",
       "verseCount": 19,
       "file": "ch-196-ayodhya-kand-sarga-119.json",
@@ -1773,6 +1969,7 @@
     {
       "id": "aranya-kand-sarga-1",
       "name": "अरण्यकाण्ड, सर्ग 1",
+      "openingLine": "अरण्यकाण्डम्",
       "section": "अरण्यकाण्ड",
       "verseCount": 19,
       "file": "ch-197-aranya-kand-sarga-1.json",
@@ -1782,6 +1979,7 @@
     {
       "id": "aranya-kand-sarga-2",
       "name": "अरण्यकाण्ड, सर्ग 2",
+      "openingLine": "कृतातिथ्योऽथ रामस्तु सूर्यस्योदयनं प्रति",
       "section": "अरण्यकाण्ड",
       "verseCount": 22,
       "file": "ch-198-aranya-kand-sarga-2.json",
@@ -1791,6 +1989,7 @@
     {
       "id": "aranya-kand-sarga-3",
       "name": "अरण्यकाण्ड, सर्ग 3",
+      "openingLine": "अरण्यकाण्डम्",
       "section": "अरण्यकाण्ड",
       "verseCount": 22,
       "file": "ch-199-aranya-kand-sarga-3.json",
@@ -1800,6 +1999,7 @@
     {
       "id": "aranya-kand-sarga-4",
       "name": "अरण्यकाण्ड, सर्ग 4",
+      "openingLine": "ह्रियमाणौ तु काकुत्स्थौ दृष्ट्वा सीता रघूत्तमौ",
       "section": "अरण्यकाण्ड",
       "verseCount": 29,
       "file": "ch-200-aranya-kand-sarga-4.json",
@@ -1809,6 +2009,7 @@
     {
       "id": "aranya-kand-sarga-5",
       "name": "अरण्यकाण्ड, सर्ग 5",
+      "openingLine": "हत्वा तु तं भीमबलं विराधं राक्षसं वने",
       "section": "अरण्यकाण्ड",
       "verseCount": 38,
       "file": "ch-201-aranya-kand-sarga-5.json",
@@ -1818,6 +2019,7 @@
     {
       "id": "aranya-kand-sarga-6",
       "name": "अरण्यकाण्ड, सर्ग 6",
+      "openingLine": "वैखानसा वालखिल्याः सम्प्रक्षाला मरीचिपाः",
       "section": "अरण्यकाण्ड",
       "verseCount": 20,
       "file": "ch-202-aranya-kand-sarga-6.json",
@@ -1827,6 +2029,7 @@
     {
       "id": "aranya-kand-sarga-7",
       "name": "अरण्यकाण्ड, सर्ग 7",
+      "openingLine": "रामस्तु सहितो भ्रात्रा सीतया च परंतपः",
       "section": "अरण्यकाण्ड",
       "verseCount": 23,
       "file": "ch-203-aranya-kand-sarga-7.json",
@@ -1836,6 +2039,7 @@
     {
       "id": "aranya-kand-sarga-8",
       "name": "अरण्यकाण्ड, सर्ग 8",
+      "openingLine": "रामस्तु सहसौमित्रिः सुतीक्ष्णेनाभिपूजितः",
       "section": "अरण्यकाण्ड",
       "verseCount": 18,
       "file": "ch-204-aranya-kand-sarga-8.json",
@@ -1845,6 +2049,7 @@
     {
       "id": "aranya-kand-sarga-9",
       "name": "अरण्यकाण्ड, सर्ग 9",
+      "openingLine": "सुतीक्ष्णेनाभ्यनुज्ञातं प्रस्थितं रघुनन्दनम्",
       "section": "अरण्यकाण्ड",
       "verseCount": 28,
       "file": "ch-205-aranya-kand-sarga-9.json",
@@ -1854,6 +2059,7 @@
     {
       "id": "aranya-kand-sarga-10",
       "name": "अरण्यकाण्ड, सर्ग 10",
+      "openingLine": "वाक्यमेतत् तु वैदेह्या व्याहृतं भर्तृभक्तया",
       "section": "अरण्यकाण्ड",
       "verseCount": 15,
       "file": "ch-206-aranya-kand-sarga-10.json",
@@ -1863,6 +2069,7 @@
     {
       "id": "aranya-kand-sarga-11",
       "name": "अरण्यकाण्ड, सर्ग 11",
+      "openingLine": "अग्रतः प्रययौ रामः सीता मध्ये सुशोभना",
       "section": "अरण्यकाण्ड",
       "verseCount": 74,
       "file": "ch-207-aranya-kand-sarga-11.json",
@@ -1872,6 +2079,7 @@
     {
       "id": "aranya-kand-sarga-12",
       "name": "अरण्यकाण्ड, सर्ग 12",
+      "openingLine": "स प्रविश्याश्रमपदं लक्ष्मणो राघवानुजः",
       "section": "अरण्यकाण्ड",
       "verseCount": 24,
       "file": "ch-208-aranya-kand-sarga-12.json",
@@ -1881,6 +2089,7 @@
     {
       "id": "aranya-kand-sarga-13",
       "name": "अरण्यकाण्ड, सर्ग 13",
+      "openingLine": "राम प्रीतोऽस्मि भद्रं ते परितुष्टोऽस्मि लक्ष्मण",
       "section": "अरण्यकाण्ड",
       "verseCount": 24,
       "file": "ch-209-aranya-kand-sarga-13.json",
@@ -1890,6 +2099,7 @@
     {
       "id": "aranya-kand-sarga-14",
       "name": "अरण्यकाण्ड, सर्ग 14",
+      "openingLine": "अथ पञ्चवटीं गच्छन्नन्तरा रघुनन्दनः",
       "section": "अरण्यकाण्ड",
       "verseCount": 30,
       "file": "ch-210-aranya-kand-sarga-14.json",
@@ -1899,6 +2109,7 @@
     {
       "id": "aranya-kand-sarga-15",
       "name": "अरण्यकाण्ड, सर्ग 15",
+      "openingLine": "ततः पञ्चवटीं गत्वा नानाव्यालमृगायुताम्",
       "section": "अरण्यकाण्ड",
       "verseCount": 25,
       "file": "ch-211-aranya-kand-sarga-15.json",
@@ -1908,6 +2119,7 @@
     {
       "id": "aranya-kand-sarga-16",
       "name": "अरण्यकाण्ड, सर्ग 16",
+      "openingLine": "वसतस्तस्य तु सुखं राघवस्य महात्मनः",
       "section": "अरण्यकाण्ड",
       "verseCount": 40,
       "file": "ch-212-aranya-kand-sarga-16.json",
@@ -1917,6 +2129,7 @@
     {
       "id": "aranya-kand-sarga-17",
       "name": "अरण्यकाण्ड, सर्ग 17",
+      "openingLine": "आश्रमं तमुपागम्य राघवः सहलक्ष्मणः",
       "section": "अरण्यकाण्ड",
       "verseCount": 22,
       "file": "ch-213-aranya-kand-sarga-17.json",
@@ -1926,6 +2139,7 @@
     {
       "id": "aranya-kand-sarga-18",
       "name": "अरण्यकाण्ड, सर्ग 18",
+      "openingLine": "कृतदारोऽस्मि भवति भार्येयं दयिता मम",
       "section": "अरण्यकाण्ड",
       "verseCount": 22,
       "file": "ch-214-aranya-kand-sarga-18.json",
@@ -1935,6 +2149,7 @@
     {
       "id": "aranya-kand-sarga-19",
       "name": "अरण्यकाण्ड, सर्ग 19",
+      "openingLine": "तां तथा पतितां दृष्ट्वा विरूपां शोणितोक्षिताम्",
       "section": "अरण्यकाण्ड",
       "verseCount": 23,
       "file": "ch-215-aranya-kand-sarga-19.json",
@@ -1944,6 +2159,7 @@
     {
       "id": "aranya-kand-sarga-20",
       "name": "अरण्यकाण्ड, सर्ग 20",
+      "openingLine": "ततः शूर्पणखा घोरा राघवाश्रममागता",
       "section": "अरण्यकाण्ड",
       "verseCount": 18,
       "file": "ch-216-aranya-kand-sarga-20.json",
@@ -1953,6 +2169,7 @@
     {
       "id": "aranya-kand-sarga-21",
       "name": "अरण्यकाण्ड, सर्ग 21",
+      "openingLine": "स पुनः पतितां दृष्ट्वा क्रोधाच्छूर्पणखां पुनः",
       "section": "अरण्यकाण्ड",
       "verseCount": 19,
       "file": "ch-217-aranya-kand-sarga-21.json",
@@ -1962,6 +2179,7 @@
     {
       "id": "aranya-kand-sarga-22",
       "name": "अरण्यकाण्ड, सर्ग 22",
+      "openingLine": "एवमाधर्षितः शूरः शूर्पणख्या खरस्ततः",
       "section": "अरण्यकाण्ड",
       "verseCount": 18,
       "file": "ch-218-aranya-kand-sarga-22.json",
@@ -1971,6 +2189,7 @@
     {
       "id": "aranya-kand-sarga-23",
       "name": "अरण्यकाण्ड, सर्ग 23",
+      "openingLine": "तत्प्रयातं बलं घोरमशिवं शोणितोदकम्",
       "section": "अरण्यकाण्ड",
       "verseCount": 22,
       "file": "ch-219-aranya-kand-sarga-23.json",
@@ -1980,6 +2199,7 @@
     {
       "id": "aranya-kand-sarga-24",
       "name": "अरण्यकाण्ड, सर्ग 24",
+      "openingLine": "आश्रमं प्रतियाते तु खरे खरपराक्रमे",
       "section": "अरण्यकाण्ड",
       "verseCount": 26,
       "file": "ch-220-aranya-kand-sarga-24.json",
@@ -1989,6 +2209,7 @@
     {
       "id": "aranya-kand-sarga-25",
       "name": "अरण्यकाण्ड, सर्ग 25",
+      "openingLine": "अवष्टब्धधनु रामं क्रुद्धं तं रिपुघातिनम्",
       "section": "अरण्यकाण्ड",
       "verseCount": 33,
       "file": "ch-221-aranya-kand-sarga-25.json",
@@ -1998,6 +2219,7 @@
     {
       "id": "aranya-kand-sarga-26",
       "name": "अरण्यकाण्ड, सर्ग 26",
+      "openingLine": "दूषणस्तु स्वकं सैन्यं हन्यमानं विलोक्य च",
       "section": "अरण्यकाण्ड",
       "verseCount": 31,
       "file": "ch-222-aranya-kand-sarga-26.json",
@@ -2007,6 +2229,7 @@
     {
       "id": "aranya-kand-sarga-27",
       "name": "अरण्यकाण्ड, सर्ग 27",
+      "openingLine": "खरं तु रामाभिमुखं प्रयान्तं वाहिनीपतिः",
       "section": "अरण्यकाण्ड",
       "verseCount": 17,
       "file": "ch-223-aranya-kand-sarga-27.json",
@@ -2016,6 +2239,7 @@
     {
       "id": "aranya-kand-sarga-28",
       "name": "अरण्यकाण्ड, सर्ग 28",
+      "openingLine": "निहतं दूषणं दृष्ट्वा रणे त्रिशिरसा सह",
       "section": "अरण्यकाण्ड",
       "verseCount": 31,
       "file": "ch-224-aranya-kand-sarga-28.json",
@@ -2025,6 +2249,7 @@
     {
       "id": "aranya-kand-sarga-29",
       "name": "अरण्यकाण्ड, सर्ग 29",
+      "openingLine": "खरं तु विरथं रामो गदापाणिमवस्थितम्",
       "section": "अरण्यकाण्ड",
       "verseCount": 26,
       "file": "ch-225-aranya-kand-sarga-29.json",
@@ -2034,6 +2259,7 @@
     {
       "id": "aranya-kand-sarga-30",
       "name": "अरण्यकाण्ड, सर्ग 30",
+      "openingLine": "भित्त्वा तु तां गदां बाणै राघवो धर्मवत्सलः",
       "section": "अरण्यकाण्ड",
       "verseCount": 34,
       "file": "ch-226-aranya-kand-sarga-30.json",
@@ -2043,6 +2269,7 @@
     {
       "id": "aranya-kand-sarga-31",
       "name": "अरण्यकाण्ड, सर्ग 31",
+      "openingLine": "त्वरमाणस्ततो गत्वा जनस्थानादकम्पनः",
       "section": "अरण्यकाण्ड",
       "verseCount": 45,
       "file": "ch-227-aranya-kand-sarga-31.json",
@@ -2052,6 +2279,7 @@
     {
       "id": "aranya-kand-sarga-32",
       "name": "अरण्यकाण्ड, सर्ग 32",
+      "openingLine": "ङ्के ततः शार्पणखा दृष्ट्या सहस्राणि चातुर्दशा",
       "section": "अरण्यकाण्ड",
       "verseCount": 20,
       "file": "ch-228-aranya-kand-sarga-32.json",
@@ -2061,6 +2289,7 @@
     {
       "id": "aranya-kand-sarga-33",
       "name": "अरण्यकाण्ड, सर्ग 33",
+      "openingLine": "ततः शूर्पणखा दीना रावणं लोकरावणम्",
       "section": "अरण्यकाण्ड",
       "verseCount": 22,
       "file": "ch-229-aranya-kand-sarga-33.json",
@@ -2070,6 +2299,7 @@
     {
       "id": "aranya-kand-sarga-34",
       "name": "अरण्यकाण्ड, सर्ग 34",
+      "openingLine": "ततः शूर्पणखां दृष्ट्वा ब्रुवन्तीं परुषं वचः",
       "section": "अरण्यकाण्ड",
       "verseCount": 23,
       "file": "ch-230-aranya-kand-sarga-34.json",
@@ -2079,6 +2309,7 @@
     {
       "id": "aranya-kand-sarga-35",
       "name": "अरण्यकाण्ड, सर्ग 35",
+      "openingLine": "ततः शूर्पणखावाक्यं तच्छ्रुत्वा रोमहर्षणम्",
       "section": "अरण्यकाण्ड",
       "verseCount": 27,
       "file": "ch-231-aranya-kand-sarga-35.json",
@@ -2088,6 +2319,7 @@
     {
       "id": "aranya-kand-sarga-36",
       "name": "अरण्यकाण्ड, सर्ग 36",
+      "openingLine": "जानीषे त्वं जनस्थानं भ्राता यत्र खरो मम",
       "section": "अरण्यकाण्ड",
       "verseCount": 18,
       "file": "ch-232-aranya-kand-sarga-36.json",
@@ -2097,6 +2329,7 @@
     {
       "id": "aranya-kand-sarga-37",
       "name": "अरण्यकाण्ड, सर्ग 37",
+      "openingLine": "तच्छ्रत्वा राक्षसेन्द्रस्य वाक्यं वाक्यविशारदः",
       "section": "अरण्यकाण्ड",
       "verseCount": 23,
       "file": "ch-233-aranya-kand-sarga-37.json",
@@ -2106,6 +2339,7 @@
     {
       "id": "aranya-kand-sarga-38",
       "name": "अरण्यकाण्ड, सर्ग 38",
+      "openingLine": "कदाचिदप्यहं वीर्यात् पर्यटन् पृथिवीमिमाम्",
       "section": "अरण्यकाण्ड",
       "verseCount": 27,
       "file": "ch-234-aranya-kand-sarga-38.json",
@@ -2115,6 +2349,7 @@
     {
       "id": "aranya-kand-sarga-39",
       "name": "अरण्यकाण्ड, सर्ग 39",
+      "openingLine": "एवमस्मि तदा मुक्तः कथंचित् तेन संयुगे",
       "section": "अरण्यकाण्ड",
       "verseCount": 24,
       "file": "ch-235-aranya-kand-sarga-39.json",
@@ -2124,6 +2359,7 @@
     {
       "id": "aranya-kand-sarga-40",
       "name": "अरण्यकाण्ड, सर्ग 40",
+      "openingLine": "मारीचस्य तु तद् वाक्यं क्षमं युक्तं च रावणः",
       "section": "अरण्यकाण्ड",
       "verseCount": 24,
       "file": "ch-236-aranya-kand-sarga-40.json",
@@ -2133,6 +2369,7 @@
     {
       "id": "aranya-kand-sarga-41",
       "name": "अरण्यकाण्ड, सर्ग 41",
+      "openingLine": "केनायमुपदिष्टस्ते विनाशः पापकर्मणा",
       "section": "अरण्यकाण्ड",
       "verseCount": 20,
       "file": "ch-237-aranya-kand-sarga-41.json",
@@ -2142,6 +2379,7 @@
     {
       "id": "aranya-kand-sarga-42",
       "name": "अरण्यकाण्ड, सर्ग 42",
+      "openingLine": "दृष्टश्चाहं पुनस्तेन शरचापासिधारिणा",
       "section": "अरण्यकाण्ड",
       "verseCount": 27,
       "file": "ch-238-aranya-kand-sarga-42.json",
@@ -2151,6 +2389,7 @@
     {
       "id": "aranya-kand-sarga-43",
       "name": "अरण्यकाण्ड, सर्ग 43",
+      "openingLine": "सा तं सम्प्रेक्ष्य सुश्रोणी कुसुमानि विचिन्वती",
       "section": "अरण्यकाण्ड",
       "verseCount": 44,
       "file": "ch-239-aranya-kand-sarga-43.json",
@@ -2160,6 +2399,7 @@
     {
       "id": "aranya-kand-sarga-44",
       "name": "अरण्यकाण्ड, सर्ग 44",
+      "openingLine": "तथा तु तं समादिश्य भ्रातरं रघुनन्दनः",
       "section": "अरण्यकाण्ड",
       "verseCount": 19,
       "file": "ch-240-aranya-kand-sarga-44.json",
@@ -2169,6 +2409,7 @@
     {
       "id": "aranya-kand-sarga-45",
       "name": "अरण्यकाण्ड, सर्ग 45",
+      "openingLine": "नहि मे जीवितं स्थाने हृदयं वावतिष्ठते",
       "section": "अरण्यकाण्ड",
       "verseCount": 26,
       "file": "ch-241-aranya-kand-sarga-45.json",
@@ -2178,6 +2419,7 @@
     {
       "id": "aranya-kand-sarga-46",
       "name": "अरण्यकाण्ड, सर्ग 46",
+      "openingLine": "तया परुषमुक्तस्तु कुपितो राघवानुजः",
       "section": "अरण्यकाण्ड",
       "verseCount": 27,
       "file": "ch-242-aranya-kand-sarga-46.json",
@@ -2187,6 +2429,7 @@
     {
       "id": "aranya-kand-sarga-47",
       "name": "अरण्यकाण्ड, सर्ग 47",
+      "openingLine": "रावणेन तु वैदेही तदा पृष्टा जिहीर्षुणा",
       "section": "अरण्यकाण्ड",
       "verseCount": 34,
       "file": "ch-243-aranya-kand-sarga-47.json",
@@ -2196,6 +2439,7 @@
     {
       "id": "aranya-kand-sarga-48",
       "name": "अरण्यकाण्ड, सर्ग 48",
+      "openingLine": "एवं ब्रुवत्यां सीतायां संरब्धः परुषं वचः",
       "section": "अरण्यकाण्ड",
       "verseCount": 23,
       "file": "ch-244-aranya-kand-sarga-48.json",
@@ -2205,6 +2449,7 @@
     {
       "id": "aranya-kand-sarga-49",
       "name": "अरण्यकाण्ड, सर्ग 49",
+      "openingLine": "सीताया वचनं श्रुत्वा दशग्रीवः प्रतापवान्",
       "section": "अरण्यकाण्ड",
       "verseCount": 38,
       "file": "ch-245-aranya-kand-sarga-49.json",
@@ -2214,6 +2459,7 @@
     {
       "id": "aranya-kand-sarga-50",
       "name": "अरण्यकाण्ड, सर्ग 50",
+      "openingLine": "तं शब्दमवसुप्तस्तु जटायुरथ शुश्रुवे",
       "section": "अरण्यकाण्ड",
       "verseCount": 25,
       "file": "ch-246-aranya-kand-sarga-50.json",
@@ -2223,6 +2469,7 @@
     {
       "id": "aranya-kand-sarga-51",
       "name": "अरण्यकाण्ड, सर्ग 51",
+      "openingLine": "इत्युक्तः क्रोधताम्राक्षस्तप्तकाञ्चनकुण्डलः",
       "section": "अरण्यकाण्ड",
       "verseCount": 44,
       "file": "ch-247-aranya-kand-sarga-51.json",
@@ -2232,6 +2479,7 @@
     {
       "id": "aranya-kand-sarga-52",
       "name": "अरण्यकाण्ड, सर्ग 52",
+      "openingLine": "सा तु ताराधिपमुखी रावणेन निरीक्ष्य तम्",
       "section": "अरण्यकाण्ड",
       "verseCount": 38,
       "file": "ch-248-aranya-kand-sarga-52.json",
@@ -2241,6 +2489,7 @@
     {
       "id": "aranya-kand-sarga-53",
       "name": "अरण्यकाण्ड, सर्ग 53",
+      "openingLine": "खमुत्पतन्तं तं दृष्ट्वा मैथिली जनकात्मजा",
       "section": "अरण्यकाण्ड",
       "verseCount": 20,
       "file": "ch-249-aranya-kand-sarga-53.json",
@@ -2250,6 +2499,7 @@
     {
       "id": "aranya-kand-sarga-54",
       "name": "अरण्यकाण्ड, सर्ग 54",
+      "openingLine": "ह्रियमाणा तु वैदेही कंचिन्नाथमपश्यती",
       "section": "अरण्यकाण्ड",
       "verseCount": 25,
       "file": "ch-250-aranya-kand-sarga-54.json",
@@ -2259,6 +2509,7 @@
     {
       "id": "aranya-kand-sarga-55",
       "name": "अरण्यकाण्ड, सर्ग 55",
+      "openingLine": "संदिश्य राक्षसान् घोरान् रावणोऽष्टौ महाबलान्",
       "section": "अरण्यकाण्ड",
       "verseCount": 29,
       "file": "ch-251-aranya-kand-sarga-55.json",
@@ -2268,6 +2519,7 @@
     {
       "id": "aranya-kand-sarga-56",
       "name": "अरण्यकाण्ड, सर्ग 56",
+      "openingLine": "सा तथोक्ता तु वैदेही निर्भया शोककर्शिता",
       "section": "अरण्यकाण्ड",
       "verseCount": 31,
       "file": "ch-252-aranya-kand-sarga-56.json",
@@ -2277,6 +2529,7 @@
     {
       "id": "aranya-kand-sarga-57",
       "name": "अरण्यकाण्ड, सर्ग 57",
+      "openingLine": "राक्षसं मृगरूपेण चरन्तं कामरूपिणम्",
       "section": "अरण्यकाण्ड",
       "verseCount": 18,
       "file": "ch-253-aranya-kand-sarga-57.json",
@@ -2286,6 +2539,7 @@
     {
       "id": "aranya-kand-sarga-58",
       "name": "अरण्यकाण्ड, सर्ग 58",
+      "openingLine": "स दृष्ट्वा लक्ष्मणं दीनं शून्यं दशरथात्मजः",
       "section": "अरण्यकाण्ड",
       "verseCount": 17,
       "file": "ch-254-aranya-kand-sarga-58.json",
@@ -2295,6 +2549,7 @@
     {
       "id": "aranya-kand-sarga-59",
       "name": "अरण्यकाण्ड, सर्ग 59",
+      "openingLine": "अथाश्रमादुपावृत्तमन्तरा रघुनन्दनः",
       "section": "अरण्यकाण्ड",
       "verseCount": 27,
       "file": "ch-255-aranya-kand-sarga-59.json",
@@ -2304,6 +2559,7 @@
     {
       "id": "aranya-kand-sarga-60",
       "name": "अरण्यकाण्ड, सर्ग 60",
+      "openingLine": "त्वरमाणो जगामाथ सीतादर्शनलालसः",
       "section": "अरण्यकाण्ड",
       "verseCount": 32,
       "file": "ch-256-aranya-kand-sarga-60.json",
@@ -2313,6 +2569,7 @@
     {
       "id": "aranya-kand-sarga-61",
       "name": "अरण्यकाण्ड, सर्ग 61",
+      "openingLine": "दृष्ट्वाऽऽश्रमपदं शून्यं रामो दशरथात्मजः",
       "section": "अरण्यकाण्ड",
       "verseCount": 24,
       "file": "ch-257-aranya-kand-sarga-61.json",
@@ -2322,6 +2579,7 @@
     {
       "id": "aranya-kand-sarga-62",
       "name": "अरण्यकाण्ड, सर्ग 62",
+      "openingLine": "सीतामपश्यन् धर्मात्मा शोकोपहतचेतनः",
       "section": "अरण्यकाण्ड",
       "verseCount": 14,
       "file": "ch-258-aranya-kand-sarga-62.json",
@@ -2331,6 +2589,7 @@
     {
       "id": "aranya-kand-sarga-63",
       "name": "अरण्यकाण्ड, सर्ग 63",
+      "openingLine": "स राजपुत्रः प्रियया विहीनः शोकेन मोहेन च पीड्यमानः",
       "section": "अरण्यकाण्ड",
       "verseCount": 21,
       "file": "ch-259-aranya-kand-sarga-63.json",
@@ -2340,6 +2599,7 @@
     {
       "id": "aranya-kand-sarga-64",
       "name": "अरण्यकाण्ड, सर्ग 64",
+      "openingLine": "एवमुक्तस्तु रामेण लक्ष्मणः पुनरेव हि",
       "section": "अरण्यकाण्ड",
       "verseCount": 48,
       "file": "ch-260-aranya-kand-sarga-64.json",
@@ -2349,6 +2609,7 @@
     {
       "id": "aranya-kand-sarga-65",
       "name": "अरण्यकाण्ड, सर्ग 65",
+      "openingLine": "तं तथा शोकसंतप्तं विलपन्तमनाथवत्",
       "section": "अरण्यकाण्ड",
       "verseCount": 21,
       "file": "ch-261-aranya-kand-sarga-65.json",
@@ -2358,6 +2619,7 @@
     {
       "id": "aranya-kand-sarga-67",
       "name": "अरण्यकाण्ड, सर्ग 67",
+      "openingLine": "पूर्वजोऽप्युक्तमात्रस्तु लक्ष्मणेन सुभाषितम्",
       "section": "अरण्यकाण्ड",
       "verseCount": 27,
       "file": "ch-262-aranya-kand-sarga-67.json",
@@ -2367,6 +2629,7 @@
     {
       "id": "aranya-kand-sarga-68",
       "name": "अरण्यकाण्ड, सर्ग 68",
+      "openingLine": "रामः प्रेक्ष्य तु तं गृधं भुवि रौद्रेण पातितम्",
       "section": "अरण्यकाण्ड",
       "verseCount": 35,
       "file": "ch-263-aranya-kand-sarga-68.json",
@@ -2376,6 +2639,7 @@
     {
       "id": "aranya-kand-sarga-69",
       "name": "अरण्यकाण्ड, सर्ग 69",
+      "openingLine": "तां दिशं दक्षिणां गत्वा शरचापासिधारिणौ",
       "section": "अरण्यकाण्ड",
       "verseCount": 39,
       "file": "ch-264-aranya-kand-sarga-69.json",
@@ -2385,6 +2649,7 @@
     {
       "id": "aranya-kand-sarga-70",
       "name": "अरण्यकाण्ड, सर्ग 70",
+      "openingLine": "तौ तु तत्र स्थितौ दृष्ट्वा भ्रातरौ रामलक्ष्मणौ",
       "section": "अरण्यकाण्ड",
       "verseCount": 17,
       "file": "ch-265-aranya-kand-sarga-70.json",
@@ -2394,6 +2659,7 @@
     {
       "id": "aranya-kand-sarga-71",
       "name": "अरण्यकाण्ड, सर्ग 71",
+      "openingLine": "पुरा राम महाबाहो महाबलपराक्रमम्",
       "section": "अरण्यकाण्ड",
       "verseCount": 23,
       "file": "ch-266-aranya-kand-sarga-71.json",
@@ -2403,6 +2669,7 @@
     {
       "id": "aranya-kand-sarga-72",
       "name": "अरण्यकाण्ड, सर्ग 72",
+      "openingLine": "एवमुक्तौ तु तौ वीरौ कबन्धेन नरेश्वरौ",
       "section": "अरण्यकाण्ड",
       "verseCount": 20,
       "file": "ch-267-aranya-kand-sarga-72.json",
@@ -2412,6 +2679,7 @@
     {
       "id": "aranya-kand-sarga-73",
       "name": "अरण्यकाण्ड, सर्ग 73",
+      "openingLine": "दर्शयित्वा तु रामाय सीतायाः परिमार्गणे",
       "section": "अरण्यकाण्ड",
       "verseCount": 25,
       "file": "ch-268-aranya-kand-sarga-73.json",
@@ -2421,6 +2689,7 @@
     {
       "id": "aranya-kand-sarga-74",
       "name": "अरण्यकाण्ड, सर्ग 74",
+      "openingLine": "तौ कबन्धेन तं मागं पम्पाया दर्शितं वने",
       "section": "अरण्यकाण्ड",
       "verseCount": 32,
       "file": "ch-269-aranya-kand-sarga-74.json",
@@ -2430,6 +2699,7 @@
     {
       "id": "aranya-kand-sarga-75",
       "name": "अरण्यकाण्ड, सर्ग 75",
+      "openingLine": "दिवं तु तस्यां यातायां शबर्यां स्वेन तेजसा",
       "section": "अरण्यकाण्ड",
       "verseCount": 19,
       "file": "ch-270-aranya-kand-sarga-75.json",
@@ -2439,6 +2709,7 @@
     {
       "id": "aranya-kand-sarga-99",
       "name": "अरण्यकाण्ड, सर्ग 99",
+      "openingLine": "प्रवेशितायां सीतायां लङ्कां प्रति पितामहः",
       "section": "अरण्यकाण्ड",
       "verseCount": 22,
       "file": "ch-271-aranya-kand-sarga-99.json",
@@ -2448,6 +2719,7 @@
     {
       "id": "sundar-kand-sarga-1",
       "name": "सुन्दरकाण्ड, सर्ग 1",
+      "openingLine": "सुन्दरकाण्डम्",
       "section": "सुन्दरकाण्ड",
       "verseCount": 192,
       "file": "ch-272-sundar-kand-sarga-1.json",
@@ -2457,6 +2729,7 @@
     {
       "id": "sundar-kand-sarga-2",
       "name": "सुन्दरकाण्ड, सर्ग 2",
+      "openingLine": "स सागरमनाधृष्यमतिक्रम्य महाबलः",
       "section": "सुन्दरकाण्ड",
       "verseCount": 50,
       "file": "ch-273-sundar-kand-sarga-2.json",
@@ -2466,6 +2739,7 @@
     {
       "id": "sundar-kand-sarga-3",
       "name": "सुन्दरकाण्ड, सर्ग 3",
+      "openingLine": "स लम्बशिखरे लम्बे लम्बतोयदसंनिभे",
       "section": "सुन्दरकाण्ड",
       "verseCount": 43,
       "file": "ch-274-sundar-kand-sarga-3.json",
@@ -2475,6 +2749,7 @@
     {
       "id": "sundar-kand-sarga-4",
       "name": "सुन्दरकाण्ड, सर्ग 4",
+      "openingLine": "स निर्जित्य पुरीं लंकां श्रेष्ठां तां कामरूपिणीम्",
       "section": "सुन्दरकाण्ड",
       "verseCount": 23,
       "file": "ch-275-sundar-kand-sarga-4.json",
@@ -2484,6 +2759,7 @@
     {
       "id": "sundar-kand-sarga-5",
       "name": "सुन्दरकाण्ड, सर्ग 5",
+      "openingLine": "ततः स मध्यंगतमंशुमन्तं ज्योत्स्नावितानं मुहुरुद्रमन्तम्",
       "section": "सुन्दरकाण्ड",
       "verseCount": 24,
       "file": "ch-276-sundar-kand-sarga-5.json",
@@ -2493,6 +2769,7 @@
     {
       "id": "sundar-kand-sarga-6",
       "name": "सुन्दरकाण्ड, सर्ग 6",
+      "openingLine": "स निकामं विमानेषु विचरन् कामरूपधृक्",
       "section": "सुन्दरकाण्ड",
       "verseCount": 35,
       "file": "ch-277-sundar-kand-sarga-6.json",
@@ -2502,6 +2779,7 @@
     {
       "id": "sundar-kand-sarga-7",
       "name": "सुन्दरकाण्ड, सर्ग 7",
+      "openingLine": "स वेश्मजालं बलवान् ददर्श व्यासक्तवैदूर्यसुवर्णजालम्",
       "section": "सुन्दरकाण्ड",
       "verseCount": 17,
       "file": "ch-278-sundar-kand-sarga-7.json",
@@ -2511,6 +2789,7 @@
     {
       "id": "sundar-kand-sarga-8",
       "name": "सुन्दरकाण्ड, सर्ग 8",
+      "openingLine": "स तस्य मध्ये भवनस्य संस्थितो महद्विमानं मणिरत्नचित्रितम्",
       "section": "सुन्दरकाण्ड",
       "verseCount": 7,
       "file": "ch-279-sundar-kand-sarga-8.json",
@@ -2520,6 +2799,7 @@
     {
       "id": "sundar-kand-sarga-9",
       "name": "सुन्दरकाण्ड, सर्ग 9",
+      "openingLine": "तस्यालयवरिष्ठस्य मध्ये विमलमायतम्",
       "section": "सुन्दरकाण्ड",
       "verseCount": 65,
       "file": "ch-280-sundar-kand-sarga-9.json",
@@ -2529,6 +2809,7 @@
     {
       "id": "sundar-kand-sarga-10",
       "name": "सुन्दरकाण्ड, सर्ग 10",
+      "openingLine": "तत्र दिव्योपमं मुख्यं स्फाटिकं रत्नभूषितम्",
       "section": "सुन्दरकाण्ड",
       "verseCount": 48,
       "file": "ch-281-sundar-kand-sarga-10.json",
@@ -2538,6 +2819,7 @@
     {
       "id": "sundar-kand-sarga-11",
       "name": "सुन्दरकाण्ड, सर्ग 11",
+      "openingLine": "अवधूय च तां बुद्धिं बभूवावस्थितस्तदा",
       "section": "सुन्दरकाण्ड",
       "verseCount": 41,
       "file": "ch-282-sundar-kand-sarga-11.json",
@@ -2547,6 +2829,7 @@
     {
       "id": "sundar-kand-sarga-12",
       "name": "सुन्दरकाण्ड, सर्ग 12",
+      "openingLine": "स तस्य मध्ये भवनस्य संस्थितो लतागृहांश्चित्रगृहान् निशागृहान्",
       "section": "सुन्दरकाण्ड",
       "verseCount": 22,
       "file": "ch-283-sundar-kand-sarga-12.json",
@@ -2556,6 +2839,7 @@
     {
       "id": "sundar-kand-sarga-13",
       "name": "सुन्दरकाण्ड, सर्ग 13",
+      "openingLine": "विमानात् तु स संक्रम्य प्राकारं हरियूथपः",
       "section": "सुन्दरकाण्ड",
       "verseCount": 63,
       "file": "ch-284-sundar-kand-sarga-13.json",
@@ -2565,6 +2849,7 @@
     {
       "id": "sundar-kand-sarga-14",
       "name": "सुन्दरकाण्ड, सर्ग 14",
+      "openingLine": "स मुहूर्तमिव ध्यात्वा मनसा चाधिगम्य ताम्",
       "section": "सुन्दरकाण्ड",
       "verseCount": 41,
       "file": "ch-285-sundar-kand-sarga-14.json",
@@ -2574,6 +2859,7 @@
     {
       "id": "sundar-kand-sarga-15",
       "name": "सुन्दरकाण्ड, सर्ग 15",
+      "openingLine": "स वीक्षमाणस्तत्रस्थो मार्गमाणश्च मैथिलीम्",
       "section": "सुन्दरकाण्ड",
       "verseCount": 41,
       "file": "ch-286-sundar-kand-sarga-15.json",
@@ -2583,6 +2869,7 @@
     {
       "id": "sundar-kand-sarga-16",
       "name": "सुन्दरकाण्ड, सर्ग 16",
+      "openingLine": "प्रशस्य तु प्रशस्तव्यां सीतां तां हरिपुंगवः",
       "section": "सुन्दरकाण्ड",
       "verseCount": 30,
       "file": "ch-287-sundar-kand-sarga-16.json",
@@ -2592,6 +2879,7 @@
     {
       "id": "sundar-kand-sarga-17",
       "name": "सुन्दरकाण्ड, सर्ग 17",
+      "openingLine": "ततः कुमुदखण्डाभो निर्मलं निर्मलोदयः",
       "section": "सुन्दरकाण्ड",
       "verseCount": 26,
       "file": "ch-288-sundar-kand-sarga-17.json",
@@ -2601,6 +2889,7 @@
     {
       "id": "sundar-kand-sarga-18",
       "name": "सुन्दरकाण्ड, सर्ग 18",
+      "openingLine": "तथा विप्रेक्षमाणस्य वनं पुष्पितपादपम्",
       "section": "सुन्दरकाण्ड",
       "verseCount": 27,
       "file": "ch-289-sundar-kand-sarga-18.json",
@@ -2610,6 +2899,7 @@
     {
       "id": "sundar-kand-sarga-19",
       "name": "सुन्दरकाण्ड, सर्ग 19",
+      "openingLine": "तस्मिन्नेव ततः काले राजपुत्री त्वनिन्दिता",
       "section": "सुन्दरकाण्ड",
       "verseCount": 17,
       "file": "ch-290-sundar-kand-sarga-19.json",
@@ -2619,6 +2909,7 @@
     {
       "id": "sundar-kand-sarga-20",
       "name": "सुन्दरकाण्ड, सर्ग 20",
+      "openingLine": "स तां परिवृतां दीनां निरानन्दां तपस्विनीम्",
       "section": "सुन्दरकाण्ड",
       "verseCount": 35,
       "file": "ch-291-sundar-kand-sarga-20.json",
@@ -2628,6 +2919,7 @@
     {
       "id": "sundar-kand-sarga-21",
       "name": "सुन्दरकाण्ड, सर्ग 21",
+      "openingLine": "तस्य तद् वचनं श्रुत्वा सीता रौद्रस्य रक्षसः",
       "section": "सुन्दरकाण्ड",
       "verseCount": 32,
       "file": "ch-292-sundar-kand-sarga-21.json",
@@ -2637,6 +2929,7 @@
     {
       "id": "sundar-kand-sarga-22",
       "name": "सुन्दरकाण्ड, सर्ग 22",
+      "openingLine": "सीताया वचनं श्रुत्वा परुषं राक्षसेश्वरः",
       "section": "सुन्दरकाण्ड",
       "verseCount": 39,
       "file": "ch-293-sundar-kand-sarga-22.json",
@@ -2646,6 +2939,7 @@
     {
       "id": "sundar-kand-sarga-23",
       "name": "सुन्दरकाण्ड, सर्ग 23",
+      "openingLine": "इत्युक्त्वा मैथिली राजा रावणः शत्रुरावणः",
       "section": "सुन्दरकाण्ड",
       "verseCount": 15,
       "file": "ch-294-sundar-kand-sarga-23.json",
@@ -2655,6 +2949,7 @@
     {
       "id": "sundar-kand-sarga-24",
       "name": "सुन्दरकाण्ड, सर्ग 24",
+      "openingLine": "ततः सीतां समस्तास्ता राक्षस्यो विकृताननाः",
       "section": "सुन्दरकाण्ड",
       "verseCount": 39,
       "file": "ch-295-sundar-kand-sarga-24.json",
@@ -2664,6 +2959,7 @@
     {
       "id": "sundar-kand-sarga-25",
       "name": "सुन्दरकाण्ड, सर्ग 25",
+      "openingLine": "अथ तासां वदन्तीनां परुषं दारुणं बहु",
       "section": "सुन्दरकाण्ड",
       "verseCount": 19,
       "file": "ch-296-sundar-kand-sarga-25.json",
@@ -2673,6 +2969,7 @@
     {
       "id": "sundar-kand-sarga-26",
       "name": "सुन्दरकाण्ड, सर्ग 26",
+      "openingLine": "इत्युक्ताः सीतया घोरं राक्षस्यः क्रोधमूर्च्छिताः",
       "section": "सुन्दरकाण्ड",
       "verseCount": 54,
       "file": "ch-297-sundar-kand-sarga-26.json",
@@ -2682,6 +2979,7 @@
     {
       "id": "sundar-kand-sarga-28",
       "name": "सुन्दरकाण्ड, सर्ग 28",
+      "openingLine": "सा राक्षसेन्द्रस्य वचो निशम्य तद् रावणस्याप्रियमप्रियार्ता",
       "section": "सुन्दरकाण्ड",
       "verseCount": 19,
       "file": "ch-298-sundar-kand-sarga-28.json",
@@ -2691,6 +2989,7 @@
     {
       "id": "sundar-kand-sarga-29",
       "name": "सुन्दरकाण्ड, सर्ग 29",
+      "openingLine": "तथागतां तां व्यथितामनिन्दितां व्यतीतहर्षां परिदीनमानसाम्",
       "section": "सुन्दरकाण्ड",
       "verseCount": 9,
       "file": "ch-299-sundar-kand-sarga-29.json",
@@ -2700,6 +2999,7 @@
     {
       "id": "sundar-kand-sarga-30",
       "name": "सुन्दरकाण्ड, सर्ग 30",
+      "openingLine": "हनुमानपि विक्रान्तः सर्वं शुश्राव तत्त्वतः",
       "section": "सुन्दरकाण्ड",
       "verseCount": 40,
       "file": "ch-300-sundar-kand-sarga-30.json",
@@ -2709,6 +3009,7 @@
     {
       "id": "sundar-kand-sarga-31",
       "name": "सुन्दरकाण्ड, सर्ग 31",
+      "openingLine": "एवं बहुविधां चिन्तां चिन्तयित्वा महामतिः",
       "section": "सुन्दरकाण्ड",
       "verseCount": 17,
       "file": "ch-301-sundar-kand-sarga-31.json",
@@ -2718,6 +3019,7 @@
     {
       "id": "sundar-kand-sarga-32",
       "name": "सुन्दरकाण्ड, सर्ग 32",
+      "openingLine": "ततः शाखान्तरे लीनं दृष्ट्वा चलितमानसा",
       "section": "सुन्दरकाण्ड",
       "verseCount": 13,
       "file": "ch-302-sundar-kand-sarga-32.json",
@@ -2727,6 +3029,7 @@
     {
       "id": "sundar-kand-sarga-33",
       "name": "सुन्दरकाण्ड, सर्ग 33",
+      "openingLine": "सोऽवतीर्य द्रुमात् तस्माद् विद्रुमप्रतिमाननः",
       "section": "सुन्दरकाण्ड",
       "verseCount": 26,
       "file": "ch-303-sundar-kand-sarga-33.json",
@@ -2736,6 +3039,7 @@
     {
       "id": "sundar-kand-sarga-34",
       "name": "सुन्दरकाण्ड, सर्ग 34",
+      "openingLine": "अहं रामस्य संदेशाद् देवि दूतस्तवागतः",
       "section": "सुन्दरकाण्ड",
       "verseCount": 37,
       "file": "ch-304-sundar-kand-sarga-34.json",
@@ -2745,6 +3049,7 @@
     {
       "id": "sundar-kand-sarga-35",
       "name": "सुन्दरकाण्ड, सर्ग 35",
+      "openingLine": "तां तु रामकथां श्रुत्वा वैदेही वानरर्षभात्",
       "section": "सुन्दरकाण्ड",
       "verseCount": 69,
       "file": "ch-305-sundar-kand-sarga-35.json",
@@ -2754,6 +3059,7 @@
     {
       "id": "sundar-kand-sarga-36",
       "name": "सुन्दरकाण्ड, सर्ग 36",
+      "openingLine": "भूय एव महातेजा हनूमान् पवनात्मजः",
       "section": "सुन्दरकाण्ड",
       "verseCount": 46,
       "file": "ch-306-sundar-kand-sarga-36.json",
@@ -2763,6 +3069,7 @@
     {
       "id": "sundar-kand-sarga-37",
       "name": "सुन्दरकाण्ड, सर्ग 37",
+      "openingLine": "सा सीता वचनं श्रुत्वा पूर्णचन्द्रनिभानना",
       "section": "सुन्दरकाण्ड",
       "verseCount": 65,
       "file": "ch-307-sundar-kand-sarga-37.json",
@@ -2772,6 +3079,7 @@
     {
       "id": "sundar-kand-sarga-38",
       "name": "सुन्दरकाण्ड, सर्ग 38",
+      "openingLine": "ततः स कपिशार्दूलस्तेन वाक्येन तोषितः",
       "section": "सुन्दरकाण्ड",
       "verseCount": 58,
       "file": "ch-308-sundar-kand-sarga-38.json",
@@ -2781,6 +3089,7 @@
     {
       "id": "sundar-kand-sarga-39",
       "name": "सुन्दरकाण्ड, सर्ग 39",
+      "openingLine": "मणिं दत्त्वा ततः सीता हनूमन्तमथाब्रवीत्",
       "section": "सुन्दरकाण्ड",
       "verseCount": 52,
       "file": "ch-309-sundar-kand-sarga-39.json",
@@ -2790,6 +3099,7 @@
     {
       "id": "sundar-kand-sarga-40",
       "name": "सुन्दरकाण्ड, सर्ग 40",
+      "openingLine": "श्रुत्वा तु वचनं तस्य वायुसूनोर्महात्मनः",
       "section": "सुन्दरकाण्ड",
       "verseCount": 25,
       "file": "ch-310-sundar-kand-sarga-40.json",
@@ -2799,6 +3109,7 @@
     {
       "id": "sundar-kand-sarga-41",
       "name": "सुन्दरकाण्ड, सर्ग 41",
+      "openingLine": "स च वाग्भिः प्रशस्ताभिर्गमिष्यन् पूजितस्तया",
       "section": "सुन्दरकाण्ड",
       "verseCount": 21,
       "file": "ch-311-sundar-kand-sarga-41.json",
@@ -2808,6 +3119,7 @@
     {
       "id": "sundar-kand-sarga-42",
       "name": "सुन्दरकाण्ड, सर्ग 42",
+      "openingLine": "ततः पक्षिनिनादेन वृक्षभङ्गस्वनेन च",
       "section": "सुन्दरकाण्ड",
       "verseCount": 40,
       "file": "ch-312-sundar-kand-sarga-42.json",
@@ -2817,6 +3129,7 @@
     {
       "id": "sundar-kand-sarga-43",
       "name": "सुन्दरकाण्ड, सर्ग 43",
+      "openingLine": "ततः स किंकरान् हत्वा हनूमान् ध्यानमास्थितः",
       "section": "सुन्दरकाण्ड",
       "verseCount": 17,
       "file": "ch-313-sundar-kand-sarga-43.json",
@@ -2826,6 +3139,7 @@
     {
       "id": "sundar-kand-sarga-44",
       "name": "सुन्दरकाण्ड, सर्ग 44",
+      "openingLine": "संदिष्टो राक्षसेन्द्रेण प्रहस्तस्य सुतो बली",
       "section": "सुन्दरकाण्ड",
       "verseCount": 19,
       "file": "ch-314-sundar-kand-sarga-44.json",
@@ -2835,6 +3149,7 @@
     {
       "id": "sundar-kand-sarga-45",
       "name": "सुन्दरकाण्ड, सर्ग 45",
+      "openingLine": "ततस्ते राक्षसेन्द्रेण चोदिता मन्त्रिणः सुताः",
       "section": "सुन्दरकाण्ड",
       "verseCount": 16,
       "file": "ch-315-sundar-kand-sarga-45.json",
@@ -2844,6 +3159,7 @@
     {
       "id": "sundar-kand-sarga-46",
       "name": "सुन्दरकाण्ड, सर्ग 46",
+      "openingLine": "हतान् मन्त्रिसुतान् बुद्ध्वा वानरेण महात्मना",
       "section": "सुन्दरकाण्ड",
       "verseCount": 37,
       "file": "ch-316-sundar-kand-sarga-46.json",
@@ -2853,6 +3169,7 @@
     {
       "id": "sundar-kand-sarga-47",
       "name": "सुन्दरकाण्ड, सर्ग 47",
+      "openingLine": "सेनापतीन् पञ्च स तु प्रमापितान् हनूमता सानुचरान् सवाहनान्",
       "section": "सुन्दरकाण्ड",
       "verseCount": 36,
       "file": "ch-317-sundar-kand-sarga-47.json",
@@ -2862,6 +3179,7 @@
     {
       "id": "sundar-kand-sarga-48",
       "name": "सुन्दरकाण्ड, सर्ग 48",
+      "openingLine": "ततस्तु रक्षोऽधिपतिर्महात्मा हनूमताक्षे निहते कुमारे",
       "section": "सुन्दरकाण्ड",
       "verseCount": 58,
       "file": "ch-318-sundar-kand-sarga-48.json",
@@ -2871,6 +3189,7 @@
     {
       "id": "sundar-kand-sarga-49",
       "name": "सुन्दरकाण्ड, सर्ग 49",
+      "openingLine": "ततः स कर्मणा तस्य विस्मितो भीमविक्रमः",
       "section": "सुन्दरकाण्ड",
       "verseCount": 18,
       "file": "ch-319-sundar-kand-sarga-49.json",
@@ -2880,6 +3199,7 @@
     {
       "id": "sundar-kand-sarga-50",
       "name": "सुन्दरकाण्ड, सर्ग 50",
+      "openingLine": "तमुद्रीक्ष्य महाबाहुः पिङ्गाक्षं पुरतः स्थितम्",
       "section": "सुन्दरकाण्ड",
       "verseCount": 16,
       "file": "ch-320-sundar-kand-sarga-50.json",
@@ -2889,6 +3209,7 @@
     {
       "id": "sundar-kand-sarga-51",
       "name": "सुन्दरकाण्ड, सर्ग 51",
+      "openingLine": "तं समीक्ष्य महासत्त्वं सत्त्ववान् हरिसत्तमः",
       "section": "सुन्दरकाण्ड",
       "verseCount": 43,
       "file": "ch-321-sundar-kand-sarga-51.json",
@@ -2898,6 +3219,7 @@
     {
       "id": "sundar-kand-sarga-52",
       "name": "सुन्दरकाण्ड, सर्ग 52",
+      "openingLine": "स तस्य वचनं श्रुत्वा वानरस्य महात्मनः",
       "section": "सुन्दरकाण्ड",
       "verseCount": 26,
       "file": "ch-322-sundar-kand-sarga-52.json",
@@ -2907,6 +3229,7 @@
     {
       "id": "sundar-kand-sarga-53",
       "name": "सुन्दरकाण्ड, सर्ग 53",
+      "openingLine": "तस्य तद् वचनं श्रुत्वा दशग्रीवो महात्मनः",
       "section": "सुन्दरकाण्ड",
       "verseCount": 37,
       "file": "ch-323-sundar-kand-sarga-53.json",
@@ -2916,6 +3239,7 @@
     {
       "id": "sundar-kand-sarga-54",
       "name": "सुन्दरकाण्ड, सर्ग 54",
+      "openingLine": "वीक्षमाणस्ततो लङ्कां कपिः कृतमनोरथः",
       "section": "सुन्दरकाण्ड",
       "verseCount": 40,
       "file": "ch-324-sundar-kand-sarga-54.json",
@@ -2925,6 +3249,7 @@
     {
       "id": "sundar-kand-sarga-55",
       "name": "सुन्दरकाण्ड, सर्ग 55",
+      "openingLine": "संदीप्यमानां वित्रस्तां त्रस्तरक्षोगणां पुरीम्",
       "section": "सुन्दरकाण्ड",
       "verseCount": 32,
       "file": "ch-325-sundar-kand-sarga-55.json",
@@ -2934,6 +3259,7 @@
     {
       "id": "sundar-kand-sarga-56",
       "name": "सुन्दरकाण्ड, सर्ग 56",
+      "openingLine": "ततस्तु शिंशपामूले जानकी पर्यवस्थिताम्",
       "section": "सुन्दरकाण्ड",
       "verseCount": 46,
       "file": "ch-326-sundar-kand-sarga-56.json",
@@ -2943,6 +3269,7 @@
     {
       "id": "sundar-kand-sarga-57",
       "name": "सुन्दरकाण्ड, सर्ग 57",
+      "openingLine": "आप्लुत्य च महावेगः पक्षवानिव पर्वतः",
       "section": "सुन्दरकाण्ड",
       "verseCount": 43,
       "file": "ch-327-sundar-kand-sarga-57.json",
@@ -2952,6 +3279,7 @@
     {
       "id": "sundar-kand-sarga-58",
       "name": "सुन्दरकाण्ड, सर्ग 58",
+      "openingLine": "ततस्तस्य गिरेः शृङ्गे महेन्द्रस्य महाबलाः",
       "section": "सुन्दरकाण्ड",
       "verseCount": 137,
       "file": "ch-328-sundar-kand-sarga-58.json",
@@ -2961,6 +3289,7 @@
     {
       "id": "sundar-kand-sarga-59",
       "name": "सुन्दरकाण्ड, सर्ग 59",
+      "openingLine": "एतदाख्याय तत् सर्वं हनूमान् मारुतात्मजः",
       "section": "सुन्दरकाण्ड",
       "verseCount": 27,
       "file": "ch-329-sundar-kand-sarga-59.json",
@@ -2970,6 +3299,7 @@
     {
       "id": "sundar-kand-sarga-60",
       "name": "सुन्दरकाण्ड, सर्ग 60",
+      "openingLine": "तस्य तद् वचनं श्रुत्वा वालिसूनुरभाषत",
       "section": "सुन्दरकाण्ड",
       "verseCount": 15,
       "file": "ch-330-sundar-kand-sarga-60.json",
@@ -2979,6 +3309,7 @@
     {
       "id": "sundar-kand-sarga-61",
       "name": "सुन्दरकाण्ड, सर्ग 61",
+      "openingLine": "ततो जाम्बवतो वाक्यमगृह्णन्त वनौकसः",
       "section": "सुन्दरकाण्ड",
       "verseCount": 24,
       "file": "ch-331-sundar-kand-sarga-61.json",
@@ -2988,6 +3319,7 @@
     {
       "id": "sundar-kand-sarga-62",
       "name": "सुन्दरकाण्ड, सर्ग 62",
+      "openingLine": "तानुवाच हरिश्रेष्ठो हनूमान् वानरर्षभः",
       "section": "सुन्दरकाण्ड",
       "verseCount": 34,
       "file": "ch-332-sundar-kand-sarga-62.json",
@@ -2997,6 +3329,7 @@
     {
       "id": "sundar-kand-sarga-63",
       "name": "सुन्दरकाण्ड, सर्ग 63",
+      "openingLine": "ततो मूर्जा निपतितं वानरं वानरर्षभः",
       "section": "सुन्दरकाण्ड",
       "verseCount": 29,
       "file": "ch-333-sundar-kand-sarga-63.json",
@@ -3006,6 +3339,7 @@
     {
       "id": "sundar-kand-sarga-64",
       "name": "सुन्दरकाण्ड, सर्ग 64",
+      "openingLine": "सुग्रीवेणैवमुक्तस्तु हृष्टो दधिमुखः कपिः",
       "section": "सुन्दरकाण्ड",
       "verseCount": 39,
       "file": "ch-334-sundar-kand-sarga-64.json",
@@ -3015,6 +3349,7 @@
     {
       "id": "sundar-kand-sarga-65",
       "name": "सुन्दरकाण्ड, सर्ग 65",
+      "openingLine": "ततः प्रस्रवणं शैलं ते गत्वा चित्रकाननम्",
       "section": "सुन्दरकाण्ड",
       "verseCount": 21,
       "file": "ch-335-sundar-kand-sarga-65.json",
@@ -3024,6 +3359,7 @@
     {
       "id": "sundar-kand-sarga-66",
       "name": "सुन्दरकाण्ड, सर्ग 66",
+      "openingLine": "तं तु दृष्ट्वा मणिश्रेष्ठं राघवः शोककर्शितः",
       "section": "सुन्दरकाण्ड",
       "verseCount": 15,
       "file": "ch-336-sundar-kand-sarga-66.json",
@@ -3033,6 +3369,7 @@
     {
       "id": "sundar-kand-sarga-67",
       "name": "सुन्दरकाण्ड, सर्ग 67",
+      "openingLine": "एवमुक्तस्तु हनुमान् राघवेण महात्मना",
       "section": "सुन्दरकाण्ड",
       "verseCount": 35,
       "file": "ch-337-sundar-kand-sarga-67.json",
@@ -3042,6 +3379,7 @@
     {
       "id": "sundar-kand-sarga-68",
       "name": "सुन्दरकाण्ड, सर्ग 68",
+      "openingLine": "अथाहमुत्तरं देव्या पुनरुक्तः ससम्भ्रमम्",
       "section": "सुन्दरकाण्ड",
       "verseCount": 29,
       "file": "ch-338-sundar-kand-sarga-68.json",
@@ -3051,6 +3389,7 @@
     {
       "id": "yuddha-kand-sarga-1",
       "name": "युद्धकाण्ड, सर्ग 1",
+      "openingLine": "युद्धकाण्डम्",
       "section": "युद्धकाण्ड",
       "verseCount": 18,
       "file": "ch-339-yuddha-kand-sarga-1.json",
@@ -3060,6 +3399,7 @@
     {
       "id": "yuddha-kand-sarga-2",
       "name": "युद्धकाण्ड, सर्ग 2",
+      "openingLine": "करना तं तु शोकपरिघुनं रामं दशरथात्मजम्",
       "section": "युद्धकाण्ड",
       "verseCount": 24,
       "file": "ch-340-yuddha-kand-sarga-2.json",
@@ -3069,6 +3409,7 @@
     {
       "id": "yuddha-kand-sarga-3",
       "name": "युद्धकाण्ड, सर्ग 3",
+      "openingLine": "सुग्रीवस्य वचः श्रुत्वा हेतुमत् परमार्थवत्",
       "section": "युद्धकाण्ड",
       "verseCount": 28,
       "file": "ch-341-yuddha-kand-sarga-3.json",
@@ -3078,6 +3419,7 @@
     {
       "id": "yuddha-kand-sarga-4",
       "name": "युद्धकाण्ड, सर्ग 4",
+      "openingLine": "श्रुत्वा हनूमतो वाक्यं यथावदनुपूर्वशः",
       "section": "युद्धकाण्ड",
       "verseCount": 104,
       "file": "ch-342-yuddha-kand-sarga-4.json",
@@ -3087,6 +3429,7 @@
     {
       "id": "yuddha-kand-sarga-5",
       "name": "युद्धकाण्ड, सर्ग 5",
+      "openingLine": "सा तु नीलेन विधिवत्स्वारक्षा सुसमाहिता",
       "section": "युद्धकाण्ड",
       "verseCount": 23,
       "file": "ch-343-yuddha-kand-sarga-5.json",
@@ -3096,6 +3439,7 @@
     {
       "id": "yuddha-kand-sarga-6",
       "name": "युद्धकाण्ड, सर्ग 6",
+      "openingLine": "लङ्कायां तु कृतं कर्म घोरं दृष्ट्वा भयावहम्",
       "section": "युद्धकाण्ड",
       "verseCount": 17,
       "file": "ch-344-yuddha-kand-sarga-6.json",
@@ -3105,6 +3449,7 @@
     {
       "id": "yuddha-kand-sarga-7",
       "name": "युद्धकाण्ड, सर्ग 7",
+      "openingLine": "इत्युक्ता राक्षसेन्द्रेण राक्षसास्ते महाबलाः",
       "section": "युद्धकाण्ड",
       "verseCount": 19,
       "file": "ch-345-yuddha-kand-sarga-7.json",
@@ -3114,6 +3459,7 @@
     {
       "id": "yuddha-kand-sarga-8",
       "name": "युद्धकाण्ड, सर्ग 8",
+      "openingLine": "ततो नीलाम्बुदप्रख्यः प्रहस्तो नाम राक्षसः",
       "section": "युद्धकाण्ड",
       "verseCount": 21,
       "file": "ch-346-yuddha-kand-sarga-8.json",
@@ -3123,6 +3469,7 @@
     {
       "id": "yuddha-kand-sarga-9",
       "name": "युद्धकाण्ड, सर्ग 9",
+      "openingLine": "ततो निकुम्भो रभसः सूर्यशत्रुर्महाबलः",
       "section": "युद्धकाण्ड",
       "verseCount": 18,
       "file": "ch-347-yuddha-kand-sarga-9.json",
@@ -3132,6 +3479,7 @@
     {
       "id": "yuddha-kand-sarga-10",
       "name": "युद्धकाण्ड, सर्ग 10",
+      "openingLine": "ततः प्रत्युषसि प्राप्ते प्राप्तधर्मार्थनिश्चयः",
       "section": "युद्धकाण्ड",
       "verseCount": 19,
       "file": "ch-348-yuddha-kand-sarga-10.json",
@@ -3141,6 +3489,7 @@
     {
       "id": "yuddha-kand-sarga-11",
       "name": "युद्धकाण्ड, सर्ग 11",
+      "openingLine": "स बभूव कृशो राजा मैथिलीकाममोहितः",
       "section": "युद्धकाण्ड",
       "verseCount": 28,
       "file": "ch-349-yuddha-kand-sarga-11.json",
@@ -3150,6 +3499,7 @@
     {
       "id": "yuddha-kand-sarga-12",
       "name": "युद्धकाण्ड, सर्ग 12",
+      "openingLine": "स तां परिषदं कृत्स्नां समीक्ष्य समितिंजयः",
       "section": "युद्धकाण्ड",
       "verseCount": 37,
       "file": "ch-350-yuddha-kand-sarga-12.json",
@@ -3159,6 +3509,7 @@
     {
       "id": "yuddha-kand-sarga-13",
       "name": "युद्धकाण्ड, सर्ग 13",
+      "openingLine": "रावणं क्रुद्धमाज्ञाय महापावो महाबलः",
       "section": "युद्धकाण्ड",
       "verseCount": 20,
       "file": "ch-351-yuddha-kand-sarga-13.json",
@@ -3168,6 +3519,7 @@
     {
       "id": "yuddha-kand-sarga-14",
       "name": "युद्धकाण्ड, सर्ग 14",
+      "openingLine": "निशाचरेन्द्रस्य निशम्य वाक्यं स कुम्भकर्णस्य च गर्जितानि",
       "section": "युद्धकाण्ड",
       "verseCount": 22,
       "file": "ch-352-yuddha-kand-sarga-14.json",
@@ -3177,6 +3529,7 @@
     {
       "id": "yuddha-kand-sarga-15",
       "name": "युद्धकाण्ड, सर्ग 15",
+      "openingLine": "बृहस्पतेस्तुल्यमतेर्वचस्तन्निशम्य यत्नेन विभीषणस्य",
       "section": "युद्धकाण्ड",
       "verseCount": 15,
       "file": "ch-353-yuddha-kand-sarga-15.json",
@@ -3186,6 +3539,7 @@
     {
       "id": "yuddha-kand-sarga-16",
       "name": "युद्धकाण्ड, सर्ग 16",
+      "openingLine": "वसेत् सह सपत्नेन क्रुद्धेनाशीविषेण च",
       "section": "युद्धकाण्ड",
       "verseCount": 25,
       "file": "ch-354-yuddha-kand-sarga-16.json",
@@ -3195,6 +3549,7 @@
     {
       "id": "yuddha-kand-sarga-17",
       "name": "युद्धकाण्ड, सर्ग 17",
+      "openingLine": "इत्युक्त्वा परुषं वाक्यं रावणं रावणानुजः",
       "section": "युद्धकाण्ड",
       "verseCount": 62,
       "file": "ch-355-yuddha-kand-sarga-17.json",
@@ -3204,6 +3559,7 @@
     {
       "id": "yuddha-kand-sarga-18",
       "name": "युद्धकाण्ड, सर्ग 18",
+      "openingLine": "अथ रामः प्रसन्नात्मा श्रुत्वा वायुसुतस्य ह",
       "section": "युद्धकाण्ड",
       "verseCount": 35,
       "file": "ch-356-yuddha-kand-sarga-18.json",
@@ -3213,6 +3569,7 @@
     {
       "id": "yuddha-kand-sarga-19",
       "name": "युद्धकाण्ड, सर्ग 19",
+      "openingLine": "राघवेणाभये दत्ते संनतो रावणानुजः",
       "section": "युद्धकाण्ड",
       "verseCount": 34,
       "file": "ch-357-yuddha-kand-sarga-19.json",
@@ -3222,6 +3579,7 @@
     {
       "id": "yuddha-kand-sarga-20",
       "name": "युद्धकाण्ड, सर्ग 20",
+      "openingLine": "ततो निविष्टां ध्वजिनीं सुग्रीवेणाभिपालिताम्",
       "section": "युद्धकाण्ड",
       "verseCount": 28,
       "file": "ch-358-yuddha-kand-sarga-20.json",
@@ -3231,6 +3589,7 @@
     {
       "id": "yuddha-kand-sarga-21",
       "name": "युद्धकाण्ड, सर्ग 21",
+      "openingLine": "ततः सागरवेलायां दर्भानास्तीर्य राघवः",
       "section": "युद्धकाण्ड",
       "verseCount": 30,
       "file": "ch-359-yuddha-kand-sarga-21.json",
@@ -3240,6 +3599,7 @@
     {
       "id": "yuddha-kand-sarga-22",
       "name": "युद्धकाण्ड, सर्ग 22",
+      "openingLine": "अथोवाच रघुश्रेष्ठः सागरं दारुणं वचः",
       "section": "युद्धकाण्ड",
       "verseCount": 76,
       "file": "ch-360-yuddha-kand-sarga-22.json",
@@ -3249,6 +3609,7 @@
     {
       "id": "yuddha-kand-sarga-23",
       "name": "युद्धकाण्ड, सर्ग 23",
+      "openingLine": "निमित्तानि निमित्तज्ञो दृष्ट्वा लक्ष्मणपूर्वजः",
       "section": "युद्धकाण्ड",
       "verseCount": 17,
       "file": "ch-361-yuddha-kand-sarga-23.json",
@@ -3258,6 +3619,7 @@
     {
       "id": "yuddha-kand-sarga-24",
       "name": "युद्धकाण्ड, सर्ग 24",
+      "openingLine": "सा वीरसमिती राज्ञा विरराज व्यवस्थिता",
       "section": "युद्धकाण्ड",
       "verseCount": 41,
       "file": "ch-362-yuddha-kand-sarga-24.json",
@@ -3267,6 +3629,7 @@
     {
       "id": "yuddha-kand-sarga-25",
       "name": "युद्धकाण्ड, सर्ग 25",
+      "openingLine": "सबले सागरं तीर्णे रामे दशरथात्मजे",
       "section": "युद्धकाण्ड",
       "verseCount": 32,
       "file": "ch-363-yuddha-kand-sarga-25.json",
@@ -3276,6 +3639,7 @@
     {
       "id": "yuddha-kand-sarga-26",
       "name": "युद्धकाण्ड, सर्ग 26",
+      "openingLine": "तद्वचः सत्यमक्लीबं सारणेनाभिभाषितम्",
       "section": "युद्धकाण्ड",
       "verseCount": 28,
       "file": "ch-364-yuddha-kand-sarga-26.json",
@@ -3285,6 +3649,7 @@
     {
       "id": "yuddha-kand-sarga-27",
       "name": "युद्धकाण्ड, सर्ग 27",
+      "openingLine": "तांस्तु ते सम्प्रवक्ष्यामि प्रेक्षमाणस्य यूथपान्",
       "section": "युद्धकाण्ड",
       "verseCount": 20,
       "file": "ch-365-yuddha-kand-sarga-27.json",
@@ -3294,6 +3659,7 @@
     {
       "id": "yuddha-kand-sarga-28",
       "name": "युद्धकाण्ड, सर्ग 28",
+      "openingLine": "सारणस्य वचः श्रुत्वा रावणं राक्षसाधिपम्",
       "section": "युद्धकाण्ड",
       "verseCount": 26,
       "file": "ch-366-yuddha-kand-sarga-28.json",
@@ -3303,6 +3669,7 @@
     {
       "id": "yuddha-kand-sarga-30",
       "name": "युद्धकाण्ड, सर्ग 30",
+      "openingLine": "ततस्तमक्षोभ्यबलं लङ्काधिपतये चराः",
       "section": "युद्धकाण्ड",
       "verseCount": 32,
       "file": "ch-367-yuddha-kand-sarga-30.json",
@@ -3312,6 +3679,7 @@
     {
       "id": "yuddha-kand-sarga-31",
       "name": "युद्धकाण्ड, सर्ग 31",
+      "openingLine": "ततस्तमक्षोभ्यबलं लङ्कायां नृपतेश्चराः",
       "section": "युद्धकाण्ड",
       "verseCount": 37,
       "file": "ch-368-yuddha-kand-sarga-31.json",
@@ -3321,6 +3689,7 @@
     {
       "id": "yuddha-kand-sarga-32",
       "name": "युद्धकाण्ड, सर्ग 32",
+      "openingLine": "सा सीता तच्छिरो दृष्ट्वा तच्च कार्मुकमुत्तमम्",
       "section": "युद्धकाण्ड",
       "verseCount": 42,
       "file": "ch-369-yuddha-kand-sarga-32.json",
@@ -3330,6 +3699,7 @@
     {
       "id": "yuddha-kand-sarga-33",
       "name": "युद्धकाण्ड, सर्ग 33",
+      "openingLine": "सीतां तु मोहितां दृष्ट्वा सरमा नाम राक्षसी",
       "section": "युद्धकाण्ड",
       "verseCount": 30,
       "file": "ch-370-yuddha-kand-sarga-33.json",
@@ -3339,6 +3709,7 @@
     {
       "id": "yuddha-kand-sarga-34",
       "name": "युद्धकाण्ड, सर्ग 34",
+      "openingLine": "अथ तां जातसंतापां तेन वाक्येन मोहिताम्",
       "section": "युद्धकाण्ड",
       "verseCount": 29,
       "file": "ch-371-yuddha-kand-sarga-34.json",
@@ -3348,6 +3719,7 @@
     {
       "id": "yuddha-kand-sarga-35",
       "name": "युद्धकाण्ड, सर्ग 35",
+      "openingLine": "तेन शङ्कविमिश्रेण भेरीशब्देन नादिना",
       "section": "युद्धकाण्ड",
       "verseCount": 34,
       "file": "ch-372-yuddha-kand-sarga-35.json",
@@ -3357,6 +3729,7 @@
     {
       "id": "yuddha-kand-sarga-36",
       "name": "युद्धकाण्ड, सर्ग 36",
+      "openingLine": "तत् तु माल्यवतो वाक्यं हितमुक्तं दशाननः",
       "section": "युद्धकाण्ड",
       "verseCount": 22,
       "file": "ch-373-yuddha-kand-sarga-36.json",
@@ -3366,6 +3739,7 @@
     {
       "id": "yuddha-kand-sarga-37",
       "name": "युद्धकाण्ड, सर्ग 37",
+      "openingLine": "नरवानरराजानौ स तु वायुसुतः कपिः",
       "section": "युद्धकाण्ड",
       "verseCount": 31,
       "file": "ch-374-yuddha-kand-sarga-37.json",
@@ -3375,6 +3749,7 @@
     {
       "id": "yuddha-kand-sarga-38",
       "name": "युद्धकाण्ड, सर्ग 38",
+      "openingLine": "स तु कृत्वा सुवेलस्य मतिमारोहणं प्रति",
       "section": "युद्धकाण्ड",
       "verseCount": 15,
       "file": "ch-375-yuddha-kand-sarga-38.json",
@@ -3384,6 +3759,7 @@
     {
       "id": "yuddha-kand-sarga-39",
       "name": "युद्धकाण्ड, सर्ग 39",
+      "openingLine": "तां रात्रिमुषितास्तत्र सुवेले हरियूथपाः",
       "section": "युद्धकाण्ड",
       "verseCount": 25,
       "file": "ch-376-yuddha-kand-sarga-39.json",
@@ -3393,6 +3769,7 @@
     {
       "id": "yuddha-kand-sarga-40",
       "name": "युद्धकाण्ड, सर्ग 40",
+      "openingLine": "ततो रामः सुवेलाग्रं योजनद्वयमण्डलम्",
       "section": "युद्धकाण्ड",
       "verseCount": 24,
       "file": "ch-377-yuddha-kand-sarga-40.json",
@@ -3402,6 +3779,7 @@
     {
       "id": "yuddha-kand-sarga-41",
       "name": "युद्धकाण्ड, सर्ग 41",
+      "openingLine": "अथ तस्मिन् निमित्तानि दृष्ट्वा लक्ष्मणपूर्वजः",
       "section": "युद्धकाण्ड",
       "verseCount": 90,
       "file": "ch-378-yuddha-kand-sarga-41.json",
@@ -3411,6 +3789,7 @@
     {
       "id": "yuddha-kand-sarga-42",
       "name": "युद्धकाण्ड, सर्ग 42",
+      "openingLine": "ततस्ते राक्षसास्तत्र गत्वा रावणमन्दिरम्",
       "section": "युद्धकाण्ड",
       "verseCount": 41,
       "file": "ch-379-yuddha-kand-sarga-42.json",
@@ -3420,6 +3799,7 @@
     {
       "id": "yuddha-kand-sarga-43",
       "name": "युद्धकाण्ड, सर्ग 43",
+      "openingLine": "युध्यतां तु ततस्तेषां वानराणां महात्मनाम्",
       "section": "युद्धकाण्ड",
       "verseCount": 42,
       "file": "ch-380-yuddha-kand-sarga-43.json",
@@ -3429,6 +3809,7 @@
     {
       "id": "yuddha-kand-sarga-44",
       "name": "युद्धकाण्ड, सर्ग 44",
+      "openingLine": "युध्यतामेव तेषां तु तदा वानररक्षसाम्",
       "section": "युद्धकाण्ड",
       "verseCount": 37,
       "file": "ch-381-yuddha-kand-sarga-44.json",
@@ -3438,6 +3819,7 @@
     {
       "id": "yuddha-kand-sarga-45",
       "name": "युद्धकाण्ड, सर्ग 45",
+      "openingLine": "स तस्य गतिमन्विच्छन् राजपुत्रः प्रतापवान्",
       "section": "युद्धकाण्ड",
       "verseCount": 28,
       "file": "ch-382-yuddha-kand-sarga-45.json",
@@ -3447,6 +3829,7 @@
     {
       "id": "yuddha-kand-sarga-46",
       "name": "युद्धकाण्ड, सर्ग 46",
+      "openingLine": "ततो द्यां पृथिवीं चैव वीक्षमाणा वनौकसः",
       "section": "युद्धकाण्ड",
       "verseCount": 44,
       "file": "ch-383-yuddha-kand-sarga-46.json",
@@ -3456,6 +3839,7 @@
     {
       "id": "yuddha-kand-sarga-47",
       "name": "युद्धकाण्ड, सर्ग 47",
+      "openingLine": "तस्मिन् प्रविष्टे लङ्कायां कृतार्थे रावणात्मजे",
       "section": "युद्धकाण्ड",
       "verseCount": 21,
       "file": "ch-384-yuddha-kand-sarga-47.json",
@@ -3465,6 +3849,7 @@
     {
       "id": "yuddha-kand-sarga-48",
       "name": "युद्धकाण्ड, सर्ग 48",
+      "openingLine": "भर्तारं निहतं दृष्ट्वा लक्ष्मणं च महाबलम्",
       "section": "युद्धकाण्ड",
       "verseCount": 34,
       "file": "ch-385-yuddha-kand-sarga-48.json",
@@ -3474,6 +3859,7 @@
     {
       "id": "yuddha-kand-sarga-49",
       "name": "युद्धकाण्ड, सर्ग 49",
+      "openingLine": "सर्वे ते वानर श्रेष्ठाः ससुग्रीवमहाबलाः",
       "section": "युद्धकाण्ड",
       "verseCount": 28,
       "file": "ch-386-yuddha-kand-sarga-49.json",
@@ -3483,6 +3869,7 @@
     {
       "id": "yuddha-kand-sarga-50",
       "name": "युद्धकाण्ड, सर्ग 50",
+      "openingLine": "अथोवाच महातेजा हरिराजो महाबलः",
       "section": "युद्धकाण्ड",
       "verseCount": 62,
       "file": "ch-387-yuddha-kand-sarga-50.json",
@@ -3492,6 +3879,7 @@
     {
       "id": "yuddha-kand-sarga-51",
       "name": "युद्धकाण्ड, सर्ग 51",
+      "openingLine": "तेषां तु तुमुलं शब्दं वानराणां महौजसाम्",
       "section": "युद्धकाण्ड",
       "verseCount": 31,
       "file": "ch-388-yuddha-kand-sarga-51.json",
@@ -3501,6 +3889,7 @@
     {
       "id": "yuddha-kand-sarga-52",
       "name": "युद्धकाण्ड, सर्ग 52",
+      "openingLine": "धूम्राक्षं प्रेक्ष्य निर्यान्तं राक्षसं भीमविक्रमम्",
       "section": "युद्धकाण्ड",
       "verseCount": 37,
       "file": "ch-389-yuddha-kand-sarga-52.json",
@@ -3510,6 +3899,7 @@
     {
       "id": "yuddha-kand-sarga-53",
       "name": "युद्धकाण्ड, सर्ग 53",
+      "openingLine": "धूम्राक्षं निहतं श्रुत्वा रावणो राक्षसेश्वरः",
       "section": "युद्धकाण्ड",
       "verseCount": 31,
       "file": "ch-390-yuddha-kand-sarga-53.json",
@@ -3519,6 +3909,7 @@
     {
       "id": "yuddha-kand-sarga-54",
       "name": "युद्धकाण्ड, सर्ग 54",
+      "openingLine": "स्वबलस्य च घातेन अङ्गदस्य बलेन च",
       "section": "युद्धकाण्ड",
       "verseCount": 38,
       "file": "ch-391-yuddha-kand-sarga-54.json",
@@ -3528,6 +3919,7 @@
     {
       "id": "yuddha-kand-sarga-55",
       "name": "युद्धकाण्ड, सर्ग 55",
+      "openingLine": "वज्रदंष्ट्रं हतं श्रुत्वा वालिपुत्रेण रावणः",
       "section": "युद्धकाण्ड",
       "verseCount": 28,
       "file": "ch-392-yuddha-kand-sarga-55.json",
@@ -3537,6 +3929,7 @@
     {
       "id": "yuddha-kand-sarga-56",
       "name": "युद्धकाण्ड, सर्ग 56",
+      "openingLine": "तद् दृष्ट्वा सुमहत् कर्म कृतं वानरसत्तमैः",
       "section": "युद्धकाण्ड",
       "verseCount": 40,
       "file": "ch-393-yuddha-kand-sarga-56.json",
@@ -3546,6 +3939,7 @@
     {
       "id": "yuddha-kand-sarga-57",
       "name": "युद्धकाण्ड, सर्ग 57",
+      "openingLine": "अकम्पनवधं श्रुत्वा क्रुद्धो वै राक्षसेश्वरः",
       "section": "युद्धकाण्ड",
       "verseCount": 40,
       "file": "ch-394-yuddha-kand-sarga-57.json",
@@ -3555,6 +3949,7 @@
     {
       "id": "yuddha-kand-sarga-58",
       "name": "युद्धकाण्ड, सर्ग 58",
+      "openingLine": "ततः प्रहस्तं निर्यान्तं दृष्ट्वा रणकृतोद्यमम्",
       "section": "युद्धकाण्ड",
       "verseCount": 50,
       "file": "ch-395-yuddha-kand-sarga-58.json",
@@ -3564,6 +3959,7 @@
     {
       "id": "yuddha-kand-sarga-59",
       "name": "युद्धकाण्ड, सर्ग 59",
+      "openingLine": "तस्मिन् हते राक्षससैन्यपाले प्लवंगमानामृषभेण युद्धे",
       "section": "युद्धकाण्ड",
       "verseCount": 137,
       "file": "ch-396-yuddha-kand-sarga-59.json",
@@ -3573,6 +3969,7 @@
     {
       "id": "yuddha-kand-sarga-60",
       "name": "युद्धकाण्ड, सर्ग 60",
+      "openingLine": "स प्रविश्य पुरीं लङ्कां रामबाणभयार्दितः",
       "section": "युद्धकाण्ड",
       "verseCount": 86,
       "file": "ch-397-yuddha-kand-sarga-60.json",
@@ -3582,6 +3979,7 @@
     {
       "id": "yuddha-kand-sarga-61",
       "name": "युद्धकाण्ड, सर्ग 61",
+      "openingLine": "ततो रामो महातेजा धनुरादाय वीर्यवान्",
       "section": "युद्धकाण्ड",
       "verseCount": 39,
       "file": "ch-398-yuddha-kand-sarga-61.json",
@@ -3591,6 +3989,7 @@
     {
       "id": "yuddha-kand-sarga-62",
       "name": "युद्धकाण्ड, सर्ग 62",
+      "openingLine": "स तु राक्षसशार्दूलो निद्रामदसमाकुलः",
       "section": "युद्धकाण्ड",
       "verseCount": 23,
       "file": "ch-399-yuddha-kand-sarga-62.json",
@@ -3600,6 +3999,7 @@
     {
       "id": "yuddha-kand-sarga-63",
       "name": "युद्धकाण्ड, सर्ग 63",
+      "openingLine": "तस्य राक्षसराजस्य निशम्य परिदेवितम्",
       "section": "युद्धकाण्ड",
       "verseCount": 55,
       "file": "ch-400-yuddha-kand-sarga-63.json",
@@ -3609,6 +4009,7 @@
     {
       "id": "yuddha-kand-sarga-64",
       "name": "युद्धकाण्ड, सर्ग 64",
+      "openingLine": "तदुक्तमतिकायस्य बलिनो बाहुशालिनः",
       "section": "युद्धकाण्ड",
       "verseCount": 32,
       "file": "ch-401-yuddha-kand-sarga-64.json",
@@ -3618,6 +4019,7 @@
     {
       "id": "yuddha-kand-sarga-65",
       "name": "युद्धकाण्ड, सर्ग 65",
+      "openingLine": "स तथोक्तस्तु निर्भय॑ कुम्भकर्णो महोदरम्",
       "section": "युद्धकाण्ड",
       "verseCount": 55,
       "file": "ch-402-yuddha-kand-sarga-65.json",
@@ -3627,6 +4029,7 @@
     {
       "id": "yuddha-kand-sarga-66",
       "name": "युद्धकाण्ड, सर्ग 66",
+      "openingLine": "स लवयित्वा प्राकारं गिरिकूटोपमो महान्",
       "section": "युद्धकाण्ड",
       "verseCount": 33,
       "file": "ch-403-yuddha-kand-sarga-66.json",
@@ -3636,6 +4039,7 @@
     {
       "id": "yuddha-kand-sarga-67",
       "name": "युद्धकाण्ड, सर्ग 67",
+      "openingLine": "ते निवृत्ता महाकायाः श्रुत्वाङ्गदवचस्तदा",
       "section": "युद्धकाण्ड",
       "verseCount": 166,
       "file": "ch-404-yuddha-kand-sarga-67.json",
@@ -3645,6 +4049,7 @@
     {
       "id": "yuddha-kand-sarga-68",
       "name": "युद्धकाण्ड, सर्ग 68",
+      "openingLine": "कुम्भकर्णं हतं दृष्ट्वा राघवेण महात्मना",
       "section": "युद्धकाण्ड",
       "verseCount": 21,
       "file": "ch-405-yuddha-kand-sarga-68.json",
@@ -3654,6 +4059,7 @@
     {
       "id": "yuddha-kand-sarga-69",
       "name": "युद्धकाण्ड, सर्ग 69",
+      "openingLine": "एवं विलपमानस्य रावणस्य दुरात्मनः",
       "section": "युद्धकाण्ड",
       "verseCount": 86,
       "file": "ch-406-yuddha-kand-sarga-69.json",
@@ -3663,6 +4069,7 @@
     {
       "id": "yuddha-kand-sarga-70",
       "name": "युद्धकाण्ड, सर्ग 70",
+      "openingLine": "नरान्तकं हतं दृष्ट्वा चुक्रुशुर्नैर्ऋतर्षभाः",
       "section": "युद्धकाण्ड",
       "verseCount": 64,
       "file": "ch-407-yuddha-kand-sarga-70.json",
@@ -3672,6 +4079,7 @@
     {
       "id": "yuddha-kand-sarga-71",
       "name": "युद्धकाण्ड, सर्ग 71",
+      "openingLine": "स्वबलं व्यथितं दृष्ट्वा तुमुलं लोमहर्षणम्",
       "section": "युद्धकाण्ड",
       "verseCount": 103,
       "file": "ch-408-yuddha-kand-sarga-71.json",

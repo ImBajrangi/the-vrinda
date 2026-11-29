@@ -10,7 +10,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "functions_path",
-      "community": 0,
+      "community": 254,
       "community_name": "[[path]].ts",
       "norm_label": "[[path]].ts"
     },
@@ -23,7 +23,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "functions_path_env",
-      "community": 0,
+      "community": 254,
       "community_name": "[[path]].ts",
       "norm_label": "env"
     },
@@ -35,7 +35,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "functions_path_buildcachedredirect",
-      "community": 0,
+      "community": 254,
       "community_name": "[[path]].ts",
       "norm_label": "buildcachedredirect()"
     },
@@ -48,7 +48,7 @@
       "_origin": "ast",
       "id": "functions_path_normpadkey",
       "community": 254,
-      "community_name": "recoverMissingPadSlug",
+      "community_name": "[[path]].ts",
       "norm_label": "normpadkey()"
     },
     {
@@ -60,7 +60,7 @@
       "_origin": "ast",
       "id": "functions_path_recovermissingpadslug",
       "community": 254,
-      "community_name": "recoverMissingPadSlug",
+      "community_name": "[[path]].ts",
       "norm_label": "recovermissingpadslug()"
     },
     {
@@ -70,7 +70,7 @@
       "source_location": "L107",
       "_origin": "ast",
       "id": "functions_path_grantha_aliases",
-      "community": 0,
+      "community": 254,
       "community_name": "[[path]].ts",
       "norm_label": "grantha_aliases"
     },
@@ -81,7 +81,7 @@
       "source_location": "L121",
       "_origin": "ast",
       "id": "functions_path_saint_aliases",
-      "community": 0,
+      "community": 254,
       "community_name": "[[path]].ts",
       "norm_label": "saint_aliases"
     },
@@ -288,7 +288,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "functions_path_pagesfunction",
-      "community": 0,
+      "community": 254,
       "community_name": "[[path]].ts",
       "norm_label": "pagesfunction"
     },
@@ -299,63 +299,86 @@
       "source_location": "L171",
       "_origin": "ast",
       "id": "functions_path_epics_meta",
-      "community": 0,
+      "community": 254,
       "community_name": "[[path]].ts",
       "norm_label": "epics_meta"
+    },
+    {
+      "label": "EPIC_SECTIONS",
+      "file_type": "code",
+      "source_file": "functions/[[path]].ts",
+      "source_location": "L199",
+      "_origin": "ast",
+      "id": "functions_path_epic_sections",
+      "community": 254,
+      "community_name": "[[path]].ts",
+      "norm_label": "epic_sections"
+    },
+    {
+      "label": "getEpicChapterList()",
+      "file_type": "code",
+      "source_file": "functions/[[path]].ts",
+      "source_location": "L223",
+      "_callable": true,
+      "_origin": "ast",
+      "id": "functions_path_getepicchapterlist",
+      "community": 0,
+      "community_name": "handleEdgeRequest",
+      "norm_label": "getepicchapterlist()"
     },
     {
       "label": "GRANTHAS_MAP",
       "file_type": "code",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L210",
+      "source_location": "L264",
       "_origin": "ast",
       "id": "functions_path_granthas_map",
       "community": 0,
-      "community_name": "[[path]].ts",
+      "community_name": "handleEdgeRequest",
       "norm_label": "granthas_map"
     },
     {
       "label": "SAINTS_MAP",
       "file_type": "code",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L216",
+      "source_location": "L270",
       "_origin": "ast",
       "id": "functions_path_saints_map",
       "community": 253,
-      "community_name": "resolveEdgeSaint",
+      "community_name": "compactSaintKey",
       "norm_label": "saints_map"
     },
     {
       "label": "SAINTS_COMPACT_MAP",
       "file_type": "code",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L217",
+      "source_location": "L271",
       "_origin": "ast",
       "id": "functions_path_saints_compact_map",
       "community": 253,
-      "community_name": "resolveEdgeSaint",
+      "community_name": "compactSaintKey",
       "norm_label": "saints_compact_map"
     },
     {
       "label": "resolveEdgeSaint()",
       "file_type": "code",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L239",
+      "source_location": "L293",
       "_callable": true,
       "_origin": "ast",
       "id": "functions_path_resolveedgesaint",
       "community": 253,
-      "community_name": "resolveEdgeSaint",
+      "community_name": "compactSaintKey",
       "norm_label": "resolveedgesaint()"
     },
     {
       "label": "CHAPTER_SNIPPETS",
       "file_type": "code",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L259",
+      "source_location": "L313",
       "_origin": "ast",
       "id": "functions_path_chapter_snippets",
-      "community": 0,
+      "community": 254,
       "community_name": "[[path]].ts",
       "norm_label": "chapter_snippets"
     },
@@ -363,65 +386,65 @@
       "label": "GLOSSARY_MAP",
       "file_type": "code",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L284",
+      "source_location": "L338",
       "_origin": "ast",
       "id": "functions_path_glossary_map",
       "community": 0,
-      "community_name": "[[path]].ts",
+      "community_name": "handleEdgeRequest",
       "norm_label": "glossary_map"
     },
     {
       "label": "PRERENDERED_GRANTHA_IDS",
       "file_type": "code",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L292",
+      "source_location": "L346",
       "_origin": "ast",
       "id": "functions_path_prerendered_grantha_ids",
       "community": 0,
-      "community_name": "[[path]].ts",
+      "community_name": "handleEdgeRequest",
       "norm_label": "prerendered_grantha_ids"
     },
     {
       "label": "PRERENDERED_SAINT_SLUGS",
       "file_type": "code",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L293",
+      "source_location": "L347",
       "_origin": "ast",
       "id": "functions_path_prerendered_saint_slugs",
       "community": 0,
-      "community_name": "[[path]].ts",
+      "community_name": "handleEdgeRequest",
       "norm_label": "prerendered_saint_slugs"
     },
     {
       "label": "PRERENDERED_RAGA_SLUGS",
       "file_type": "code",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L294",
+      "source_location": "L348",
       "_origin": "ast",
       "id": "functions_path_prerendered_raga_slugs",
       "community": 0,
-      "community_name": "[[path]].ts",
+      "community_name": "handleEdgeRequest",
       "norm_label": "prerendered_raga_slugs"
     },
     {
       "label": "PRERENDERED_THEME_SLUGS",
       "file_type": "code",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L300",
+      "source_location": "L354",
       "_origin": "ast",
       "id": "functions_path_prerendered_theme_slugs",
       "community": 0,
-      "community_name": "[[path]].ts",
+      "community_name": "handleEdgeRequest",
       "norm_label": "prerendered_theme_slugs"
     },
     {
       "label": "CELEBRATED_PAD_SLUGS",
       "file_type": "code",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L301",
+      "source_location": "L355",
       "_origin": "ast",
       "id": "functions_path_celebrated_pad_slugs",
-      "community": 0,
+      "community": 254,
       "community_name": "[[path]].ts",
       "norm_label": "celebrated_pad_slugs"
     },
@@ -429,21 +452,21 @@
       "label": "PRERENDERED_PAD_SLUGS",
       "file_type": "code",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L305",
+      "source_location": "L359",
       "_origin": "ast",
       "id": "functions_path_prerendered_pad_slugs",
       "community": 0,
-      "community_name": "[[path]].ts",
+      "community_name": "handleEdgeRequest",
       "norm_label": "prerendered_pad_slugs"
     },
     {
       "label": "TOPICAL_GUIDES_META",
       "file_type": "code",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L314",
+      "source_location": "L368",
       "_origin": "ast",
       "id": "functions_path_topical_guides_meta",
-      "community": 0,
+      "community": 254,
       "community_name": "[[path]].ts",
       "norm_label": "topical_guides_meta"
     },
@@ -451,78 +474,78 @@
       "label": "RITUALS_MAP",
       "file_type": "code",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L318",
+      "source_location": "L372",
       "_origin": "ast",
       "id": "functions_path_rituals_map",
       "community": 0,
-      "community_name": "[[path]].ts",
+      "community_name": "handleEdgeRequest",
       "norm_label": "rituals_map"
     },
     {
       "label": "PLACES_MAP",
       "file_type": "code",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L323",
+      "source_location": "L377",
       "_origin": "ast",
       "id": "functions_path_places_map",
       "community": 0,
-      "community_name": "[[path]].ts",
+      "community_name": "handleEdgeRequest",
       "norm_label": "places_map"
     },
     {
       "label": "STORIES_MAP",
       "file_type": "code",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L328",
+      "source_location": "L382",
       "_origin": "ast",
       "id": "functions_path_stories_map",
       "community": 0,
-      "community_name": "[[path]].ts",
+      "community_name": "handleEdgeRequest",
       "norm_label": "stories_map"
     },
     {
       "label": "BIOS_MAP",
       "file_type": "code",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L333",
+      "source_location": "L387",
       "_origin": "ast",
       "id": "functions_path_bios_map",
       "community": 0,
-      "community_name": "[[path]].ts",
+      "community_name": "handleEdgeRequest",
       "norm_label": "bios_map"
     },
     {
       "label": "safeDecodeURIComponent()",
       "file_type": "code",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L338",
+      "source_location": "L392",
       "_callable": true,
       "_origin": "ast",
       "id": "functions_path_safedecodeuricomponent",
       "community": 253,
-      "community_name": "resolveEdgeSaint",
+      "community_name": "compactSaintKey",
       "norm_label": "safedecodeuricomponent()"
     },
     {
       "label": "notFoundResponse()",
       "file_type": "code",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L354",
+      "source_location": "L408",
       "_callable": true,
       "_origin": "ast",
       "id": "functions_path_notfoundresponse",
       "community": 0,
-      "community_name": "[[path]].ts",
+      "community_name": "handleEdgeRequest",
       "norm_label": "notfoundresponse()"
     },
     {
       "label": "granthaCrawlMap",
       "file_type": "code",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L368",
+      "source_location": "L422",
       "_origin": "ast",
       "id": "functions_path_granthacrawlmap",
-      "community": 0,
+      "community": 254,
       "community_name": "[[path]].ts",
       "norm_label": "granthacrawlmap"
     },
@@ -530,10 +553,10 @@
       "label": "saintCrawlMap",
       "file_type": "code",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L369",
+      "source_location": "L423",
       "_origin": "ast",
       "id": "functions_path_saintcrawlmap",
-      "community": 0,
+      "community": 254,
       "community_name": "[[path]].ts",
       "norm_label": "saintcrawlmap"
     },
@@ -541,22 +564,22 @@
       "label": "ensureCrawlIndex()",
       "file_type": "code",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L372",
+      "source_location": "L426",
       "_callable": true,
       "_origin": "ast",
       "id": "functions_path_ensurecrawlindex",
       "community": 0,
-      "community_name": "[[path]].ts",
+      "community_name": "handleEdgeRequest",
       "norm_label": "ensurecrawlindex()"
     },
     {
       "label": "SAINT_KNOWLEDGE_GRAPH",
       "file_type": "code",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L390",
+      "source_location": "L444",
       "_origin": "ast",
       "id": "functions_path_saint_knowledge_graph",
-      "community": 0,
+      "community": 254,
       "community_name": "[[path]].ts",
       "norm_label": "saint_knowledge_graph"
     },
@@ -564,22 +587,22 @@
       "label": "getSaintSameAs()",
       "file_type": "code",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L451",
+      "source_location": "L505",
       "_callable": true,
       "_origin": "ast",
       "id": "functions_path_getsaintsameas",
       "community": 0,
-      "community_name": "[[path]].ts",
+      "community_name": "handleEdgeRequest",
       "norm_label": "getsaintsameas()"
     },
     {
       "label": "KAND_SLUG_MAP",
       "file_type": "code",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L470",
+      "source_location": "L524",
       "_origin": "ast",
       "id": "functions_path_kand_slug_map",
-      "community": 0,
+      "community": 254,
       "community_name": "[[path]].ts",
       "norm_label": "kand_slug_map"
     },
@@ -587,46 +610,46 @@
       "label": "normalizeEpicChapterSlug()",
       "file_type": "code",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L481",
+      "source_location": "L535",
       "_callable": true,
       "_origin": "ast",
       "id": "functions_path_normalizeepicchapterslug",
       "community": 0,
-      "community_name": "[[path]].ts",
+      "community_name": "handleEdgeRequest",
       "norm_label": "normalizeepicchapterslug()"
     },
     {
       "label": "getChapterSnippet()",
       "file_type": "code",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L527",
+      "source_location": "L581",
       "_callable": true,
       "_origin": "ast",
       "id": "functions_path_getchaptersnippet",
       "community": 0,
-      "community_name": "[[path]].ts",
+      "community_name": "handleEdgeRequest",
       "norm_label": "getchaptersnippet()"
     },
     {
       "label": "mapPadToEpicChapter()",
       "file_type": "code",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L532",
+      "source_location": "L586",
       "_callable": true,
       "_origin": "ast",
       "id": "functions_path_mappadtoepicchapter",
       "community": 0,
-      "community_name": "[[path]].ts",
+      "community_name": "handleEdgeRequest",
       "norm_label": "mappadtoepicchapter()"
     },
     {
       "label": "KNOWN_PADAS_META",
       "file_type": "code",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L615",
+      "source_location": "L669",
       "_origin": "ast",
       "id": "functions_path_known_padas_meta",
-      "community": 0,
+      "community": 254,
       "community_name": "[[path]].ts",
       "norm_label": "known_padas_meta"
     },
@@ -634,19 +657,19 @@
       "label": "formatSlug()",
       "file_type": "code",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L642",
+      "source_location": "L696",
       "_callable": true,
       "_origin": "ast",
       "id": "functions_path_formatslug",
       "community": 0,
-      "community_name": "[[path]].ts",
+      "community_name": "handleEdgeRequest",
       "norm_label": "formatslug()"
     },
     {
       "label": "ElementAttributeModifier",
       "file_type": "code",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L650",
+      "source_location": "L704",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
@@ -659,7 +682,7 @@
       "label": ".constructor()",
       "file_type": "code",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L654",
+      "source_location": "L708",
       "_callable": true,
       "_origin": "ast",
       "id": "functions_path_elementattributemodifier_constructor",
@@ -671,7 +694,7 @@
       "label": ".element()",
       "file_type": "code",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L659",
+      "source_location": "L713",
       "_callable": true,
       "_origin": "ast",
       "id": "functions_path_elementattributemodifier_element",
@@ -683,7 +706,7 @@
       "label": "ElementTextModifier",
       "file_type": "code",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L664",
+      "source_location": "L718",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
@@ -696,7 +719,7 @@
       "label": ".constructor()",
       "file_type": "code",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L667",
+      "source_location": "L721",
       "_callable": true,
       "_origin": "ast",
       "id": "functions_path_elementtextmodifier_constructor",
@@ -708,7 +731,7 @@
       "label": ".element()",
       "file_type": "code",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L671",
+      "source_location": "L725",
       "_callable": true,
       "_origin": "ast",
       "id": "functions_path_elementtextmodifier_element",
@@ -720,7 +743,7 @@
       "label": "ElementHtmlModifier",
       "file_type": "code",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L676",
+      "source_location": "L730",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
@@ -733,7 +756,7 @@
       "label": ".constructor()",
       "file_type": "code",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L679",
+      "source_location": "L733",
       "_callable": true,
       "_origin": "ast",
       "id": "functions_path_elementhtmlmodifier_constructor",
@@ -745,7 +768,7 @@
       "label": ".element()",
       "file_type": "code",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L683",
+      "source_location": "L737",
       "_callable": true,
       "_origin": "ast",
       "id": "functions_path_elementhtmlmodifier_element",
@@ -757,22 +780,22 @@
       "label": "onRequest()",
       "file_type": "code",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L688",
+      "source_location": "L742",
       "_callable": true,
       "_origin": "ast",
       "id": "functions_path_onrequest",
       "community": 0,
-      "community_name": "[[path]].ts",
+      "community_name": "handleEdgeRequest",
       "norm_label": "onrequest()"
     },
     {
       "label": "ALLOWED_GROQ_MODELS",
       "file_type": "code",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L753",
+      "source_location": "L807",
       "_origin": "ast",
       "id": "functions_path_allowed_groq_models",
-      "community": 0,
+      "community": 254,
       "community_name": "[[path]].ts",
       "norm_label": "allowed_groq_models"
     },
@@ -780,11 +803,11 @@
       "label": "handleBotChatApi()",
       "file_type": "code",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L760",
+      "source_location": "L814",
       "_callable": true,
       "_origin": "ast",
       "id": "functions_path_handlebotchatapi",
-      "community": 0,
+      "community": 254,
       "community_name": "[[path]].ts",
       "norm_label": "handlebotchatapi()"
     },
@@ -792,12 +815,12 @@
       "label": "handleEdgeRequest()",
       "file_type": "code",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L860",
+      "source_location": "L914",
       "_callable": true,
       "_origin": "ast",
       "id": "functions_path_handleedgerequest",
       "community": 0,
-      "community_name": "[[path]].ts",
+      "community_name": "handleEdgeRequest",
       "norm_label": "handleedgerequest()"
     },
     {
@@ -1324,8 +1347,8 @@
       "source_location": "L42",
       "_origin": "ast",
       "id": "package_dependencies_react",
-      "community": 228,
-      "community_name": "entry-server.tsx",
+      "community": 230,
+      "community_name": "RagaDirectoryView.tsx",
       "norm_label": "react"
     },
     {
@@ -1335,8 +1358,8 @@
       "source_location": "L42",
       "_origin": "ast",
       "id": "react",
-      "community": 228,
-      "community_name": "entry-server.tsx",
+      "community": 230,
+      "community_name": "RagaDirectoryView.tsx",
       "norm_label": "react"
     },
     {
@@ -5354,7 +5377,7 @@
       "label": "generateAllSitemaps()",
       "file_type": "code",
       "source_file": "scripts/generate-sitemap.js",
-      "source_location": "L712",
+      "source_location": "L725",
       "_callable": true,
       "_origin": "ast",
       "id": "scripts_generate_sitemap_generateallsitemaps",
@@ -6873,8 +6896,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_app_getbrajatmospherelabel",
-      "community": 5,
-      "community_name": "App",
+      "community": 7,
+      "community_name": "App.tsx",
       "norm_label": "getbrajatmospherelabel()"
     },
     {
@@ -7221,8 +7244,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_app_specialviewstate",
-      "community": 228,
-      "community_name": "entry-server.tsx",
+      "community": 7,
+      "community_name": "App.tsx",
       "norm_label": "specialviewstate"
     },
     {
@@ -7259,8 +7282,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_app_resolvecurrentroute",
-      "community": 7,
-      "community_name": "App.tsx",
+      "community": 227,
+      "community_name": "PadavaliReader.tsx",
       "norm_label": "resolvecurrentroute()"
     },
     {
@@ -7271,8 +7294,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_app_app",
-      "community": 5,
-      "community_name": "App",
+      "community": 227,
+      "community_name": "PadavaliReader.tsx",
       "norm_label": "app()"
     },
     {
@@ -7282,8 +7305,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_common_artworkgraphicslot",
-      "community": 239,
-      "community_name": "IOSActivityIndicator.tsx",
+      "community": 30,
+      "community_name": "CategoriesRow.tsx",
       "norm_label": "artworkgraphicslot.tsx"
     },
     {
@@ -7295,8 +7318,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_components_common_artworkgraphicslot_graphicaspectratio",
-      "community": 239,
-      "community_name": "IOSActivityIndicator.tsx",
+      "community": 30,
+      "community_name": "CategoriesRow.tsx",
       "norm_label": "graphicaspectratio"
     },
     {
@@ -7308,8 +7331,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_components_common_artworkgraphicslot_graphicslottheme",
-      "community": 239,
-      "community_name": "IOSActivityIndicator.tsx",
+      "community": 30,
+      "community_name": "CategoriesRow.tsx",
       "norm_label": "graphicslottheme"
     },
     {
@@ -7321,8 +7344,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_components_common_artworkgraphicslot_artworkgraphicslotprops",
-      "community": 239,
-      "community_name": "IOSActivityIndicator.tsx",
+      "community": 30,
+      "community_name": "CategoriesRow.tsx",
       "norm_label": "artworkgraphicslotprops"
     },
     {
@@ -7333,8 +7356,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_components_common_artworkgraphicslot_artworkgraphicslot",
-      "community": 239,
-      "community_name": "IOSActivityIndicator.tsx",
+      "community": 30,
+      "community_name": "CategoriesRow.tsx",
       "norm_label": "artworkgraphicslot()"
     },
     {
@@ -7345,7 +7368,7 @@
       "_origin": "ast",
       "id": "src_components_common_botavatarroster",
       "community": 238,
-      "community_name": "SectionBotCompanion.tsx",
+      "community_name": "BotAvatarRoster.tsx",
       "norm_label": "botavatarroster.tsx"
     },
     {
@@ -7358,7 +7381,7 @@
       "_origin": "ast",
       "id": "src_components_common_botavatarroster_botavatarrosterprops",
       "community": 238,
-      "community_name": "SectionBotCompanion.tsx",
+      "community_name": "BotAvatarRoster.tsx",
       "norm_label": "botavatarrosterprops"
     },
     {
@@ -7369,8 +7392,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_components_common_botavatarroster_botavatarroster",
-      "community": 18,
-      "community_name": "LiquidBotSpeedDial.tsx",
+      "community": 238,
+      "community_name": "BotAvatarRoster.tsx",
       "norm_label": "botavatarroster()"
     },
     {
@@ -7382,7 +7405,7 @@
       "_origin": "ast",
       "id": "src_components_common_botavatarroster_botfleetsection",
       "community": 238,
-      "community_name": "SectionBotCompanion.tsx",
+      "community_name": "BotAvatarRoster.tsx",
       "norm_label": "botfleetsection()"
     },
     {
@@ -7393,7 +7416,7 @@
       "_origin": "ast",
       "id": "src_components_common_cmseditorialbadge",
       "community": 248,
-      "community_name": "SacredPad",
+      "community_name": "devotional.ts",
       "norm_label": "cmseditorialbadge.tsx"
     },
     {
@@ -7406,7 +7429,7 @@
       "_origin": "ast",
       "id": "src_components_common_cmseditorialbadge_cmseditorialbadgeprops",
       "community": 248,
-      "community_name": "SacredPad",
+      "community_name": "devotional.ts",
       "norm_label": "cmseditorialbadgeprops"
     },
     {
@@ -7418,7 +7441,7 @@
       "_origin": "ast",
       "id": "src_components_common_cmseditorialbadge_cmseditorialbadge",
       "community": 248,
-      "community_name": "SacredPad",
+      "community_name": "devotional.ts",
       "norm_label": "cmseditorialbadge()"
     },
     {
@@ -7735,8 +7758,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_components_common_iosactivityindicator_iosspinner",
-      "community": 18,
-      "community_name": "LiquidBotSpeedDial.tsx",
+      "community": 227,
+      "community_name": "PadavaliReader.tsx",
       "norm_label": "iosspinner()"
     },
     {
@@ -7844,8 +7867,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_components_common_sacreddiscoveryshelf_sacreddiscoveryshelfprops",
-      "community": 245,
-      "community_name": "correlationService.ts",
+      "community": 248,
+      "community_name": "devotional.ts",
       "norm_label": "sacreddiscoveryshelfprops"
     },
     {
@@ -7950,8 +7973,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_common_saintsdirectorymodal",
-      "community": 25,
-      "community_name": "SacredDatabase",
+      "community": 239,
+      "community_name": "IOSActivityIndicator.tsx",
       "norm_label": "saintsdirectorymodal.tsx"
     },
     {
@@ -7963,8 +7986,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_components_common_saintsdirectorymodal_saintsdirectorymodalprops",
-      "community": 25,
-      "community_name": "SacredDatabase",
+      "community": 239,
+      "community_name": "IOSActivityIndicator.tsx",
       "norm_label": "saintsdirectorymodalprops"
     },
     {
@@ -7975,8 +7998,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_components_common_saintsdirectorymodal_saintsdirectorymodal",
-      "community": 25,
-      "community_name": "SacredDatabase",
+      "community": 239,
+      "community_name": "IOSActivityIndicator.tsx",
       "norm_label": "saintsdirectorymodal()"
     },
     {
@@ -7987,7 +8010,7 @@
       "_origin": "ast",
       "id": "src_components_common_sanctuarybotavatar",
       "community": 238,
-      "community_name": "SectionBotCompanion.tsx",
+      "community_name": "BotAvatarRoster.tsx",
       "norm_label": "sanctuarybotavatar.tsx"
     },
     {
@@ -8000,7 +8023,7 @@
       "_origin": "ast",
       "id": "src_components_common_sanctuarybotavatar_sanctuarybotavatarprops",
       "community": 238,
-      "community_name": "SectionBotCompanion.tsx",
+      "community_name": "BotAvatarRoster.tsx",
       "norm_label": "sanctuarybotavatarprops"
     },
     {
@@ -8012,7 +8035,7 @@
       "_origin": "ast",
       "id": "src_components_common_sanctuarybotavatar_sanctuarybotavatar",
       "community": 238,
-      "community_name": "SectionBotCompanion.tsx",
+      "community_name": "BotAvatarRoster.tsx",
       "norm_label": "sanctuarybotavatar()"
     },
     {
@@ -8083,7 +8106,7 @@
       "_origin": "ast",
       "id": "src_components_common_scallopedbadge",
       "community": 5,
-      "community_name": "App",
+      "community_name": "MilestonesView.tsx",
       "norm_label": "scallopedbadge.tsx"
     },
     {
@@ -8096,7 +8119,7 @@
       "_origin": "ast",
       "id": "src_components_common_scallopedbadge_scallopedbadgeprops",
       "community": 5,
-      "community_name": "App",
+      "community_name": "MilestonesView.tsx",
       "norm_label": "scallopedbadgeprops"
     },
     {
@@ -8108,7 +8131,7 @@
       "_origin": "ast",
       "id": "src_components_common_scallopedbadge_scallopedbadge",
       "community": 5,
-      "community_name": "App",
+      "community_name": "MilestonesView.tsx",
       "norm_label": "scallopedbadge()"
     },
     {
@@ -8118,8 +8141,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_common_sectionbotcompanion",
-      "community": 238,
-      "community_name": "SectionBotCompanion.tsx",
+      "community": 230,
+      "community_name": "RagaDirectoryView.tsx",
       "norm_label": "sectionbotcompanion.tsx"
     },
     {
@@ -8131,8 +8154,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_components_common_sectionbotcompanion_sectionbotcompanionprops",
-      "community": 238,
-      "community_name": "SectionBotCompanion.tsx",
+      "community": 230,
+      "community_name": "RagaDirectoryView.tsx",
       "norm_label": "sectionbotcompanionprops"
     },
     {
@@ -8143,8 +8166,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_components_common_sectionbotcompanion_sectionbotcompanion",
-      "community": 18,
-      "community_name": "LiquidBotSpeedDial.tsx",
+      "community": 230,
+      "community_name": "RagaDirectoryView.tsx",
       "norm_label": "sectionbotcompanion()"
     },
     {
@@ -8155,7 +8178,7 @@
       "_origin": "ast",
       "id": "src_components_common_spotlightsearchmodal",
       "community": 235,
-      "community_name": "SpotlightSearchModal.tsx",
+      "community_name": "formatDevanagariNumerals",
       "norm_label": "spotlightsearchmodal.tsx"
     },
     {
@@ -8168,7 +8191,7 @@
       "_origin": "ast",
       "id": "src_components_common_spotlightsearchmodal_searchfiltertype",
       "community": 235,
-      "community_name": "SpotlightSearchModal.tsx",
+      "community_name": "formatDevanagariNumerals",
       "norm_label": "searchfiltertype"
     },
     {
@@ -8179,7 +8202,7 @@
       "_origin": "ast",
       "id": "src_components_common_spotlightsearchmodal_phonetic_dev_map",
       "community": 235,
-      "community_name": "SpotlightSearchModal.tsx",
+      "community_name": "formatDevanagariNumerals",
       "norm_label": "phonetic_dev_map"
     },
     {
@@ -8191,7 +8214,7 @@
       "_origin": "ast",
       "id": "src_components_common_spotlightsearchmodal_tophoneticlatin",
       "community": 235,
-      "community_name": "SpotlightSearchModal.tsx",
+      "community_name": "formatDevanagariNumerals",
       "norm_label": "tophoneticlatin()"
     },
     {
@@ -8203,7 +8226,7 @@
       "_origin": "ast",
       "id": "src_components_common_spotlightsearchmodal_matchesbilingual",
       "community": 235,
-      "community_name": "SpotlightSearchModal.tsx",
+      "community_name": "formatDevanagariNumerals",
       "norm_label": "matchesbilingual()"
     },
     {
@@ -8216,7 +8239,7 @@
       "_origin": "ast",
       "id": "src_components_common_spotlightsearchmodal_combineditem",
       "community": 235,
-      "community_name": "SpotlightSearchModal.tsx",
+      "community_name": "formatDevanagariNumerals",
       "norm_label": "combineditem"
     },
     {
@@ -8228,8 +8251,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_components_common_spotlightsearchmodal_spotlightsearchmodalprops",
-      "community": 252,
-      "community_name": "CanonicalGrantha",
+      "community": 19,
+      "community_name": "StaticFileCMSProvider.ts",
       "norm_label": "spotlightsearchmodalprops"
     },
     {
@@ -8240,7 +8263,7 @@
       "_origin": "ast",
       "id": "src_components_common_spotlightsearchmodal_trending_search_prompts",
       "community": 235,
-      "community_name": "SpotlightSearchModal.tsx",
+      "community_name": "formatDevanagariNumerals",
       "norm_label": "trending_search_prompts"
     },
     {
@@ -8252,7 +8275,7 @@
       "_origin": "ast",
       "id": "src_components_common_spotlightsearchmodal_spotlightsearchmodal",
       "community": 235,
-      "community_name": "SpotlightSearchModal.tsx",
+      "community_name": "formatDevanagariNumerals",
       "norm_label": "spotlightsearchmodal()"
     },
     {
@@ -8262,8 +8285,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_common_topannouncementmarquee",
-      "community": 16,
-      "community_name": "DynamicNotchNavbar.tsx",
+      "community": 4,
+      "community_name": "panchangService.ts",
       "norm_label": "topannouncementmarquee.tsx"
     },
     {
@@ -8275,8 +8298,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_components_common_topannouncementmarquee_topannouncementmarqueeprops",
-      "community": 16,
-      "community_name": "DynamicNotchNavbar.tsx",
+      "community": 4,
+      "community_name": "panchangService.ts",
       "norm_label": "topannouncementmarqueeprops"
     },
     {
@@ -8288,8 +8311,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_components_common_topannouncementmarquee_marqueeitemdata",
-      "community": 16,
-      "community_name": "DynamicNotchNavbar.tsx",
+      "community": 4,
+      "community_name": "panchangService.ts",
       "norm_label": "marqueeitemdata"
     },
     {
@@ -8299,8 +8322,8 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "src_components_common_topannouncementmarquee_ssr_baseline_date",
-      "community": 16,
-      "community_name": "DynamicNotchNavbar.tsx",
+      "community": 4,
+      "community_name": "panchangService.ts",
       "norm_label": "ssr_baseline_date"
     },
     {
@@ -8311,8 +8334,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_components_common_topannouncementmarquee_topannouncementmarquee",
-      "community": 16,
-      "community_name": "DynamicNotchNavbar.tsx",
+      "community": 4,
+      "community_name": "panchangService.ts",
       "norm_label": "topannouncementmarquee()"
     },
     {
@@ -8322,8 +8345,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_feed_emojitray",
-      "community": 243,
-      "community_name": "FeedCard.tsx",
+      "community": 2,
+      "community_name": "devotionalSummaryService.ts",
       "norm_label": "emojitray.tsx"
     },
     {
@@ -8335,8 +8358,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_components_feed_emojitray_emojitrayprops",
-      "community": 243,
-      "community_name": "FeedCard.tsx",
+      "community": 2,
+      "community_name": "devotionalSummaryService.ts",
       "norm_label": "emojitrayprops"
     },
     {
@@ -8347,8 +8370,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_components_feed_emojitray_emojitray",
-      "community": 243,
-      "community_name": "FeedCard.tsx",
+      "community": 2,
+      "community_name": "devotionalSummaryService.ts",
       "norm_label": "emojitray()"
     },
     {
@@ -8358,8 +8381,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_feed_feedcard",
-      "community": 243,
-      "community_name": "FeedCard.tsx",
+      "community": 2,
+      "community_name": "devotionalSummaryService.ts",
       "norm_label": "feedcard.tsx"
     },
     {
@@ -8371,8 +8394,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_components_feed_feedcard_feedcardprops",
-      "community": 19,
-      "community_name": "StaticFileCMSProvider.ts",
+      "community": 2,
+      "community_name": "devotionalSummaryService.ts",
       "norm_label": "feedcardprops"
     },
     {
@@ -8383,8 +8406,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_components_feed_feedcard_feedcard",
-      "community": 243,
-      "community_name": "FeedCard.tsx",
+      "community": 2,
+      "community_name": "devotionalSummaryService.ts",
       "norm_label": "feedcard()"
     },
     {
@@ -8394,8 +8417,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_focus_dhyanafocusmodal",
-      "community": 240,
-      "community_name": "DhyanaFocusModal.tsx",
+      "community": 1,
+      "community_name": "cacheService.ts",
       "norm_label": "dhyanafocusmodal.tsx"
     },
     {
@@ -8407,8 +8430,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_components_focus_dhyanafocusmodal_dhyanafocusmodalprops",
-      "community": 240,
-      "community_name": "DhyanaFocusModal.tsx",
+      "community": 1,
+      "community_name": "cacheService.ts",
       "norm_label": "dhyanafocusmodalprops"
     },
     {
@@ -8420,8 +8443,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_components_focus_dhyanafocusmodal_breathphase",
-      "community": 240,
-      "community_name": "DhyanaFocusModal.tsx",
+      "community": 1,
+      "community_name": "cacheService.ts",
       "norm_label": "breathphase"
     },
     {
@@ -8432,8 +8455,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_components_focus_dhyanafocusmodal_dhyanafocusmodal",
-      "community": 240,
-      "community_name": "DhyanaFocusModal.tsx",
+      "community": 1,
+      "community_name": "cacheService.ts",
       "norm_label": "dhyanafocusmodal()"
     },
     {
@@ -8444,7 +8467,7 @@
       "_origin": "ast",
       "id": "src_components_milestones_milestonesview",
       "community": 5,
-      "community_name": "App",
+      "community_name": "MilestonesView.tsx",
       "norm_label": "milestonesview.tsx"
     },
     {
@@ -8457,7 +8480,7 @@
       "_origin": "ast",
       "id": "src_components_milestones_milestonesview_milestonesviewprops",
       "community": 5,
-      "community_name": "App",
+      "community_name": "MilestonesView.tsx",
       "norm_label": "milestonesviewprops"
     },
     {
@@ -8470,7 +8493,7 @@
       "_origin": "ast",
       "id": "src_components_milestones_milestonesview_badgeitem",
       "community": 5,
-      "community_name": "App",
+      "community_name": "MilestonesView.tsx",
       "norm_label": "badgeitem"
     },
     {
@@ -8482,7 +8505,7 @@
       "_origin": "ast",
       "id": "src_components_milestones_milestonesview_getdevotionalstage",
       "community": 5,
-      "community_name": "App",
+      "community_name": "MilestonesView.tsx",
       "norm_label": "getdevotionalstage()"
     },
     {
@@ -8494,7 +8517,7 @@
       "_origin": "ast",
       "id": "src_components_milestones_milestonesview_milestonesview",
       "community": 5,
-      "community_name": "App",
+      "community_name": "MilestonesView.tsx",
       "norm_label": "milestonesview()"
     },
     {
@@ -8505,7 +8528,7 @@
       "_origin": "ast",
       "id": "src_components_player_floatingaudioplayer",
       "community": 244,
-      "community_name": "sacredAudioEngine.ts",
+      "community_name": "FloatingAudioPlayer.tsx",
       "norm_label": "floatingaudioplayer.tsx"
     },
     {
@@ -8518,7 +8541,7 @@
       "_origin": "ast",
       "id": "src_components_player_floatingaudioplayer_floatingaudioplayerprops",
       "community": 244,
-      "community_name": "sacredAudioEngine.ts",
+      "community_name": "FloatingAudioPlayer.tsx",
       "norm_label": "floatingaudioplayerprops"
     },
     {
@@ -8530,7 +8553,7 @@
       "_origin": "ast",
       "id": "src_components_player_floatingaudioplayer_formataudiotime",
       "community": 244,
-      "community_name": "sacredAudioEngine.ts",
+      "community_name": "FloatingAudioPlayer.tsx",
       "norm_label": "formataudiotime()"
     },
     {
@@ -8542,7 +8565,7 @@
       "_origin": "ast",
       "id": "src_components_player_floatingaudioplayer_floatingaudioplayer",
       "community": 244,
-      "community_name": "sacredAudioEngine.ts",
+      "community_name": "FloatingAudioPlayer.tsx",
       "norm_label": "floatingaudioplayer()"
     },
     {
@@ -8553,7 +8576,7 @@
       "_origin": "ast",
       "id": "src_components_reader_brajwordstudypanel",
       "community": 242,
-      "community_name": "formatDevanagariNumerals",
+      "community_name": "BrajWordStudyPanel.tsx",
       "norm_label": "brajwordstudypanel.tsx"
     },
     {
@@ -8566,7 +8589,7 @@
       "_origin": "ast",
       "id": "src_components_reader_brajwordstudypanel_brajwordstudypanelprops",
       "community": 242,
-      "community_name": "formatDevanagariNumerals",
+      "community_name": "BrajWordStudyPanel.tsx",
       "norm_label": "brajwordstudypanelprops"
     },
     {
@@ -8578,7 +8601,7 @@
       "_origin": "ast",
       "id": "src_components_reader_brajwordstudypanel_brajwordstudypanel",
       "community": 242,
-      "community_name": "formatDevanagariNumerals",
+      "community_name": "BrajWordStudyPanel.tsx",
       "norm_label": "brajwordstudypanel()"
     },
     {
@@ -8588,7 +8611,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_reader_dedicatedpadreadingview",
-      "community": 242,
+      "community": 235,
       "community_name": "formatDevanagariNumerals",
       "norm_label": "dedicatedpadreadingview.tsx"
     },
@@ -8599,7 +8622,7 @@
       "source_location": "L39",
       "_origin": "ast",
       "id": "src_components_reader_dedicatedpadreadingview_raw_raga_index",
-      "community": 242,
+      "community": 235,
       "community_name": "formatDevanagariNumerals",
       "norm_label": "raw_raga_index"
     },
@@ -8611,7 +8634,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_components_reader_dedicatedpadreadingview_resolveragaslug",
-      "community": 242,
+      "community": 235,
       "community_name": "formatDevanagariNumerals",
       "norm_label": "resolveragaslug()"
     },
@@ -8624,8 +8647,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_components_reader_dedicatedpadreadingview_dedicatedpadreadingviewprops",
-      "community": 242,
-      "community_name": "formatDevanagariNumerals",
+      "community": 248,
+      "community_name": "devotional.ts",
       "norm_label": "dedicatedpadreadingviewprops"
     },
     {
@@ -8636,7 +8659,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_components_reader_dedicatedpadreadingview_dedicatedpadreadingview",
-      "community": 242,
+      "community": 235,
       "community_name": "formatDevanagariNumerals",
       "norm_label": "dedicatedpadreadingview()"
     },
@@ -8647,8 +8670,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_reader_devotionalversepresenter",
-      "community": 237,
-      "community_name": "devotionalContentParser.ts",
+      "community": 2,
+      "community_name": "devotionalSummaryService.ts",
       "norm_label": "devotionalversepresenter.tsx"
     },
     {
@@ -8660,8 +8683,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_components_reader_devotionalversepresenter_devotionalversepresenterprops",
-      "community": 237,
-      "community_name": "devotionalContentParser.ts",
+      "community": 2,
+      "community_name": "devotionalSummaryService.ts",
       "norm_label": "devotionalversepresenterprops"
     },
     {
@@ -8672,8 +8695,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_components_reader_devotionalversepresenter_devotionalversepresenter",
-      "community": 237,
-      "community_name": "devotionalContentParser.ts",
+      "community": 227,
+      "community_name": "PadavaliReader.tsx",
       "norm_label": "devotionalversepresenter()"
     },
     {
@@ -8684,7 +8707,7 @@
       "_origin": "ast",
       "id": "src_components_reader_entityoverviewbanner",
       "community": 235,
-      "community_name": "SpotlightSearchModal.tsx",
+      "community_name": "formatDevanagariNumerals",
       "norm_label": "entityoverviewbanner.tsx"
     },
     {
@@ -8696,8 +8719,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_components_reader_entityoverviewbanner_entityoverviewbannerprops",
-      "community": 235,
-      "community_name": "SpotlightSearchModal.tsx",
+      "community": 248,
+      "community_name": "devotional.ts",
       "norm_label": "entityoverviewbannerprops"
     },
     {
@@ -8709,7 +8732,7 @@
       "_origin": "ast",
       "id": "src_components_reader_entityoverviewbanner_entityoverviewbanner",
       "community": 235,
-      "community_name": "SpotlightSearchModal.tsx",
+      "community_name": "formatDevanagariNumerals",
       "norm_label": "entityoverviewbanner()"
     },
     {
@@ -8923,8 +8946,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_components_reader_padavalireader_padavalireaderprops",
-      "community": 227,
-      "community_name": "PadavaliReader.tsx",
+      "community": 248,
+      "community_name": "devotional.ts",
       "norm_label": "padavalireaderprops"
     },
     {
@@ -9032,8 +9055,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_sections_charitradarshan",
-      "community": 30,
-      "community_name": "CharitraDarshan.tsx",
+      "community": 221,
+      "community_name": "sacredSections.ts",
       "norm_label": "charitradarshan.tsx"
     },
     {
@@ -9045,8 +9068,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_components_sections_charitradarshan_charitradarshanprops",
-      "community": 30,
-      "community_name": "CharitraDarshan.tsx",
+      "community": 221,
+      "community_name": "sacredSections.ts",
       "norm_label": "charitradarshanprops"
     },
     {
@@ -9057,8 +9080,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_components_sections_charitradarshan_charitradarshan",
-      "community": 30,
-      "community_name": "CharitraDarshan.tsx",
+      "community": 143,
+      "community_name": "entry-server.tsx",
       "norm_label": "charitradarshan()"
     },
     {
@@ -9068,8 +9091,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_sections_dhamtirthasection",
-      "community": 30,
-      "community_name": "CharitraDarshan.tsx",
+      "community": 221,
+      "community_name": "sacredSections.ts",
       "norm_label": "dhamtirthasection.tsx"
     },
     {
@@ -9081,8 +9104,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_components_sections_dhamtirthasection_dhamtirthasectionprops",
-      "community": 30,
-      "community_name": "CharitraDarshan.tsx",
+      "community": 221,
+      "community_name": "sacredSections.ts",
       "norm_label": "dhamtirthasectionprops"
     },
     {
@@ -9093,8 +9116,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_components_sections_dhamtirthasection_dhamtirthasection",
-      "community": 30,
-      "community_name": "CharitraDarshan.tsx",
+      "community": 143,
+      "community_name": "entry-server.tsx",
       "norm_label": "dhamtirthasection()"
     },
     {
@@ -9104,8 +9127,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_sections_festivalguideview",
-      "community": 247,
-      "community_name": "botBrain.ts",
+      "community": 230,
+      "community_name": "RagaDirectoryView.tsx",
       "norm_label": "festivalguideview.tsx"
     },
     {
@@ -9117,8 +9140,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_components_sections_festivalguideview_festivalguideviewprops",
-      "community": 247,
-      "community_name": "botBrain.ts",
+      "community": 230,
+      "community_name": "RagaDirectoryView.tsx",
       "norm_label": "festivalguideviewprops"
     },
     {
@@ -9129,8 +9152,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_components_sections_festivalguideview_festivalguideview",
-      "community": 228,
-      "community_name": "entry-server.tsx",
+      "community": 230,
+      "community_name": "RagaDirectoryView.tsx",
       "norm_label": "festivalguideview()"
     },
     {
@@ -9200,8 +9223,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_sections_kathasanctuary",
-      "community": 251,
-      "community_name": "KathaSanctuary.tsx",
+      "community": 221,
+      "community_name": "sacredSections.ts",
       "norm_label": "kathasanctuary.tsx"
     },
     {
@@ -9213,8 +9236,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_components_sections_kathasanctuary_kathasanctuaryprops",
-      "community": 251,
-      "community_name": "KathaSanctuary.tsx",
+      "community": 221,
+      "community_name": "sacredSections.ts",
       "norm_label": "kathasanctuaryprops"
     },
     {
@@ -9225,8 +9248,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_components_sections_kathasanctuary_kathasanctuary",
-      "community": 251,
-      "community_name": "KathaSanctuary.tsx",
+      "community": 143,
+      "community_name": "entry-server.tsx",
       "norm_label": "kathasanctuary()"
     },
     {
@@ -9237,7 +9260,7 @@
       "_origin": "ast",
       "id": "src_components_sections_knowledgebasehubview",
       "community": 143,
-      "community_name": "TopicalGuideView.tsx",
+      "community_name": "entry-server.tsx",
       "norm_label": "knowledgebasehubview.tsx"
     },
     {
@@ -9250,7 +9273,7 @@
       "_origin": "ast",
       "id": "src_components_sections_knowledgebasehubview_knowledgebasehubviewprops",
       "community": 143,
-      "community_name": "TopicalGuideView.tsx",
+      "community_name": "entry-server.tsx",
       "norm_label": "knowledgebasehubviewprops"
     },
     {
@@ -9262,7 +9285,7 @@
       "_origin": "ast",
       "id": "src_components_sections_knowledgebasehubview_knowledgebasehubview",
       "community": 143,
-      "community_name": "TopicalGuideView.tsx",
+      "community_name": "entry-server.tsx",
       "norm_label": "knowledgebasehubview()"
     },
     {
@@ -9272,8 +9295,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_sections_nityaupasanareader",
-      "community": 249,
-      "community_name": "NityaUpasanaReader.tsx",
+      "community": 221,
+      "community_name": "sacredSections.ts",
       "norm_label": "nityaupasanareader.tsx"
     },
     {
@@ -9285,8 +9308,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_components_sections_nityaupasanareader_nityaupasanareaderprops",
-      "community": 249,
-      "community_name": "NityaUpasanaReader.tsx",
+      "community": 221,
+      "community_name": "sacredSections.ts",
       "norm_label": "nityaupasanareaderprops"
     },
     {
@@ -9297,8 +9320,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_components_sections_nityaupasanareader_nityaupasanareader",
-      "community": 249,
-      "community_name": "NityaUpasanaReader.tsx",
+      "community": 143,
+      "community_name": "entry-server.tsx",
       "norm_label": "nityaupasanareader()"
     },
     {
@@ -9454,8 +9477,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_components_sections_themehubview_themehubviewprops",
-      "community": 230,
-      "community_name": "RagaDirectoryView.tsx",
+      "community": 248,
+      "community_name": "devotional.ts",
       "norm_label": "themehubviewprops"
     },
     {
@@ -9489,8 +9512,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_components_sections_themehubview_themehubview",
-      "community": 230,
-      "community_name": "RagaDirectoryView.tsx",
+      "community": 235,
+      "community_name": "formatDevanagariNumerals",
       "norm_label": "themehubview()"
     },
     {
@@ -9501,7 +9524,7 @@
       "_origin": "ast",
       "id": "src_components_sections_topicalguideview",
       "community": 143,
-      "community_name": "TopicalGuideView.tsx",
+      "community_name": "entry-server.tsx",
       "norm_label": "topicalguideview.tsx"
     },
     {
@@ -9514,7 +9537,7 @@
       "_origin": "ast",
       "id": "src_components_sections_topicalguideview_guidelangcontent",
       "community": 143,
-      "community_name": "TopicalGuideView.tsx",
+      "community_name": "entry-server.tsx",
       "norm_label": "guidelangcontent"
     },
     {
@@ -9527,7 +9550,7 @@
       "_origin": "ast",
       "id": "src_components_sections_topicalguideview_topicalguideentry",
       "community": 143,
-      "community_name": "TopicalGuideView.tsx",
+      "community_name": "entry-server.tsx",
       "norm_label": "topicalguideentry"
     },
     {
@@ -9540,7 +9563,7 @@
       "_origin": "ast",
       "id": "src_components_sections_topicalguideview_headingitem",
       "community": 143,
-      "community_name": "TopicalGuideView.tsx",
+      "community_name": "entry-server.tsx",
       "norm_label": "headingitem"
     },
     {
@@ -9551,7 +9574,7 @@
       "_origin": "ast",
       "id": "src_components_sections_topicalguideview_guides_map",
       "community": 143,
-      "community_name": "TopicalGuideView.tsx",
+      "community_name": "entry-server.tsx",
       "norm_label": "guides_map"
     },
     {
@@ -9562,7 +9585,7 @@
       "_origin": "ast",
       "id": "src_components_sections_topicalguideview_guide_items",
       "community": 143,
-      "community_name": "TopicalGuideView.tsx",
+      "community_name": "entry-server.tsx",
       "norm_label": "guide_items"
     },
     {
@@ -9575,7 +9598,7 @@
       "_origin": "ast",
       "id": "src_components_sections_topicalguideview_topicalguideviewprops",
       "community": 143,
-      "community_name": "TopicalGuideView.tsx",
+      "community_name": "entry-server.tsx",
       "norm_label": "topicalguideviewprops"
     },
     {
@@ -9587,7 +9610,7 @@
       "_origin": "ast",
       "id": "src_components_sections_topicalguideview_topicalguideview",
       "community": 143,
-      "community_name": "TopicalGuideView.tsx",
+      "community_name": "entry-server.tsx",
       "norm_label": "topicalguideview()"
     },
     {
@@ -9597,8 +9620,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_sections_index",
-      "community": 30,
-      "community_name": "CharitraDarshan.tsx",
+      "community": 221,
+      "community_name": "sacredSections.ts",
       "norm_label": "sections/index.ts"
     },
     {
@@ -9608,8 +9631,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_smaran_ashtayamatimelinedeck",
-      "community": 16,
-      "community_name": "DynamicNotchNavbar.tsx",
+      "community": 220,
+      "community_name": "AshtayamaTimelineDeck.tsx",
       "norm_label": "ashtayamatimelinedeck.tsx"
     },
     {
@@ -9619,8 +9642,8 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "src_components_smaran_ashtayamatimelinedeck_ashtayama_artworks",
-      "community": 16,
-      "community_name": "DynamicNotchNavbar.tsx",
+      "community": 220,
+      "community_name": "AshtayamaTimelineDeck.tsx",
       "norm_label": "ashtayama_artworks"
     },
     {
@@ -9632,8 +9655,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_components_smaran_ashtayamatimelinedeck_ashtayamatimelinedeckprops",
-      "community": 16,
-      "community_name": "DynamicNotchNavbar.tsx",
+      "community": 220,
+      "community_name": "AshtayamaTimelineDeck.tsx",
       "norm_label": "ashtayamatimelinedeckprops"
     },
     {
@@ -9644,8 +9667,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_components_smaran_ashtayamatimelinedeck_ashtayamatimelinedeck",
-      "community": 16,
-      "community_name": "DynamicNotchNavbar.tsx",
+      "community": 220,
+      "community_name": "AshtayamaTimelineDeck.tsx",
       "norm_label": "ashtayamatimelinedeck()"
     },
     {
@@ -9691,8 +9714,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_smaran_categoriesrow",
-      "community": 239,
-      "community_name": "IOSActivityIndicator.tsx",
+      "community": 30,
+      "community_name": "CategoriesRow.tsx",
       "norm_label": "categoriesrow.tsx"
     },
     {
@@ -9704,8 +9727,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_components_smaran_categoriesrow_contentbartab",
-      "community": 239,
-      "community_name": "IOSActivityIndicator.tsx",
+      "community": 30,
+      "community_name": "CategoriesRow.tsx",
       "norm_label": "contentbartab"
     },
     {
@@ -9717,8 +9740,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_components_smaran_categoriesrow_categoriesrowprops",
-      "community": 239,
-      "community_name": "IOSActivityIndicator.tsx",
+      "community": 30,
+      "community_name": "CategoriesRow.tsx",
       "norm_label": "categoriesrowprops"
     },
     {
@@ -9729,8 +9752,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_components_smaran_categoriesrow_categoriesrow",
-      "community": 239,
-      "community_name": "IOSActivityIndicator.tsx",
+      "community": 30,
+      "community_name": "CategoriesRow.tsx",
       "norm_label": "categoriesrow()"
     },
     {
@@ -10019,8 +10042,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_components_smaran_sacredsectionsbanner_sacredsectionsbanner",
-      "community": 223,
-      "community_name": "NavTab",
+      "community": 143,
+      "community_name": "entry-server.tsx",
       "norm_label": "sacredsectionsbanner()"
     },
     {
@@ -10030,8 +10053,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_smaran_sadhanapillarmodal",
-      "community": 242,
-      "community_name": "formatDevanagariNumerals",
+      "community": 248,
+      "community_name": "devotional.ts",
       "norm_label": "sadhanapillarmodal.tsx"
     },
     {
@@ -10043,8 +10066,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_components_smaran_sadhanapillarmodal_pillartype",
-      "community": 242,
-      "community_name": "formatDevanagariNumerals",
+      "community": 7,
+      "community_name": "App.tsx",
       "norm_label": "pillartype"
     },
     {
@@ -10056,8 +10079,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_components_smaran_sadhanapillarmodal_sadhanapillarmodalprops",
-      "community": 242,
-      "community_name": "formatDevanagariNumerals",
+      "community": 248,
+      "community_name": "devotional.ts",
       "norm_label": "sadhanapillarmodalprops"
     },
     {
@@ -10068,8 +10091,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_components_smaran_sadhanapillarmodal_sadhanapillarmodal",
-      "community": 242,
-      "community_name": "formatDevanagariNumerals",
+      "community": 248,
+      "community_name": "devotional.ts",
       "norm_label": "sadhanapillarmodal()"
     },
     {
@@ -10079,8 +10102,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_smaran_sadhanaringprogress",
-      "community": 16,
-      "community_name": "DynamicNotchNavbar.tsx",
+      "community": 248,
+      "community_name": "devotional.ts",
       "norm_label": "sadhanaringprogress.tsx"
     },
     {
@@ -10090,8 +10113,8 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "src_components_smaran_sadhanaringprogress_nitya_darshan_plates",
-      "community": 16,
-      "community_name": "DynamicNotchNavbar.tsx",
+      "community": 248,
+      "community_name": "devotional.ts",
       "norm_label": "nitya_darshan_plates"
     },
     {
@@ -10103,8 +10126,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_components_smaran_sadhanaringprogress_sadhanaringprogressprops",
-      "community": 16,
-      "community_name": "DynamicNotchNavbar.tsx",
+      "community": 248,
+      "community_name": "devotional.ts",
       "norm_label": "sadhanaringprogressprops"
     },
     {
@@ -10127,7 +10150,7 @@
       "_origin": "ast",
       "id": "src_data_botroster",
       "community": 238,
-      "community_name": "SectionBotCompanion.tsx",
+      "community_name": "BotAvatarRoster.tsx",
       "norm_label": "botroster.ts"
     },
     {
@@ -10140,7 +10163,7 @@
       "_origin": "ast",
       "id": "src_data_botroster_sanctuarybotagent",
       "community": 238,
-      "community_name": "SectionBotCompanion.tsx",
+      "community_name": "BotAvatarRoster.tsx",
       "norm_label": "sanctuarybotagent"
     },
     {
@@ -10162,7 +10185,7 @@
       "_origin": "ast",
       "id": "src_data_brajdictionary",
       "community": 242,
-      "community_name": "formatDevanagariNumerals",
+      "community_name": "BrajWordStudyPanel.tsx",
       "norm_label": "brajdictionary.ts"
     },
     {
@@ -10175,7 +10198,7 @@
       "_origin": "ast",
       "id": "src_data_brajdictionary_worddefinition",
       "community": 242,
-      "community_name": "formatDevanagariNumerals",
+      "community_name": "BrajWordStudyPanel.tsx",
       "norm_label": "worddefinition"
     },
     {
@@ -10186,7 +10209,7 @@
       "_origin": "ast",
       "id": "src_data_brajdictionary_braj_dictionary",
       "community": 242,
-      "community_name": "formatDevanagariNumerals",
+      "community_name": "BrajWordStudyPanel.tsx",
       "norm_label": "braj_dictionary"
     },
     {
@@ -10198,7 +10221,7 @@
       "_origin": "ast",
       "id": "src_data_brajdictionary_lookupbrajword",
       "community": 242,
-      "community_name": "formatDevanagariNumerals",
+      "community_name": "BrajWordStudyPanel.tsx",
       "norm_label": "lookupbrajword()"
     },
     {
@@ -10210,7 +10233,7 @@
       "_origin": "ast",
       "id": "src_data_brajdictionary_extractversedictionarywords",
       "community": 242,
-      "community_name": "formatDevanagariNumerals",
+      "community_name": "BrajWordStudyPanel.tsx",
       "norm_label": "extractversedictionarywords()"
     },
     {
@@ -10221,7 +10244,7 @@
       "_origin": "ast",
       "id": "src_data_faqdata",
       "community": 143,
-      "community_name": "TopicalGuideView.tsx",
+      "community_name": "entry-server.tsx",
       "norm_label": "faqdata.ts"
     },
     {
@@ -10234,7 +10257,7 @@
       "_origin": "ast",
       "id": "src_data_faqdata_bilingualfaq",
       "community": 143,
-      "community_name": "TopicalGuideView.tsx",
+      "community_name": "entry-server.tsx",
       "norm_label": "bilingualfaq"
     },
     {
@@ -10245,7 +10268,7 @@
       "_origin": "ast",
       "id": "src_data_faqdata_bilingual_faqs",
       "community": 143,
-      "community_name": "TopicalGuideView.tsx",
+      "community_name": "entry-server.tsx",
       "norm_label": "bilingual_faqs"
     },
     {
@@ -10277,8 +10300,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_data_festivalsdata",
-      "community": 247,
-      "community_name": "botBrain.ts",
+      "community": 4,
+      "community_name": "panchangService.ts",
       "norm_label": "festivalsdata.ts"
     },
     {
@@ -10290,8 +10313,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_data_festivalsdata_festivalfaq",
-      "community": 247,
-      "community_name": "botBrain.ts",
+      "community": 4,
+      "community_name": "panchangService.ts",
       "norm_label": "festivalfaq"
     },
     {
@@ -10303,8 +10326,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_data_festivalsdata_festivalguideentry",
-      "community": 247,
-      "community_name": "botBrain.ts",
+      "community": 4,
+      "community_name": "panchangService.ts",
       "norm_label": "festivalguideentry"
     },
     {
@@ -10314,8 +10337,8 @@
       "source_location": "L35",
       "_origin": "ast",
       "id": "src_data_festivalsdata_festivals_list",
-      "community": 247,
-      "community_name": "botBrain.ts",
+      "community": 4,
+      "community_name": "panchangService.ts",
       "norm_label": "festivals_list"
     },
     {
@@ -10325,8 +10348,8 @@
       "source_location": "L218",
       "_origin": "ast",
       "id": "src_data_festivalsdata_festivals_by_slug",
-      "community": 247,
-      "community_name": "botBrain.ts",
+      "community": 230,
+      "community_name": "RagaDirectoryView.tsx",
       "norm_label": "festivals_by_slug"
     },
     {
@@ -10337,7 +10360,7 @@
       "_origin": "ast",
       "id": "src_data_knowledgecatalog",
       "community": 143,
-      "community_name": "TopicalGuideView.tsx",
+      "community_name": "entry-server.tsx",
       "norm_label": "knowledgecatalog.ts"
     },
     {
@@ -10350,7 +10373,7 @@
       "_origin": "ast",
       "id": "src_data_knowledgecatalog_knowledgecategoryid",
       "community": 143,
-      "community_name": "TopicalGuideView.tsx",
+      "community_name": "entry-server.tsx",
       "norm_label": "knowledgecategoryid"
     },
     {
@@ -10363,7 +10386,7 @@
       "_origin": "ast",
       "id": "src_data_knowledgecatalog_knowledgecategory",
       "community": 143,
-      "community_name": "TopicalGuideView.tsx",
+      "community_name": "entry-server.tsx",
       "norm_label": "knowledgecategory"
     },
     {
@@ -10376,7 +10399,7 @@
       "_origin": "ast",
       "id": "src_data_knowledgecatalog_knowledgecatalogitem",
       "community": 143,
-      "community_name": "TopicalGuideView.tsx",
+      "community_name": "entry-server.tsx",
       "norm_label": "knowledgecatalogitem"
     },
     {
@@ -10387,7 +10410,7 @@
       "_origin": "ast",
       "id": "src_data_knowledgecatalog_knowledge_categories",
       "community": 143,
-      "community_name": "TopicalGuideView.tsx",
+      "community_name": "entry-server.tsx",
       "norm_label": "knowledge_categories"
     },
     {
@@ -10398,7 +10421,7 @@
       "_origin": "ast",
       "id": "src_data_knowledgecatalog_knowledge_catalog",
       "community": 143,
-      "community_name": "TopicalGuideView.tsx",
+      "community_name": "entry-server.tsx",
       "norm_label": "knowledge_catalog"
     },
     {
@@ -10408,8 +10431,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_data_padas",
-      "community": 3,
-      "community_name": "sacredDatabase.ts",
+      "community": 237,
+      "community_name": "padas.ts",
       "norm_label": "padas.ts"
     },
     {
@@ -10419,8 +10442,8 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "src_data_padas_sacred_pads",
-      "community": 3,
-      "community_name": "sacredDatabase.ts",
+      "community": 237,
+      "community_name": "padas.ts",
       "norm_label": "sacred_pads"
     },
     {
@@ -10430,7 +10453,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_entry_server",
-      "community": 228,
+      "community": 143,
       "community_name": "entry-server.tsx",
       "norm_label": "entry-server.tsx"
     },
@@ -10441,7 +10464,7 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "src_entry_server_catalog_padas_map",
-      "community": 228,
+      "community": 143,
       "community_name": "entry-server.tsx",
       "norm_label": "catalog_padas_map"
     },
@@ -10452,7 +10475,7 @@
       "source_location": "L54",
       "_origin": "ast",
       "id": "src_entry_server_topical_guides_meta",
-      "community": 228,
+      "community": 143,
       "community_name": "entry-server.tsx",
       "norm_label": "topical_guides_meta"
     },
@@ -10464,7 +10487,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_entry_server_ensuredatabaseprewarmed",
-      "community": 228,
+      "community": 143,
       "community_name": "entry-server.tsx",
       "norm_label": "ensuredatabaseprewarmed()"
     },
@@ -10477,7 +10500,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_entry_server_renderresult",
-      "community": 228,
+      "community": 143,
       "community_name": "entry-server.tsx",
       "norm_label": "renderresult"
     },
@@ -10489,7 +10512,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_entry_server_render",
-      "community": 228,
+      "community": 143,
       "community_name": "entry-server.tsx",
       "norm_label": "render()"
     },
@@ -10718,7 +10741,7 @@
       "_origin": "ast",
       "id": "src_hooks_useslidingindicator",
       "community": 244,
-      "community_name": "sacredAudioEngine.ts",
+      "community_name": "FloatingAudioPlayer.tsx",
       "norm_label": "useslidingindicator.ts"
     },
     {
@@ -10731,7 +10754,7 @@
       "_origin": "ast",
       "id": "src_hooks_useslidingindicator_indicatorgeometry",
       "community": 244,
-      "community_name": "sacredAudioEngine.ts",
+      "community_name": "FloatingAudioPlayer.tsx",
       "norm_label": "indicatorgeometry"
     },
     {
@@ -10743,7 +10766,7 @@
       "_origin": "ast",
       "id": "src_hooks_useslidingindicator_useslidingindicator",
       "community": 244,
-      "community_name": "sacredAudioEngine.ts",
+      "community_name": "FloatingAudioPlayer.tsx",
       "norm_label": "useslidingindicator()"
     },
     {
@@ -10776,8 +10799,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_main",
-      "community": 7,
-      "community_name": "App.tsx",
+      "community": 222,
+      "community_name": "main.tsx",
       "norm_label": "main.tsx"
     },
     {
@@ -10787,8 +10810,8 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "src_main_rootelement",
-      "community": 7,
-      "community_name": "App.tsx",
+      "community": 222,
+      "community_name": "main.tsx",
       "norm_label": "rootelement"
     },
     {
@@ -10798,8 +10821,8 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "src_main_seoprerender",
-      "community": 7,
-      "community_name": "App.tsx",
+      "community": 222,
+      "community_name": "main.tsx",
       "norm_label": "seoprerender"
     },
     {
@@ -10929,8 +10952,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_services_botbrain",
-      "community": 247,
-      "community_name": "botBrain.ts",
+      "community": 4,
+      "community_name": "panchangService.ts",
       "norm_label": "botbrain.ts"
     },
     {
@@ -10979,7 +11002,7 @@
       "_origin": "ast",
       "id": "src_services_botgroqengine_botcategoryid",
       "community": 238,
-      "community_name": "SectionBotCompanion.tsx",
+      "community_name": "BotAvatarRoster.tsx",
       "norm_label": "botcategoryid"
     },
     {
@@ -10990,7 +11013,7 @@
       "_origin": "ast",
       "id": "src_services_botgroqengine_bot_categories",
       "community": 238,
-      "community_name": "SectionBotCompanion.tsx",
+      "community_name": "BotAvatarRoster.tsx",
       "norm_label": "bot_categories"
     },
     {
@@ -11024,7 +11047,7 @@
       "_origin": "ast",
       "id": "src_services_botgroqengine_getbotcategory",
       "community": 238,
-      "community_name": "SectionBotCompanion.tsx",
+      "community_name": "BotAvatarRoster.tsx",
       "norm_label": "getbotcategory()"
     },
     {
@@ -11059,8 +11082,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_services_botgroqengine_getbothomesection",
-      "community": 18,
-      "community_name": "LiquidBotSpeedDial.tsx",
+      "community": 238,
+      "community_name": "BotAvatarRoster.tsx",
       "norm_label": "getbothomesection()"
     },
     {
@@ -11504,7 +11527,7 @@
       "_origin": "ast",
       "id": "src_services_cacheservice_reconcilesadhana",
       "community": 5,
-      "community_name": "App",
+      "community_name": "MilestonesView.tsx",
       "norm_label": "reconcilesadhana()"
     },
     {
@@ -11516,7 +11539,7 @@
       "_origin": "ast",
       "id": "src_services_cacheservice_reconciledhyanaimpact",
       "community": 5,
-      "community_name": "App",
+      "community_name": "MilestonesView.tsx",
       "norm_label": "reconciledhyanaimpact()"
     },
     {
@@ -11551,8 +11574,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_services_cacheservice_safelocalstorageget",
-      "community": 1,
-      "community_name": "cacheService.ts",
+      "community": 5,
+      "community_name": "MilestonesView.tsx",
       "norm_label": "safelocalstorageget()"
     },
     {
@@ -11563,8 +11586,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_services_cacheservice_safelocalstorageset",
-      "community": 227,
-      "community_name": "PadavaliReader.tsx",
+      "community": 1,
+      "community_name": "cacheService.ts",
       "norm_label": "safelocalstorageset()"
     },
     {
@@ -11575,8 +11598,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_services_cacheservice_broadcastsync",
-      "community": 227,
-      "community_name": "PadavaliReader.tsx",
+      "community": 1,
+      "community_name": "cacheService.ts",
       "norm_label": "broadcastsync()"
     },
     {
@@ -11588,7 +11611,7 @@
       "_origin": "ast",
       "id": "src_services_cacheservice_loadcachedsadhanasync",
       "community": 5,
-      "community_name": "App",
+      "community_name": "MilestonesView.tsx",
       "norm_label": "loadcachedsadhanasync()"
     },
     {
@@ -11600,7 +11623,7 @@
       "_origin": "ast",
       "id": "src_services_cacheservice_loadcachedsadhana",
       "community": 5,
-      "community_name": "App",
+      "community_name": "MilestonesView.tsx",
       "norm_label": "loadcachedsadhana()"
     },
     {
@@ -11611,8 +11634,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_services_cacheservice_persistsadhana",
-      "community": 227,
-      "community_name": "PadavaliReader.tsx",
+      "community": 1,
+      "community_name": "cacheService.ts",
       "norm_label": "persistsadhana()"
     },
     {
@@ -11623,8 +11646,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_services_cacheservice_getfeedinteractionssync",
-      "community": 243,
-      "community_name": "FeedCard.tsx",
+      "community": 2,
+      "community_name": "devotionalSummaryService.ts",
       "norm_label": "getfeedinteractionssync()"
     },
     {
@@ -11635,8 +11658,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_services_cacheservice_getfeedinteractions",
-      "community": 243,
-      "community_name": "FeedCard.tsx",
+      "community": 1,
+      "community_name": "cacheService.ts",
       "norm_label": "getfeedinteractions()"
     },
     {
@@ -11647,8 +11670,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_services_cacheservice_savefeedinteraction",
-      "community": 243,
-      "community_name": "FeedCard.tsx",
+      "community": 2,
+      "community_name": "devotionalSummaryService.ts",
       "norm_label": "savefeedinteraction()"
     },
     {
@@ -11755,8 +11778,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_services_cacheservice_initmultitabsync",
-      "community": 5,
-      "community_name": "App",
+      "community": 227,
+      "community_name": "PadavaliReader.tsx",
       "norm_label": "initmultitabsync()"
     },
     {
@@ -11778,7 +11801,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_services_cacheservice_formatdevanagarinumerals",
-      "community": 242,
+      "community": 235,
       "community_name": "formatDevanagariNumerals",
       "norm_label": "formatdevanagarinumerals()"
     },
@@ -11790,8 +11813,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_services_cacheservice_computemantracount",
-      "community": 242,
-      "community_name": "formatDevanagariNumerals",
+      "community": 248,
+      "community_name": "devotional.ts",
       "norm_label": "computemantracount()"
     },
     {
@@ -11802,8 +11825,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_services_cacheservice_computeprogresspercent",
-      "community": 242,
-      "community_name": "formatDevanagariNumerals",
+      "community": 1,
+      "community_name": "cacheService.ts",
       "norm_label": "computeprogresspercent()"
     },
     {
@@ -11814,8 +11837,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_services_cacheservice_computestreakstatus",
-      "community": 242,
-      "community_name": "formatDevanagariNumerals",
+      "community": 1,
+      "community_name": "cacheService.ts",
       "norm_label": "computestreakstatus()"
     },
     {
@@ -11839,8 +11862,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_services_cacheservice_computesadhanasummary",
-      "community": 242,
-      "community_name": "formatDevanagariNumerals",
+      "community": 1,
+      "community_name": "cacheService.ts",
       "norm_label": "computesadhanasummary()"
     },
     {
@@ -11851,8 +11874,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_services_cacheservice_computeashtayamaphase",
-      "community": 16,
-      "community_name": "DynamicNotchNavbar.tsx",
+      "community": 4,
+      "community_name": "panchangService.ts",
       "norm_label": "computeashtayamaphase()"
     },
     {
@@ -11864,7 +11887,7 @@
       "_origin": "ast",
       "id": "src_services_cacheservice_loaddhyanaimpactsync",
       "community": 5,
-      "community_name": "App",
+      "community_name": "MilestonesView.tsx",
       "norm_label": "loaddhyanaimpactsync()"
     },
     {
@@ -11887,7 +11910,7 @@
       "_origin": "ast",
       "id": "src_services_cacheservice_loaddhyanaimpact",
       "community": 5,
-      "community_name": "App",
+      "community_name": "MilestonesView.tsx",
       "norm_label": "loaddhyanaimpact()"
     },
     {
@@ -11920,8 +11943,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_services_cacheservice_computedhyanaflowstage",
-      "community": 240,
-      "community_name": "DhyanaFocusModal.tsx",
+      "community": 1,
+      "community_name": "cacheService.ts",
       "norm_label": "computedhyanaflowstage()"
     },
     {
@@ -11932,8 +11955,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_services_cacheservice_computechittashantiscore",
-      "community": 240,
-      "community_name": "DhyanaFocusModal.tsx",
+      "community": 1,
+      "community_name": "cacheService.ts",
       "norm_label": "computechittashantiscore()"
     },
     {
@@ -11956,8 +11979,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_services_cacheservice_recorddhyanasession",
-      "community": 240,
-      "community_name": "DhyanaFocusModal.tsx",
+      "community": 1,
+      "community_name": "cacheService.ts",
       "norm_label": "recorddhyanasession()"
     },
     {
@@ -11979,8 +12002,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_services_cacheservice_savesacredreflection",
-      "community": 227,
-      "community_name": "PadavaliReader.tsx",
+      "community": 1,
+      "community_name": "cacheService.ts",
       "norm_label": "savesacredreflection()"
     },
     {
@@ -12001,8 +12024,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_services_chimeservice",
-      "community": 249,
-      "community_name": "NityaUpasanaReader.tsx",
+      "community": 221,
+      "community_name": "sacredSections.ts",
       "norm_label": "chimeservice.ts"
     },
     {
@@ -12014,8 +12037,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_services_chimeservice_chimetype",
-      "community": 249,
-      "community_name": "NityaUpasanaReader.tsx",
+      "community": 221,
+      "community_name": "sacredSections.ts",
       "norm_label": "chimetype"
     },
     {
@@ -12025,8 +12048,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "src_services_chimeservice_chime_paths",
-      "community": 249,
-      "community_name": "NityaUpasanaReader.tsx",
+      "community": 221,
+      "community_name": "sacredSections.ts",
       "norm_label": "chime_paths"
     },
     {
@@ -12205,8 +12228,8 @@
       "source_location": "L306",
       "_origin": "ast",
       "id": "src_services_chimeservice_chimeservice",
-      "community": 249,
-      "community_name": "NityaUpasanaReader.tsx",
+      "community": 221,
+      "community_name": "sacredSections.ts",
       "norm_label": "chimeservice"
     },
     {
@@ -12229,8 +12252,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_services_cms_cmsprovider_icmsprovider",
-      "community": 15,
-      "community_name": "ICMSProvider",
+      "community": 19,
+      "community_name": "StaticFileCMSProvider.ts",
       "norm_label": "icmsprovider"
     },
     {
@@ -12241,8 +12264,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_services_cms_cmsprovider_icmsprovider_checkconnection",
-      "community": 15,
-      "community_name": "ICMSProvider",
+      "community": 19,
+      "community_name": "StaticFileCMSProvider.ts",
       "norm_label": ".checkconnection()"
     },
     {
@@ -12253,8 +12276,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_services_cms_cmsprovider_icmsprovider_getpadas",
-      "community": 248,
-      "community_name": "SacredPad",
+      "community": 19,
+      "community_name": "StaticFileCMSProvider.ts",
       "norm_label": ".getpadas()"
     },
     {
@@ -12265,8 +12288,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_services_cms_cmsprovider_icmsprovider_getpadbyid",
-      "community": 15,
-      "community_name": "ICMSProvider",
+      "community": 19,
+      "community_name": "StaticFileCMSProvider.ts",
       "norm_label": ".getpadbyid()"
     },
     {
@@ -12277,8 +12300,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_services_cms_cmsprovider_icmsprovider_getgranthas",
-      "community": 252,
-      "community_name": "CanonicalGrantha",
+      "community": 19,
+      "community_name": "StaticFileCMSProvider.ts",
       "norm_label": ".getgranthas()"
     },
     {
@@ -12289,8 +12312,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_services_cms_cmsprovider_icmsprovider_getsaints",
-      "community": 25,
-      "community_name": "SacredDatabase",
+      "community": 19,
+      "community_name": "StaticFileCMSProvider.ts",
       "norm_label": ".getsaints()"
     },
     {
@@ -12325,8 +12348,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_services_cms_cmsprovider_icmsprovider_savedraftpad",
-      "community": 15,
-      "community_name": "ICMSProvider",
+      "community": 19,
+      "community_name": "StaticFileCMSProvider.ts",
       "norm_label": ".savedraftpad()"
     },
     {
@@ -12337,8 +12360,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_services_cms_cmsprovider_icmsprovider_publishpad",
-      "community": 15,
-      "community_name": "ICMSProvider",
+      "community": 19,
+      "community_name": "StaticFileCMSProvider.ts",
       "norm_label": ".publishpad()"
     },
     {
@@ -12349,8 +12372,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_services_cms_cmsprovider_icmsprovider_deletepad",
-      "community": 15,
-      "community_name": "ICMSProvider",
+      "community": 19,
+      "community_name": "StaticFileCMSProvider.ts",
       "norm_label": ".deletepad()"
     },
     {
@@ -12361,8 +12384,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_services_cms_cmsprovider_icmsprovider_exportmanifest",
-      "community": 15,
-      "community_name": "ICMSProvider",
+      "community": 19,
+      "community_name": "StaticFileCMSProvider.ts",
       "norm_label": ".exportmanifest()"
     },
     {
@@ -12373,8 +12396,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_services_cms_cmsprovider_icmsprovider_importmanifest",
-      "community": 15,
-      "community_name": "ICMSProvider",
+      "community": 19,
+      "community_name": "StaticFileCMSProvider.ts",
       "norm_label": ".importmanifest()"
     },
     {
@@ -12445,8 +12468,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_services_cms_headlessapicmsprovider_headlessapicmsprovider_getpadas",
-      "community": 248,
-      "community_name": "SacredPad",
+      "community": 250,
+      "community_name": "HeadlessAPICMSProvider",
       "norm_label": ".getpadas()"
     },
     {
@@ -12541,8 +12564,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_services_cms_staticfilecmsprovider_staticfilecmsprovider",
-      "community": 25,
-      "community_name": "SacredDatabase",
+      "community": 19,
+      "community_name": "StaticFileCMSProvider.ts",
       "norm_label": "staticfilecmsprovider"
     },
     {
@@ -12553,8 +12576,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_services_cms_staticfilecmsprovider_staticfilecmsprovider_checkconnection",
-      "community": 25,
-      "community_name": "SacredDatabase",
+      "community": 19,
+      "community_name": "StaticFileCMSProvider.ts",
       "norm_label": ".checkconnection()"
     },
     {
@@ -12565,8 +12588,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_services_cms_staticfilecmsprovider_staticfilecmsprovider_getpadas",
-      "community": 25,
-      "community_name": "SacredDatabase",
+      "community": 19,
+      "community_name": "StaticFileCMSProvider.ts",
       "norm_label": ".getpadas()"
     },
     {
@@ -12577,8 +12600,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_services_cms_staticfilecmsprovider_staticfilecmsprovider_getpadbyid",
-      "community": 25,
-      "community_name": "SacredDatabase",
+      "community": 19,
+      "community_name": "StaticFileCMSProvider.ts",
       "norm_label": ".getpadbyid()"
     },
     {
@@ -12589,8 +12612,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_services_cms_staticfilecmsprovider_staticfilecmsprovider_getgranthas",
-      "community": 25,
-      "community_name": "SacredDatabase",
+      "community": 19,
+      "community_name": "StaticFileCMSProvider.ts",
       "norm_label": ".getgranthas()"
     },
     {
@@ -12601,8 +12624,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_services_cms_staticfilecmsprovider_staticfilecmsprovider_getsaints",
-      "community": 25,
-      "community_name": "SacredDatabase",
+      "community": 19,
+      "community_name": "StaticFileCMSProvider.ts",
       "norm_label": ".getsaints()"
     },
     {
@@ -12613,8 +12636,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_services_cms_staticfilecmsprovider_staticfilecmsprovider_getashtayamaschedule",
-      "community": 16,
-      "community_name": "DynamicNotchNavbar.tsx",
+      "community": 19,
+      "community_name": "StaticFileCMSProvider.ts",
       "norm_label": ".getashtayamaschedule()"
     },
     {
@@ -12637,8 +12660,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_services_cms_staticfilecmsprovider_staticfilecmsprovider_exportmanifest",
-      "community": 25,
-      "community_name": "SacredDatabase",
+      "community": 19,
+      "community_name": "StaticFileCMSProvider.ts",
       "norm_label": ".exportmanifest()"
     },
     {
@@ -12648,8 +12671,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_services_cms_index",
-      "community": 248,
-      "community_name": "SacredPad",
+      "community": 19,
+      "community_name": "StaticFileCMSProvider.ts",
       "norm_label": "cms/index.ts"
     },
     {
@@ -12662,7 +12685,7 @@
       "_origin": "ast",
       "id": "src_services_cms_index_cmsservice",
       "community": 15,
-      "community_name": "ICMSProvider",
+      "community_name": "CMSService",
       "norm_label": "cmsservice"
     },
     {
@@ -12674,7 +12697,7 @@
       "_origin": "ast",
       "id": "src_services_cms_index_cmsservice_constructor",
       "community": 15,
-      "community_name": "ICMSProvider",
+      "community_name": "CMSService",
       "norm_label": ".constructor()"
     },
     {
@@ -12686,7 +12709,7 @@
       "_origin": "ast",
       "id": "src_services_cms_index_cmsservice_getinstance",
       "community": 15,
-      "community_name": "ICMSProvider",
+      "community_name": "CMSService",
       "norm_label": ".getinstance()"
     },
     {
@@ -12698,7 +12721,7 @@
       "_origin": "ast",
       "id": "src_services_cms_index_cmsservice_getactiveprovider",
       "community": 15,
-      "community_name": "ICMSProvider",
+      "community_name": "CMSService",
       "norm_label": ".getactiveprovider()"
     },
     {
@@ -12710,7 +12733,7 @@
       "_origin": "ast",
       "id": "src_services_cms_index_cmsservice_setprovider",
       "community": 15,
-      "community_name": "ICMSProvider",
+      "community_name": "CMSService",
       "norm_label": ".setprovider()"
     },
     {
@@ -12721,8 +12744,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_services_cms_index_cmsservice_getpadas",
-      "community": 248,
-      "community_name": "SacredPad",
+      "community": 15,
+      "community_name": "CMSService",
       "norm_label": ".getpadas()"
     },
     {
@@ -12734,7 +12757,7 @@
       "_origin": "ast",
       "id": "src_services_cms_index_cmsservice_getpadbyid",
       "community": 15,
-      "community_name": "ICMSProvider",
+      "community_name": "CMSService",
       "norm_label": ".getpadbyid()"
     },
     {
@@ -12745,8 +12768,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_services_cms_index_cmsservice_getgranthas",
-      "community": 252,
-      "community_name": "CanonicalGrantha",
+      "community": 15,
+      "community_name": "CMSService",
       "norm_label": ".getgranthas()"
     },
     {
@@ -12757,8 +12780,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_services_cms_index_cmsservice_getsaints",
-      "community": 25,
-      "community_name": "SacredDatabase",
+      "community": 19,
+      "community_name": "StaticFileCMSProvider.ts",
       "norm_label": ".getsaints()"
     },
     {
@@ -12794,7 +12817,7 @@
       "_origin": "ast",
       "id": "src_services_cms_index_cmsservice_exportfullcmsmanifest",
       "community": 15,
-      "community_name": "ICMSProvider",
+      "community_name": "CMSService",
       "norm_label": ".exportfullcmsmanifest()"
     },
     {
@@ -12806,7 +12829,7 @@
       "_origin": "ast",
       "id": "src_services_cms_index_cmsservice_downloadcmsmanifestfile",
       "community": 15,
-      "community_name": "ICMSProvider",
+      "community_name": "CMSService",
       "norm_label": ".downloadcmsmanifestfile()"
     },
     {
@@ -12817,7 +12840,7 @@
       "_origin": "ast",
       "id": "src_services_cms_index_cms",
       "community": 248,
-      "community_name": "SacredPad",
+      "community_name": "devotional.ts",
       "norm_label": "cms"
     },
     {
@@ -13033,8 +13056,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_services_devotionalsummaryservice_devotionalsummaryrequest",
-      "community": 240,
-      "community_name": "DhyanaFocusModal.tsx",
+      "community": 1,
+      "community_name": "cacheService.ts",
       "norm_label": "devotionalsummaryrequest"
     },
     {
@@ -13344,7 +13367,7 @@
       "_origin": "ast",
       "id": "src_services_devotionalvisuals_getsaintportrait",
       "community": 235,
-      "community_name": "SpotlightSearchModal.tsx",
+      "community_name": "formatDevanagariNumerals",
       "norm_label": "getsaintportrait()"
     },
     {
@@ -13356,7 +13379,7 @@
       "_origin": "ast",
       "id": "src_services_devotionalvisuals_getbookcoverconfig",
       "community": 235,
-      "community_name": "SpotlightSearchModal.tsx",
+      "community_name": "formatDevanagariNumerals",
       "norm_label": "getbookcoverconfig()"
     },
     {
@@ -13415,8 +13438,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_services_devotionalvisuals_getartworkobjectposition",
-      "community": 30,
-      "community_name": "CharitraDarshan.tsx",
+      "community": 143,
+      "community_name": "entry-server.tsx",
       "norm_label": "getartworkobjectposition()"
     },
     {
@@ -13427,8 +13450,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_services_devotionalvisuals_getepicdarshanvisual",
-      "community": 227,
-      "community_name": "PadavaliReader.tsx",
+      "community": 245,
+      "community_name": "correlationService.ts",
       "norm_label": "getepicdarshanvisual()"
     },
     {
@@ -13795,8 +13818,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_services_sacreddatabase_getsupabase",
-      "community": 3,
-      "community_name": "sacredDatabase.ts",
+      "community": 144,
+      "community_name": "supabaseClient.ts",
       "norm_label": "getsupabase()"
     },
     {
@@ -13820,8 +13843,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_services_sacreddatabase_canonicalgrantha",
-      "community": 252,
-      "community_name": "CanonicalGrantha",
+      "community": 19,
+      "community_name": "StaticFileCMSProvider.ts",
       "norm_label": "canonicalgrantha"
     },
     {
@@ -13833,8 +13856,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_services_sacreddatabase_canonicalsaint",
-      "community": 25,
-      "community_name": "SacredDatabase",
+      "community": 19,
+      "community_name": "StaticFileCMSProvider.ts",
       "norm_label": "canonicalsaint"
     },
     {
@@ -13872,8 +13895,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_services_sacreddatabase_ashtayamaperiod",
-      "community": 245,
-      "community_name": "correlationService.ts",
+      "community": 220,
+      "community_name": "AshtayamaTimelineDeck.tsx",
       "norm_label": "ashtayamaperiod"
     },
     {
@@ -13961,8 +13984,8 @@
       "source_location": "L154",
       "_origin": "ast",
       "id": "src_services_sacreddatabase_non_ragas",
-      "community": 235,
-      "community_name": "SpotlightSearchModal.tsx",
+      "community": 240,
+      "community_name": "normalizeCanonicalPad",
       "norm_label": "non_ragas"
     },
     {
@@ -13984,8 +14007,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_services_sacreddatabase_normalizecanonicalpad",
-      "community": 235,
-      "community_name": "SpotlightSearchModal.tsx",
+      "community": 240,
+      "community_name": "normalizeCanonicalPad",
       "norm_label": "normalizecanonicalpad()"
     },
     {
@@ -14253,8 +14276,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_services_sacreddatabase_getorinitauthuserid",
-      "community": 3,
-      "community_name": "sacredDatabase.ts",
+      "community": 144,
+      "community_name": "supabaseClient.ts",
       "norm_label": "getorinitauthuserid()"
     },
     {
@@ -14264,8 +14287,8 @@
       "source_location": "L429",
       "_origin": "ast",
       "id": "src_services_sacreddatabase_sacreddatabase",
-      "community": 25,
-      "community_name": "SacredDatabase",
+      "community": 235,
+      "community_name": "formatDevanagariNumerals",
       "norm_label": "sacreddatabase"
     },
     {
@@ -14276,8 +14299,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_services_sacreddatabase_mappadtoepicchapter",
-      "community": 7,
-      "community_name": "App.tsx",
+      "community": 143,
+      "community_name": "entry-server.tsx",
       "norm_label": "mappadtoepicchapter()"
     },
     {
@@ -14288,7 +14311,7 @@
       "_origin": "ast",
       "id": "src_services_sacredsectionservice",
       "community": 221,
-      "community_name": "sacredSectionService.ts",
+      "community_name": "sacredSections.ts",
       "norm_label": "sacredsectionservice.ts"
     },
     {
@@ -14299,7 +14322,7 @@
       "_origin": "ast",
       "id": "src_services_sacredsectionservice_memorystories",
       "community": 221,
-      "community_name": "sacredSectionService.ts",
+      "community_name": "sacredSections.ts",
       "norm_label": "memorystories"
     },
     {
@@ -14310,7 +14333,7 @@
       "_origin": "ast",
       "id": "src_services_sacredsectionservice_memorybios",
       "community": 221,
-      "community_name": "sacredSectionService.ts",
+      "community_name": "sacredSections.ts",
       "norm_label": "memorybios"
     },
     {
@@ -14321,7 +14344,7 @@
       "_origin": "ast",
       "id": "src_services_sacredsectionservice_memoryplaces",
       "community": 221,
-      "community_name": "sacredSectionService.ts",
+      "community_name": "sacredSections.ts",
       "norm_label": "memoryplaces"
     },
     {
@@ -14332,7 +14355,7 @@
       "_origin": "ast",
       "id": "src_services_sacredsectionservice_memoryrituals",
       "community": 221,
-      "community_name": "sacredSectionService.ts",
+      "community_name": "sacredSections.ts",
       "norm_label": "memoryrituals"
     },
     {
@@ -14342,8 +14365,8 @@
       "source_location": "L50",
       "_origin": "ast",
       "id": "src_services_sacredsectionservice_seed_stories",
-      "community": 251,
-      "community_name": "KathaSanctuary.tsx",
+      "community": 221,
+      "community_name": "sacredSections.ts",
       "norm_label": "seed_stories"
     },
     {
@@ -14353,8 +14376,8 @@
       "source_location": "L178",
       "_origin": "ast",
       "id": "src_services_sacredsectionservice_seed_biographies",
-      "community": 30,
-      "community_name": "CharitraDarshan.tsx",
+      "community": 221,
+      "community_name": "sacredSections.ts",
       "norm_label": "seed_biographies"
     },
     {
@@ -14364,8 +14387,8 @@
       "source_location": "L357",
       "_origin": "ast",
       "id": "src_services_sacredsectionservice_seed_places",
-      "community": 30,
-      "community_name": "CharitraDarshan.tsx",
+      "community": 221,
+      "community_name": "sacredSections.ts",
       "norm_label": "seed_places"
     },
     {
@@ -14375,8 +14398,8 @@
       "source_location": "L464",
       "_origin": "ast",
       "id": "src_services_sacredsectionservice_seed_rituals",
-      "community": 249,
-      "community_name": "NityaUpasanaReader.tsx",
+      "community": 221,
+      "community_name": "sacredSections.ts",
       "norm_label": "seed_rituals"
     },
     {
@@ -14389,7 +14412,7 @@
       "_origin": "ast",
       "id": "src_services_sacredsectionservice_sacredsectionservice",
       "community": 221,
-      "community_name": "sacredSectionService.ts",
+      "community_name": "sacredSections.ts",
       "norm_label": "sacredsectionservice"
     },
     {
@@ -14401,7 +14424,7 @@
       "_origin": "ast",
       "id": "src_services_sacredsectionservice_sacredsectionservice_getstoriesindex",
       "community": 221,
-      "community_name": "sacredSectionService.ts",
+      "community_name": "sacredSections.ts",
       "norm_label": ".getstoriesindex()"
     },
     {
@@ -14413,7 +14436,7 @@
       "_origin": "ast",
       "id": "src_services_sacredsectionservice_sacredsectionservice_syncstoriesindexfromnetwork",
       "community": 221,
-      "community_name": "sacredSectionService.ts",
+      "community_name": "sacredSections.ts",
       "norm_label": ".syncstoriesindexfromnetwork()"
     },
     {
@@ -14424,8 +14447,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_services_sacredsectionservice_sacredsectionservice_getstorybyid",
-      "community": 251,
-      "community_name": "KathaSanctuary.tsx",
+      "community": 221,
+      "community_name": "sacredSections.ts",
       "norm_label": ".getstorybyid()"
     },
     {
@@ -14437,7 +14460,7 @@
       "_origin": "ast",
       "id": "src_services_sacredsectionservice_sacredsectionservice_getbiographiesindex",
       "community": 221,
-      "community_name": "sacredSectionService.ts",
+      "community_name": "sacredSections.ts",
       "norm_label": ".getbiographiesindex()"
     },
     {
@@ -14449,7 +14472,7 @@
       "_origin": "ast",
       "id": "src_services_sacredsectionservice_sacredsectionservice_syncbiosindexfromnetwork",
       "community": 221,
-      "community_name": "sacredSectionService.ts",
+      "community_name": "sacredSections.ts",
       "norm_label": ".syncbiosindexfromnetwork()"
     },
     {
@@ -14460,8 +14483,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_services_sacredsectionservice_sacredsectionservice_getbiographybyid",
-      "community": 30,
-      "community_name": "CharitraDarshan.tsx",
+      "community": 221,
+      "community_name": "sacredSections.ts",
       "norm_label": ".getbiographybyid()"
     },
     {
@@ -14473,7 +14496,7 @@
       "_origin": "ast",
       "id": "src_services_sacredsectionservice_sacredsectionservice_getplacesindex",
       "community": 221,
-      "community_name": "sacredSectionService.ts",
+      "community_name": "sacredSections.ts",
       "norm_label": ".getplacesindex()"
     },
     {
@@ -14485,7 +14508,7 @@
       "_origin": "ast",
       "id": "src_services_sacredsectionservice_sacredsectionservice_syncplacesindexfromnetwork",
       "community": 221,
-      "community_name": "sacredSectionService.ts",
+      "community_name": "sacredSections.ts",
       "norm_label": ".syncplacesindexfromnetwork()"
     },
     {
@@ -14496,8 +14519,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_services_sacredsectionservice_sacredsectionservice_getplacebyid",
-      "community": 30,
-      "community_name": "CharitraDarshan.tsx",
+      "community": 221,
+      "community_name": "sacredSections.ts",
       "norm_label": ".getplacebyid()"
     },
     {
@@ -14509,7 +14532,7 @@
       "_origin": "ast",
       "id": "src_services_sacredsectionservice_sacredsectionservice_getritualsindex",
       "community": 221,
-      "community_name": "sacredSectionService.ts",
+      "community_name": "sacredSections.ts",
       "norm_label": ".getritualsindex()"
     },
     {
@@ -14521,7 +14544,7 @@
       "_origin": "ast",
       "id": "src_services_sacredsectionservice_sacredsectionservice_syncritualsindexfromnetwork",
       "community": 221,
-      "community_name": "sacredSectionService.ts",
+      "community_name": "sacredSections.ts",
       "norm_label": ".syncritualsindexfromnetwork()"
     },
     {
@@ -14532,8 +14555,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_services_sacredsectionservice_sacredsectionservice_getritualbyid",
-      "community": 249,
-      "community_name": "NityaUpasanaReader.tsx",
+      "community": 221,
+      "community_name": "sacredSections.ts",
       "norm_label": ".getritualbyid()"
     },
     {
@@ -14543,8 +14566,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_services_seoservice",
-      "community": 228,
-      "community_name": "entry-server.tsx",
+      "community": 221,
+      "community_name": "sacredSections.ts",
       "norm_label": "seoservice.ts"
     },
     {
@@ -14556,8 +14579,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_services_seoservice_seoconfig",
-      "community": 228,
-      "community_name": "entry-server.tsx",
+      "community": 221,
+      "community_name": "sacredSections.ts",
       "norm_label": "seoconfig"
     },
     {
@@ -14569,7 +14592,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_services_seoservice_seometadataresult",
-      "community": 228,
+      "community": 143,
       "community_name": "entry-server.tsx",
       "norm_label": "seometadataresult"
     },
@@ -14580,8 +14603,8 @@
       "source_location": "L112",
       "_origin": "ast",
       "id": "src_services_seoservice_default_seo",
-      "community": 228,
-      "community_name": "entry-server.tsx",
+      "community": 221,
+      "community_name": "sacredSections.ts",
       "norm_label": "default_seo"
     },
     {
@@ -14592,8 +14615,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_services_seoservice_escapehtml",
-      "community": 228,
-      "community_name": "entry-server.tsx",
+      "community": 221,
+      "community_name": "sacredSections.ts",
       "norm_label": "escapehtml()"
     },
     {
@@ -14604,8 +14627,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_services_seoservice_generateseometadata",
-      "community": 228,
-      "community_name": "entry-server.tsx",
+      "community": 221,
+      "community_name": "sacredSections.ts",
       "norm_label": "generateseometadata()"
     },
     {
@@ -14618,7 +14641,7 @@
       "_origin": "ast",
       "id": "src_services_seoservice_seoservice",
       "community": 228,
-      "community_name": "entry-server.tsx",
+      "community_name": "SEOService",
       "norm_label": "seoservice"
     },
     {
@@ -14630,7 +14653,7 @@
       "_origin": "ast",
       "id": "src_services_seoservice_seoservice_constructor",
       "community": 228,
-      "community_name": "entry-server.tsx",
+      "community_name": "SEOService",
       "norm_label": ".constructor()"
     },
     {
@@ -14642,7 +14665,7 @@
       "_origin": "ast",
       "id": "src_services_seoservice_seoservice_getinstance",
       "community": 228,
-      "community_name": "entry-server.tsx",
+      "community_name": "SEOService",
       "norm_label": ".getinstance()"
     },
     {
@@ -14654,7 +14677,7 @@
       "_origin": "ast",
       "id": "src_services_seoservice_seoservice_updateseo",
       "community": 228,
-      "community_name": "entry-server.tsx",
+      "community_name": "SEOService",
       "norm_label": ".updateseo()"
     },
     {
@@ -14666,7 +14689,7 @@
       "_origin": "ast",
       "id": "src_services_seoservice_seoservice_setmetatag",
       "community": 228,
-      "community_name": "entry-server.tsx",
+      "community_name": "SEOService",
       "norm_label": ".setmetatag()"
     },
     {
@@ -14678,7 +14701,7 @@
       "_origin": "ast",
       "id": "src_services_seoservice_seoservice_setcanonicallink",
       "community": 228,
-      "community_name": "entry-server.tsx",
+      "community_name": "SEOService",
       "norm_label": ".setcanonicallink()"
     },
     {
@@ -14688,8 +14711,8 @@
       "source_location": "L929",
       "_origin": "ast",
       "id": "src_services_seoservice_seo",
-      "community": 30,
-      "community_name": "CharitraDarshan.tsx",
+      "community": 221,
+      "community_name": "sacredSections.ts",
       "norm_label": "seo"
     },
     {
@@ -14870,8 +14893,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_types_cms_cmsgranthaentry",
-      "community": 252,
-      "community_name": "CanonicalGrantha",
+      "community": 19,
+      "community_name": "StaticFileCMSProvider.ts",
       "norm_label": "cmsgranthaentry"
     },
     {
@@ -14883,8 +14906,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_types_cms_cmssaintentry",
-      "community": 25,
-      "community_name": "SacredDatabase",
+      "community": 19,
+      "community_name": "StaticFileCMSProvider.ts",
       "norm_label": "cmssaintentry"
     },
     {
@@ -14922,8 +14945,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_types_cms_cmsmanifest",
-      "community": 15,
-      "community_name": "ICMSProvider",
+      "community": 19,
+      "community_name": "StaticFileCMSProvider.ts",
       "norm_label": "cmsmanifest"
     },
     {
@@ -14935,8 +14958,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_types_cms_cmsfilter",
-      "community": 248,
-      "community_name": "SacredPad",
+      "community": 19,
+      "community_name": "StaticFileCMSProvider.ts",
       "norm_label": "cmsfilter"
     },
     {
@@ -14946,8 +14969,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_types_devotional",
-      "community": 1,
-      "community_name": "cacheService.ts",
+      "community": 248,
+      "community_name": "devotional.ts",
       "norm_label": "devotional.ts"
     },
     {
@@ -14960,7 +14983,7 @@
       "_origin": "ast",
       "id": "src_types_devotional_sacredpad",
       "community": 248,
-      "community_name": "SacredPad",
+      "community_name": "devotional.ts",
       "norm_label": "sacredpad"
     },
     {
@@ -14972,8 +14995,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_types_devotional_chapterinfo",
-      "community": 1,
-      "community_name": "cacheService.ts",
+      "community": 3,
+      "community_name": "sacredDatabase.ts",
       "norm_label": "chapterinfo"
     },
     {
@@ -14985,8 +15008,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_types_devotional_granthahierarchyinfo",
-      "community": 1,
-      "community_name": "cacheService.ts",
+      "community": 248,
+      "community_name": "devotional.ts",
       "norm_label": "granthahierarchyinfo"
     },
     {
@@ -14998,8 +15021,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_types_devotional_authorhierarchyinfo",
-      "community": 1,
-      "community_name": "cacheService.ts",
+      "community": 3,
+      "community_name": "sacredDatabase.ts",
       "norm_label": "authorhierarchyinfo"
     },
     {
@@ -15011,8 +15034,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_types_devotional_scripturehierarchydata",
-      "community": 1,
-      "community_name": "cacheService.ts",
+      "community": 3,
+      "community_name": "sacredDatabase.ts",
       "norm_label": "scripturehierarchydata"
     },
     {
@@ -15037,8 +15060,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_types_devotional_sadhanastate",
-      "community": 16,
-      "community_name": "DynamicNotchNavbar.tsx",
+      "community": 248,
+      "community_name": "devotional.ts",
       "norm_label": "sadhanastate"
     },
     {
@@ -15050,8 +15073,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_types_devotional_feedinteractiondata",
-      "community": 1,
-      "community_name": "cacheService.ts",
+      "community": 248,
+      "community_name": "devotional.ts",
       "norm_label": "feedinteractiondata"
     },
     {
@@ -15063,8 +15086,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_types_devotional_readerstate",
-      "community": 1,
-      "community_name": "cacheService.ts",
+      "community": 248,
+      "community_name": "devotional.ts",
       "norm_label": "readerstate"
     },
     {
@@ -15076,8 +15099,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_types_devotional_userpreferences",
-      "community": 1,
-      "community_name": "cacheService.ts",
+      "community": 248,
+      "community_name": "devotional.ts",
       "norm_label": "userpreferences"
     },
     {
@@ -15089,8 +15112,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_types_devotional_synceventtype",
-      "community": 1,
-      "community_name": "cacheService.ts",
+      "community": 248,
+      "community_name": "devotional.ts",
       "norm_label": "synceventtype"
     },
     {
@@ -15102,8 +15125,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_types_devotional_multitabsyncevent",
-      "community": 1,
-      "community_name": "cacheService.ts",
+      "community": 248,
+      "community_name": "devotional.ts",
       "norm_label": "multitabsyncevent"
     },
     {
@@ -15128,8 +15151,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_types_devotional_flowstage",
-      "community": 1,
-      "community_name": "cacheService.ts",
+      "community": 248,
+      "community_name": "devotional.ts",
       "norm_label": "flowstage"
     },
     {
@@ -15141,8 +15164,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_types_devotional_dhyanasessionrecord",
-      "community": 240,
-      "community_name": "DhyanaFocusModal.tsx",
+      "community": 1,
+      "community_name": "cacheService.ts",
       "norm_label": "dhyanasessionrecord"
     },
     {
@@ -15154,8 +15177,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_types_devotional_contemplativemetrics",
-      "community": 1,
-      "community_name": "cacheService.ts",
+      "community": 248,
+      "community_name": "devotional.ts",
       "norm_label": "contemplativemetrics"
     },
     {
@@ -15167,8 +15190,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_types_devotional_sacredreflectionentry",
-      "community": 240,
-      "community_name": "DhyanaFocusModal.tsx",
+      "community": 1,
+      "community_name": "cacheService.ts",
       "norm_label": "sacredreflectionentry"
     },
     {
@@ -15181,7 +15204,7 @@
       "_origin": "ast",
       "id": "src_types_devotional_dhyanaimpactstate",
       "community": 5,
-      "community_name": "App",
+      "community_name": "MilestonesView.tsx",
       "norm_label": "dhyanaimpactstate"
     },
     {
@@ -15193,8 +15216,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_types_devotional_epicchapteritem",
-      "community": 1,
-      "community_name": "cacheService.ts",
+      "community": 248,
+      "community_name": "devotional.ts",
       "norm_label": "epicchapteritem"
     },
     {
@@ -15206,8 +15229,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_types_devotional_epicindexdata",
-      "community": 227,
-      "community_name": "PadavaliReader.tsx",
+      "community": 3,
+      "community_name": "sacredDatabase.ts",
       "norm_label": "epicindexdata"
     },
     {
@@ -15219,8 +15242,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_types_devotional_epicmanifestentry",
-      "community": 1,
-      "community_name": "cacheService.ts",
+      "community": 248,
+      "community_name": "devotional.ts",
       "norm_label": "epicmanifestentry"
     },
     {
@@ -15230,7 +15253,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_types_sacredsections",
-      "community": 220,
+      "community": 221,
       "community_name": "sacredSections.ts",
       "norm_label": "sacredsections.ts"
     },
@@ -15243,7 +15266,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_types_sacredsections_storycategory",
-      "community": 220,
+      "community": 221,
       "community_name": "sacredSections.ts",
       "norm_label": "storycategory"
     },
@@ -15256,7 +15279,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_types_sacredsections_storycharacter",
-      "community": 220,
+      "community": 221,
       "community_name": "sacredSections.ts",
       "norm_label": "storycharacter"
     },
@@ -15269,8 +15292,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_types_sacredsections_storychapter",
-      "community": 251,
-      "community_name": "KathaSanctuary.tsx",
+      "community": 221,
+      "community_name": "sacredSections.ts",
       "norm_label": "storychapter"
     },
     {
@@ -15282,8 +15305,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_types_sacredsections_sacredstory",
-      "community": 251,
-      "community_name": "KathaSanctuary.tsx",
+      "community": 221,
+      "community_name": "sacredSections.ts",
       "norm_label": "sacredstory"
     },
     {
@@ -15296,7 +15319,7 @@
       "_origin": "ast",
       "id": "src_types_sacredsections_sacredstorypreview",
       "community": 221,
-      "community_name": "sacredSectionService.ts",
+      "community_name": "sacredSections.ts",
       "norm_label": "sacredstorypreview"
     },
     {
@@ -15308,7 +15331,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_types_sacredsections_saintlineage",
-      "community": 220,
+      "community": 221,
       "community_name": "sacredSections.ts",
       "norm_label": "saintlineage"
     },
@@ -15321,7 +15344,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_types_sacredsections_samadhilocation",
-      "community": 220,
+      "community": 221,
       "community_name": "sacredSections.ts",
       "norm_label": "samadhilocation"
     },
@@ -15334,7 +15357,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_types_sacredsections_literarywork",
-      "community": 220,
+      "community": 221,
       "community_name": "sacredSections.ts",
       "norm_label": "literarywork"
     },
@@ -15347,7 +15370,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_types_sacredsections_saintleela",
-      "community": 220,
+      "community": 221,
       "community_name": "sacredSections.ts",
       "norm_label": "saintleela"
     },
@@ -15360,8 +15383,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_types_sacredsections_sacredbiography",
-      "community": 30,
-      "community_name": "CharitraDarshan.tsx",
+      "community": 221,
+      "community_name": "sacredSections.ts",
       "norm_label": "sacredbiography"
     },
     {
@@ -15374,7 +15397,7 @@
       "_origin": "ast",
       "id": "src_types_sacredsections_sacredbiographypreview",
       "community": 221,
-      "community_name": "sacredSectionService.ts",
+      "community_name": "sacredSections.ts",
       "norm_label": "sacredbiographypreview"
     },
     {
@@ -15386,7 +15409,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_types_sacredsections_dhamregion",
-      "community": 220,
+      "community": 221,
       "community_name": "sacredSections.ts",
       "norm_label": "dhamregion"
     },
@@ -15399,7 +15422,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_types_sacredsections_darshanslot",
-      "community": 220,
+      "community": 221,
       "community_name": "sacredSections.ts",
       "norm_label": "darshanslot"
     },
@@ -15412,7 +15435,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_types_sacredsections_darshantimings",
-      "community": 220,
+      "community": 221,
       "community_name": "sacredSections.ts",
       "norm_label": "darshantimings"
     },
@@ -15425,7 +15448,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_types_sacredsections_associatedleela",
-      "community": 220,
+      "community": 221,
       "community_name": "sacredSections.ts",
       "norm_label": "associatedleela"
     },
@@ -15438,8 +15461,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_types_sacredsections_sacredplace",
-      "community": 30,
-      "community_name": "CharitraDarshan.tsx",
+      "community": 221,
+      "community_name": "sacredSections.ts",
       "norm_label": "sacredplace"
     },
     {
@@ -15452,7 +15475,7 @@
       "_origin": "ast",
       "id": "src_types_sacredsections_sacredplacepreview",
       "community": 221,
-      "community_name": "sacredSectionService.ts",
+      "community_name": "sacredSections.ts",
       "norm_label": "sacredplacepreview"
     },
     {
@@ -15464,7 +15487,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_types_sacredsections_ritualcategory",
-      "community": 220,
+      "community": 221,
       "community_name": "sacredSections.ts",
       "norm_label": "ritualcategory"
     },
@@ -15477,7 +15500,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_types_sacredsections_ritualstanza",
-      "community": 220,
+      "community": 221,
       "community_name": "sacredSections.ts",
       "norm_label": "ritualstanza"
     },
@@ -15490,7 +15513,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_types_sacredsections_pujavidhi",
-      "community": 220,
+      "community": 221,
       "community_name": "sacredSections.ts",
       "norm_label": "pujavidhi"
     },
@@ -15503,8 +15526,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_types_sacredsections_sacredritual",
-      "community": 249,
-      "community_name": "NityaUpasanaReader.tsx",
+      "community": 221,
+      "community_name": "sacredSections.ts",
       "norm_label": "sacredritual"
     },
     {
@@ -15517,7 +15540,7 @@
       "_origin": "ast",
       "id": "src_types_sacredsections_sacredritualpreview",
       "community": 221,
-      "community_name": "sacredSectionService.ts",
+      "community_name": "sacredSections.ts",
       "norm_label": "sacredritualpreview"
     },
     {
@@ -15530,7 +15553,7 @@
       "_origin": "ast",
       "id": "src_types_sacredsections_corpusindexmanifest",
       "community": 221,
-      "community_name": "sacredSectionService.ts",
+      "community_name": "sacredSections.ts",
       "norm_label": "corpusindexmanifest"
     },
     {
@@ -15578,8 +15601,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_utils_agentqueue_queueagentevent",
-      "community": 18,
-      "community_name": "LiquidBotSpeedDial.tsx",
+      "community": 238,
+      "community_name": "BotAvatarRoster.tsx",
       "norm_label": "queueagentevent()"
     },
     {
@@ -15626,7 +15649,7 @@
       "_origin": "ast",
       "id": "src_utils_chaurasiaudio",
       "community": 244,
-      "community_name": "sacredAudioEngine.ts",
+      "community_name": "FloatingAudioPlayer.tsx",
       "norm_label": "chaurasiaudio.ts"
     },
     {
@@ -15637,7 +15660,7 @@
       "_origin": "ast",
       "id": "src_utils_chaurasiaudio_chaurasi_storage_keys",
       "community": 244,
-      "community_name": "sacredAudioEngine.ts",
+      "community_name": "FloatingAudioPlayer.tsx",
       "norm_label": "chaurasi_storage_keys"
     },
     {
@@ -15650,7 +15673,7 @@
       "_origin": "ast",
       "id": "src_utils_chaurasiaudio_audiorepeatmode",
       "community": 244,
-      "community_name": "sacredAudioEngine.ts",
+      "community_name": "FloatingAudioPlayer.tsx",
       "norm_label": "audiorepeatmode"
     },
     {
@@ -15662,7 +15685,7 @@
       "_origin": "ast",
       "id": "src_utils_chaurasiaudio_ishitchaurasipad",
       "community": 244,
-      "community_name": "sacredAudioEngine.ts",
+      "community_name": "FloatingAudioPlayer.tsx",
       "norm_label": "ishitchaurasipad()"
     },
     {
@@ -15674,7 +15697,7 @@
       "_origin": "ast",
       "id": "src_utils_chaurasiaudio_gethitchaurasipadnumber",
       "community": 244,
-      "community_name": "sacredAudioEngine.ts",
+      "community_name": "FloatingAudioPlayer.tsx",
       "norm_label": "gethitchaurasipadnumber()"
     },
     {
@@ -15686,7 +15709,7 @@
       "_origin": "ast",
       "id": "src_utils_chaurasiaudio_resolvepadaudiosrc",
       "community": 244,
-      "community_name": "sacredAudioEngine.ts",
+      "community_name": "FloatingAudioPlayer.tsx",
       "norm_label": "resolvepadaudiosrc()"
     },
     {
@@ -15698,7 +15721,7 @@
       "_origin": "ast",
       "id": "src_utils_chaurasiaudio_buildhitchaurasiqueue",
       "community": 244,
-      "community_name": "sacredAudioEngine.ts",
+      "community_name": "FloatingAudioPlayer.tsx",
       "norm_label": "buildhitchaurasiqueue()"
     },
     {
@@ -15709,7 +15732,7 @@
       "_origin": "ast",
       "id": "src_utils_chaurasiaudio_devanagari_digits",
       "community": 244,
-      "community_name": "sacredAudioEngine.ts",
+      "community_name": "FloatingAudioPlayer.tsx",
       "norm_label": "devanagari_digits"
     },
     {
@@ -15721,7 +15744,7 @@
       "_origin": "ast",
       "id": "src_utils_chaurasiaudio_todevanagaridigits",
       "community": 244,
-      "community_name": "sacredAudioEngine.ts",
+      "community_name": "FloatingAudioPlayer.tsx",
       "norm_label": "todevanagaridigits()"
     },
     {
@@ -15732,8 +15755,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_utils_chaurasiaudio_loadstoredlastaudiopadid",
-      "community": 5,
-      "community_name": "App",
+      "community": 244,
+      "community_name": "FloatingAudioPlayer.tsx",
       "norm_label": "loadstoredlastaudiopadid()"
     },
     {
@@ -15745,7 +15768,7 @@
       "_origin": "ast",
       "id": "src_utils_chaurasiaudio_savestoredlastaudiopadid",
       "community": 244,
-      "community_name": "sacredAudioEngine.ts",
+      "community_name": "FloatingAudioPlayer.tsx",
       "norm_label": "savestoredlastaudiopadid()"
     },
     {
@@ -15756,7 +15779,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_utils_chaurasiaudio_loadstoredrepeatmode",
-      "community": 244,
+      "community": 25,
       "community_name": "sacredAudioEngine.ts",
       "norm_label": "loadstoredrepeatmode()"
     },
@@ -15769,7 +15792,7 @@
       "_origin": "ast",
       "id": "src_utils_chaurasiaudio_savestoredrepeatmode",
       "community": 244,
-      "community_name": "sacredAudioEngine.ts",
+      "community_name": "FloatingAudioPlayer.tsx",
       "norm_label": "savestoredrepeatmode()"
     },
     {
@@ -15779,8 +15802,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_utils_devotionalcontentparser",
-      "community": 237,
-      "community_name": "devotionalContentParser.ts",
+      "community": 2,
+      "community_name": "devotionalSummaryService.ts",
       "norm_label": "devotionalcontentparser.ts"
     },
     {
@@ -15792,8 +15815,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_utils_devotionalcontentparser_versemeaningunit",
-      "community": 237,
-      "community_name": "devotionalContentParser.ts",
+      "community": 2,
+      "community_name": "devotionalSummaryService.ts",
       "norm_label": "versemeaningunit"
     },
     {
@@ -15805,8 +15828,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_utils_devotionalcontentparser_stanzaunit",
-      "community": 237,
-      "community_name": "devotionalContentParser.ts",
+      "community": 2,
+      "community_name": "devotionalSummaryService.ts",
       "norm_label": "stanzaunit"
     },
     {
@@ -15818,8 +15841,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_utils_devotionalcontentparser_sectionheaderunit",
-      "community": 237,
-      "community_name": "devotionalContentParser.ts",
+      "community": 2,
+      "community_name": "devotionalSummaryService.ts",
       "norm_label": "sectionheaderunit"
     },
     {
@@ -15831,8 +15854,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_utils_devotionalcontentparser_floralgarlandunit",
-      "community": 237,
-      "community_name": "devotionalContentParser.ts",
+      "community": 2,
+      "community_name": "devotionalSummaryService.ts",
       "norm_label": "floralgarlandunit"
     },
     {
@@ -15844,8 +15867,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_utils_devotionalcontentparser_poemtitleunit",
-      "community": 237,
-      "community_name": "devotionalContentParser.ts",
+      "community": 2,
+      "community_name": "devotionalSummaryService.ts",
       "norm_label": "poemtitleunit"
     },
     {
@@ -15857,8 +15880,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_utils_devotionalcontentparser_proseunit",
-      "community": 237,
-      "community_name": "devotionalContentParser.ts",
+      "community": 2,
+      "community_name": "devotionalSummaryService.ts",
       "norm_label": "proseunit"
     },
     {
@@ -15870,8 +15893,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_utils_devotionalcontentparser_meterbadgeunit",
-      "community": 237,
-      "community_name": "devotionalContentParser.ts",
+      "community": 2,
+      "community_name": "devotionalSummaryService.ts",
       "norm_label": "meterbadgeunit"
     },
     {
@@ -15883,8 +15906,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_utils_devotionalcontentparser_devotionalunit",
-      "community": 237,
-      "community_name": "devotionalContentParser.ts",
+      "community": 2,
+      "community_name": "devotionalSummaryService.ts",
       "norm_label": "devotionalunit"
     },
     {
@@ -15896,8 +15919,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_utils_devotionalcontentparser_parsedsacredpadacontent",
-      "community": 237,
-      "community_name": "devotionalContentParser.ts",
+      "community": 2,
+      "community_name": "devotionalSummaryService.ts",
       "norm_label": "parsedsacredpadacontent"
     },
     {
@@ -15908,8 +15931,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_utils_devotionalcontentparser_isstanzaterminal",
-      "community": 237,
-      "community_name": "devotionalContentParser.ts",
+      "community": 2,
+      "community_name": "devotionalSummaryService.ts",
       "norm_label": "isstanzaterminal()"
     },
     {
@@ -15920,8 +15943,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_utils_devotionalcontentparser_parsedevotionalcontent",
-      "community": 237,
-      "community_name": "devotionalContentParser.ts",
+      "community": 2,
+      "community_name": "devotionalSummaryService.ts",
       "norm_label": "parsedevotionalcontent()"
     },
     {
@@ -15931,8 +15954,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_utils_epicslugs",
-      "community": 228,
-      "community_name": "entry-server.tsx",
+      "community": 227,
+      "community_name": "PadavaliReader.tsx",
       "norm_label": "epicslugs.ts"
     },
     {
@@ -15942,8 +15965,8 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "src_utils_epicslugs_dev_digits_map",
-      "community": 228,
-      "community_name": "entry-server.tsx",
+      "community": 227,
+      "community_name": "PadavaliReader.tsx",
       "norm_label": "dev_digits_map"
     },
     {
@@ -15954,8 +15977,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_utils_epicslugs_toasciidigits",
-      "community": 228,
-      "community_name": "entry-server.tsx",
+      "community": 227,
+      "community_name": "PadavaliReader.tsx",
       "norm_label": "toasciidigits()"
     },
     {
@@ -15965,8 +15988,8 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "src_utils_epicslugs_kand_slug_map",
-      "community": 228,
-      "community_name": "entry-server.tsx",
+      "community": 227,
+      "community_name": "PadavaliReader.tsx",
       "norm_label": "kand_slug_map"
     },
     {
@@ -15976,8 +15999,8 @@
       "source_location": "L29",
       "_origin": "ast",
       "id": "src_utils_epicslugs_reverse_kand_map",
-      "community": 228,
-      "community_name": "entry-server.tsx",
+      "community": 227,
+      "community_name": "PadavaliReader.tsx",
       "norm_label": "reverse_kand_map"
     },
     {
@@ -15988,8 +16011,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_utils_epicslugs_normalizeepicchapterslug",
-      "community": 228,
-      "community_name": "entry-server.tsx",
+      "community": 227,
+      "community_name": "PadavaliReader.tsx",
       "norm_label": "normalizeepicchapterslug()"
     },
     {
@@ -15999,8 +16022,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_utils_padatitle",
-      "community": 244,
-      "community_name": "sacredAudioEngine.ts",
+      "community": 235,
+      "community_name": "formatDevanagariNumerals",
       "norm_label": "padatitle.ts"
     },
     {
@@ -16010,8 +16033,8 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "src_utils_padatitle_epic_collection_ids",
-      "community": 244,
-      "community_name": "sacredAudioEngine.ts",
+      "community": 235,
+      "community_name": "formatDevanagariNumerals",
       "norm_label": "epic_collection_ids"
     },
     {
@@ -16023,7 +16046,7 @@
       "_origin": "ast",
       "id": "src_utils_padatitle_cleansacredstring",
       "community": 235,
-      "community_name": "SpotlightSearchModal.tsx",
+      "community_name": "formatDevanagariNumerals",
       "norm_label": "cleansacredstring()"
     },
     {
@@ -16033,8 +16056,8 @@
       "source_location": "L36",
       "_origin": "ast",
       "id": "src_utils_padatitle_known_granthas",
-      "community": 244,
-      "community_name": "sacredAudioEngine.ts",
+      "community": 235,
+      "community_name": "formatDevanagariNumerals",
       "norm_label": "known_granthas"
     },
     {
@@ -16045,8 +16068,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_utils_padatitle_extractpurepadatitle",
-      "community": 244,
-      "community_name": "sacredAudioEngine.ts",
+      "community": 235,
+      "community_name": "formatDevanagariNumerals",
       "norm_label": "extractpurepadatitle()"
     },
     {
@@ -16057,8 +16080,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_utils_padatitle_canonicalpadatextkey",
-      "community": 244,
-      "community_name": "sacredAudioEngine.ts",
+      "community": 235,
+      "community_name": "formatDevanagariNumerals",
       "norm_label": "canonicalpadatextkey()"
     },
     {
@@ -16069,8 +16092,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_utils_padatitle_scorepadarichness",
-      "community": 244,
-      "community_name": "sacredAudioEngine.ts",
+      "community": 235,
+      "community_name": "formatDevanagariNumerals",
       "norm_label": "scorepadarichness()"
     },
     {
@@ -16081,8 +16104,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_utils_padatitle_deduplicatepadas",
-      "community": 244,
-      "community_name": "sacredAudioEngine.ts",
+      "community": 235,
+      "community_name": "formatDevanagariNumerals",
       "norm_label": "deduplicatepadas()"
     },
     {
@@ -16092,7 +16115,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_utils_sacredaudioengine",
-      "community": 244,
+      "community": 25,
       "community_name": "sacredAudioEngine.ts",
       "norm_label": "sacredaudioengine.ts"
     },
@@ -16105,7 +16128,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_utils_sacredaudioengine_audioenginesnapshot",
-      "community": 244,
+      "community": 25,
       "community_name": "sacredAudioEngine.ts",
       "norm_label": "audioenginesnapshot"
     },
@@ -16118,7 +16141,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_utils_sacredaudioengine_enginelistener",
-      "community": 244,
+      "community": 25,
       "community_name": "sacredAudioEngine.ts",
       "norm_label": "enginelistener"
     },
@@ -16129,7 +16152,7 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "src_utils_sacredaudioengine_listeners",
-      "community": 244,
+      "community": 25,
       "community_name": "sacredAudioEngine.ts",
       "norm_label": "listeners"
     },
@@ -16140,7 +16163,7 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "src_utils_sacredaudioengine_speechlines",
-      "community": 244,
+      "community": 25,
       "community_name": "sacredAudioEngine.ts",
       "norm_label": "speechlines"
     },
@@ -16151,7 +16174,7 @@
       "source_location": "L26",
       "_origin": "ast",
       "id": "src_utils_sacredaudioengine_state",
-      "community": 244,
+      "community": 25,
       "community_name": "sacredAudioEngine.ts",
       "norm_label": "state"
     },
@@ -16163,7 +16186,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_utils_sacredaudioengine_emit",
-      "community": 244,
+      "community": 25,
       "community_name": "sacredAudioEngine.ts",
       "norm_label": "emit()"
     },
@@ -16175,7 +16198,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_utils_sacredaudioengine_setstate",
-      "community": 244,
+      "community": 25,
       "community_name": "sacredAudioEngine.ts",
       "norm_label": "setstate()"
     },
@@ -16187,7 +16210,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_utils_sacredaudioengine_getorcreateaudio",
-      "community": 244,
+      "community": 25,
       "community_name": "sacredAudioEngine.ts",
       "norm_label": "getorcreateaudio()"
     },
@@ -16199,7 +16222,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_utils_sacredaudioengine_cancelspeechonly",
-      "community": 244,
+      "community": 25,
       "community_name": "sacredAudioEngine.ts",
       "norm_label": "cancelspeechonly()"
     },
@@ -16211,7 +16234,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_utils_sacredaudioengine_speaknextline",
-      "community": 244,
+      "community": 25,
       "community_name": "sacredAudioEngine.ts",
       "norm_label": "speaknextline()"
     },
@@ -16223,7 +16246,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_utils_sacredaudioengine_buildspeechlines",
-      "community": 244,
+      "community": 25,
       "community_name": "sacredAudioEngine.ts",
       "norm_label": "buildspeechlines()"
     },
@@ -16235,7 +16258,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_utils_sacredaudioengine_playpadnow",
-      "community": 244,
+      "community": 25,
       "community_name": "sacredAudioEngine.ts",
       "norm_label": "playpadnow()"
     },
@@ -16247,7 +16270,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_utils_sacredaudioengine_pauseaudionow",
-      "community": 244,
+      "community": 25,
       "community_name": "sacredAudioEngine.ts",
       "norm_label": "pauseaudionow()"
     },
@@ -16259,7 +16282,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_utils_sacredaudioengine_seekaudionow",
-      "community": 244,
+      "community": 25,
       "community_name": "sacredAudioEngine.ts",
       "norm_label": "seekaudionow()"
     },
@@ -16272,7 +16295,7 @@
       "_origin": "ast",
       "id": "src_utils_sacredaudioengine_getaudioenginesnapshot",
       "community": 244,
-      "community_name": "sacredAudioEngine.ts",
+      "community_name": "FloatingAudioPlayer.tsx",
       "norm_label": "getaudioenginesnapshot()"
     },
     {
@@ -16284,7 +16307,7 @@
       "_origin": "ast",
       "id": "src_utils_sacredaudioengine_subscribeaudioengine",
       "community": 244,
-      "community_name": "sacredAudioEngine.ts",
+      "community_name": "FloatingAudioPlayer.tsx",
       "norm_label": "subscribeaudioengine()"
     },
     {
@@ -16295,8 +16318,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_utils_sacredaudioengine_setaudioendedhandler",
-      "community": 5,
-      "community_name": "App",
+      "community": 25,
+      "community_name": "sacredAudioEngine.ts",
       "norm_label": "setaudioendedhandler()"
     },
     {
@@ -16306,8 +16329,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_utils_saintslug",
-      "community": 222,
-      "community_name": "transliterate.ts",
+      "community": 227,
+      "community_name": "PadavaliReader.tsx",
       "norm_label": "saintslug.ts"
     },
     {
@@ -16318,8 +16341,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_utils_saintslug_safedecodedeep",
-      "community": 222,
-      "community_name": "transliterate.ts",
+      "community": 227,
+      "community_name": "PadavaliReader.tsx",
       "norm_label": "safedecodedeep()"
     },
     {
@@ -16330,8 +16353,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_utils_saintslug_stripsainthonorifics",
-      "community": 222,
-      "community_name": "transliterate.ts",
+      "community": 253,
+      "community_name": "compactSaintKey",
       "norm_label": "stripsainthonorifics()"
     },
     {
@@ -16342,8 +16365,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_utils_saintslug_compactsaintkey",
-      "community": 222,
-      "community_name": "transliterate.ts",
+      "community": 253,
+      "community_name": "compactSaintKey",
       "norm_label": "compactsaintkey()"
     },
     {
@@ -16376,8 +16399,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_utils_transliterate",
-      "community": 222,
-      "community_name": "transliterate.ts",
+      "community": 227,
+      "community_name": "PadavaliReader.tsx",
       "norm_label": "transliterate.ts"
     },
     {
@@ -16387,8 +16410,8 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "src_utils_transliterate_devanagari_to_hinglish",
-      "community": 222,
-      "community_name": "transliterate.ts",
+      "community": 227,
+      "community_name": "PadavaliReader.tsx",
       "norm_label": "devanagari_to_hinglish"
     },
     {
@@ -16398,8 +16421,8 @@
       "source_location": "L25",
       "_origin": "ast",
       "id": "src_utils_transliterate_consonants",
-      "community": 222,
-      "community_name": "transliterate.ts",
+      "community": 227,
+      "community_name": "PadavaliReader.tsx",
       "norm_label": "consonants"
     },
     {
@@ -16409,8 +16432,8 @@
       "source_location": "L33",
       "_origin": "ast",
       "id": "src_utils_transliterate_matras",
-      "community": 222,
-      "community_name": "transliterate.ts",
+      "community": 227,
+      "community_name": "PadavaliReader.tsx",
       "norm_label": "matras"
     },
     {
@@ -16421,8 +16444,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_utils_transliterate_transliteratedevanagari",
-      "community": 222,
-      "community_name": "transliterate.ts",
+      "community": 227,
+      "community_name": "PadavaliReader.tsx",
       "norm_label": "transliteratedevanagari()"
     },
     {
@@ -16433,8 +16456,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_utils_transliterate_toasciislug",
-      "community": 222,
-      "community_name": "transliterate.ts",
+      "community": 227,
+      "community_name": "PadavaliReader.tsx",
       "norm_label": "toasciislug()"
     },
     {
@@ -26917,7 +26940,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L753",
+      "source_location": "L807",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path",
@@ -26928,7 +26951,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L333",
+      "source_location": "L387",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path",
@@ -26950,7 +26973,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L301",
+      "source_location": "L355",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path",
@@ -26983,7 +27006,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L259",
+      "source_location": "L313",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path",
@@ -26994,7 +27017,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L650",
+      "source_location": "L704",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path",
@@ -27005,7 +27028,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L676",
+      "source_location": "L730",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path",
@@ -27016,7 +27039,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L664",
+      "source_location": "L718",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path",
@@ -27027,7 +27050,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L372",
+      "source_location": "L426",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path",
@@ -27049,6 +27072,17 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
+      "source_location": "L199",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "functions_path",
+      "target": "functions_path_epic_sections",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "functions/[[path]].ts",
       "source_location": "L171",
       "weight": 1.0,
       "_origin": "ast",
@@ -27060,7 +27094,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L642",
+      "source_location": "L696",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path",
@@ -27071,7 +27105,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L527",
+      "source_location": "L581",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path",
@@ -27082,7 +27116,18 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L451",
+      "source_location": "L223",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "functions_path",
+      "target": "functions_path_getepicchapterlist",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "functions/[[path]].ts",
+      "source_location": "L505",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path",
@@ -27093,7 +27138,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L284",
+      "source_location": "L338",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path",
@@ -27115,7 +27160,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L368",
+      "source_location": "L422",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path",
@@ -27126,7 +27171,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L210",
+      "source_location": "L264",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path",
@@ -27137,7 +27182,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L760",
+      "source_location": "L814",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path",
@@ -27148,7 +27193,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L860",
+      "source_location": "L914",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path",
@@ -27159,7 +27204,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L470",
+      "source_location": "L524",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path",
@@ -27170,7 +27215,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L615",
+      "source_location": "L669",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path",
@@ -27181,7 +27226,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L532",
+      "source_location": "L586",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path",
@@ -27192,7 +27237,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L481",
+      "source_location": "L535",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path",
@@ -27214,7 +27259,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L354",
+      "source_location": "L408",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path",
@@ -27225,7 +27270,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L688",
+      "source_location": "L742",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path",
@@ -27247,7 +27292,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L323",
+      "source_location": "L377",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path",
@@ -27258,7 +27303,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L292",
+      "source_location": "L346",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path",
@@ -27269,7 +27314,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L305",
+      "source_location": "L359",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path",
@@ -27280,7 +27325,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L294",
+      "source_location": "L348",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path",
@@ -27291,7 +27336,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L293",
+      "source_location": "L347",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path",
@@ -27302,7 +27347,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L300",
+      "source_location": "L354",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path",
@@ -27324,7 +27369,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L239",
+      "source_location": "L293",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path",
@@ -27335,7 +27380,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L318",
+      "source_location": "L372",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path",
@@ -27346,7 +27391,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L338",
+      "source_location": "L392",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path",
@@ -27368,7 +27413,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L390",
+      "source_location": "L444",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path",
@@ -27379,7 +27424,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L369",
+      "source_location": "L423",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path",
@@ -27390,7 +27435,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L217",
+      "source_location": "L271",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path",
@@ -27401,7 +27446,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L216",
+      "source_location": "L270",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path",
@@ -27412,7 +27457,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L328",
+      "source_location": "L382",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path",
@@ -27423,7 +27468,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L314",
+      "source_location": "L368",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path",
@@ -27543,7 +27588,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L1088",
+      "source_location": "L1142",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path_handleedgerequest",
@@ -27567,7 +27612,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L1080",
+      "source_location": "L1134",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path_handleedgerequest",
@@ -27712,7 +27757,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L660",
+      "source_location": "L714",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path_elementattributemodifier_element",
@@ -27724,7 +27769,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L684",
+      "source_location": "L738",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path_elementhtmlmodifier_element",
@@ -27736,7 +27781,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L672",
+      "source_location": "L726",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path_elementtextmodifier_element",
@@ -27781,7 +27826,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L3132",
+      "source_location": "L3342",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path_handleedgerequest",
@@ -27793,11 +27838,23 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L3189",
+      "source_location": "L3399",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path_handleedgerequest",
       "target": "functions_path_cfhtmlrewriter_transform",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "functions/[[path]].ts",
+      "source_location": "L2054",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "functions_path_handleedgerequest",
+      "target": "functions_path_getepicchapterlist",
       "confidence_score": 1.0
     },
     {
@@ -27806,7 +27863,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "functions/[[path]].ts",
-      "source_location": "L1494",
+      "source_location": "L1548",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path_handleedgerequest",
@@ -27818,7 +27875,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "functions/[[path]].ts",
-      "source_location": "L244",
+      "source_location": "L298",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path_resolveedgesaint",
@@ -27830,7 +27887,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "functions/[[path]].ts",
-      "source_location": "L253",
+      "source_location": "L307",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path_resolveedgesaint",
@@ -27841,7 +27898,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L1086",
+      "source_location": "L1140",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path_handleedgerequest",
@@ -27853,7 +27910,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L241",
+      "source_location": "L295",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path_resolveedgesaint",
@@ -27865,7 +27922,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L251",
+      "source_location": "L305",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path_resolveedgesaint",
@@ -27877,7 +27934,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L246",
+      "source_location": "L300",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path_resolveedgesaint",
@@ -27890,7 +27947,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "functions/[[path]].ts",
-      "source_location": "L2962",
+      "source_location": "L3159",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path_handleedgerequest",
@@ -27902,7 +27959,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "functions/[[path]].ts",
-      "source_location": "L2209",
+      "source_location": "L2406",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path_handleedgerequest",
@@ -27914,7 +27971,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "functions/[[path]].ts",
-      "source_location": "L1893",
+      "source_location": "L1947",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path_handleedgerequest",
@@ -27926,7 +27983,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "functions/[[path]].ts",
-      "source_location": "L2716",
+      "source_location": "L2913",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path_handleedgerequest",
@@ -27938,7 +27995,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "functions/[[path]].ts",
-      "source_location": "L2793",
+      "source_location": "L2990",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path_handleedgerequest",
@@ -27950,7 +28007,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "functions/[[path]].ts",
-      "source_location": "L1541",
+      "source_location": "L1595",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path_handleedgerequest",
@@ -27962,7 +28019,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "functions/[[path]].ts",
-      "source_location": "L2484",
+      "source_location": "L2681",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path_handleedgerequest",
@@ -27974,7 +28031,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "functions/[[path]].ts",
-      "source_location": "L2545",
+      "source_location": "L2742",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path_handleedgerequest",
@@ -27986,7 +28043,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "functions/[[path]].ts",
-      "source_location": "L2608",
+      "source_location": "L2805",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path_handleedgerequest",
@@ -27998,7 +28055,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "functions/[[path]].ts",
-      "source_location": "L2646",
+      "source_location": "L2843",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path_handleedgerequest",
@@ -28009,7 +28066,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L1030",
+      "source_location": "L1084",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path_handleedgerequest",
@@ -28021,7 +28078,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L1484",
+      "source_location": "L1538",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path_handleedgerequest",
@@ -28033,7 +28090,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L1507",
+      "source_location": "L1561",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path_handleedgerequest",
@@ -28045,7 +28102,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L1536",
+      "source_location": "L1590",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path_handleedgerequest",
@@ -28057,7 +28114,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L528",
+      "source_location": "L582",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path_getchaptersnippet",
@@ -28069,7 +28126,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L1253",
+      "source_location": "L1307",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path_handleedgerequest",
@@ -28081,7 +28138,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L1997",
+      "source_location": "L2126",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path_handleedgerequest",
@@ -28093,7 +28150,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L1069",
+      "source_location": "L1123",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path_handleedgerequest",
@@ -28105,7 +28162,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L1491",
+      "source_location": "L1545",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path_handleedgerequest",
@@ -28116,7 +28173,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L654",
+      "source_location": "L708",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path_elementattributemodifier",
@@ -28127,7 +28184,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L659",
+      "source_location": "L713",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path_elementattributemodifier",
@@ -28138,7 +28195,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L667",
+      "source_location": "L721",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path_elementtextmodifier",
@@ -28149,7 +28206,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L671",
+      "source_location": "L725",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path_elementtextmodifier",
@@ -28160,7 +28217,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L679",
+      "source_location": "L733",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path_elementhtmlmodifier",
@@ -28171,7 +28228,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L683",
+      "source_location": "L737",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path_elementhtmlmodifier",
@@ -28183,7 +28240,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L721",
+      "source_location": "L775",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path_onrequest",
@@ -28196,7 +28253,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "functions/[[path]].ts",
-      "source_location": "L809",
+      "source_location": "L863",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path_handlebotchatapi",
@@ -28207,7 +28264,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L872",
+      "source_location": "L926",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path_handleedgerequest",
@@ -28219,7 +28276,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L1840",
+      "source_location": "L1894",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path_handleedgerequest",
@@ -28231,7 +28288,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "functions/[[path]].ts",
-      "source_location": "L1821",
+      "source_location": "L1875",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_path_handleedgerequest",
@@ -32931,7 +32988,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "scripts/generate-sitemap.js",
-      "source_location": "L712",
+      "source_location": "L725",
       "weight": 1.0,
       "_origin": "ast",
       "source": "scripts_generate_sitemap",
@@ -33001,7 +33058,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "scripts/generate-sitemap.js",
-      "source_location": "L328",
+      "source_location": "L341",
       "weight": 1.0,
       "_origin": "ast",
       "source": "scripts_generate_sitemap_createsitemapsuite",
@@ -33013,7 +33070,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "scripts/generate-sitemap.js",
-      "source_location": "L679",
+      "source_location": "L692",
       "weight": 1.0,
       "_origin": "ast",
       "source": "scripts_generate_sitemap_createsitemapsuite",
@@ -33025,7 +33082,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "scripts/generate-sitemap.js",
-      "source_location": "L716",
+      "source_location": "L729",
       "weight": 1.0,
       "_origin": "ast",
       "source": "scripts_generate_sitemap_generateallsitemaps",
@@ -70364,5 +70421,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "534916f0284be58f3bb4c3f273523bd8bd5c073c"
+  "built_at_commit": "918ca1e4763b4d54c52c8e86287a326ddf55ee1e"
 }

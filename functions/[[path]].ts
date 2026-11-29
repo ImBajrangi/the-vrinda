@@ -250,6 +250,21 @@ function getEpicChapterList(granthaId: string, sectionSlug?: string) {
   return rows;
 }
 
+function extractChapterSampleTitle(openingVerse: string, fallbackName: string): string {
+  const parts = String(openingVerse || '')
+    .split(/[•\n]+/)
+    .map((s) => s.replace(/\s+/g, ' ').trim())
+    .filter(Boolean);
+  const BOILERPLATE_RE = /^(?:॥\s*(?:श्लोक|दोहा|चौपाई|सोरठा|छन्द)\s*॥|.*(?:उवाच|ऊचुः)\s*[।:]?\s*)$/u;
+  const raw = parts.find((p) => !BOILERPLATE_RE.test(p) && p.length >= 12) || parts[0] || '';
+  const cleaned = raw.replace(/[॥।]+\s*[०-९\d]*\s*[॥।]*$/u, '').trim();
+  if (!cleaned || cleaned === fallbackName) return fallbackName;
+  if (cleaned.length <= 58) return cleaned;
+  const cut = cleaned.slice(0, 58);
+  const lastSpace = cut.lastIndexOf(' ');
+  return `${(lastSpace > 24 ? cut.slice(0, lastSpace) : cut).trim()}…`;
+}
+
 const saintsList: any[] = Array.isArray(canonicalSaintsData)
   ? canonicalSaintsData
   : (canonicalSaintsData as any)?.default || [];
@@ -2102,14 +2117,17 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
             <section style="margin-bottom: 2rem;">
               <h2 style="font-size: 1.25rem; font-weight: 600; color: #78350f; margin: 0 0 1rem 0;">${matchedSection.name} के समस्त ${matchedSection.unitPlural} सूचकांक</h2>
               <ul style="list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.75rem;">
-                ${secChapters.map((c) => `
+                ${secChapters.map((c) => {
+                  const cSample = extractChapterSampleTitle(c.openingVerse, c.chapterName);
+                  return `
                   <li>
                     <a href="https://path.vrindopnishad.in/grantha/${encodeURIComponent(qGrantha)}/${encodeURIComponent(c.id)}" style="display: block; padding: 0.75rem 1rem; background: #fffbeb; border: 1px solid #fde68a; border-radius: 0.5rem; color: #78350f; text-decoration: none; font-weight: 600;">
-                      <div>${c.chapterName}</div>
-                      <div style="font-size: 0.8rem; color: #a8a29e; font-weight: 400; margin-top: 0.15rem;">${c.verseCount} श्लोक &rarr;</div>
+                      <div style="color: #1c1917;">${cSample}</div>
+                      <div style="font-size: 0.8rem; color: #78716c; font-weight: 500; margin-top: 0.2rem;">${c.chapterName} • ${c.verseCount} श्लोक &rarr;</div>
                     </a>
                   </li>
-                `).join('')}
+                `;
+                }).join('')}
               </ul>
             </section>
             <section style="margin-top: 2rem; padding: 1.5rem; background: #fafaf9; border-radius: 0.75rem; border: 1px solid #e7e5e4;">
@@ -2126,6 +2144,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
       const chSnippet = getChapterSnippet(qGrantha, targetChapter);
       const chName = chSnippet ? chSnippet.chapterName : targetChapter;
       const chOpeningVerse = chSnippet?.openingVerse || `${epic.name} का पावन अध्याय ${chName}`;
+      const chSampleTitle = extractChapterSampleTitle(chOpeningVerse, chName);
       const chVerseCount = chSnippet?.verseCount || 0;
       const parentSection = epicSections.find((s) => targetChapter.startsWith(`${s.slug}-`)) || null;
       const allEpicChapters = getEpicChapterList(qGrantha);
@@ -2135,7 +2154,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
       const siblingStart = Math.max(0, chIdx - 6);
       const siblingChapters = allEpicChapters.slice(siblingStart, siblingStart + 14).filter((c) => c.id !== targetChapter);
 
-      title = `${chName} (${epic.name}) • प्रणेता: ${epic.author} | वृन्दोपनिषद् 2.0 (Vrindopnishad)`;
+      title = `${chSampleTitle !== chName ? `${chSampleTitle} — ` : ''}${chName} (${epic.name}) • प्रणेता: ${epic.author} | वृन्दोपनिषद् 2.0 (Vrindopnishad)`;
       description = `«${chOpeningVerse}» ${epic.name} का पावन अध्याय ${chName} (${chVerseCount} श्लोक)। मूल श्लोक, पाठ व पारायण। वृन्दोपनिषद् 2.0`;
       canonicalUrl = `https://path.vrindopnishad.in/grantha/${encodeURIComponent(qGrantha)}/${encodeURIComponent(targetChapter)}`;
 
@@ -2247,8 +2266,8 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
               <span style="display: inline-block; padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 600; background-color: #fef3c7; color: #92400e;">सनातन महाग्रंथ</span>
               <span style="display: inline-block; padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 600; background-color: #f0fdf4; color: #166534;">${epic.name}</span>
             </div>
-            <h1 class="sanctuary-ssr-title" style="font-size: 2.25rem; font-weight: 700; line-height: 1.25; color: #1c1917; margin: 0 0 0.5rem 0;">${chName}</h1>
-            <p style="font-size: 1rem; color: #78716c; margin: 0;">महाग्रंथ: <strong style="color: #b45309;">${epic.name}</strong> • प्रणेता: <strong>${epic.author}</strong> • कुल श्लोक: <strong>${chVerseCount}</strong></p>
+            <h1 class="sanctuary-ssr-title" style="font-size: 2.1rem; font-weight: 700; line-height: 1.3; color: #1c1917; margin: 0 0 0.5rem 0;">${chSampleTitle}</h1>
+            <p style="font-size: 1rem; color: #78716c; margin: 0;">${chSampleTitle !== chName ? `<strong>${chName}</strong> • ` : ''}महाग्रंथ: <strong style="color: #b45309;">${epic.name}</strong> • प्रणेता: <strong>${epic.author}</strong> • कुल श्लोक: <strong>${chVerseCount}</strong></p>
           </header>
 
           <!-- Authentic Sacred Opening Shloka -->
@@ -2290,16 +2309,19 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
 
           <!-- Internal Cross-Linking Grid (Zero Dead Ends for Crawlers) -->
           ${(prevCh || nextCh || parentSection) ? `
-          <nav aria-label="Chapter Navigation" style="margin-top: 1.5rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; padding: 1rem; background: #fffbeb; border: 1px solid #fde68a; border-radius: 0.75rem;">
-            ${prevCh ? `<a href="https://path.vrindopnishad.in/grantha/${encodeURIComponent(qGrantha)}/${encodeURIComponent(prevCh.id)}" style="color: #b45309; font-weight: 600; text-decoration: none;">&larr; ${prevCh.chapterName}</a>` : '<span></span>'}
+          <nav aria-label="Chapter Navigation" style="margin-top: 1.5rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 1rem; background: #fffbeb; border: 1px solid #fde68a; border-radius: 0.75rem;">
+            ${prevCh ? `<a href="https://path.vrindopnishad.in/grantha/${encodeURIComponent(qGrantha)}/${encodeURIComponent(prevCh.id)}" style="color: #b45309; font-weight: 600; text-decoration: none;"><div>&larr; ${extractChapterSampleTitle(prevCh.openingVerse, prevCh.chapterName)}</div><div style="font-size: 0.78rem; color: #78716c; font-weight: 400;">${prevCh.chapterName}</div></a>` : '<span></span>'}
             ${parentSection ? `<a href="https://path.vrindopnishad.in/grantha/${encodeURIComponent(qGrantha)}/${encodeURIComponent(parentSection.slug)}" style="color: #78350f; font-weight: 700; text-decoration: underline;">${parentSection.name} सूचकांक</a>` : ''}
-            ${nextCh ? `<a href="https://path.vrindopnishad.in/grantha/${encodeURIComponent(qGrantha)}/${encodeURIComponent(nextCh.id)}" style="color: #b45309; font-weight: 600; text-decoration: none;">${nextCh.chapterName} &rarr;</a>` : '<span></span>'}
+            ${nextCh ? `<a href="https://path.vrindopnishad.in/grantha/${encodeURIComponent(qGrantha)}/${encodeURIComponent(nextCh.id)}" style="color: #b45309; font-weight: 600; text-decoration: none; text-align: right;"><div>${extractChapterSampleTitle(nextCh.openingVerse, nextCh.chapterName)} &rarr;</div><div style="font-size: 0.78rem; color: #78716c; font-weight: 400;">${nextCh.chapterName}</div></a>` : '<span></span>'}
           </nav>` : ''}
           ${siblingChapters.length > 0 ? `
           <section style="margin-top: 1.5rem; padding: 1.25rem; background: #fff; border: 1px solid #e7e5e4; border-radius: 0.75rem;">
             <h2 style="font-size: 1.1rem; font-weight: 600; color: #78350f; margin: 0 0 0.75rem 0;">${epic.name} — समीपवर्ती ${parentSection ? `${parentSection.name} ` : ''}अध्याय</h2>
-            <ul style="list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.5rem;">
-              ${siblingChapters.map((sc) => `<li><a href="https://path.vrindopnishad.in/grantha/${encodeURIComponent(qGrantha)}/${encodeURIComponent(sc.id)}" style="display: block; padding: 0.45rem 0.75rem; background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 0.45rem; color: #78350f; text-decoration: none; font-size: 0.9rem;">${sc.chapterName}</a></li>`).join('')}
+            <ul style="list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.5rem;">
+              ${siblingChapters.map((sc) => {
+                const scSample = extractChapterSampleTitle(sc.openingVerse, sc.chapterName);
+                return `<li><a href="https://path.vrindopnishad.in/grantha/${encodeURIComponent(qGrantha)}/${encodeURIComponent(sc.id)}" style="display: block; padding: 0.5rem 0.75rem; background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 0.45rem; color: #78350f; text-decoration: none; font-size: 0.9rem;"><strong style="color: #1c1917; display: block;">${scSample}</strong><span style="font-size: 0.78rem; color: #78716c;">${sc.chapterName}</span></a></li>`;
+              }).join('')}
             </ul>
           </section>` : ''}
           <section style="margin-top: 2rem; padding: 1.5rem; background-color: #fafaf9; border-radius: 0.75rem; border: 1px solid #e7e5e4;">
@@ -2368,13 +2390,17 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
           <section>
             <h2 style="font-size: 1.3rem; font-weight: 700; color: #78350f; margin: 0 0 1rem 0;">समस्त ${epicChapters.length} अध्याय व सर्ग पारायण सूची</h2>
             <ul style="list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.6rem;">
-              ${epicChapters.map((c) => `
+              ${epicChapters.map((c) => {
+                const cSample = extractChapterSampleTitle(c.openingVerse, c.chapterName);
+                return `
                 <li>
-                  <a href="https://path.vrindopnishad.in/grantha/${encodeURIComponent(qGrantha)}/${encodeURIComponent(c.id)}" style="display: block; padding: 0.6rem 0.85rem; background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 0.5rem; color: #78350f; text-decoration: none; font-size: 0.92rem;">
-                    <strong>${c.chapterName}</strong> <span style="color: #a8a29e; font-size: 0.8rem;">(${c.verseCount} श्लोक)</span>
+                  <a href="https://path.vrindopnishad.in/grantha/${encodeURIComponent(qGrantha)}/${encodeURIComponent(c.id)}" style="display: block; padding: 0.65rem 0.85rem; background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 0.5rem; color: #78350f; text-decoration: none; font-size: 0.92rem;">
+                    <strong style="color: #1c1917; display: block;">${cSample}</strong>
+                    <span style="color: #78716c; font-size: 0.8rem;">${c.chapterName} • ${c.verseCount} श्लोक</span>
                   </a>
                 </li>
-              `).join('')}
+              `;
+              }).join('')}
             </ul>
           </section>
         </article>

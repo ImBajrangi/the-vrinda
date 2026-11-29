@@ -9,6 +9,7 @@
     {
       "id": "skandh-1-adhyay-1",
       "name": "प्रथम स्कन्ध (सृष्टि लीला), अध्याय 1",
+      "openingLine": "जन्माद्यस्य यतोऽन्वयादितरत श्चार्थेष्वभिज्ञः स्वराट",
       "section": "प्रथम स्कन्ध (सृष्टि लीला)",
       "verseCount": 59,
       "file": "ch-001-skandh-1-adhyay-1.json",
@@ -18,6 +19,7 @@
     {
       "id": "skandh-1-adhyay-2",
       "name": "प्रथम स्कन्ध (सृष्टि लीला), अध्याय 2",
+      "openingLine": "इति सम्प्रश्नसंहृष्टो विप्राणां रोमहर्षणिः",
       "section": "प्रथम स्कन्ध (सृष्टि लीला)",
       "verseCount": 30,
       "file": "ch-002-skandh-1-adhyay-2.json",
@@ -27,6 +29,7 @@
     {
       "id": "skandh-1-adhyay-3",
       "name": "प्रथम स्कन्ध (सृष्टि लीला), अध्याय 3",
+      "openingLine": "जगृहे पौरुषं रूपं भगवान्महदादिभिः",
       "section": "प्रथम स्कन्ध (सृष्टि लीला)",
       "verseCount": 42,
       "file": "ch-003-skandh-1-adhyay-3.json",
@@ -36,6 +39,7 @@
     {
       "id": "skandh-1-adhyay-4",
       "name": "प्रथम स्कन्ध (सृष्टि लीला), अध्याय 4",
+      "openingLine": "इति ब्रुवाणं संस्तूय मुनीनां दीर्घसत्रिणाम्",
       "section": "प्रथम स्कन्ध (सृष्टि लीला)",
       "verseCount": 27,
       "file": "ch-004-skandh-1-adhyay-4.json",
@@ -45,6 +49,7 @@
     {
       "id": "skandh-1-adhyay-5",
       "name": "प्रथम स्कन्ध (सृष्टि लीला), अध्याय 5",
+      "openingLine": "अथ तं सुखमासीन उपासीनं बृहच्छ्रवाः",
       "section": "प्रथम स्कन्ध (सृष्टि लीला)",
       "verseCount": 38,
       "file": "ch-005-skandh-1-adhyay-5.json",
@@ -54,6 +59,7 @@
     {
       "id": "skandh-1-adhyay-6",
       "name": "प्रथम स्कन्ध (सृष्टि लीला), अध्याय 6",
+      "openingLine": "नामान्यनन्तस्य हतत्रपः पठन् गुह्यानि भद्राणि कृतानि च स्मरन्",
       "section": "प्रथम स्कन्ध (सृष्टि लीला)",
       "verseCount": 3,
       "file": "ch-006-skandh-1-adhyay-6.json",
@@ -63,6 +69,7 @@
     {
       "id": "skandh-1-adhyay-7",
       "name": "प्रथम स्कन्ध (सृष्टि लीला), अध्याय 7",
+      "openingLine": "निर्गते नारदे सूत भगवान् बादरायणः",
       "section": "प्रथम स्कन्ध (सृष्टि लीला)",
       "verseCount": 52,
       "file": "ch-007-skandh-1-adhyay-7.json",
@@ -72,6 +79,7 @@
     {
       "id": "skandh-1-adhyay-8",
       "name": "प्रथम स्कन्ध (सृष्टि लीला), अध्याय 8",
+      "openingLine": "अथ ते सम्परेतानां स्वानामुदकमिच्छताम्",
       "section": "प्रथम स्कन्ध (सृष्टि लीला)",
       "verseCount": 46,
       "file": "ch-008-skandh-1-adhyay-8.json",
@@ -81,6 +89,7 @@
     {
       "id": "skandh-1-adhyay-9",
       "name": "प्रथम स्कन्ध (सृष्टि लीला), अध्याय 9",
+      "openingLine": "इति भीतः प्रजाद्रोहात्सर्वधर्मविवित्सया",
       "section": "प्रथम स्कन्ध (सृष्टि लीला)",
       "verseCount": 9,
       "file": "ch-009-skandh-1-adhyay-9.json",
@@ -90,6 +99,7 @@
     {
       "id": "skandh-1-adhyay-10",
       "name": "प्रथम स्कन्ध (सृष्टि लीला), अध्याय 10",
+      "openingLine": "अन्योन्यमासीत्संजल्प उत्तमश्लोकचेतसाम्",
       "section": "प्रथम स्कन्ध (सृष्टि लीला)",
       "verseCount": 5,
       "file": "ch-010-skandh-1-adhyay-10.json",
@@ -99,6 +109,7 @@
     {
       "id": "skandh-1-adhyay-12",
       "name": "प्रथम स्कन्ध (सृष्टि लीला), अध्याय 12",
+      "openingLine": "तदिदं श्रोतुमिच्छामो गदितुं यदि मन्यसे",
       "section": "प्रथम स्कन्ध (सृष्टि लीला)",
       "verseCount": 1,
       "file": "ch-011-skandh-1-adhyay-12.json",
@@ -108,6 +119,7 @@
     {
       "id": "skandh-1-adhyay-13",
       "name": "प्रथम स्कन्ध (सृष्टि लीला), अध्याय 13",
+      "openingLine": "कञ्चित्कालमथावात्सीत्सत्कृतो देववत्सुखम्",
       "section": "प्रथम स्कन्ध (सृष्टि लीला)",
       "verseCount": 2,
       "file": "ch-012-skandh-1-adhyay-13.json",
@@ -117,6 +129,7 @@
     {
       "id": "skandh-1-adhyay-14",
       "name": "प्रथम स्कन्ध (सृष्टि लीला), अध्याय 14",
+      "openingLine": "सम्प्रस्थिते द्वारकायां जिष्णौ बन्धुदिदृक्षया",
       "section": "प्रथम स्कन्ध (सृष्टि लीला)",
       "verseCount": 40,
       "file": "ch-013-skandh-1-adhyay-14.json",
@@ -126,6 +139,7 @@
     {
       "id": "skandh-1-adhyay-15",
       "name": "प्रथम स्कन्ध (सृष्टि लीला), अध्याय 15",
+      "openingLine": "एवं कृष्णसखः कृष्णो भ्रात्रा राज्ञाऽऽविकल्पितः",
       "section": "प्रथम स्कन्ध (सृष्टि लीला)",
       "verseCount": 46,
       "file": "ch-014-skandh-1-adhyay-15.json",
@@ -135,6 +149,7 @@
     {
       "id": "skandh-1-adhyay-16",
       "name": "प्रथम स्कन्ध (सृष्टि लीला), अध्याय 16",
+      "openingLine": "ततः परीक्षिद् द्विजवर्यशिक्षया महीं महाभागवतः शशास ह",
       "section": "प्रथम स्कन्ध (सृष्टि लीला)",
       "verseCount": 28,
       "file": "ch-015-skandh-1-adhyay-16.json",
@@ -144,6 +159,7 @@
     {
       "id": "skandh-1-adhyay-17",
       "name": "प्रथम स्कन्ध (सृष्टि लीला), अध्याय 17",
+      "openingLine": "अनागस्स्विह भूतेषु य आगस्कृन्निरङ्कुशः |",
       "section": "प्रथम स्कन्ध (सृष्टि लीला)",
       "verseCount": 10,
       "file": "ch-016-skandh-1-adhyay-17.json",
@@ -153,6 +169,7 @@
     {
       "id": "skandh-1-adhyay-18",
       "name": "प्रथम स्कन्ध (सृष्टि लीला), अध्याय 18",
+      "openingLine": "अलक्ष्यमाणे नरदेवनाम्नि रथाङ्गपाणावयमङ्ग लोक: |",
       "section": "प्रथम स्कन्ध (सृष्टि लीला)",
       "verseCount": 4,
       "file": "ch-017-skandh-1-adhyay-18.json",
@@ -162,6 +179,7 @@
     {
       "id": "skandh-1-adhyay-19",
       "name": "प्रथम स्कन्ध (सृष्टि लीला), अध्याय 19",
+      "openingLine": "अथैकोनविंशोऽध्यायः",
       "section": "प्रथम स्कन्ध (सृष्टि लीला)",
       "verseCount": 20,
       "file": "ch-018-skandh-1-adhyay-19.json",
@@ -171,6 +189,7 @@
     {
       "id": "skandh-2-adhyay-1",
       "name": "द्वितीय स्कन्ध (साधन लीला), अध्याय 1",
+      "openingLine": "वरीयान् एष ते प्रश्नः कृतो लोकहितं नृप",
       "section": "द्वितीय स्कन्ध (साधन लीला)",
       "verseCount": 39,
       "file": "ch-019-skandh-2-adhyay-1.json",
@@ -180,6 +199,7 @@
     {
       "id": "skandh-2-adhyay-2",
       "name": "द्वितीय स्कन्ध (साधन लीला), अध्याय 2",
+      "openingLine": "द्वितीयोऽध्यायः",
       "section": "द्वितीय स्कन्ध (साधन लीला)",
       "verseCount": 37,
       "file": "ch-020-skandh-2-adhyay-2.json",
@@ -189,6 +209,7 @@
     {
       "id": "skandh-2-adhyay-3",
       "name": "द्वितीय स्कन्ध (साधन लीला), अध्याय 3",
+      "openingLine": "अथ तृतीयोऽध्यायः",
       "section": "द्वितीय स्कन्ध (साधन लीला)",
       "verseCount": 24,
       "file": "ch-021-skandh-2-adhyay-3.json",
@@ -198,6 +219,7 @@
     {
       "id": "skandh-2-adhyay-4",
       "name": "द्वितीय स्कन्ध (साधन लीला), अध्याय 4",
+      "openingLine": "Skandh 2 Adhyay 4",
       "section": "द्वितीय स्कन्ध (साधन लीला)",
       "verseCount": 24,
       "file": "ch-022-skandh-2-adhyay-4.json",
@@ -207,6 +229,7 @@
     {
       "id": "skandh-2-adhyay-5",
       "name": "द्वितीय स्कन्ध (साधन लीला), अध्याय 5",
+      "openingLine": "Skandh 2 Adhyay 5",
       "section": "द्वितीय स्कन्ध (साधन लीला)",
       "verseCount": 38,
       "file": "ch-023-skandh-2-adhyay-5.json",
@@ -216,6 +239,7 @@
     {
       "id": "skandh-2-adhyay-6",
       "name": "द्वितीय स्कन्ध (साधन लीला), अध्याय 6",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः 2/अध्यायः 6",
       "section": "द्वितीय स्कन्ध (साधन लीला)",
       "verseCount": 35,
       "file": "ch-024-skandh-2-adhyay-6.json",
@@ -225,6 +249,7 @@
     {
       "id": "skandh-2-adhyay-7",
       "name": "द्वितीय स्कन्ध (साधन लीला), अध्याय 7",
+      "openingLine": "ब्रह्मोवाच",
       "section": "द्वितीय स्कन्ध (साधन लीला)",
       "verseCount": 48,
       "file": "ch-025-skandh-2-adhyay-7.json",
@@ -234,6 +259,7 @@
     {
       "id": "skandh-2-adhyay-8",
       "name": "द्वितीय स्कन्ध (साधन लीला), अध्याय 8",
+      "openingLine": "एतद् वेदितुमिच्छामि तत्त्वं वेदविदां वर",
       "section": "द्वितीय स्कन्ध (साधन लीला)",
       "verseCount": 26,
       "file": "ch-026-skandh-2-adhyay-8.json",
@@ -243,6 +269,7 @@
     {
       "id": "skandh-2-adhyay-9",
       "name": "द्वितीय स्कन्ध (साधन लीला), अध्याय 9",
+      "openingLine": "अथ नवमोऽध्यायः",
       "section": "द्वितीय स्कन्ध (साधन लीला)",
       "verseCount": 42,
       "file": "ch-027-skandh-2-adhyay-9.json",
@@ -252,6 +279,7 @@
     {
       "id": "skandh-2-adhyay-10",
       "name": "द्वितीय स्कन्ध (साधन लीला), अध्याय 10",
+      "openingLine": "अत्र सर्गो विसर्गश्च स्थानं पोषणमूतयः",
       "section": "द्वितीय स्कन्ध (साधन लीला)",
       "verseCount": 47,
       "file": "ch-028-skandh-2-adhyay-10.json",
@@ -261,6 +289,7 @@
     {
       "id": "skandh-3-adhyay-1",
       "name": "तृतीय स्कन्ध (सर्ग लीला), अध्याय 1",
+      "openingLine": "॥ श्रीगणेशायः नमः",
       "section": "तृतीय स्कन्ध (सर्ग लीला)",
       "verseCount": 40,
       "file": "ch-029-skandh-3-adhyay-1.json",
@@ -270,6 +299,7 @@
     {
       "id": "skandh-3-adhyay-2",
       "name": "तृतीय स्कन्ध (सर्ग लीला), अध्याय 2",
+      "openingLine": "श्रीमद्भागवतपुराणम्",
       "section": "तृतीय स्कन्ध (सर्ग लीला)",
       "verseCount": 32,
       "file": "ch-030-skandh-3-adhyay-2.json",
@@ -279,6 +309,7 @@
     {
       "id": "skandh-3-adhyay-3",
       "name": "तृतीय स्कन्ध (सर्ग लीला), अध्याय 3",
+      "openingLine": "ततः स आगत्य पुरं स्वपित्रोः चिकीर्षया शं बलदेवसंयुतः",
       "section": "तृतीय स्कन्ध (सर्ग लीला)",
       "verseCount": 26,
       "file": "ch-031-skandh-3-adhyay-3.json",
@@ -288,6 +319,7 @@
     {
       "id": "skandh-3-adhyay-4",
       "name": "तृतीय स्कन्ध (सर्ग लीला), अध्याय 4",
+      "openingLine": "उद्धव उवाच –",
       "section": "तृतीय स्कन्ध (सर्ग लीला)",
       "verseCount": 30,
       "file": "ch-032-skandh-3-adhyay-4.json",
@@ -297,6 +329,7 @@
     {
       "id": "skandh-3-adhyay-5",
       "name": "तृतीय स्कन्ध (सर्ग लीला), अध्याय 5",
+      "openingLine": "श्रीशुक उवाच –",
       "section": "तृतीय स्कन्ध (सर्ग लीला)",
       "verseCount": 47,
       "file": "ch-033-skandh-3-adhyay-5.json",
@@ -306,6 +339,7 @@
     {
       "id": "skandh-3-adhyay-6",
       "name": "तृतीय स्कन्ध (सर्ग लीला), अध्याय 6",
+      "openingLine": "सोऽनुप्रविष्टो भगवान् चेष्टारूपेण तं गणम्",
       "section": "तृतीय स्कन्ध (सर्ग लीला)",
       "verseCount": 36,
       "file": "ch-034-skandh-3-adhyay-6.json",
@@ -315,6 +349,7 @@
     {
       "id": "skandh-3-adhyay-7",
       "name": "तृतीय स्कन्ध (सर्ग लीला), अध्याय 7",
+      "openingLine": "श्रीशुक उवाच –",
       "section": "तृतीय स्कन्ध (सर्ग लीला)",
       "verseCount": 37,
       "file": "ch-035-skandh-3-adhyay-7.json",
@@ -324,6 +359,7 @@
     {
       "id": "skandh-3-adhyay-8",
       "name": "तृतीय स्कन्ध (सर्ग लीला), अध्याय 8",
+      "openingLine": "मैत्रेय उवाच –",
       "section": "तृतीय स्कन्ध (सर्ग लीला)",
       "verseCount": 30,
       "file": "ch-036-skandh-3-adhyay-8.json",
@@ -333,6 +369,7 @@
     {
       "id": "skandh-3-adhyay-9",
       "name": "तृतीय स्कन्ध (सर्ग लीला), अध्याय 9",
+      "openingLine": "ब्रह्मोवाच –",
       "section": "तृतीय स्कन्ध (सर्ग लीला)",
       "verseCount": 42,
       "file": "ch-037-skandh-3-adhyay-9.json",
@@ -342,6 +379,7 @@
     {
       "id": "skandh-3-adhyay-10",
       "name": "तृतीय स्कन्ध (सर्ग लीला), अध्याय 10",
+      "openingLine": "विदुर उवाच –",
       "section": "तृतीय स्कन्ध (सर्ग लीला)",
       "verseCount": 28,
       "file": "ch-038-skandh-3-adhyay-10.json",
@@ -351,6 +389,7 @@
     {
       "id": "skandh-3-adhyay-11",
       "name": "तृतीय स्कन्ध (सर्ग लीला), अध्याय 11",
+      "openingLine": "चरमः सद्विशेषाणां अनेकोऽसंयुतः सदा",
       "section": "तृतीय स्कन्ध (सर्ग लीला)",
       "verseCount": 38,
       "file": "ch-039-skandh-3-adhyay-11.json",
@@ -360,6 +399,7 @@
     {
       "id": "skandh-3-adhyay-12",
       "name": "तृतीय स्कन्ध (सर्ग लीला), अध्याय 12",
+      "openingLine": "ससर्जाग्रेऽन्धतामिस्रं अथ तामिस्रमादिकृत्",
       "section": "तृतीय स्कन्ध (सर्ग लीला)",
       "verseCount": 43,
       "file": "ch-040-skandh-3-adhyay-12.json",
@@ -369,6 +409,7 @@
     {
       "id": "skandh-3-adhyay-13",
       "name": "तृतीय स्कन्ध (सर्ग लीला), अध्याय 13",
+      "openingLine": "निशम्य वाचं वदतो मुनेः पुण्यतमां नृप",
       "section": "तृतीय स्कन्ध (सर्ग लीला)",
       "verseCount": 44,
       "file": "ch-041-skandh-3-adhyay-13.json",
@@ -378,6 +419,7 @@
     {
       "id": "skandh-3-adhyay-14",
       "name": "तृतीय स्कन्ध (सर्ग लीला), अध्याय 14",
+      "openingLine": "निशम्य कौषारविणोपवर्णितां हरेः कथां कारणसूकरात्मनः",
       "section": "तृतीय स्कन्ध (सर्ग लीला)",
       "verseCount": 45,
       "file": "ch-042-skandh-3-adhyay-14.json",
@@ -387,6 +429,7 @@
     {
       "id": "skandh-3-adhyay-15",
       "name": "तृतीय स्कन्ध (सर्ग लीला), अध्याय 15",
+      "openingLine": "प्राजापत्यं तु तत्तेजः परतेजोहनं दितिः",
       "section": "तृतीय स्कन्ध (सर्ग लीला)",
       "verseCount": 48,
       "file": "ch-043-skandh-3-adhyay-15.json",
@@ -396,6 +439,7 @@
     {
       "id": "skandh-3-adhyay-16",
       "name": "तृतीय स्कन्ध (सर्ग लीला), अध्याय 16",
+      "openingLine": "श्रीभगवानुवाच –",
       "section": "तृतीय स्कन्ध (सर्ग लीला)",
       "verseCount": 35,
       "file": "ch-044-skandh-3-adhyay-16.json",
@@ -405,6 +449,7 @@
     {
       "id": "skandh-3-adhyay-17",
       "name": "तृतीय स्कन्ध (सर्ग लीला), अध्याय 17",
+      "openingLine": "मैत्रेय उवाच –",
       "section": "तृतीय स्कन्ध (सर्ग लीला)",
       "verseCount": 31,
       "file": "ch-045-skandh-3-adhyay-17.json",
@@ -414,6 +459,7 @@
     {
       "id": "skandh-3-adhyay-18",
       "name": "तृतीय स्कन्ध (सर्ग लीला), अध्याय 18",
+      "openingLine": "तदेवमाकर्ण्य जलेशभाषितं महामनास्तद् विगणय्य दुर्मदः",
       "section": "तृतीय स्कन्ध (सर्ग लीला)",
       "verseCount": 27,
       "file": "ch-046-skandh-3-adhyay-18.json",
@@ -423,6 +469,7 @@
     {
       "id": "skandh-3-adhyay-19",
       "name": "तृतीय स्कन्ध (सर्ग लीला), अध्याय 19",
+      "openingLine": "मैत्रेय उवाच –",
       "section": "तृतीय स्कन्ध (सर्ग लीला)",
       "verseCount": 34,
       "file": "ch-047-skandh-3-adhyay-19.json",
@@ -432,6 +479,7 @@
     {
       "id": "skandh-3-adhyay-20",
       "name": "तृतीय स्कन्ध (सर्ग लीला), अध्याय 20",
+      "openingLine": "महीं प्रतिष्ठामध्यस्य सौते स्वायम्भुवो मनुः",
       "section": "तृतीय स्कन्ध (सर्ग लीला)",
       "verseCount": 48,
       "file": "ch-048-skandh-3-adhyay-20.json",
@@ -441,6 +489,7 @@
     {
       "id": "skandh-3-adhyay-21",
       "name": "तृतीय स्कन्ध (सर्ग लीला), अध्याय 21",
+      "openingLine": "स्वायम्भुवस्य च मनोः वंशः परमसम्मतः",
       "section": "तृतीय स्कन्ध (सर्ग लीला)",
       "verseCount": 48,
       "file": "ch-049-skandh-3-adhyay-21.json",
@@ -450,6 +499,7 @@
     {
       "id": "skandh-3-adhyay-22",
       "name": "तृतीय स्कन्ध (सर्ग लीला), अध्याय 22",
+      "openingLine": "मैत्रेय उवाच –",
       "section": "तृतीय स्कन्ध (सर्ग लीला)",
       "verseCount": 35,
       "file": "ch-050-skandh-3-adhyay-22.json",
@@ -459,6 +509,7 @@
     {
       "id": "skandh-3-adhyay-23",
       "name": "तृतीय स्कन्ध (सर्ग लीला), अध्याय 23",
+      "openingLine": "पितृभ्यां प्रस्थिते साध्वी पतिं इङ्कितकोविदा",
       "section": "तृतीय स्कन्ध (सर्ग लीला)",
       "verseCount": 52,
       "file": "ch-051-skandh-3-adhyay-23.json",
@@ -468,6 +519,7 @@
     {
       "id": "skandh-3-adhyay-24",
       "name": "तृतीय स्कन्ध (सर्ग लीला), अध्याय 24",
+      "openingLine": "मैत्रेय उवाच –",
       "section": "तृतीय स्कन्ध (सर्ग लीला)",
       "verseCount": 44,
       "file": "ch-052-skandh-3-adhyay-24.json",
@@ -477,6 +529,7 @@
     {
       "id": "skandh-3-adhyay-25",
       "name": "तृतीय स्कन्ध (सर्ग लीला), अध्याय 25",
+      "openingLine": "कपिलस्तत्त्वसङ्ख्याता भगवान् आत्ममायया",
       "section": "तृतीय स्कन्ध (सर्ग लीला)",
       "verseCount": 37,
       "file": "ch-053-skandh-3-adhyay-25.json",
@@ -486,6 +539,7 @@
     {
       "id": "skandh-3-adhyay-26",
       "name": "तृतीय स्कन्ध (सर्ग लीला), अध्याय 26",
+      "openingLine": "श्रीभगवानुवाच",
       "section": "तृतीय स्कन्ध (सर्ग लीला)",
       "verseCount": 69,
       "file": "ch-054-skandh-3-adhyay-26.json",
@@ -495,6 +549,7 @@
     {
       "id": "skandh-3-adhyay-27",
       "name": "तृतीय स्कन्ध (सर्ग लीला), अध्याय 27",
+      "openingLine": "श्रीभगवानुवाच –",
       "section": "तृतीय स्कन्ध (सर्ग लीला)",
       "verseCount": 19,
       "file": "ch-055-skandh-3-adhyay-27.json",
@@ -504,6 +559,7 @@
     {
       "id": "skandh-3-adhyay-28",
       "name": "तृतीय स्कन्ध (सर्ग लीला), अध्याय 28",
+      "openingLine": "श्रीभगवानुवाच –",
       "section": "तृतीय स्कन्ध (सर्ग लीला)",
       "verseCount": 42,
       "file": "ch-056-skandh-3-adhyay-28.json",
@@ -513,6 +569,7 @@
     {
       "id": "skandh-3-adhyay-29",
       "name": "तृतीय स्कन्ध (सर्ग लीला), अध्याय 29",
+      "openingLine": "देवहूतिरुवाच –",
       "section": "तृतीय स्कन्ध (सर्ग लीला)",
       "verseCount": 35,
       "file": "ch-057-skandh-3-adhyay-29.json",
@@ -522,6 +579,7 @@
     {
       "id": "skandh-3-adhyay-30",
       "name": "तृतीय स्कन्ध (सर्ग लीला), अध्याय 30",
+      "openingLine": "तस्यैतस्य जनो नूनं नायं वेदोरुविक्रमम्",
       "section": "तृतीय स्कन्ध (सर्ग लीला)",
       "verseCount": 31,
       "file": "ch-058-skandh-3-adhyay-30.json",
@@ -531,6 +589,7 @@
     {
       "id": "skandh-3-adhyay-31",
       "name": "तृतीय स्कन्ध (सर्ग लीला), अध्याय 31",
+      "openingLine": "श्रीभगवानुवाच –",
       "section": "तृतीय स्कन्ध (सर्ग लीला)",
       "verseCount": 44,
       "file": "ch-059-skandh-3-adhyay-31.json",
@@ -540,6 +599,7 @@
     {
       "id": "skandh-3-adhyay-32",
       "name": "तृतीय स्कन्ध (सर्ग लीला), अध्याय 32",
+      "openingLine": "तत् श्रद्धया क्रान्तमतिः पितृदेवव्रतः पुमान्",
       "section": "तृतीय स्कन्ध (सर्ग लीला)",
       "verseCount": 26,
       "file": "ch-060-skandh-3-adhyay-32.json",
@@ -549,6 +609,7 @@
     {
       "id": "skandh-3-adhyay-33",
       "name": "तृतीय स्कन्ध (सर्ग लीला), अध्याय 33",
+      "openingLine": "मैत्रेय उवाच –",
       "section": "तृतीय स्कन्ध (सर्ग लीला)",
       "verseCount": 25,
       "file": "ch-061-skandh-3-adhyay-33.json",
@@ -558,6 +619,7 @@
     {
       "id": "skandh-4-adhyay-1",
       "name": "चतुर्थ स्कन्ध (विसर्ग लीला), अध्याय 1",
+      "openingLine": "श्रीमद्भागवतपुराणम्",
       "section": "चतुर्थ स्कन्ध (विसर्ग लीला)",
       "verseCount": 58,
       "file": "ch-062-skandh-4-adhyay-1.json",
@@ -567,6 +629,7 @@
     {
       "id": "skandh-4-adhyay-2",
       "name": "चतुर्थ स्कन्ध (विसर्ग लीला), अध्याय 2",
+      "openingLine": "विदुर उवाच –",
       "section": "चतुर्थ स्कन्ध (विसर्ग लीला)",
       "verseCount": 26,
       "file": "ch-063-skandh-4-adhyay-2.json",
@@ -576,6 +639,7 @@
     {
       "id": "skandh-4-adhyay-3",
       "name": "चतुर्थ स्कन्ध (विसर्ग लीला), अध्याय 3",
+      "openingLine": "मैत्रेय उवाच –",
       "section": "चतुर्थ स्कन्ध (विसर्ग लीला)",
       "verseCount": 22,
       "file": "ch-064-skandh-4-adhyay-3.json",
@@ -585,6 +649,7 @@
     {
       "id": "skandh-4-adhyay-4",
       "name": "चतुर्थ स्कन्ध (विसर्ग लीला), अध्याय 4",
+      "openingLine": "मैत्रेय उवाच –",
       "section": "चतुर्थ स्कन्ध (विसर्ग लीला)",
       "verseCount": 34,
       "file": "ch-065-skandh-4-adhyay-4.json",
@@ -594,6 +659,7 @@
     {
       "id": "skandh-4-adhyay-5",
       "name": "चतुर्थ स्कन्ध (विसर्ग लीला), अध्याय 5",
+      "openingLine": "मैत्रेय उवाच –",
       "section": "चतुर्थ स्कन्ध (विसर्ग लीला)",
       "verseCount": 26,
       "file": "ch-066-skandh-4-adhyay-5.json",
@@ -603,6 +669,7 @@
     {
       "id": "skandh-4-adhyay-6",
       "name": "चतुर्थ स्कन्ध (विसर्ग लीला), अध्याय 6",
+      "openingLine": "उपलभ्य पुरैवैतद् भगवान् अब्जसम्भवः",
       "section": "चतुर्थ स्कन्ध (विसर्ग लीला)",
       "verseCount": 44,
       "file": "ch-067-skandh-4-adhyay-6.json",
@@ -612,6 +679,7 @@
     {
       "id": "skandh-4-adhyay-7",
       "name": "चतुर्थ स्कन्ध (विसर्ग लीला), अध्याय 7",
+      "openingLine": "मैत्रेय उवाच –",
       "section": "चतुर्थ स्कन्ध (विसर्ग लीला)",
       "verseCount": 55,
       "file": "ch-068-skandh-4-adhyay-7.json",
@@ -621,6 +689,7 @@
     {
       "id": "skandh-4-adhyay-8",
       "name": "चतुर्थ स्कन्ध (विसर्ग लीला), अध्याय 8",
+      "openingLine": "दुरुक्तौ कलिराधत्त भयं मृत्युं च सत्तम",
       "section": "चतुर्थ स्कन्ध (विसर्ग लीला)",
       "verseCount": 76,
       "file": "ch-069-skandh-4-adhyay-8.json",
@@ -630,6 +699,7 @@
     {
       "id": "skandh-4-adhyay-9",
       "name": "चतुर्थ स्कन्ध (विसर्ग लीला), अध्याय 9",
+      "openingLine": "मैत्रेय उवाच –",
       "section": "चतुर्थ स्कन्ध (विसर्ग लीला)",
       "verseCount": 58,
       "file": "ch-070-skandh-4-adhyay-9.json",
@@ -639,6 +709,7 @@
     {
       "id": "skandh-4-adhyay-10",
       "name": "चतुर्थ स्कन्ध (विसर्ग लीला), अध्याय 10",
+      "openingLine": "मैत्रेय उवाच –",
       "section": "चतुर्थ स्कन्ध (विसर्ग लीला)",
       "verseCount": 24,
       "file": "ch-071-skandh-4-adhyay-10.json",
@@ -648,6 +719,7 @@
     {
       "id": "skandh-4-adhyay-11",
       "name": "चतुर्थ स्कन्ध (विसर्ग लीला), अध्याय 11",
+      "openingLine": "मैत्रेय उवाच –",
       "section": "चतुर्थ स्कन्ध (विसर्ग लीला)",
       "verseCount": 33,
       "file": "ch-072-skandh-4-adhyay-11.json",
@@ -657,6 +729,7 @@
     {
       "id": "skandh-4-adhyay-12",
       "name": "चतुर्थ स्कन्ध (विसर्ग लीला), अध्याय 12",
+      "openingLine": "मैत्रेय उवाच –",
       "section": "चतुर्थ स्कन्ध (विसर्ग लीला)",
       "verseCount": 44,
       "file": "ch-073-skandh-4-adhyay-12.json",
@@ -666,6 +739,7 @@
     {
       "id": "skandh-4-adhyay-13",
       "name": "चतुर्थ स्कन्ध (विसर्ग लीला), अध्याय 13",
+      "openingLine": "निशम्य कौषारविणोपवर्णितं",
       "section": "चतुर्थ स्कन्ध (विसर्ग लीला)",
       "verseCount": 39,
       "file": "ch-074-skandh-4-adhyay-13.json",
@@ -675,6 +749,7 @@
     {
       "id": "skandh-4-adhyay-14",
       "name": "चतुर्थ स्कन्ध (विसर्ग लीला), अध्याय 14",
+      "openingLine": "मैत्रेय उवाच –",
       "section": "चतुर्थ स्कन्ध (विसर्ग लीला)",
       "verseCount": 34,
       "file": "ch-075-skandh-4-adhyay-14.json",
@@ -684,6 +759,7 @@
     {
       "id": "skandh-4-adhyay-15",
       "name": "चतुर्थ स्कन्ध (विसर्ग लीला), अध्याय 15",
+      "openingLine": "मैत्रेय उवाच –",
       "section": "चतुर्थ स्कन्ध (विसर्ग लीला)",
       "verseCount": 18,
       "file": "ch-076-skandh-4-adhyay-15.json",
@@ -693,6 +769,7 @@
     {
       "id": "skandh-4-adhyay-16",
       "name": "चतुर्थ स्कन्ध (विसर्ग लीला), अध्याय 16",
+      "openingLine": "नालं वयं ते महिमानुवर्णने",
       "section": "चतुर्थ स्कन्ध (विसर्ग लीला)",
       "verseCount": 23,
       "file": "ch-077-skandh-4-adhyay-16.json",
@@ -702,6 +779,7 @@
     {
       "id": "skandh-4-adhyay-17",
       "name": "चतुर्थ स्कन्ध (विसर्ग लीला), अध्याय 17",
+      "openingLine": "मैत्रेय उवाच –",
       "section": "चतुर्थ स्कन्ध (विसर्ग लीला)",
       "verseCount": 31,
       "file": "ch-078-skandh-4-adhyay-17.json",
@@ -711,6 +789,7 @@
     {
       "id": "skandh-4-adhyay-18",
       "name": "चतुर्थ स्कन्ध (विसर्ग लीला), अध्याय 18",
+      "openingLine": "मैत्रेय उवाच –",
       "section": "चतुर्थ स्कन्ध (विसर्ग लीला)",
       "verseCount": 25,
       "file": "ch-079-skandh-4-adhyay-18.json",
@@ -720,6 +799,7 @@
     {
       "id": "skandh-4-adhyay-19",
       "name": "चतुर्थ स्कन्ध (विसर्ग लीला), अध्याय 19",
+      "openingLine": "मैत्रेय उवाच –",
       "section": "चतुर्थ स्कन्ध (विसर्ग लीला)",
       "verseCount": 34,
       "file": "ch-080-skandh-4-adhyay-19.json",
@@ -729,6 +809,7 @@
     {
       "id": "skandh-4-adhyay-20",
       "name": "चतुर्थ स्कन्ध (विसर्ग लीला), अध्याय 20",
+      "openingLine": "मैत्रेय उवाच –",
       "section": "चतुर्थ स्कन्ध (विसर्ग लीला)",
       "verseCount": 33,
       "file": "ch-081-skandh-4-adhyay-20.json",
@@ -738,6 +819,7 @@
     {
       "id": "skandh-4-adhyay-21",
       "name": "चतुर्थ स्कन्ध (विसर्ग लीला), अध्याय 21",
+      "openingLine": "मैत्रेय उवाच –",
       "section": "चतुर्थ स्कन्ध (विसर्ग लीला)",
       "verseCount": 40,
       "file": "ch-082-skandh-4-adhyay-21.json",
@@ -747,6 +829,7 @@
     {
       "id": "skandh-4-adhyay-22",
       "name": "चतुर्थ स्कन्ध (विसर्ग लीला), अध्याय 22",
+      "openingLine": "मैत्रेय उवाच –",
       "section": "चतुर्थ स्कन्ध (विसर्ग लीला)",
       "verseCount": 55,
       "file": "ch-083-skandh-4-adhyay-22.json",
@@ -756,6 +839,7 @@
     {
       "id": "skandh-4-adhyay-23",
       "name": "चतुर्थ स्कन्ध (विसर्ग लीला), अध्याय 23",
+      "openingLine": "तत्राप्यदाभ्यनियमो वैखानससुसम्मते",
       "section": "चतुर्थ स्कन्ध (विसर्ग लीला)",
       "verseCount": 33,
       "file": "ch-084-skandh-4-adhyay-23.json",
@@ -765,6 +849,7 @@
     {
       "id": "skandh-4-adhyay-24",
       "name": "चतुर्थ स्कन्ध (विसर्ग लीला), अध्याय 24",
+      "openingLine": "मैत्रेय उवाच –",
       "section": "चतुर्थ स्कन्ध (विसर्ग लीला)",
       "verseCount": 74,
       "file": "ch-085-skandh-4-adhyay-24.json",
@@ -774,6 +859,7 @@
     {
       "id": "skandh-4-adhyay-25",
       "name": "चतुर्थ स्कन्ध (विसर्ग लीला), अध्याय 25",
+      "openingLine": "रुद्रगीतं भगवतः स्तोत्रं सर्वे प्रचेतसः",
       "section": "चतुर्थ स्कन्ध (विसर्ग लीला)",
       "verseCount": 57,
       "file": "ch-086-skandh-4-adhyay-25.json",
@@ -783,6 +869,7 @@
     {
       "id": "skandh-4-adhyay-26",
       "name": "चतुर्थ स्कन्ध (विसर्ग लीला), अध्याय 26",
+      "openingLine": "चचार मृगयां तत्र दृप्त आत्तेषुकार्मुकः",
       "section": "चतुर्थ स्कन्ध (विसर्ग लीला)",
       "verseCount": 23,
       "file": "ch-087-skandh-4-adhyay-26.json",
@@ -792,6 +879,7 @@
     {
       "id": "skandh-4-adhyay-27",
       "name": "चतुर्थ स्कन्ध (विसर्ग लीला), अध्याय 27",
+      "openingLine": "इत्थं पुरञ्जनं सध्र्यग् वशमानीय विभ्रमैः",
       "section": "चतुर्थ स्कन्ध (विसर्ग लीला)",
       "verseCount": 23,
       "file": "ch-088-skandh-4-adhyay-27.json",
@@ -801,6 +889,7 @@
     {
       "id": "skandh-4-adhyay-28",
       "name": "चतुर्थ स्कन्ध (विसर्ग लीला), अध्याय 28",
+      "openingLine": "सैनिका भयनाम्नो ये बर्हिष्मन् दिन्दिष्टकारिणः",
       "section": "चतुर्थ स्कन्ध (विसर्ग लीला)",
       "verseCount": 55,
       "file": "ch-089-skandh-4-adhyay-28.json",
@@ -810,6 +899,7 @@
     {
       "id": "skandh-4-adhyay-29",
       "name": "चतुर्थ स्कन्ध (विसर्ग लीला), अध्याय 29",
+      "openingLine": "प्राचीनबर्हिरुवाच –",
       "section": "चतुर्थ स्कन्ध (विसर्ग लीला)",
       "verseCount": 69,
       "file": "ch-090-skandh-4-adhyay-29.json",
@@ -819,6 +909,7 @@
     {
       "id": "skandh-4-adhyay-30",
       "name": "चतुर्थ स्कन्ध (विसर्ग लीला), अध्याय 30",
+      "openingLine": "विदुर उवाच –",
       "section": "चतुर्थ स्कन्ध (विसर्ग लीला)",
       "verseCount": 46,
       "file": "ch-091-skandh-4-adhyay-30.json",
@@ -828,6 +919,7 @@
     {
       "id": "skandh-4-adhyay-31",
       "name": "चतुर्थ स्कन्ध (विसर्ग लीला), अध्याय 31",
+      "openingLine": "मैत्रेय उवाच –",
       "section": "चतुर्थ स्कन्ध (विसर्ग लीला)",
       "verseCount": 24,
       "file": "ch-092-skandh-4-adhyay-31.json",
@@ -837,6 +929,7 @@
     {
       "id": "skandh-5-adhyay-1",
       "name": "पंचम स्कन्ध (स्थान लीला), अध्याय 1",
+      "openingLine": "प्रियव्रतविजयम्",
       "section": "पंचम स्कन्ध (स्थान लीला)",
       "verseCount": 34,
       "file": "ch-093-skandh-5-adhyay-1.json",
@@ -846,6 +939,7 @@
     {
       "id": "skandh-5-adhyay-2",
       "name": "पंचम स्कन्ध (स्थान लीला), अध्याय 2",
+      "openingLine": "अथ द्वितीयोऽध्यायः",
       "section": "पंचम स्कन्ध (स्थान लीला)",
       "verseCount": 19,
       "file": "ch-094-skandh-5-adhyay-2.json",
@@ -855,6 +949,7 @@
     {
       "id": "skandh-5-adhyay-3",
       "name": "पंचम स्कन्ध (स्थान लीला), अध्याय 3",
+      "openingLine": "नाभिरपत्यकामोऽप्रजया मेरुदेव्या भगवन्तं…",
       "section": "पंचम स्कन्ध (स्थान लीला)",
       "verseCount": 15,
       "file": "ch-095-skandh-5-adhyay-3.json",
@@ -864,6 +959,7 @@
     {
       "id": "skandh-5-adhyay-4",
       "name": "पंचम स्कन्ध (स्थान लीला), अध्याय 4",
+      "openingLine": "अथ ह तमुत्पत्त्यैवाभिव्यज्यमानभगवल्लक्षणं…",
       "section": "पंचम स्कन्ध (स्थान लीला)",
       "verseCount": 17,
       "file": "ch-096-skandh-5-adhyay-4.json",
@@ -873,6 +969,7 @@
     {
       "id": "skandh-5-adhyay-5",
       "name": "पंचम स्कन्ध (स्थान लीला), अध्याय 5",
+      "openingLine": "नायं देहो देहभाजां नृलोके कष्टान्कामानर्हते विड्भुजां ये",
       "section": "पंचम स्कन्ध (स्थान लीला)",
       "verseCount": 30,
       "file": "ch-097-skandh-5-adhyay-5.json",
@@ -882,6 +979,7 @@
     {
       "id": "skandh-5-adhyay-6",
       "name": "पंचम स्कन्ध (स्थान लीला), अध्याय 6",
+      "openingLine": "अथ षष्ठोऽध्यायः",
       "section": "पंचम स्कन्ध (स्थान लीला)",
       "verseCount": 17,
       "file": "ch-098-skandh-5-adhyay-6.json",
@@ -891,6 +989,7 @@
     {
       "id": "skandh-5-adhyay-7",
       "name": "पंचम स्कन्ध (स्थान लीला), अध्याय 7",
+      "openingLine": "भरतस्तु महाभागवतो यदा भगवतावनितलपरिपालनाय…",
       "section": "पंचम स्कन्ध (स्थान लीला)",
       "verseCount": 12,
       "file": "ch-099-skandh-5-adhyay-7.json",
@@ -900,6 +999,7 @@
     {
       "id": "skandh-5-adhyay-8",
       "name": "पंचम स्कन्ध (स्थान लीला), अध्याय 8",
+      "openingLine": "एकदा तु महानद्यां कृताभिषेकनैयमिकावश्यको ब्रह्माक्षरमभिगृणानो…",
       "section": "पंचम स्कन्ध (स्थान लीला)",
       "verseCount": 28,
       "file": "ch-100-skandh-5-adhyay-8.json",
@@ -909,6 +1009,7 @@
     {
       "id": "skandh-5-adhyay-9",
       "name": "पंचम स्कन्ध (स्थान लीला), अध्याय 9",
+      "openingLine": "अथ कस्यचिद्द्विजवरस्याङ्गिरःप्रवरस्य…",
       "section": "पंचम स्कन्ध (स्थान लीला)",
       "verseCount": 19,
       "file": "ch-101-skandh-5-adhyay-9.json",
@@ -918,6 +1019,7 @@
     {
       "id": "skandh-5-adhyay-10",
       "name": "पंचम स्कन्ध (स्थान लीला), अध्याय 10",
+      "openingLine": "अथ सिन्धुसौवीरपते रहूगणस्य व्रजत इक्षुमत्यास्तटे तत्कुलपतिना…",
       "section": "पंचम स्कन्ध (स्थान लीला)",
       "verseCount": 22,
       "file": "ch-102-skandh-5-adhyay-10.json",
@@ -927,6 +1029,7 @@
     {
       "id": "skandh-5-adhyay-11",
       "name": "पंचम स्कन्ध (स्थान लीला), अध्याय 11",
+      "openingLine": "अकोविदः कोविदवादवादान्वदस्यथो नातिविदां वरिष्ठः",
       "section": "पंचम स्कन्ध (स्थान लीला)",
       "verseCount": 16,
       "file": "ch-103-skandh-5-adhyay-11.json",
@@ -936,6 +1039,7 @@
     {
       "id": "skandh-5-adhyay-12",
       "name": "पंचम स्कन्ध (स्थान लीला), अध्याय 12",
+      "openingLine": "नमो नमः कारणविग्रहाय स्वरूपतुच्छीकृतविग्रहाय",
       "section": "पंचम स्कन्ध (स्थान लीला)",
       "verseCount": 16,
       "file": "ch-104-skandh-5-adhyay-12.json",
@@ -945,6 +1049,7 @@
     {
       "id": "skandh-5-adhyay-13",
       "name": "पंचम स्कन्ध (स्थान लीला), अध्याय 13",
+      "openingLine": "दुरत्ययेऽध्वन्यजया निवेशितो रजस्तमःसत्त्वविभक्तकर्मदृक्",
       "section": "पंचम स्कन्ध (स्थान लीला)",
       "verseCount": 26,
       "file": "ch-105-skandh-5-adhyay-13.json",
@@ -954,6 +1059,7 @@
     {
       "id": "skandh-5-adhyay-14",
       "name": "पंचम स्कन्ध (स्थान लीला), अध्याय 14",
+      "openingLine": "स एष देहात्ममानिनां सत्त्वादिगुणविशेषविकल्पित-कुशलाकुशल-समवहार…",
       "section": "पंचम स्कन्ध (स्थान लीला)",
       "verseCount": 43,
       "file": "ch-106-skandh-5-adhyay-14.json",
@@ -963,6 +1069,7 @@
     {
       "id": "skandh-5-adhyay-15",
       "name": "पंचम स्कन्ध (स्थान लीला), अध्याय 15",
+      "openingLine": "भरतस्यात्मजः सुमतिर्नामाभिहितो यमु ह वाव केचित्पाखण्डिन ऋषभ…",
       "section": "पंचम स्कन्ध (स्थान लीला)",
       "verseCount": 13,
       "file": "ch-107-skandh-5-adhyay-15.json",
@@ -972,6 +1079,7 @@
     {
       "id": "skandh-5-adhyay-16",
       "name": "पंचम स्कन्ध (स्थान लीला), अध्याय 16",
+      "openingLine": "उक्तस्त्वया भूमण्डलायामविशेषो यावदादित्यस्तपति यत्र चासौ…",
       "section": "पंचम स्कन्ध (स्थान लीला)",
       "verseCount": 28,
       "file": "ch-108-skandh-5-adhyay-16.json",
@@ -981,6 +1089,7 @@
     {
       "id": "skandh-5-adhyay-17",
       "name": "पंचम स्कन्ध (स्थान लीला), अध्याय 17",
+      "openingLine": "अथ सप्तदशोऽध्यायः",
       "section": "पंचम स्कन्ध (स्थान लीला)",
       "verseCount": 22,
       "file": "ch-109-skandh-5-adhyay-17.json",
@@ -990,6 +1099,7 @@
     {
       "id": "skandh-5-adhyay-18",
       "name": "पंचम स्कन्ध (स्थान लीला), अध्याय 18",
+      "openingLine": "अथाष्टादशोऽध्यायः",
       "section": "पंचम स्कन्ध (स्थान लीला)",
       "verseCount": 34,
       "file": "ch-110-skandh-5-adhyay-18.json",
@@ -999,6 +1109,7 @@
     {
       "id": "skandh-5-adhyay-19",
       "name": "पंचम स्कन्ध (स्थान लीला), अध्याय 19",
+      "openingLine": "किम्पुरुषे वर्षे भगवन्तमादिपुरुषं लक्ष्मणाग्रजं सीताभिरामं…",
       "section": "पंचम स्कन्ध (स्थान लीला)",
       "verseCount": 28,
       "file": "ch-111-skandh-5-adhyay-19.json",
@@ -1008,6 +1119,7 @@
     {
       "id": "skandh-5-adhyay-20",
       "name": "पंचम स्कन्ध (स्थान लीला), अध्याय 20",
+      "openingLine": "अथ विंशोऽध्यायः 5.20",
       "section": "पंचम स्कन्ध (स्थान लीला)",
       "verseCount": 36,
       "file": "ch-112-skandh-5-adhyay-20.json",
@@ -1017,6 +1129,7 @@
     {
       "id": "skandh-5-adhyay-21",
       "name": "पंचम स्कन्ध (स्थान लीला), अध्याय 21",
+      "openingLine": "ज्योतिश्चक्रसूर्यरथमण्डलवर्णनम्",
       "section": "पंचम स्कन्ध (स्थान लीला)",
       "verseCount": 18,
       "file": "ch-113-skandh-5-adhyay-21.json",
@@ -1026,6 +1139,7 @@
     {
       "id": "skandh-5-adhyay-22",
       "name": "पंचम स्कन्ध (स्थान लीला), अध्याय 22",
+      "openingLine": "ज्योतिश्चक्रसूर्यरथमण्डलवर्णनम् –",
       "section": "पंचम स्कन्ध (स्थान लीला)",
       "verseCount": 16,
       "file": "ch-114-skandh-5-adhyay-22.json",
@@ -1035,6 +1149,7 @@
     {
       "id": "skandh-5-adhyay-23",
       "name": "पंचम स्कन्ध (स्थान लीला), अध्याय 23",
+      "openingLine": "शिशुमारसंस्थावर्णनम्",
       "section": "पंचम स्कन्ध (स्थान लीला)",
       "verseCount": 9,
       "file": "ch-115-skandh-5-adhyay-23.json",
@@ -1044,6 +1159,7 @@
     {
       "id": "skandh-5-adhyay-24",
       "name": "पंचम स्कन्ध (स्थान लीला), अध्याय 24",
+      "openingLine": "अधस्तात्सवितुर्योजनायुते स्वर्भानुर्नक्षत्रवच्चरतीत्येके…",
       "section": "पंचम स्कन्ध (स्थान लीला)",
       "verseCount": 24,
       "file": "ch-116-skandh-5-adhyay-24.json",
@@ -1053,6 +1169,7 @@
     {
       "id": "skandh-5-adhyay-25",
       "name": "पंचम स्कन्ध (स्थान लीला), अध्याय 25",
+      "openingLine": "भूविवरविध्युपवर्णनम् –",
       "section": "पंचम स्कन्ध (स्थान लीला)",
       "verseCount": 15,
       "file": "ch-117-skandh-5-adhyay-25.json",
@@ -1062,6 +1179,7 @@
     {
       "id": "skandh-5-adhyay-26",
       "name": "पंचम स्कन्ध (स्थान लीला), अध्याय 26",
+      "openingLine": "श्रीमद्भागवत महापुराण",
       "section": "पंचम स्कन्ध (स्थान लीला)",
       "verseCount": 40,
       "file": "ch-118-skandh-5-adhyay-26.json",
@@ -1071,6 +1189,7 @@
     {
       "id": "skandh-6-adhyay-1",
       "name": "षष्ठ स्कन्ध (पोषण लीला), अध्याय 1",
+      "openingLine": "श्रीपरीक्षिदुवाच –",
       "section": "षष्ठ स्कन्ध (पोषण लीला)",
       "verseCount": 60,
       "file": "ch-119-skandh-6-adhyay-1.json",
@@ -1080,6 +1199,7 @@
     {
       "id": "skandh-6-adhyay-2",
       "name": "षष्ठ स्कन्ध (पोषण लीला), अध्याय 2",
+      "openingLine": "श्रीशुक उवाच –",
       "section": "षष्ठ स्कन्ध (पोषण लीला)",
       "verseCount": 40,
       "file": "ch-120-skandh-6-adhyay-2.json",
@@ -1089,6 +1209,7 @@
     {
       "id": "skandh-6-adhyay-3",
       "name": "षष्ठ स्कन्ध (पोषण लीला), अध्याय 3",
+      "openingLine": "श्रीराजोवाच",
       "section": "षष्ठ स्कन्ध (पोषण लीला)",
       "verseCount": 29,
       "file": "ch-121-skandh-6-adhyay-3.json",
@@ -1098,6 +1219,7 @@
     {
       "id": "skandh-6-adhyay-4",
       "name": "षष्ठ स्कन्ध (पोषण लीला), अध्याय 4",
+      "openingLine": "षष्ठस्कन्धे चतुर्थोऽध्यायः",
       "section": "षष्ठ स्कन्ध (पोषण लीला)",
       "verseCount": 49,
       "file": "ch-122-skandh-6-adhyay-4.json",
@@ -1107,6 +1229,7 @@
     {
       "id": "skandh-6-adhyay-5",
       "name": "षष्ठ स्कन्ध (पोषण लीला), अध्याय 5",
+      "openingLine": "तस्यां स पाञ्चजन्यां वै विष्णुमायोपबृंहितः",
       "section": "षष्ठ स्कन्ध (पोषण लीला)",
       "verseCount": 37,
       "file": "ch-123-skandh-6-adhyay-5.json",
@@ -1116,6 +1239,7 @@
     {
       "id": "skandh-6-adhyay-6",
       "name": "षष्ठ स्कन्ध (पोषण लीला), अध्याय 6",
+      "openingLine": "अथ षष्ठोऽध्यायः",
       "section": "षष्ठ स्कन्ध (पोषण लीला)",
       "verseCount": 36,
       "file": "ch-124-skandh-6-adhyay-6.json",
@@ -1125,6 +1249,7 @@
     {
       "id": "skandh-6-adhyay-7",
       "name": "षष्ठ स्कन्ध (पोषण लीला), अध्याय 7",
+      "openingLine": "श्रीराजोवाच",
       "section": "षष्ठ स्कन्ध (पोषण लीला)",
       "verseCount": 34,
       "file": "ch-125-skandh-6-adhyay-7.json",
@@ -1134,6 +1259,7 @@
     {
       "id": "skandh-6-adhyay-8",
       "name": "षष्ठ स्कन्ध (पोषण लीला), अध्याय 8",
+      "openingLine": "श्रीराजोवाच",
       "section": "षष्ठ स्कन्ध (पोषण लीला)",
       "verseCount": 34,
       "file": "ch-126-skandh-6-adhyay-8.json",
@@ -1143,6 +1269,7 @@
     {
       "id": "skandh-6-adhyay-9",
       "name": "षष्ठ स्कन्ध (पोषण लीला), अध्याय 9",
+      "openingLine": "तस्यासन् विश्वरूपस्य शिरांसि त्रीणि भारत",
       "section": "षष्ठ स्कन्ध (पोषण लीला)",
       "verseCount": 49,
       "file": "ch-127-skandh-6-adhyay-9.json",
@@ -1152,6 +1279,7 @@
     {
       "id": "skandh-6-adhyay-10",
       "name": "षष्ठ स्कन्ध (पोषण लीला), अध्याय 10",
+      "openingLine": "देवानां दधीचेः सकाशात् तदस्थियाचनं",
       "section": "षष्ठ स्कन्ध (पोषण लीला)",
       "verseCount": 26,
       "file": "ch-128-skandh-6-adhyay-10.json",
@@ -1161,6 +1289,7 @@
     {
       "id": "skandh-6-adhyay-11",
       "name": "षष्ठ स्कन्ध (पोषण लीला), अध्याय 11",
+      "openingLine": "वृत्रस्य भक्तिज्ञानवैराग्ययुक्त वीरोचितोद्गाराः –",
       "section": "षष्ठ स्कन्ध (पोषण लीला)",
       "verseCount": 26,
       "file": "ch-129-skandh-6-adhyay-11.json",
@@ -1170,6 +1299,7 @@
     {
       "id": "skandh-6-adhyay-12",
       "name": "षष्ठ स्कन्ध (पोषण लीला), अध्याय 12",
+      "openingLine": "श्रीमद्भागवत महापुराण",
       "section": "षष्ठ स्कन्ध (पोषण लीला)",
       "verseCount": 30,
       "file": "ch-130-skandh-6-adhyay-12.json",
@@ -1179,6 +1309,7 @@
     {
       "id": "skandh-6-adhyay-13",
       "name": "षष्ठ स्कन्ध (पोषण लीला), अध्याय 13",
+      "openingLine": "वृत्रे हते त्रयो लोका विना शक्रेण भूरिद",
       "section": "षष्ठ स्कन्ध (पोषण लीला)",
       "verseCount": 22,
       "file": "ch-131-skandh-6-adhyay-13.json",
@@ -1188,6 +1319,7 @@
     {
       "id": "skandh-6-adhyay-14",
       "name": "षष्ठ स्कन्ध (पोषण लीला), अध्याय 14",
+      "openingLine": "श्रीमद्भागवत महापुराण",
       "section": "षष्ठ स्कन्ध (पोषण लीला)",
       "verseCount": 58,
       "file": "ch-132-skandh-6-adhyay-14.json",
@@ -1197,6 +1329,7 @@
     {
       "id": "skandh-6-adhyay-15",
       "name": "षष्ठ स्कन्ध (पोषण लीला), अध्याय 15",
+      "openingLine": "श्रीमद्भागवत महापुराण",
       "section": "षष्ठ स्कन्ध (पोषण लीला)",
       "verseCount": 22,
       "file": "ch-133-skandh-6-adhyay-15.json",
@@ -1206,6 +1339,7 @@
     {
       "id": "skandh-6-adhyay-16",
       "name": "षष्ठ स्कन्ध (पोषण लीला), अध्याय 16",
+      "openingLine": "श्रीमद्भागवत महापुराण",
       "section": "षष्ठ स्कन्ध (पोषण लीला)",
       "verseCount": 64,
       "file": "ch-134-skandh-6-adhyay-16.json",
@@ -1215,6 +1349,7 @@
     {
       "id": "skandh-6-adhyay-17",
       "name": "षष्ठ स्कन्ध (पोषण लीला), अध्याय 17",
+      "openingLine": "श्रीमद्भागवत महापुराण",
       "section": "षष्ठ स्कन्ध (पोषण लीला)",
       "verseCount": 34,
       "file": "ch-135-skandh-6-adhyay-17.json",
@@ -1224,6 +1359,7 @@
     {
       "id": "skandh-6-adhyay-18",
       "name": "षष्ठ स्कन्ध (पोषण लीला), अध्याय 18",
+      "openingLine": "अथाष्टादशोऽध्यायः",
       "section": "षष्ठ स्कन्ध (पोषण लीला)",
       "verseCount": 74,
       "file": "ch-136-skandh-6-adhyay-18.json",
@@ -1233,6 +1369,7 @@
     {
       "id": "skandh-6-adhyay-19",
       "name": "षष्ठ स्कन्ध (पोषण लीला), अध्याय 19",
+      "openingLine": "श्रीमद्भागवत महापुराण",
       "section": "षष्ठ स्कन्ध (पोषण लीला)",
       "verseCount": 26,
       "file": "ch-137-skandh-6-adhyay-19.json",
@@ -1242,6 +1379,7 @@
     {
       "id": "skandh-7-adhyay-1",
       "name": "सप्तम स्कन्ध (ऊति लीला), अध्याय 1",
+      "openingLine": "अथ प्रथमोऽध्यायः",
       "section": "सप्तम स्कन्ध (ऊति लीला)",
       "verseCount": 44,
       "file": "ch-138-skandh-7-adhyay-1.json",
@@ -1251,6 +1389,7 @@
     {
       "id": "skandh-7-adhyay-2",
       "name": "सप्तम स्कन्ध (ऊति लीला), अध्याय 2",
+      "openingLine": "सप्तमः स्कन्धः – अथ द्वितीयोऽध्यायः",
       "section": "सप्तम स्कन्ध (ऊति लीला)",
       "verseCount": 52,
       "file": "ch-139-skandh-7-adhyay-2.json",
@@ -1260,6 +1399,7 @@
     {
       "id": "skandh-7-adhyay-3",
       "name": "सप्तम स्कन्ध (ऊति लीला), अध्याय 3",
+      "openingLine": "अथ तृतीयोऽध्यायः",
       "section": "सप्तम स्कन्ध (ऊति लीला)",
       "verseCount": 31,
       "file": "ch-140-skandh-7-adhyay-3.json",
@@ -1269,6 +1409,7 @@
     {
       "id": "skandh-7-adhyay-4",
       "name": "सप्तम स्कन्ध (ऊति लीला), अध्याय 4",
+      "openingLine": "श्रीमद्भागवत महापुराण",
       "section": "सप्तम स्कन्ध (ऊति लीला)",
       "verseCount": 42,
       "file": "ch-141-skandh-7-adhyay-4.json",
@@ -1278,6 +1419,7 @@
     {
       "id": "skandh-7-adhyay-5",
       "name": "सप्तम स्कन्ध (ऊति लीला), अध्याय 5",
+      "openingLine": "पौरोहित्याय भगवान्वृतः काव्यः किलासुरैः",
       "section": "सप्तम स्कन्ध (ऊति लीला)",
       "verseCount": 51,
       "file": "ch-142-skandh-7-adhyay-5.json",
@@ -1287,6 +1429,7 @@
     {
       "id": "skandh-7-adhyay-6",
       "name": "सप्तम स्कन्ध (ऊति लीला), अध्याय 6",
+      "openingLine": "श्रीमद्भागवत महापुराण",
       "section": "सप्तम स्कन्ध (ऊति लीला)",
       "verseCount": 28,
       "file": "ch-143-skandh-7-adhyay-6.json",
@@ -1296,6 +1439,7 @@
     {
       "id": "skandh-7-adhyay-7",
       "name": "सप्तम स्कन्ध (ऊति लीला), अध्याय 7",
+      "openingLine": "एवं दैत्यसुतैः पृष्टो महाभागवतोऽसुरः",
       "section": "सप्तम स्कन्ध (ऊति लीला)",
       "verseCount": 49,
       "file": "ch-144-skandh-7-adhyay-7.json",
@@ -1305,6 +1449,7 @@
     {
       "id": "skandh-7-adhyay-8",
       "name": "सप्तम स्कन्ध (ऊति लीला), अध्याय 8",
+      "openingLine": "अथाष्टामोऽध्यायः",
       "section": "सप्तम स्कन्ध (ऊति लीला)",
       "verseCount": 52,
       "file": "ch-145-skandh-7-adhyay-8.json",
@@ -1314,6 +1459,7 @@
     {
       "id": "skandh-7-adhyay-9",
       "name": "सप्तम स्कन्ध (ऊति लीला), अध्याय 9",
+      "openingLine": "अथ नवमोऽध्यायः",
       "section": "सप्तम स्कन्ध (ऊति लीला)",
       "verseCount": 53,
       "file": "ch-146-skandh-7-adhyay-9.json",
@@ -1323,6 +1469,7 @@
     {
       "id": "skandh-7-adhyay-10",
       "name": "सप्तम स्कन्ध (ऊति लीला), अध्याय 10",
+      "openingLine": "भक्तियोगस्य तत्सर्वमन्तरायतयार्भकः",
       "section": "सप्तम स्कन्ध (ऊति लीला)",
       "verseCount": 66,
       "file": "ch-147-skandh-7-adhyay-10.json",
@@ -1332,6 +1479,7 @@
     {
       "id": "skandh-7-adhyay-11",
       "name": "सप्तम स्कन्ध (ऊति लीला), अध्याय 11",
+      "openingLine": "श्रीमद्भागवत महापुराण",
       "section": "सप्तम स्कन्ध (ऊति लीला)",
       "verseCount": 29,
       "file": "ch-148-skandh-7-adhyay-11.json",
@@ -1341,6 +1489,7 @@
     {
       "id": "skandh-7-adhyay-12",
       "name": "सप्तम स्कन्ध (ऊति लीला), अध्याय 12",
+      "openingLine": "श्रीमद्भागवत महापुराण",
       "section": "सप्तम स्कन्ध (ऊति लीला)",
       "verseCount": 26,
       "file": "ch-149-skandh-7-adhyay-12.json",
@@ -1350,6 +1499,7 @@
     {
       "id": "skandh-7-adhyay-13",
       "name": "सप्तम स्कन्ध (ऊति लीला), अध्याय 13",
+      "openingLine": "अथ त्रयोदशोऽध्यायः",
       "section": "सप्तम स्कन्ध (ऊति लीला)",
       "verseCount": 43,
       "file": "ch-150-skandh-7-adhyay-13.json",
@@ -1359,6 +1509,7 @@
     {
       "id": "skandh-7-adhyay-14",
       "name": "सप्तम स्कन्ध (ऊति लीला), अध्याय 14",
+      "openingLine": "श्रीमद्भागवत महापुराण",
       "section": "सप्तम स्कन्ध (ऊति लीला)",
       "verseCount": 33,
       "file": "ch-151-skandh-7-adhyay-14.json",
@@ -1368,6 +1519,7 @@
     {
       "id": "skandh-7-adhyay-15",
       "name": "सप्तम स्कन्ध (ऊति लीला), अध्याय 15",
+      "openingLine": "सदाचारनिर्णयः",
       "section": "सप्तम स्कन्ध (ऊति लीला)",
       "verseCount": 73,
       "file": "ch-152-skandh-7-adhyay-15.json",
@@ -1377,6 +1529,7 @@
     {
       "id": "skandh-8-adhyay-1",
       "name": "अष्टम स्कन्ध (मन्वन्तर लीला), अध्याय 1",
+      "openingLine": "स्वायम्भुवस्येह गुरो वंशोऽयं विस्तराच्छ्रुतः",
       "section": "अष्टम स्कन्ध (मन्वन्तर लीला)",
       "verseCount": 31,
       "file": "ch-153-skandh-8-adhyay-1.json",
@@ -1386,6 +1539,7 @@
     {
       "id": "skandh-8-adhyay-2",
       "name": "अष्टम स्कन्ध (मन्वन्तर लीला), अध्याय 2",
+      "openingLine": "श्रीमद्भागवत महापुराण",
       "section": "अष्टम स्कन्ध (मन्वन्तर लीला)",
       "verseCount": 25,
       "file": "ch-154-skandh-8-adhyay-2.json",
@@ -1395,6 +1549,7 @@
     {
       "id": "skandh-8-adhyay-3",
       "name": "अष्टम स्कन्ध (मन्वन्तर लीला), अध्याय 3",
+      "openingLine": "अथ तृतीयोऽध्यायः",
       "section": "अष्टम स्कन्ध (मन्वन्तर लीला)",
       "verseCount": 31,
       "file": "ch-155-skandh-8-adhyay-3.json",
@@ -1404,6 +1559,7 @@
     {
       "id": "skandh-8-adhyay-4",
       "name": "अष्टम स्कन्ध (मन्वन्तर लीला), अध्याय 4",
+      "openingLine": "अथ चतुर्थोऽध्यायः",
       "section": "अष्टम स्कन्ध (मन्वन्तर लीला)",
       "verseCount": 18,
       "file": "ch-156-skandh-8-adhyay-4.json",
@@ -1413,6 +1569,7 @@
     {
       "id": "skandh-8-adhyay-5",
       "name": "अष्टम स्कन्ध (मन्वन्तर लीला), अध्याय 5",
+      "openingLine": "श्रीमद्भागवत महापुराण",
       "section": "अष्टम स्कन्ध (मन्वन्तर लीला)",
       "verseCount": 50,
       "file": "ch-157-skandh-8-adhyay-5.json",
@@ -1422,6 +1579,7 @@
     {
       "id": "skandh-8-adhyay-6",
       "name": "अष्टम स्कन्ध (मन्वन्तर लीला), अध्याय 6",
+      "openingLine": "श्रीमद्भागवत महापुराण",
       "section": "अष्टम स्कन्ध (मन्वन्तर लीला)",
       "verseCount": 35,
       "file": "ch-158-skandh-8-adhyay-6.json",
@@ -1431,6 +1589,7 @@
     {
       "id": "skandh-8-adhyay-7",
       "name": "अष्टम स्कन्ध (मन्वन्तर लीला), अध्याय 7",
+      "openingLine": "अथ सप्तमोऽध्यायः 8.7",
       "section": "अष्टम स्कन्ध (मन्वन्तर लीला)",
       "verseCount": 43,
       "file": "ch-159-skandh-8-adhyay-7.json",
@@ -1440,6 +1599,7 @@
     {
       "id": "skandh-8-adhyay-8",
       "name": "अष्टम स्कन्ध (मन्वन्तर लीला), अध्याय 8",
+      "openingLine": "अथाष्टमोऽध्यायः 8.8",
       "section": "अष्टम स्कन्ध (मन्वन्तर लीला)",
       "verseCount": 40,
       "file": "ch-160-skandh-8-adhyay-8.json",
@@ -1449,6 +1609,7 @@
     {
       "id": "skandh-8-adhyay-9",
       "name": "अष्टम स्कन्ध (मन्वन्तर लीला), अध्याय 9",
+      "openingLine": "श्रीमद्भागवत महापुराण",
       "section": "अष्टम स्कन्ध (मन्वन्तर लीला)",
       "verseCount": 28,
       "file": "ch-161-skandh-8-adhyay-9.json",
@@ -1458,6 +1619,7 @@
     {
       "id": "skandh-8-adhyay-10",
       "name": "अष्टम स्कन्ध (मन्वन्तर लीला), अध्याय 10",
+      "openingLine": "अथ दशमोऽध्यायः",
       "section": "अष्टम स्कन्ध (मन्वन्तर लीला)",
       "verseCount": 48,
       "file": "ch-162-skandh-8-adhyay-10.json",
@@ -1467,6 +1629,7 @@
     {
       "id": "skandh-8-adhyay-11",
       "name": "अष्टम स्कन्ध (मन्वन्तर लीला), अध्याय 11",
+      "openingLine": "अथो सुराः प्रत्युपलब्धचेतसः परस्य पुंसः परयानुकम्पया",
       "section": "अष्टम स्कन्ध (मन्वन्तर लीला)",
       "verseCount": 47,
       "file": "ch-163-skandh-8-adhyay-11.json",
@@ -1476,6 +1639,7 @@
     {
       "id": "skandh-8-adhyay-12",
       "name": "अष्टम स्कन्ध (मन्वन्तर लीला), अध्याय 12",
+      "openingLine": "श्रीमद्भागवत महापुराण",
       "section": "अष्टम स्कन्ध (मन्वन्तर लीला)",
       "verseCount": 46,
       "file": "ch-164-skandh-8-adhyay-12.json",
@@ -1485,6 +1649,7 @@
     {
       "id": "skandh-8-adhyay-13",
       "name": "अष्टम स्कन्ध (मन्वन्तर लीला), अध्याय 13",
+      "openingLine": "श्रीशुक उवाच 8.13",
       "section": "अष्टम स्कन्ध (मन्वन्तर लीला)",
       "verseCount": 25,
       "file": "ch-165-skandh-8-adhyay-13.json",
@@ -1494,6 +1659,7 @@
     {
       "id": "skandh-8-adhyay-14",
       "name": "अष्टम स्कन्ध (मन्वन्तर लीला), अध्याय 14",
+      "openingLine": "श्रीमद्भागवत महापुराण",
       "section": "अष्टम स्कन्ध (मन्वन्तर लीला)",
       "verseCount": 36,
       "file": "ch-166-skandh-8-adhyay-14.json",
@@ -1503,6 +1669,7 @@
     {
       "id": "skandh-8-adhyay-15",
       "name": "अष्टम स्कन्ध (मन्वन्तर लीला), अध्याय 15",
+      "openingLine": "श्रीराजोवाच",
       "section": "अष्टम स्कन्ध (मन्वन्तर लीला)",
       "verseCount": 36,
       "file": "ch-167-skandh-8-adhyay-15.json",
@@ -1512,6 +1679,7 @@
     {
       "id": "skandh-8-adhyay-16",
       "name": "अष्टम स्कन्ध (मन्वन्तर लीला), अध्याय 16",
+      "openingLine": "श्रीमद्भागवत महापुराण",
       "section": "अष्टम स्कन्ध (मन्वन्तर लीला)",
       "verseCount": 58,
       "file": "ch-168-skandh-8-adhyay-16.json",
@@ -1521,6 +1689,7 @@
     {
       "id": "skandh-8-adhyay-17",
       "name": "अष्टम स्कन्ध (मन्वन्तर लीला), अध्याय 17",
+      "openingLine": "श्रीमद्भागवत महापुराण",
       "section": "अष्टम स्कन्ध (मन्वन्तर लीला)",
       "verseCount": 26,
       "file": "ch-169-skandh-8-adhyay-17.json",
@@ -1530,6 +1699,7 @@
     {
       "id": "skandh-8-adhyay-18",
       "name": "अष्टम स्कन्ध (मन्वन्तर लीला), अध्याय 18",
+      "openingLine": "अथाष्टादशोऽध्यायः",
       "section": "अष्टम स्कन्ध (मन्वन्तर लीला)",
       "verseCount": 30,
       "file": "ch-170-skandh-8-adhyay-18.json",
@@ -1539,6 +1709,7 @@
     {
       "id": "skandh-8-adhyay-19",
       "name": "अष्टम स्कन्ध (मन्वन्तर लीला), अध्याय 19",
+      "openingLine": "श्रीमद्भागवत महापुराण",
       "section": "अष्टम स्कन्ध (मन्वन्तर लीला)",
       "verseCount": 43,
       "file": "ch-171-skandh-8-adhyay-19.json",
@@ -1548,6 +1719,7 @@
     {
       "id": "skandh-8-adhyay-20",
       "name": "अष्टम स्कन्ध (मन्वन्तर लीला), अध्याय 20",
+      "openingLine": "श्रीमद्भागवत महापुराण",
       "section": "अष्टम स्कन्ध (मन्वन्तर लीला)",
       "verseCount": 31,
       "file": "ch-172-skandh-8-adhyay-20.json",
@@ -1557,6 +1729,7 @@
     {
       "id": "skandh-8-adhyay-21",
       "name": "अष्टम स्कन्ध (मन्वन्तर लीला), अध्याय 21",
+      "openingLine": "अथैकविंशोऽध्यायः",
       "section": "अष्टम स्कन्ध (मन्वन्तर लीला)",
       "verseCount": 31,
       "file": "ch-173-skandh-8-adhyay-21.json",
@@ -1566,6 +1739,7 @@
     {
       "id": "skandh-8-adhyay-22",
       "name": "अष्टम स्कन्ध (मन्वन्तर लीला), अध्याय 22",
+      "openingLine": "श्रीमद्भागवत महापुराण",
       "section": "अष्टम स्कन्ध (मन्वन्तर लीला)",
       "verseCount": 35,
       "file": "ch-174-skandh-8-adhyay-22.json",
@@ -1575,6 +1749,7 @@
     {
       "id": "skandh-8-adhyay-23",
       "name": "अष्टम स्कन्ध (मन्वन्तर लीला), अध्याय 23",
+      "openingLine": "श्रीमद्भागवत महापुराण",
       "section": "अष्टम स्कन्ध (मन्वन्तर लीला)",
       "verseCount": 27,
       "file": "ch-175-skandh-8-adhyay-23.json",
@@ -1584,6 +1759,7 @@
     {
       "id": "skandh-8-adhyay-24",
       "name": "अष्टम स्कन्ध (मन्वन्तर लीला), अध्याय 24",
+      "openingLine": "श्रीमद्भागवत महापुराण",
       "section": "अष्टम स्कन्ध (मन्वन्तर लीला)",
       "verseCount": 61,
       "file": "ch-176-skandh-8-adhyay-24.json",
@@ -1593,6 +1769,7 @@
     {
       "id": "skandh-9-adhyay-1",
       "name": "नवम स्कन्ध (ईशानुकथा लीला), अध्याय 1",
+      "openingLine": "सूर्यवंशवर्णनं, वैवस्वतमनोः पुत्रस्य स्त्रीभावापत्तिश्च –",
       "section": "नवम स्कन्ध (ईशानुकथा लीला)",
       "verseCount": 40,
       "file": "ch-177-skandh-9-adhyay-1.json",
@@ -1602,6 +1779,7 @@
     {
       "id": "skandh-9-adhyay-2",
       "name": "नवम स्कन्ध (ईशानुकथा लीला), अध्याय 2",
+      "openingLine": "श्रीमद्भागवतपुराणम्",
       "section": "नवम स्कन्ध (ईशानुकथा लीला)",
       "verseCount": 34,
       "file": "ch-178-skandh-9-adhyay-2.json",
@@ -1611,6 +1789,7 @@
     {
       "id": "skandh-9-adhyay-3",
       "name": "नवम स्कन्ध (ईशानुकथा लीला), अध्याय 3",
+      "openingLine": "श्रीमद्भागवतपुराणम्",
       "section": "नवम स्कन्ध (ईशानुकथा लीला)",
       "verseCount": 31,
       "file": "ch-179-skandh-9-adhyay-3.json",
@@ -1620,6 +1799,7 @@
     {
       "id": "skandh-9-adhyay-4",
       "name": "नवम स्कन्ध (ईशानुकथा लीला), अध्याय 4",
+      "openingLine": "श्रीमद्भागवतपुराणम्",
       "section": "नवम स्कन्ध (ईशानुकथा लीला)",
       "verseCount": 62,
       "file": "ch-180-skandh-9-adhyay-4.json",
@@ -1629,6 +1809,7 @@
     {
       "id": "skandh-9-adhyay-5",
       "name": "नवम स्कन्ध (ईशानुकथा लीला), अध्याय 5",
+      "openingLine": "अंबरीषानुग्रहेण दुर्वाससो दुःखनिवृत्तिः, अंबरीशप्रशंसा, तस्य…",
       "section": "नवम स्कन्ध (ईशानुकथा लीला)",
       "verseCount": 23,
       "file": "ch-181-skandh-9-adhyay-5.json",
@@ -1638,6 +1819,7 @@
     {
       "id": "skandh-9-adhyay-6",
       "name": "नवम स्कन्ध (ईशानुकथा लीला), अध्याय 6",
+      "openingLine": "इक्ष्वाकुवंशवर्णनं, तत्र मान्धातुश्चरितं, सौभर्युपाख्यानं च –",
       "section": "नवम स्कन्ध (ईशानुकथा लीला)",
       "verseCount": 45,
       "file": "ch-182-skandh-9-adhyay-6.json",
@@ -1647,6 +1829,7 @@
     {
       "id": "skandh-9-adhyay-7",
       "name": "नवम स्कन्ध (ईशानुकथा लीला), अध्याय 7",
+      "openingLine": "त्रिशंकुकथा हरिश्चंद्रचरितं च –",
       "section": "नवम स्कन्ध (ईशानुकथा लीला)",
       "verseCount": 19,
       "file": "ch-183-skandh-9-adhyay-7.json",
@@ -1656,6 +1839,7 @@
     {
       "id": "skandh-9-adhyay-8",
       "name": "नवम स्कन्ध (ईशानुकथा लीला), अध्याय 8",
+      "openingLine": "श्रीमद्भागवतपुराणम्",
       "section": "नवम स्कन्ध (ईशानुकथा लीला)",
       "verseCount": 26,
       "file": "ch-184-skandh-9-adhyay-8.json",
@@ -1665,6 +1849,7 @@
     {
       "id": "skandh-9-adhyay-9",
       "name": "नवम स्कन्ध (ईशानुकथा लीला), अध्याय 9",
+      "openingLine": "गंगावतरणकथा, भगीरथवृत्तं सौदासचरितं च –",
       "section": "नवम स्कन्ध (ईशानुकथा लीला)",
       "verseCount": 42,
       "file": "ch-185-skandh-9-adhyay-9.json",
@@ -1674,6 +1859,7 @@
     {
       "id": "skandh-9-adhyay-10",
       "name": "नवम स्कन्ध (ईशानुकथा लीला), अध्याय 10",
+      "openingLine": "श्रीमद्भागवतपुराणम्",
       "section": "नवम स्कन्ध (ईशानुकथा लीला)",
       "verseCount": 48,
       "file": "ch-186-skandh-9-adhyay-10.json",
@@ -1683,6 +1869,7 @@
     {
       "id": "skandh-9-adhyay-11",
       "name": "नवम स्कन्ध (ईशानुकथा लीला), अध्याय 11",
+      "openingLine": "श्रीमद्भागवतपुराणम्",
       "section": "नवम स्कन्ध (ईशानुकथा लीला)",
       "verseCount": 33,
       "file": "ch-187-skandh-9-adhyay-11.json",
@@ -1692,6 +1879,7 @@
     {
       "id": "skandh-9-adhyay-12",
       "name": "नवम स्कन्ध (ईशानुकथा लीला), अध्याय 12",
+      "openingLine": "श्रीमद्भागवतपुराणम्",
       "section": "नवम स्कन्ध (ईशानुकथा लीला)",
       "verseCount": 16,
       "file": "ch-188-skandh-9-adhyay-12.json",
@@ -1701,6 +1889,7 @@
     {
       "id": "skandh-9-adhyay-13",
       "name": "नवम स्कन्ध (ईशानुकथा लीला), अध्याय 13",
+      "openingLine": "निमिवंशवर्णनं – निमेर्देहत्यागो विदेहवंशश्च –",
       "section": "नवम स्कन्ध (ईशानुकथा लीला)",
       "verseCount": 25,
       "file": "ch-189-skandh-9-adhyay-13.json",
@@ -1710,6 +1899,7 @@
     {
       "id": "skandh-9-adhyay-14",
       "name": "नवम स्कन्ध (ईशानुकथा लीला), अध्याय 14",
+      "openingLine": "चंद्रवंशवर्णनं, बुधस्य जन्म, तस्मान्मनुपुत्र्यामिलायां जातस्य…",
       "section": "नवम स्कन्ध (ईशानुकथा लीला)",
       "verseCount": 45,
       "file": "ch-190-skandh-9-adhyay-14.json",
@@ -1719,6 +1909,7 @@
     {
       "id": "skandh-9-adhyay-15",
       "name": "नवम स्कन्ध (ईशानुकथा लीला), अध्याय 15",
+      "openingLine": "ऋचीकजमदग्निपरशुरामचरितं, सहस्रार्जुन वधश्च –",
       "section": "नवम स्कन्ध (ईशानुकथा लीला)",
       "verseCount": 39,
       "file": "ch-191-skandh-9-adhyay-15.json",
@@ -1728,6 +1919,7 @@
     {
       "id": "skandh-9-adhyay-16",
       "name": "नवम स्कन्ध (ईशानुकथा लीला), अध्याय 16",
+      "openingLine": "श्रीमद्भागवतपुराणम्",
       "section": "नवम स्कन्ध (ईशानुकथा लीला)",
       "verseCount": 34,
       "file": "ch-192-skandh-9-adhyay-16.json",
@@ -1737,6 +1929,7 @@
     {
       "id": "skandh-9-adhyay-17",
       "name": "नवम स्कन्ध (ईशानुकथा लीला), अध्याय 17",
+      "openingLine": "श्रीमद्भागवतपुराणम्",
       "section": "नवम स्कन्ध (ईशानुकथा लीला)",
       "verseCount": 10,
       "file": "ch-193-skandh-9-adhyay-17.json",
@@ -1746,6 +1939,7 @@
     {
       "id": "skandh-9-adhyay-18",
       "name": "नवम स्कन्ध (ईशानुकथा लीला), अध्याय 18",
+      "openingLine": "श्रीमद्भागवतपुराणम्",
       "section": "नवम स्कन्ध (ईशानुकथा लीला)",
       "verseCount": 42,
       "file": "ch-194-skandh-9-adhyay-18.json",
@@ -1755,6 +1949,7 @@
     {
       "id": "skandh-9-adhyay-19",
       "name": "नवम स्कन्ध (ईशानुकथा लीला), अध्याय 19",
+      "openingLine": "श्रीमद्भागवतपुराणम्",
       "section": "नवम स्कन्ध (ईशानुकथा लीला)",
       "verseCount": 26,
       "file": "ch-195-skandh-9-adhyay-19.json",
@@ -1764,6 +1959,7 @@
     {
       "id": "skandh-9-adhyay-20",
       "name": "नवम स्कन्ध (ईशानुकथा लीला), अध्याय 20",
+      "openingLine": "पुरुवंशवर्णनं, तत्र दुष्यंतभरतयोश्चरितम् –",
       "section": "नवम स्कन्ध (ईशानुकथा लीला)",
       "verseCount": 35,
       "file": "ch-196-skandh-9-adhyay-20.json",
@@ -1773,6 +1969,7 @@
     {
       "id": "skandh-9-adhyay-21",
       "name": "नवम स्कन्ध (ईशानुकथा लीला), अध्याय 21",
+      "openingLine": "श्रीमद्भागवतपुराणम्",
       "section": "नवम स्कन्ध (ईशानुकथा लीला)",
       "verseCount": 29,
       "file": "ch-197-skandh-9-adhyay-21.json",
@@ -1782,6 +1979,7 @@
     {
       "id": "skandh-9-adhyay-22",
       "name": "नवम स्कन्ध (ईशानुकथा लीला), अध्याय 22",
+      "openingLine": "दिवोदासादिवंशकथनम्, ऋक्षवंशे पाण्डवादि उत्पत्तिश्च –",
       "section": "नवम स्कन्ध (ईशानुकथा लीला)",
       "verseCount": 33,
       "file": "ch-198-skandh-9-adhyay-22.json",
@@ -1791,6 +1989,7 @@
     {
       "id": "skandh-9-adhyay-23",
       "name": "नवम स्कन्ध (ईशानुकथा लीला), अध्याय 23",
+      "openingLine": "अनुद्रुह्युतुर्वसु यदूनां वंशवर्णनम् –",
       "section": "नवम स्कन्ध (ईशानुकथा लीला)",
       "verseCount": 24,
       "file": "ch-199-skandh-9-adhyay-23.json",
@@ -1800,6 +1999,7 @@
     {
       "id": "skandh-9-adhyay-24",
       "name": "नवम स्कन्ध (ईशानुकथा लीला), अध्याय 24",
+      "openingLine": "तस्यां विदर्भोऽजनयत्पुत्रौ नाम्ना कुशक्रथौ",
       "section": "नवम स्कन्ध (ईशानुकथा लीला)",
       "verseCount": 47,
       "file": "ch-200-skandh-9-adhyay-24.json",
@@ -1809,6 +2009,7 @@
     {
       "id": "skandh-10-adhyay-1",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 1",
+      "openingLine": "श्रीकृष्णावतारोपक्रमः, ब्रह्मकर्तृकं पृथिव्या आश्वासनं कंसस्य…",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 63,
       "file": "ch-201-skandh-10-adhyay-1.json",
@@ -1818,6 +2019,7 @@
     {
       "id": "skandh-10-adhyay-2",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 2",
+      "openingLine": "अथ द्वितीयोऽध्यायः",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 37,
       "file": "ch-202-skandh-10-adhyay-2.json",
@@ -1827,6 +2029,7 @@
     {
       "id": "skandh-10-adhyay-3",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 3",
+      "openingLine": "अथ सर्वगुणोपेतः कालः परमशोभनः",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 47,
       "file": "ch-203-skandh-10-adhyay-3.json",
@@ -1836,6 +2039,7 @@
     {
       "id": "skandh-10-adhyay-4",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 4",
+      "openingLine": "जिघांसोः कंसस्य हस्तात् उन्मुक्ताया देव्या भगवद्",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 43,
       "file": "ch-204-skandh-10-adhyay-4.json",
@@ -1845,6 +2049,7 @@
     {
       "id": "skandh-10-adhyay-5",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 5",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः १०/पूर्वार्धः/अध्यायः ५",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 29,
       "file": "ch-205-skandh-10-adhyay-5.json",
@@ -1854,6 +2059,7 @@
     {
       "id": "skandh-10-adhyay-6",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 6",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः १०/पूर्वार्धः/अध्यायः ६",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 41,
       "file": "ch-206-skandh-10-adhyay-6.json",
@@ -1863,6 +2069,7 @@
     {
       "id": "skandh-10-adhyay-7",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 7",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः १०/पूर्वार्धः/अध्यायः ७",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 35,
       "file": "ch-207-skandh-10-adhyay-7.json",
@@ -1872,6 +2079,7 @@
     {
       "id": "skandh-10-adhyay-8",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 8",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः १०/पूर्वार्धः/अध्यायः ८",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 44,
       "file": "ch-208-skandh-10-adhyay-8.json",
@@ -1881,6 +2089,7 @@
     {
       "id": "skandh-10-adhyay-9",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 9",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः १०/पूर्वार्धः/अध्यायः ९",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 21,
       "file": "ch-209-skandh-10-adhyay-9.json",
@@ -1890,6 +2099,7 @@
     {
       "id": "skandh-10-adhyay-10",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 10",
+      "openingLine": "श्रीमद्भागवतपुराणम्",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 40,
       "file": "ch-210-skandh-10-adhyay-10.json",
@@ -1899,6 +2109,7 @@
     {
       "id": "skandh-10-adhyay-11",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 11",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः १०/पूर्वार्धः/अध्यायः ११",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 57,
       "file": "ch-211-skandh-10-adhyay-11.json",
@@ -1908,6 +2119,7 @@
     {
       "id": "skandh-10-adhyay-12",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 12",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः १०/पूर्वार्धः/अध्यायः १२",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 42,
       "file": "ch-212-skandh-10-adhyay-12.json",
@@ -1917,6 +2129,7 @@
     {
       "id": "skandh-10-adhyay-13",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 13",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः १०/पूर्वार्धः/अध्यायः १३",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 62,
       "file": "ch-213-skandh-10-adhyay-13.json",
@@ -1926,6 +2139,7 @@
     {
       "id": "skandh-10-adhyay-14",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 14",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः १०/पूर्वार्धः/अध्यायः १४",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 59,
       "file": "ch-214-skandh-10-adhyay-14.json",
@@ -1935,6 +2149,7 @@
     {
       "id": "skandh-10-adhyay-15",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 15",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः १०/पूर्वार्धः/अध्यायः १५",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 50,
       "file": "ch-215-skandh-10-adhyay-15.json",
@@ -1944,6 +2159,7 @@
     {
       "id": "skandh-10-adhyay-16",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 16",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः १०/पूर्वार्धः/अध्यायः १६",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 65,
       "file": "ch-216-skandh-10-adhyay-16.json",
@@ -1953,6 +2169,7 @@
     {
       "id": "skandh-10-adhyay-17",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 17",
+      "openingLine": "पूर्वार्धः/अध्यायः १७",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 25,
       "file": "ch-217-skandh-10-adhyay-17.json",
@@ -1962,6 +2179,7 @@
     {
       "id": "skandh-10-adhyay-18",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 18",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः १०/पूर्वार्धः/अध्यायः १८",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 31,
       "file": "ch-218-skandh-10-adhyay-18.json",
@@ -1971,6 +2189,7 @@
     {
       "id": "skandh-10-adhyay-19",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 19",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः १०",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 16,
       "file": "ch-219-skandh-10-adhyay-19.json",
@@ -1980,6 +2199,7 @@
     {
       "id": "skandh-10-adhyay-20",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 20",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः १०",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 48,
       "file": "ch-220-skandh-10-adhyay-20.json",
@@ -1989,6 +2209,7 @@
     {
       "id": "skandh-10-adhyay-21",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 21",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः १०",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 18,
       "file": "ch-221-skandh-10-adhyay-21.json",
@@ -1998,6 +2219,7 @@
     {
       "id": "skandh-10-adhyay-22",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 22",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः १०",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 34,
       "file": "ch-222-skandh-10-adhyay-22.json",
@@ -2007,6 +2229,7 @@
     {
       "id": "skandh-10-adhyay-23",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 23",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः १०",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 46,
       "file": "ch-223-skandh-10-adhyay-23.json",
@@ -2016,6 +2239,7 @@
     {
       "id": "skandh-10-adhyay-24",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 24",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः १०",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 35,
       "file": "ch-224-skandh-10-adhyay-24.json",
@@ -2025,6 +2249,7 @@
     {
       "id": "skandh-10-adhyay-25",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 25",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः १०",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 30,
       "file": "ch-225-skandh-10-adhyay-25.json",
@@ -2034,6 +2259,7 @@
     {
       "id": "skandh-10-adhyay-26",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 26",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः १०",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 23,
       "file": "ch-226-skandh-10-adhyay-26.json",
@@ -2043,6 +2269,7 @@
     {
       "id": "skandh-10-adhyay-27",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 27",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः १०",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 26,
       "file": "ch-227-skandh-10-adhyay-27.json",
@@ -2052,6 +2279,7 @@
     {
       "id": "skandh-10-adhyay-28",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 28",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः १०",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 15,
       "file": "ch-228-skandh-10-adhyay-28.json",
@@ -2061,6 +2289,7 @@
     {
       "id": "skandh-10-adhyay-29",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 29",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः १०",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 44,
       "file": "ch-229-skandh-10-adhyay-29.json",
@@ -2070,6 +2299,7 @@
     {
       "id": "skandh-10-adhyay-30",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 30",
+      "openingLine": "अन्तर्हिते भगवति सहसैव व्रजाङ्गनाः",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 42,
       "file": "ch-230-skandh-10-adhyay-30.json",
@@ -2079,6 +2309,7 @@
     {
       "id": "skandh-10-adhyay-31",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 31",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः १०/पूर्वार्धः/अध्यायः ३१",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 19,
       "file": "ch-231-skandh-10-adhyay-31.json",
@@ -2088,6 +2319,7 @@
     {
       "id": "skandh-10-adhyay-32",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 32",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः १०/पूर्वार्धः/अध्यायः ३२",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 22,
       "file": "ch-232-skandh-10-adhyay-32.json",
@@ -2097,6 +2329,7 @@
     {
       "id": "skandh-10-adhyay-33",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 33",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः १०/पूर्वार्धः/अध्यायः ३३",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 39,
       "file": "ch-233-skandh-10-adhyay-33.json",
@@ -2106,6 +2339,7 @@
     {
       "id": "skandh-10-adhyay-34",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 34",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः १०/पूर्वार्धः/अध्यायः ३४",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 27,
       "file": "ch-234-skandh-10-adhyay-34.json",
@@ -2115,6 +2349,7 @@
     {
       "id": "skandh-10-adhyay-35",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 35",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः १०/पूर्वार्धः/अध्यायः ३५",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 14,
       "file": "ch-235-skandh-10-adhyay-35.json",
@@ -2124,6 +2359,7 @@
     {
       "id": "skandh-10-adhyay-36",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 36",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः १०/पूर्वार्धः/अध्यायः ३६",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 34,
       "file": "ch-236-skandh-10-adhyay-36.json",
@@ -2133,6 +2369,7 @@
     {
       "id": "skandh-10-adhyay-37",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 37",
+      "openingLine": "केशिवधः; नारदकृतं भगवतस्तवनं निलायन क्रीडायां व्योमासुरवधश्च",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 33,
       "file": "ch-237-skandh-10-adhyay-37.json",
@@ -2142,6 +2379,7 @@
     {
       "id": "skandh-10-adhyay-38",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 38",
+      "openingLine": "38 CHAPTER",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 1,
       "file": "ch-238-skandh-10-adhyay-38.json",
@@ -2151,6 +2389,7 @@
     {
       "id": "skandh-10-adhyay-39",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 39",
+      "openingLine": "श्रीकृष्णबलरामयोर्मथुरायां प्रति प्रस्थानं विरहकातर गोपीनां…",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 52,
       "file": "ch-239-skandh-10-adhyay-39.json",
@@ -2160,6 +2399,7 @@
     {
       "id": "skandh-10-adhyay-40",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 40",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः १०/पूर्वार्धः/अध्यायः ४०",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 29,
       "file": "ch-240-skandh-10-adhyay-40.json",
@@ -2169,6 +2409,7 @@
     {
       "id": "skandh-10-adhyay-41",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 41",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः १०/पूर्वार्धः/अध्यायः ४१",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 50,
       "file": "ch-241-skandh-10-adhyay-41.json",
@@ -2178,6 +2419,7 @@
     {
       "id": "skandh-10-adhyay-42",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 42",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः १०/पूर्वार्धः/अध्यायः ४२",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 37,
       "file": "ch-242-skandh-10-adhyay-42.json",
@@ -2187,6 +2429,7 @@
     {
       "id": "skandh-10-adhyay-43",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 43",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः १०/पूर्वार्धः/अध्यायः ४३",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 40,
       "file": "ch-243-skandh-10-adhyay-43.json",
@@ -2196,6 +2439,7 @@
     {
       "id": "skandh-10-adhyay-44",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 44",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः १०/पूर्वार्धः/अध्यायः ४४",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 49,
       "file": "ch-244-skandh-10-adhyay-44.json",
@@ -2205,6 +2449,7 @@
     {
       "id": "skandh-10-adhyay-45",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 45",
+      "openingLine": "वसुदेवदेवकी सान्त्वनम्; उग्रसेनस्य राज्याभिषेकः;…",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 45,
       "file": "ch-245-skandh-10-adhyay-45.json",
@@ -2214,6 +2459,7 @@
     {
       "id": "skandh-10-adhyay-46",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 46",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः १०/पूर्वार्धः/अध्यायः ४६",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 47,
       "file": "ch-246-skandh-10-adhyay-46.json",
@@ -2223,6 +2469,7 @@
     {
       "id": "skandh-10-adhyay-47",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 47",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः १०/पूर्वार्धः/अध्यायः ४७",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 66,
       "file": "ch-247-skandh-10-adhyay-47.json",
@@ -2232,6 +2479,7 @@
     {
       "id": "skandh-10-adhyay-48",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 48",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः १०/पूर्वार्धः/अध्यायः ४८",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 33,
       "file": "ch-248-skandh-10-adhyay-48.json",
@@ -2241,6 +2489,7 @@
     {
       "id": "skandh-10-adhyay-49",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 49",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः १०/पूर्वार्धः/अध्यायः ४९",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 28,
       "file": "ch-249-skandh-10-adhyay-49.json",
@@ -2250,6 +2499,7 @@
     {
       "id": "skandh-10-adhyay-50",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 50",
+      "openingLine": "दशमः स्कन्धः (उत्तरार्ध:)",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 50,
       "file": "ch-250-skandh-10-adhyay-50.json",
@@ -2259,6 +2509,7 @@
     {
       "id": "skandh-10-adhyay-51",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 51",
+      "openingLine": "तं विलोक्य विनिष्क्रान्तमुज्जिहानमिवोडुपम्",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 51,
       "file": "ch-251-skandh-10-adhyay-51.json",
@@ -2268,6 +2519,7 @@
     {
       "id": "skandh-10-adhyay-52",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 52",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः १०/उत्तरार्धः/अध्यायः ५२",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 41,
       "file": "ch-252-skandh-10-adhyay-52.json",
@@ -2277,6 +2529,7 @@
     {
       "id": "skandh-10-adhyay-53",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 53",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः १०/उत्तरार्धः/अध्यायः ५३",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 56,
       "file": "ch-253-skandh-10-adhyay-53.json",
@@ -2286,6 +2539,7 @@
     {
       "id": "skandh-10-adhyay-54",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 54",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः १०/उत्तरार्धः/अध्यायः ५४",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 57,
       "file": "ch-254-skandh-10-adhyay-54.json",
@@ -2295,6 +2549,7 @@
     {
       "id": "skandh-10-adhyay-55",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 55",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः १०/उत्तरार्धः/अध्यायः ५५",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 37,
       "file": "ch-255-skandh-10-adhyay-55.json",
@@ -2304,6 +2559,7 @@
     {
       "id": "skandh-10-adhyay-56",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 56",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः १०/उत्तरार्धः/अध्यायः ५६",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 42,
       "file": "ch-256-skandh-10-adhyay-56.json",
@@ -2313,6 +2569,7 @@
     {
       "id": "skandh-10-adhyay-57",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 57",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः १०/उत्तरार्धः/अध्यायः ५७",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 36,
       "file": "ch-257-skandh-10-adhyay-57.json",
@@ -2322,6 +2579,7 @@
     {
       "id": "skandh-10-adhyay-58",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 58",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः १०/उत्तरार्धः/अध्यायः ५८",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 52,
       "file": "ch-258-skandh-10-adhyay-58.json",
@@ -2331,6 +2589,7 @@
     {
       "id": "skandh-10-adhyay-59",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 59",
+      "openingLine": "मुरवधः भौमासुरवधः, भूमिकृता भगवत्स्तुतिः…",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 39,
       "file": "ch-259-skandh-10-adhyay-59.json",
@@ -2340,6 +2599,7 @@
     {
       "id": "skandh-10-adhyay-60",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 60",
+      "openingLine": "अथ षष्टितमोऽध्यायः 10.60",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 58,
       "file": "ch-260-skandh-10-adhyay-60.json",
@@ -2349,6 +2609,7 @@
     {
       "id": "skandh-10-adhyay-61",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 61",
+      "openingLine": "श्रीमद्भागवतपुराणम्",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 35,
       "file": "ch-261-skandh-10-adhyay-61.json",
@@ -2358,6 +2619,7 @@
     {
       "id": "skandh-10-adhyay-62",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 62",
+      "openingLine": "श्रीमद्भागवतपुराणम्",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 33,
       "file": "ch-262-skandh-10-adhyay-62.json",
@@ -2367,6 +2629,7 @@
     {
       "id": "skandh-10-adhyay-63",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 63",
+      "openingLine": "श्रीकृष्णबाणासुरसंग्रामः; तत्र माहेश्वरज्वरेण",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 50,
       "file": "ch-263-skandh-10-adhyay-63.json",
@@ -2376,6 +2639,7 @@
     {
       "id": "skandh-10-adhyay-64",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 64",
+      "openingLine": "श्रीमद्भागवतपुराणम्",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 39,
       "file": "ch-264-skandh-10-adhyay-64.json",
@@ -2385,6 +2649,7 @@
     {
       "id": "skandh-10-adhyay-65",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 65",
+      "openingLine": "बलभद्रः कुरुश्रेष्ठ भगवान् रथमास्थितः",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 29,
       "file": "ch-265-skandh-10-adhyay-65.json",
@@ -2394,6 +2659,7 @@
     {
       "id": "skandh-10-adhyay-66",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 66",
+      "openingLine": "अथ षट्षष्टितमोऽध्यायः",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 35,
       "file": "ch-266-skandh-10-adhyay-66.json",
@@ -2403,6 +2669,7 @@
     {
       "id": "skandh-10-adhyay-67",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 67",
+      "openingLine": "श्रीमद्भागवतपुराणम्",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 22,
       "file": "ch-267-skandh-10-adhyay-67.json",
@@ -2412,6 +2679,7 @@
     {
       "id": "skandh-10-adhyay-68",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 68",
+      "openingLine": "श्रीमद्भागवतपुराणम्",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 50,
       "file": "ch-268-skandh-10-adhyay-68.json",
@@ -2421,6 +2689,7 @@
     {
       "id": "skandh-10-adhyay-69",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 69",
+      "openingLine": "श्रीमद्भागवतपुराणम्",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 42,
       "file": "ch-269-skandh-10-adhyay-69.json",
@@ -2430,6 +2699,7 @@
     {
       "id": "skandh-10-adhyay-70",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 70",
+      "openingLine": "श्रीकृष्णस्याह्निककृत्यवर्णनं; युधिष्ठिरसंदेशमादाय नारदस्य,",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 43,
       "file": "ch-270-skandh-10-adhyay-70.json",
@@ -2439,6 +2709,7 @@
     {
       "id": "skandh-10-adhyay-71",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 71",
+      "openingLine": "श्रीमद्भागवतपुराणम्",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 43,
       "file": "ch-271-skandh-10-adhyay-71.json",
@@ -2448,6 +2719,7 @@
     {
       "id": "skandh-10-adhyay-72",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 72",
+      "openingLine": "श्रीमद्भागवतपुराणम्",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 46,
       "file": "ch-272-skandh-10-adhyay-72.json",
@@ -2457,6 +2729,7 @@
     {
       "id": "skandh-10-adhyay-73",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 73",
+      "openingLine": "श्रीमद्भागवतपुराणम्",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 29,
       "file": "ch-273-skandh-10-adhyay-73.json",
@@ -2466,6 +2739,7 @@
     {
       "id": "skandh-10-adhyay-74",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 74",
+      "openingLine": "श्रीमद्भागवतपुराणम्",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 46,
       "file": "ch-274-skandh-10-adhyay-74.json",
@@ -2475,6 +2749,7 @@
     {
       "id": "skandh-10-adhyay-75",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 75",
+      "openingLine": "राजसूयान्तेऽवभृथस्नानमहोत्सवः; मयनिर्मितायां युधिष्ठिरसभायां…",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 34,
       "file": "ch-275-skandh-10-adhyay-75.json",
@@ -2484,6 +2759,7 @@
     {
       "id": "skandh-10-adhyay-76",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 76",
+      "openingLine": "श्रीमद्भागवतपुराणम्",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 30,
       "file": "ch-276-skandh-10-adhyay-76.json",
@@ -2493,6 +2769,7 @@
     {
       "id": "skandh-10-adhyay-77",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 77",
+      "openingLine": "श्रीमद्भागवतपुराणम्",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 35,
       "file": "ch-277-skandh-10-adhyay-77.json",
@@ -2502,6 +2779,7 @@
     {
       "id": "skandh-10-adhyay-78",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 78",
+      "openingLine": "श्रीमद्भागवतपुराणम्",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 33,
       "file": "ch-278-skandh-10-adhyay-78.json",
@@ -2511,6 +2789,7 @@
     {
       "id": "skandh-10-adhyay-79",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 79",
+      "openingLine": "बल्वलवधः, सूतहत्यामार्जनाय बलभद्रस्य तीर्थेषु भ्रमणं च –",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 29,
       "file": "ch-279-skandh-10-adhyay-79.json",
@@ -2520,6 +2799,7 @@
     {
       "id": "skandh-10-adhyay-80",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 80",
+      "openingLine": "सुदामोपाख्यानम् – पत्नीप्रेरणया सुदाम्नो भगवत् समीपे गमनं;…",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 41,
       "file": "ch-280-skandh-10-adhyay-80.json",
@@ -2529,6 +2809,7 @@
     {
       "id": "skandh-10-adhyay-81",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 81",
+      "openingLine": "श्रीशुक उवाच –",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 31,
       "file": "ch-281-skandh-10-adhyay-81.json",
@@ -2538,6 +2819,7 @@
     {
       "id": "skandh-10-adhyay-82",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 82",
+      "openingLine": "श्रीमद्भागवतपुराणम्",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 38,
       "file": "ch-282-skandh-10-adhyay-82.json",
@@ -2547,6 +2829,7 @@
     {
       "id": "skandh-10-adhyay-83",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 83",
+      "openingLine": "द्रौपदीं प्रति श्रीकृष्णपत्नीनां स्वस्वोद्वाहवृत्तांतवर्णनम् –",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 37,
       "file": "ch-283-skandh-10-adhyay-83.json",
@@ -2556,6 +2839,7 @@
     {
       "id": "skandh-10-adhyay-84",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 84",
+      "openingLine": "ऋषिगणकृता भगवत्स्तुतिः; वसुदेवयज्ञोत्सवः; बन्धूनां…",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 64,
       "file": "ch-284-skandh-10-adhyay-84.json",
@@ -2565,6 +2849,7 @@
     {
       "id": "skandh-10-adhyay-85",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 85",
+      "openingLine": "वसुदेवमुखेन भगवत्तत्त्वप्रतिपादनं भगवता देवकीप्रार्थनया तदीय…",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 54,
       "file": "ch-285-skandh-10-adhyay-85.json",
@@ -2574,6 +2859,7 @@
     {
       "id": "skandh-10-adhyay-86",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 86",
+      "openingLine": "सुभद्राहरणं श्रीकृष्णस्य मिथिलागमनं तत्र बहुलाश्वश्रुतदेवयोः…",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 53,
       "file": "ch-286-skandh-10-adhyay-86.json",
@@ -2583,6 +2869,7 @@
     {
       "id": "skandh-10-adhyay-87",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 87",
+      "openingLine": "श्रीमद्भागवतपुराणम्",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 46,
       "file": "ch-287-skandh-10-adhyay-87.json",
@@ -2592,6 +2879,7 @@
     {
       "id": "skandh-10-adhyay-88",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 88",
+      "openingLine": "श्रीमद्भागवतपुराणम्",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 37,
       "file": "ch-288-skandh-10-adhyay-88.json",
@@ -2601,6 +2889,7 @@
     {
       "id": "skandh-10-adhyay-89",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 89",
+      "openingLine": "श्रीमद्भागवतपुराणम्",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 60,
       "file": "ch-289-skandh-10-adhyay-89.json",
@@ -2610,6 +2899,7 @@
     {
       "id": "skandh-10-adhyay-90",
       "name": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला), अध्याय 90",
+      "openingLine": "श्रीकृष्णलीलानां संक्षेपतोऽवर्णनं, तन्महिषीणां तस्मिन्",
       "section": "दशम स्कन्ध (श्रीकृष्ण निरोध लीला)",
       "verseCount": 42,
       "file": "ch-290-skandh-10-adhyay-90.json",
@@ -2619,6 +2909,7 @@
     {
       "id": "skandh-11-adhyay-1",
       "name": "एकादश स्कन्ध (मुक्ति लीला), अध्याय 1",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः ११/अध्यायः १",
       "section": "एकादश स्कन्ध (मुक्ति लीला)",
       "verseCount": 19,
       "file": "ch-291-skandh-11-adhyay-1.json",
@@ -2628,6 +2919,7 @@
     {
       "id": "skandh-11-adhyay-2",
       "name": "एकादश स्कन्ध (मुक्ति लीला), अध्याय 2",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः ११/अध्यायः २",
       "section": "एकादश स्कन्ध (मुक्ति लीला)",
       "verseCount": 50,
       "file": "ch-292-skandh-11-adhyay-2.json",
@@ -2637,6 +2929,7 @@
     {
       "id": "skandh-11-adhyay-3",
       "name": "एकादश स्कन्ध (मुक्ति लीला), अध्याय 3",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः ११/अध्यायः ३",
       "section": "एकादश स्कन्ध (मुक्ति लीला)",
       "verseCount": 50,
       "file": "ch-293-skandh-11-adhyay-3.json",
@@ -2646,6 +2939,7 @@
     {
       "id": "skandh-11-adhyay-4",
       "name": "एकादश स्कन्ध (मुक्ति लीला), अध्याय 4",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः ११/अध्यायः ४",
       "section": "एकादश स्कन्ध (मुक्ति लीला)",
       "verseCount": 22,
       "file": "ch-294-skandh-11-adhyay-4.json",
@@ -2655,6 +2949,7 @@
     {
       "id": "skandh-11-adhyay-5",
       "name": "एकादश स्कन्ध (मुक्ति लीला), अध्याय 5",
+      "openingLine": "भक्तिहीनपुरुषाणां निष्ठायाः प्रतियुगं पूजाविधानस्य च…",
       "section": "एकादश स्कन्ध (मुक्ति लीला)",
       "verseCount": 46,
       "file": "ch-295-skandh-11-adhyay-5.json",
@@ -2664,6 +2959,7 @@
     {
       "id": "skandh-11-adhyay-6",
       "name": "एकादश स्कन्ध (मुक्ति लीला), अध्याय 6",
+      "openingLine": "श्रीकृष्णोद्धवसंवाद आरंभ –",
       "section": "एकादश स्कन्ध (मुक्ति लीला)",
       "verseCount": 41,
       "file": "ch-296-skandh-11-adhyay-6.json",
@@ -2673,6 +2969,7 @@
     {
       "id": "skandh-11-adhyay-7",
       "name": "एकादश स्कन्ध (मुक्ति लीला), अध्याय 7",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः ११/अध्यायः ७",
       "section": "एकादश स्कन्ध (मुक्ति लीला)",
       "verseCount": 72,
       "file": "ch-297-skandh-11-adhyay-7.json",
@@ -2682,6 +2979,7 @@
     {
       "id": "skandh-11-adhyay-8",
       "name": "एकादश स्कन्ध (मुक्ति लीला), अध्याय 8",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः ११/अध्यायः ८",
       "section": "एकादश स्कन्ध (मुक्ति लीला)",
       "verseCount": 43,
       "file": "ch-298-skandh-11-adhyay-8.json",
@@ -2691,6 +2989,7 @@
     {
       "id": "skandh-11-adhyay-9",
       "name": "एकादश स्कन्ध (मुक्ति लीला), अध्याय 9",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः ११/अध्यायः ९",
       "section": "एकादश स्कन्ध (मुक्ति लीला)",
       "verseCount": 28,
       "file": "ch-299-skandh-11-adhyay-9.json",
@@ -2700,6 +2999,7 @@
     {
       "id": "skandh-11-adhyay-10",
       "name": "एकादश स्कन्ध (मुक्ति लीला), अध्याय 10",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः ११/अध्यायः १०",
       "section": "एकादश स्कन्ध (मुक्ति लीला)",
       "verseCount": 32,
       "file": "ch-300-skandh-11-adhyay-10.json",
@@ -2709,6 +3009,7 @@
     {
       "id": "skandh-11-adhyay-11",
       "name": "एकादश स्कन्ध (मुक्ति लीला), अध्याय 11",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः ११/अध्यायः ११",
       "section": "एकादश स्कन्ध (मुक्ति लीला)",
       "verseCount": 46,
       "file": "ch-301-skandh-11-adhyay-11.json",
@@ -2718,6 +3019,7 @@
     {
       "id": "skandh-11-adhyay-12",
       "name": "एकादश स्कन्ध (मुक्ति लीला), अध्याय 12",
+      "openingLine": "श्रीभगवानुवाच",
       "section": "एकादश स्कन्ध (मुक्ति लीला)",
       "verseCount": 18,
       "file": "ch-302-skandh-11-adhyay-12.json",
@@ -2727,6 +3029,7 @@
     {
       "id": "skandh-11-adhyay-13",
       "name": "एकादश स्कन्ध (मुक्ति लीला), अध्याय 13",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः ११/अध्यायः १३",
       "section": "एकादश स्कन्ध (मुक्ति लीला)",
       "verseCount": 38,
       "file": "ch-303-skandh-11-adhyay-13.json",
@@ -2736,6 +3039,7 @@
     {
       "id": "skandh-11-adhyay-14",
       "name": "एकादश स्कन्ध (मुक्ति लीला), अध्याय 14",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः ११/अध्यायः १४",
       "section": "एकादश स्कन्ध (मुक्ति लीला)",
       "verseCount": 41,
       "file": "ch-304-skandh-11-adhyay-14.json",
@@ -2745,6 +3049,7 @@
     {
       "id": "skandh-11-adhyay-15",
       "name": "एकादश स्कन्ध (मुक्ति लीला), अध्याय 15",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः ११/अध्यायः १५",
       "section": "एकादश स्कन्ध (मुक्ति लीला)",
       "verseCount": 35,
       "file": "ch-305-skandh-11-adhyay-15.json",
@@ -2754,6 +3059,7 @@
     {
       "id": "skandh-11-adhyay-16",
       "name": "एकादश स्कन्ध (मुक्ति लीला), अध्याय 16",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः ११/अध्यायः १६",
       "section": "एकादश स्कन्ध (मुक्ति लीला)",
       "verseCount": 42,
       "file": "ch-306-skandh-11-adhyay-16.json",
@@ -2763,6 +3069,7 @@
     {
       "id": "skandh-11-adhyay-17",
       "name": "एकादश स्कन्ध (मुक्ति लीला), अध्याय 17",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः ११/अध्यायः १७",
       "section": "एकादश स्कन्ध (मुक्ति लीला)",
       "verseCount": 54,
       "file": "ch-307-skandh-11-adhyay-17.json",
@@ -2772,6 +3079,7 @@
     {
       "id": "skandh-11-adhyay-18",
       "name": "एकादश स्कन्ध (मुक्ति लीला), अध्याय 18",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः ११/अध्यायः १८",
       "section": "एकादश स्कन्ध (मुक्ति लीला)",
       "verseCount": 45,
       "file": "ch-308-skandh-11-adhyay-18.json",
@@ -2781,6 +3089,7 @@
     {
       "id": "skandh-11-adhyay-19",
       "name": "एकादश स्कन्ध (मुक्ति लीला), अध्याय 19",
+      "openingLine": "श्रीभगवानुवाच",
       "section": "एकादश स्कन्ध (मुक्ति लीला)",
       "verseCount": 41,
       "file": "ch-309-skandh-11-adhyay-19.json",
@@ -2790,6 +3099,7 @@
     {
       "id": "skandh-11-adhyay-20",
       "name": "एकादश स्कन्ध (मुक्ति लीला), अध्याय 20",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः ११/अध्यायः २०",
       "section": "एकादश स्कन्ध (मुक्ति लीला)",
       "verseCount": 33,
       "file": "ch-310-skandh-11-adhyay-20.json",
@@ -2799,6 +3109,7 @@
     {
       "id": "skandh-11-adhyay-21",
       "name": "एकादश स्कन्ध (मुक्ति लीला), अध्याय 21",
+      "openingLine": "श्रीभगवानुवाच",
       "section": "एकादश स्कन्ध (मुक्ति लीला)",
       "verseCount": 39,
       "file": "ch-311-skandh-11-adhyay-21.json",
@@ -2808,6 +3119,7 @@
     {
       "id": "skandh-11-adhyay-22",
       "name": "एकादश स्कन्ध (मुक्ति लीला), अध्याय 22",
+      "openingLine": "कति तत्त्वानि विश्वेश सङ्ख्यातान्यृषिभिः प्रभो",
       "section": "एकादश स्कन्ध (मुक्ति लीला)",
       "verseCount": 54,
       "file": "ch-312-skandh-11-adhyay-22.json",
@@ -2817,6 +3129,7 @@
     {
       "id": "skandh-11-adhyay-23",
       "name": "एकादश स्कन्ध (मुक्ति लीला), अध्याय 23",
+      "openingLine": "श्रीबादरायणिरुवाच",
       "section": "एकादश स्कन्ध (मुक्ति लीला)",
       "verseCount": 57,
       "file": "ch-313-skandh-11-adhyay-23.json",
@@ -2826,6 +3139,7 @@
     {
       "id": "skandh-11-adhyay-24",
       "name": "एकादश स्कन्ध (मुक्ति लीला), अध्याय 24",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः ११/अध्यायः २४",
       "section": "एकादश स्कन्ध (मुक्ति लीला)",
       "verseCount": 28,
       "file": "ch-314-skandh-11-adhyay-24.json",
@@ -2835,6 +3149,7 @@
     {
       "id": "skandh-11-adhyay-25",
       "name": "एकादश स्कन्ध (मुक्ति लीला), अध्याय 25",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः ११/अध्यायः २५",
       "section": "एकादश स्कन्ध (मुक्ति लीला)",
       "verseCount": 33,
       "file": "ch-315-skandh-11-adhyay-25.json",
@@ -2844,6 +3159,7 @@
     {
       "id": "skandh-11-adhyay-26",
       "name": "एकादश स्कन्ध (मुक्ति लीला), अध्याय 26",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः ११/अध्यायः २६",
       "section": "एकादश स्कन्ध (मुक्ति लीला)",
       "verseCount": 33,
       "file": "ch-316-skandh-11-adhyay-26.json",
@@ -2853,6 +3169,7 @@
     {
       "id": "skandh-11-adhyay-27",
       "name": "एकादश स्कन्ध (मुक्ति लीला), अध्याय 27",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः ११/अध्यायः २७",
       "section": "एकादश स्कन्ध (मुक्ति लीला)",
       "verseCount": 47,
       "file": "ch-317-skandh-11-adhyay-27.json",
@@ -2862,6 +3179,7 @@
     {
       "id": "skandh-11-adhyay-28",
       "name": "एकादश स्कन्ध (मुक्ति लीला), अध्याय 28",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः ११/अध्यायः २८",
       "section": "एकादश स्कन्ध (मुक्ति लीला)",
       "verseCount": 43,
       "file": "ch-318-skandh-11-adhyay-28.json",
@@ -2871,6 +3189,7 @@
     {
       "id": "skandh-11-adhyay-29",
       "name": "एकादश स्कन्ध (मुक्ति लीला), अध्याय 29",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः ११/अध्यायः २९",
       "section": "एकादश स्कन्ध (मुक्ति लीला)",
       "verseCount": 46,
       "file": "ch-319-skandh-11-adhyay-29.json",
@@ -2880,6 +3199,7 @@
     {
       "id": "skandh-11-adhyay-30",
       "name": "एकादश स्कन्ध (मुक्ति लीला), अध्याय 30",
+      "openingLine": "अथ त्रिंशोऽध्यायः",
       "section": "एकादश स्कन्ध (मुक्ति लीला)",
       "verseCount": 44,
       "file": "ch-320-skandh-11-adhyay-30.json",
@@ -2889,6 +3209,7 @@
     {
       "id": "skandh-11-adhyay-31",
       "name": "एकादश स्कन्ध (मुक्ति लीला), अध्याय 31",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः ११/अध्यायः ३१",
       "section": "एकादश स्कन्ध (मुक्ति लीला)",
       "verseCount": 24,
       "file": "ch-321-skandh-11-adhyay-31.json",
@@ -2898,6 +3219,7 @@
     {
       "id": "skandh-12-adhyay-1",
       "name": "द्वादश स्कन्ध (आश्रय लीला), अध्याय 1",
+      "openingLine": "अथ प्रथमोऽध्यायः 12.1",
       "section": "द्वादश स्कन्ध (आश्रय लीला)",
       "verseCount": 30,
       "file": "ch-322-skandh-12-adhyay-1.json",
@@ -2907,6 +3229,7 @@
     {
       "id": "skandh-12-adhyay-2",
       "name": "द्वादश स्कन्ध (आश्रय लीला), अध्याय 2",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः १२/अध्यायः २",
       "section": "द्वादश स्कन्ध (आश्रय लीला)",
       "verseCount": 36,
       "file": "ch-323-skandh-12-adhyay-2.json",
@@ -2916,6 +3239,7 @@
     {
       "id": "skandh-12-adhyay-3",
       "name": "द्वादश स्कन्ध (आश्रय लीला), अध्याय 3",
+      "openingLine": "श्रीशुक उवाच –",
       "section": "द्वादश स्कन्ध (आश्रय लीला)",
       "verseCount": 42,
       "file": "ch-324-skandh-12-adhyay-3.json",
@@ -2925,6 +3249,7 @@
     {
       "id": "skandh-12-adhyay-4",
       "name": "द्वादश स्कन्ध (आश्रय लीला), अध्याय 4",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः १२/अध्यायः ४",
       "section": "द्वादश स्कन्ध (आश्रय लीला)",
       "verseCount": 37,
       "file": "ch-325-skandh-12-adhyay-4.json",
@@ -2934,6 +3259,7 @@
     {
       "id": "skandh-12-adhyay-5",
       "name": "द्वादश स्कन्ध (आश्रय लीला), अध्याय 5",
+      "openingLine": "श्रीशुक उवाच –",
       "section": "द्वादश स्कन्ध (आश्रय लीला)",
       "verseCount": 13,
       "file": "ch-326-skandh-12-adhyay-5.json",
@@ -2943,6 +3269,7 @@
     {
       "id": "skandh-12-adhyay-6",
       "name": "द्वादश स्कन्ध (आश्रय लीला), अध्याय 6",
+      "openingLine": "अथ षष्ठोऽध्यायः",
       "section": "द्वादश स्कन्ध (आश्रय लीला)",
       "verseCount": 69,
       "file": "ch-327-skandh-12-adhyay-6.json",
@@ -2952,6 +3279,7 @@
     {
       "id": "skandh-12-adhyay-7",
       "name": "द्वादश स्कन्ध (आश्रय लीला), अध्याय 7",
+      "openingLine": "अथर्ववित्सुमन्तुश्च शिष्यम् अध्यापयत् स्वकाम्",
       "section": "द्वादश स्कन्ध (आश्रय लीला)",
       "verseCount": 22,
       "file": "ch-328-skandh-12-adhyay-7.json",
@@ -2961,6 +3289,7 @@
     {
       "id": "skandh-12-adhyay-8",
       "name": "द्वादश स्कन्ध (आश्रय लीला), अध्याय 8",
+      "openingLine": "श्रीशौनक उवाच –",
       "section": "द्वादश स्कन्ध (आश्रय लीला)",
       "verseCount": 48,
       "file": "ch-329-skandh-12-adhyay-8.json",
@@ -2970,6 +3299,7 @@
     {
       "id": "skandh-12-adhyay-9",
       "name": "द्वादश स्कन्ध (आश्रय लीला), अध्याय 9",
+      "openingLine": "संस्तुतो भगवानित्थं मार्कण्डेयेन धीमता",
       "section": "द्वादश स्कन्ध (आश्रय लीला)",
       "verseCount": 32,
       "file": "ch-330-skandh-12-adhyay-9.json",
@@ -2979,6 +3309,7 @@
     {
       "id": "skandh-12-adhyay-10",
       "name": "द्वादश स्कन्ध (आश्रय लीला), अध्याय 10",
+      "openingLine": "स एवं अनुभूयेदं नारायणविनिर्मितम्",
       "section": "द्वादश स्कन्ध (आश्रय लीला)",
       "verseCount": 39,
       "file": "ch-331-skandh-12-adhyay-10.json",
@@ -2988,6 +3319,7 @@
     {
       "id": "skandh-12-adhyay-11",
       "name": "द्वादश स्कन्ध (आश्रय लीला), अध्याय 11",
+      "openingLine": "श्रीमद्भागवतपुराणम्/स्कन्धः १२/अध्यायः ११",
       "section": "द्वादश स्कन्ध (आश्रय लीला)",
       "verseCount": 43,
       "file": "ch-332-skandh-12-adhyay-11.json",
@@ -2997,6 +3329,7 @@
     {
       "id": "skandh-12-adhyay-12",
       "name": "द्वादश स्कन्ध (आश्रय लीला), अध्याय 12",
+      "openingLine": "नमो धर्माय महते नमः कृष्णाय वेधसे",
       "section": "द्वादश स्कन्ध (आश्रय लीला)",
       "verseCount": 51,
       "file": "ch-333-skandh-12-adhyay-12.json",
@@ -3006,6 +3339,7 @@
     {
       "id": "skandh-12-adhyay-13",
       "name": "द्वादश स्कन्ध (आश्रय लीला), अध्याय 13",
+      "openingLine": "(शार्दूलविक्रीडित)",
       "section": "द्वादश स्कन्ध (आश्रय लीला)",
       "verseCount": 23,
       "file": "ch-334-skandh-12-adhyay-13.json",

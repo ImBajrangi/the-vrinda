@@ -24,6 +24,25 @@ const epicsConfig = [
   { id: 'durga-saptashati', name: 'श्री दुर्गा सप्तशती', author: 'महर्षि मार्कण्डेय', description: 'मार्कण्डेय पुराणान्तर्गत आदिशक्ति माँ भगवती के प्राकट्य व महात्म्य की पवित्र सप्तशती' }
 ];
 
+function extractEpicSampleLine(padas) {
+  const lines = [];
+  for (const p of (padas || []).slice(0, 2)) {
+    for (const v of (p?.verses || []).slice(0, 2)) {
+      for (const l of (v?.linesDevanagari || [])) {
+        const clean = String(l || '').replace(/\s+/g, ' ').trim();
+        if (clean) lines.push(clean);
+      }
+    }
+  }
+  const BOILERPLATE_RE = /^(?:॥\s*(?:श्लोक|दोहा|चौपाई|सोरठा|छन्द)\s*॥|.*(?:उवाच|ऊचुः)\s*[।:]?\s*)$/u;
+  const chosen = lines.find((l) => !BOILERPLATE_RE.test(l) && l.length >= 12) || lines[0] || '';
+  const trimmed = chosen.replace(/[॥।]+\s*[०-९\d]*\s*[॥।]*$/u, '').replace(/[•]+/g, '').trim();
+  if (trimmed.length <= 62) return trimmed;
+  const cut = trimmed.slice(0, 62);
+  const lastSpace = cut.lastIndexOf(' ');
+  return `${(lastSpace > 24 ? cut.slice(0, lastSpace) : cut).trim()}…`;
+}
+
 export function splitEpicChunks() {
   console.log('🌸 Partitioning Monumental Sanatan Epics into On-Demand Chunks...');
 
@@ -113,6 +132,7 @@ export function splitEpicChunks() {
       chaptersIndex.push({
         id: chObj.id,
         name: chObj.name,
+        openingLine: extractEpicSampleLine(chObj.padas),
         section: sectionName,
         verseCount: chObj.padas.length,
         file: fileName,

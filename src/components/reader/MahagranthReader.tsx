@@ -464,10 +464,11 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
     if (!isActiveTab) return;
     if (currentEpicConfig) {
       const chName = currentChapter ? ` • ${currentChapter.name}` : '';
+      const samplePrefix = currentChapter?.openingLine ? `${currentChapter.openingLine} — ` : '';
       seo.updateSEO({
         tab: 'granthas',
-        title: `${currentEpicConfig.name}${chName} (${currentEpicConfig.author}) • संपूर्ण मूल पाठ व पारायण | वृन्दोपनिषद् 2.0`,
-        description: `${currentEpicConfig.name}${chName}। प्रणेता: ${currentEpicConfig.author}। संपूर्ण मूल श्लोक, अवधी/संस्कृत पाठ व ऑन-डिमांड पारायण। वृन्दोपनिषद् 2.0`,
+        title: `${samplePrefix}${currentEpicConfig.name}${chName} (${currentEpicConfig.author}) • संपूर्ण मूल पाठ व पारायण | वृन्दोपनिषद् 2.0`,
+        description: `${currentEpicConfig.name}${chName}${currentChapter?.openingLine ? ` (${currentChapter.openingLine})` : ''}। प्रणेता: ${currentEpicConfig.author}। संपूर्ण मूल श्लोक, अवधी/संस्कृत पाठ व ऑन-डिमांड पारायण। वृन्दोपनिषद् 2.0`,
       });
     }
   }, [isActiveTab, selectedGranthaId, currentEpicConfig, currentChapter]);
@@ -765,7 +766,8 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
         }}
         items={filteredChapters.map((ch) => ({
           id: ch.id,
-          name: ch.name,
+          name: ch.openingLine || ch.name,
+          subtitle: ch.openingLine ? ch.name : undefined,
           section: ch.section,
           count: ch.verseCount,
           type: 'chapter' as const,
@@ -1092,9 +1094,9 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
                         }`}
                       >
                         <div className="min-w-0 pr-2">
-                          <div className="truncate font-serif">{ch.name}</div>
-                          <div className="text-[10px] text-neutral-400 font-mono mt-0.5">
-                            {ch.section}
+                          <div className="truncate font-serif">{ch.openingLine || ch.name}</div>
+                          <div className="text-[10px] text-neutral-400 font-mono mt-0.5 truncate">
+                            {ch.openingLine ? ch.name : ch.section}
                           </div>
                         </div>
                         <span className="text-[10px] font-mono shrink-0 px-1.5 py-0.5 rounded-[4px] bg-black/5">
@@ -1137,12 +1139,12 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
                 </span>
               </div>
               <h1 className="font-rozha font-bold text-2xl sm:text-3xl text-neutral-900 mt-1">
-                {!loadingGranthaId && currentChapter ? currentChapter.name : 'पावन पाठ'}
+                {!loadingGranthaId && currentChapter ? (currentChapter.openingLine || currentChapter.name) : 'पावन पाठ'}
               </h1>
               <p className="text-xs text-neutral-500 font-serif mt-0.5">
                 {loadingGranthaId || loadingChapter
                   ? 'पावन महाग्रंथ संकलित हो रहा है...'
-                  : `कुल ${formatDevanagariNumerals(chapterPadas.length)} ${currentEpicConfig.verseTerm} संकलित • ऑन-डिमांड त्वरित पाठ`}
+                  : `${currentChapter?.openingLine ? `${currentChapter.name} • ` : ''}कुल ${formatDevanagariNumerals(chapterPadas.length)} ${currentEpicConfig.verseTerm} संकलित • ऑन-डिमांड त्वरित पाठ`}
               </p>
             </div>
 

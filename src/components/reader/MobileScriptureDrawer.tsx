@@ -5,6 +5,7 @@ import { X, Search, BookOpen, Feather, ChevronRight, Check, LayoutGrid, List } f
 export interface ScriptureItem {
   id: string;
   name: string;
+  subtitle?: string;
   count?: number;
   section?: string;
   type: 'grantha' | 'chapter' | 'pada';
@@ -777,11 +778,11 @@ export const MobileScriptureDrawer: React.FC<MobileScriptureDrawerProps> = ({
                         >
                           {item.name}
                         </span>
-                        {item.section &&
+                        {(item.subtitle || (item.section &&
                           hasMultipleMultiItemSections &&
-                          !item.name.toLowerCase().includes(item.section.toLowerCase()) && (
+                          !item.name.toLowerCase().includes(item.section.toLowerCase()))) && (
                             <span className="text-[10.5px] text-stone-500 font-sans font-medium block truncate mt-0.5">
-                              {item.section}
+                              {item.subtitle || item.section}
                             </span>
                           )}
                       </div>

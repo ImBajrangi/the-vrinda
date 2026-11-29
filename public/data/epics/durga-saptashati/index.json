@@ -9,6 +9,7 @@
     {
       "id": "adhyay-1",
       "name": "अध्याय 1 (चरित्र 1)",
+      "openingLine": "ॐ खड्गं चक्रगदेषुचापपरिघाञ्छूलं भुशुण्डीं शिरः",
       "section": "मूल पाठ",
       "verseCount": 76,
       "file": "ch-001-adhyay-1.json",
@@ -18,6 +19,7 @@
     {
       "id": "adhyay-2",
       "name": "अध्याय 2 (चरित्र 2)",
+      "openingLine": "ॐ ह्रीं ऋषिरुवाच",
       "section": "मूल पाठ",
       "verseCount": 56,
       "file": "ch-002-adhyay-2.json",
@@ -27,6 +29,7 @@
     {
       "id": "adhyay-3",
       "name": "अध्याय 3 (चरित्र 3)",
+      "openingLine": "ॐ ऋषिररुवाच",
       "section": "मूल पाठ",
       "verseCount": 37,
       "file": "ch-003-adhyay-3.json",
@@ -36,6 +39,7 @@
     {
       "id": "adhyay-4",
       "name": "अध्याय 4 (चरित्र 4)",
+      "openingLine": "ॐ ऋषिरुवाच",
       "section": "मूल पाठ",
       "verseCount": 36,
       "file": "ch-004-adhyay-4.json",
@@ -45,6 +49,7 @@
     {
       "id": "adhyay-5",
       "name": "अध्याय 5 (चरित्र 5)",
+      "openingLine": "ॐ क्लीं ऋषिरुवाच",
       "section": "मूल पाठ",
       "verseCount": 73,
       "file": "ch-005-adhyay-5.json",
@@ -54,6 +59,7 @@
     {
       "id": "adhyay-6",
       "name": "अध्याय 6 (चरित्र 6)",
+      "openingLine": "ॐ ऋषिरुवाच",
       "section": "मूल पाठ",
       "verseCount": 20,
       "file": "ch-006-adhyay-6.json",
@@ -63,6 +69,7 @@
     {
       "id": "adhyay-7",
       "name": "अध्याय 7 (चरित्र 7)",
+      "openingLine": "ॐ ऋषिरुवाच",
       "section": "मूल पाठ",
       "verseCount": 25,
       "file": "ch-007-adhyay-7.json",
@@ -72,6 +79,7 @@
     {
       "id": "adhyay-8",
       "name": "अध्याय 8 (चरित्र 8)",
+      "openingLine": "ॐ ऋषिरुवाच",
       "section": "मूल पाठ",
       "verseCount": 60,
       "file": "ch-008-adhyay-8.json",
@@ -81,6 +89,7 @@
     {
       "id": "adhyay-9",
       "name": "अध्याय 9 (चरित्र 9)",
+      "openingLine": "ॐ राजोवाच",
       "section": "मूल पाठ",
       "verseCount": 39,
       "file": "ch-009-adhyay-9.json",
@@ -90,6 +99,7 @@
     {
       "id": "adhyay-10",
       "name": "अध्याय 10 (चरित्र 10)",
+      "openingLine": "ॐ ऋषिरुवाच",
       "section": "मूल पाठ",
       "verseCount": 28,
       "file": "ch-010-adhyay-10.json",
@@ -99,6 +109,7 @@
     {
       "id": "adhyay-11",
       "name": "अध्याय 11 (चरित्र 11)",
+      "openingLine": "ॐ ऋषिरुवाच",
       "section": "मूल पाठ",
       "verseCount": 50,
       "file": "ch-011-adhyay-11.json",
@@ -108,6 +119,7 @@
     {
       "id": "adhyay-12",
       "name": "अध्याय 12 (चरित्र 12)",
+      "openingLine": "ॐ देव्युवाच",
       "section": "मूल पाठ",
       "verseCount": 38,
       "file": "ch-012-adhyay-12.json",
@@ -117,6 +129,7 @@
     {
       "id": "adhyay-13",
       "name": "अध्याय 13 (चरित्र 13)",
+      "openingLine": "ॐ ऋषिरुवाच",
       "section": "मूल पाठ",
       "verseCount": 16,
       "file": "ch-013-adhyay-13.json",
@@ -126,6 +139,7 @@
     {
       "id": "adhyay-99",
       "name": "अध्याय 99 (चरित्र 99)",
+      "openingLine": "सम्पूर्ण दुर्गा सप्तशती यथा नाम सप्त यानि सात एवं शती अर्थात…",
       "section": "मूल पाठ",
       "verseCount": 1,
       "file": "ch-014-adhyay-99.json",
