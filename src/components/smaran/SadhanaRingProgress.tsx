@@ -4,6 +4,7 @@ import { Flame, Music2, BookOpen, Wind, Disc3, Maximize2, X, ChevronLeft, Chevro
 import { SadhanaState, SacredPad } from '../../types/devotional';
 import { computeAshtayamaPhase, formatDevanagariNumerals } from '../../services/cacheService';
 import { computePanchangForDate, getInitialSsrNow } from '../../services/panchangService';
+import { toThumbAssetUrl } from '../../utils/thumbUrl';
 import { IOSSpinner, navigationProgress } from '../common/IOSActivityIndicator';
 import { useSoftPresence } from '../../hooks/useSoftPresence';
 
@@ -555,7 +556,7 @@ export const SadhanaRingProgress: React.FC<SadhanaRingProgressProps> = ({
                       }`}
                     >
                       <img
-                        src={plate.src.replace(/^(\/assets\/(?:darshan|temples|saints)\/)([^/]+\.webp)$/, '$1thumbs/$2')}
+                        src={toThumbAssetUrl(plate.src)}
                         alt={plate.label}
                         className={`w-full h-full object-cover ${plate.pos}`}
                         loading={idx < 4 ? 'eager' : 'lazy'}

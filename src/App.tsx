@@ -32,6 +32,7 @@ import {
   setAudioEndedHandler,
 } from './utils/sacredAudioEngine';
 import { seo } from './services/seoService';
+import { toThumbAssetUrl } from './utils/thumbUrl';
 import { useScrollDirection } from './hooks/useScrollDirection';
 import {
   computePanchangForDate,
@@ -2456,7 +2457,7 @@ export function App({
                           className="group shrink-0 w-16 h-16 sm:w-auto sm:h-auto block rounded-[12px] sm:rounded-[10px] overflow-hidden aspect-square bg-[#EFE7D8] snap-start"
                         >
                           <img
-                            src={p.imageUrl.replace(/^(\/assets\/(?:darshan|temples|saints)\/)([^/]+\.webp)$/, '$1thumbs/$2')}
+                            src={toThumbAssetUrl(p.imageUrl)}
                             alt={p.imageAlt}
                             className="w-full h-full object-cover object-[center_20%]"
                             loading={thumbIdx < 4 ? 'eager' : 'lazy'}
