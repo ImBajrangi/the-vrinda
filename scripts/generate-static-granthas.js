@@ -79,6 +79,13 @@ export function generateStaticGranthas(outputDirs = ['public', 'dist']) {
       fs.cpSync(sourceCanonicalDir, targetCanonicalDir, { recursive: true });
     }
 
+    // Sync full-text inverted search shards if present
+    const sourceSearchDir = path.resolve(sourceDataDir, 'search');
+    if (fs.existsSync(sourceSearchDir)) {
+      const targetSearchDir = path.resolve(targetDataDir, 'search');
+      fs.cpSync(sourceSearchDir, targetSearchDir, { recursive: true });
+    }
+
     // Sync all grantha chunks
     for (const file of chunkFiles) {
       fs.copyFileSync(

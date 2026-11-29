@@ -113,21 +113,21 @@ export interface SEOMetadataResult {
 
 export const DEFAULT_SEO = {
   siteName: 'वृन्दोपनिषद् 2.0 (Vrindopnishad)',
-  title: 'वृन्दोपनिषद् 2.0 • Sacred Vrindavan Ras Sanctuary & Canonical Pada Literature',
+  title: 'वृन्दोपनिषद् 2.0 • Sacred Vrindavan Braj Ras Sanctuary & Sant Padavali',
   description:
-    'Comprehensive repository of 44,000+ canonical Braj Ras verses, Hit Chaurasi, Radha Sudha Nidhi, Ashtayama timeline, daily sadhana rings, and sacred audio recitation.',
+    'Digital sanctuary for Vrindavan Braj Rasik Vani & Sant Literature. Explore 11,959 authentic padas across 24 Ras collections, 131 Saints, Sanskrit stotras, Ashtayama daily seva, and Vrindavan Panchang.',
   keywords: [
     'Vrindavan',
     'Vrindopnishad',
     'Braj Ras',
+    'Sant Vani',
     'Hit Chaurasi',
     'Radha Sudha Nidhi',
     'Kelimal',
     'Swami Haridas',
     'Hit Harivansh',
     'Ashtayama',
-    'Sadhana',
-    'Sacred Pada',
+    'Vrindavan Panchang',
     'Braj Bhasha',
   ],
   baseUrl: 'https://bhav.vrindopnishad.in',
@@ -220,10 +220,10 @@ export function generateSEOMetadata(config: SEOConfig = {}): SEOMetadataResult {
         'query-input': 'required name=search_term_string',
       },
     },
-    // 2. Religious Organization Schema
+    // 2. Religious Organization / Organization Schema
     {
       '@context': 'https://schema.org',
-      '@type': 'ReligiousOrganization',
+      '@type': ['ReligiousOrganization', 'Organization'],
       '@id': `${DEFAULT_SEO.baseUrl}/#organization`,
       name: DEFAULT_SEO.siteName,
       url: DEFAULT_SEO.baseUrl,
@@ -370,19 +370,24 @@ export function generateSEOMetadata(config: SEOConfig = {}): SEOMetadataResult {
       ],
     });
   } else if (config.chapter) {
-    // 4. Chapter Schema for Monumental Epic Chapters
+    // 4. Chapter & Article Schema for Monumental Epic Chapters (path.vrindopnishad.in)
     const ch = config.chapter;
+    const epicBookUrl = `https://path.vrindopnishad.in/grantha/${encodeURIComponent(ch.granthaId)}`;
     schemas.push({
       '@context': 'https://schema.org',
-      '@type': 'Chapter',
+      '@type': ['Chapter', 'Article'],
       '@id': `${canonicalUrl}#chapter`,
       name: ch.name,
-      headline: ch.name,
-      inLanguage: ['hi', 'sa'],
+      headline: `${ch.granthaName || ch.granthaId} — ${ch.name}`,
+      description: config.description || `${ch.name} complete text and study`,
+      inLanguage: ['hi', 'sa', 'en'],
       numberOfPages: ch.verseCount || undefined,
+      author: ch.author ? { '@type': 'Person', name: ch.author } : undefined,
+      publisher: { '@id': `${DEFAULT_SEO.baseUrl}/#organization` },
+      mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
       isPartOf: {
         '@type': 'Book',
-        '@id': `${DEFAULT_SEO.baseUrl}/?tab=granthas&grantha=${encodeURIComponent(ch.granthaId)}#book`,
+        '@id': `${epicBookUrl}#book`,
         name: ch.granthaName || ch.granthaId,
         author: ch.author ? { '@type': 'Person', name: ch.author } : undefined,
       },
@@ -396,24 +401,18 @@ export function generateSEOMetadata(config: SEOConfig = {}): SEOMetadataResult {
         {
           '@type': 'ListItem',
           position: 1,
-          name: 'Home Sanctuary',
-          item: DEFAULT_SEO.baseUrl,
+          name: 'Sanatan Mahagranth Parayana',
+          item: 'https://path.vrindopnishad.in/',
         },
         {
           '@type': 'ListItem',
           position: 2,
-          name: 'Mahagranth Parayana',
-          item: `${DEFAULT_SEO.baseUrl}/?tab=granthas`,
+          name: ch.granthaName || ch.granthaId,
+          item: epicBookUrl,
         },
         {
           '@type': 'ListItem',
           position: 3,
-          name: ch.granthaName || ch.granthaId,
-          item: `${DEFAULT_SEO.baseUrl}/?tab=granthas&grantha=${encodeURIComponent(ch.granthaId)}`,
-        },
-        {
-          '@type': 'ListItem',
-          position: 4,
           name: ch.name,
           item: canonicalUrl,
         },

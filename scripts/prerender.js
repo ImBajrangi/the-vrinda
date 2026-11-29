@@ -12,8 +12,12 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const projectRoot = path.resolve(__dirname, '..');
 
-function injectSSRContent(template, html, seoHead) {
+function injectSSRContent(template, html, seoHead, ssrNowIso) {
   let result = template.replace('<div id="root"></div>', `<div id="root">${html}</div>`);
+
+  if (ssrNowIso && !result.includes('name="vrind-ssr-now"')) {
+    result = result.replace('</head>', `    <meta name="vrind-ssr-now" content="${ssrNowIso}" />\n  </head>`);
+  }
 
   const startMarker = '<!-- SSR_HEAD_START -->';
   const endMarker = '<!-- SSR_HEAD_END -->';
@@ -50,6 +54,8 @@ async function prerender() {
     process.exit(1);
   }
 
+  const ssrNowIso = new Date().toISOString();
+  process.env.VRIND_SSR_NOW = ssrNowIso;
   const template = fs.readFileSync(templatePath, 'utf-8');
   const { render } = await import(`file://${serverEntryPath}`);
 
@@ -134,6 +140,7 @@ async function prerender() {
   }
 
   // 4. Pre-render Authentic Epic Chapter & Celebrated Pad Samples + Top 100 Hit Chaurasi & Kelimal Pads
+  // Note: Individual Epic chapters (/grantha/:epic/:chapter) are rendered dynamically at Edge with 100% of their authentic shlokas.
   const padSampleFiles = [
     { url: '/pad/radheju-merau-janam-sudharau', file: 'pad-radheju-merau-janam-sudharau.html' },
     { url: '/pad/shri-radha-kripa-kataksha-stotram', file: 'pad-shri-radha-kripa-kataksha-stotram.html' },
@@ -146,16 +153,7 @@ async function prerender() {
     { url: '/pad/main-to-govardhan-ko-jaun-meri-veer-shri-chandrasakhi-ji', file: 'pad/main-to-govardhan-ko-jaun-meri-veer-shri-chandrasakhi-ji.html' },
     { url: '/pad/radhika-ravan-ki-murlika-shravan-suni-shri-chaturbhujdas-ji', file: 'pad/radhika-ravan-ki-murlika-shravan-suni-shri-chaturbhujdas-ji.html' },
   ];
-  routes.push(
-    { url: '/grantha/bhagavad-gita/adhyay-1', file: 'grantha-bhagavad-gita-adhyay-1.html' },
-    { url: '/grantha/bhagavad-gita/adhyay-2', file: 'grantha-bhagavad-gita-adhyay-2.html' },
-    { url: '/grantha/ramcharitmanas/bal-kand', file: 'grantha-ramcharitmanas-bal-kand.html' },
-    { url: '/grantha/ramcharitmanas/sundar-kand', file: 'grantha-ramcharitmanas-sundar-kand.html' },
-    { url: '/grantha/valmiki-ramayana/bal-kand-sarga-1', file: 'grantha-valmiki-ramayana-bal-kand-sarga-1.html' },
-    { url: '/grantha/valmiki-ramayana/sundar-kand-sarga-1', file: 'grantha-valmiki-ramayana-sundar-kand-sarga-1.html' },
-    { url: '/grantha/durga-saptashati/adhyay-1', file: 'grantha-durga-saptashati-adhyay-1.html' },
-    ...padSampleFiles
-  );
+  routes.push(...padSampleFiles);
 
   const snippetsPath = path.resolve(projectRoot, 'src/data/padaSnippets.json');
   if (fs.existsSync(snippetsPath)) {
@@ -250,7 +248,7 @@ async function prerender() {
   for (const route of routes) {
     try {
       const { html, seo } = render(route.url);
-      const appHtml = injectSSRContent(template, html, seo?.htmlHead);
+      const appHtml = injectSSRContent(template, html, seo?.htmlHead, ssrNowIso);
       const targetFile = path.resolve(distPath, route.file);
       fs.mkdirSync(path.dirname(targetFile), { recursive: true });
       fs.writeFileSync(targetFile, appHtml, 'utf-8');

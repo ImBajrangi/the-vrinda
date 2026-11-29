@@ -1,11 +1,11 @@
-# Vrindopnisad 2.0 (वृन्दोपनिषद्)
+# Vrindopnisad (वृन्दोपनिषद्)
 
-> Vrindopnisad is the world's foremost canonical digital sanctuary for Braj Ras literature, Nitya Nikunj upasana, and Sanatan Mahagranth Parayana. It provides 44,000+ sacred verses, 24 Ras collections, 131 canonical saints, and 5 monumental epics with zero-latency edge delivery and authentic Devanagari text.
+> Vrindopnisad is a canonical dual-portal digital sanctuary for Braj Ras literature (`bhav.vrindopnishad.in`) and Sanatan Mahagranth Parayana (`path.vrindopnishad.in`). Across both domains, it preserves 47,914 authenticated verses across 24 Braj Ras collections, 131 canonical saints, and 5 monumental epics spanning 1,021 chapters.
 
 ## Canonical Domains & Architecture
 
-- [Ras Sanctuary (Primary Domain)](https://bhav.vrindopnishad.in): Digital sanctuary for 11,906 authentic Rasik Padas, 24 Braj Ras collections, 131 Rasik saints, and Ashtayama daily seva.
-- [Sanatan Mahagranth Parayana (Secondary Domain)](https://path.vrindopnishad.in): Dedicated parayana platform for the 5 Monumental Epics (Valmiki Ramayana, Shrimad Bhagavatam, Ramcharitmanas, Bhagavad Gita, Durga Saptashati) across 781 chapter chunks.
+- [Ras Sanctuary (Primary Domain)](https://bhav.vrindopnishad.in): Dedicated sanctuary for 11,959 authentic Braj Ras padas, 24 Ras collections, 131 Rasik saints, stotras, temples, and live Ashtayama daily seva.
+- [Sanatan Mahagranth Parayana (Secondary Domain)](https://path.vrindopnishad.in): Dedicated parayana portal for 35,955 Sanskrit/Awadhi verses across 5 Monumental Epics (Valmiki Ramayana, Shrimad Bhagavatam, Ramcharitmanas, Bhagavad Gita, Durga Saptashati) spanning 1,021 chapters.
 
 ## Core Braj Ras Collections (bhav.vrindopnishad.in)
 
@@ -19,11 +19,11 @@
 
 ## Monumental Epics (path.vrindopnishad.in)
 
-- [Valmiki Ramayana (वाल्मीकि रामायण)](https://path.vrindopnishad.in/grantha/valmiki-ramayana): 7 Kandas, 646 Sargas of the primordial epic by Maharishi Valmiki.
-- [Shrimad Bhagavatam (श्रीमद्भागवत)](https://path.vrindopnishad.in/grantha/shrimad-bhagavatam): 12 Skandhas, 335 Adhyayas of paramahamsa samhita by Maharishi Vedavyasa.
-- [Ramcharitmanas (रामचरितमानस)](https://path.vrindopnishad.in/grantha/ramcharitmanas): 7 Kandas in Awadhi by Goswami Tulsidas.
-- [Bhagavad Gita (श्रीमद्भगवद्गीता)](https://path.vrindopnishad.in/grantha/bhagavad-gita): 18 Adhyayas, 700 verses of Yogeshwar Krishna's discourse to Arjuna.
-- [Durga Saptashati (दुर्गा सप्तशती)](https://path.vrindopnishad.in/grantha/durga-saptashati): 13 Adhyayas from Markandeya Purana celebrating Divine Mother Shakti.
+- [Valmiki Ramayana (वाल्मीकि रामायण)](https://path.vrindopnishad.in/grantha/valmiki-ramayana): All 7 Kandas, 648 Sargas, 21,520 shlokas of the primordial epic by Maharishi Valmiki (Sanskrit, IAST, English).
+- [Shrimad Bhagavatam (श्रीमद्भागवत)](https://path.vrindopnishad.in/grantha/shrimad-bhagavatam): All 12 Skandhas, 334 Adhyayas, 12,262 shlokas by Maharishi Vedavyasa.
+- [Ramcharitmanas (रामचरितमानस)](https://path.vrindopnishad.in/grantha/ramcharitmanas): All 7 Kandas, 960 stanzas in Awadhi by Goswami Tulsidas.
+- [Bhagavad Gita (श्रीमद्भगवद्गीता)](https://path.vrindopnishad.in/grantha/bhagavad-gita): 18 Adhyayas, 658 verses of Yogeshwar Krishna's discourse to Arjuna.
+- [Durga Saptashati (दुर्गा सप्तशती)](https://path.vrindopnishad.in/grantha/durga-saptashati): 14 Adhyayas, 555 verses from Markandeya Purana celebrating Divine Mother Shakti.
 
 ## Canonical Saints & Lineages
 

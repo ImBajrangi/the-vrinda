@@ -64,7 +64,7 @@ export const SANCTUARY_BOTS: SanctuaryBotAgent[] = [
     bowTie: false,
     shading: 'crisp',
     greeting: 'Radhe Radhe! I am Vishakha Sakhi—explaining canonical Braj philosophical terms (Nitya Vihar, Sahachari Bhava), Kelimal, and verified Sampradaya texts.',
-    tip: 'All 43,520+ verses on Vrindopnisad trace directly to authentic Rasik collections like Shri Hit Chaurasi, Kelimal, and Radha Sudha Nidhi.',
+    tip: 'All 47,914+ verses across Vrindopnisad trace directly to authentic Rasik collections (11,959 padas in 24 Braj Ras granthas on bhav.vrindopnishad.in) and 5 Sanatan Mahagranths (35,955 verses on path.vrindopnishad.in).',
     prompts: ['Explain Nitya Vihar', 'What is Kelimal by Swami Haridas?', 'What does Sahachari Bhava mean?'],
     handoff: ['tungavidya', 'Ask Tungavidya for Raga & Verses'],
   },

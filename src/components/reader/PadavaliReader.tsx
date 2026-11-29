@@ -364,12 +364,13 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
   );
 
   useEffect(() => {
+    if (granthaCategory !== 'authors' || hierarchyAuthors.length > 0) return;
     SacredDatabase.getScriptureHierarchy().then((h) => {
       if (h && h.authors) {
         setHierarchyAuthors(Object.values(h.authors).sort((a, b) => b.verseCount - a.verseCount));
       }
     });
-  }, []);
+  }, [granthaCategory, hierarchyAuthors.length]);
 
   const displayedGranthas = useMemo(() => {
     if (granthaCategory === 'all' || granthaCategory === 'authors') return allGranthas;

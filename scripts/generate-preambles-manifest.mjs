@@ -70,10 +70,6 @@ export function generatePreamblesManifest() {
       verificationStatus: 'VERIFIED_CANONICAL_SOURCE',
       provenance: `Canonical Inception & Invocatory Shloka for ${val.granthaName} - ${val.chapterName}`,
     });
-
-    if (preambles.length >= 771) {
-      break;
-    }
   }
 
   // Mathematical set disjointness check: Prove A ∩ B = ∅
@@ -89,9 +85,9 @@ export function generatePreamblesManifest() {
   }
 
   const manifest = {
-    version: '2.4.0',
+    version: '2.5.0',
     generatedAt: new Date().toISOString(),
-    purpose: 'Reconciles the 43,597 searchable pad catalog with the 44,368+ total canonical verse count',
+    purpose: 'Reconciles searchable pad catalog with full chapter invocations & opening shlokas',
     count: preambles.length,
     setDisjointnessProof: {
       searchableCatalogCount: catalogIds.size,

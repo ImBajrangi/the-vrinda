@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Music } from 'lucide-react';
 import { computeAshtayamaPhase } from '../../services/cacheService';
+import { getInitialSsrNow } from '../../services/panchangService';
 import { SacredDatabase, AshtayamaPeriod } from '../../services/sacredDatabase';
 
 const ASHTAYAMA_ARTWORKS: Record<string, string> = {
@@ -21,7 +22,7 @@ interface AshtayamaTimelineDeckProps {
 export const AshtayamaTimelineDeck: React.FC<AshtayamaTimelineDeckProps> = ({ onExplorePrahar }) => {
   const periods = SacredDatabase.getAshtayamaPeriods();
   const [currentActive, setCurrentActive] = useState(() =>
-    computeAshtayamaPhase(new Date('2026-01-01T19:00:00+05:30'))
+    computeAshtayamaPhase(getInitialSsrNow())
   );
   const defaultPeriod =
     periods.find((p) => p.nameDevanagari.includes(currentActive.nameDevanagari) || currentActive.nameDevanagari.includes(p.nameDevanagari)) ||
@@ -137,7 +138,7 @@ export const AshtayamaTimelineDeck: React.FC<AshtayamaTimelineDeckProps> = ({ on
             }
             alt={`${selectedPeriod.nameDevanagari} प्रहर लीला दर्शन — ${selectedPeriod.bhava}`}
             className="w-full h-full object-cover object-[center_22%]"
-            loading="eager"
+            loading="lazy"
             decoding="async"
           />
         </div>

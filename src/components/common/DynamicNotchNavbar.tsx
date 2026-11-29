@@ -27,6 +27,7 @@ import {
 import { NavTab } from './FloatingNavbar';
 import { SacredLogo } from './SacredLogo';
 import { computeAshtayamaPhase } from '../../services/cacheService';
+import { getInitialSsrNow } from '../../services/panchangService';
 import { SadhanaState } from '../../types/devotional';
 import { useSoftPresence } from '../../hooks/useSoftPresence';
 import { extractPurePadaTitle } from '../../utils/padaTitle';
@@ -142,7 +143,7 @@ export const DynamicNotchNavbar: React.FC<DynamicNotchNavbarProps> = ({
   };
 
   const [ashtayama, setAshtayama] = useState(() =>
-    computeAshtayamaPhase(new Date('2026-01-01T19:00:00+05:30'))
+    computeAshtayamaPhase(getInitialSsrNow())
   );
 
   useEffect(() => {

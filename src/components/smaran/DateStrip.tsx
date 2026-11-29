@@ -1,15 +1,8 @@
 import React, { useRef, useState, useLayoutEffect, useEffect } from 'react';
 import { ChevronLeft, ChevronRight, Calendar } from 'lucide-react';
-import type { PanchangInfo } from '../../services/panchangService';
+import type { DayItem } from '../../services/panchangService';
 
-export interface DayItem {
-  dayName: string;
-  dateNum: number;
-  isToday?: boolean;
-  tithiLabel?: string;
-  isoDate?: string;
-  panchang?: PanchangInfo;
-}
+export type { DayItem };
 
 interface DateStripProps {
   days: DayItem[];
@@ -113,19 +106,27 @@ export const DateStrip: React.FC<DateStripProps> = ({
           </span>
           <div className="min-w-0">
             <div className="flex items-center gap-1.5 text-xs font-semibold text-[#1C140D] truncate">
-              <span>
+              <span data-ssr-date-label="true" suppressHydrationWarning>
                 {panchang
                   ? `${panchang.weekdayDevanagari || panchang.weekdayShort} • ${panchang.gregorianLabel}`
                   : `${selectedItem?.dayName || ''} ${selectedDate}`}
               </span>
               {panchang?.specialOccasionDevanagari && (
-                <span className="text-[10.5px] font-bold text-[#92400E] bg-[#FEF08A] px-2 py-0.5 rounded-full truncate">
+                <span
+                  data-ssr-occasion-label="true"
+                  suppressHydrationWarning
+                  className="text-[10.5px] font-bold text-[#92400E] bg-[#FEF08A] px-2 py-0.5 rounded-full truncate"
+                >
                   {panchang.specialOccasionDevanagari}
                 </span>
               )}
             </div>
             {panchang && (
-              <p className="text-[11px] text-[#6B5B4D] truncate leading-tight mt-0.5">
+              <p
+                data-ssr-tithi-label="true"
+                suppressHydrationWarning
+                className="text-[11px] text-[#6B5B4D] truncate leading-tight mt-0.5"
+              >
                 {panchang.masaDevanagari} {panchang.pakshaDevanagari} {panchang.tithiNameDevanagari} • {panchang.nakshatraDevanagari} नक्षत्र
               </p>
             )}

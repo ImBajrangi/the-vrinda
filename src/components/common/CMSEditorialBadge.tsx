@@ -196,7 +196,7 @@ export const CMSEditorialBadge: React.FC<CMSEditorialBadgeProps> = ({ currentPad
                 className="w-full py-2.5 px-4 rounded-full bg-[#FEF08A] hover:bg-[#FDE047] text-[#78350F] text-xs font-bold flex items-center justify-center gap-2 cursor-pointer transition-colors"
               >
                 <Download className="w-3.5 h-3.5" />
-                <span>{isExporting ? 'Exporting 4,204 Verses...' : 'Export Full CMS Manifest (JSON)'}</span>
+                <span>{isExporting ? 'Exporting 47,914 Verses...' : 'Export Full CMS Manifest (JSON)'}</span>
               </button>
             </div>
           </div>

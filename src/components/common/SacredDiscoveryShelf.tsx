@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { SacredPad } from '../../types/devotional';
 import { CorrelationService, CorrelatedDiscovery } from '../../services/correlationService';
+import { getInitialSsrNow } from '../../services/panchangService';
 
 interface SacredDiscoveryShelfProps {
   currentPad?: SacredPad | null;
@@ -22,8 +23,6 @@ interface SacredDiscoveryShelfProps {
   className?: string;
 }
 
-const SSR_PRAHAR_DATE = new Date('2026-01-01T19:00:00+05:30');
-
 export const SacredDiscoveryShelf: React.FC<SacredDiscoveryShelfProps> = ({
   currentPad,
   entityType,
@@ -33,7 +32,7 @@ export const SacredDiscoveryShelf: React.FC<SacredDiscoveryShelfProps> = ({
   className = '',
 }) => {
   // Deterministic on SSR & initial paint, synced to live clock after mount (0 hydration drift)
-  const [prahar, setPrahar] = useState(() => CorrelationService.getCurrentPrahar(SSR_PRAHAR_DATE));
+  const [prahar, setPrahar] = useState(() => CorrelationService.getCurrentPrahar(getInitialSsrNow()));
 
   useEffect(() => {
     setPrahar(CorrelationService.getCurrentPrahar(new Date()));

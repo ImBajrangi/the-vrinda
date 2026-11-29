@@ -670,18 +670,18 @@ export function render(url: string = '/'): RenderResult {
   } else {
     switch (tab) {
       case 'smaran':
-        seoConfig.title = 'वृन्दोपनिषद् 2.0 • Sacred Vrindavan Ras Sanctuary & ४४,०००+ Padas';
-        seoConfig.description = 'श्री धाम वृन्दावन रसिक वाणी (हित चौरासी, केलिमाल, राधा सुधा निधि), ४४,०००+ पद, वाल्मीकि रामायण, गीता व नित्य अष्टयाम सेवा का प्रामाणिक डिजिटल सैंक्चुअरी।';
+        seoConfig.title = 'वृन्दोपनिषद् 2.0 • Sacred Vrindavan Braj Ras Sanctuary & Sant Padavali';
+        seoConfig.description = 'श्री धाम वृन्दावन रसिक वाणी (हित चौरासी, केलिमाल, राधा सुधा निधि), ११,९५९ ब्रज रस पद, २४ ग्रंथ, १३१ रसिक संत, स्तोत्र व नित्य अष्टयाम सेवा का प्रामाणिक डिजिटल आश्रम।';
         seoConfig.canonicalUrl = 'https://bhav.vrindopnishad.in/';
         break;
       case 'granthas':
-        seoConfig.title = 'Sanatan Mahagranth Parayana • ५ अमर महाकाव्य एवं अखंड शास्त्र स्वाध्याय';
-        seoConfig.description = 'श्रीमद् वाल्मीकि रामायण, श्रीमद्भागवत महापुराण, श्री रामचरितमानस, श्रीमद्भगवद्गीता व श्री दुर्गा सप्तशती का संपूर्ण मूल पाठ व ऑन-डिमांड त्वरित पारायण।';
+        seoConfig.title = 'Sanatan Mahagranth Parayana • ५ अमर महाकाव्य एवं १,०२१ अध्याय (Path Vrindopnishad)';
+        seoConfig.description = 'श्रीमद् वाल्मीकि रामायण (७ काण्ड), श्रीमद्भागवत महापुराण (१२ स्कन्ध), श्री रामचरितमानस, श्रीमद्भगवद्गीता व श्री दुर्गा सप्तशती के ३५,९५५ प्रामाणिक श्लोकों का संपूर्ण मूल पाठ व पारायण।';
         seoConfig.canonicalUrl = 'https://path.vrindopnishad.in/';
         break;
       case 'padavali':
-        seoConfig.title = 'Scriptures Repository • ४४,०००+ पावन महाग्रंथ व रसिक वाणी संग्रह';
-        seoConfig.description = 'वाल्मीकि रामायण, श्रीमद् भागवत, रामचरितमानस, भगवद्गीता, हित चौरासी, केलिमाल, सूरसागर सहित सनातन महाग्रंथ व समस्त रसिक वाणी का अगाध संग्रह।';
+        seoConfig.title = 'Braj Ras Padavali Repository • ११,९५९ पावन रसिक वाणी पद व २४ संकलन';
+        seoConfig.description = 'श्री हित चौरासी, केलिमाल, राधा सुधा निधि, सूरसागर, मीरा पदावली, बयालीस लीला सहित २४ प्रामाणिक ब्रज रसिक वाणी ग्रंथों का अखंड संग्रह।';
         seoConfig.canonicalUrl = 'https://bhav.vrindopnishad.in/padavali';
         break;
       case 'feed':

@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { Flame, Music2, BookOpen, Wind, Disc3, Maximize2, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { SadhanaState, SacredPad } from '../../types/devotional';
 import { computeAshtayamaPhase, formatDevanagariNumerals } from '../../services/cacheService';
-import { computePanchangForDate } from '../../services/panchangService';
+import { computePanchangForDate, getInitialSsrNow } from '../../services/panchangService';
 import { IOSSpinner, navigationProgress } from '../common/IOSActivityIndicator';
 import { useSoftPresence } from '../../hooks/useSoftPresence';
 
@@ -157,7 +157,7 @@ export const SadhanaRingProgress: React.FC<SadhanaRingProgressProps> = ({
   const { isRendered: isLightboxRendered, isClosing: isLightboxClosing } = useSoftPresence(Boolean(lightboxImage), 280);
   const activeLightbox = lightboxImage || cachedLightbox;
 
-  const ssrBaseline = useMemo(() => new Date('2026-01-01T19:00:00+05:30'), []);
+  const ssrBaseline = useMemo(() => getInitialSsrNow(), []);
   const [livePrahar, setLivePrahar] = useState(() => computeAshtayamaPhase(ssrBaseline));
   const [livePanchang, setLivePanchang] = useState(() => computePanchangForDate(ssrBaseline));
 
@@ -558,7 +558,7 @@ export const SadhanaRingProgress: React.FC<SadhanaRingProgressProps> = ({
                         src={plate.src}
                         alt={plate.label}
                         className={`w-full h-full object-cover ${plate.pos}`}
-                        loading="eager"
+                        loading={idx < 4 ? 'eager' : 'lazy'}
                         decoding="async"
                       />
                     </button>

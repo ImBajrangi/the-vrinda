@@ -331,7 +331,7 @@ function createSitemapSuite(baseUrl, prefix = '') {
         changefreq: 'weekly',
         priority: 0.9,
       })),
-      ...['bal-kand', 'ayodhya-kand', 'aranya-kand', 'sundar-kand', 'yuddha-kand'].map((kandSlug) => ({
+      ...['bal-kand', 'ayodhya-kand', 'aranya-kand', 'kishkindha-kand', 'sundar-kand', 'yuddha-kand', 'uttar-kand'].map((kandSlug) => ({
         loc: `${baseUrl}/grantha/valmiki-ramayana/${kandSlug}`,
         lastmod: today,
         changefreq: 'weekly',

@@ -39,11 +39,12 @@ import {
   getWeekPanchangDays,
   computeLiveMandirSchedule,
   getIstParts,
+  getInitialSsrNow,
   TempleId,
   LiveMandirSchedule,
 } from './services/panchangService';
 
-const SSR_BASELINE_DATE = new Date('2026-01-01T19:00:00+05:30');
+// Note: initial baseline resolved per-render via getInitialSsrNow() in App component
 
 // Feature-level Code Splitting with Immediate Parallel Pre-warming
 // This eliminates cold chunk import latency on first tab click (0ms cache hit)
@@ -534,7 +535,7 @@ export function App({
     }
     return initialRoute.tab;
   });
-  const [liveNow, setLiveNow] = useState<Date>(() => SSR_BASELINE_DATE);
+  const [liveNow, setLiveNow] = useState<Date>(() => getInitialSsrNow());
   const [manualSelectedDate, setManualSelectedDate] = useState<number | null>(null);
   const [isClientMounted, setIsClientMounted] = useState(false);
 
@@ -2442,7 +2443,7 @@ export function App({
                       </span>
                     </div>
                     <div className="flex sm:grid sm:grid-cols-6 gap-2 overflow-x-auto no-scrollbar pb-0.5 sm:pb-0 snap-x">
-                      {SACRED_FEED_POSTS.slice(0, 12).map((p) => (
+                      {SACRED_FEED_POSTS.slice(0, 12).map((p, thumbIdx) => (
                         <a
                           key={`thumb-${p.id}`}
                           href={`#feed-${p.id}`}
@@ -2458,7 +2459,7 @@ export function App({
                             src={p.imageUrl}
                             alt={p.imageAlt}
                             className="w-full h-full object-cover object-[center_20%]"
-                            loading="eager"
+                            loading={thumbIdx < 4 ? 'eager' : 'lazy'}
                             decoding="async"
                           />
                         </a>
@@ -2581,7 +2582,11 @@ export function App({
                             <span className="truncate">Vrindavan Dham Calendar (पंचांग)</span>
                           </h3>
                           <div className="flex items-center gap-1.5 shrink-0">
-                            <span className="text-[10px] bg-amber-50 text-amber-700 px-2 py-0.5 rounded-full font-bold font-mono">
+                            <span
+                              data-ssr-today-date="true"
+                              suppressHydrationWarning
+                              className="text-[10px] bg-amber-50 text-amber-700 px-2 py-0.5 rounded-full font-bold font-mono"
+                            >
                               {todayPanchang.gregorianLabel}
                             </span>
                             <button

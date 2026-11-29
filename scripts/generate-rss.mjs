@@ -46,7 +46,7 @@ export function generateRssFeed(outputDirs = ['public', 'dist']) {
     {
       title: 'वृन्दोपनिषद् 2.0 • Home Sanctuary (दैनिक स्मरण व नित्य सेवा)',
       link: `${bhavBase}/`,
-      desc: 'Digital sanctuary for Nitya Nikunj Ras & Sanatan Mahagranth Parayana. Explore 44,000+ canonical Braj Ras verses.',
+      desc: 'Digital sanctuary for Vrindavan Braj Rasik Vani & Nitya Seva. Explore 11,959 authentic Rasik padas across 24 collections & 131 saints.',
     },
     {
       title: 'श्री धाम वृन्दावन के प्रमुख रसिक संत मंडल एवं वाणी परंपरा',

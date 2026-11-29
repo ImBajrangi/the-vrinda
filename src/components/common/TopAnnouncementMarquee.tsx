@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { computeAshtayamaPhase, formatDevanagariNumerals } from '../../services/cacheService';
-import { computePanchangForDate } from '../../services/panchangService';
+import { computePanchangForDate, getInitialSsrNow } from '../../services/panchangService';
 import { NavTab } from './FloatingNavbar';
 
 interface TopAnnouncementMarqueeProps {
@@ -17,15 +17,13 @@ interface MarqueeItemData {
   text: string;
 }
 
-const SSR_BASELINE_DATE = new Date('2026-01-01T19:00:00+05:30');
-
 export const TopAnnouncementMarquee: React.FC<TopAnnouncementMarqueeProps> = ({
   streakDays = 1,
   isVisibleOnMobile = true,
 }) => {
-  // Deterministic SSR initial values, hydrated smoothly to live clock on mount
-  const [ashtayama, setAshtayama] = useState(() => computeAshtayamaPhase(SSR_BASELINE_DATE));
-  const [panchang, setPanchang] = useState(() => computePanchangForDate(SSR_BASELINE_DATE));
+  // Deterministic SSR initial values matched to <meta name="vrind-ssr-now">, hydrated live on mount
+  const [ashtayama, setAshtayama] = useState(() => computeAshtayamaPhase(getInitialSsrNow()));
+  const [panchang, setPanchang] = useState(() => computePanchangForDate(getInitialSsrNow()));
 
   useEffect(() => {
     const syncClock = () => {
@@ -57,7 +55,7 @@ export const TopAnnouncementMarquee: React.FC<TopAnnouncementMarqueeProps> = ({
     {
       id: 'literature',
       lead: 'पावन ग्रंथ संग्रह',
-      text: '४,२०४ निकुंज रस पद संग्रह • १५ मूल प्रामाणिक वाणी ग्रंथ',
+      text: '११,९५९ निकुंज रस पद • २४ रसिक वाणी ग्रंथ एवं ५ सनातन महाग्रंथ (path.vrindopnishad.in)',
     },
     {
       id: 'saints',
@@ -89,7 +87,11 @@ export const TopAnnouncementMarquee: React.FC<TopAnnouncementMarqueeProps> = ({
             </span>
           )}
 
-          <span className="font-laila font-medium text-stone-700 whitespace-nowrap">
+          <span
+            data-ssr-marquee-id={item.id === 'panchang' ? 'panchang' : undefined}
+            suppressHydrationWarning={item.id === 'panchang' || item.id === 'ashtayama' || undefined}
+            className="font-laila font-medium text-stone-700 whitespace-nowrap"
+          >
             {item.text}
           </span>
 

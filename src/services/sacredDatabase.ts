@@ -609,6 +609,7 @@ export const SacredDatabase = {
         let requestedGrantha: string | null = null;
         let requestedPad: string | null = null;
         let requestedAuthor: string | null = null;
+        let requestedTab: string | null = null;
 
         if (typeof window !== 'undefined') {
           try {
@@ -616,6 +617,7 @@ export const SacredDatabase = {
             requestedGrantha = safeDecodeDeep(urlParams.get('grantha') || '');
             requestedPad = safeDecodeDeep(urlParams.get('pad') || '');
             requestedAuthor = safeDecodeDeep(urlParams.get('author') || '');
+            requestedTab = urlParams.get('tab');
 
             const pathname = window.location.pathname;
             if (!requestedGrantha && pathname.startsWith('/grantha/')) {
@@ -629,6 +631,11 @@ export const SacredDatabase = {
             if (!requestedAuthor && pathname.startsWith('/sant/')) {
               const segs = pathname.slice('/sant/'.length).split('/').filter(Boolean);
               if (segs.length > 0) requestedAuthor = safeDecodeDeep(segs[0]);
+            }
+            if (!requestedTab && pathname === '/padavali') {
+              requestedTab = 'padavali';
+            } else if (!requestedTab && pathname === '/granthas') {
+              requestedTab = 'granthas';
             }
           } catch {}
         }
@@ -646,8 +653,8 @@ export const SacredDatabase = {
         } else if (requestedAuthor) {
           // Saint scoped link: hydrate only target author
           await this.ensureAuthorPadasLoaded(requestedAuthor).catch(() => {});
-        } else if (!isPathHost) {
-          // Sanctuary home default on bhav.: hydrate Hit Chaurasi seed only on Bhav host (saves ~24 MB/48h on path.)
+        } else if (!isPathHost && requestedTab === 'padavali') {
+          // Padavali reader route on bhav: hydrate Hit Chaurasi default reader seed on demand
           const hitPadas = padasByGrantha.get('hit-chaurasi');
           if (!hitPadas || hitPadas.length < 80 || !hitPadas[0]?.chapterId) {
             const currentHitMeta = activeManifest?.granthas?.['hit-chaurasi'];
@@ -671,8 +678,8 @@ export const SacredDatabase = {
         // Step 4: Restore Cloud Bookmarks in Background (non-blocking)
         this.syncCloudBookmarks().catch(() => {});
 
-        // Step 5: Idle Pre-warming of Monumental Epics (0ms switch, zero latency)
-        if (typeof window !== 'undefined') {
+        // Step 5: Idle Pre-warming of Monumental Epics strictly when user is on Path / Granthas view
+        if (typeof window !== 'undefined' && (isPathHost || requestedTab === 'granthas')) {
           const scheduleIdle = 'requestIdleCallback' in window
             ? (cb: () => void) => (window as any).requestIdleCallback(cb, { timeout: 3000 })
             : (cb: () => void) => setTimeout(cb, 1200);

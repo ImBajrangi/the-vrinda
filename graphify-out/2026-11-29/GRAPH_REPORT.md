@@ -1,7 +1,7 @@
 # Graph Report - vrindopnisad  (2026-11-29)
 
 ## Corpus Check
-- 1552 files · ~10,735,763 words
+- 1552 files · ~10,735,847 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
@@ -297,8 +297,8 @@ Cohesion: 0.08
 Nodes (40): ALLOWED_GROQ_MODELS, BIOS_MAP, buildCachedRedirect(), CELEBRATED_PAD_SLUGS, CHAPTER_SNIPPETS, cleanPadAnchorTitle(), ensureCrawlIndex(), EPIC_SECTIONS (+32 more)
 
 ### Community 1 - "cacheService.ts"
-Cohesion: 0.09
-Nodes (36): DhyanaFocusModal(), broadcastSync(), CACHED_PADS_KEY, computeChittaShantiScore(), computeDhyanaFlowStage(), computeProgressPercent(), computeSadhanaSummary(), computeStreakStatus() (+28 more)
+Cohesion: 0.08
+Nodes (41): BreathPhase, DhyanaFocusModal(), DhyanaFocusModalProps, broadcastSync(), CACHED_PADS_KEY, computeChittaShantiScore(), computeDhyanaFlowStage(), computeProgressPercent() (+33 more)
 
 ### Community 2 - "devotionalSummaryService.ts"
 Cohesion: 0.11
@@ -353,8 +353,8 @@ Cohesion: 0.16
 Nodes (13): DevotionalVersePresenter(), DevotionalVersePresenterProps, DevotionalUnit, FloralGarlandUnit, isStanzaTerminal(), MeterBadgeUnit, parseDevotionalContent(), ParsedSacredPadaContent (+5 more)
 
 ### Community 16 - "DynamicNotchNavbar.tsx"
-Cohesion: 0.18
-Nodes (13): COLLECTION_ITEMS, DynamicNotchNavbar(), DynamicNotchNavbarProps, STUDY_HUB_ITEMS, SacredLogo(), SacredLogoProps, PillarType, SadhanaPillarModal() (+5 more)
+Cohesion: 0.36
+Nodes (6): COLLECTION_ITEMS, DynamicNotchNavbar(), STUDY_HUB_ITEMS, SacredLogo(), SacredLogoProps, useSoftPresence()
 
 ### Community 17 - "test-framework.mjs"
 Cohesion: 0.31
@@ -997,8 +997,8 @@ Cohesion: 0.19
 Nodes (20): computeTtsCacheHash(), AudioEngineSnapshot, cancelSpeechOnly(), emit(), EngineListener, getOrCreateAudio(), inFlightTtsRequests, listeners (+12 more)
 
 ### Community 248 - "devotional.ts"
-Cohesion: 0.12
-Nodes (18): BreathPhase, DhyanaFocusModalProps, DevotionalSummaryRequest, AuthorHierarchyInfo, ChapterInfo, ContemplativeMetrics, DhyanaSessionRecord, EpicChapterItem (+10 more)
+Cohesion: 0.10
+Nodes (20): DynamicNotchNavbarProps, PillarType, SadhanaPillarModal(), SadhanaPillarModalProps, SadhanaRingProgressProps, computeMantraCount(), AuthorHierarchyInfo, ChapterInfo (+12 more)
 
 ### Community 249 - "index-semantic-vectorize.mjs"
 Cohesion: 0.27
@@ -1039,6 +1039,6 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `[[path]].ts` be split into smaller, more focused modules?**
   _Cohesion score 0.08170731707317073 - nodes in this community are weakly interconnected._
 - **Should `cacheService.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.08961593172119488 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.080338266384778 - nodes in this community are weakly interconnected._
 - **Should `devotionalSummaryService.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.10510510510510511 - nodes in this community are weakly interconnected._

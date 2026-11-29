@@ -99,32 +99,32 @@ async function runPhase23QualityGates() {
   }
   console.log('  ✓ Set Difference: 0 missing records, 0 extra records, 0 duplicates, 0 301 redirects (Jaccard Index = 1.000).');
 
-  // Verify 771-Preamble Manifest
+  // Verify Chapter Preambles & Invocations Manifest (matches chapter count cleanly)
+  const snippetsPath = path.resolve(projectRoot, 'public/data/epics/chapter-snippets.json');
+  if (!fs.existsSync(snippetsPath)) {
+    throw new Error('Gate 1 Failed: public/data/epics/chapter-snippets.json missing');
+  }
+  const snippets = JSON.parse(fs.readFileSync(snippetsPath, 'utf-8'));
+  const snippetKeys = Object.keys(snippets);
+
   const preamblesManifestPath = path.resolve(projectRoot, 'public/data/epics/preambles-manifest.json');
   if (!fs.existsSync(preamblesManifestPath)) {
     throw new Error('Gate 1 Failed: public/data/epics/preambles-manifest.json does not exist!');
   }
   const preamblesManifest = JSON.parse(fs.readFileSync(preamblesManifestPath, 'utf-8'));
-  if (preamblesManifest.count !== 771) {
-    throw new Error(`Gate 1 Failed: Expected 771 preambles, found ${preamblesManifest.count}`);
+  if (preamblesManifest.count !== snippetKeys.length) {
+    throw new Error(`Gate 1 Failed: Expected ${snippetKeys.length} preambles, found ${preamblesManifest.count}`);
   }
   console.log(`  ✓ Provenance Manifest Verified: ${preamblesManifest.count} chapter preamble invocations with source IDs & Devanagari text.`);
-  console.log(`  ✓ Exact Formula: ${catalogIds.size} searchable padas + ${preamblesManifest.count} preambles = ${catalogIds.size + preamblesManifest.count} total verses.`);
+  console.log(`  ✓ Exact Formula: ${catalogIds.size} searchable padas + ${preamblesManifest.count} preambles = ${catalogIds.size + preamblesManifest.count} total entries.`);
   passed++;
 
   // =========================================================================
-  // GATE 2: 100% Full Response-Level Verification of All 781 Chapters
+  // GATE 2: 100% Full Response-Level Verification of All Epic Chapters
   // =========================================================================
-  console.log('\n📌 Gate 2: 100% Response-Level Verification of All 781 Chapters (No Sampling)');
-  const snippetsPath = path.resolve(projectRoot, 'public/data/epics/chapter-snippets.json');
-  if (!fs.existsSync(snippetsPath)) {
-    throw new Error('Gate 2 Failed: public/data/epics/chapter-snippets.json missing');
-  }
-  const snippets = JSON.parse(fs.readFileSync(snippetsPath, 'utf-8'));
-  const snippetKeys = Object.keys(snippets);
-
-  if (snippetKeys.length !== 781) {
-    throw new Error(`Gate 2 Failed: Expected 781 chapter snippets, got ${snippetKeys.length}`);
+  console.log(`\n📌 Gate 2: 100% Response-Level Verification of All ${snippetKeys.length} Chapters (No Sampling)`);
+  if (snippetKeys.length < 1000) {
+    throw new Error(`Gate 2 Failed: Expected >= 1000 epic chapters across all 5 epics (including all 7 Ramayana Kandas), got ${snippetKeys.length}`);
   }
 
   let verifiedCount = 0;
@@ -142,13 +142,15 @@ async function runPhase23QualityGates() {
     if (chMeta.openingVerse && !res.seo.description.includes(chMeta.openingVerse.slice(0, 15))) {
       throw new Error(`Gate 2 Failed: Chapter ${key} description missing opening verse excerpt`);
     }
-    const chSchema = res.seo.schemas.find((s) => s['@type'] === 'Chapter');
+    const chSchema = res.seo.schemas.find(
+      (s) => s['@type'] === 'Chapter' || (Array.isArray(s['@type']) && s['@type'].includes('Chapter'))
+    );
     if (!chSchema || !chSchema.isPartOf || chSchema.isPartOf['@type'] !== 'Book') {
       throw new Error(`Gate 2 Failed: Chapter ${key} schema missing valid isPartOf Book relationship`);
     }
     verifiedCount++;
   }
-  console.log(`  ✓ Verified all ${verifiedCount}/781 chapters individually with authentic titles, Devanagari opening verses & Chapter schemas.`);
+  console.log(`  ✓ Verified all ${verifiedCount}/${snippetKeys.length} chapters individually with authentic titles, Devanagari opening verses & Chapter schemas.`);
   passed++;
 
   // =========================================================================
@@ -406,7 +408,7 @@ async function runPhase23QualityGates() {
     execSync(`node "${measureScriptPath}"`).toString('utf-8').trim()
   );
 
-  console.log(`  ✓ Complete In-Memory Maps Heap: ${workerMemResult.runtimeHeapMb} MB (43,597 padas + 781 chapters + 131 saints + 29 granthas)`);
+  console.log(`  ✓ Complete In-Memory Maps Heap: ${workerMemResult.runtimeHeapMb} MB (${catalogIds.size} padas + ${snippetKeys.length} chapters + ${saints.length} saints + ${granthas.length} granthas)`);
   console.log(`  ✓ Total Worker Isolate Process Heap: ${workerMemResult.totalHeapMb} MB`);
   console.log(`  ✓ Worker Isolate Headroom: ${workerMemResult.headroomMb} MB remaining (Limit: 128 MB, Headroom: ${((parseFloat(workerMemResult.headroomMb) / 128) * 100).toFixed(1)}%)`);
 

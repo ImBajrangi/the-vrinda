@@ -8074,8 +8074,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_components_common_dynamicnotchnavbar_dynamicnotchnavbarprops",
-      "community": 16,
-      "community_name": "DynamicNotchNavbar.tsx",
+      "community": 248,
+      "community_name": "devotional.ts",
       "norm_label": "dynamicnotchnavbarprops"
     },
     {
@@ -8968,8 +8968,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_focus_dhyanafocusmodal",
-      "community": 248,
-      "community_name": "devotional.ts",
+      "community": 1,
+      "community_name": "cacheService.ts",
       "norm_label": "dhyanafocusmodal.tsx"
     },
     {
@@ -8981,8 +8981,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_components_focus_dhyanafocusmodal_dhyanafocusmodalprops",
-      "community": 248,
-      "community_name": "devotional.ts",
+      "community": 1,
+      "community_name": "cacheService.ts",
       "norm_label": "dhyanafocusmodalprops"
     },
     {
@@ -8994,8 +8994,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_components_focus_dhyanafocusmodal_breathphase",
-      "community": 248,
-      "community_name": "devotional.ts",
+      "community": 1,
+      "community_name": "cacheService.ts",
       "norm_label": "breathphase"
     },
     {
@@ -10604,8 +10604,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_smaran_sadhanapillarmodal",
-      "community": 16,
-      "community_name": "DynamicNotchNavbar.tsx",
+      "community": 248,
+      "community_name": "devotional.ts",
       "norm_label": "sadhanapillarmodal.tsx"
     },
     {
@@ -10617,8 +10617,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_components_smaran_sadhanapillarmodal_pillartype",
-      "community": 16,
-      "community_name": "DynamicNotchNavbar.tsx",
+      "community": 248,
+      "community_name": "devotional.ts",
       "norm_label": "pillartype"
     },
     {
@@ -10630,8 +10630,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_components_smaran_sadhanapillarmodal_sadhanapillarmodalprops",
-      "community": 16,
-      "community_name": "DynamicNotchNavbar.tsx",
+      "community": 248,
+      "community_name": "devotional.ts",
       "norm_label": "sadhanapillarmodalprops"
     },
     {
@@ -10642,8 +10642,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_components_smaran_sadhanapillarmodal_sadhanapillarmodal",
-      "community": 16,
-      "community_name": "DynamicNotchNavbar.tsx",
+      "community": 248,
+      "community_name": "devotional.ts",
       "norm_label": "sadhanapillarmodal()"
     },
     {
@@ -10677,8 +10677,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_components_smaran_sadhanaringprogress_sadhanaringprogressprops",
-      "community": 16,
-      "community_name": "DynamicNotchNavbar.tsx",
+      "community": 248,
+      "community_name": "devotional.ts",
       "norm_label": "sadhanaringprogressprops"
     },
     {
@@ -12410,8 +12410,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_services_cacheservice_computemantracount",
-      "community": 16,
-      "community_name": "DynamicNotchNavbar.tsx",
+      "community": 248,
+      "community_name": "devotional.ts",
       "norm_label": "computemantracount()"
     },
     {
@@ -13653,8 +13653,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_services_devotionalsummaryservice_devotionalsummaryrequest",
-      "community": 248,
-      "community_name": "devotional.ts",
+      "community": 1,
+      "community_name": "cacheService.ts",
       "norm_label": "devotionalsummaryrequest"
     },
     {
@@ -15825,8 +15825,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_types_devotional_sadhanastate",
-      "community": 16,
-      "community_name": "DynamicNotchNavbar.tsx",
+      "community": 248,
+      "community_name": "devotional.ts",
       "norm_label": "sadhanastate"
     },
     {
@@ -15929,8 +15929,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_types_devotional_dhyanasessionrecord",
-      "community": 248,
-      "community_name": "devotional.ts",
+      "community": 1,
+      "community_name": "cacheService.ts",
       "norm_label": "dhyanasessionrecord"
     },
     {
@@ -15955,8 +15955,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_types_devotional_sacredreflectionentry",
-      "community": 248,
-      "community_name": "devotional.ts",
+      "community": 1,
+      "community_name": "cacheService.ts",
       "norm_label": "sacredreflectionentry"
     },
     {
@@ -30168,7 +30168,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "functions/apiHandlers.ts",
-      "source_location": "L493",
+      "source_location": "L502",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_apihandlers_handlehybridsearchapi",
@@ -30217,7 +30217,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "functions/apiHandlers.ts",
-      "source_location": "L528",
+      "source_location": "L537",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_apihandlers_handlehybridsearchapi",
@@ -30229,7 +30229,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "functions/apiHandlers.ts",
-      "source_location": "L513",
+      "source_location": "L522",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_apihandlers_handlehybridsearchapi",
@@ -30241,7 +30241,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "functions/apiHandlers.ts",
-      "source_location": "L537",
+      "source_location": "L546",
       "weight": 1.0,
       "_origin": "ast",
       "source": "functions_apihandlers_handlehybridsearchapi",

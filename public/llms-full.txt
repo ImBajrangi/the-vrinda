@@ -1,6 +1,6 @@
 # Vrindopnisad 2.0 (वृन्दोपनिषद्) - Complete Canonical Knowledge Graph
 
-> Comprehensive canonical index of 44,000+ sacred verses, 24 Ras collections, 131 saints, and 5 epics.
+> Comprehensive canonical index of 47,914 authenticated verses across 24 Braj Ras collections (bhav.vrindopnishad.in, 11,959 padas), 131 saints, and 5 Sanatan Mahagranths (path.vrindopnishad.in, 1,021 chapters, 35,955 verses).
 
 ## Complete Scripture & Collection Manifest
 
@@ -26,14 +26,14 @@
 19. **Ashtayama Seva Padas (अष्टयाम सेवा पद)** — Temple daily liturgical hymns (`https://bhav.vrindopnishad.in/grantha/ashtayama-seva`)
 
 ### Sanatan Mahagranth Parayana (Canonical Domain: https://path.vrindopnishad.in)
-1. **Valmiki Ramayana (श्रीमद् वाल्मीकि रामायण)** — 7 Kandas, 646 Sargas (`https://path.vrindopnishad.in/grantha/valmiki-ramayana`)
+1. **Valmiki Ramayana (श्रीमद् वाल्मीकि रामायण)** — All 7 Kandas, 648 Sargas, 21,520 Shlokas (`https://path.vrindopnishad.in/grantha/valmiki-ramayana`)
    - Balakanda, Ayodhyakanda, Aranyakanda, Kishkindhakanda, Sundarakanda, Yuddhakanda, Uttarakanda
-2. **Shrimad Bhagavatam (श्रीमद्भागवत महापुराण)** — 12 Skandhas, 335 Adhyayas (`https://path.vrindopnishad.in/grantha/shrimad-bhagavatam`)
-   - Skandhas 1 to 12 complete text and transliteration
-3. **Ramcharitmanas (श्री रामचरितमानस)** — 7 Kandas by Goswami Tulsidas (`https://path.vrindopnishad.in/grantha/ramcharitmanas`)
+2. **Shrimad Bhagavatam (श्रीमद्भागवत महापुराण)** — All 12 Skandhas, 334 Adhyayas, 12,262 Shlokas (`https://path.vrindopnishad.in/grantha/shrimad-bhagavatam`)
+   - Skandhas 1 to 12 complete authentic Sanskrit text
+3. **Ramcharitmanas (श्री रामचरितमानस)** — All 7 Kandas, 960 stanzas by Goswami Tulsidas (`https://path.vrindopnishad.in/grantha/ramcharitmanas`)
    - Bal Kand, Ayodhya Kand, Aranya Kand, Kishkindha Kand, Sundar Kand, Lanka Kand, Uttar Kand
-4. **Bhagavad Gita (श्रीमद्भगवद्गीता)** — 18 Chapters, 700 Shlokas (`https://path.vrindopnishad.in/grantha/bhagavad-gita`)
-5. **Durga Saptashati (श्री दुर्गा सप्तशती)** — 13 Adhyayas (`https://path.vrindopnishad.in/grantha/durga-saptashati`)
+4. **Bhagavad Gita (श्रीमद्भगवद्गीता)** — 18 Chapters, 658 Shlokas (`https://path.vrindopnishad.in/grantha/bhagavad-gita`)
+5. **Durga Saptashati (श्री दुर्गा सप्तशती)** — 14 Adhyayas, 555 Verses (`https://path.vrindopnishad.in/grantha/durga-saptashati`)
 
 ## Search Engine & AI Crawler Endpoints
 

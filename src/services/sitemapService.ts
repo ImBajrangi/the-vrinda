@@ -1,6 +1,6 @@
 /**
  * Vrindopnisad 2.0 - Dynamic Sitemap Service
- * Generates Google & Bing compliant XML Sitemaps dynamically from the 4,204+ verse database.
+ * Generates Google & Bing compliant XML Sitemaps dynamically from the canonical verse database.
  * Supports Sitemap Index format, chunked sitemaps, and unified full sitemap.
  */
 

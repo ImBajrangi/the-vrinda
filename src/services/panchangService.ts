@@ -1,5 +1,42 @@
-import { DayItem } from '../components/smaran/DateStrip';
-import { formatDevanagariNumerals } from './cacheService';
+function formatDevDigits(val: string | number): string {
+  return String(val).replace(/\d/g, (d) => '०१२३४५६७८९'[Number(d)]);
+}
+
+export interface DayItem {
+  dayName: string;
+  dateNum: number;
+  isToday?: boolean;
+  tithiLabel?: string;
+  isoDate?: string;
+  panchang?: PanchangInfo;
+}
+
+/**
+ * Resolves a deterministic baseline Date shared between SSR / Edge HTML and
+ * initial client hydration so React 19 never emits a #418 hydration mismatch
+ * while always anchoring to the live server/build timestamp instead of a stale date.
+ */
+export function getInitialSsrNow(): Date {
+  if (typeof document !== 'undefined') {
+    const meta = document.querySelector('meta[name="vrind-ssr-now"]')?.getAttribute('content');
+    if (meta) {
+      const parsed = Date.parse(meta);
+      if (!Number.isNaN(parsed)) {
+        return new Date(parsed);
+      }
+    }
+    return new Date();
+  }
+  const envIso =
+    typeof process !== 'undefined' && process.env ? process.env.VRIND_SSR_NOW : undefined;
+  if (envIso) {
+    const parsed = Date.parse(envIso);
+    if (!Number.isNaN(parsed)) {
+      return new Date(parsed);
+    }
+  }
+  return new Date();
+}
 
 export interface PanchangInfo {
   isoDate: string;
@@ -365,7 +402,7 @@ export function getNextUpcomingFestival(fromDate: Date = new Date()): UpcomingFe
               ? 'Today'
               : delta === 1
                 ? 'Tomorrow'
-                : `${p.istDay} ${MONTHS_SHORT[p.istMonth - 1]} (${formatDevanagariNumerals(delta)} दिन)`,
+                : `${p.istDay} ${MONTHS_SHORT[p.istMonth - 1]} (${formatDevDigits(delta)} दिन)`,
           tithiSummary: `${p.masaDevanagari} ${p.pakshaDevanagari} ${p.tithiNameDevanagari}`,
         };
       }

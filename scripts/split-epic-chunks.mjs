@@ -118,7 +118,7 @@ export function splitEpicChunks() {
       const fileName = `ch-${String(fileCounter).padStart(3, '0')}-${safeId}.json`;
       const filePath = path.resolve(targetEpicDir, fileName);
 
-      fs.writeFileSync(filePath, JSON.stringify(chObj.padas, null, 2), 'utf-8');
+      fs.writeFileSync(filePath, JSON.stringify(chObj.padas), 'utf-8');
 
       // Extract section (Kanda or Skandha) from chapter name if present.
       // Note: Only Ramayana (Kanda, Sarga) and Bhagavatam (Skandha, Adhyaya) have nested multi-chapter sections.
@@ -154,7 +154,7 @@ export function splitEpicChunks() {
 
     fs.writeFileSync(
       path.resolve(targetEpicDir, 'index.json'),
-      JSON.stringify(epicIndexData, null, 2),
+      JSON.stringify(epicIndexData),
       'utf-8'
     );
 

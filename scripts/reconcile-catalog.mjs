@@ -35,7 +35,7 @@ const EPIC_IDS = new Set([
   'durga-saptashati',
 ]);
 
-// 1. Preserve all 31,691 epic items (syncing author if canonicalPadas overrides a misclassified Rasik pad)
+// 1. Rebuild all 5 Epic collections directly from purified public/data/granthas/{epic}.json
 const canonicalAuthorBySlug = new Map();
 const canonicalPath = path.resolve(projectRoot, 'src/data/canonicalPadas.json');
 if (fs.existsSync(canonicalPath)) {
@@ -49,33 +49,6 @@ if (fs.existsSync(canonicalPath)) {
   } catch {}
 }
 
-const epicItems = catalog.items.filter((it) => {
-  const col = cols[it[2]];
-  if (EPIC_IDS.has(col)) return true;
-  const slug = (it[0] || '').toLowerCase();
-  return (
-    slug.startsWith('valmiki-') ||
-    slug.startsWith('ramcharitmanas') ||
-    slug.startsWith('shrimad-') ||
-    slug.startsWith('bhagavad-') ||
-    slug.startsWith('durga-')
-  );
-}).map((it) => {
-  const cpAuthor = canonicalAuthorBySlug.get(it[0]);
-  if (cpAuthor && authors[it[3]] !== cpAuthor) {
-    let authIdx = authorMap.get(cpAuthor);
-    if (authIdx === undefined) {
-      authIdx = authors.length;
-      authors.push(cpAuthor);
-      authorMap.set(cpAuthor, authIdx);
-    }
-    const copy = [...it];
-    copy[3] = authIdx;
-    return copy;
-  }
-  return it;
-});
-
 // Load legacy slug redirects to resolve any legacy Devanagari slugs into clean Roman canonical URLs
 let legacyRedirects = {};
 const legacyPath = path.resolve(projectRoot, 'src/data/legacySlugRedirects.json');
@@ -85,14 +58,47 @@ if (fs.existsSync(legacyPath)) {
   } catch {}
 }
 
-// 2. Load all 24 authentic Ras granthas directly from public/data/granthas
+const epicItems = [];
+const seenSlugs = new Set();
 const granthasDir = path.resolve(projectRoot, 'public/data/granthas');
+
+for (const epicId of EPIC_IDS) {
+  const fPath = path.join(granthasDir, `${epicId}.json`);
+  if (!fs.existsSync(fPath)) continue;
+  let colIdx = colMap.get(epicId);
+  if (colIdx === undefined) {
+    colIdx = cols.length;
+    cols.push(epicId);
+    colMap.set(epicId, colIdx);
+  }
+  const items = JSON.parse(fs.readFileSync(fPath, 'utf-8'));
+  for (const item of items) {
+    let rawSlug = (item.slug || item.id || '').trim();
+    if (legacyRedirects[rawSlug]) {
+      rawSlug = legacyRedirects[rawSlug];
+    }
+    const slug = rawSlug.replace(/[^a-zA-Z0-9\-_]/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '');
+    if (!slug || seenSlugs.has(slug)) continue;
+    seenSlugs.add(slug);
+    const author = (canonicalAuthorBySlug.get(slug) || item.author || 'महर्षि वेदव्यास').trim();
+    let authIdx = authorMap.get(author);
+    if (authIdx === undefined) {
+      authIdx = authors.length;
+      authors.push(author);
+      authorMap.set(author, authIdx);
+    }
+    const row = [slug, item.titleDevanagari || item.title || slug, colIdx, authIdx];
+    if (item.rag) row.push(item.rag);
+    epicItems.push(row);
+  }
+}
+
+// 2. Load all 24 authentic Ras granthas directly from public/data/granthas
 const rasFiles = fs.readdirSync(granthasDir).filter(
   (f) => f.endsWith('.json') && !EPIC_IDS.has(f.replace('.json', ''))
 );
 
 const newRasItems = [];
-const seenSlugs = new Set();
 
 for (const f of rasFiles) {
   const colId = f.replace('.json', '');

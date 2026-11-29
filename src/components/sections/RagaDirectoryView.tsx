@@ -6,6 +6,7 @@ import ragaIndexData from '../../data/ragaIndex.json';
 import { SacredDatabase } from '../../services/sacredDatabase';
 import { extractPurePadaTitle } from '../../utils/padaTitle';
 import { computeAshtayamaPhase, formatDevanagariNumerals } from '../../services/cacheService';
+import { getInitialSsrNow } from '../../services/panchangService';
 import { resetScrollToTop } from '../../utils/scrollTop';
 import { seo } from '../../services/seoService';
 import { IOSSpinner } from '../common/IOSActivityIndicator';
@@ -125,7 +126,7 @@ export const RagaDirectoryView: React.FC<RagaDirectoryViewProps> = ({
 
   // Use deterministic SSR date before syncing live Ashtayama on mount if desired
   const [ashtayama, setAshtayama] = useState(() =>
-    computeAshtayamaPhase(new Date('2026-01-01T19:00:00+05:30'))
+    computeAshtayamaPhase(getInitialSsrNow())
   );
   useEffect(() => {
     setAshtayama(computeAshtayamaPhase(new Date()));
