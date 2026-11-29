@@ -1154,7 +1154,7 @@ export const SacredDatabase = {
         .from('padas')
         .select('id, collection_id, index, title_devanagari, title_english, author, rag, slug, verses')
         .eq('slug', slug)
-        .single();
+        .maybeSingle();
 
       if (!error && data) {
         const mapped: SacredPad = normalizeCanonicalPad({
