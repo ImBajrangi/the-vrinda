@@ -1,6 +1,11 @@
+import { get, set } from 'idb-keyval';
 import type { SacredPad } from '../types/devotional';
-import { extractPurePadaTitle } from './padaTitle';
 import { loadStoredRepeatMode, resolvePadAudioSrc, saveStoredLastAudioPadId } from './chaurasiAudio';
+import {
+  computeTtsCacheHash,
+  extractMainSpeakableVerseLines,
+  extractMainSpeakableVerseText,
+} from './gnaniTtsHelper';
 
 export interface AudioEngineSnapshot {
   mode: 'idle' | 'audio' | 'speech';
@@ -19,9 +24,19 @@ const listeners = new Set<EngineListener>();
 let singletonAudio: HTMLAudioElement | null = null;
 let onTrackEndedCallback: (() => void) | null = null;
 
+// Multi-tier Gnani TTS Cache (L1 Memory ObjectURLs + L2 IndexedDB Blobs + In-flight Dedup)
+const ttsObjectUrlCache = new Map<string, string>();
+const inFlightTtsRequests = new Map<string, Promise<string | null>>();
+
+// 1-sample silent PCM WAV data URI used solely to unlock iOS/Safari HTMLAudioElement inside user gesture
+const SILENT_UNLOCK_WAV =
+  'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+
 let speechLines: string[] = [];
 let speechLineIdx = 0;
 let speechRunToken = 0;
+let asyncAudioRequestToken = 0;
+let isPrimingGesture = false;
 
 let state: AudioEngineSnapshot = {
   mode: 'idle',
@@ -56,6 +71,7 @@ function getOrCreateAudio(): HTMLAudioElement | null {
   audio.preload = 'metadata';
 
   audio.addEventListener('loadedmetadata', () => {
+    if (isPrimingGesture) return;
     setState({
       duration: Number.isFinite(audio.duration) ? audio.duration : 0,
       isBuffering: false,
@@ -63,6 +79,7 @@ function getOrCreateAudio(): HTMLAudioElement | null {
   });
 
   audio.addEventListener('timeupdate', () => {
+    if (isPrimingGesture) return;
     setState({
       currentTime: Number.isFinite(audio.currentTime) ? audio.currentTime : 0,
       duration: Number.isFinite(audio.duration) ? audio.duration : state.duration,
@@ -70,33 +87,38 @@ function getOrCreateAudio(): HTMLAudioElement | null {
   });
 
   audio.addEventListener('waiting', () => {
+    if (isPrimingGesture) return;
     if (state.mode === 'audio' && state.isPlaying) {
       setState({ isBuffering: true });
     }
   });
 
   audio.addEventListener('canplay', () => {
+    if (isPrimingGesture) return;
     setState({ isBuffering: false });
   });
 
   audio.addEventListener('playing', () => {
+    if (isPrimingGesture) return;
     setState({ isPlaying: true, isBuffering: false, error: false });
   });
 
   audio.addEventListener('pause', () => {
-    // Do not clear state if another track/speech took over
-    if (state.mode === 'audio' && !audio.ended) {
+    if (isPrimingGesture) return;
+    if (state.mode === 'audio' && !audio.ended && !state.isBuffering) {
       setState({ isPlaying: false, isBuffering: false });
     }
   });
 
   audio.addEventListener('error', () => {
+    if (isPrimingGesture) return;
     if (state.mode === 'audio') {
       setState({ isPlaying: false, isBuffering: false, error: true });
     }
   });
 
   audio.addEventListener('ended', () => {
+    if (isPrimingGesture) return;
     if (state.mode !== 'audio') return;
     if (loadStoredRepeatMode() === 'one') {
       audio.currentTime = 0;
@@ -114,6 +136,30 @@ function getOrCreateAudio(): HTMLAudioElement | null {
 
   singletonAudio = audio;
   return audio;
+}
+
+function primeAudioElementGesture(audio: HTMLAudioElement): void {
+  if (typeof window === 'undefined') return;
+  try {
+    isPrimingGesture = true;
+    audio.src = SILENT_UNLOCK_WAV;
+    const p = audio.play();
+    if (p && typeof p.then === 'function') {
+      p.then(() => {
+        try {
+          if (audio.src === SILENT_UNLOCK_WAV) audio.pause();
+        } catch {}
+      })
+        .catch(() => {})
+        .finally(() => {
+          isPrimingGesture = false;
+        });
+    } else {
+      isPrimingGesture = false;
+    }
+  } catch {
+    isPrimingGesture = false;
+  }
 }
 
 function cancelSpeechOnly() {
@@ -135,7 +181,7 @@ function speakNextLine(token: number, padId: string) {
       return;
     }
     speechLineIdx = 0;
-    setState({ isPlaying: false, currentTime: 0 });
+    setState({ isPlaying: false, isBuffering: false, currentTime: 0 });
     if (onTrackEndedCallback) onTrackEndedCallback();
     return;
   }
@@ -165,78 +211,8 @@ function speakNextLine(token: number, padId: string) {
   }
 }
 
-function buildSpeechLines(pad: SacredPad): string[] {
-  const lines: string[] = [];
-  const pure = extractPurePadaTitle(pad.titleDevanagari).title;
-  if (pure) lines.push(pure);
-  if (Array.isArray(pad.verses)) {
-    for (const v of pad.verses) {
-      if (Array.isArray(v.linesDevanagari)) {
-        for (const l of v.linesDevanagari) {
-          const clean = String(l || '').replace(/\|\|\s*[०-९\d]+\s*\|\|/g, '').trim();
-          if (clean) lines.push(clean);
-        }
-      }
-    }
-  }
-  return lines;
-}
-
-/**
- * Starts pad playback SYNCHRONOUSLY within the calling click/tap stack frame so strict
- * browser autoplay policies (iOS WebKit, macOS Safari, mobile Chrome) allow audio immediately
- * even before lazy player chunks finish mounting.
- */
-export function playPadNow(pad: SacredPad): void {
-  if (!pad) return;
-  if (pad.id) saveStoredLastAudioPadId(pad.id);
-
-  const src = resolvePadAudioSrc(pad);
-  const audio = getOrCreateAudio();
-
-  if (src && audio) {
-    cancelSpeechOnly();
-    const isSameSrc = state.padId === pad.id && state.src === src && state.mode === 'audio';
-    if (!isSameSrc) {
-      audio.src = src;
-      audio.currentTime = 0;
-    }
-    setState({
-      mode: 'audio',
-      padId: pad.id,
-      src,
-      isPlaying: true,
-      isBuffering: audio.readyState < 2,
-      currentTime: isSameSrc ? audio.currentTime || 0 : 0,
-      duration: isSameSrc && Number.isFinite(audio.duration) ? audio.duration : 0,
-      error: false,
-    });
-
-    const p = audio.play();
-    if (p && typeof p.catch === 'function') {
-      const targetPadId = pad.id;
-      p.catch((err: any) => {
-        if (state.padId !== targetPadId) return;
-        // AbortError occurs harmlessly when user taps Next quickly while loading
-        if (err?.name === 'AbortError') return;
-        setState({
-          isPlaying: false,
-          isBuffering: false,
-          error: err?.name !== 'NotAllowedError',
-        });
-      });
-    }
-    return;
-  }
-
-  // Fallback for non-MP3 Sacred Padas: built-in Devanagari Speech Recitation (hi-IN, $0 zero API cost)
-  if (audio) {
-    try {
-      audio.pause();
-    } catch {}
-  }
-
-  const lines = buildSpeechLines(pad);
+function startBrowserSpeechFallback(pad: SacredPad): void {
+  const lines = extractMainSpeakableVerseLines(pad);
   if (lines.length === 0 || typeof window === 'undefined' || !('speechSynthesis' in window)) {
     setState({
       mode: 'idle',
@@ -271,7 +247,203 @@ export function playPadNow(pad: SacredPad): void {
   speakNextLine(token, pad.id);
 }
 
+async function resolveOrSynthesizeGnaniAudio(pad: SacredPad, cleanVerseText: string): Promise<string | null> {
+  const cacheHash = await computeTtsCacheHash(`gnani:v1:${cleanVerseText}`);
+  const idbKey = `vrind_gnani_tts_v1_${cacheHash}`;
+
+  const memUrl = ttsObjectUrlCache.get(idbKey);
+  if (memUrl) return memUrl;
+
+  const existingFlight = inFlightTtsRequests.get(idbKey);
+  if (existingFlight) return existingFlight;
+
+  const promise = (async (): Promise<string | null> => {
+    try {
+      // L2: Check persistent client IndexedDB before touching Edge/Gnani API
+      try {
+        const cached = await get<{ bytes: Uint8Array | ArrayBuffer; mime?: string } | Blob | ArrayBuffer>(idbKey);
+        if (cached) {
+          const blob =
+            cached instanceof Blob
+              ? cached
+              : cached instanceof ArrayBuffer
+              ? new Blob([cached], { type: 'audio/mpeg' })
+              : cached.bytes
+              ? new Blob([cached.bytes as BlobPart], { type: cached.mime || 'audio/mpeg' })
+              : null;
+          if (blob && blob.size > 64) {
+            const url = URL.createObjectURL(blob);
+            ttsObjectUrlCache.set(idbKey, url);
+            return url;
+          }
+        }
+      } catch {}
+
+      // L3: Fetch via Cloudflare Pages /api/tts (checks Edge Cache + KV before spending Gnani tokens)
+      const res = await fetch('/api/tts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          text: cleanVerseText,
+          padId: pad.id,
+        }),
+      });
+
+      if (!res.ok) return null;
+      const contentType = (res.headers.get('Content-Type') || '').toLowerCase();
+      if (!contentType.includes('audio/') && !contentType.includes('application/octet-stream')) {
+        return null;
+      }
+
+      const buf = await res.arrayBuffer();
+      if (!buf || buf.byteLength < 64) return null;
+
+      const mime = contentType.includes('wav') ? 'audio/wav' : 'audio/mpeg';
+      const bytes = new Uint8Array(buf);
+      const blob = new Blob([bytes], { type: mime });
+      const url = URL.createObjectURL(blob);
+      ttsObjectUrlCache.set(idbKey, url);
+      await set(idbKey, { bytes, mime }).catch(() => {});
+      return url;
+    } catch {
+      return null;
+    } finally {
+      inFlightTtsRequests.delete(idbKey);
+    }
+  })();
+
+  inFlightTtsRequests.set(idbKey, promise);
+  return promise;
+}
+
+function playResolvedUrlOnAudioElement(audio: HTMLAudioElement, padId: string, src: string): void {
+  const isSameSrc = state.padId === padId && state.src === src && state.mode === 'audio';
+  if (!isSameSrc) {
+    audio.src = src;
+    audio.currentTime = 0;
+  }
+  setState({
+    mode: 'audio',
+    padId,
+    src,
+    isPlaying: true,
+    isBuffering: audio.readyState < 2,
+    currentTime: isSameSrc ? audio.currentTime || 0 : 0,
+    duration: isSameSrc && Number.isFinite(audio.duration) ? audio.duration : 0,
+    error: false,
+  });
+
+  const p = audio.play();
+  if (p && typeof p.catch === 'function') {
+    const targetPadId = padId;
+    p.catch((err: any) => {
+      if (state.padId !== targetPadId) return;
+      if (err?.name === 'AbortError') return;
+      setState({
+        isPlaying: false,
+        isBuffering: false,
+        error: err?.name !== 'NotAllowedError',
+      });
+    });
+  }
+}
+
+/**
+ * Starts pad playback SYNCHRONOUSLY within the calling click/tap stack frame so strict
+ * browser autoplay policies (iOS WebKit, macOS Safari, mobile Chrome) allow audio immediately.
+ * Uses free static MP3s for Hit Chaurasi, and cached Gnani Vachana TTS for main Devanagari verses.
+ */
+export function playPadNow(pad: SacredPad): void {
+  if (!pad) return;
+  if (pad.id) saveStoredLastAudioPadId(pad.id);
+
+  asyncAudioRequestToken += 1;
+  const reqToken = asyncAudioRequestToken;
+
+  const staticSrc = resolvePadAudioSrc(pad);
+  const audio = getOrCreateAudio();
+
+  // 1. Free Static CDN Audio (Hit Chaurasi 1..84) -> $0 Gnani token cost
+  if (staticSrc && audio) {
+    cancelSpeechOnly();
+    playResolvedUrlOnAudioElement(audio, pad.id, staticSrc);
+    return;
+  }
+
+  // 2. Existing synthesized Gnani audio already attached for this Pad -> resume synchronously
+  if (audio && state.mode === 'audio' && state.padId === pad.id && state.src && state.src.startsWith('blob:')) {
+    cancelSpeechOnly();
+    playResolvedUrlOnAudioElement(audio, pad.id, state.src);
+    return;
+  }
+
+  // Wait for full verse hydration if this is an unhydrated catalog stub so we never waste tokens on stub titles
+  if (pad.isStub && (!pad.verses || pad.verses.length === 0)) {
+    setState({
+      mode: 'audio',
+      padId: pad.id,
+      src: null,
+      isPlaying: true,
+      isBuffering: true,
+      currentTime: 0,
+      duration: 0,
+      error: false,
+    });
+    return;
+  }
+
+  if (audio) {
+    try {
+      if (!audio.paused) audio.pause();
+    } catch {}
+  }
+
+  const cleanVerseText = extractMainSpeakableVerseText(pad);
+  if (!cleanVerseText) {
+    startBrowserSpeechFallback(pad);
+    return;
+  }
+
+  // Unlock iOS/Safari HTMLAudioElement inside user tap gesture frame
+  if (audio) {
+    primeAudioElementGesture(audio);
+  }
+
+  // Put UI immediately in deterministic loading/playing state with double-click lock
+  cancelSpeechOnly();
+  setState({
+    mode: 'audio',
+    padId: pad.id,
+    src: null,
+    isPlaying: true,
+    isBuffering: true,
+    currentTime: 0,
+    duration: 0,
+    error: false,
+  });
+
+  void (async () => {
+    try {
+      const ttsUrl = await resolveOrSynthesizeGnaniAudio(pad, cleanVerseText);
+      if (reqToken !== asyncAudioRequestToken) return;
+
+      if (ttsUrl && audio) {
+        playResolvedUrlOnAudioElement(audio, pad.id, ttsUrl);
+        return;
+      }
+
+      // Graceful automatic fallback to built-in Devanagari Web Speech if Gnani quota/network is unavailable
+      startBrowserSpeechFallback(pad);
+    } catch {
+      if (reqToken === asyncAudioRequestToken) {
+        startBrowserSpeechFallback(pad);
+      }
+    }
+  })();
+}
+
 export function pauseAudioNow(): void {
+  asyncAudioRequestToken += 1;
   if (singletonAudio && !singletonAudio.paused) {
     try {
       singletonAudio.pause();

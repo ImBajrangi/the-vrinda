@@ -290,21 +290,21 @@ export const CategoriesRow: React.FC<CategoriesRowProps> = ({
                 aria-label={`${tab.label}, ${tab.count} संग्रह`}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`relative z-10 py-2 px-1.5 sm:px-3 rounded-full text-xs font-semibold transition-colors duration-200 cursor-pointer select-none flex items-center justify-center gap-1 sm:gap-1.5 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none ${
+                className={`relative z-10 py-2 px-1 sm:px-3 rounded-full text-[11.5px] sm:text-xs font-semibold transition-colors duration-200 cursor-pointer select-none flex items-center justify-center gap-1 sm:gap-1.5 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none ${
                   isActive ? 'text-[#18181B] font-bold' : 'text-neutral-700 hover:text-neutral-950'
                 }`}
               >
                 <Icon
-                  className={`w-3.5 h-3.5 shrink-0 transition-colors ${
+                  className={`hidden min-[400px]:block w-3.5 h-3.5 shrink-0 transition-colors ${
                     isActive ? 'text-[#B45309]' : tab.iconColor
                   }`}
                 />
-                <span className="truncate">
+                <span className="whitespace-nowrap">
                   <span aria-hidden="true" className="sm:hidden">{tab.mobileLabel}</span>
                   <span className="hidden sm:inline">{tab.label}</span>
                 </span>
                 <span
-                  className={`text-[10px] font-mono font-bold px-1.5 py-0.2 rounded-full leading-none shrink-0 transition-colors ${
+                  className={`text-[10px] font-mono font-bold px-1 sm:px-1.5 py-0.5 rounded-full leading-none shrink-0 transition-colors ${
                     isActive ? 'bg-[#FACC15] text-[#78350F]' : 'bg-neutral-200/90 text-neutral-700'
                   }`}
                 >
@@ -326,6 +326,11 @@ export const CategoriesRow: React.FC<CategoriesRowProps> = ({
               .replace(/वाणी/g, '')
               .replace(/ग्रन्थ/g, '')
               .trim();
+            const compactCoverTitle = bookTitle
+              .replace(/^श्रीमद्भगवद्गीता$/u, 'भगवद्गीता')
+              .replace(/^श्रीमद्\s*/u, '')
+              .replace(/^श्री\s+/u, '')
+              .trim() || bookTitle;
             const unitLabel =
               book.countUnit === 'Shlokas'
                 ? 'श्लोक'
@@ -336,6 +341,10 @@ export const CategoriesRow: React.FC<CategoriesRowProps> = ({
                     : book.countUnit === 'Savaiyas'
                       ? 'सवैये'
                       : 'पद';
+            const compactCoverCount =
+              book.count >= 1000
+                ? `${(book.count / 1000).toFixed(1).replace(/\.0$/, '')}k ${unitLabel}`
+                : `${book.count} ${unitLabel}`;
 
             return (
               <div
@@ -350,7 +359,7 @@ export const CategoriesRow: React.FC<CategoriesRowProps> = ({
                   {/* Authentic 3D Sacred Pothi Book Cover */}
                   <div className="shrink-0 select-none">
                     <div
-                      className="sacred-book-pothi w-[58px] h-[84px] sm:w-[72px] sm:h-[104px] text-white"
+                      className="sacred-book-pothi w-[64px] h-[90px] sm:w-[74px] sm:h-[106px] text-white overflow-hidden"
                       style={{ background: coverConfig.bg }}
                     >
                       {/* Spine Groove Crease */}
@@ -358,7 +367,7 @@ export const CategoriesRow: React.FC<CategoriesRowProps> = ({
 
                       {/* Style 1: Delicate Gold Frame (Sant-Vaani Pure Scripture) */}
                       {coverConfig.style === 'gold-frame' && (
-                        <div className="book-gold-filigree">
+                        <div className="book-gold-filigree px-1.5">
                           <div className="text-[8px] text-amber-200/60 font-bold leading-none tracking-widest flex items-center gap-1 shrink-0">
                             <span className="w-1.5 h-px bg-amber-200/30" />
                             <span>ॐ</span>
@@ -366,20 +375,20 @@ export const CategoriesRow: React.FC<CategoriesRowProps> = ({
                           </div>
 
                           <div className="flex-1 flex items-center justify-center w-full my-0.5 min-h-0">
-                            <span className="font-rozha text-[10.5px] sm:text-[11.5px] font-bold line-clamp-3 text-center leading-[1.15] tracking-wide px-0.5 gold-foil-title">
-                              {bookTitle}
+                            <span className="font-rozha text-[9.5px] sm:text-[11px] font-bold line-clamp-3 text-center leading-[1.2] px-0.5 gold-foil-title break-words">
+                              {compactCoverTitle}
                             </span>
                           </div>
 
-                          <span className="text-[8px] font-mono font-bold text-amber-300/90 tracking-wider whitespace-nowrap leading-none shrink-0">
-                            {book.count.toLocaleString('en-IN')} {unitLabel}
+                          <span className="text-[7px] sm:text-[7.5px] font-mono font-bold text-amber-300/90 whitespace-nowrap leading-none shrink-0 max-w-full truncate">
+                            {compactCoverCount}
                           </span>
                         </div>
                       )}
 
                       {/* Style 2: Gold Frame + Soft Inset Cartouche (Distinguished Compendium) */}
                       {coverConfig.style === 'cartouche' && (
-                        <div className="book-gold-filigree">
+                        <div className="book-gold-filigree px-1.5">
                           <div className="text-[8px] text-amber-200/70 font-bold leading-none tracking-widest flex items-center gap-1 shrink-0">
                             <span className="w-1.5 h-px bg-amber-200/30" />
                             <span>ॐ</span>
@@ -387,20 +396,20 @@ export const CategoriesRow: React.FC<CategoriesRowProps> = ({
                           </div>
 
                           <div className="flex-1 flex items-center justify-center w-full my-0.5 min-h-0">
-                            <span className="font-rozha text-[10.5px] sm:text-[11.5px] font-bold line-clamp-3 text-center leading-[1.15] tracking-wide px-0.5 gold-foil-title">
-                              {bookTitle}
+                            <span className="font-rozha text-[9.5px] sm:text-[11px] font-bold line-clamp-3 text-center leading-[1.2] px-0.5 gold-foil-title break-words">
+                              {compactCoverTitle}
                             </span>
                           </div>
 
-                          <div className="px-1.5 py-0.5 rounded-[3px] bg-black/40 border border-amber-300/30 text-[7.5px] font-mono font-bold text-amber-200 tracking-wider whitespace-nowrap leading-none shrink-0 inline-flex items-center justify-center">
-                            {book.count.toLocaleString('en-IN')} {unitLabel}
+                          <div className="px-1.5 py-0.5 rounded-[3px] bg-black/40 border border-amber-300/30 text-[7px] sm:text-[7.5px] font-mono font-bold text-amber-200 whitespace-nowrap leading-none shrink-0 inline-flex items-center justify-center max-w-full truncate">
+                            {compactCoverCount}
                           </div>
                         </div>
                       )}
 
                       {/* Style 3: Borderless Pure Leather (Intimate Rasik Vani & Lyric Poetry) */}
                       {coverConfig.style === 'pure-leather' && (
-                        <div className="book-pure-leather-inner">
+                        <div className="book-pure-leather-inner px-1.5">
                           <div className="text-[8px] text-amber-300/70 font-bold leading-none tracking-widest flex items-center gap-1 shrink-0">
                             <span className="w-1.5 h-px bg-amber-300/30" />
                             <span>ॐ</span>
@@ -408,13 +417,13 @@ export const CategoriesRow: React.FC<CategoriesRowProps> = ({
                           </div>
 
                           <div className="flex-1 flex items-center justify-center w-full my-0.5 min-h-0">
-                            <span className="font-rozha text-[11px] sm:text-[12px] font-bold line-clamp-3 text-center leading-[1.15] tracking-wide px-0.5 gold-foil-title">
-                              {bookTitle}
+                            <span className="font-rozha text-[10px] sm:text-[11.5px] font-bold line-clamp-3 text-center leading-[1.2] px-0.5 gold-foil-title break-words">
+                              {compactCoverTitle}
                             </span>
                           </div>
 
-                          <div className="px-2 py-0.5 rounded-full bg-black/35 border border-amber-400/30 text-[7.5px] font-mono font-bold text-amber-200 tracking-wider whitespace-nowrap leading-none shrink-0 inline-flex items-center justify-center">
-                            {book.count.toLocaleString('en-IN')} {unitLabel}
+                          <div className="px-1.5 py-0.5 rounded-full bg-black/35 border border-amber-400/30 text-[7px] sm:text-[7.5px] font-mono font-bold text-amber-200 whitespace-nowrap leading-none shrink-0 inline-flex items-center justify-center max-w-full truncate">
+                            {compactCoverCount}
                           </div>
                         </div>
                       )}

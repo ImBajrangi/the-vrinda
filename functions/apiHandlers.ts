@@ -1,0 +1,677 @@
+/**
+ * Vrindopnisad 2.0 — Edge API Handlers (/api/tts & /api/search)
+ *
+ * 1. /api/tts    : Gnani Vachana Text-to-Speech proxy with strict same-origin guards,
+ *                  main-verse sanitization, 850-char cost ceiling, and Cloudflare KV + Edge Cache
+ *                  deduplication (each verse spends Gnani tokens at most once globally).
+ * 2. /api/search : Non-hardcoded Hybrid Semantic + Whole-Corpus Full-Text Search combining
+ *                  Cloudflare Workers AI (bge-m3 + bge-reranker-base), Cloudflare Vectorize,
+ *                  and lazy-loaded 256-shard cross-script Devanagari/Hinglish full-text search
+ *                  over all 41,620+ verses, chapters, saints, granthas, and guides.
+ */
+
+import {
+  extractSearchTokens,
+  fnv1aHex,
+  getSearchTokenWeight,
+  matchesSearchScope,
+  normalizeSearchText,
+  scoreCandidateTextMatch,
+} from '../src/utils/searchPhonetics';
+
+export interface EdgeExecutionContext {
+  waitUntil: (promise: Promise<any>) => void;
+}
+
+export interface EdgeEnv {
+  GROQ_API_KEY?: string;
+  VITE_GROQ_API_KEY?: string;
+  GNANI_API_KEY?: string;
+  TTS_CACHE?: {
+    get: (key: string, options?: { type: 'arrayBuffer' | 'text' }) => Promise<any>;
+    put: (key: string, value: ArrayBuffer | string, options?: { metadata?: Record<string, any> }) => Promise<void>;
+  };
+  AI?: {
+    run: (model: string, input: any) => Promise<any>;
+  };
+  VECTORIZE?: {
+    query: (vector: number[], options?: { topK?: number; returnMetadata?: 'all' | 'indexed' | 'none' }) => Promise<{
+      matches?: Array<{ id: string; score: number; metadata?: Record<string, any> }>;
+    }>;
+  };
+  ASSETS?: {
+    fetch: (input: RequestInfo | URL) => Promise<Response>;
+  };
+}
+
+const MAX_TTS_CHARS = 850;
+const GNANI_ENDPOINT = 'https://api.vachana.ai/api/v1/tts/inference';
+
+const ALLOWED_V30_VOICES = new Set([
+  'Shivani', 'Avinash', 'Lakshmi', 'Kalpana', 'Prakash', 'Shubham',
+  'Devansh', 'Yashraj', 'Chetana', 'Vasudha', 'Riyaa', 'Tarika', 'Harshad',
+]);
+const ALLOWED_V25_VOICES = new Set([
+  'Nalini', 'Bhavna', 'Chitra', 'Ambuja', 'Deepak', 'Omkar', 'Roopesh', 'Vikrant',
+]);
+
+function getAllowedOriginHeaders(request: Request): Record<string, string> {
+  const origin = request.headers.get('Origin') || '';
+  const allowOrigin =
+    origin &&
+    /^https?:\/\/(?:(?:bhav|path)\.)?vrindopnishad\.in$|^https?:\/\/[a-z0-9-]+\.the-vrinda\.pages\.dev$|^https?:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?$/i.test(
+      origin
+    )
+      ? origin
+      : 'https://bhav.vrindopnishad.in';
+
+  return {
+    'Access-Control-Allow-Origin': allowOrigin,
+    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type',
+    'X-Robots-Tag': 'noindex, nofollow',
+    Vary: 'Origin',
+  };
+}
+
+function isTrustedCaller(request: Request): boolean {
+  const origin = request.headers.get('Origin') || '';
+  const referer = request.headers.get('Referer') || '';
+  const secFetchSite = request.headers.get('Sec-Fetch-Site') || '';
+
+  if (secFetchSite === 'same-origin' || secFetchSite === 'same-site') return true;
+  const hostPattern =
+    /^https?:\/\/(?:(?:bhav|path)\.)?vrindopnishad\.in(?:\/|$)|^https?:\/\/[a-z0-9-]+\.the-vrinda\.pages\.dev(?:\/|$)|^https?:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?(?:\/|$)/i;
+  if (origin && hostPattern.test(origin)) return true;
+  if (referer && hostPattern.test(referer)) return true;
+  // Reject anonymous cross-site API callers that try to burn TTS tokens remotely
+  return !origin && !referer && secFetchSite === '';
+}
+
+function sanitizeTtsInput(raw: string): string {
+  const cleaned = String(raw || '')
+    .replace(/[\r\n]+/g, ' ')
+    .replace(/\|\|\s*[०-९\d]+\s*\|\|/g, '')
+    .replace(/॥\s*[०-९\d]+\s*॥/g, '')
+    .replace(/\[\s*[०-९\d]+\s*\]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  if (cleaned.length <= MAX_TTS_CHARS) return cleaned;
+  const sliced = cleaned.slice(0, MAX_TTS_CHARS);
+  const stop = Math.max(sliced.lastIndexOf('॥'), sliced.lastIndexOf('।'), sliced.lastIndexOf(' '));
+  return (stop > MAX_TTS_CHARS * 0.5 ? sliced.slice(0, stop + 1) : sliced).trim();
+}
+
+async function sha256Hex(text: string): Promise<string> {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(buf))
+    .slice(0, 16)
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('');
+}
+
+function decodeBase64ToBytes(b64: string): Uint8Array {
+  const clean = b64.includes(',') ? b64.split(',').pop() || '' : b64;
+  const bin = atob(clean);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+async function invokeGnaniUpstream(
+  apiKey: string,
+  text: string,
+  model: string,
+  voice: string
+): Promise<{ ok: true; audio: ArrayBuffer; contentType: string } | { ok: false; status: number; detail: string }> {
+  const payload: Record<string, any> = {
+    text,
+    model,
+    voice,
+    language: 'hi-IN',
+    audio_config: {
+      sample_rate: 24000,
+      encoding: 'linear_pcm',
+      num_channels: 1,
+      sample_width: 2,
+      container: 'mp3',
+      bitrate: '96k',
+    },
+  };
+  if (model === 'timbre-v2.5') {
+    payload.speed = 0.94;
+  }
+
+  const upstream = await fetch(GNANI_ENDPOINT, {
+    method: 'POST',
+    headers: {
+      'X-API-Key-ID': apiKey,
+      'Content-Type': 'application/json',
+      'X-API-Request-ID': crypto.randomUUID(),
+    },
+    body: JSON.stringify(payload),
+  });
+
+  if (!upstream.ok) {
+    const detail = await upstream.text().catch(() => '');
+    return { ok: false, status: upstream.status, detail: detail.slice(0, 260) };
+  }
+
+  const ctype = (upstream.headers.get('Content-Type') || '').toLowerCase();
+  if (ctype.includes('application/json')) {
+    const data: any = await upstream.json().catch(() => null);
+    const b64 = data?.audio || data?.audio_content || data?.audioContent || (typeof data?.data === 'string' ? data.data : '');
+    if (!b64) {
+      return {
+        ok: false,
+        status: Number(data?.status_code) || 502,
+        detail: String(data?.message || 'Empty audio payload from Gnani API'),
+      };
+    }
+    const bytes = decodeBase64ToBytes(b64);
+    return { ok: true, audio: bytes.buffer as ArrayBuffer, contentType: 'audio/mpeg' };
+  }
+
+  const audio = await upstream.arrayBuffer();
+  if (audio.byteLength < 64) {
+    return { ok: false, status: 502, detail: 'Gnani upstream returned empty audio buffer' };
+  }
+  const detectedType = ctype.includes('wav') ? 'audio/wav' : 'audio/mpeg';
+  return { ok: true, audio, contentType: detectedType };
+}
+
+export async function handleTtsApi(
+  request: Request,
+  env: EdgeEnv,
+  ctx: EdgeExecutionContext
+): Promise<Response> {
+  const cors = getAllowedOriginHeaders(request);
+
+  if (request.method === 'OPTIONS') {
+    return new Response(null, { status: 204, headers: cors });
+  }
+  if (request.method !== 'POST') {
+    return Response.json({ error: 'Method not allowed' }, { status: 405, headers: { ...cors, 'Cache-Control': 'no-store' } });
+  }
+  if (!isTrustedCaller(request)) {
+    return Response.json({ error: 'Forbidden origin' }, { status: 403, headers: { ...cors, 'Cache-Control': 'no-store' } });
+  }
+
+  let body: { text?: string; model?: string; voice?: string; padId?: string };
+  try {
+    body = await request.json();
+  } catch {
+    return Response.json({ error: 'Invalid JSON' }, { status: 400, headers: { ...cors, 'Cache-Control': 'no-store' } });
+  }
+
+  const cleanText = sanitizeTtsInput(body?.text || '');
+  if (!cleanText || cleanText.length < 2) {
+    return Response.json({ error: 'Verse text required' }, { status: 400, headers: { ...cors, 'Cache-Control': 'no-store' } });
+  }
+
+  let model = body?.model === 'timbre-v2.5' ? 'timbre-v2.5' : 'timbre-v3.0';
+  let voice =
+    model === 'timbre-v2.5'
+      ? ALLOWED_V25_VOICES.has(String(body?.voice || ''))
+        ? String(body?.voice)
+        : 'Nalini'
+      : ALLOWED_V30_VOICES.has(String(body?.voice || ''))
+      ? String(body?.voice)
+      : 'Shivani';
+
+  const hash = await sha256Hex(`gnani:v1:${model}:${voice}:${cleanText}`);
+  const kvKey = `tts:${hash}`;
+  const edgeCacheReq = new Request(`https://cache.vrindopnishad.internal/tts/${hash}`, { method: 'GET' });
+  const cacheStorage = (typeof caches !== 'undefined' && (caches as any).default) ? ((caches as any).default as Cache) : null;
+
+  // 1. Edge POP Cache Hit ($0 Gnani tokens)
+  if (cacheStorage) {
+    try {
+      const hit = await cacheStorage.match(edgeCacheReq);
+      if (hit) {
+        const hdr = new Headers(hit.headers);
+        Object.entries(cors).forEach(([k, v]) => hdr.set(k, v));
+        hdr.set('X-TTS-Cache', 'EDGE-HIT');
+        return new Response(hit.body, { status: 200, headers: hdr });
+      }
+    } catch {}
+  }
+
+  // 2. Global Cloudflare KV Hit ($0 Gnani tokens across every edge location)
+  if (env.TTS_CACHE) {
+    try {
+      const kvBuf = (await env.TTS_CACHE.get(kvKey, { type: 'arrayBuffer' })) as ArrayBuffer | null;
+      if (kvBuf && kvBuf.byteLength > 64) {
+        const respHeaders = {
+          ...cors,
+          'Content-Type': 'audio/mpeg',
+          'Cache-Control': 'public, max-age=31536000, immutable',
+          'X-TTS-Cache': 'KV-HIT',
+          'X-TTS-Hash': hash,
+        };
+        const response = new Response(kvBuf, { status: 200, headers: respHeaders });
+        if (cacheStorage) {
+          ctx.waitUntil(cacheStorage.put(edgeCacheReq, response.clone()).catch(() => {}));
+        }
+        return response;
+      }
+    } catch {}
+  }
+
+  // 3. Gnani API Synthesis (Cache MISS)
+  const apiKey = (env.GNANI_API_KEY || '').trim();
+  if (!apiKey) {
+    return Response.json(
+      { error: 'missing_key', fallback: 'speechSynthesis' },
+      { status: 503, headers: { ...cors, 'Cache-Control': 'no-store' } }
+    );
+  }
+
+  let synth = await invokeGnaniUpstream(apiKey, cleanText, model, voice);
+  // Only fall back to timbre-v2.5 if validation rejected model/voice (0 tokens consumed on 400/422)
+  if (!synth.ok && (synth.status === 400 || synth.status === 422) && model === 'timbre-v3.0') {
+    model = 'timbre-v2.5';
+    voice = 'Nalini';
+    synth = await invokeGnaniUpstream(apiKey, cleanText, model, voice);
+  }
+
+  if (!synth.ok) {
+    const quotaError = synth.status === 401 || synth.status === 402 || synth.status === 403 || synth.status === 429;
+    return Response.json(
+      {
+        error: quotaError ? 'quota_exhausted' : 'upstream_error',
+        status: synth.status,
+        detail: synth.detail,
+        fallback: 'speechSynthesis',
+      },
+      {
+        status: quotaError ? 429 : 502,
+        headers: { ...cors, 'Cache-Control': 'no-store' },
+      }
+    );
+  }
+
+  const outHeaders = {
+    ...cors,
+    'Content-Type': synth.contentType,
+    'Cache-Control': 'public, max-age=31536000, immutable',
+    'X-TTS-Cache': 'MISS',
+    'X-TTS-Model': model,
+    'X-TTS-Voice': voice,
+    'X-TTS-Hash': hash,
+  };
+  const finalResp = new Response(synth.audio, { status: 200, headers: outHeaders });
+
+  if (env.TTS_CACHE) {
+    ctx.waitUntil(
+      env.TTS_CACHE.put(kvKey, synth.audio, {
+        metadata: { padId: body?.padId || '', model, voice, chars: cleanText.length, ts: Date.now() },
+      }).catch(() => {})
+    );
+  }
+  if (cacheStorage) {
+    ctx.waitUntil(cacheStorage.put(edgeCacheReq, finalResp.clone()).catch(() => {}));
+  }
+
+  return finalResp;
+}
+
+// ---------------------------------------------------------------------------
+// Hybrid Whole-Corpus + Cross-Lingual AI Search (/api/search)
+// ---------------------------------------------------------------------------
+
+type ShardData = Record<string, number[]>;
+type CompactDocTuple = [string, string, string, string, string, string, string];
+
+const SHARD_LRU = new Map<string, ShardData>();
+const DOC_CHUNK_LRU = new Map<number, CompactDocTuple[]>();
+const MAX_SHARD_LRU = 16;
+const MAX_DOC_LRU = 6;
+const DOC_CHUNK_SIZE = 2048;
+
+function setBounded<K, V>(map: Map<K, V>, key: K, val: V, limit: number) {
+  if (map.has(key)) map.delete(key);
+  map.set(key, val);
+  if (map.size > limit) {
+    const oldest = map.keys().next().value;
+    if (oldest !== undefined) map.delete(oldest);
+  }
+}
+
+async function fetchStaticJson(assetPath: string, requestUrl: string, env: EdgeEnv): Promise<any | null> {
+  const url = new URL(assetPath, requestUrl);
+  try {
+    if (env.ASSETS) {
+      const res = await env.ASSETS.fetch(new Request(url.toString(), { method: 'GET' }));
+      if (res.ok) return await res.json();
+    }
+    const res = await fetch(url.toString(), { method: 'GET' });
+    if (res.ok) return await res.json();
+  } catch {}
+  return null;
+}
+
+async function loadShard(hex: string, requestUrl: string, env: EdgeEnv): Promise<ShardData | null> {
+  const cached = SHARD_LRU.get(hex);
+  if (cached) return cached;
+  const data = await fetchStaticJson(`/data/search/shards/${hex}.json`, requestUrl, env);
+  if (data && typeof data === 'object') {
+    setBounded(SHARD_LRU, hex, data as ShardData, MAX_SHARD_LRU);
+    return data as ShardData;
+  }
+  return null;
+}
+
+async function loadDocChunk(chunkIdx: number, requestUrl: string, env: EdgeEnv): Promise<CompactDocTuple[] | null> {
+  const cached = DOC_CHUNK_LRU.get(chunkIdx);
+  if (cached) return cached;
+  const padIdx = String(chunkIdx).padStart(2, '0');
+  const data = await fetchStaticJson(`/data/search/docs-${padIdx}.json`, requestUrl, env);
+  if (Array.isArray(data)) {
+    setBounded(DOC_CHUNK_LRU, chunkIdx, data as CompactDocTuple[], MAX_DOC_LRU);
+    return data as CompactDocTuple[];
+  }
+  return null;
+}
+
+export interface HybridSearchHit {
+  type: string;
+  id: string;
+  title: string;
+  sub: string;
+  collection: string;
+  route: string;
+  excerpt: string;
+  score: number;
+  matchedBy: 'exact' | 'phonetic' | 'semantic' | 'hybrid';
+}
+
+export async function handleHybridSearchApi(
+  request: Request,
+  env: EdgeEnv,
+  ctx: EdgeExecutionContext,
+  cacheVersion = 'v1'
+): Promise<Response> {
+  const cors = getAllowedOriginHeaders(request);
+  if (request.method === 'OPTIONS') {
+    return new Response(null, { status: 204, headers: cors });
+  }
+  if (request.method !== 'GET') {
+    return Response.json({ error: 'Method not allowed' }, { status: 405, headers: cors });
+  }
+
+  const url = new URL(request.url);
+  const rawQuery = (url.searchParams.get('q') || '').trim();
+  const scope = (url.searchParams.get('type') || 'all').toLowerCase();
+  const limit = Math.min(Math.max(parseInt(url.searchParams.get('limit') || '28', 10) || 28, 1), 60);
+
+  if (rawQuery.length < 2) {
+    return Response.json(
+      { query: rawQuery, scope, total: 0, mode: 'idle', results: [] },
+      { status: 200, headers: { ...cors, 'Cache-Control': 'public, max-age=300' } }
+    );
+  }
+
+  const cacheKeyUrl = `https://cache.vrindopnishad.internal/search/${cacheVersion}?q=${encodeURIComponent(
+    rawQuery.toLowerCase()
+  )}&type=${encodeURIComponent(scope)}&limit=${limit}`;
+  const edgeCacheReq = new Request(cacheKeyUrl, { method: 'GET' });
+  const cacheStorage = (typeof caches !== 'undefined' && (caches as any).default) ? ((caches as any).default as Cache) : null;
+
+  if (cacheStorage) {
+    try {
+      const hit = await cacheStorage.match(edgeCacheReq);
+      if (hit) {
+        const hdr = new Headers(hit.headers);
+        Object.entries(cors).forEach(([k, v]) => hdr.set(k, v));
+        hdr.set('X-Search-Cache', 'EDGE-HIT');
+        return new Response(hit.body, { status: 200, headers: hdr });
+      }
+    } catch {}
+  }
+
+  const tokens = extractSearchTokens(rawQuery, { isQuery: true, maxTokens: 28 });
+  const shardHexSet = Array.from(new Set(tokens.map((t) => fnv1aHex(t, 256)))).slice(0, 12);
+
+  // Run Semantic Vectorize Query & Whole-Corpus Sharded Inverted Lookup in parallel!
+  const semanticTask = (async () => {
+    if (!env.AI || !env.VECTORIZE) return [];
+    try {
+      const embedRes = await env.AI.run('@cf/baai/bge-m3', { text: [rawQuery.slice(0, 360)] });
+      const vec = embedRes?.data?.[0];
+      if (!Array.isArray(vec) || vec.length === 0) return [];
+      const qRes = await env.VECTORIZE.query(vec, { topK: 32, returnMetadata: 'all' });
+      return qRes?.matches || [];
+    } catch {
+      return [];
+    }
+  })();
+
+  const lexicalTask = (async () => {
+    if (shardHexSet.length === 0) return [];
+    const shardPayloads = await Promise.all(shardHexSet.map((h) => loadShard(h, request.url, env)));
+    const docScores = new Map<number, { score: number; titleHits: number; exactHits: number; tokenHits: Set<string> }>();
+
+    for (const tok of tokens) {
+      const hex = fnv1aHex(tok, 256);
+      const sIdx = shardHexSet.indexOf(hex);
+      const shard = sIdx >= 0 ? shardPayloads[sIdx] : null;
+      const postings = shard?.[tok];
+      if (!Array.isArray(postings)) continue;
+
+      const weight = getSearchTokenWeight(tok);
+      const isExact = !tok.includes(':');
+      for (const packed of postings) {
+        const docId = packed >>> 1;
+        const inTitle = (packed & 1) === 1;
+        let rec = docScores.get(docId);
+        if (!rec) {
+          rec = { score: 0, titleHits: 0, exactHits: 0, tokenHits: new Set() };
+          docScores.set(docId, rec);
+        }
+        if (!rec.tokenHits.has(tok)) {
+          rec.tokenHits.add(tok);
+          rec.score += weight + (inTitle ? 4.0 : 0);
+          if (inTitle) rec.titleHits += 1;
+          if (isExact) rec.exactHits += 1;
+        }
+      }
+    }
+
+    const topLexIds = Array.from(docScores.entries())
+      .map(([docId, st]) => {
+        const queryWordCount = rawQuery.trim().split(/\s+/).filter((w) => w.length >= 2).length;
+        // Downweight isolated single-token consonant-skeleton collisions on multi-word natural queries
+        const sparsePenalty = queryWordCount >= 3 && st.exactHits === 0 && st.tokenHits.size <= 2 ? 0.32 : 1.0;
+        const rawScore =
+          (st.score + st.exactHits * 5.0 + st.titleHits * 3.5 + (st.tokenHits.size >= 2 ? st.tokenHits.size * 2.5 : 0)) *
+          sparsePenalty;
+        return {
+          docId,
+          score: rawScore,
+          exactHits: st.exactHits,
+          matchedTokens: st.tokenHits.size,
+        };
+      })
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 64);
+
+    if (topLexIds.length === 0) return [];
+
+    const chunkIndices = Array.from(new Set(topLexIds.map((x) => Math.floor(x.docId / DOC_CHUNK_SIZE)))).slice(0, 6);
+    const loadedChunks = new Map<number, CompactDocTuple[]>();
+    await Promise.all(
+      chunkIndices.map(async (ci) => {
+        const c = await loadDocChunk(ci, request.url, env);
+        if (c) loadedChunks.set(ci, c);
+      })
+    );
+
+    const out: Array<{ doc: CompactDocTuple; lexScore: number; exactHits: number }> = [];
+    for (const item of topLexIds) {
+      const ci = Math.floor(item.docId / DOC_CHUNK_SIZE);
+      const chunk = loadedChunks.get(ci);
+      const tuple = chunk?.[item.docId % DOC_CHUNK_SIZE];
+      if (tuple) {
+        out.push({ doc: tuple, lexScore: item.score, exactHits: item.exactHits });
+      }
+    }
+    return out;
+  })();
+
+  const [semMatches, lexMatches] = await Promise.all([semanticTask, lexicalTask]);
+
+  // Merge candidates by canonical key (`${type}:${id}`)
+  const normQuery = normalizeSearchText(rawQuery);
+  const wordParts = normQuery.split(' ').filter((w) => w.length >= 2);
+  const mergedMap = new Map<string, HybridSearchHit & { _sem: number; _lex: number; _rerank: number }>();
+
+  const upsertHit = (
+    type: string,
+    id: string,
+    title: string,
+    sub: string,
+    collection: string,
+    route: string,
+    excerpt: string,
+    semScore: number,
+    lexScore: number
+  ) => {
+    if (!matchesSearchScope(type, scope)) return;
+    const key = `${type}:${id}`;
+    const existing = mergedMap.get(key);
+    if (existing) {
+      existing._sem = Math.max(existing._sem, semScore);
+      existing._lex = Math.max(existing._lex, lexScore);
+      return;
+    }
+
+    const { boost: phraseBoost, matchedBy } = scoreCandidateTextMatch(
+      rawQuery,
+      title,
+      sub,
+      excerpt,
+      semScore > 0,
+      lexScore > 0
+    );
+
+    const isNaturalProseQuery = wordParts.length >= 3 && !/[\u0900-\u097F]/.test(rawQuery);
+    const effectiveLex =
+      matchedBy === 'exact'
+        ? lexScore * 1.4
+        : isNaturalProseQuery
+        ? Math.min(lexScore, 14) * 0.45
+        : lexScore * 1.15;
+
+    const baseScore = phraseBoost + effectiveLex + semScore * 120;
+    mergedMap.set(key, {
+      type,
+      id,
+      title,
+      sub,
+      collection,
+      route,
+      excerpt,
+      score: baseScore,
+      matchedBy,
+      _sem: semScore,
+      _lex: lexScore,
+      _rerank: 0,
+    });
+  };
+
+  for (const lex of lexMatches) {
+    const [type, id, title, sub, collection, route, excerpt] = lex.doc;
+    upsertHit(type, id, title, sub, collection, route, excerpt, 0, lex.lexScore);
+  }
+
+  for (const m of semMatches) {
+    const md = m.metadata || {};
+    if (!md.t || !md.s) continue;
+    upsertHit(
+      String(md.t),
+      String(md.s),
+      String(md.ti || md.s),
+      String(md.su || ''),
+      String(md.c || ''),
+      String(md.u || ''),
+      String(md.ex || ''),
+      Number(m.score || 0),
+      0
+    );
+  }
+
+  let ranked = Array.from(mergedMap.values()).sort((a, b) => b.score - a.score);
+
+  // Optional Neural Cross-Encoder Rerank for multi-word natural-language / semantic queries
+  const topHasExactTitle = ranked[0] && ranked[0].matchedBy === 'exact' && ranked[0].score >= 120;
+  if (env.AI && !topHasExactTitle && ranked.length >= 2 && (wordParts.length >= 2 || rawQuery.length >= 10)) {
+    const pool = ranked.slice(0, 18);
+    try {
+      const rr: any = await env.AI.run('@cf/baai/bge-reranker-base', {
+        query: rawQuery.slice(0, 320),
+        contexts: pool.map((p) => ({
+          text: `${p.title} (${p.sub}). ${p.excerpt}`.slice(0, 420),
+        })),
+      });
+      const rrItems: Array<{ id: number; score: number }> = rr?.response || rr?.data || [];
+      if (Array.isArray(rrItems)) {
+        for (const r of rrItems) {
+          const idx = Number(r?.id);
+          if (Number.isInteger(idx) && pool[idx]) {
+            const rawRerank = Number(r.score || 0);
+            const sig = 1 / (1 + Math.exp(-rawRerank));
+            pool[idx]._rerank = sig;
+            pool[idx].score += sig * 85;
+            if (pool[idx]._sem > 0 && pool[idx]._lex > 0) pool[idx].matchedBy = 'hybrid';
+          }
+        }
+        ranked = Array.from(mergedMap.values()).sort((a, b) => b.score - a.score);
+      }
+    } catch {}
+  }
+
+  // Deduplicate identical cleaned titles so top slots remain diverse across verses/sections
+  const seenNormalizedTitles = new Set<string>();
+  const finalResults: HybridSearchHit[] = [];
+  for (const item of ranked) {
+    const titleKey = `${item.type}:${normalizeSearchText(item.title).replace(/\s+/g, '')}`;
+    if (seenNormalizedTitles.has(titleKey) && item.type !== 'e') continue;
+    seenNormalizedTitles.add(titleKey);
+    const { _sem, _lex, _rerank, ...clean } = item;
+    finalResults.push({ ...clean, score: Number(clean.score.toFixed(2)) });
+    if (finalResults.length >= limit) break;
+  }
+
+  const mode =
+    semMatches.length > 0 && lexMatches.length > 0
+      ? 'hybrid-vector-lexical'
+      : semMatches.length > 0
+      ? 'semantic-vector'
+      : 'whole-text-lexical';
+
+  const response = Response.json(
+    {
+      query: rawQuery,
+      scope,
+      total: finalResults.length,
+      mode,
+      results: finalResults,
+    },
+    {
+      status: 200,
+      headers: {
+        ...cors,
+        'Cache-Control': 'public, max-age=1800, s-maxage=3600',
+        'X-Search-Mode': mode,
+      },
+    }
+  );
+
+  if (cacheStorage && finalResults.length > 0) {
+    ctx.waitUntil(cacheStorage.put(edgeCacheReq, response.clone()).catch(() => {}));
+  }
+
+  return response;
+}

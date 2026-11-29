@@ -99,7 +99,7 @@ export const FestivalGuideView: React.FC<FestivalGuideViewProps> = ({
           <div className="md:col-span-5 rounded-[14px] overflow-hidden aspect-[4/3] bg-[#EFE7D8]">
             <img
               src={activeFestival.plateImage}
-              alt={activeFestival.hindiName}
+              alt={`${activeFestival.hindiName} — ब्रज वृन्दावन महोत्सव दिव्य दर्शन`}
               className="w-full h-full object-cover object-center"
             />
           </div>
@@ -263,7 +263,7 @@ export const FestivalGuideView: React.FC<FestivalGuideViewProps> = ({
               <div className="rounded-[10px] overflow-hidden aspect-[16/10] bg-[#EFE7D8]">
                 <img
                   src={f.plateImage}
-                  alt={f.hindiName}
+                  alt={`${f.hindiName} — ब्रज उत्सव दर्शन`}
                   loading={idx < 3 ? 'eager' : 'lazy'}
                   className="w-full h-full object-cover object-center"
                 />

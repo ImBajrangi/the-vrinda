@@ -52,7 +52,7 @@ export const EntityOverviewBanner: React.FC<EntityOverviewBannerProps> = ({
         <div className="flex flex-col sm:flex-row sm:items-center gap-4">
           <img
             src={portrait}
-            alt={saintLabel}
+            alt={`${saintLabel} — श्री वृन्दावन रसिक संत एवं वाणी संग्रह चित्र`}
             className="w-16 h-16 rounded-[14px] object-cover object-top bg-[#EFE7D8] shrink-0"
           />
           <div className="flex-1 min-w-0 space-y-1">

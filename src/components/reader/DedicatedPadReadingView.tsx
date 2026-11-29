@@ -33,6 +33,7 @@ import { getSaintPortrait } from '../../services/devotionalVisuals';
 import { formatDevanagariNumerals } from '../../services/cacheService';
 import { IOSSpinner } from '../common/IOSActivityIndicator';
 import { resetScrollToTop } from '../../utils/scrollTop';
+import { getAudioEngineSnapshot, subscribeAudioEngine } from '../../utils/sacredAudioEngine';
 import { seo } from '../../services/seoService';
 import ragaIndexData from '../../data/ragaIndex.json';
 
@@ -92,12 +93,17 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
   const [aiReflection, setAiReflection] = useState<string | null>(null);
   const [isLoadingReflection, setIsLoadingReflection] = useState(false);
+  const [audioSnap, setAudioSnap] = useState(() => getAudioEngineSnapshot());
   const zenContainerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
+    const unsubAudio = subscribeAudioEngine(setAudioSnap);
     const unsub = SacredDatabase.subscribe(() => setDbVersion((v) => v + 1));
     SacredDatabase.initialize().catch(() => {});
-    return unsub;
+    return () => {
+      unsubAudio();
+      unsub();
+    };
   }, []);
 
   const pad = useMemo<SacredPad | null>(() => {
@@ -444,7 +450,7 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
               >
                 <img
                   src={getSaintPortrait({ slug: saintMeta?.slug, name: pad.author, tradition: saintMeta?.tradition })}
-                  alt={pad.author}
+                  alt={`${pad.author || 'रसिक संत'} — ${parsedTitle.title} रचयिता संत चित्र`}
                   className="w-9 h-9 rounded-full object-cover object-top bg-[#EFE7D8] shrink-0"
                 />
                 <div className="min-w-0">
@@ -457,20 +463,40 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
                 </div>
               </a>
 
-              {onPlayPad && (
-                <button
-                  type="button"
-                  onClick={() => onPlayPad(pad)}
-                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-[10px] text-xs font-serif font-bold cursor-pointer transition-colors shrink-0 ${
-                    isThisPlaying
-                      ? 'bg-[#FEF08A] text-[#78350F]'
-                      : 'bg-[#1C140D] hover:bg-[#2F2217] text-[#FEF08A]'
-                  }`}
-                >
-                  {isThisPlaying ? <Pause className="w-3.5 h-3.5 fill-current" /> : <Play className="w-3.5 h-3.5 fill-current ml-0.5" />}
-                  <span>{isThisPlaying ? 'श्रवण सक्रिय (रोकें)' : 'पद श्रवण करें'}</span>
-                </button>
-              )}
+              {onPlayPad && (() => {
+                const isBufferingThis =
+                  Boolean(pad?.id && audioSnap.padId === pad.id && audioSnap.isBuffering);
+                return (
+                  <button
+                    type="button"
+                    disabled={isBufferingThis}
+                    aria-busy={isBufferingThis}
+                    onClick={() => onPlayPad(pad)}
+                    className={`inline-flex items-center gap-2 px-4 py-2 rounded-[10px] text-xs font-serif font-bold transition-colors shrink-0 ${
+                      isBufferingThis
+                        ? 'bg-[#1C140D]/90 text-[#FEF08A] opacity-85 cursor-wait'
+                        : isThisPlaying
+                        ? 'bg-[#FEF08A] text-[#78350F] cursor-pointer'
+                        : 'bg-[#1C140D] hover:bg-[#2F2217] text-[#FEF08A] cursor-pointer'
+                    }`}
+                  >
+                    {isBufferingThis ? (
+                      <IOSSpinner size="xs" theme="current" />
+                    ) : isThisPlaying ? (
+                      <Pause className="w-3.5 h-3.5 fill-current" />
+                    ) : (
+                      <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
+                    )}
+                    <span>
+                      {isBufferingThis
+                        ? 'ध्वनि तैयार हो रही है...'
+                        : isThisPlaying
+                        ? 'श्रवण सक्रिय (रोकें)'
+                        : 'पद श्रवण करें'}
+                    </span>
+                  </button>
+                );
+              })()}
             </div>
 
             {/* Unified Concentric Comfort & Action Toolbar */}

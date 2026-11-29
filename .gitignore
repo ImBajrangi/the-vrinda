@@ -43,3 +43,5 @@ test-results.json
 
 screenshots/*
 graphify-out/cache/
+.vectorize-cache/
+.dev.vars

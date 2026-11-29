@@ -202,7 +202,7 @@ export const DhamTirthaSection: React.FC<DhamTirthaSectionProps> = ({
               <div className="aspect-[4/3] w-full rounded-[14px] overflow-hidden bg-[#EFE7D8]">
                 <img
                   src={detailArt}
-                  alt={selectedPlace.nameDevanagari}
+                  alt={`${selectedPlace.nameDevanagari} (${selectedPlace.regionNameHindi || 'तीर्थ धाम'}) — दिव्य मंदिर दर्शन`}
                   className={`w-full h-full object-cover ${getArtworkObjectPosition(detailArt)}`}
                   loading="eager"
                   decoding="async"
@@ -472,7 +472,7 @@ export const DhamTirthaSection: React.FC<DhamTirthaSectionProps> = ({
                   <div className="aspect-[16/10] w-full rounded-[10px] overflow-hidden bg-[#EFE7D8] mb-3.5">
                     <img
                       src={art}
-                      alt={place.nameDevanagari}
+                      alt={`${place.nameDevanagari} — पावन तीर्थ धाम दर्शन`}
                       className={`w-full h-full object-cover ${getArtworkObjectPosition(art)}`}
                       loading={idx < 6 ? 'eager' : 'lazy'}
                       decoding="async"

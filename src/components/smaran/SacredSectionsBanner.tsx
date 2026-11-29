@@ -146,7 +146,7 @@ export const SacredSectionsBanner: React.FC<SacredSectionsBannerProps> = ({ onSe
                 <div className="w-full aspect-[4/3] rounded-[8px] overflow-hidden bg-[#EFE7D8]">
                   <img
                     src={card.imageUrl}
-                    alt={card.title}
+                    alt={`${card.title} — श्री वृन्दावन पावन भक्ति संकलन`}
                     className="w-full h-full object-cover object-[center_20%]"
                     loading="eager"
                     decoding="async"
@@ -220,7 +220,7 @@ export const SacredSectionsBanner: React.FC<SacredSectionsBannerProps> = ({ onSe
               >
                 <img
                   src={saint.img}
-                  alt={saint.name}
+                  alt={`${saint.name} — श्री वृन्दावन रसिक संत चित्र`}
                   className="w-9 h-9 rounded-full object-cover object-top shrink-0"
                   loading="eager"
                   decoding="async"

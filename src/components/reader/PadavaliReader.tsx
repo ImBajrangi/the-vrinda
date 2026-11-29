@@ -61,6 +61,7 @@ import { useScrollDirection } from '../../hooks/useScrollDirection';
 import { SacredDiscoveryShelf } from '../common/SacredDiscoveryShelf';
 import { transliterateDevanagari } from '../../utils/transliterate';
 import { useSoftPresence } from '../../hooks/useSoftPresence';
+import { getAudioEngineSnapshot, subscribeAudioEngine } from '../../utils/sacredAudioEngine';
 
 const LazyBrajWordStudyPanel = lazy(() =>
   import('./BrajWordStudyPanel').then((m) => ({ default: m.BrajWordStudyPanel }))
@@ -209,13 +210,19 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
   onOpenSearch,
 }) => {
   const [allPadas, setAllPadas] = useState<SacredPad[]>(() => SacredDatabase.getAllPadas());
+  const [audioSnap, setAudioSnap] = useState(() => getAudioEngineSnapshot());
   const allGranthas = useMemo(() => SacredDatabase.getAllPadavaliGranthas(), []);
 
-  // Subscribe to dynamic sacred database hydration (IndexedDB / CDN)
+  // Subscribe to dynamic sacred database hydration (IndexedDB / CDN) and audio buffering state
   useEffect(() => {
-    return SacredDatabase.subscribe(() => {
+    const unsubAudio = subscribeAudioEngine(setAudioSnap);
+    const unsubDb = SacredDatabase.subscribe(() => {
       setAllPadas([...SacredDatabase.getAllPadas()]);
     });
+    return () => {
+      unsubAudio();
+      unsubDb();
+    };
   }, []);
 
   const [searchQuery, setSearchQuery] = useState(selectedSearchQuery || '');
@@ -1867,6 +1874,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
   }, [hasPrev, hasNext, currentIdx]);
 
   const isCurrentPadPlaying = activePlayingPadId === selectedPad.id && Boolean(isPlaying);
+  const isCurrentPadBuffering = Boolean(selectedPad?.id && audioSnap.padId === selectedPad.id && audioSnap.isBuffering);
 
   // Auto-advance stanzas synchronized with audio playback pace
   useEffect(() => {
@@ -3655,11 +3663,15 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                   <div className="flex items-center gap-3 min-w-0">
                     <button
                       type="button"
+                      disabled={isCurrentPadBuffering}
+                      aria-busy={isCurrentPadBuffering}
                       onClick={() => onPlayPad(selectedPad)}
-                      className="w-10 h-10 rounded-full bg-[#FACC15] hover:bg-[#FDE047] text-[#18181B] flex items-center justify-center shrink-0 transition-transform active:scale-95 cursor-pointer font-bold"
-                      aria-label={isCurrentPadPlaying ? 'Pause Audio' : 'Play Audio'}
+                      className="w-10 h-10 rounded-full bg-[#FACC15] hover:bg-[#FDE047] text-[#18181B] flex items-center justify-center shrink-0 transition-transform active:scale-95 cursor-pointer font-bold disabled:opacity-75 disabled:cursor-wait"
+                      aria-label={isCurrentPadBuffering ? 'Loading Audio' : isCurrentPadPlaying ? 'Pause Audio' : 'Play Audio'}
                     >
-                      {isCurrentPadPlaying ? (
+                      {isCurrentPadBuffering ? (
+                        <IOSSpinner size="sm" theme="dark" />
+                      ) : isCurrentPadPlaying ? (
                         <Pause className="w-4 h-4 fill-current" />
                       ) : (
                         <Play className="w-4 h-4 fill-current ml-0.5" />
@@ -3668,7 +3680,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2">
                         <span className="text-[10px] font-mono uppercase tracking-wider text-[#B45309] font-bold">
-                          {isCurrentPadPlaying ? 'Now Playing' : 'Audio Shravan'}
+                          {isCurrentPadBuffering ? 'ध्वनि तैयार हो रही है...' : isCurrentPadPlaying ? 'Now Playing' : 'Audio Shravan'}
                         </span>
                         <span className="px-1.5 py-0.5 rounded text-[9.5px] font-mono font-bold bg-[#FACC15] text-[#78350F]">
                           {playbackPace}

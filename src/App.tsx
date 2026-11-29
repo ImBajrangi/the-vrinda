@@ -1059,9 +1059,14 @@ export function App({
               if (full && full.verses && full.verses.length > 0) {
                 setCurrentPad(full);
                 playPadNow(full);
+              } else {
+                // Hydrate fallback failed — allow fallback recitation of title cleanly
+                playPadNow({ ...pad, isStub: false });
               }
             })
-            .catch(() => {});
+            .catch(() => {
+              playPadNow({ ...pad, isStub: false });
+            });
         }
       }
     }

@@ -378,7 +378,7 @@ export const KathaSanctuary: React.FC<KathaSanctuaryProps> = ({
             <div className="md:col-span-5 aspect-[4/3] w-full rounded-[14px] overflow-hidden bg-[#EFE7D8]">
               <img
                 src={storyArtwork}
-                alt={selectedStory.titleDevanagari}
+                alt={`${selectedStory.titleDevanagari} — पावन पौराणिक एवं ब्रज लीला कथा`}
                 className={`w-full h-full object-cover ${getArtworkObjectPosition(storyArtwork)}`}
                 loading="eager"
                 decoding="async"
@@ -717,7 +717,7 @@ export const KathaSanctuary: React.FC<KathaSanctuaryProps> = ({
                   <div className="aspect-[16/10] w-full rounded-[10px] overflow-hidden bg-[#EFE7D8] mb-3.5">
                     <img
                       src={art}
-                      alt={story.titleDevanagari}
+                      alt={`${story.titleDevanagari} — भक्ति कथा चित्र`}
                       className={`w-full h-full object-cover ${getArtworkObjectPosition(art)}`}
                       loading={idx < 6 ? 'eager' : 'lazy'}
                       decoding="async"

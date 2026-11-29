@@ -25,11 +25,31 @@ import edgeCacheVersionData from '../src/data/edgeCacheVersion.json';
 import { FESTIVALS_BY_SLUG, FESTIVALS_LIST } from '../src/data/festivalsData';
 import { KNOWLEDGE_CATALOG } from '../src/data/knowledgeCatalog';
 import { stripSaintHonorifics, compactSaintKey, toAsciiSlug } from '../src/utils/transliterate';
+import {
+  getSaintPortrait,
+  getDhamArtwork,
+  getRitualArtwork,
+  getKathaArtwork,
+} from '../src/services/devotionalVisuals';
+import {
+  handleTtsApi,
+  handleHybridSearchApi,
+  type EdgeEnv,
+} from './apiHandlers';
 
-interface Env {
-  GROQ_API_KEY?: string;
-  VITE_GROQ_API_KEY?: string;
+function toBhavAssetUrl(assetPath: string): string {
+  if (!assetPath) return 'https://bhav.vrindopnishad.in/assets/temples/banke-bihari-v2.webp';
+  return assetPath.startsWith('http') ? assetPath : `https://bhav.vrindopnishad.in${assetPath.startsWith('/') ? assetPath : `/${assetPath}`}`;
 }
+
+function cleanPadAnchorTitle(rawTitle: string): string {
+  return String(rawTitle || '')
+    .split(/\s+[-–—]\s+/)[0]
+    .replace(/\s*\([^)]*(?:पद|राग|भाव|अर्थ|संस्कृत)[^)]*\)\s*$/u, '')
+    .trim() || String(rawTitle || '').trim();
+}
+
+interface Env extends EdgeEnv {}
 
 const EDGE_CACHE_VERSION: string = (edgeCacheVersionData as any)?.v || 'v1';
 
@@ -422,7 +442,7 @@ function safeDecodeURIComponent(value: string): string {
 
 function notFoundResponse(message = 'Not Found'): Response {
   return new Response(
-    `<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>404 • पृष्ठ उपलब्ध नहीं | वृन्दोपनिषद् 2.0</title></head><body style="font-family:sans-serif;text-align:center;padding:4rem 1rem;background:#FAF8F5;color:#1c1917;"><h1>404 — ${message}</h1><p><a href="https://bhav.vrindopnishad.in/" style="color:#b45309;">वृन्दोपनिषद् 2.0 मुख्य पृष्ठ पर लौटें</a></p></body></html>`,
+    `<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex, nofollow"><title>404 • पृष्ठ उपलब्ध नहीं | वृन्दोपनिषद् 2.0</title></head><body style="margin:0;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:2rem 1.25rem;background:#FAF8F5;color:#1c1917;font-family:-apple-system,BlinkMacSystemFont,'Noto Serif Devanagari',sans-serif;text-align:center;"><main style="max-width:460px;width:100%;background:#FFFFFF;border:1px solid rgba(28,20,13,0.08);border-radius:24px;padding:2rem 1.5rem;box-shadow:0 8px 28px rgba(24,24,27,0.06);"><div style="display:inline-block;padding:0.25rem 0.75rem;border-radius:9999px;background:#FEF08A;color:#78350F;font-size:12px;font-weight:700;margin-bottom:0.75rem;">वृन्दोपनिषद् 2.0</div><h1 style="font-size:1.35rem;line-height:1.4;margin:0 0 0.75rem 0;">404 — ${message}</h1><p style="font-size:0.95rem;color:#57534e;margin:0 0 1.25rem 0;">यह पावन पृष्ठ स्थानांतरित हो चुका है अथवा उपलब्ध नहीं है।</p><a href="https://bhav.vrindopnishad.in/" style="display:inline-block;padding:0.65rem 1.25rem;border-radius:9999px;background:#1C140D;color:#FEF08A;text-decoration:none;font-size:0.95rem;font-weight:600;">वृन्दोपनिषद् मुख्य पृष्ठ पर लौटें</a></main></body></html>`,
     {
       status: 404,
       headers: {
@@ -936,9 +956,15 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
   const isApexOrWww = host === 'vrindopnishad.in' || host === 'www.vrindopnishad.in';
   const pathname = url.pathname.replace(/\/+$/, '') || '/';
 
-  // Edge API route for live Groq multi-bot streaming (bypass 301 apex redirects & static caching)
+  // Edge API routes (bypass 301 apex redirects & static caching)
   if (pathname === '/api/bot-chat') {
     return handleBotChatApi(request, context.env);
+  }
+  if (pathname === '/api/tts') {
+    return handleTtsApi(request, context.env, context);
+  }
+  if (pathname === '/api/search') {
+    return handleHybridSearchApi(request, context.env, context, EDGE_CACHE_VERSION);
   }
 
   // 0. Apex & WWW Canonical 301 Redirection to Primary bhav.vrindopnishad.in
@@ -1511,6 +1537,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
   const extraSchemas: Record<string, unknown>[] = [];
   let customKeywords: string | null = null;
   let customOgImage: string | null = null;
+  let customOgImageAlt: string | null = null;
   let dynamicRootHtml: string | null = null;
   let hasPrerenderedStaticRoot = false;
   let prevLinkUrl: string | null = null;
@@ -1577,12 +1604,15 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     const granthaPadasForRelated = (granthaId && granthaCrawlMap[granthaId]) ? granthaCrawlMap[granthaId] : [];
     const relatedPadas = granthaPadasForRelated.filter(([s]) => s !== cleanPadId && s !== padId && s !== effectiveSlug).slice(0, 6);
 
-    const titleClean = padTitle.split(' - ')[0].trim();
-    title = `${titleClean} - ${padAuthor} | लिरिक्स व भावार्थ सहित • ${granthaLabel} - वृन्दोपनिषद्`;
+    const titleClean = cleanPadAnchorTitle(padTitle);
+    const padPortraitRel = getSaintPortrait({ name: padAuthor });
+    customOgImage = toBhavAssetUrl(padPortraitRel);
+    customOgImageAlt = `${padAuthor} — ${titleClean} (${granthaLabel}) रचयिता संत दर्शन चित्र`;
+    title = `${titleClean} — ${padAuthor} | मूल पाठ व भावार्थ (${granthaLabel}) • वृन्दोपनिषद्`;
     const firstLinePreview = openingVerse ? openingVerse.split('\n')[0].trim() : titleClean;
     description = openingVerse
-      ? `«${firstLinePreview.slice(0, 90)}» पढ़िए ${titleClean} का प्रामाणिक मूल पाठ, भावार्थ व अर्थ सहित। रचयिता: ${padAuthor} (${granthaLabel})। नित्य निकुंज रस व दिव्य स्वाध्याय।`
-      : `पढ़िए ${titleClean} (${granthaLabel}) का प्रामाणिक मूल पाठ, भावार्थ व नित्य अनुशीलन। रचयिता: ${padAuthor}। वृन्दोपनिषद् 2.0`;
+      ? `«${firstLinePreview.slice(0, 90)}» — पढ़िए ${titleClean} का प्रामाणिक मूल पाठ, शब्दार्थ व सरल हिंदी भावार्थ (${granthaLabel}${ragName ? `, राग ${ragName}` : ''})। रचयिता: ${padAuthor}।`
+      : `पढ़िए ${titleClean} (${granthaLabel}) का प्रामाणिक मूल पाठ, शब्दार्थ व भावार्थ। रचयिता: ${padAuthor}। वृन्दोपनिषद् 2.0`;
     canonicalUrl = `https://bhav.vrindopnishad.in/pad/${encodeURIComponent(canonicalPadSlug)}`;
 
     customKeywords = [
@@ -1614,10 +1644,10 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     entitySchema = {
       '@type': 'CreativeWork',
       '@id': `${canonicalUrl}#creativework`,
-      'headline': padTitle,
+      'headline': titleClean,
       'name': padTitle,
       'alternativeHeadline': `${romanTitle} Lyrics in Hindi & Braj Bhasha`,
-      'image': 'https://bhav.vrindopnishad.in/assets/temples/banke-bihari-v2.webp',
+      'image': customOgImage,
       'author': {
         '@type': 'Person',
         'name': padAuthor,
@@ -1765,16 +1795,21 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
             <span style="display: inline-block; padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 600; background-color: #fef3c7; color: #92400e;">${granthaCategory}</span>
             <span style="display: inline-block; padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 600; background-color: #fae8ff; color: #86198f;">${granthaLabel}</span>
           </div>
-          <h1 class="sanctuary-ssr-title" style="font-size: 2.25rem; font-weight: 700; line-height: 1.25; color: #1c1917; margin: 0 0 0.5rem 0;">${padTitle}</h1>
-          <p style="font-size: 1rem; color: #78716c; margin: 0;">रचयिता: <strong style="color: #b45309;">${padAuthor}</strong> • पावन वाणी संग्रह: <strong>${granthaLabel}</strong></p>
-          <p style="font-size: 0.85rem; color: #a8a29e; margin-top: 0.25rem;">Hinglish / Roman: <em>${romanTitle}</em> • भाषा: ब्रजभाषा / संस्कृत</p>
+          <div style="display: flex; align-items: center; gap: 0.85rem; margin-top: 0.25rem;">
+            <img src="${padPortraitRel}" alt="${padAuthor} — श्री वृन्दावन रसिक संत चित्र" width="48" height="48" style="width: 48px; height: 48px; border-radius: 9999px; object-fit: cover; object-position: top; flex-shrink: 0; border: 1px solid #fde68a;" />
+            <div>
+              <h1 class="sanctuary-ssr-title" style="font-size: 2.1rem; font-weight: 700; line-height: 1.25; color: #1c1917; margin: 0 0 0.25rem 0;">${titleClean}</h1>
+              <p style="font-size: 1rem; color: #78716c; margin: 0;">रचयिता: <strong style="color: #b45309;">${padAuthor}</strong> • संग्रह: <strong>${granthaLabel}</strong>${ragName ? ` • राग ${ragName}` : ''}</p>
+            </div>
+          </div>
+          <p style="font-size: 0.85rem; color: #a8a29e; margin-top: 0.4rem;">Hinglish / Roman: <em>${romanTitle}</em> • भाषा: ब्रजभाषा / संस्कृत</p>
         </header>
 
         <!-- Sequential Crawl Navigation (Bidirectional Mesh) -->
         ${(prevSlug || nextSlug) ? `
         <nav class="pad-navigation" aria-label="पद क्रम नेविगेशन" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin: 1.5rem 0; padding: 1rem 1.25rem; background: #fffbeb; border: 1px solid #fde68a; border-radius: 0.75rem;">
-          ${prevSlug ? `<a href="/pad/${encodeURIComponent(prevSlug)}" style="color: #b45309; text-decoration: none; font-weight: 600; font-size: 0.95rem; display: flex; align-items: center; gap: 0.5rem;"><span>&larr;</span> <span>पिछला पद: ${prevTitle || 'पूर्व पद'}</span></a>` : '<span></span>'}
-          ${nextSlug ? `<a href="/pad/${encodeURIComponent(nextSlug)}" style="color: #b45309; text-decoration: none; font-weight: 600; font-size: 0.95rem; display: flex; align-items: center; gap: 0.5rem;"><span>अगला पद: ${nextTitle || 'अग्रिम पद'}</span> <span>&rarr;</span></a>` : '<span></span>'}
+          ${prevSlug ? `<a href="/pad/${encodeURIComponent(prevSlug)}" style="color: #b45309; text-decoration: none; font-weight: 600; font-size: 0.95rem; display: flex; align-items: center; gap: 0.5rem;"><span>&larr;</span> <span>पिछला पद: ${cleanPadAnchorTitle(prevTitle || 'पूर्व पद')}</span></a>` : '<span></span>'}
+          ${nextSlug ? `<a href="/pad/${encodeURIComponent(nextSlug)}" style="color: #b45309; text-decoration: none; font-weight: 600; font-size: 0.95rem; display: flex; align-items: center; gap: 0.5rem;"><span>अगला पद: ${cleanPadAnchorTitle(nextTitle || 'अग्रिम पद')}</span> <span>&rarr;</span></a>` : '<span></span>'}
         </nav>
         ` : ''}
 
@@ -1838,7 +1873,8 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.75rem;">
             ${relatedPadas.map(([rSlug, rTitle]) => `
               <a href="/pad/${encodeURIComponent(rSlug)}" style="display: block; padding: 0.75rem 1rem; background: #fffbeb; border: 1px solid #fef3c7; border-radius: 0.5rem; color: #1c1917; text-decoration: none; font-size: 0.95rem; font-weight: 500;">
-                ${rTitle} &rarr;
+                <strong style="color: #78350f; display: block;">${cleanPadAnchorTitle(rTitle)} &rarr;</strong>
+                <span style="font-size: 0.78rem; color: #78716c;">${granthaLabel} • मूल पाठ व भावार्थ</span>
               </a>
             `).join('')}
           </div>
@@ -1963,8 +1999,11 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
       hasPrerenderedStaticRoot = true;
     }
 
-    title = `${saintName}${currentSaintPage > 1 ? ` (पृष्ठ ${currentSaintPage})` : ''} | रसिक जीवन चरित्र, वाणियाँ व समस्त पद • वृन्दोपनिषद्`;
-    description = `परम पूज्य ${saintName} जी का प्रामाणिक जीवन चरित्र, निकुंज उपासना, संप्रदाय${saint?.tradition ? ` (${saint.tradition})` : ''} एवं समस्त ${totalSaintPadas} पावन पदों का संग्रह। वृन्दोपनिषद् 2.0`;
+    const saintPortraitRel = getSaintPortrait({ slug: saintCanonicalSlug, name: saintName, tradition: saint?.tradition });
+    customOgImage = toBhavAssetUrl(saintPortraitRel);
+    customOgImageAlt = `${saintName} — श्री वृन्दावन रसिक संत जीवन चरित्र व वाणी चित्र`;
+    title = `${saintName}${currentSaintPage > 1 ? ` (पृष्ठ ${currentSaintPage})` : ''} — जीवन चरित्र व ${totalSaintPadas} पावन पद${saint?.tradition ? ` (${saint.tradition})` : ''} | वृन्दोपनिषद्`;
+    description = `परम पूज्य ${saintName} जी का प्रामाणिक जीवन चरित्र, निकुंज उपासना, संप्रदाय${saint?.tradition ? ` (${saint.tradition})` : ''} एवं समस्त ${totalSaintPadas} पावन पदों का मूल पाठ व भावार्थ संग्रह।`;
     canonicalUrl = currentSaintPage > 1 ? `${saintBaseUrl}/page/${currentSaintPage}` : saintBaseUrl;
 
     const saintSameAs = getSaintSameAs(saintName);
@@ -1975,6 +2014,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
       'mainEntity': {
         '@type': 'Person',
         'name': saintName,
+        'image': customOgImage,
         'description': saint?.biography || `${saintName} - ब्रज निकुंज रस व पावन वाणी के प्रणेता।`,
         ...(saint?.tradition ? { 'knowsAbout': saint.tradition } : {}),
         ...(saintSameAs ? { 'sameAs': saintSameAs } : {}),
@@ -1994,10 +2034,13 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
         <nav style="margin-bottom: 1.5rem; font-size: 0.875rem; color: #b45309;">
           <a href="/" style="color: #b45309; text-decoration: none;">वृन्दोपनिषद् 2.0</a> &rsaquo; <a href="/rasik-saints-of-vrindavan" style="color: #b45309; text-decoration: none;">संत परंपरा</a> &rsaquo; <span>${saintName}</span>
         </nav>
-        <header style="margin-bottom: 2rem;">
-          <span style="display: inline-block; padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 600; background-color: #fef3c7; color: #92400e; margin-bottom: 0.75rem;">रसिक संत परंपरा</span>
-          <h1 style="font-size: 2rem; font-weight: 700; line-height: 1.3; color: #1c1917; margin: 0 0 0.75rem 0;">${saintName}</h1>
-          <p style="font-size: 0.95rem; color: #78716c; margin: 0;">${saint?.tradition ? `संप्रदाय: ${saint.tradition} • ` : ''}पावन वाणी व रसिक पद संग्रह</p>
+        <header style="margin-bottom: 2rem; display: flex; align-items: center; gap: 1rem;">
+          <img src="${saintPortraitRel}" alt="${saintName} — ${saint?.tradition || 'रसिक संत परंपरा'} जीवन चरित्र चित्र" width="64" height="64" style="width: 64px; height: 64px; border-radius: 9999px; object-fit: cover; object-position: top; flex-shrink: 0; border: 2px solid #fde68a;" />
+          <div>
+            <span style="display: inline-block; padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 600; background-color: #fef3c7; color: #92400e; margin-bottom: 0.5rem;">रसिक संत परंपरा</span>
+            <h1 style="font-size: 2rem; font-weight: 700; line-height: 1.3; color: #1c1917; margin: 0 0 0.4rem 0;">${saintName}</h1>
+            <p style="font-size: 0.95rem; color: #78716c; margin: 0;">${saint?.tradition ? `संप्रदाय: ${saint.tradition} • ` : ''}कुल ${totalSaintPadas} पावन पद व भावार्थ</p>
+          </div>
         </header>
         <p style="font-size: 1.1rem; line-height: 1.8; color: #44403c;">${description}</p>
 
@@ -2008,7 +2051,8 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.75rem;">
             ${pagedSaintPadas.map(([pSlug, pTitle]) => `
               <a href="/pad/${encodeURIComponent(pSlug)}" style="display: block; padding: 0.75rem 1rem; background: #fffbeb; border: 1px solid #fef3c7; border-radius: 0.5rem; color: #1c1917; text-decoration: none; font-size: 0.95rem; font-weight: 500;">
-                ${pTitle} &rarr;
+                <strong style="color: #78350f; display: block;">${cleanPadAnchorTitle(pTitle)} &rarr;</strong>
+                <span style="font-size: 0.78rem; color: #78716c;">${saintName} • मूल पाठ व भावार्थ</span>
               </a>
             `).join('')}
           </div>
@@ -2433,14 +2477,19 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
       hasPrerenderedStaticRoot = true;
     }
 
-    title = `${g.name}${currentGranthaPage > 1 ? ` (पृष्ठ ${currentGranthaPage})` : ''}${g.author ? ` (${g.author})` : ''} | संपूर्ण मूल पाठ व पद संग्रह • वृन्दोपनिषद्`;
-    description = `पावन वाणी ग्रंथ ${g.name} का संपूर्ण मूल पाठ, श्लोक व ${totalGranthaPadas} पद संग्रह। रचयिता: ${g.author || 'रसिक संत'}। नित्य स्वाध्याय, भावार्थ व अर्थ सहित।`;
+    const firstGranthaSample = granthaPadas[0] ? cleanPadAnchorTitle(granthaPadas[0][1]) : '';
+    const granthaPortraitRel = g.author ? getSaintPortrait({ name: g.author }) : '/assets/temples/radha-vallabh.webp';
+    customOgImage = toBhavAssetUrl(granthaPortraitRel);
+    customOgImageAlt = `${g.name}${g.author ? ` (${g.author})` : ''} — श्री वृन्दावन पावन ग्रंथ दर्शन चित्र`;
+    title = `${g.name}${currentGranthaPage > 1 ? ` (पृष्ठ ${currentGranthaPage})` : ''}${g.author ? ` — ${g.author}` : ''} | ${totalGranthaPadas} पद मूल पाठ व भावार्थ • वृन्दोपनिषद्`;
+    description = `पावन वाणी ग्रंथ ${g.name} का संपूर्ण मूल पाठ व ${totalGranthaPadas} पद संग्रह${firstGranthaSample ? ` (प्रथम पद: «${firstGranthaSample}»)` : ''}। रचयिता: ${g.author || 'रसिक संत'}। सरल हिंदी भावार्थ सहित।`;
     canonicalUrl = currentGranthaPage > 1 ? `${granthaBaseUrl}/page/${currentGranthaPage}` : granthaBaseUrl;
 
     entitySchema = {
       '@type': 'Book',
       '@id': `${canonicalUrl}#book`,
       'name': g.name,
+      'image': customOgImage,
       ...(g.author ? { 'author': { '@type': 'Person', 'name': g.author } } : {}),
       'description': g.description || description,
       ...(granthaId === 'hit-chaurasi' ? {
@@ -2476,10 +2525,13 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
         <nav style="margin-bottom: 1.5rem; font-size: 0.875rem; color: #b45309;">
           <a href="/" style="color: #b45309; text-decoration: none;">वृन्दोपनिषद् 2.0</a> &rsaquo; <a href="/rasik-vani-granthas-list" style="color: #b45309; text-decoration: none;">पावन ग्रंथ संग्रह</a> &rsaquo; <span>${g.name}</span>
         </nav>
-        <header style="margin-bottom: 2rem;">
-          <span style="display: inline-block; padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 600; background-color: #fef3c7; color: #92400e; margin-bottom: 0.75rem;">पावन वाणी ग्रंथ</span>
-          <h1 style="font-size: 2rem; font-weight: 700; line-height: 1.3; color: #1c1917; margin: 0 0 0.75rem 0;">${g.name}</h1>
-          <p style="font-size: 0.95rem; color: #78716c; margin: 0;">रचयिता: ${g.author || 'रसिक संत'} • नित्य स्वाध्याय व अनुशीलन</p>
+        <header style="margin-bottom: 2rem; display: flex; align-items: center; gap: 1rem;">
+          <img src="${granthaPortraitRel}" alt="${g.name}${g.author ? ` — ${g.author}` : ''} पावन ग्रंथ चित्र" width="60" height="60" style="width: 60px; height: 60px; border-radius: 0.75rem; object-fit: cover; object-position: top; flex-shrink: 0; border: 1px solid #fde68a;" />
+          <div>
+            <span style="display: inline-block; padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 600; background-color: #fef3c7; color: #92400e; margin-bottom: 0.5rem;">पावन वाणी ग्रंथ</span>
+            <h1 style="font-size: 2rem; font-weight: 700; line-height: 1.3; color: #1c1917; margin: 0 0 0.35rem 0;">${g.name}</h1>
+            <p style="font-size: 0.95rem; color: #78716c; margin: 0;">रचयिता: ${g.author || 'रसिक संत'} • कुल ${totalGranthaPadas} पद • नित्य स्वाध्याय व अनुशीलन</p>
+          </div>
         </header>
         <p style="font-size: 1.1rem; line-height: 1.8; color: #44403c;">${description}</p>
 
@@ -2490,7 +2542,8 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.75rem;">
             ${pagedGranthaPadas.map(([pSlug, pTitle]) => `
               <a href="/pad/${encodeURIComponent(pSlug)}" style="display: block; padding: 0.75rem 1rem; background: #fffbeb; border: 1px solid #fef3c7; border-radius: 0.5rem; color: #1c1917; text-decoration: none; font-size: 0.95rem; font-weight: 500;">
-                ${pTitle} &rarr;
+                <strong style="color: #78350f; display: block;">${cleanPadAnchorTitle(pTitle)} &rarr;</strong>
+                <span style="font-size: 0.78rem; color: #78716c;">${g.name} • मूल पाठ व भावार्थ</span>
               </a>
             `).join('')}
           </div>
@@ -2698,9 +2751,11 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
       </article>
     `;
   } else if (pathname === '/rituals') {
-    title = 'Nitya Upasana • ३१+ नित्य आरती, चालीसा, स्तोत्र व अष्टक संग्रह | वृन्दोपनिषद् 2.0';
+    title = 'आरती, चालीसा एवं नित्य स्तोत्र संग्रह (३१+ पाठ व पूजा विधि) | वृन्दोपनिषद् 2.0';
     description = 'श्री राधा चालीसा, कुंजबिहारी आरती, हनुमान चालीसा, शिव तांडव स्तोत्र, यमुनाष्टकम् सहित सम्पूर्ण सनातन नित्य उपासना संग्रह।';
     canonicalUrl = 'https://bhav.vrindopnishad.in/rituals';
+    customOgImage = 'https://bhav.vrindopnishad.in/assets/darshan/radharaman-panch-aarti.webp';
+    customOgImageAlt = 'नित्य उपासना — श्री वृन्दावन मंदिर आरती एवं दिव्य दर्शन';
     hasPrerenderedStaticRoot = true;
   } else if (pathname.startsWith('/ritual/')) {
     const slug = decodeURIComponent(pathname.slice('/ritual/'.length)).trim();
@@ -2710,8 +2765,11 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     const rMeta = ritualMetaObj[r.slug] || {};
     const pujaVidhi = rMeta.pujaVidhi;
     const durationMin = r.durationMinutes || rMeta.durationMinutes;
-    title = `${r.titleDevanagari} • संपूर्ण पाठ, भावार्थ व नित्य स्तुति | वृन्दोपनिषद् 2.0`;
-    description = `${r.titleDevanagari} का प्रामाणिक मूल पाठ, विधि एवं भावार्थ। नित्य उपासना संग्रह।`;
+    const ritualArtRel = getRitualArtwork(r);
+    customOgImage = toBhavAssetUrl(ritualArtRel);
+    customOgImageAlt = `${r.titleDevanagari}${r.deityDevanagari ? ` (${r.deityDevanagari})` : ''} — नित्य उपासना एवं दिव्य दर्शन चित्र`;
+    title = `${r.titleDevanagari} — मूल पाठ, पूजा विधि व भावार्थ | वृन्दोपनिषद्`;
+    description = `${r.titleDevanagari} का प्रामाणिक मूल पाठ, पूजा विधि एवं सरल हिंदी भावार्थ (${r.deityDevanagari || 'नित्य उपासना'})।`;
     canonicalUrl = `https://bhav.vrindopnishad.in/ritual/${encodeURIComponent(r.slug)}`;
     entitySchema = {
       '@type': 'Article',
@@ -2721,7 +2779,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
       'description': pujaVidhi?.benefits || description,
       'inLanguage': ['hi', 'sa'],
       'genre': r.category || 'Nitya Upasana',
-      'image': 'https://bhav.vrindopnishad.in/assets/temples/banke-bihari-v2.webp',
+      'image': customOgImage,
       'publisher': {
         '@type': 'ReligiousOrganization',
         'name': 'वृन्दोपनिषद् 2.0',
@@ -2759,9 +2817,11 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
       ],
     });
   } else if (pathname === '/places') {
-    title = 'Sacred Places & Dham Darshan • ३३+ पवित्र धाम, तीर्थ व दिव्य लीला स्थल | वृन्दोपनिषद् 2.0';
-    description = 'श्री निधिवन राज, सेवा कुंज, राधावल्लभ मंदिर, गोवर्धन, राधा कुण्ड, बरसाना, अयोध्या, काशी, केदारनाथ सहित पावन तीर्थ दर्शन व इतिहास।';
+    title = 'श्री वृन्दावन, बरसाना व पावन तीर्थ धाम दर्शन (३३+ लीला स्थल) | वृन्दोपनिषद् 2.0';
+    description = 'श्री निधिवन राज, सेवा कुंज, राधावल्लभ मंदिर, गोवर्धन, राधा कुण्ड, बरसाना, अयोध्या, काशी, केदारनाथ सहित पावन तीर्थ दर्शन, आरती समय व इतिहास।';
     canonicalUrl = 'https://bhav.vrindopnishad.in/places';
+    customOgImage = 'https://bhav.vrindopnishad.in/assets/temples/barsana-radharani.webp';
+    customOgImageAlt = 'श्री वृन्दावन, बरसाना एवं भारत के पावन तीर्थ धाम दर्शन — वृन्दोपनिषद्';
     hasPrerenderedStaticRoot = true;
   } else if (pathname.startsWith('/place/')) {
     const slug = decodeURIComponent(pathname.slice('/place/'.length)).trim();
@@ -2770,6 +2830,9 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     hasPrerenderedStaticRoot = true;
     const pMeta = placeMetaObj[pl.slug] || {};
     const timings = pMeta.darshanTimings;
+    const dhamArtRel = getDhamArtwork(pl);
+    customOgImage = toBhavAssetUrl(dhamArtRel);
+    customOgImageAlt = `${pl.nameDevanagari} (${pl.regionNameHindi || 'तीर्थ धाम'}) — दिव्य मंदिर एवं तीर्थ दर्शन चित्र`;
     const openingHours: Record<string, unknown>[] = [];
     const allDays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
     if (timings?.morning?.open && timings?.morning?.close) {
@@ -2788,15 +2851,15 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
         'closes': timings.evening.close,
       });
     }
-    title = `${pl.nameDevanagari} (${pl.regionNameHindi || 'ब्रज धाम'}) • दर्शन, इतिहास व महात्म्य | वृन्दोपनिषद् 2.0`;
-    description = `${pl.briefSignificance || pl.nameDevanagari}। श्री धाम दर्शन, समय-सारणी एवं इतिहास।`;
+    title = `${pl.nameDevanagari} (${pl.regionNameHindi || 'ब्रज धाम'}) — दर्शन समय, इतिहास व महात्म्य | वृन्दोपनिषद्`;
+    description = `${pl.briefSignificance || pl.nameDevanagari}। ${pl.nameDevanagari} दर्शन समय, आरती एवं पावन इतिहास।`;
     canonicalUrl = `https://bhav.vrindopnishad.in/place/${encodeURIComponent(pl.slug)}`;
     entitySchema = {
       '@type': ['Place', 'TouristAttraction', 'HinduTemple'],
       '@id': `${canonicalUrl}#place`,
       'name': pl.nameDevanagari,
       'description': pl.briefSignificance || description,
-      'image': 'https://bhav.vrindopnishad.in/assets/temples/banke-bihari-v2.webp',
+      'image': customOgImage,
       'address': {
         '@type': 'PostalAddress',
         'addressRegion': pl.regionNameHindi || 'Vrindavan',
@@ -2822,17 +2885,22 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
       ],
     });
   } else if (pathname === '/stories') {
-    title = 'Katha Sanctuary • २२+ दिव्य पौराणिक कथाएं एवं ब्रज लीला प्रसंग | वृन्दोपनिषद् 2.0';
+    title = 'पौराणिक एवं ब्रज लीला कथाएं (२२+ दिव्य भक्ति आख्यान) | वृन्दोपनिषद् 2.0';
     description = 'श्री महारास लीला, शबरी भक्ति, गोवर्धन धारण, नरसी मेहता हुंडी, करमाबाई खिचड़ी, गजेन्द्र मोक्ष सहित प्रेरणादायक भक्ति कथाएं।';
     canonicalUrl = 'https://bhav.vrindopnishad.in/stories';
+    customOgImage = 'https://bhav.vrindopnishad.in/assets/darshan/barsana-nikunj-lata.webp';
+    customOgImageAlt = 'पौराणिक एवं ब्रज लीला कथा संकुल — वृन्दोपनिषद् 2.0';
     hasPrerenderedStaticRoot = true;
   } else if (pathname.startsWith('/story/')) {
     const slug = decodeURIComponent(pathname.slice('/story/'.length)).trim();
     const st = STORIES_MAP.get(slug);
     if (!st) return notFoundResponse('यह दिव्य कथा उपलब्ध नहीं है (Story Not Found)');
     hasPrerenderedStaticRoot = true;
-    title = `${st.titleDevanagari} • संपूर्ण दिव्य कथा व आध्यात्मिक मर्म | वृन्दोपनिषद् 2.0`;
-    description = `${st.summary || st.titleDevanagari}। पावन पौराणिक आख्यान एवं ब्रज लीला।`;
+    const storyArtRel = getKathaArtwork(st);
+    customOgImage = toBhavAssetUrl(storyArtRel);
+    customOgImageAlt = `${st.titleDevanagari} — पावन पौराणिक एवं ब्रज लीला कथा चित्र`;
+    title = `${st.titleDevanagari} — संपूर्ण दिव्य कथा व भक्ति मर्म | वृन्दोपनिषद्`;
+    description = `${st.summary || st.titleDevanagari}। पावन पौराणिक आख्यान एवं ब्रज लीला प्रसंग।`;
     canonicalUrl = `https://bhav.vrindopnishad.in/story/${encodeURIComponent(st.slug)}`;
     entitySchema = {
       '@type': 'Article',
@@ -2842,7 +2910,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
       'description': st.summary || description,
       'inLanguage': 'hi',
       'genre': 'Sacred Puranic Leela',
-      'image': 'https://bhav.vrindopnishad.in/assets/temples/banke-bihari-v2.webp',
+      'image': customOgImage,
       'publisher': {
         '@type': 'ReligiousOrganization',
         'name': 'वृन्दोपनिषद् 2.0',
@@ -2860,18 +2928,45 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
       ],
     });
   } else if (pathname === '/biographies') {
-    title = 'Charitra Darshan • २५+ पूज्य रसिक संत, महर्षि व आचार्य चरित्र | वृन्दोपनिषद् 2.0';
+    title = 'संत एवं ऋषि जीवन चरित्र दर्शन (२५+ आचार्य व रसिक संत) | वृन्दोपनिषद् 2.0';
     description = 'श्री चैतन्य महाप्रभु, वल्लभाचार्य, निम्बार्काचार्य, स्वामी हरिदास, हित हरिवंश, सूरदास, तुलसीदास, मीराबाई, एकनाथ, तुकाराम के पावन जीवन चरित।';
     canonicalUrl = 'https://bhav.vrindopnishad.in/biographies';
+    customOgImage = 'https://bhav.vrindopnishad.in/assets/saints/hit-harivansh.webp';
+    customOgImageAlt = 'पूज्य रसिक संत, महर्षि एवं आचार्य जीवन चरित्र दर्शन — वृन्दोपनिषद्';
     hasPrerenderedStaticRoot = true;
   } else if (pathname.startsWith('/bio/')) {
     const slug = decodeURIComponent(pathname.slice('/bio/'.length)).trim();
     const b = BIOS_MAP.get(slug);
-    if (!b) return notFoundResponse('यह संत चरित्र उपलब्ध नहीं है (Biography Not Found)');
+    if (!b) {
+      const stripBioKey = (val: string) =>
+        val
+          .toLowerCase()
+          .replace(/^(?:shri|sri|swami|sant|goswami|maharshi|jagadguru|bhakta?)-+/g, '')
+          .replace(/-(?:ji|maharaj|mahaprabhu|swami|das)$/g, '')
+          .replace(/[^a-z0-9]/g, '');
+      const reqKey = stripBioKey(slug);
+      const matchedBio = reqKey
+        ? Array.from(BIOS_MAP.values()).find((item) => {
+            const cKey = stripBioKey(item.slug || item.id || '');
+            return cKey === reqKey || (cKey.length >= 5 && reqKey.length >= 5 && (cKey.includes(reqKey) || reqKey.includes(cKey)));
+          })
+        : undefined;
+      if (matchedBio?.slug) {
+        return buildCachedRedirect(`https://bhav.vrindopnishad.in/bio/${encodeURIComponent(matchedBio.slug)}`, 301);
+      }
+      const matchedSaint = resolveEdgeSaint(slug);
+      if (matchedSaint?.slug) {
+        return buildCachedRedirect(`https://bhav.vrindopnishad.in/sant/${encodeURIComponent(matchedSaint.slug)}`, 301);
+      }
+      return notFoundResponse('यह संत चरित्र उपलब्ध नहीं है (Biography Not Found)');
+    }
     hasPrerenderedStaticRoot = true;
     const bioSameAs = getSaintSameAs(b.name || b.nameDevanagari);
-    title = `${b.nameDevanagari}${b.titleHonorific ? ` (${b.titleHonorific})` : ''} • जीवन चरित्र, दर्शन व वाणी | वृन्दोपनिषद् 2.0`;
-    description = `${b.nameDevanagari} का पावन जीवन चरित, गुरु परंपरा, संप्रदाय एवं अमृत शिक्षाएं।`;
+    const bioPortraitRel = getSaintPortrait({ id: b.id, slug: b.slug, name: b.nameDevanagari || b.name, tradition: b.tradition });
+    customOgImage = toBhavAssetUrl(bioPortraitRel);
+    customOgImageAlt = `${b.nameDevanagari} — ${b.tradition || 'सनातन संत परंपरा'} जीवन चरित्र चित्र`;
+    title = `${b.nameDevanagari}${b.titleHonorific ? ` (${b.titleHonorific})` : ''} — जीवन चरित्र, ${b.tradition || 'भक्ति परंपरा'} व अमृत शिक्षाएं | वृन्दोपनिषद्`;
+    description = `${b.nameDevanagari} का प्रामाणिक जीवन चरित, गुरु परंपरा (${b.tradition || 'सनातन संत मंडल'}) एवं दिव्य आध्यात्मिक उपदेश।`;
     canonicalUrl = `https://bhav.vrindopnishad.in/bio/${encodeURIComponent(b.slug)}`;
     entitySchema = {
       '@type': 'ProfilePage',
@@ -2879,6 +2974,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
       'mainEntity': {
         '@type': 'Person',
         'name': b.nameDevanagari,
+        'image': customOgImage,
         ...(b.titleHonorific ? { 'honorificPrefix': b.titleHonorific } : {}),
         ...(b.tradition ? { 'knowsAbout': b.tradition } : {}),
         ...(bioSameAs ? { 'sameAs': bioSameAs } : {}),
@@ -2976,8 +3072,9 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.75rem;">
           ${ragaPadasSlice.map((pSlug) => {
             const sn = padaSnippetsObj[pSlug];
-            const pTitle = sn ? sn[0] : pSlug;
-            return `<a href="/pad/${encodeURIComponent(pSlug)}" style="display: block; padding: 0.75rem 1rem; background: #fffbeb; border: 1px solid #fef3c7; border-radius: 0.5rem; color: #1c1917; text-decoration: none; font-size: 0.95rem;">${pTitle} &rarr;</a>`;
+            const pTitle = sn ? cleanPadAnchorTitle(sn[0]) : formatSlug(pSlug);
+            const pAuth = sn?.[1] || 'रसिक संत';
+            return `<a href="/pad/${encodeURIComponent(pSlug)}" style="display: block; padding: 0.75rem 1rem; background: #fffbeb; border: 1px solid #fef3c7; border-radius: 0.5rem; color: #1c1917; text-decoration: none; font-size: 0.95rem;"><strong style="color: #78350f; display: block;">${pTitle} &rarr;</strong><span style="font-size: 0.78rem; color: #78716c;">${pAuth} • राग ${rInfo.name}</span></a>`;
           }).join('')}
         </div>
       </article>
@@ -3046,8 +3143,9 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.75rem;">
           ${themePadasSlice.map((pSlug) => {
             const sn = padaSnippetsObj[pSlug];
-            const pTitle = sn ? sn[0] : pSlug;
-            return `<a href="/pad/${encodeURIComponent(pSlug)}" style="display: block; padding: 0.75rem 1rem; background: #fffbeb; border: 1px solid #fef3c7; border-radius: 0.5rem; color: #1c1917; text-decoration: none; font-size: 0.95rem;">${pTitle} &rarr;</a>`;
+            const pTitle = sn ? cleanPadAnchorTitle(sn[0]) : formatSlug(pSlug);
+            const pAuth = sn?.[1] || 'रसिक संत';
+            return `<a href="/pad/${encodeURIComponent(pSlug)}" style="display: block; padding: 0.75rem 1rem; background: #fffbeb; border: 1px solid #fef3c7; border-radius: 0.5rem; color: #1c1917; text-decoration: none; font-size: 0.95rem;"><strong style="color: #78350f; display: block;">${pTitle} &rarr;</strong><span style="font-size: 0.78rem; color: #78716c;">${pAuth} • ${tInfo.nameDevanagari}</span></a>`;
           }).join('')}
         </div>
       </article>
@@ -3385,6 +3483,10 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
       .on('meta[property="og:image"]', new ElementAttributeModifier('content', customOgImage))
       .on('meta[name="twitter:image"]', new ElementAttributeModifier('content', customOgImage));
   }
+  const effectiveOgAlt = customOgImageAlt || `${title} — वृन्दोपनिषद् 2.0 दिव्य दर्शन चित्र`;
+  rewriter = rewriter
+    .on('meta[property="og:image:alt"]', new ElementAttributeModifier('content', effectiveOgAlt))
+    .on('meta[name="twitter:image:alt"]', new ElementAttributeModifier('content', effectiveOgAlt));
 
   // If this deep-link did not hit a pre-rendered static HTML file, inject semantic article into #seo-prerender & #root.
   // When serving pre-rendered static entity HTML, only inject into #seo-prerender so #root is preserved intact.

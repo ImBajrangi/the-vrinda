@@ -216,7 +216,7 @@ export const CharitraDarshan: React.FC<CharitraDarshanProps> = ({
             <div className="w-28 h-32 sm:w-32 sm:h-36 rounded-[14px] bg-[#FAF6EE] p-1.5 shrink-0">
               <img
                 src={detailPortrait}
-                alt={selectedBio.nameDevanagari}
+                alt={`${selectedBio.nameDevanagari} — ${selectedBio.tradition || 'सनातन संत परंपरा'} जीवन चरित्र चित्र`}
                 className={`w-full h-full object-cover ${getArtworkObjectPosition(detailPortrait)} rounded-[10px]`}
                 loading="eager"
                 decoding="async"
@@ -552,7 +552,7 @@ export const CharitraDarshan: React.FC<CharitraDarshanProps> = ({
                   <div className="w-full aspect-[4/3] rounded-[10px] overflow-hidden bg-[#EFE7D8] mb-3.5">
                     <img
                       src={portrait}
-                      alt={saint.nameDevanagari}
+                      alt={`${saint.nameDevanagari} — संत चरित्र चित्र`}
                       className={`w-full h-full object-cover ${getArtworkObjectPosition(portrait)}`}
                       loading={idx < 6 ? 'eager' : 'lazy'}
                       decoding="async"

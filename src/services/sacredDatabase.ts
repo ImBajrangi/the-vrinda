@@ -20,6 +20,7 @@ import feedTabsData from '../data/feedTabs.json';
 import { SacredPad, ScriptureHierarchyData, ChapterInfo, AuthorHierarchyInfo, EpicIndexData } from '../types/devotional';
 import { normalizeEpicChapterSlug, REVERSE_KAND_MAP } from '../utils/epicSlugs';
 import { safeDecodeDeep, stripSaintHonorifics, compactSaintKey } from '../utils/saintSlug';
+import { normalizeSearchText } from '../utils/searchPhonetics';
 import {
   cleanSacredString,
   extractPurePadaTitle,
@@ -1910,7 +1911,7 @@ export const SacredDatabase = {
    * Fast, Multi-Token Client-Side Search (< 5ms over all loaded padas and 43,000+ catalog items)
    */
   search(query: string, limit = 25): SacredPad[] {
-    const q = query.trim().toLowerCase();
+    const q = normalizeSearchText(query);
     if (!q) return allPadas.slice(0, limit);
 
     const tokens = q.split(/\s+/).filter(Boolean);
@@ -1918,11 +1919,12 @@ export const SacredDatabase = {
     const seenIds = new Set<string>();
 
     const queryResultCap = Math.max(limit * 3, 60);
-    // 1. Search fully loaded authentic padas in memory
+    // 1. Search fully loaded authentic padas in memory (with full Devanagari/nasal normalization)
     for (const pad of allPadas) {
-      const targetText = `${pad.titleDevanagari} ${pad.titleEnglish} ${pad.author} ${pad.rag} ${
-        pad.verses[0]?.linesDevanagari?.join(' ') || ''
-      }`.toLowerCase();
+      const allLines = (pad.verses || []).flatMap((v) => v.linesDevanagari || []).join(' ');
+      const targetText = normalizeSearchText(
+        `${pad.titleDevanagari} ${pad.titleEnglish} ${pad.author} ${pad.rag} ${allLines}`
+      );
 
       const matches = tokens.every((tok) => targetText.includes(tok));
       if (matches) {
@@ -1936,7 +1938,7 @@ export const SacredDatabase = {
     if (results.length < queryResultCap && searchCatalogItems.length > 0) {
       for (const item of searchCatalogItems) {
         if (seenIds.has(item.id)) continue;
-        const targetText = `${item.titleDevanagari} ${item.author} ${item.rag || ''}`.toLowerCase();
+        const targetText = normalizeSearchText(`${item.titleDevanagari} ${item.author} ${item.rag || ''}`);
         const matches = tokens.every((tok) => targetText.includes(tok));
         if (matches) {
           const stubPad = normalizeCanonicalPad({

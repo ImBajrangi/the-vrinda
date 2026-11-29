@@ -827,6 +827,31 @@ export class SacredSectionService {
           // continue
         }
       }
+
+      // Honorific / -ji normalized fallback (e.g. swami-haridas-ji -> swami-haridas)
+      const normKey = idOrSlug
+        .toLowerCase()
+        .replace(/^(?:shri|sri|swami|sant|goswami|maharshi|jagadguru|bhakta?)-+/g, '')
+        .replace(/-(?:ji|maharaj|mahaprabhu|swami|das)$/g, '')
+        .replace(/[^a-z0-9]/g, '');
+      if (normKey) {
+        const index = await this.getBiographiesIndex();
+        const hit = index.find((item) => {
+          const candidate = (item.slug || item.id)
+            .toLowerCase()
+            .replace(/^(?:shri|sri|swami|sant|goswami|maharshi|jagadguru|bhakta?)-+/g, '')
+            .replace(/-(?:ji|maharaj|mahaprabhu|swami|das)$/g, '')
+            .replace(/[^a-z0-9]/g, '');
+          return candidate === normKey || (candidate.length >= 5 && (candidate.includes(normKey) || normKey.includes(candidate)));
+        });
+        if (hit && hit.slug !== idOrSlug) {
+          const resolved = await this.getBiographyById(hit.slug);
+          if (resolved) {
+            memoryBios.set(idOrSlug, resolved);
+            return resolved;
+          }
+        }
+      }
     } catch {
       // ignore
     }

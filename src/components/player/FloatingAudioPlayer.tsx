@@ -32,6 +32,7 @@ import {
   type AudioEngineSnapshot,
 } from '../../utils/sacredAudioEngine';
 import { useSlidingIndicator } from '../../hooks/useSlidingIndicator';
+import { useKeyboardOpen } from '../../hooks/useKeyboardOpen';
 
 interface FloatingAudioPlayerProps {
   currentPad: SacredPad | null;
@@ -81,6 +82,7 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
   const [isScrubbing, setIsScrubbing] = useState(false);
   const [scrubOverrideTime, setScrubOverrideTime] = useState(0);
   const [engineSnap, setEngineSnap] = useState<AudioEngineSnapshot>(() => getAudioEngineSnapshot());
+  const isKeyboardOpen = useKeyboardOpen();
 
   const activeRowRef = useRef<HTMLButtonElement | null>(null);
   const queueFilterInputRef = useRef<HTMLInputElement | null>(null);
@@ -222,28 +224,31 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
   const hasPlayableVerses = Boolean(currentPad.verses && currentPad.verses.length > 0);
   const canPlay = Boolean(audioSrc || hasPlayableVerses);
 
+  const hideCollapsedForKeyboard = isKeyboardOpen && !isQueueOpen;
+  const effectiveDockOffsetClass = hideCollapsedForKeyboard
+    ? 'translate-y-[calc(100%+28px)] opacity-0 md:translate-y-0 md:opacity-100 duration-[220ms] ease-[cubic-bezier(0.4,0,0.2,1)]'
+    : isNavVisible && !isKeyboardOpen
+      ? '-translate-y-[64px] md:translate-y-0 opacity-100 duration-[320ms] ease-[cubic-bezier(0.22,1,0.36,1)]'
+      : 'translate-y-0 opacity-100 duration-[260ms] ease-[cubic-bezier(0.22,1,0.36,1)]';
+
   return (
-    // Relative GPU anchor: 8px gap above FloatingNavbar when visible, glides flush to bottom when dock hides
+    // Relative GPU anchor: 8px gap above FloatingNavbar when visible, hides or drops flush when mobile keyboard opens
     <aside
       aria-label="Floating Audio Player"
-      data-nav-visible={isNavVisible ? 'true' : 'false'}
+      data-nav-visible={isNavVisible && !isKeyboardOpen ? 'true' : 'false'}
       data-audio-src={audioSrc || (isSpeechMode ? 'speech:hi-IN' : '')}
-      className={`fixed bottom-2.5 min-[380px]:bottom-3.5 md:bottom-5 left-3 right-3 sm:left-4 sm:right-4 md:left-auto md:right-[88px] max-w-[366px] md:max-w-[396px] md:w-[396px] mx-auto md:mx-0 z-40 pointer-events-none transform-gpu will-change-transform ${
-        isNavVisible
-          ? '-translate-y-[64px] md:translate-y-0 duration-[320ms] ease-[cubic-bezier(0.22,1,0.36,1)]'
-          : 'translate-y-0 duration-[300ms] ease-[cubic-bezier(0.4,0,0.2,1)]'
-      } transition-transform`}
+      className={`fixed bottom-2.5 min-[380px]:bottom-3.5 md:bottom-5 left-3 right-3 sm:left-4 sm:right-4 md:left-auto md:right-[88px] max-w-[366px] md:max-w-[396px] md:w-[396px] mx-auto md:mx-0 z-40 pointer-events-none transform-gpu will-change-transform ${effectiveDockOffsetClass} transition-[transform,opacity]`}
     >
       <div
-        className={`pointer-events-auto relative bg-white border border-neutral-900/[0.06] shadow-[0_8px_28px_rgba(24,24,27,0.10),0_2px_6px_rgba(0,0,0,0.03)] text-[#18181B] overflow-hidden p-[6px] ${
-          isQueueOpen ? 'rounded-[28px]' : 'rounded-full'
+        className={`${hideCollapsedForKeyboard ? 'pointer-events-none md:pointer-events-auto' : 'pointer-events-auto'} relative bg-white border border-neutral-900/[0.06] shadow-[0_8px_28px_rgba(24,24,27,0.10),0_2px_6px_rgba(0,0,0,0.03)] text-[#18181B] overflow-hidden p-[6px] ${
+          isQueueOpen ? 'rounded-[28px] max-h-[calc(100dvh-76px)] md:max-h-none flex flex-col' : 'rounded-full'
         } ${isClosing ? 'apple-view-exit' : 'apple-view-enter'}`}
       >
         {/* Soft Cylindrical / Circular Warm Sanctuary Queue & Controls Sheet */}
         {isQueueOpen && (
-          <div className="mb-1.5 rounded-[22px] bg-[#FAF8F4] border border-amber-900/[0.07] p-2.5 space-y-2">
+          <div className="mb-1.5 rounded-[22px] bg-[#FAF8F4] border border-amber-900/[0.07] p-2.5 space-y-2 flex flex-col min-h-0 flex-1 overflow-hidden">
             {/* Compact Header Row */}
-            <div className="flex items-center justify-between gap-2 px-1">
+            <div className="flex items-center justify-between gap-2 px-1 shrink-0">
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5">
                   <span className="text-xs font-serif font-bold text-[#78350F]">
@@ -310,7 +315,7 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
             </div>
 
             {/* Expressive Material 3 Playbar Scrubber (0ms Flex-Split Handle & Gap — zero fill delay on drag) */}
-            <div className="px-3 py-1.5 rounded-full bg-white border border-amber-900/[0.06] flex items-center gap-2.5">
+            <div className="px-3 py-1.5 rounded-full bg-white border border-amber-900/[0.06] flex items-center gap-2.5 shrink-0">
               <span className="text-[10px] font-mono text-neutral-500 tabular-nums w-8 text-left shrink-0">
                 {isSpeechMode ? `${Math.round(currentTime)}/${Math.round(duration)}` : formatAudioTime(currentTime)}
               </span>
@@ -371,7 +376,7 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
             </div>
 
             {/* Pill Search Capsule */}
-            <div className="relative">
+            <div className="relative shrink-0">
               <Search className="w-3.5 h-3.5 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 ref={queueFilterInputRef}
@@ -380,7 +385,7 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
                 onChange={(e) => setQueueFilter(e.target.value)}
                 placeholder="पद नं. (1–84) या राग खोजें..."
                 aria-label="Filter Chaurasi queue"
-                className="w-full h-8 pl-8 pr-7 rounded-full bg-white border border-amber-900/[0.08] text-xs text-[#18181B] placeholder:text-neutral-400 focus:outline-none focus:border-amber-600"
+                className="w-full h-9 sm:h-8 pl-8 pr-7 rounded-full bg-white border border-amber-900/[0.08] text-base sm:text-xs text-[#18181B] placeholder:text-neutral-400 focus:outline-none focus:border-amber-600"
               />
               {queueFilter && (
                 <button
@@ -403,7 +408,7 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
                 ref={ragaTabListRef}
                 role="tablist"
                 aria-label="Filter queue by Raga"
-                className="relative flex items-center gap-1 p-1 rounded-full bg-white border border-amber-900/[0.06] overflow-x-auto no-scrollbar"
+                className="relative flex items-center gap-1 p-1 rounded-full bg-white border border-amber-900/[0.06] overflow-x-auto no-scrollbar shrink-0"
               >
                 {ragaPillStyle.ready && (
                   <span
@@ -467,7 +472,7 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
             <div
               role="list"
               aria-label="Shri Hit Chaurasi Ji Audio Queue"
-              className="max-h-[min(34dvh,225px)] overflow-y-auto overscroll-contain space-y-1.5 pr-0.5"
+              className={`${isKeyboardOpen ? 'max-h-[min(22dvh,136px)]' : 'max-h-[min(34dvh,225px)]'} flex-1 min-h-0 overflow-y-auto overscroll-contain space-y-1.5 pr-0.5`}
             >
               {queueLoading && queue.length === 0 ? (
                 <div className="py-5 flex items-center justify-center gap-2 text-xs text-neutral-500">
@@ -532,7 +537,7 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
         )}
 
         {/* Calm Primary Cylindrical Bar (Exact 56px sibling to bottom nav dock) */}
-        <div className="flex items-center justify-between gap-2 h-[44px]">
+        <div className="flex items-center justify-between gap-2 h-[44px] shrink-0">
           {/* Material 3 Circular Progress Track Framing Inner Sunlit Coin -> Tap opens Full Pad Lyrics */}
           <button
             type="button"
@@ -616,7 +621,7 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
             <button
               type="button"
               onClick={onTogglePlay}
-              disabled={!canPlay}
+              disabled={!canPlay || isBuffering}
               aria-busy={isBuffering}
               aria-label={isPlaying ? 'Pause' : 'Play'}
               className="w-10 h-10 rounded-full bg-[#FACC15] hover:bg-[#FDE047] text-[#18181B] flex items-center justify-center font-bold active:scale-95 transition-colors cursor-pointer disabled:opacity-50"

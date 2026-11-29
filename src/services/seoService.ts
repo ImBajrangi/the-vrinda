@@ -15,6 +15,7 @@ export interface SEOConfig {
   keywords?: string[];
   ogType?: 'website' | 'article' | 'book';
   ogImage?: string;
+  ogImageAlt?: string;
   pad?: SacredPad;
   tab?: NavTab;
   grantha?: {
@@ -105,6 +106,7 @@ export interface SEOMetadataResult {
   keywords: string[];
   ogType: string;
   ogImage: string;
+  ogImageAlt: string;
   schemas: any[];
   htmlHead: string;
 }
@@ -154,7 +156,7 @@ export function generateSEOMetadata(config: SEOConfig = {}): SEOMetadataResult {
     const pad = config.pad;
     const titleClean = pad.titleDevanagari.split(' - ')[0].trim();
     const granthaLabel = (config.grantha?.name) || pad.collectionId || 'रसिक वाणी संग्रह';
-    title = `${titleClean} - ${pad.author || 'रसिक संत'} | ${granthaLabel} • ${DEFAULT_SEO.siteName}`;
+    title = `${titleClean} — ${pad.author || 'रसिक संत'} | मूल पाठ व भावार्थ (${granthaLabel}) • वृन्दोपनिषद्`;
   } else if (title) {
     title = /वृन्दोपनिषद्|vrindopnishad/i.test(title) ? title : `${title} | ${DEFAULT_SEO.siteName}`;
   } else {
@@ -166,7 +168,7 @@ export function generateSEOMetadata(config: SEOConfig = {}): SEOMetadataResult {
     const titleClean = pad.titleDevanagari.split(' - ')[0].trim();
     const firstLine = pad.verses?.[0]?.linesDevanagari?.[0] || titleClean;
     const granthaLabel = (config.grantha?.name) || pad.collectionId || 'रसिक वाणी संग्रह';
-    description = `«${firstLine.slice(0, 85)}...» पढ़िए ${titleClean} का प्रामाणिक मूल पाठ व सरल भावार्थ। रचयिता: ${pad.author || 'रसिक संत'} (${granthaLabel})। नित्य निकुंज रस व स्वाध्याय।`;
+    description = `«${firstLine.slice(0, 85)}» — पढ़िए ${titleClean} का प्रामाणिक मूल पाठ, शब्दार्थ व सरल भावार्थ। रचयिता: ${pad.author || 'रसिक संत'} (${granthaLabel}${pad.rag ? `, राग ${pad.rag}` : ''})।`;
   } else if (!description) {
     description = DEFAULT_SEO.description;
   }
@@ -179,6 +181,23 @@ export function generateSEOMetadata(config: SEOConfig = {}): SEOMetadataResult {
       ? window.location.href
       : DEFAULT_SEO.baseUrl);
   const ogImage = config.ogImage || DEFAULT_SEO.defaultImage;
+  const ogImageAlt =
+    config.ogImageAlt ||
+    (config.pad
+      ? `${config.pad.author || 'रसिक संत'} — ${config.pad.titleDevanagari.split(' - ')[0].trim()} चित्र`
+      : config.author
+      ? `${config.author.name} — श्री धाम वृन्दावन रसिक संत चित्र`
+      : config.biography
+      ? `${config.biography.nameDevanagari} — संत जीवन चरित्र चित्र`
+      : config.place
+      ? `${config.place.nameDevanagari} — दिव्य तीर्थ धाम दर्शन चित्र`
+      : config.ritual
+      ? `${config.ritual.titleDevanagari} — नित्य उपासना दर्शन चित्र`
+      : config.story
+      ? `${config.story.titleDevanagari} — पावन कथा व ब्रज लीला चित्र`
+      : config.festival
+      ? `${config.festival.name} — ब्रज महोत्सव दिव्य दर्शन`
+      : 'श्री बांके बिहारी जी एवं वृन्दावन धाम दिव्य दर्शन — वृन्दोपनिषद् 2.0');
   const ogType = config.ogType || (config.pad ? 'article' : 'website');
   const keywords = config.keywords || DEFAULT_SEO.keywords;
 
@@ -813,6 +832,7 @@ export function generateSEOMetadata(config: SEOConfig = {}): SEOMetadataResult {
   const escapedKeywords = escapeHtml(keywords.join(', '));
   const escapedCanonical = escapeHtml(canonicalUrl);
   const escapedOgImage = escapeHtml(ogImage);
+  const escapedOgImageAlt = escapeHtml(ogImageAlt);
 
   const headLines = [
     `<title>${escapedTitle}</title>`,
@@ -828,11 +848,13 @@ export function generateSEOMetadata(config: SEOConfig = {}): SEOMetadataResult {
     `<meta property="og:url" content="${escapedCanonical}" />`,
     `<meta property="og:type" content="${ogType}" />`,
     `<meta property="og:image" content="${escapedOgImage}" />`,
+    `<meta property="og:image:alt" content="${escapedOgImageAlt}" />`,
     `<meta property="og:locale" content="hi_IN" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${escapedTitle}" />`,
     `<meta name="twitter:description" content="${escapedDesc}" />`,
     `<meta name="twitter:image" content="${escapedOgImage}" />`,
+    `<meta name="twitter:image:alt" content="${escapedOgImageAlt}" />`,
     `<script id="vrindopnisad-schema" type="application/ld+json">\n${JSON.stringify(schemas, null, 2)}\n</script>`,
   ];
 
@@ -843,6 +865,7 @@ export function generateSEOMetadata(config: SEOConfig = {}): SEOMetadataResult {
     keywords,
     ogType,
     ogImage,
+    ogImageAlt,
     schemas,
     htmlHead: headLines.join('\n    '),
   };
@@ -885,6 +908,7 @@ class SEOService {
     this.setMetaTag('property', 'og:url', metadata.canonicalUrl);
     this.setMetaTag('property', 'og:type', metadata.ogType);
     this.setMetaTag('property', 'og:image', metadata.ogImage);
+    this.setMetaTag('property', 'og:image:alt', metadata.ogImageAlt);
     this.setMetaTag('property', 'og:locale', 'hi_IN');
 
     // 5. Twitter Card Tags
@@ -892,6 +916,7 @@ class SEOService {
     this.setMetaTag('name', 'twitter:title', metadata.title);
     this.setMetaTag('name', 'twitter:description', metadata.description);
     this.setMetaTag('name', 'twitter:image', metadata.ogImage);
+    this.setMetaTag('name', 'twitter:image:alt', metadata.ogImageAlt);
 
     // 6. Structured Data (JSON-LD)
     let script = document.getElementById('vrindopnisad-schema') as HTMLScriptElement | null;

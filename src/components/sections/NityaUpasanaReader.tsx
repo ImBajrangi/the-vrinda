@@ -625,7 +625,7 @@ export const NityaUpasanaReader: React.FC<NityaUpasanaReaderProps> = ({
             <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-[14px] overflow-hidden bg-[#EFE7D8] shrink-0">
               <img
                 src={ritualArt}
-                alt={selectedRitual.deityDevanagari}
+                alt={`${selectedRitual.titleDevanagari} (${selectedRitual.deityDevanagari}) — नित्य उपासना दिव्य दर्शन`}
                 className={`w-full h-full object-cover ${getArtworkObjectPosition(ritualArt)}`}
                 loading="eager"
                 decoding="async"
@@ -813,7 +813,7 @@ export const NityaUpasanaReader: React.FC<NityaUpasanaReaderProps> = ({
                   <div className="aspect-[16/10] w-full rounded-[10px] overflow-hidden bg-[#EFE7D8] mb-3.5">
                     <img
                       src={art}
-                      alt={ritual.titleDevanagari}
+                      alt={`${ritual.titleDevanagari} — आरती एवं स्तुति चित्र`}
                       className={`w-full h-full object-cover ${getArtworkObjectPosition(art)}`}
                       loading={idx < 6 ? 'eager' : 'lazy'}
                       decoding="async"

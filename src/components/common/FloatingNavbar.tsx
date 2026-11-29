@@ -1,5 +1,6 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Home, BookOpen, Feather, Award, Users } from 'lucide-react';
+import { useKeyboardOpen } from '../../hooks/useKeyboardOpen';
 
 export type NavTab =
   | 'smaran'
@@ -158,24 +159,27 @@ export const FloatingNavbar: React.FC<FloatingNavbarProps> = ({
     return () => ro.disconnect();
   }, [activeIndex]);
 
+  const isKeyboardOpen = useKeyboardOpen();
+  const effectiveVisible = isVisible && !isKeyboardOpen;
+
   return (
-    // Minimal icon-only mobile dock (< md): clean matte #FEF08A sliding cylindrical pill + smooth scroll hide
+    // Minimal icon-only mobile dock (< md): clean matte #FEF08A sliding cylindrical pill + hides when keyboard opens
     <div
       style={{
-        transform: isVisible ? 'translate3d(0, 0, 0)' : 'translate3d(0, calc(100% + 24px), 0)',
-        transition: isVisible
+        transform: effectiveVisible ? 'translate3d(0, 0, 0)' : 'translate3d(0, calc(100% + 24px), 0)',
+        transition: effectiveVisible
           ? 'transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease'
-          : 'transform 300ms cubic-bezier(0.4, 0, 0.2, 1), opacity 260ms ease',
+          : 'transform 220ms cubic-bezier(0.4, 0, 0.2, 1), opacity 180ms ease',
       }}
       className={`md:hidden fixed bottom-2.5 min-[380px]:bottom-3.5 left-0 right-0 z-40 flex items-center justify-center px-3 max-w-md w-full mx-auto pointer-events-none box-border will-change-transform ${
-        isVisible ? 'opacity-100' : 'opacity-0'
+        effectiveVisible ? 'opacity-100' : 'opacity-0'
       }`}
     >
       {/* Concentric floating dock: true cylindrical rounded-full caps + soft circular seats + flat matte #FEF08A sliding cylinder */}
       <nav
         aria-label="Mobile Navigation"
         className={`relative w-full max-w-[336px] h-[56px] rounded-full bg-white border border-neutral-900/[0.06] shadow-[0_8px_28px_rgba(24,24,27,0.10),0_2px_6px_rgba(0,0,0,0.03)] flex items-center p-[6px] gap-1.5 box-border transform-gpu touch-manipulation select-none ${
-          isVisible ? 'pointer-events-auto' : 'pointer-events-none'
+          effectiveVisible ? 'pointer-events-auto' : 'pointer-events-none'
         }`}
       >
         <div ref={trackRef} className="relative flex-1 min-w-0 h-full flex items-center justify-between gap-1">

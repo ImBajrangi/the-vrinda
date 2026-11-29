@@ -115,7 +115,7 @@ export const NityaSevaCard: React.FC<NityaSevaCardProps> = ({
         <div className="md:col-span-5 aspect-[16/10] md:aspect-[4/3] w-full rounded-[12px] overflow-hidden bg-[#EFE7D8]">
           <img
             src={activeImage}
-            alt={templeName}
+            alt={`${templeName} — श्री वृन्दावन धाम प्रत्यक्ष दर्शन`}
             className="w-full h-full object-cover object-[center_28%]"
             loading="eager"
             decoding="async"
@@ -198,7 +198,7 @@ export const NityaSevaCard: React.FC<NityaSevaCardProps> = ({
       <div className="aspect-[16/10] w-full rounded-[10px] overflow-hidden bg-[#EFE7D8]">
         <img
           src={activeImage}
-          alt={templeName}
+          alt={`${templeName} — नित्य अष्टयाम मंदिर दर्शन`}
           className="w-full h-full object-cover object-[center_20%]"
           loading="eager"
           decoding="async"

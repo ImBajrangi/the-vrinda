@@ -23,6 +23,8 @@ import { getSaintPortrait, getBookCoverConfig } from '../../services/devotionalV
 import { IOSSpinner, navigationProgress } from './IOSActivityIndicator';
 import { queueAgentEvent } from '../../utils/agentQueue';
 import { CorrelationService } from '../../services/correlationService';
+import { normalizeSearchText, toPhoneticLatin } from '../../utils/searchPhonetics';
+import { queryUniversalSearch, type UniversalSearchHit } from '../../services/searchService';
 import {
   SEED_STORIES,
   SEED_PLACES,
@@ -31,66 +33,15 @@ import {
 
 export type SearchFilterType = 'all' | 'padas' | 'saints' | 'granthas';
 
-// Lightweight Devanagari <-> Hinglish/ITRANS phonetic normalizer for bilingual search
-const PHONETIC_DEV_MAP: Record<string, string> = {
-  'अ': 'a', 'आ': 'a', 'इ': 'i', 'ई': 'i', 'उ': 'u', 'ऊ': 'u', 'ऋ': 'ri', 'ए': 'e', 'ऐ': 'e', 'ओ': 'o', 'औ': 'o',
-  'ा': 'a', 'ि': 'i', 'ी': 'i', 'ु': 'u', 'ू': 'u', 'ृ': 'ri', 'े': 'e', 'ै': 'e', 'ो': 'o', 'ौ': 'o',
-  'ं': 'n', 'ँ': 'n', 'ः': 'h', '्': '', '़': '',
-  'क': 'k', 'ख': 'kh', 'ग': 'g', 'घ': 'gh', 'ङ': 'n',
-  'च': 'ch', 'छ': 'chh', 'ज': 'j', 'झ': 'jh', 'ञ': 'n',
-  'ट': 't', 'ठ': 'th', 'ड': 'd', 'ढ': 'dh', 'ण': 'n',
-  'त': 't', 'थ': 'th', 'द': 'd', 'ध': 'dh', 'न': 'n',
-  'प': 'p', 'फ': 'ph', 'ब': 'b', 'भ': 'bh', 'म': 'm',
-  'य': 'y', 'र': 'r', 'ल': 'l', 'व': 'v', 'श': 'sh', 'ष': 'sh', 'स': 's', 'ह': 'h',
-  'क़': 'k', 'ख़': 'kh', 'ग़': 'g', 'ज़': 'j', 'ड़': 'r', 'ढ़': 'rh', 'फ़': 'ph',
-};
-
-function toPhoneticLatin(input: string): string {
-  if (!input) return '';
-  let out = '';
-  const chars = Array.from(input.toLowerCase());
-  for (let i = 0; i < chars.length; i++) {
-    const ch = chars[i];
-    const mapped = PHONETIC_DEV_MAP[ch];
-    if (mapped !== undefined) {
-      out += mapped;
-      // Inherent schwa 'a' after Devanagari consonant when followed by another consonant or anusvara/visarga
-      const isConsonant = ch >= 'क' && ch <= 'ह';
-      const next = chars[i + 1];
-      const nextTakesInherentA = next && ((next >= 'क' && next <= 'ह') || next === 'ं' || next === 'ँ' || next === 'ः');
-      if (isConsonant && nextTakesInherentA) {
-        out += 'a';
-      }
-    } else if (/[a-z0-9\s]/.test(ch)) {
-      out += ch;
-    } else {
-      out += ' ';
-    }
-  }
-  return out
-    .replace(/aa+/g, 'a')
-    .replace(/ee+|ii+/g, 'i')
-    .replace(/oo+|uu+/g, 'u')
-    .replace(/au/g, 'o')
-    .replace(/ai/g, 'e')
-    .replace(/w/g, 'v')
-    .replace(/f/g, 'ph')
-    .replace(/z/g, 'j')
-    .replace(/ksh|x/g, 'ksh')
-    .replace(/\b([a-z]{3,})a\b/g, '$1')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
 function matchesBilingual(query: string, ...fields: (string | undefined)[]): boolean {
-  const qRaw = query.trim().toLowerCase();
+  const qRaw = normalizeSearchText(query);
   if (!qRaw) return true;
   const qPhonetic = toPhoneticLatin(qRaw);
   const qTokens = qPhonetic ? qPhonetic.split(' ').filter(Boolean) : [];
 
   for (const field of fields) {
     if (!field) continue;
-    const fLower = field.toLowerCase();
+    const fLower = normalizeSearchText(field);
     if (fLower.includes(qRaw)) return true;
     if (qPhonetic.length >= 2) {
       const fPhonetic = toPhoneticLatin(fLower);
@@ -105,6 +56,7 @@ type CombinedItem =
   | { type: 'grantha'; data: CanonicalGrantha }
   | { type: 'saint'; data: CanonicalSaint }
   | { type: 'pad'; data: SacredPad }
+  | { type: 'universal-link'; hit: UniversalSearchHit }
   | { type: 'place'; data: typeof SEED_PLACES[0] }
   | { type: 'ritual'; data: typeof SEED_RITUALS[0] }
   | { type: 'story'; data: typeof SEED_STORIES[0] };
@@ -142,6 +94,8 @@ export const SpotlightSearchModal: React.FC<SpotlightSearchModalProps> = ({
   const [debouncedQuery, setDebouncedQuery] = useState('');
   const [activeFilter, setActiveFilter] = useState<SearchFilterType>('all');
   const [selectedIdx, setSelectedIdx] = useState<number>(0);
+  const [universalHits, setUniversalHits] = useState<UniversalSearchHit[]>([]);
+  const [isSearchingUniversal, setIsSearchingUniversal] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
   // Real-time Ashtayama Prahar context for divine relatability
@@ -157,12 +111,36 @@ export const SpotlightSearchModal: React.FC<SpotlightSearchModalProps> = ({
     return () => clearTimeout(handler);
   }, [query]);
 
-  // Query Supabase remote backup server database in background for complete coverage
+  // Universal Hybrid Whole-Corpus + Semantic AI Search (/api/search -> Vectorize + 256 Shards)
   useEffect(() => {
-    if (debouncedQuery.trim().length >= 2) {
-      SacredDatabase.searchRemote(debouncedQuery).catch(() => {});
+    const trimmed = debouncedQuery.trim();
+    if (!isOpen || trimmed.length < 2) {
+      setUniversalHits([]);
+      setIsSearchingUniversal(false);
+      return;
     }
-  }, [debouncedQuery]);
+    const controller = new AbortController();
+    let cancelled = false;
+    setIsSearchingUniversal(true);
+    queryUniversalSearch(trimmed, 'all', 36, controller.signal)
+      .then((res) => {
+        if (!cancelled && res && Array.isArray(res.results)) {
+          setUniversalHits(res.results);
+        }
+      })
+      .catch((err) => {
+        if (err?.name !== 'AbortError') {
+          SacredDatabase.searchRemote(trimmed).catch(() => {});
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setIsSearchingUniversal(false);
+      });
+    return () => {
+      cancelled = true;
+      controller.abort();
+    };
+  }, [debouncedQuery, isOpen]);
 
   // Lazy-load complete search catalog on first modal open
   useEffect(() => {
@@ -239,12 +217,49 @@ export const SpotlightSearchModal: React.FC<SpotlightSearchModalProps> = ({
     });
   }, []);
 
-  // 1. Searched Padas with Intelligent Deduplication + Bilingual Hinglish/Phonetic Matching
-  const searchedPadas = useMemo(() => {
+  type PadWithSearchMeta = SacredPad & { _searchExcerpt?: string; _matchedBy?: UniversalSearchHit['matchedBy'] };
+
+  // 1. Searched Padas: Fuse instant local hits + Edge Hybrid/Semantic/Whole-Text Pad hits
+  const searchedPadas = useMemo<PadWithSearchMeta[]>(() => {
     const q = debouncedQuery.trim();
-    const raw = SacredDatabase.search(debouncedQuery, q ? 50 : 28);
-    const seenIds = new Set(raw.map((p) => p.id));
-    const combinedRaw = [...raw];
+    const raw = SacredDatabase.search(debouncedQuery, q ? 40 : 28);
+    const seenIds = new Set<string>();
+    const combinedRaw: PadWithSearchMeta[] = [];
+
+    // Prioritize high-relevance universal full-corpus pad hits first when searching
+    if (q.length >= 2 && universalHits.length > 0) {
+      for (const hit of universalHits) {
+        if (hit.type !== 'p') continue;
+        if (seenIds.has(hit.id)) continue;
+        const hydrated = SacredDatabase.getPadById(hit.id);
+        const padItem: PadWithSearchMeta = hydrated
+          ? { ...hydrated, _searchExcerpt: hit.excerpt, _matchedBy: hit.matchedBy }
+          : {
+              id: hit.id,
+              slug: hit.id,
+              collectionId: hit.collection || 'rasik-vani-sangrah',
+              titleDevanagari: hit.title,
+              titleEnglish: '',
+              author: hit.sub.split(' • राग ')[0] || 'रसिक संत',
+              rag: hit.sub.includes(' • राग ') ? hit.sub.split(' • राग ')[1] : '',
+              index: 1,
+              isStub: true,
+              verses: hit.excerpt
+                ? [{ stanzaNumber: 1, linesDevanagari: [hit.excerpt] }]
+                : [],
+              _searchExcerpt: hit.excerpt,
+              _matchedBy: hit.matchedBy,
+            };
+        combinedRaw.push(padItem);
+        seenIds.add(hit.id);
+      }
+    }
+
+    for (const p of raw) {
+      if (seenIds.has(p.id)) continue;
+      combinedRaw.push(p);
+      seenIds.add(p.id);
+    }
 
     if (q && /[a-zA-Z]/.test(q) && combinedRaw.length < 30) {
       const allPadas = SacredDatabase.getAllPadas();
@@ -260,66 +275,149 @@ export const SpotlightSearchModal: React.FC<SpotlightSearchModalProps> = ({
     }
 
     const seenTitles = new Set<string>();
-    const deduped: SacredPad[] = [];
+    const deduped: PadWithSearchMeta[] = [];
 
     for (const p of combinedRaw) {
       const { title } = extractPurePadaTitle(p.titleDevanagari);
-      const normalized = title.replace(/\s+/g, '').replace(/[-–—]/g, '');
-      if (seenTitles.has(normalized)) continue;
-      seenTitles.add(normalized);
+      const normalized = normalizeSearchText(title).replace(/\s+/g, '');
+      if (normalized && seenTitles.has(normalized)) continue;
+      if (normalized) seenTitles.add(normalized);
       deduped.push(p);
     }
     return deduped;
-  }, [debouncedQuery, dbVersion]);
+  }, [debouncedQuery, dbVersion, universalHits]);
 
-  // 2. Searched Saints
+  // 1b. Searched Epic Verses & Chapters (from whole 28,680+ epic shlokas & 781 chapters!)
+  const searchedEpicHits = useMemo<UniversalSearchHit[]>(() => {
+    const q = debouncedQuery.trim();
+    if (q.length < 2) return [];
+    return universalHits.filter((h) => h.type === 'e' || h.type === 'c').slice(0, 12);
+  }, [debouncedQuery, universalHits]);
+
+  // 2. Searched Saints (local phonetic + universal saint hits)
   const searchedSaints = useMemo(() => {
     const allSaints = SacredDatabase.getAllSaints();
     const q = debouncedQuery.trim();
     if (!q) return allSaints.slice(0, 8);
-    return allSaints.filter((s) => matchesBilingual(q, s.name, s.nameEng, s.tradition));
-  }, [debouncedQuery]);
+    const localHits = allSaints.filter((s) => matchesBilingual(q, s.name, s.nameEng, s.tradition));
+    const seen = new Set(localHits.map((s) => s.slug || s.id));
+    for (const uh of universalHits) {
+      if (uh.type !== 's') continue;
+      const saint = allSaints.find((s) => (s.slug || s.id) === uh.id || s.name === uh.title);
+      if (saint && !seen.has(saint.slug || saint.id)) {
+        seen.add(saint.slug || saint.id);
+        localHits.push(saint);
+      }
+    }
+    return localHits;
+  }, [debouncedQuery, universalHits]);
 
-  // 3. Searched Granthas
+  // 3. Searched Granthas (local + universal grantha hits)
   const searchedGranthas = useMemo(() => {
     const allGranthas = SacredDatabase.getAllGranthas();
     const q = debouncedQuery.trim();
     if (!q) return allGranthas.slice(0, 6);
-    return allGranthas.filter((g) => matchesBilingual(q, g.name, g.id, g.author));
-  }, [debouncedQuery]);
+    const localHits = allGranthas.filter((g) => matchesBilingual(q, g.name, g.id, g.author, g.description));
+    const seen = new Set(localHits.map((g) => g.id));
+    for (const uh of universalHits) {
+      if (uh.type !== 'g') continue;
+      const grantha = allGranthas.find((g) => g.id === uh.id);
+      if (grantha && !seen.has(grantha.id)) {
+        seen.add(grantha.id);
+        localHits.push(grantha);
+      }
+    }
+    return localHits;
+  }, [debouncedQuery, universalHits]);
 
-  // 4. Searched Sacred Sections (Places, Rituals, Stories)
-  const searchedSacredSections = useMemo(() => {
+  // 4. Searched Sacred Sections (Places, Rituals, Stories, Biographies, Glossary, Topical Guides)
+  const searchedUniversalSections = useMemo<UniversalSearchHit[]>(() => {
     const q = debouncedQuery.trim();
     if (!q) return [];
+    const out: UniversalSearchHit[] = [];
+    const seen = new Set<string>();
 
-    const matchedPlaces = SEED_PLACES.filter((p) =>
-      matchesBilingual(q, p.nameDevanagari, p.name, p.regionNameHindi, ...(p.tags || []))
-    ).slice(0, 2);
+    for (const uh of universalHits) {
+      if (uh.type === 'b' || uh.type === 'l' || uh.type === 'r' || uh.type === 'k' || uh.type === 'd' || uh.type === 'w') {
+        const key = `${uh.type}:${uh.id}`;
+        if (!seen.has(key)) {
+          seen.add(key);
+          out.push(uh);
+        }
+      }
+    }
 
-    const matchedRituals = SEED_RITUALS.filter((r) =>
-      matchesBilingual(q, r.titleDevanagari, r.title, r.categoryHindi, r.deityDevanagari)
-    ).slice(0, 2);
-
-    const matchedStories = SEED_STORIES.filter((s) =>
-      matchesBilingual(q, s.titleDevanagari, s.title, s.categoryHindi, ...(s.tags || []))
-    ).slice(0, 2);
-
-    return [
-      ...matchedPlaces.map((p) => ({ type: 'place' as const, data: p })),
-      ...matchedRituals.map((r) => ({ type: 'ritual' as const, data: r })),
-      ...matchedStories.map((s) => ({ type: 'story' as const, data: s })),
-    ];
-  }, [debouncedQuery]);
+    for (const p of SEED_PLACES) {
+      if (seen.has(`l:${p.slug}`)) continue;
+      if (matchesBilingual(q, p.nameDevanagari, p.name, p.regionNameHindi, ...(p.tags || []))) {
+        seen.add(`l:${p.slug}`);
+        out.push({
+          type: 'l',
+          id: p.slug,
+          title: p.nameDevanagari,
+          sub: p.regionNameHindi,
+          collection: 'place',
+          route: `/place/${p.slug}`,
+          excerpt: p.briefSignificance || '',
+          score: 50,
+          matchedBy: 'phonetic',
+        });
+      }
+    }
+    for (const r of SEED_RITUALS) {
+      if (seen.has(`r:${r.slug}`)) continue;
+      if (matchesBilingual(q, r.titleDevanagari, r.title, r.categoryHindi, r.deityDevanagari)) {
+        seen.add(`r:${r.slug}`);
+        out.push({
+          type: 'r',
+          id: r.slug,
+          title: r.titleDevanagari,
+          sub: r.categoryHindi,
+          collection: 'ritual',
+          route: `/ritual/${r.slug}`,
+          excerpt: '',
+          score: 50,
+          matchedBy: 'phonetic',
+        });
+      }
+    }
+    for (const s of SEED_STORIES) {
+      if (seen.has(`k:${s.slug}`)) continue;
+      if (matchesBilingual(q, s.titleDevanagari, s.title, s.categoryHindi, ...(s.tags || []))) {
+        seen.add(`k:${s.slug}`);
+        out.push({
+          type: 'k',
+          id: s.slug,
+          title: s.titleDevanagari,
+          sub: s.categoryHindi,
+          collection: 'story',
+          route: `/story/${s.slug}`,
+          excerpt: s.summary || '',
+          score: 50,
+          matchedBy: 'phonetic',
+        });
+      }
+    }
+    return out.slice(0, 8);
+  }, [debouncedQuery, universalHits]);
 
   const totalResults =
-    searchedGranthas.length + searchedSaints.length + searchedPadas.length + searchedSacredSections.length;
+    searchedGranthas.length +
+    searchedEpicHits.length +
+    searchedSaints.length +
+    searchedPadas.length +
+    searchedUniversalSections.length;
 
   // Displayed items strictly filtered by the selected tab
   const displayedGranthas = useMemo(() => {
     if (activeFilter !== 'all' && activeFilter !== 'granthas') return [];
     return activeFilter === 'all' ? searchedGranthas.slice(0, 2) : searchedGranthas;
   }, [activeFilter, searchedGranthas]);
+
+  const displayedEpicHits = useMemo(() => {
+    if (activeFilter !== 'all' && activeFilter !== 'granthas') return [];
+    return activeFilter === 'all' ? searchedEpicHits.slice(0, 4) : searchedEpicHits;
+  }, [activeFilter, searchedEpicHits]);
 
   const displayedSaints = useMemo(() => {
     if (activeFilter !== 'all' && activeFilter !== 'saints') return [];
@@ -328,26 +426,28 @@ export const SpotlightSearchModal: React.FC<SpotlightSearchModalProps> = ({
 
   const displayedPadas = useMemo(() => {
     if (activeFilter !== 'all' && activeFilter !== 'padas') return [];
-    return activeFilter === 'all' ? searchedPadas.slice(0, 14) : searchedPadas;
+    return activeFilter === 'all' ? searchedPadas.slice(0, 12) : searchedPadas;
   }, [activeFilter, searchedPadas]);
 
   // Combined items list for keyboard navigation
   const combinedResults = useMemo<CombinedItem[]>(() => {
     const list: CombinedItem[] = [];
     if (activeFilter === 'all') {
-      for (const sec of searchedSacredSections) list.push(sec);
+      for (const p of displayedPadas) list.push({ type: 'pad', data: p });
+      for (const ep of displayedEpicHits) list.push({ type: 'universal-link', hit: ep });
+      for (const sec of searchedUniversalSections.slice(0, 4)) list.push({ type: 'universal-link', hit: sec });
       for (const s of displayedSaints) list.push({ type: 'saint', data: s });
       for (const g of displayedGranthas) list.push({ type: 'grantha', data: g });
-      for (const p of displayedPadas) list.push({ type: 'pad', data: p });
     } else if (activeFilter === 'padas') {
       for (const p of displayedPadas) list.push({ type: 'pad', data: p });
     } else if (activeFilter === 'saints') {
       for (const s of displayedSaints) list.push({ type: 'saint', data: s });
     } else if (activeFilter === 'granthas') {
       for (const g of displayedGranthas) list.push({ type: 'grantha', data: g });
+      for (const ep of displayedEpicHits) list.push({ type: 'universal-link', hit: ep });
     }
     return list;
-  }, [displayedSaints, displayedGranthas, displayedPadas, searchedSacredSections, activeFilter]);
+  }, [displayedSaints, displayedGranthas, displayedEpicHits, displayedPadas, searchedUniversalSections, activeFilter]);
 
   // Reset keyboard index on query/filter change
   useEffect(() => {
@@ -387,6 +487,8 @@ export const SpotlightSearchModal: React.FC<SpotlightSearchModalProps> = ({
             } else if (target.type === 'pad') {
               onSelectPad(target.data);
               onClose();
+            } else if (target.type === 'universal-link') {
+              window.location.href = target.hit.route;
             } else if (target.type === 'place') {
               window.location.href = `/place/${target.data.slug}`;
             } else if (target.type === 'ritual') {
@@ -419,7 +521,7 @@ export const SpotlightSearchModal: React.FC<SpotlightSearchModalProps> = ({
     { id: 'all', label: 'समस्त नेक्सस', count: totalResults },
     { id: 'padas', label: 'पदावली', count: searchedPadas.length },
     { id: 'saints', label: 'रसिक संत', count: searchedSaints.length },
-    { id: 'granthas', label: 'पावन ग्रन्थ', count: searchedGranthas.length },
+    { id: 'granthas', label: 'पावन ग्रन्थ', count: searchedGranthas.length + searchedEpicHits.length },
   ];
 
   const isQueryEmpty = !query.trim();
@@ -451,7 +553,7 @@ export const SpotlightSearchModal: React.FC<SpotlightSearchModalProps> = ({
               placeholder="पद, संत, ग्रन्थ या राग खोजें..."
               className="flex-1 min-w-0 bg-transparent text-[16px] sm:text-[17px] font-sans font-normal text-stone-850 dark:text-stone-100 placeholder:text-stone-400 placeholder:font-normal outline-none"
             />
-            {query !== debouncedQuery && (
+            {(query !== debouncedQuery || isSearchingUniversal) && (
               <IOSSpinner size="xs" theme="amber" className="shrink-0" />
             )}
             {query && (
@@ -613,7 +715,7 @@ export const SpotlightSearchModal: React.FC<SpotlightSearchModalProps> = ({
                         <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-full overflow-hidden shrink-0 border border-amber-200/60 shadow-xs">
                           <img
                             src={getSaintPortrait(s)}
-                            alt={s.name}
+                            alt={`${s.name} — रसिक संत चित्र`}
                             className="w-full h-full object-cover object-top"
                             loading="lazy"
                           />
@@ -720,7 +822,7 @@ export const SpotlightSearchModal: React.FC<SpotlightSearchModalProps> = ({
                           <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full overflow-hidden shrink-0 border border-amber-200/60 shadow-2xs">
                             <img
                               src={portrait}
-                              alt={pad.author}
+                              alt={`${pad.author || 'रसिक संत'} — वाणी रचयिता संत चित्र`}
                               className="w-full h-full object-cover object-top"
                               loading="lazy"
                             />
@@ -844,7 +946,7 @@ export const SpotlightSearchModal: React.FC<SpotlightSearchModalProps> = ({
                             <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full overflow-hidden shrink-0 bg-amber-50 flex items-center justify-center">
                               <img
                                 src={portrait}
-                                alt={pad.author}
+                                alt={`${pad.author || 'रसिक संत'} — पद रचयिता संत चित्र`}
                                 className="w-full h-full object-cover object-top"
                                 loading="lazy"
                                 onError={(e) => {
@@ -867,10 +969,20 @@ export const SpotlightSearchModal: React.FC<SpotlightSearchModalProps> = ({
                                   </span>
                                 )}
                               </div>
+                              {(pad._searchExcerpt || pad.verses?.[0]?.linesDevanagari?.[0]) && (
+                                <p className="text-[11.5px] font-laila text-stone-600 dark:text-stone-400 truncate mt-1">
+                                  {pad._searchExcerpt || pad.verses?.[0]?.linesDevanagari?.slice(0, 2).join(' ')}
+                                </p>
+                              )}
                             </div>
                           </div>
 
                           <div className="flex items-center gap-2 shrink-0">
+                            {(pad._matchedBy === 'semantic' || pad._matchedBy === 'hybrid') && (
+                              <span className="hidden sm:inline-block text-[10px] font-serif text-emerald-800 dark:text-emerald-300 px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40">
+                                भावार्थ मिलान
+                              </span>
+                            )}
                             {pad.rag && (
                               <span className="text-[10.5px] sm:text-xs font-serif text-amber-900 dark:text-amber-300 px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/40">
                                 {cleanSacredString(pad.rag)}
@@ -885,30 +997,85 @@ export const SpotlightSearchModal: React.FC<SpotlightSearchModalProps> = ({
                 </div>
               )}
 
-              {/* 2. Compact Cross-Domain Sacred Sections */}
-              {activeFilter === 'all' && searchedSacredSections.length > 0 && (
+              {/* 1b. Whole-Corpus Epic Verses & Chapters (Gita, Ramayana, Bhagavatam, Manas, Durga) */}
+              {displayedEpicHits.length > 0 && (
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between px-1">
+                    <span className="text-[11px] sm:text-xs font-mono font-semibold tracking-wider text-amber-900/80 dark:text-amber-400/80 uppercase">
+                      महाग्रन्थ श्लोक व अध्याय ({displayedEpicHits.length})
+                    </span>
+                  </div>
+
+                  <div className="divide-y divide-stone-100 dark:divide-stone-800/70">
+                    {displayedEpicHits.map((ep, eIdx) => {
+                      const globalIdx =
+                        (activeFilter === 'all' ? displayedPadas.length : displayedGranthas.length) + eIdx;
+                      const isSelected = selectedIdx === globalIdx;
+                      return (
+                        <a
+                          key={`${ep.type}:${ep.id}`}
+                          href={ep.route}
+                          onMouseEnter={() => setSelectedIdx(globalIdx)}
+                          className={`flex items-center justify-between gap-3 px-2.5 sm:px-3.5 py-2.5 rounded-[12px] transition-colors no-underline ${
+                            isSelected
+                              ? 'bg-[#FEF9C3]/75 dark:bg-amber-400/[0.12]'
+                              : 'bg-[#FAF7F2]/60 dark:bg-stone-850/40 hover:bg-[#FAF7F2]'
+                          }`}
+                        >
+                          <div className="min-w-0 flex-1 space-y-0.5">
+                            <div className="flex items-center gap-2 min-w-0">
+                              <span className="text-[10px] font-serif font-bold px-2 py-0.5 rounded-full bg-[#FEF08A] text-[#78350F] shrink-0">
+                                {ep.type === 'c' ? 'अध्याय' : 'मूल श्लोक'}
+                              </span>
+                              <h4 className="font-serif font-medium text-[14px] sm:text-[15px] text-stone-900 dark:text-stone-100 truncate">
+                                {ep.title}
+                              </h4>
+                            </div>
+                            {ep.excerpt && (
+                              <p className="text-[12px] font-laila text-stone-600 dark:text-stone-400 truncate">
+                                {ep.excerpt}
+                              </p>
+                            )}
+                          </div>
+                          <ChevronRight className="w-4 h-4 text-stone-400 shrink-0" />
+                        </a>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {/* 2. Compact Cross-Domain Sacred Sections (Places, Rituals, Stories, Bios, Guides, Glossary) */}
+              {activeFilter === 'all' && searchedUniversalSections.length > 0 && (
                 <div className="space-y-1.5">
                   <div className="flex items-center gap-1.5 px-1">
                     <Sparkles className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400" />
                     <span className="text-[11px] sm:text-xs font-mono font-semibold tracking-wider text-amber-900/80 dark:text-amber-400/80 uppercase">
-                      तीर्थ, उपासना व कथाएँ
+                      तीर्थ, उपासना, कथा व ज्ञान कोष
                     </span>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    {searchedSacredSections.slice(0, 4).map((sec, secIdx) => {
-                      const isPlace = sec.type === 'place';
-                      const isRitual = sec.type === 'ritual';
-                      const targetUrl = isPlace
-                        ? `/place/${sec.data.slug}`
-                        : isRitual
-                        ? `/ritual/${sec.data.slug}`
-                        : `/story/${sec.data.slug}`;
+                    {searchedUniversalSections.slice(0, 6).map((sec) => {
+                      const isPlace = sec.type === 'l';
+                      const isRitual = sec.type === 'r';
+                      const typeBadge =
+                        sec.type === 'l'
+                          ? 'तीर्थ'
+                          : sec.type === 'r'
+                          ? 'उपासना'
+                          : sec.type === 'k'
+                          ? 'कथा'
+                          : sec.type === 'b'
+                          ? 'संत चरित्र'
+                          : sec.type === 'w'
+                          ? 'ब्रज शब्द'
+                          : 'ज्ञान कोष';
 
                       return (
                         <a
-                          key={secIdx}
-                          href={targetUrl}
+                          key={`${sec.type}:${sec.id}`}
+                          href={sec.route}
                           className="flex items-center justify-between gap-2.5 p-2.5 rounded-[12px] bg-[#FAF7F2] dark:bg-stone-850/60 hover:bg-[#F3EDE2] transition-colors no-underline"
                         >
                           <div className="flex items-center gap-2.5 min-w-0 flex-1">
@@ -922,15 +1089,16 @@ export const SpotlightSearchModal: React.FC<SpotlightSearchModalProps> = ({
                               )}
                             </div>
                             <div className="min-w-0 flex-1">
-                              <h4 className="font-serif font-medium text-[13.5px] sm:text-[14.5px] text-stone-900 dark:text-stone-100 truncate">
-                                {isPlace ? sec.data.nameDevanagari : sec.data.titleDevanagari}
-                              </h4>
-                              <p className="text-[11px] text-stone-500 font-sans truncate">
-                                {isPlace
-                                  ? sec.data.regionNameHindi
-                                  : isRitual
-                                  ? sec.data.categoryHindi
-                                  : sec.data.categoryHindi}
+                              <div className="flex items-center gap-1.5 min-w-0">
+                                <span className="text-[9.5px] font-serif font-bold px-1.5 py-0.5 rounded-full bg-white text-amber-900 shrink-0">
+                                  {typeBadge}
+                                </span>
+                                <h4 className="font-serif font-medium text-[13.5px] sm:text-[14.5px] text-stone-900 dark:text-stone-100 truncate">
+                                  {sec.title}
+                                </h4>
+                              </div>
+                              <p className="text-[11px] text-stone-500 font-sans truncate mt-0.5">
+                                {sec.excerpt || sec.sub}
                               </p>
                             </div>
                           </div>
@@ -965,7 +1133,10 @@ export const SpotlightSearchModal: React.FC<SpotlightSearchModalProps> = ({
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
                     {displayedSaints.map((s, idx) => {
-                      const globalIdx = displayedPadas.length + idx;
+                      const globalIdx =
+                        activeFilter === 'all'
+                          ? displayedPadas.length + displayedEpicHits.length + Math.min(searchedUniversalSections.length, 4) + idx
+                          : idx;
                       const isSelected = selectedIdx === globalIdx;
                       const portrait = getSaintPortrait(s);
 
@@ -989,7 +1160,7 @@ export const SpotlightSearchModal: React.FC<SpotlightSearchModalProps> = ({
                             <div className="w-9 h-9 shrink-0 rounded-full overflow-hidden bg-amber-100/50">
                               <img
                                 src={portrait}
-                                alt={s.name}
+                                alt={`${s.name} — वृन्दावन रसिक संत चित्र`}
                                 className="w-full h-full object-cover object-top"
                                 loading="lazy"
                               />
@@ -1034,7 +1205,10 @@ export const SpotlightSearchModal: React.FC<SpotlightSearchModalProps> = ({
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     {displayedGranthas.map((g, idx) => {
-                      const globalIdx = displayedPadas.length + displayedSaints.length + idx;
+                      const globalIdx =
+                        activeFilter === 'all'
+                          ? displayedPadas.length + displayedEpicHits.length + Math.min(searchedUniversalSections.length, 4) + displayedSaints.length + idx
+                          : idx;
                       const isSelected = selectedIdx === globalIdx;
                       const cover = getBookCoverConfig(g.id, g.name);
 
