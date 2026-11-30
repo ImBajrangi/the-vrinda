@@ -2299,7 +2299,8 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
         const nextCh = chIdx >= 0 && chIdx < allEpicChapters.length - 1 ? allEpicChapters[chIdx + 1] : null;
         const siblingStart = Math.max(0, chIdx - 6);
         const siblingChapters = allEpicChapters.slice(siblingStart, siblingStart + 14).filter((c) => c.id !== targetChapter);
-        const extraAuthorVarsRemoved = false; // preserve existing schema block below
+        const epicAuthorSameAs = getSaintSameAs(epic.author);
+        const epicBookUrl = `https://path.vrindopnishad.in/grantha/${encodeURIComponent(qGrantha)}`;
         const chapterCanonicalUrl = `https://path.vrindopnishad.in/grantha/${encodeURIComponent(qGrantha)}/${encodeURIComponent(targetChapter)}`;
 
         if (qShloka && chapterVerses.length > 0) {
@@ -2476,8 +2477,6 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
             'vrindopnisad path',
             'vedic scriptures online',
           ].filter(Boolean).join(', ');
-
-          const extraAuthorVarsRemoved = false; // preserve existing schema block below
 
           entitySchema = {
             '@type': ['Chapter', 'Article'],
