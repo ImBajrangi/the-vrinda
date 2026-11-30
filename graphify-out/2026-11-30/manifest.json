@@ -1,7 +1,7 @@
 {
   "functions/[[path]].ts": {
-    "mtime": 1796047174.2088802,
-    "ast_hash": "953862630fc2b0252ba25dce1d86cf99",
+    "mtime": 1796048423.3980389,
+    "ast_hash": "eb0a38d07cf5f73796b41a7b5c98857d",
     "semantic_hash": ""
   },
   "package.json": {
@@ -2185,8 +2185,8 @@
     "semantic_hash": ""
   },
   "scripts/submit-indexnow.mjs": {
-    "mtime": 1795615256.183376,
-    "ast_hash": "eb0b7d5a3c3faac3c8531c46a1d11890",
+    "mtime": 1796047966.3400574,
+    "ast_hash": "08c3ffe9244393594e2cd13bdd436ee3",
     "semantic_hash": ""
   },
   "scripts/supabase_schema.sql": {
@@ -2210,8 +2210,8 @@
     "semantic_hash": ""
   },
   "src/App.tsx": {
-    "mtime": 1796046392.979835,
-    "ast_hash": "cac6ac8e94fc372e9c10b8916c7e5acc",
+    "mtime": 1796047630.305899,
+    "ast_hash": "7fe752c9998dd8506a292a3ea1e80cc2",
     "semantic_hash": ""
   },
   "src/components/common/ArtworkGraphicSlot.tsx": {
@@ -2280,8 +2280,8 @@
     "semantic_hash": ""
   },
   "src/components/feed/FeedCard.tsx": {
-    "mtime": 1795859831.3958304,
-    "ast_hash": "e94b2fd7650b637401dde445973a9fe1",
+    "mtime": 1796047599.8631256,
+    "ast_hash": "5c648213e463d1d98fe926a3cc938ec4",
     "semantic_hash": ""
   },
   "src/components/focus/DhyanaFocusModal.tsx": {
@@ -2310,8 +2310,8 @@
     "semantic_hash": ""
   },
   "src/components/reader/MahagranthReader.tsx": {
-    "mtime": 1796046429.0054848,
-    "ast_hash": "8c6c33eba08ae82965e8ee386078da69",
+    "mtime": 1796047668.8415668,
+    "ast_hash": "f7b009ad40bf651f48a8b54ae173d3a8",
     "semantic_hash": ""
   },
   "src/components/reader/MobileReaderHeader.tsx": {
@@ -2375,8 +2375,8 @@
     "semantic_hash": ""
   },
   "src/components/smaran/SadhanaRingProgress.tsx": {
-    "mtime": 1795926131.333638,
-    "ast_hash": "589ee9623ece59a38d5709b10e528ebd",
+    "mtime": 1796047526.963991,
+    "ast_hash": "6037fadf3e69c0e6f29652310e93f836",
     "semantic_hash": ""
   },
   "src/data/ashtayamaPeriods.json": {
@@ -10070,8 +10070,8 @@
     "semantic_hash": ""
   },
   "src/utils/thumbUrl.ts": {
-    "mtime": 1795926127.1412334,
-    "ast_hash": "725fb45978a8fed9225a5dd99a848db4",
+    "mtime": 1796047461.966308,
+    "ast_hash": "395ac9ca5f611d0aaee2169d1851b479",
     "semantic_hash": ""
   },
   "public/assets/darshan/thumbs/barsana-kishori-ju.webp": {
@@ -10457,6 +10457,16 @@
   "src/utils/shlokaMeta.ts": {
     "mtime": 1796046238.771604,
     "ast_hash": "deb95b4b0e23837c1634a76b869e4c0a",
+    "semantic_hash": ""
+  },
+  "src/components/common/DarshanLightboxModal.tsx": {
+    "mtime": 1796047497.8879359,
+    "ast_hash": "fd2b3d1e46feb0ed73992c6559367f59",
+    "semantic_hash": ""
+  },
+  "src/utils/darshanPlates.ts": {
+    "mtime": 1796047463.4329867,
+    "ast_hash": "cc5c018b5608ec9ada65610cc97bd95e",
     "semantic_hash": ""
   }
 }

@@ -153,7 +153,17 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
 
   useEffect(() => {
     setFocusedShlokaSlug(initialVerseId || null);
-  }, [initialVerseId]);
+    if (initialVerseId && chapterPadas.length > 0) {
+      const cleanV = decodeURIComponent(initialVerseId).trim().toLowerCase();
+      const vFound = chapterPadas.find(
+        (p) =>
+          p.id.toLowerCase() === cleanV ||
+          (p.slug && p.slug.toLowerCase() === cleanV) ||
+          (p.verseNumber && (cleanV.endsWith(`-shlok-${p.verseNumber}`) || cleanV.endsWith(`-doha-${p.verseNumber}`)))
+      );
+      if (vFound) setActiveVerseId(vFound.id);
+    }
+  }, [initialVerseId, chapterPadas]);
   const isProgrammaticEpicScrollRef = useRef<boolean>(false);
   const epicScrollTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState<boolean>(false);

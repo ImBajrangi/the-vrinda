@@ -649,6 +649,8 @@ export function App({
     }
     return 'valmiki-ramayana';
   });
+  const [selectedEpicChapterId, setSelectedEpicChapterId] = useState<string | undefined>(initialRoute.chapter);
+  const [selectedEpicVerseId, setSelectedEpicVerseId] = useState<string | undefined>(initialRoute.verse);
   const [selectedPadavaliGranthaId, setSelectedPadavaliGranthaId] = useState<string>(() => {
     if (initialGranthaId && !SacredDatabase.isEpicGrantha(initialGranthaId)) {
       return initialGranthaId;
@@ -979,6 +981,8 @@ export function App({
       if (nextRoute.grantha && nextRoute.grantha !== 'all') {
         if (SacredDatabase.isEpicGrantha(nextRoute.grantha)) {
           setSelectedEpicGranthaId(nextRoute.grantha);
+          setSelectedEpicChapterId(nextRoute.chapter);
+          setSelectedEpicVerseId(nextRoute.verse);
         } else {
           setSelectedPadavaliGranthaId(nextRoute.grantha);
         }
@@ -1107,6 +1111,11 @@ export function App({
     if (pad.collectionId) {
       if (SacredDatabase.isEpicGrantha(pad.collectionId)) {
         setSelectedEpicGranthaId(pad.collectionId);
+        const mapped = mapPadToEpicChapter(pad.id);
+        if (pad.chapterId || mapped?.chapter) {
+          setSelectedEpicChapterId(pad.chapterId || mapped?.chapter);
+        }
+        setSelectedEpicVerseId(pad.slug || pad.id);
       } else {
         setSelectedPadavaliGranthaId(pad.collectionId);
       }
@@ -2385,8 +2394,8 @@ export function App({
                 <MahagranthReaderComp
                   isActiveTab={activeTab === 'granthas'}
                   initialGranthaId={selectedEpicGranthaId}
-                  initialChapterId={initialRoute.chapter}
-                  initialVerseId={initialRoute.verse}
+                  initialChapterId={selectedEpicChapterId}
+                  initialVerseId={selectedEpicVerseId}
                   onSelectGrantha={(gId) => {
                     setSelectedEpicGranthaId(gId);
                     if (typeof window !== 'undefined') {
