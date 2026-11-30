@@ -23,6 +23,102 @@ interface DevotionalVersePresenterProps {
     metaColor: string;
   };
   hideToolbar?: boolean;
+  /** 'padavali' (default) preserves Braj Padavali rendering; 'shloka' renders Sanskrit epics cleanly without chorus pills */
+  variant?: 'padavali' | 'shloka';
+}
+
+const SHLOKA_SPEAKER_RE =
+  /^[\u0900-\u097F\s]{2,52}(?:उवाच|ऊचुः|ऊचु:)\s*(?:[।॥|]+\s*[\d०-९.\-–]+\s*[।॥|]*)?$/u;
+const SHLOKA_METER_RE = /^॥\s*(दोहा|चौपाई|सोरठा|छन्द|छंद|श्लोक|सवैया|कवित्त)\s*॥$/u;
+const SHLOKA_STRAY_LINE_RE =
+  /^(?:ॐ\s*नमश्चण्डिकायै|ध्यान|\(अनुष्टुप्\)|[।॥|]+|\*+|-+|मासपारायण|.*विश्राम|\([^)]*समाप्त\))$/u;
+
+function renderShlokaLayout(
+  rawLines: string[],
+  fontClass: string,
+  lineColor: string,
+  verseSizeClass: string,
+  textAlignClass: string
+) {
+  const cleaned = rawLines
+    .map((l) => String(l || '').replace(/\s+/g, ' ').trim())
+    .filter((l) => l && !SHLOKA_STRAY_LINE_RE.test(l));
+
+  // Strip trailing dangling meter badge (e.g. "॥ दोहा ॥" at very end with no lines after it)
+  while (cleaned.length > 0 && SHLOKA_METER_RE.test(cleaned[cleaned.length - 1])) {
+    cleaned.pop();
+  }
+
+  type Block =
+    | { kind: 'speaker'; text: string }
+    | { kind: 'meter'; text: string }
+    | { kind: 'stanza'; lines: string[] };
+
+  const blocks: Block[] = [];
+  let buf: string[] = [];
+  const flushBuf = () => {
+    if (buf.length > 0) {
+      blocks.push({ kind: 'stanza', lines: buf });
+      buf = [];
+    }
+  };
+
+  for (const line of cleaned) {
+    if (SHLOKA_SPEAKER_RE.test(line)) {
+      flushBuf();
+      blocks.push({ kind: 'speaker', text: line.replace(/[।॥|]+$/g, '').trim() });
+      continue;
+    }
+    const mm = line.match(SHLOKA_METER_RE);
+    if (mm) {
+      flushBuf();
+      blocks.push({ kind: 'meter', text: `॥ ${mm[1]} ॥` });
+      continue;
+    }
+    buf.push(line);
+    if (/([॥\u0965]|\|\||॥\s*[\d०-९]+(?:\.[\d०-९]+)*\s*॥|।।\s*[\d०-९]+(?:\.[\d०-९]+)*\s*।।)\s*$/u.test(line)) {
+      flushBuf();
+    }
+  }
+  flushBuf();
+
+  return (
+    <div className={`space-y-3 py-1 select-text ${textAlignClass}`}>
+      {blocks.map((blk, bIdx) => {
+        if (blk.kind === 'speaker') {
+          return (
+            <p
+              key={bIdx}
+              className="text-xs sm:text-sm font-serif font-bold text-amber-800 tracking-wide pt-0.5"
+            >
+              — {blk.text} —
+            </p>
+          );
+        }
+        if (blk.kind === 'meter') {
+          return (
+            <div key={bIdx} className="pt-1 select-none">
+              <span className="inline-block px-3 py-0.5 rounded-full text-[11px] font-serif font-bold bg-[#FAF8F4] text-[#78350F] border border-amber-900/10">
+                {blk.text}
+              </span>
+            </div>
+          );
+        }
+        return (
+          <div key={bIdx} className="space-y-1.5">
+            {blk.lines.map((ln, lIdx) => (
+              <p
+                key={lIdx}
+                className={`${fontClass} font-normal tracking-normal ${lineColor} ${verseSizeClass}`}
+              >
+                {ln}
+              </p>
+            ))}
+          </div>
+        );
+      })}
+    </div>
+  );
 }
 
 export const DevotionalVersePresenter: React.FC<DevotionalVersePresenterProps> = ({
@@ -32,6 +128,7 @@ export const DevotionalVersePresenter: React.FC<DevotionalVersePresenterProps> =
   textAlignClass: textAlignClassProp,
   currentTheme,
   hideToolbar = false,
+  variant = 'padavali',
 }) => {
   const parsed = parseDevotionalContent(lines);
 
@@ -89,6 +186,16 @@ export const DevotionalVersePresenter: React.FC<DevotionalVersePresenterProps> =
       : alignment === 'center'
         ? 'text-center'
         : 'text-left';
+
+  if (variant === 'shloka') {
+    return renderShlokaLayout(
+      lines,
+      fontClass,
+      currentTheme.lineColor,
+      verseSizeClass,
+      textAlignClassProp || 'text-center'
+    );
+  }
 
   return (
     <div className="space-y-4 py-1 select-text">

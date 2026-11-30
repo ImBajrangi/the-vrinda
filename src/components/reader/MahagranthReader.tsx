@@ -164,6 +164,10 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
       if (vFound) setActiveVerseId(vFound.id);
     }
   }, [initialVerseId, chapterPadas]);
+  const activeVerseIdRef = useRef<string>(activeVerseId);
+  activeVerseIdRef.current = activeVerseId;
+  const loadedChapterKeyRef = useRef<string>('');
+  const shlokaGridContainerRef = useRef<HTMLDivElement | null>(null);
   const isProgrammaticEpicScrollRef = useRef<boolean>(false);
   const epicScrollTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState<boolean>(false);
@@ -338,9 +342,11 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
             }
           }
           setSelectedChapterId(targetChapter);
+          const loadKey = `${selectedGranthaId}:${targetChapter}`;
+          loadedChapterKeyRef.current = loadKey;
 
           const padas = await SacredDatabase.fetchEpicChapter(selectedGranthaId, targetChapter);
-          if (cancelled) return;
+          if (cancelled || loadedChapterKeyRef.current !== loadKey) return;
           const cleanPadas = Array.isArray(padas) ? padas.filter(Boolean) : [];
           cleanPadas.sort((a, b) => (a.verseNumber || a.index || 0) - (b.verseNumber || b.index || 0));
           setChapterPadas(cleanPadas);
@@ -390,23 +396,25 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
   // Load target chapter chunk on-demand (when switching chapters within the same grantha)
   useEffect(() => {
     if (!selectedGranthaId || !selectedChapterId) return;
+    const loadKey = `${selectedGranthaId}:${selectedChapterId}`;
 
-    // Skip if chapterPadas already loaded for this chapter
-    if (chapterPadas.length > 0 && chapterPadas[0]?.chapterId === selectedChapterId) {
+    // Prevent double-fetch flash while first useEffect or current chapter is already loaded
+    if (loadedChapterKeyRef.current === loadKey) {
       return;
     }
+    loadedChapterKeyRef.current = loadKey;
 
     let cancelled = false;
     setLoadingChapter(true);
     SacredDatabase.fetchEpicChapter(selectedGranthaId, selectedChapterId)
       .then((padas) => {
-        if (cancelled) return;
+        if (cancelled || loadedChapterKeyRef.current !== loadKey) return;
         const cleanPadas = Array.isArray(padas) ? padas.filter(Boolean) : [];
         cleanPadas.sort((a, b) => (a.verseNumber || a.index || 0) - (b.verseNumber || b.index || 0));
         setChapterPadas(cleanPadas);
         setLoadingChapter(false);
         navigationProgress.done();
-        if (cleanPadas.length > 0) {
+        if (cleanPadas.length > 0 && !initialVerseId) {
           setActiveVerseId(cleanPadas[0].id);
         }
       })
@@ -421,7 +429,7 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
     return () => {
       cancelled = true;
     };
-  }, [selectedChapterId, selectedGranthaId, chapterPadas]);
+  }, [selectedChapterId, selectedGranthaId, initialVerseId]);
 
   // Synchronize browser history popstate navigation
   useEffect(() => {
@@ -618,34 +626,38 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
     const updateShlokaPill = () => {
       const el = shlokaGridRefs.current[activeVerseId];
       if (el) {
-        setShlokaPillStyle({
-          left: el.offsetLeft,
-          top: el.offsetTop,
-          width: el.offsetWidth,
-          height: el.offsetHeight,
-          ready: true,
-        });
+        const nextLeft = el.offsetLeft;
+        const nextTop = el.offsetTop;
+        const nextWidth = el.offsetWidth;
+        const nextHeight = el.offsetHeight;
+        setShlokaPillStyle((prev) =>
+          prev.ready &&
+          prev.left === nextLeft &&
+          prev.top === nextTop &&
+          prev.width === nextWidth &&
+          prev.height === nextHeight
+            ? prev
+            : { left: nextLeft, top: nextTop, width: nextWidth, height: nextHeight, ready: true }
+        );
       } else {
-        setShlokaPillStyle((prev) => ({ ...prev, ready: false }));
+        setShlokaPillStyle((prev) => (prev.ready ? { ...prev, ready: false } : prev));
       }
     };
-    updateShlokaPill();
     const frame = requestAnimationFrame(updateShlokaPill);
-    const timer = setTimeout(updateShlokaPill, 40);
     window.addEventListener('resize', updateShlokaPill);
     return () => {
       cancelAnimationFrame(frame);
-      clearTimeout(timer);
       window.removeEventListener('resize', updateShlokaPill);
     };
   }, [activeVerseId, chapterPadas]);
 
-  // Active Shloka ScrollSpy: Synchronizes active verse, bottom grid, and commentary with content on screen
+  // Active Shloka ScrollSpy: Mounted once per chapter (zero disconnect/reconnect flicker loop!)
   useEffect(() => {
     if (typeof window === 'undefined' || !('IntersectionObserver' in window) || chapterPadas.length === 0) {
       return;
     }
 
+    let spyTimer: ReturnType<typeof setTimeout> | null = null;
     const observer = new IntersectionObserver(
       (entries) => {
         if (isProgrammaticEpicScrollRef.current) return;
@@ -654,24 +666,36 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
         if (visibleEntries.length === 0) return;
 
         visibleEntries.sort(
-          (a, b) => Math.abs(a.boundingClientRect.top - 140) - Math.abs(b.boundingClientRect.top - 140)
+          (a, b) => Math.abs(a.boundingClientRect.top - 160) - Math.abs(b.boundingClientRect.top - 160)
         );
         const topEntry = visibleEntries[0];
         const shlokaId = topEntry.target.id.replace('shloka-', '');
 
-        if (shlokaId && shlokaId !== activeVerseId) {
-          setActiveVerseId(shlokaId);
+        if (shlokaId && shlokaId !== activeVerseIdRef.current) {
+          if (spyTimer) clearTimeout(spyTimer);
+          spyTimer = setTimeout(() => {
+            if (isProgrammaticEpicScrollRef.current || shlokaId === activeVerseIdRef.current) return;
+            setActiveVerseId(shlokaId);
 
-          const gridEl = shlokaGridRefs.current[shlokaId];
-          if (gridEl) {
-            gridEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-          }
+            // Bounded internal scroll ONLY inside the sidebar grid box (never hijacks window scroll)
+            const container = shlokaGridContainerRef.current;
+            const gridEl = shlokaGridRefs.current[shlokaId];
+            if (container && gridEl) {
+              const elTop = gridEl.offsetTop;
+              const elBottom = elTop + gridEl.offsetHeight;
+              if (elTop < container.scrollTop) {
+                container.scrollTop = Math.max(0, elTop - 6);
+              } else if (elBottom > container.scrollTop + container.clientHeight) {
+                container.scrollTop = elBottom - container.clientHeight + 6;
+              }
+            }
+          }, 90);
         }
       },
       {
         root: null,
-        rootMargin: '-100px 0px -55% 0px',
-        threshold: [0, 0.1, 0.3],
+        rootMargin: '-120px 0px -60% 0px',
+        threshold: 0.1,
       }
     );
 
@@ -679,9 +703,10 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
     shlokaItems.forEach((item) => observer.observe(item));
 
     return () => {
+      if (spyTimer) clearTimeout(spyTimer);
       observer.disconnect();
     };
-  }, [chapterPadas, activeVerseId]);
+  }, [chapterPadas]);
 
   const activePad = useMemo(() => {
     return chapterPadas.find((p) => p.id === activeVerseId) || chapterPadas[0] || null;
@@ -1222,7 +1247,7 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
             isZenMode || (isLeftCollapsed && isRightCollapsed) ? 'max-w-4xl mx-auto' : ''
           } ${
             paperTone === 'chandan' ? 'bg-transparent sm:bg-[#FAF6EE]' : 'bg-transparent sm:bg-white'
-          } rounded-none sm:rounded-[28px] p-0 sm:p-8 xl:p-9 2xl:p-10 min-h-[calc(100vh-8rem)] shadow-none sm:shadow-[0_2px_16px_rgba(24,24,27,0.025)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]`}
+          } rounded-none sm:rounded-[28px] p-0 sm:p-8 xl:p-9 2xl:p-10 min-h-[calc(100vh-8rem)] shadow-none sm:shadow-[0_2px_16px_rgba(24,24,27,0.025)] transition-colors duration-200`}
         >
           {/* Padavali-Clean Editorial Header (Zero sticky billboard overlap) */}
           <header className="hidden sm:block space-y-4 mb-6 pb-5 border-b border-amber-900/10">
@@ -1558,6 +1583,7 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
                           fontClass="font-laila"
                           fontSize={fontSize}
                           textAlignClass="text-center"
+                          variant="shloka"
                           currentTheme={{
                             lineColor: 'text-[#18181B]',
                             titleColor: 'text-[#78350F]',
@@ -1721,6 +1747,7 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
                             fontClass="font-laila"
                             fontSize={fontSize}
                             textAlignClass="text-center"
+                            variant="shloka"
                             currentTheme={{
                               lineColor: 'text-[#18181B]',
                               titleColor: 'text-[#78350F]',
@@ -1986,7 +2013,10 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
                   <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-amber-800 block">
                     वर्तमान {currentEpicConfig.chapterTerm} के {currentEpicConfig.verseTerm} ({chapterPadas.length})
                   </span>
-                  <div className="relative grid grid-cols-5 gap-1.5 max-h-[30vh] overflow-y-auto no-scrollbar pt-1 p-0.5">
+                  <div
+                    ref={shlokaGridContainerRef}
+                    className="relative grid grid-cols-5 gap-1.5 max-h-[30vh] overflow-y-auto no-scrollbar pt-1 p-0.5"
+                  >
                     {/* Dynamic 2D Elastic Sliding Indicator Bar */}
                     {shlokaPillStyle.ready && (
                       <span

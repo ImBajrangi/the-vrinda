@@ -43,6 +43,70 @@ function extractEpicSampleLine(padas) {
   return `${(lastSpace > 24 ? cut.slice(0, lastSpace) : cut).trim()}…`;
 }
 
+const EPIC_STRAY_LINE_RE =
+  /^(?:ॐ\s*नमश्चण्डिकायै|ध्यान|\(अनुष्टुप्\)|[।॥|]+|\*+|-+|मासपारायण|.*विश्राम|\([^)]*समाप्त\))$/u;
+const EPIC_METER_ONLY_RE = /^॥\s*(?:दोहा|चौपाई|सोरठा|छन्द|छंद|श्लोक|सवैया|कवित्त)\s*॥$/u;
+const HINDI_TRANSLATION_LEAK_RE =
+  /(?:[!?]\s*$|\b(?:अत्यंत|प्रत्येक|बहुत ही|तुम्हारे|मेरा|उसका|तुमने|क्योंकि)\b|\b(?:सुंदर|रहे हैं|रही है|करते हैं|गए थे)\s*$)/u;
+
+function sanitizeEpicPadInPlace(epicId, pad) {
+  if (!pad || !Array.isArray(pad.verses)) return;
+  for (const v of pad.verses) {
+    if (Array.isArray(v.linesDevanagari)) {
+      const merged = [];
+      for (let i = 0; i < v.linesDevanagari.length; i++) {
+        let line = String(v.linesDevanagari[i] || '').replace(/\s+/g, ' ').trim();
+        if (!line || EPIC_STRAY_LINE_RE.test(line)) continue;
+        line = line.replace(/\s+11(\d{1,3})\s*$/u, ' ॥$1॥');
+        if (line.endsWith('-') && i + 1 < v.linesDevanagari.length) {
+          const nextLine = String(v.linesDevanagari[i + 1] || '').replace(/\s+/g, ' ').trim();
+          if (nextLine && !EPIC_STRAY_LINE_RE.test(nextLine)) {
+            line = `${line.slice(0, -1)}${nextLine}`.replace(/\s+11(\d{1,3})\s*$/u, ' ॥$1॥');
+            i++;
+          }
+        }
+        merged.push(line);
+      }
+
+      if (epicId === 'durga-saptashati') {
+        while (merged.length > 1) {
+          const tail = merged[merged.length - 1];
+          const prev = merged[merged.length - 2];
+          if (/॥\s*[\d०-९]+\s*॥\s*$/u.test(prev) && HINDI_TRANSLATION_LEAK_RE.test(tail)) {
+            merged.pop();
+            continue;
+          }
+          break;
+        }
+      }
+
+      while (merged.length > 0 && EPIC_METER_ONLY_RE.test(merged[merged.length - 1])) {
+        merged.pop();
+      }
+
+      v.linesDevanagari = merged;
+    }
+
+    if (Array.isArray(v.linesTransliteration)) {
+      v.linesTransliteration = v.linesTransliteration
+        .map((l) => String(l || '').replace(/\s+/g, ' ').trim())
+        .filter((l) => l && !/^\d+(?:\.\d+)*\s*(?:\|\||॥|।)?$/.test(l));
+    }
+
+    if (Array.isArray(v.linesEnglish)) {
+      v.linesEnglish = v.linesEnglish
+        .map((l) =>
+          String(l || '')
+            .replace(/\s*इत्यार्षे[\s\S]*$/u, '')
+            .replace(/\s*Thus ends (?:the )?(?:\w+ )?(?:sarga|chapter|book|kanda|kāṇḍa)[\s\S]*$/i, '')
+            .replace(/\s+/g, ' ')
+            .trim()
+        )
+        .filter(Boolean);
+    }
+  }
+}
+
 export function splitEpicChunks() {
   console.log('🌸 Partitioning Monumental Sanatan Epics into On-Demand Chunks...');
 
@@ -120,6 +184,7 @@ export function splitEpicChunks() {
 
       const usedChapterSlugs = new Set();
       chObj.padas.forEach((pad, pIdx) => {
+        sanitizeEpicPadInPlace(epic.id, pad);
         let candidateSlug = buildEpicShlokaSlug(epic.id, pad, pIdx);
         if (usedChapterSlugs.has(candidateSlug)) {
           candidateSlug = `${candidateSlug}-v${pIdx + 1}`;
