@@ -807,6 +807,8 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
 
   const handleSelectChapter = (chId: string) => {
     const normChId = normalizeEpicChapterSlug(selectedGranthaId, chId);
+    const loadKey = `${selectedGranthaId}:${normChId}`;
+    loadedChapterKeyRef.current = loadKey;
     setFocusedShlokaSlug(null);
     navigationProgress.start();
     setSelectedChapterId(normChId);
