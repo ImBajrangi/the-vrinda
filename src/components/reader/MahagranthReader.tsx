@@ -797,11 +797,24 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
         ready: true,
       });
     }
+    isProgrammaticEpicScrollRef.current = true;
+    if (epicScrollTimeoutRef.current) clearTimeout(epicScrollTimeoutRef.current);
+    epicScrollTimeoutRef.current = setTimeout(() => {
+      isProgrammaticEpicScrollRef.current = false;
+    }, 450);
+
     navigationProgress.start();
+    setFocusedShlokaSlug(null);
+    setChapterPadas([]);
+    setLoadingChapter(true);
     setLoadingGranthaId(gId);
     setSelectedGranthaId(gId);
     setTocFilterSection('all');
     setChapterSearchQuery('');
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      document.documentElement.scrollTop = 0;
+    }
     if (onSelectGrantha) onSelectGrantha(gId);
   };
 
@@ -809,6 +822,12 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
     const normChId = normalizeEpicChapterSlug(selectedGranthaId, chId);
     const loadKey = `${selectedGranthaId}:${normChId}`;
     loadedChapterKeyRef.current = loadKey;
+    isProgrammaticEpicScrollRef.current = true;
+    if (epicScrollTimeoutRef.current) clearTimeout(epicScrollTimeoutRef.current);
+    epicScrollTimeoutRef.current = setTimeout(() => {
+      isProgrammaticEpicScrollRef.current = false;
+    }, 450);
+
     setFocusedShlokaSlug(null);
     navigationProgress.start();
     setSelectedChapterId(normChId);
@@ -816,9 +835,15 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
     setChapterPadas([]);
     setLoadingChapter(true);
 
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      document.documentElement.scrollTop = 0;
+    }
+
     // Atomically fetch the target chapter immediately
     SacredDatabase.fetchEpicChapter(selectedGranthaId, normChId)
       .then((padas) => {
+        if (loadedChapterKeyRef.current !== loadKey) return;
         const cleanPadas = Array.isArray(padas) ? padas.filter(Boolean) : [];
         cleanPadas.sort((a, b) => (a.verseNumber || a.index || 0) - (b.verseNumber || b.index || 0));
         setChapterPadas(cleanPadas);
@@ -826,6 +851,13 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
         navigationProgress.done();
         if (cleanPadas.length > 0) {
           setActiveVerseId(cleanPadas[0].id);
+        }
+        if (typeof window !== 'undefined') {
+          window.scrollTo({ top: 0, behavior: 'auto' });
+          requestAnimationFrame(() => {
+            window.scrollTo({ top: 0, behavior: 'auto' });
+            document.documentElement.scrollTop = 0;
+          });
         }
       })
       .catch((err) => {
@@ -849,7 +881,6 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
         }
       } catch {}
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleCopyPad = (pad: SacredPad) => {

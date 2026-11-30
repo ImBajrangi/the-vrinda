@@ -553,14 +553,14 @@ export const SacredDatabase = {
         del('vrind_canonical_padas_v2').catch(() => {});
         del('vrind_manifest_v2').catch(() => {});
 
-        // Purge legacy/corrupted epic cache keys from IndexedDB (v1-v5)
+        // Purge legacy/corrupted epic cache keys from IndexedDB (v1-v6)
         try {
           const allKeys = await keys();
           for (const k of allKeys) {
             if (typeof k === 'string') {
-              if (k.startsWith('vrind_epic_ch_v') && !k.startsWith('vrind_epic_ch_v6_')) {
+              if (k.startsWith('vrind_epic_ch_v') && !k.startsWith('vrind_epic_ch_v7_')) {
                 del(k).catch(() => {});
-              } else if (k.startsWith('vrind_epic_index_v') && !k.startsWith('vrind_epic_index_v6_')) {
+              } else if (k.startsWith('vrind_epic_index_v') && !k.startsWith('vrind_epic_index_v7_')) {
                 del(k).catch(() => {});
               }
             }
@@ -807,7 +807,7 @@ export const SacredDatabase = {
 
     const promise = (async () => {
       // Versioned L2 IndexedDB cache key (v6 enforces clean slug schema and fresh index)
-      const cacheKey = `vrind_epic_index_v6_${granthaId}`;
+      const cacheKey = `vrind_epic_index_v7_${granthaId}`;
       try {
         const cached = await get<EpicIndexData>(cacheKey);
         if (cached && cached.chapters && cached.chapters.length > 0) {
@@ -928,7 +928,7 @@ export const SacredDatabase = {
       }
 
       // 2. Check IndexedDB with versioned key (v6 enforces verified chapter payload)
-      const cacheKey = `vrind_epic_ch_v6_${granthaId}_${chapterMeta.id}`;
+      const cacheKey = `vrind_epic_ch_v7_${granthaId}_${chapterMeta.id}`;
       try {
         const cached = await get<SacredPad[]>(cacheKey);
         if (

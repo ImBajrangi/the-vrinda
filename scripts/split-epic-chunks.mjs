@@ -98,7 +98,8 @@ function sanitizeEpicPadInPlace(epicId, pad) {
         .map((l) =>
           String(l || '')
             .replace(/\s*इत्यार्षे[\s\S]*$/u, '')
-            .replace(/\s*Thus ends (?:the )?(?:\w+ )?(?:sarga|chapter|book|kanda|kāṇḍa)[\s\S]*$/i, '')
+            .replace(/\s*Thus ends (?:the )?(?:\w+ )?(?:sarga|chapter|book|kanda|kāṇḍa|descent)[\s\S]*$/i, '')
+            .replace(/^\[\s*PAUSE\s+\d+[^\]]*\]$/i, '')
             .replace(/\s+/g, ' ')
             .trim()
         )
