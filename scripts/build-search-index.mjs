@@ -251,9 +251,12 @@ function extractDocs() {
       const chName = p.chapterName || '';
       const title = p.titleDevanagari || `${gName}, ${chName}`;
       const body = `${title} ${chName} ${p.author || ''} ${verseText} ${trLines.join(' ')} ${engText}`;
-      const routeHint = chId
-        ? `/grantha/${eId}?chapter=${encodeURIComponent(chId)}${p.verseNumber ? `&verse=${p.verseNumber}` : ''}`
-        : `/grantha/${eId}`;
+      const shlokaSlug = (p.slug || p.id || '').trim();
+      const routeHint = chId && shlokaSlug
+        ? `/grantha/${encodeURIComponent(eId)}/${encodeURIComponent(chId)}/${encodeURIComponent(shlokaSlug)}`
+        : chId
+          ? `/grantha/${encodeURIComponent(eId)}/${encodeURIComponent(chId)}`
+          : `/grantha/${encodeURIComponent(eId)}`;
       pushDoc(
         'e',
         p.slug || p.id,

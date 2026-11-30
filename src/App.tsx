@@ -302,13 +302,22 @@ function resolveCurrentRoute(): AppRouteState {
     const pathPad = pathMatch ? safeDecodeDeep(pathMatch[1]).trim() : null;
     const targetPad = qPad ? safeDecodeDeep(qPad).trim() : pathPad;
 
-    // Clean paths: /sant/:id, /author/:id, /grantha/:id, /grantha/:id/:ch
+    // Clean paths: /sant/:id, /author/:id, /grantha/:id, /grantha/:id/:ch(/:shloka), /shloka/:id
     const rawPath = window.location.pathname.replace(/\/+$/, '');
     let pathGrantha: string | null = null;
     let pathChapter: string | null = null;
+    let pathShloka: string | null = null;
     let pathAuthor: string | null = null;
 
-    if (rawPath.startsWith('/sant/') || rawPath.startsWith('/author/')) {
+    if (rawPath.startsWith('/shloka/')) {
+      const shSlug = safeDecodeDeep(rawPath.slice(8).split('/')[0] || '').trim();
+      const mappedShloka = shSlug ? mapPadToEpicChapter(shSlug) : null;
+      if (mappedShloka) {
+        pathGrantha = mappedShloka.grantha;
+        pathChapter = mappedShloka.chapter;
+        pathShloka = mappedShloka.verseId;
+      }
+    } else if (rawPath.startsWith('/sant/') || rawPath.startsWith('/author/')) {
       const sub = rawPath.replace(/^\/(?:sant|author)\//, '');
       const parts = sub.split('/').map((p) => safeDecodeDeep(p).trim()).filter(Boolean);
       if (parts.length === 3 && parts[1] === 'page' && /^\d+$/.test(parts[2])) {
@@ -320,9 +329,13 @@ function resolveCurrentRoute(): AppRouteState {
       const parts = rawPath.slice(9).split('/').map((p) => safeDecodeDeep(p).trim()).filter(Boolean);
       if (parts.length === 3 && parts[1] === 'page' && /^\d+$/.test(parts[2])) {
         pathGrantha = parts[0];
-      } else if (parts.length >= 2) {
+      } else if (parts.length >= 3) {
         pathGrantha = parts[0];
-        pathChapter = normalizeEpicChapterSlug(parts[0], parts.slice(1).join('/'));
+        pathChapter = normalizeEpicChapterSlug(parts[0], parts[1]);
+        pathShloka = parts.slice(2).join('/');
+      } else if (parts.length === 2) {
+        pathGrantha = parts[0];
+        pathChapter = normalizeEpicChapterSlug(parts[0], parts[1]);
       } else if (parts.length === 1) {
         pathGrantha = parts[0];
       }
@@ -336,7 +349,7 @@ function resolveCurrentRoute(): AppRouteState {
     let resolvedChapter = qChapter
       ? normalizeEpicChapterSlug(resolvedGrantha, qChapter)
       : (pathChapter || (mappedEpic ? mappedEpic.chapter : undefined));
-    let resolvedVerse = qVerse || (mappedEpic ? mappedEpic.verseId : undefined);
+    let resolvedVerse = pathShloka || qVerse || (mappedEpic ? mappedEpic.verseId : undefined);
     const decodedQAuthor = safeDecodeDeep(params.get('author') || '').trim();
     const resolvedAuthor = decodedQAuthor || pathAuthor;
 

@@ -31,6 +31,7 @@ import { MobileReaderHeader } from './MobileReaderHeader';
 import { MobileScriptureDrawer } from './MobileScriptureDrawer';
 import { useScrollDirection } from '../../hooks/useScrollDirection';
 import { normalizeEpicChapterSlug, REVERSE_KAND_MAP } from '../../utils/epicSlugs';
+import { buildShlokaSeoMeta, extractShlokaHook } from '../../utils/shlokaMeta';
 import { SacredDiscoveryShelf } from '../common/SacredDiscoveryShelf';
 
 interface MahagranthReaderProps {
@@ -144,6 +145,11 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
   const [chapterPadas, setChapterPadas] = useState<SacredPad[]>([]);
   const [loadingChapter, setLoadingChapter] = useState<boolean>(false);
   const [activeVerseId, setActiveVerseId] = useState<string>('');
+  const [focusedShlokaSlug, setFocusedShlokaSlug] = useState<string | null>(initialVerseId || null);
+
+  useEffect(() => {
+    setFocusedShlokaSlug(initialVerseId || null);
+  }, [initialVerseId]);
   const isProgrammaticEpicScrollRef = useRef<boolean>(false);
   const epicScrollTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState<boolean>(false);
@@ -659,6 +665,48 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
     return chapterPadas.findIndex((p) => p.id === activeVerseId);
   }, [chapterPadas, activeVerseId]);
 
+  const focusedShlokaSeo = useMemo(() => {
+    if (!focusedShlokaSlug || !activePad || !currentChapter) return null;
+    const allDev = (activePad.verses || []).flatMap((v) => v.linesDevanagari || []).filter(Boolean);
+    const allEng = (activePad.verses || []).flatMap((v) => v.linesEnglish || []).filter(Boolean);
+    return buildShlokaSeoMeta({
+      epicId: selectedGranthaId,
+      epicName: currentEpicConfig.name,
+      epicAuthor: currentEpicConfig.author,
+      chapterId: selectedChapterId,
+      chapterName: currentChapter.name,
+      verseNumber: activePad.verseNumber || activeVerseIndex + 1,
+      linesDevanagari: allDev,
+      linesEnglish: allEng,
+      fallbackTitle: activePad.titleDevanagari,
+    });
+  }, [focusedShlokaSlug, activePad, currentChapter, selectedGranthaId, currentEpicConfig, selectedChapterId, activeVerseIndex]);
+
+  useEffect(() => {
+    if (!isActiveTab || !focusedShlokaSeo || typeof document === 'undefined') return;
+    document.title = focusedShlokaSeo.metaTitle;
+    const descEl = document.querySelector('meta[name="description"]');
+    if (descEl) descEl.setAttribute('content', focusedShlokaSeo.metaDescription);
+  }, [isActiveTab, focusedShlokaSeo]);
+
+  const handleOpenShlokaPage = (pad: SacredPad) => {
+    const targetSlug = (pad.slug || pad.id || '').trim();
+    if (!targetSlug) return;
+    setActiveVerseId(pad.id);
+    setFocusedShlokaSlug(targetSlug);
+    if (typeof window !== 'undefined') {
+      try {
+        const isPath = window.location.hostname.includes('path.');
+        if (isPath || window.location.pathname.startsWith('/grantha/')) {
+          const nextUrl = `/grantha/${encodeURIComponent(selectedGranthaId)}/${encodeURIComponent(selectedChapterId)}/${encodeURIComponent(targetSlug)}`;
+          window.history.pushState({}, '', nextUrl);
+        }
+      } catch {}
+    }
+    const el = document.getElementById(`shloka-${pad.id}`);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+
   const handleSelectGrantha = (gId: string) => {
     if (gId === selectedGranthaId && !loadingGranthaId) return;
 
@@ -682,6 +730,7 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
 
   const handleSelectChapter = (chId: string) => {
     const normChId = normalizeEpicChapterSlug(selectedGranthaId, chId);
+    setFocusedShlokaSlug(null);
     navigationProgress.start();
     setSelectedChapterId(normChId);
     // Crucial: reset chapter padas immediately so previous chapter verses never linger
@@ -1139,12 +1188,18 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
                 </span>
               </div>
               <h1 className="font-rozha font-bold text-2xl sm:text-3xl text-neutral-900 mt-1">
-                {!loadingGranthaId && currentChapter ? (currentChapter.openingLine || currentChapter.name) : 'पावन पाठ'}
+                {focusedShlokaSeo
+                  ? focusedShlokaSeo.h1Title
+                  : !loadingGranthaId && currentChapter
+                    ? (currentChapter.openingLine || currentChapter.name)
+                    : 'पावन पाठ'}
               </h1>
               <p className="text-xs text-neutral-500 font-serif mt-0.5">
                 {loadingGranthaId || loadingChapter
                   ? 'पावन महाग्रंथ संकलित हो रहा है...'
-                  : `${currentChapter?.openingLine ? `${currentChapter.name} • ` : ''}कुल ${formatDevanagariNumerals(chapterPadas.length)} ${currentEpicConfig.verseTerm} संकलित • ऑन-डिमांड त्वरित पाठ`}
+                  : focusedShlokaSeo
+                    ? `${currentChapter?.name || ''} • ${currentEpicConfig.author} • श्लोक पृष्ठ (${focusedShlokaSeo.refLabel})`
+                    : `${currentChapter?.openingLine ? `${currentChapter.name} • ` : ''}कुल ${formatDevanagariNumerals(chapterPadas.length)} ${currentEpicConfig.verseTerm} संकलित • ऑन-डिमांड त्वरित पाठ`}
               </p>
             </div>
 
@@ -1355,9 +1410,18 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
                         }`}>
                           ॥ {currentEpicConfig.verseTerm} {formatDevanagariNumerals(pad.verseNumber || idx + 1)} ॥
                         </span>
-                        <span className="font-serif font-semibold text-neutral-800 text-xs sm:text-sm hidden sm:inline truncate max-w-xs">
-                          {pad.titleDevanagari}
-                        </span>
+                        <a
+                          href={`/grantha/${encodeURIComponent(selectedGranthaId)}/${encodeURIComponent(selectedChapterId)}/${encodeURIComponent((pad.slug || pad.id || '').trim())}`}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            handleOpenShlokaPage(pad);
+                          }}
+                          className="font-serif font-semibold text-neutral-800 hover:text-amber-800 text-xs sm:text-sm hidden sm:inline truncate max-w-xs no-underline"
+                          title={pad.titleDevanagari}
+                        >
+                          {extractShlokaHook(pad.verses?.[0]?.linesDevanagari, pad.titleDevanagari, 52)}
+                        </a>
                       </div>
 
                       {/* Utility Action Buttons */}

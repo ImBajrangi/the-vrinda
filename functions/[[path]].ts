@@ -37,6 +37,7 @@ import {
   type EdgeEnv,
 } from './apiHandlers';
 import { computePanchangForDate } from '../src/services/panchangService';
+import { buildShlokaSeoMeta } from '../src/utils/shlokaMeta';
 
 function escapeHtml(text: unknown): string {
   return String(text ?? '')
@@ -48,6 +49,7 @@ function escapeHtml(text: unknown): string {
 
 interface EdgeEpicVerseRow {
   id?: string;
+  slug?: string;
   titleDevanagari?: string;
   verseNumber?: number | string;
   bhavarth?: string;
@@ -1227,7 +1229,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     const mappedEpic = mapPadToEpicChapter(rawPad);
     if (mappedEpic) {
       return Response.redirect(
-        `https://path.vrindopnishad.in/grantha/${encodeURIComponent(mappedEpic.grantha)}/${encodeURIComponent(mappedEpic.chapter)}`,
+        `https://path.vrindopnishad.in/grantha/${encodeURIComponent(mappedEpic.grantha)}/${encodeURIComponent(mappedEpic.chapter)}/${encodeURIComponent(mappedEpic.verseId)}`,
         301
       );
     } else {
@@ -1364,17 +1366,28 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     });
   }
 
-  // Clean static route parsing: /pad/:id, /sant/:id(/page/:n), /grantha/:id(/page/:n), /grantha/:id/:ch, pillar paths
+  // Clean static route parsing: /pad/:id, /shloka/:id, /sant/:id(/page/:n), /grantha/:id(/page/:n), /grantha/:id/:ch(/:shloka)
   let pathPad: string | null = null;
   let pathGrantha: string | null = null;
   let pathChapter: string | null = null;
+  let pathShloka: string | null = null;
   let pathAuthor: string | null = null;
   let granthaPageNum = 1;
   let saintPageNum = 1;
   let isPaginatedGrantha = false;
   let isPaginatedSaint = false;
 
-  if (pathname.startsWith('/pad/')) {
+  if (pathname.startsWith('/shloka/')) {
+    const rawShloka = safeDecodeURIComponent(pathname.slice(8).split('/')[0] || '').trim();
+    const mappedShloka = rawShloka ? mapPadToEpicChapter(rawShloka) : null;
+    if (mappedShloka) {
+      return Response.redirect(
+        `https://path.vrindopnishad.in/grantha/${encodeURIComponent(mappedShloka.grantha)}/${encodeURIComponent(mappedShloka.chapter)}/${encodeURIComponent(mappedShloka.verseId)}`,
+        301
+      );
+    }
+    return notFoundResponse('यह श्लोक पृष्ठ उपलब्ध नहीं है (Shloka Not Found)');
+  } else if (pathname.startsWith('/pad/')) {
     pathPad = safeDecodeURIComponent(pathname.slice(5)).trim();
   } else if (pathname.startsWith('/sant/') || pathname.startsWith('/author/')) {
     const sub = pathname.replace(/^\/(?:sant|author)\//, '');
@@ -1403,9 +1416,24 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
       pathGrantha = parts[0];
       granthaPageNum = Math.max(1, parseInt(parts[2], 10));
       isPaginatedGrantha = true;
-    } else if (parts.length >= 2) {
+    } else if (parts.length >= 3) {
       pathGrantha = parts[0];
-      pathChapter = parts.slice(1).join('/');
+      pathChapter = parts[1];
+      pathShloka = parts.slice(2).join('/');
+      if (pathGrantha === 'valmiki-ramayana' || pathGrantha === 'ramcharitmanas') {
+        const cleanCh = normalizeEpicChapterSlug(pathGrantha, pathChapter);
+        const rawCh = rawParts[1] || '';
+        if (cleanCh && (rawCh !== cleanCh || rawCh.includes('%') || /[^\x00-\x7F]/.test(rawCh))) {
+          return Response.redirect(
+            `https://path.vrindopnishad.in/grantha/${encodeURIComponent(pathGrantha)}/${encodeURIComponent(cleanCh)}/${encodeURIComponent(pathShloka)}`,
+            301
+          );
+        }
+        pathChapter = cleanCh;
+      }
+    } else if (parts.length === 2) {
+      pathGrantha = parts[0];
+      pathChapter = parts[1];
       // If chapter contains percent-encoding or non-ASCII Devanagari or non-canonical format, 301 redirect to clean Hinglish!
       if (pathGrantha === 'valmiki-ramayana' || pathGrantha === 'ramcharitmanas') {
         const cleanCh = normalizeEpicChapterSlug(pathGrantha, pathChapter);
@@ -1435,6 +1463,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     }
   }
   const qChapter = url.searchParams.get('chapter') || pathChapter;
+  const qShloka = safeDecodeURIComponent(url.searchParams.get('verse') || '').trim() || pathShloka;
 
   // 3b. Legacy Slug 301 Permanent Redirects (converts non-ASCII/encoded slugs to clean Hinglish ASCII)
   const rawPadTarget = qPad || pathPad;
@@ -1449,10 +1478,16 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
         padaAliasesObj[rawPadTarget] ||
         padaAliasesObj[decodedPadTarget] ||
         candidateRedirect;
+      const mappedRedirectEpic = mapPadToEpicChapter(resolvedRedirect);
+      if (mappedRedirectEpic) {
+        return Response.redirect(
+          `https://path.vrindopnishad.in/grantha/${encodeURIComponent(mappedRedirectEpic.grantha)}/${encodeURIComponent(mappedRedirectEpic.chapter)}/${encodeURIComponent(mappedRedirectEpic.verseId)}`,
+          301
+        );
+      }
       const isResolvableTarget = Boolean(
         padaSnippetsObj[resolvedRedirect] ||
-        KNOWN_PADAS_META[resolvedRedirect] ||
-        mapPadToEpicChapter(resolvedRedirect)
+        KNOWN_PADAS_META[resolvedRedirect]
       );
       if (isResolvableTarget) {
         return Response.redirect(`https://bhav.vrindopnishad.in/pad/${encodeURIComponent(resolvedRedirect)}`, 301);
@@ -1494,15 +1529,16 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
       return Response.redirect(`https://bhav.vrindopnishad.in${pathname}${url.search}`, 301);
     }
     if (qGrantha && EPICS_META[qGrantha]) {
-      // Epics belong strictly to path.vrindopnishad.in.
-      if (qTab && qTab !== 'granthas') {
-        const target = new URL(url.toString());
-        target.searchParams.set('tab', 'granthas');
-        return Response.redirect(target.toString(), 301);
+      // Canonicalize legacy query-param epic/chapter/verse URLs on path.vrindopnishad.in in a single 301 hop
+      if (url.searchParams.has('grantha') || url.searchParams.has('chapter') || url.searchParams.has('verse') || (qTab && qTab !== 'granthas')) {
+        const cleanCh = qChapter ? normalizeEpicChapterSlug(qGrantha, qChapter) : '';
+        const targetChapter = cleanCh ? `/${encodeURIComponent(cleanCh)}` : '';
+        const targetShloka = cleanCh && qShloka ? `/${encodeURIComponent(qShloka)}` : '';
+        return Response.redirect(`https://path.vrindopnishad.in/grantha/${encodeURIComponent(qGrantha)}${targetChapter}${targetShloka}`, 301);
       }
     } else if (epicPad) {
       return Response.redirect(
-        `https://path.vrindopnishad.in/grantha/${encodeURIComponent(epicPad.grantha)}/${encodeURIComponent(epicPad.chapter)}`,
+        `https://path.vrindopnishad.in/grantha/${encodeURIComponent(epicPad.grantha)}/${encodeURIComponent(epicPad.chapter)}/${encodeURIComponent(epicPad.verseId)}`,
         301
       );
     } else {
@@ -1543,11 +1579,12 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     if (qGrantha && EPICS_META[qGrantha]) {
       const cleanCh = qChapter ? normalizeEpicChapterSlug(qGrantha, qChapter) : '';
       const targetChapter = cleanCh ? `/${encodeURIComponent(cleanCh)}` : '';
-      return Response.redirect(`https://path.vrindopnishad.in/grantha/${encodeURIComponent(qGrantha)}${targetChapter}`, 301);
+      const targetShloka = cleanCh && qShloka ? `/${encodeURIComponent(qShloka)}` : '';
+      return Response.redirect(`https://path.vrindopnishad.in/grantha/${encodeURIComponent(qGrantha)}${targetChapter}${targetShloka}`, 301);
     }
     if (epicPad) {
       return Response.redirect(
-        `https://path.vrindopnishad.in/grantha/${encodeURIComponent(epicPad.grantha)}/${encodeURIComponent(epicPad.chapter)}`,
+        `https://path.vrindopnishad.in/grantha/${encodeURIComponent(epicPad.grantha)}/${encodeURIComponent(epicPad.chapter)}/${encodeURIComponent(epicPad.verseId)}`,
         301
       );
     }
@@ -1884,20 +1921,20 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
         <!-- Devotional Engagement Action Bar (WhatsApp Share, Jap, Bhavarth) -->
         <div class="devotional-action-bar" style="margin-top: 1rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem;">
           <a href="https://api.whatsapp.com/send?text=${encodeURIComponent(`🌸 ${padTitle} (${padAuthor})\n«${openingVerse.split('\n')[0] || ''}»\n📖 पूरा पद, भावार्थ व व्याख्या यहाँ पढ़ें:\nhttps://bhav.vrindopnishad.in/pad/${encodeURIComponent(cleanPadId)}`)}" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; background: #25d366; color: #ffffff; border-radius: 9999px; text-decoration: none; font-size: 0.85rem; font-weight: 600;">
-            <span>💬 व्हाट्सएप पर साझा करें</span>
+            <span> व्हाट्सएप पर साझा करें</span>
           </a>
           <a href="/online-tulsi-mala-naam-jap" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; background: #fff; border: 1px solid #fde68a; color: #78350f; border-radius: 9999px; text-decoration: none; font-size: 0.85rem; font-weight: 600;">
-            <span>📿 नित्य नाम जप माला</span>
+            <span> नित्य नाम जप माला</span>
           </a>
           <a href="#pad-bhavarth" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; background: #fff; border: 1px solid #fde68a; color: #78350f; border-radius: 9999px; text-decoration: none; font-size: 0.85rem; font-weight: 600;">
-            <span>📖 भावार्थ व साधना</span>
+            <span>भावार्थ व साधना</span>
           </a>
         </div>
 
         <!-- Spiritual Essence Card (Core Devotional Takeaway) -->
         <section style="margin-top: 1.5rem; background: #fffdf5; border: 1px solid #fed7aa; border-radius: 0.75rem; padding: 1.25rem;">
           <h2 style="font-size: 1.15rem; font-weight: 700; color: #9a3412; margin: 0 0 0.5rem 0; display: flex; align-items: center; gap: 0.5rem;">
-            <span>💎 पद का मुख्य आध्यात्मिक भाव (Spiritual Essence)</span>
+            <span>पद का मुख्य आध्यात्मिक भाव (Spiritual Essence)</span>
           </h2>
           <div style="font-size: 0.95rem; line-height: 1.8; color: #431407;">
             <p style="margin: 0 0 0.5rem 0;">
@@ -2262,121 +2299,281 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
         const nextCh = chIdx >= 0 && chIdx < allEpicChapters.length - 1 ? allEpicChapters[chIdx + 1] : null;
         const siblingStart = Math.max(0, chIdx - 6);
         const siblingChapters = allEpicChapters.slice(siblingStart, siblingStart + 14).filter((c) => c.id !== targetChapter);
+        const extraAuthorVarsRemoved = false; // preserve existing schema block below
+        const chapterCanonicalUrl = `https://path.vrindopnishad.in/grantha/${encodeURIComponent(qGrantha)}/${encodeURIComponent(targetChapter)}`;
 
-        title = `${chSampleTitle !== chName ? `${chSampleTitle} — ` : ''}${chName} (${epic.name}) • प्रणेता: ${epic.author} | वृन्दोपनिषद्`;
-        description = `«${chOpeningVerse}» ${epic.name} (${chName}) के सभी ${chVerseCount} प्रामाणिक श्लोक, मूल संस्कृत/अवधी पाठ एवं अर्थ। प्रणेता: ${epic.author}। वृन्दोपनिषद् 2.0`;
-        canonicalUrl = `https://path.vrindopnishad.in/grantha/${encodeURIComponent(qGrantha)}/${encodeURIComponent(targetChapter)}`;
+        if (qShloka && chapterVerses.length > 0) {
+          const qLower = qShloka.toLowerCase();
+          let shlokaIdx = chapterVerses.findIndex((row) => {
+            const rSlug = (row.slug || row.id || '').trim();
+            return rSlug === qShloka || row.id === qShloka || rSlug.toLowerCase() === qLower || (row.id || '').toLowerCase() === qLower;
+          });
+          if (shlokaIdx === -1) {
+            shlokaIdx = chapterVerses.findIndex((row, idx) => {
+              const vStr = String(row.verseNumber || idx + 1);
+              return vStr === qShloka || qLower.endsWith(`-shlok-${vStr}`) || qLower.endsWith(`-doha-${vStr}`);
+            });
+          }
 
-        customKeywords = [
-          epic.name,
-          chName,
-          parentSection?.name || '',
-          epic.author,
-          `${epic.name} ${chName}`,
-          `${formatSlug(qGrantha)} ${formatSlug(targetChapter)} shlokas`,
-          `${chName} full text sanskrit hindi english`,
-          'sanatan mahagranth parayana',
-          'vrindopnisad path',
-          'vedic scriptures online',
-        ].filter(Boolean).join(', ');
+          if (shlokaIdx === -1) {
+            return notFoundResponse('यह पावन श्लोक उपलब्ध नहीं है (Shloka Not Found)');
+          }
 
-        const epicAuthorSameAs = getSaintSameAs(epic.author);
-        const epicBookUrl = `https://path.vrindopnishad.in/grantha/${encodeURIComponent(qGrantha)}`;
+          const matchedRow = chapterVerses[shlokaIdx];
+          const shlokaSlug = (matchedRow.slug || matchedRow.id || `${targetChapter}-shlok-${matchedRow.verseNumber || shlokaIdx + 1}`).trim();
+          if (qShloka !== shlokaSlug && !isStaging) {
+            return Response.redirect(`${chapterCanonicalUrl}/${encodeURIComponent(shlokaSlug)}`, 301);
+          }
 
-        entitySchema = {
-          '@type': ['Chapter', 'Article'],
-          '@id': `${canonicalUrl}#chapter`,
-          'name': `${epic.name} - ${chName}`,
-          'headline': `${epic.name} — ${chName}`,
-          'description': description,
-          'numberOfPages': chVerseCount || undefined,
-          'inLanguage': ['sa', 'hi', 'en'],
-          'author': {
-            '@type': 'Person',
-            'name': epic.author,
-            ...(epicAuthorSameAs ? { 'sameAs': epicAuthorSameAs } : {}),
-          },
-          'publisher': {
-            '@type': ['ReligiousOrganization', 'Organization'],
-            '@id': 'https://bhav.vrindopnishad.in/#organization',
-            'name': 'वृन्दोपनिषद् (Vrindopnishad)',
-            'url': 'https://bhav.vrindopnishad.in/',
-          },
-          'mainEntityOfPage': {
-            '@type': 'WebPage',
-            '@id': canonicalUrl,
-          },
-          'isPartOf': {
-            '@type': 'Book',
-            '@id': `${epicBookUrl}#book`,
-            'name': epic.name,
+          const vNum = matchedRow.verseNumber || shlokaIdx + 1;
+          const allDevLines = (matchedRow.verses || []).flatMap((st) => st.linesDevanagari || []).filter(Boolean);
+          const allEngLines = (matchedRow.verses || []).flatMap((st) => st.linesEnglish || []).filter(Boolean);
+          const shlokaSeo = buildShlokaSeoMeta({
+            epicId: qGrantha,
+            epicName: epic.name,
+            epicAuthor: epic.author,
+            chapterId: targetChapter,
+            chapterName: chName,
+            verseNumber: vNum,
+            linesDevanagari: allDevLines,
+            linesEnglish: allEngLines,
+            fallbackTitle: matchedRow.titleDevanagari || `${chName}, श्लोक ${vNum}`,
+          });
+
+          title = shlokaSeo.metaTitle;
+          description = shlokaSeo.metaDescription;
+          canonicalUrl = `${chapterCanonicalUrl}/${encodeURIComponent(shlokaSlug)}`;
+
+          const prevShlokaRow = shlokaIdx > 0 ? chapterVerses[shlokaIdx - 1] : null;
+          const nextShlokaRow = shlokaIdx < chapterVerses.length - 1 ? chapterVerses[shlokaIdx + 1] : null;
+          const prevShlokaSlug = prevShlokaRow
+            ? (prevShlokaRow.slug || prevShlokaRow.id || `${targetChapter}-shlok-${prevShlokaRow.verseNumber || shlokaIdx}`).trim()
+            : null;
+          const nextShlokaSlug = nextShlokaRow
+            ? (nextShlokaRow.slug || nextShlokaRow.id || `${targetChapter}-shlok-${nextShlokaRow.verseNumber || shlokaIdx + 2}`).trim()
+            : null;
+
+          if (prevShlokaSlug) prevLinkUrl = `${chapterCanonicalUrl}/${encodeURIComponent(prevShlokaSlug)}`;
+          if (nextShlokaSlug) nextLinkUrl = `${chapterCanonicalUrl}/${encodeURIComponent(nextShlokaSlug)}`;
+
+          customKeywords = [
+            shlokaSeo.hook,
+            epic.name,
+            chName,
+            `${epic.name} ${shlokaSeo.refLabel}`,
+            epic.author,
+            `${formatSlug(shlokaSlug)}`,
+            'sanskrit shloka meaning',
+            'vrindopnisad path',
+          ].filter(Boolean).join(', ');
+
+          entitySchema = {
+            '@type': 'Article',
+            '@id': `${canonicalUrl}#shloka`,
+            'headline': shlokaSeo.h1Title,
+            'name': shlokaSeo.h1Title,
+            'description': description,
+            'inLanguage': ['sa', 'hi', 'en'],
             'author': {
               '@type': 'Person',
               'name': epic.author,
               ...(epicAuthorSameAs ? { 'sameAs': epicAuthorSameAs } : {}),
             },
-          },
-        };
+            'publisher': {
+              '@type': ['ReligiousOrganization', 'Organization'],
+              '@id': 'https://bhav.vrindopnishad.in/#organization',
+              'name': 'वृन्दोपनिषद् (Vrindopnishad)',
+              'url': 'https://bhav.vrindopnishad.in/',
+            },
+            'mainEntityOfPage': { '@type': 'WebPage', '@id': canonicalUrl },
+            'isPartOf': {
+              '@type': 'Chapter',
+              '@id': `${chapterCanonicalUrl}#chapter`,
+              'name': `${epic.name} — ${chName}`,
+              'url': chapterCanonicalUrl,
+            },
+          };
 
-        const breadcrumbItems: Array<Record<string, unknown>> = [
-          {
-            '@type': 'ListItem',
-            'position': 1,
-            'name': 'महाग्रंथ पारायण',
-            'item': 'https://path.vrindopnishad.in/',
-          },
-          {
-            '@type': 'ListItem',
-            'position': 2,
-            'name': epic.name,
-            'item': epicBookUrl,
-          },
-        ];
-        if (parentSection) {
+          const shlokaBreadcrumb: Array<Record<string, unknown>> = [
+            { '@type': 'ListItem', 'position': 1, 'name': 'महाग्रंथ पारायण', 'item': 'https://path.vrindopnishad.in/' },
+            { '@type': 'ListItem', 'position': 2, 'name': epic.name, 'item': epicBookUrl },
+          ];
+          if (parentSection) {
+            shlokaBreadcrumb.push({ '@type': 'ListItem', 'position': 3, 'name': parentSection.name, 'item': `${epicBookUrl}/${encodeURIComponent(parentSection.slug)}` });
+          }
+          shlokaBreadcrumb.push({ '@type': 'ListItem', 'position': shlokaBreadcrumb.length + 1, 'name': chName, 'item': chapterCanonicalUrl });
+          shlokaBreadcrumb.push({ '@type': 'ListItem', 'position': shlokaBreadcrumb.length + 1, 'name': shlokaSeo.hook, 'item': canonicalUrl });
+
+          extraSchemas.push({
+            '@type': 'BreadcrumbList',
+            '@id': `${canonicalUrl}#breadcrumb`,
+            'itemListElement': shlokaBreadcrumb,
+          });
+
+          const shlokaStanzasHtml = (matchedRow.verses && matchedRow.verses.length > 0 ? matchedRow.verses : [{ linesDevanagari: [matchedRow.titleDevanagari || ''] }]).map((st) => {
+            const devLines = (st.linesDevanagari || []).filter(Boolean).map((l) => `<div style="margin:0.25rem 0;">${escapeHtml(l)}</div>`).join('');
+            const trLines = (st.linesTransliteration || []).filter(Boolean);
+            const trHtml = trLines.length > 0 ? `<p style="margin:0.75rem 0 0;font-size:0.95rem;color:#78716c;font-style:italic;font-family:Georgia,serif;">${escapeHtml(trLines.join(' '))}</p>` : '';
+            const enLines = (st.linesEnglish || []).filter(Boolean);
+            const enHtml = enLines.length > 0 ? `<p style="margin:0.65rem 0 0;font-size:1rem;color:#44403c;font-family:system-ui,sans-serif;line-height:1.65;">${escapeHtml(enLines.join(' '))}</p>` : '';
+            return `<div style="font-size:1.35rem;line-height:2.05;color:#1c1917;">${devLines}</div>${trHtml}${enHtml}`;
+          }).join('');
+
+          const bhavarthHtml = matchedRow.bhavarth
+            ? `<section style="margin-top:1.25rem;padding:1.15rem 1.25rem;background:#fafaf9;border-left:4px solid #d97706;border-radius:0.5rem;"><h2 style="font-size:1.05rem;font-weight:700;color:#92400e;margin:0 0 0.4rem 0;">श्लोक भावार्थ</h2><p style="margin:0;color:#292524;line-height:1.75;">${escapeHtml(matchedRow.bhavarth)}</p></section>`
+            : '';
+
+          dynamicRootHtml = `
+          <article class="sanctuary-ssr-content" style="max-width: 860px; margin: 0 auto; padding: 2.5rem 1.25rem; font-family: 'Noto Serif Devanagari', Georgia, serif; color: #1c1917; line-height: 1.8;">
+            <nav aria-label="Breadcrumb" style="margin-bottom: 1.5rem; font-size: 0.875rem;">
+              <ol style="display: flex; flex-wrap: wrap; list-style: none; padding: 0; margin: 0; gap: 0.5rem; color: #b45309;">
+                <li><a href="https://path.vrindopnishad.in/" style="color: #b45309; text-decoration: none;">महाग्रंथ पारायण</a></li>
+                <li style="color: #d97706;">&rsaquo;</li>
+                <li><a href="${epicBookUrl}" style="color: #b45309; text-decoration: none;">${epic.name}</a></li>
+                ${parentSection ? `<li style="color: #d97706;">&rsaquo;</li><li><a href="${epicBookUrl}/${encodeURIComponent(parentSection.slug)}" style="color: #b45309; text-decoration: none;">${parentSection.name}</a></li>` : ''}
+                <li style="color: #d97706;">&rsaquo;</li>
+                <li><a href="${chapterCanonicalUrl}" style="color: #b45309; text-decoration: none;">${escapeHtml(chName)}</a></li>
+                <li style="color: #d97706;">&rsaquo;</li>
+                <li><span style="color: #78716c;">${escapeHtml(shlokaSeo.hook)}</span></li>
+              </ol>
+            </nav>
+
+            <header style="margin-bottom: 1.75rem; border-bottom: 2px solid #fef3c7; padding-bottom: 1.25rem;">
+              <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.75rem;">
+                <span style="display: inline-block; padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 600; background-color: #fef3c7; color: #92400e;">${epic.name} • ${escapeHtml(shlokaSeo.refLabel)}</span>
+                <span style="display: inline-block; padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 600; background-color: #f0fdf4; color: #166534;">${escapeHtml(chName)}</span>
+              </div>
+              <h1 class="sanctuary-ssr-title" style="font-size: 1.95rem; font-weight: 700; line-height: 1.35; color: #1c1917; margin: 0 0 0.5rem 0;">${escapeHtml(shlokaSeo.h1Title)}</h1>
+              <p style="font-size: 0.95rem; color: #78716c; margin: 0;">${escapeHtml(matchedRow.titleDevanagari || `${epic.name}, ${chName}, श्लोक ${vNum}`)} • प्रणेता: <strong>${epic.author}</strong></p>
+            </header>
+
+            <section style="padding: 1.75rem 1.5rem; background: #fffdf9; border: 1px solid #fde68a; border-radius: 1rem;">
+              ${shlokaStanzasHtml}
+            </section>
+            ${bhavarthHtml}
+
+            <nav aria-label="Shloka Navigation" style="margin-top: 1.5rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 1rem; background: #fffbeb; border: 1px solid #fde68a; border-radius: 0.75rem;">
+              ${prevShlokaSlug ? `<a href="${chapterCanonicalUrl}/${encodeURIComponent(prevShlokaSlug)}" style="color: #b45309; font-weight: 600; text-decoration: none;">&larr; पूर्व श्लोक (${escapeHtml(String(prevShlokaRow?.verseNumber || shlokaIdx))})</a>` : '<span></span>'}
+              <a href="${chapterCanonicalUrl}" style="color: #78350f; font-weight: 700; text-decoration: underline;">संपूर्ण ${escapeHtml(chName)} पढ़ें</a>
+              ${nextShlokaSlug ? `<a href="${chapterCanonicalUrl}/${encodeURIComponent(nextShlokaSlug)}" style="color: #b45309; font-weight: 600; text-decoration: none;">अगला श्लोक (${escapeHtml(String(nextShlokaRow?.verseNumber || shlokaIdx + 2))}) &rarr;</a>` : '<span></span>'}
+            </nav>
+          </article>
+          `;
+        } else {
+          title = `${chSampleTitle !== chName ? `${chSampleTitle} — ` : ''}${chName} (${epic.name}) • प्रणेता: ${epic.author} | वृन्दोपनिषद्`;
+          description = `«${chOpeningVerse}» ${epic.name} (${chName}) के सभी ${chVerseCount} प्रामाणिक श्लोक, मूल संस्कृत/अवधी पाठ एवं अर्थ। प्रणेता: ${epic.author}। वृन्दोपनिषद् 2.0`;
+          canonicalUrl = chapterCanonicalUrl;
+
+          customKeywords = [
+            epic.name,
+            chName,
+            parentSection?.name || '',
+            epic.author,
+            `${epic.name} ${chName}`,
+            `${formatSlug(qGrantha)} ${formatSlug(targetChapter)} shlokas`,
+            `${chName} full text sanskrit hindi english`,
+            'sanatan mahagranth parayana',
+            'vrindopnisad path',
+            'vedic scriptures online',
+          ].filter(Boolean).join(', ');
+
+          const extraAuthorVarsRemoved = false; // preserve existing schema block below
+
+          entitySchema = {
+            '@type': ['Chapter', 'Article'],
+            '@id': `${canonicalUrl}#chapter`,
+            'name': `${epic.name} - ${chName}`,
+            'headline': `${epic.name} — ${chName}`,
+            'description': description,
+            'numberOfPages': chVerseCount || undefined,
+            'inLanguage': ['sa', 'hi', 'en'],
+            'author': {
+              '@type': 'Person',
+              'name': epic.author,
+              ...(epicAuthorSameAs ? { 'sameAs': epicAuthorSameAs } : {}),
+            },
+            'publisher': {
+              '@type': ['ReligiousOrganization', 'Organization'],
+              '@id': 'https://bhav.vrindopnishad.in/#organization',
+              'name': 'वृन्दोपनिषद् (Vrindopnishad)',
+              'url': 'https://bhav.vrindopnishad.in/',
+            },
+            'mainEntityOfPage': {
+              '@type': 'WebPage',
+              '@id': canonicalUrl,
+            },
+            'isPartOf': {
+              '@type': 'Book',
+              '@id': `${epicBookUrl}#book`,
+              'name': epic.name,
+              'author': {
+                '@type': 'Person',
+                'name': epic.author,
+                ...(epicAuthorSameAs ? { 'sameAs': epicAuthorSameAs } : {}),
+              },
+            },
+          };
+
+          const breadcrumbItems: Array<Record<string, unknown>> = [
+            {
+              '@type': 'ListItem',
+              'position': 1,
+              'name': 'महाग्रंथ पारायण',
+              'item': 'https://path.vrindopnishad.in/',
+            },
+            {
+              '@type': 'ListItem',
+              'position': 2,
+              'name': epic.name,
+              'item': epicBookUrl,
+            },
+          ];
+          if (parentSection) {
+            breadcrumbItems.push({
+              '@type': 'ListItem',
+              'position': 3,
+              'name': parentSection.name,
+              'item': `${epicBookUrl}/${encodeURIComponent(parentSection.slug)}`,
+            });
+          }
           breadcrumbItems.push({
             '@type': 'ListItem',
-            'position': 3,
-            'name': parentSection.name,
-            'item': `${epicBookUrl}/${encodeURIComponent(parentSection.slug)}`,
+            'position': breadcrumbItems.length + 1,
+            'name': chName,
+            'item': canonicalUrl,
           });
-        }
-        breadcrumbItems.push({
-          '@type': 'ListItem',
-          'position': breadcrumbItems.length + 1,
-          'name': chName,
-          'item': canonicalUrl,
-        });
 
-        extraSchemas.push({
-          '@type': 'BreadcrumbList',
-          '@id': `${canonicalUrl}#breadcrumb`,
-          'itemListElement': breadcrumbItems,
-        });
+          extraSchemas.push({
+            '@type': 'BreadcrumbList',
+            '@id': `${canonicalUrl}#breadcrumb`,
+            'itemListElement': breadcrumbItems,
+          });
 
-        const completeVersesHtml = chapterVerses.length > 0
-          ? `
+          const completeVersesHtml = chapterVerses.length > 0
+            ? `
           <style>.vr-ch{margin-top:1.5rem;display:flex;flex-direction:column;gap:.85rem}.vr-ch h2{font-size:1.25rem;font-weight:700;color:#78350f;margin:0}.vr-ch .vs{padding:1rem 1.15rem;background:#fffdf9;border:1px solid #fde68a;border-radius:.85rem}.vr-ch .vt{font-size:.78rem;font-weight:700;color:#92400e;margin-bottom:.3rem}.vr-ch .sv{font-size:1.15rem;line-height:1.9;color:#1c1917}.vr-ch .vl{margin:.12rem 0}.vr-ch .tr{margin:.4rem 0 0;font-size:.88rem;color:#78716c;font-style:italic;font-family:Georgia,serif}.vr-ch .en{margin:.35rem 0 0;font-size:.92rem;color:#44403c;font-family:system-ui,sans-serif;line-height:1.55}</style>
           <section id="chapter-complete-shlokas" class="vr-ch" aria-label="Complete Chapter Verses">
             <h2>संपूर्ण मूल श्लोक पाठ (${chVerseCount} श्लोक)</h2>
             ${chapterVerses.map((row, rIdx) => {
-            const vNum = row.verseNumber || rIdx + 1;
-            const stanzaBlocks = (row.verses && row.verses.length > 0 ? row.verses : [{ linesDevanagari: [row.titleDevanagari || ''] }]).map((st) => {
-              const devLines = (st.linesDevanagari || []).filter(Boolean).map((l) => `<div class="vl">${escapeHtml(l)}</div>`).join('');
-              const trLines = (st.linesTransliteration || []).filter(Boolean);
-              const trHtml = trLines.length > 0 ? `<p class="tr">${escapeHtml(trLines.join(' '))}</p>` : '';
-              const enLines = (st.linesEnglish || []).filter(Boolean);
-              const enHtml = enLines.length > 0 ? `<p class="en">${escapeHtml(enLines.join(' '))}</p>` : '';
-              return `<div class="sv">${devLines}</div>${trHtml}${enHtml}`;
-            }).join('');
-            return `<article id="${escapeHtml(row.id || `shloka-${vNum}`)}" class="vs"><div class="vt">${escapeHtml(row.titleDevanagari || `${chName}, श्लोक ${vNum}`)}</div>${stanzaBlocks}</article>`;
-          }).join('')}
+              const vNum = row.verseNumber || rIdx + 1;
+              const stanzaBlocks = (row.verses && row.verses.length > 0 ? row.verses : [{ linesDevanagari: [row.titleDevanagari || ''] }]).map((st) => {
+                const devLines = (st.linesDevanagari || []).filter(Boolean).map((l) => `<div class="vl">${escapeHtml(l)}</div>`).join('');
+                const trLines = (st.linesTransliteration || []).filter(Boolean);
+                const trHtml = trLines.length > 0 ? `<p class="tr">${escapeHtml(trLines.join(' '))}</p>` : '';
+                const enLines = (st.linesEnglish || []).filter(Boolean);
+                const enHtml = enLines.length > 0 ? `<p class="en">${escapeHtml(enLines.join(' '))}</p>` : '';
+                return `<div class="sv">${devLines}</div>${trHtml}${enHtml}`;
+              }).join('');
+              const shlokaLinkSlug = (row.slug || row.id || `${targetChapter}-shlok-${vNum}`).trim();
+              return `<article id="${escapeHtml(row.id || `shloka-${vNum}`)}" class="vs"><div class="vt"><a href="${chapterCanonicalUrl}/${encodeURIComponent(shlokaLinkSlug)}" style="color:#92400e;text-decoration:none;">${escapeHtml(row.titleDevanagari || `${chName}, श्लोक ${vNum}`)}</a></div>${stanzaBlocks}</article>`;
+            }).join('')}
           </section>`
-          : `
+            : `
           <section class="verse-body" style="font-size: 1.35rem; line-height: 2.1; color: #292524; background: linear-gradient(180deg, #fffbeb 0%, #fef9c3 100%); padding: 2rem; border-radius: 1rem; border: 1px solid #fde68a; white-space: pre-line; text-align: center;">
             ${escapeHtml(chOpeningVerse)}
           </section>`;
 
-        dynamicRootHtml = `
+          dynamicRootHtml = `
         <article class="sanctuary-ssr-content" style="max-width: 860px; margin: 0 auto; padding: 2.5rem 1.25rem; font-family: 'Noto Serif Devanagari', Georgia, serif; color: #1c1917; line-height: 1.8;">
           <nav aria-label="Breadcrumb" style="margin-bottom: 1.5rem; font-size: 0.875rem;">
             <ol style="display: flex; flex-wrap: wrap; list-style: none; padding: 0; margin: 0; gap: 0.5rem; color: #b45309;">
@@ -2421,9 +2618,9 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
             <h2 style="font-size: 1.1rem; font-weight: 600; color: #78350f; margin: 0 0 0.75rem 0;">${epic.name} — समीपवर्ती ${parentSection ? `${parentSection.name} ` : ''}अध्याय</h2>
             <ul style="list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.5rem;">
               ${siblingChapters.map((sc) => {
-          const scSample = extractChapterSampleTitle(sc.openingVerse, sc.chapterName);
-          return `<li><a href="https://path.vrindopnishad.in/grantha/${encodeURIComponent(qGrantha)}/${encodeURIComponent(sc.id)}" style="display: block; padding: 0.5rem 0.75rem; background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 0.45rem; color: #78350f; text-decoration: none; font-size: 0.9rem;"><strong style="color: #1c1917; display: block;">${escapeHtml(scSample)}</strong><span style="font-size: 0.78rem; color: #78716c;">${escapeHtml(sc.chapterName)}</span></a></li>`;
-        }).join('')}
+            const scSample = extractChapterSampleTitle(sc.openingVerse, sc.chapterName);
+            return `<li><a href="https://path.vrindopnishad.in/grantha/${encodeURIComponent(qGrantha)}/${encodeURIComponent(sc.id)}" style="display: block; padding: 0.5rem 0.75rem; background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 0.45rem; color: #78350f; text-decoration: none; font-size: 0.9rem;"><strong style="color: #1c1917; display: block;">${escapeHtml(scSample)}</strong><span style="font-size: 0.78rem; color: #78716c;">${escapeHtml(sc.chapterName)}</span></a></li>`;
+          }).join('')}
             </ul>
           </section>` : ''}
           <section style="margin-top: 2rem; padding: 1.5rem; background-color: #fafaf9; border-radius: 0.75rem; border: 1px solid #e7e5e4;">
@@ -2442,6 +2639,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
           </footer>
         </article>
       `;
+        }
       }
     } else {
       const epicChapters = getEpicChapterList(qGrantha);

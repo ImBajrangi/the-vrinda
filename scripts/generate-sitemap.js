@@ -341,6 +341,7 @@ function createSitemapSuite(baseUrl, prefix = '') {
     const mainXml = buildUrlset(mainUrls);
 
     const granthasUrls = [];
+    const shlokaUrls = [];
     const epicsManifestPath = path.resolve(projectRoot, 'public/data/epics/manifest.json');
     if (fs.existsSync(epicsManifestPath)) {
       try {
@@ -363,6 +364,25 @@ function createSitemapSuite(baseUrl, prefix = '') {
                 changefreq: 'monthly',
                 priority: 0.85,
               });
+
+              const chFilePath = path.resolve(projectRoot, `public/data/epics/${epic.id}/${ch.file}`);
+              if (fs.existsSync(chFilePath)) {
+                try {
+                  const chVerses = JSON.parse(fs.readFileSync(chFilePath, 'utf-8'));
+                  for (let vIdx = 0; vIdx < chVerses.length; vIdx++) {
+                    const row = chVerses[vIdx];
+                    const rawSlug = (row.slug || row.id || `${ch.id}-shlok-${row.verseNumber || vIdx + 1}`).trim();
+                    const cleanShlokaSlug = rawSlug.replace(/[^a-zA-Z0-9\-_]/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '');
+                    if (!cleanShlokaSlug) continue;
+                    shlokaUrls.push({
+                      loc: `${baseUrl}/grantha/${encodeURIComponent(epic.id)}/${encodeURIComponent(ch.id)}/${encodeURIComponent(cleanShlokaSlug)}`,
+                      lastmod: today,
+                      changefreq: 'monthly',
+                      priority: epic.id === 'bhagavad-gita' ? 0.85 : 0.75,
+                    });
+                  }
+                } catch {}
+              }
             }
           }
         }
@@ -373,11 +393,22 @@ function createSitemapSuite(baseUrl, prefix = '') {
     const granthasXml = buildUrlset(granthasUrls);
     const emptyXml = buildUrlset([]);
 
+    const SHLOKA_CHUNK_SIZE = 5000;
+    const shlokaSitemapFiles = {};
+    const shlokaIndexEntries = [];
+    for (let i = 0; i < shlokaUrls.length; i += SHLOKA_CHUNK_SIZE) {
+      const chunkIdx = Math.floor(i / SHLOKA_CHUNK_SIZE) + 1;
+      const fileName = `${filePrefix}-shlokas-${chunkIdx}.xml`;
+      shlokaSitemapFiles[fileName] = { content: buildUrlset(shlokaUrls.slice(i, i + SHLOKA_CHUNK_SIZE)), isBinary: false };
+      shlokaIndexEntries.push(`  <sitemap><loc>${baseUrl}/${fileName}</loc><lastmod>${today}</lastmod></sitemap>`);
+    }
+
     const indexXml = [
       '<?xml version="1.0" encoding="UTF-8"?>',
       '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
       `  <sitemap><loc>${baseUrl}/${filePrefix}-main.xml</loc><lastmod>${today}</lastmod></sitemap>`,
       `  <sitemap><loc>${baseUrl}/${filePrefix}-granthas.xml</loc><lastmod>${today}</lastmod></sitemap>`,
+      ...shlokaIndexEntries,
       '</sitemapindex>',
     ].join('\n');
 
@@ -387,6 +418,7 @@ function createSitemapSuite(baseUrl, prefix = '') {
       [`${filePrefix}-granthas.xml`]: { content: granthasXml, isBinary: false },
       [`${filePrefix}-padas.xml`]: { content: emptyXml, isBinary: false },
       [`${filePrefix}-saints.xml`]: { content: emptyXml, isBinary: false },
+      ...shlokaSitemapFiles,
     };
   }
 
