@@ -1,7 +1,7 @@
 # Graph Report - vrindopnisad  (2026-11-30)
 
 ## Corpus Check
-- 1801 files · ~10,931,062 words
+- 1801 files · ~10,931,050 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
@@ -10,7 +10,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `16532f8b`
+- Built from commit: `cf521242`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -361,8 +361,8 @@ Cohesion: 0.31
 Nodes (12): assert, describe(), __dirname, __filename, findJSXAttributeValues(), getAllSourceFiles(), loadTSModule(), parseTS() (+4 more)
 
 ### Community 18 - "LiquidBotSpeedDial.tsx"
-Cohesion: 0.18
-Nodes (23): BotAvatarRoster(), BotAvatarRosterProps, BotFleetSection(), ChatMessage, LiquidBotSpeedDial(), LiquidBotSpeedDialProps, SOURCE_SHORT_MAP, SanctuaryBotAvatar() (+15 more)
+Cohesion: 0.15
+Nodes (26): BotAvatarRoster(), BotAvatarRosterProps, BotFleetSection(), ChatMessage, LiquidBotSpeedDial(), LiquidBotSpeedDialProps, SOURCE_SHORT_MAP, SanctuaryBotAvatar() (+18 more)
 
 ### Community 19 - "StaticFileCMSProvider.ts"
 Cohesion: 0.25
@@ -653,8 +653,8 @@ Cohesion: 0.43
 Nodes (4): clean_text(), process_all(), sanitize_pad(), sort_grantha_pads()
 
 ### Community 93 - "botGroqEngine.ts"
-Cohesion: 0.10
-Nodes (33): FESTIVALS_LIST, assistantCache, CacheEntry, BotReplyResult, resolveBotReply(), BOT_CATEGORIES, BOT_CATEGORY_BY_ID, BOT_HOME_SECTION_BY_ID (+25 more)
+Cohesion: 0.11
+Nodes (30): FESTIVALS_LIST, assistantCache, CacheEntry, BotReplyResult, resolveBotReply(), BOT_CATEGORY_BY_ID, BOT_HOME_SECTION_BY_ID, BOT_SYSTEM_DIRECTIVES (+22 more)
 
 ### Community 94 - "adversarial-challenger-stress.mjs"
 Cohesion: 0.29

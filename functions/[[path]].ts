@@ -100,6 +100,38 @@ async function fetchFullEpicChapterVerses(
   }
 }
 
+async function resolveCanonicalShlokaUrl(
+  env: Env,
+  origin: string,
+  grantha: string,
+  chapter: string,
+  verseIdOrSlug: string
+): Promise<string> {
+  const cleanChapter = normalizeEpicChapterSlug(grantha, chapter);
+  const baseUrl = `https://path.vrindopnishad.in/grantha/${encodeURIComponent(grantha)}/${encodeURIComponent(cleanChapter)}`;
+  if (!verseIdOrSlug) return baseUrl;
+  const qClean = String(verseIdOrSlug).trim();
+  const qLower = qClean.toLowerCase();
+  const verses = await fetchFullEpicChapterVerses(env, origin, grantha, cleanChapter);
+  if (verses.length > 0) {
+    let matched = verses.find((row) => {
+      const rSlug = (row.slug || row.id || '').trim();
+      return rSlug === qClean || row.id === qClean || rSlug.toLowerCase() === qLower || (row.id || '').toLowerCase() === qLower;
+    });
+    if (!matched) {
+      matched = verses.find((row, idx) => {
+        const vStr = String(row.verseNumber || idx + 1);
+        return vStr === qClean || qLower.endsWith(`-shlok-${vStr}`) || qLower.endsWith(`-doha-${vStr}`);
+      });
+    }
+    if (matched) {
+      const resolvedSlug = (matched.slug || matched.id || qClean).trim();
+      return `${baseUrl}/${encodeURIComponent(resolvedSlug)}`;
+    }
+  }
+  return `${baseUrl}/${encodeURIComponent(qClean)}`;
+}
+
 function toBhavAssetUrl(assetPath: string): string {
   if (!assetPath) return 'https://bhav.vrindopnishad.in/assets/temples/banke-bihari-v2.webp';
   return assetPath.startsWith('http') ? assetPath : `https://bhav.vrindopnishad.in${assetPath.startsWith('/') ? assetPath : `/${assetPath}`}`;
@@ -1392,10 +1424,14 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     const rawShloka = safeDecodeURIComponent(pathname.slice(8).split('/')[0] || '').trim();
     const mappedShloka = rawShloka ? mapPadToEpicChapter(rawShloka) : null;
     if (mappedShloka) {
-      return Response.redirect(
-        `https://path.vrindopnishad.in/grantha/${encodeURIComponent(mappedShloka.grantha)}/${encodeURIComponent(mappedShloka.chapter)}/${encodeURIComponent(mappedShloka.verseId)}`,
-        301
+      const targetUrl = await resolveCanonicalShlokaUrl(
+        context.env,
+        url.origin,
+        mappedShloka.grantha,
+        mappedShloka.chapter,
+        mappedShloka.verseId
       );
+      return Response.redirect(targetUrl, 301);
     }
     return notFoundResponse('यह श्लोक पृष्ठ उपलब्ध नहीं है (Shloka Not Found)');
   } else if (pathname.startsWith('/pad/')) {
@@ -1540,17 +1576,24 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
       return Response.redirect(`https://bhav.vrindopnishad.in${pathname}${url.search}`, 301);
     }
     if (epicPad) {
-      return Response.redirect(
-        `https://path.vrindopnishad.in/grantha/${encodeURIComponent(epicPad.grantha)}/${encodeURIComponent(epicPad.chapter)}/${encodeURIComponent(epicPad.verseId)}`,
-        301
+      const targetUrl = await resolveCanonicalShlokaUrl(
+        context.env,
+        url.origin,
+        epicPad.grantha,
+        epicPad.chapter,
+        epicPad.verseId
       );
+      return Response.redirect(targetUrl, 301);
     } else if (qGrantha && EPICS_META[qGrantha]) {
       // Canonicalize legacy query-param epic/chapter/verse URLs on path.vrindopnishad.in in a single 301 hop
       if (url.searchParams.has('grantha') || url.searchParams.has('chapter') || url.searchParams.has('verse') || (qTab && qTab !== 'granthas')) {
         const cleanCh = qChapter ? normalizeEpicChapterSlug(qGrantha, qChapter) : '';
+        if (cleanCh && qShloka) {
+          const targetUrl = await resolveCanonicalShlokaUrl(context.env, url.origin, qGrantha, cleanCh, qShloka);
+          return Response.redirect(targetUrl, 301);
+        }
         const targetChapter = cleanCh ? `/${encodeURIComponent(cleanCh)}` : '';
-        const targetShloka = cleanCh && qShloka ? `/${encodeURIComponent(qShloka)}` : '';
-        return Response.redirect(`https://path.vrindopnishad.in/grantha/${encodeURIComponent(qGrantha)}${targetChapter}${targetShloka}`, 301);
+        return Response.redirect(`https://path.vrindopnishad.in/grantha/${encodeURIComponent(qGrantha)}${targetChapter}`, 301);
       }
     } else {
       if (qPad) {
@@ -1588,16 +1631,23 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
       return Response.redirect('https://bhav.vrindopnishad.in/rasik-vani-granthas-list', 301);
     }
     if (epicPad) {
-      return Response.redirect(
-        `https://path.vrindopnishad.in/grantha/${encodeURIComponent(epicPad.grantha)}/${encodeURIComponent(epicPad.chapter)}/${encodeURIComponent(epicPad.verseId)}`,
-        301
+      const targetUrl = await resolveCanonicalShlokaUrl(
+        context.env,
+        url.origin,
+        epicPad.grantha,
+        epicPad.chapter,
+        epicPad.verseId
       );
+      return Response.redirect(targetUrl, 301);
     }
     if (qGrantha && EPICS_META[qGrantha]) {
       const cleanCh = qChapter ? normalizeEpicChapterSlug(qGrantha, qChapter) : '';
+      if (cleanCh && qShloka) {
+        const targetUrl = await resolveCanonicalShlokaUrl(context.env, url.origin, qGrantha, cleanCh, qShloka);
+        return Response.redirect(targetUrl, 301);
+      }
       const targetChapter = cleanCh ? `/${encodeURIComponent(cleanCh)}` : '';
-      const targetShloka = cleanCh && qShloka ? `/${encodeURIComponent(qShloka)}` : '';
-      return Response.redirect(`https://path.vrindopnishad.in/grantha/${encodeURIComponent(qGrantha)}${targetChapter}${targetShloka}`, 301);
+      return Response.redirect(`https://path.vrindopnishad.in/grantha/${encodeURIComponent(qGrantha)}${targetChapter}`, 301);
     }
   }
 
@@ -2384,7 +2434,9 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
             '@id': `${canonicalUrl}#shloka`,
             'headline': shlokaSeo.h1Title,
             'name': shlokaSeo.h1Title,
+            'alternateName': `${formatSlug(shlokaSlug)} (${epic.name} ${shlokaSeo.refLabel})`,
             'description': description,
+            'text': allDevLines.join('\n'),
             'inLanguage': ['sa', 'hi', 'en'],
             'author': {
               '@type': 'Person',
@@ -2405,6 +2457,33 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
               'url': chapterCanonicalUrl,
             },
           };
+
+          const faqShlokaMeaning =
+            matchedRow.bhavarth ||
+            allEngLines.join(' ').trim() ||
+            `«${allDevLines.slice(0, 2).join(' ')}» — ${epic.name} (${chName}, श्लोक ${vNum}) का प्रामाणिक मूल संस्कृत पाठ एवं शास्त्रीय मर्म।`;
+          extraSchemas.push({
+            '@type': 'FAQPage',
+            '@id': `${canonicalUrl}#faq`,
+            'mainEntity': [
+              {
+                '@type': 'Question',
+                'name': `«${shlokaSeo.hook}» (${epic.name} ${shlokaSeo.refLabel}) का मूल पाठ और भावार्थ क्या है?`,
+                'acceptedAnswer': {
+                  '@type': 'Answer',
+                  'text': faqShlokaMeaning,
+                },
+              },
+              {
+                '@type': 'Question',
+                'name': `${epic.name} ${shlokaSeo.refLabel} किस अध्याय में स्थित है और इसके प्रणेता कौन हैं?`,
+                'acceptedAnswer': {
+                  '@type': 'Answer',
+                  'text': `यह पावन श्लोक ${epic.name} के ${chName} (श्लोक ${vNum}) में संकलित है, जिसके रचयिता ${epic.author} हैं।`,
+                },
+              },
+            ],
+          });
 
           const shlokaBreadcrumb: Array<Record<string, unknown>> = [
             { '@type': 'ListItem', 'position': 1, 'name': 'महाग्रंथ पारायण', 'item': 'https://path.vrindopnishad.in/' },

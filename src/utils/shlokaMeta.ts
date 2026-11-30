@@ -58,11 +58,34 @@ export function extractShlokaHook(
   return `${cleanCut.trim()}…`;
 }
 
+const RAMAYANA_KAND_NUMS: Record<string, string> = {
+  'bal-kand': '1',
+  'ayodhya-kand': '2',
+  'aranya-kand': '3',
+  'kishkindha-kand': '4',
+  'sundar-kand': '5',
+  'yuddha-kand': '6',
+  'lanka-kand': '6',
+  'uttar-kand': '7',
+};
+
 /**
- * Extracts numeric chapter label (e.g. "1" from "adhyay-1" or "bal-kand-sarga-12") when available.
+ * Extracts numeric chapter reference label:
+ * - "skandh-10-adhyay-65" -> "10.65" (so Shloka 3 becomes "10.65.3", NOT "10.3")
+ * - "bal-kand-sarga-1" -> "1.1" (so Shloka 1 becomes "1.1.1")
+ * - "adhyay-1" -> "1" (so Shloka 1 becomes "1.1")
  */
 export function extractChapterRefNumber(chapterId: string): string {
-  const m = String(chapterId || '').match(/(?:adhyay|sarga|skandh|kand)-(\d+)/i) || String(chapterId || '').match(/(\d+)$/);
+  const clean = String(chapterId || '').trim().toLowerCase();
+  const skAdMatch = clean.match(/skandh[-_](\d+)[-_]adhyay[-_](\d+)/);
+  if (skAdMatch) return `${skAdMatch[1]}.${skAdMatch[2]}`;
+
+  const kandSargaMatch = clean.match(/^([a-z-]+-kand)[-_]sarga[-_](\d+)/);
+  if (kandSargaMatch && RAMAYANA_KAND_NUMS[kandSargaMatch[1]]) {
+    return `${RAMAYANA_KAND_NUMS[kandSargaMatch[1]]}.${kandSargaMatch[2]}`;
+  }
+
+  const m = clean.match(/(?:adhyay|sarga)[-_](\d+)/) || clean.match(/(\d+)$/);
   return m ? m[1] : '';
 }
 

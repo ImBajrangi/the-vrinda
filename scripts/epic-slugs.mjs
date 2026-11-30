@@ -105,3 +105,125 @@ export function normalizeEpicChapterSlug(granthaId, chapterId) {
 
   return ch.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 }
+
+const SLUG_DEV_TO_ROMAN = {
+  अ: 'a', आ: 'aa', इ: 'i', ई: 'ee', उ: 'u', ऊ: 'oo', ऋ: 'ri',
+  ए: 'e', ऐ: 'ai', ओ: 'o', औ: 'au', अं: 'an', अः: 'ah',
+  क: 'ka', ख: 'kha', ग: 'ga', घ: 'gha', ङ: 'nga',
+  च: 'cha', छ: 'chha', ज: 'ja', झ: 'jha', ञ: 'nya',
+  ट: 'ta', ठ: 'tha', ड: 'da', ढ: 'dha', ण: 'na',
+  त: 'ta', थ: 'tha', द: 'da', ध: 'dha', न: 'na',
+  प: 'pa', फ: 'pha', ब: 'ba', भ: 'bha', म: 'ma',
+  य: 'ya', र: 'ra', ल: 'la', व: 'va', श: 'sha', ष: 'sha',
+  स: 'sa', ह: 'ha', ळ: 'la', क्ष: 'ksha', त्र: 'tra', ज्ञ: 'gya',
+  'ा': 'a', 'ि': 'i', 'ी': 'i', 'ु': 'u', 'ू': 'u', 'ृ': 'ri',
+  'े': 'e', 'ै': 'ai', 'ो': 'o', 'ौ': 'au', 'ं': 'n', 'ः': 'h', 'ँ': 'n',
+  'ॅ': 'e', 'ॉ': 'o', 'ॐ': 'om',
+  'क़': 'qa', 'ख़': 'kha', 'ग़': 'gha', 'ज़': 'za', 'फ़': 'fa', 'ड़': 'da', 'ढ़': 'dha',
+  '०': '0', '१': '1', '२': '2', '३': '3', '४': '4', '५': '5', '६': '6', '७': '7', '८': '8', '९': '9',
+  'ऽ': '', '।': ' ', '॥': ' ',
+};
+
+const SLUG_CONSONANTS = new Set([
+  'क', 'ख', 'ग', 'घ', 'ङ', 'च', 'छ', 'ज', 'झ', 'ञ',
+  'ट', 'ठ', 'ड', 'ढ', 'ण', 'त', 'थ', 'द', 'ध', 'न',
+  'प', 'फ', 'ब', 'भ', 'म', 'य', 'र', 'ल', 'व', 'श',
+  'ष', 'स', 'ह', 'ळ', 'क्ष', 'त्र', 'ज्ञ',
+  'क़', 'ख़', 'ग़', 'ज़', 'फ़', 'ड़', 'ढ़',
+]);
+
+const SLUG_MATRAS = new Set([
+  'ा', 'ि', 'ी', 'ु', 'ू', 'ृ', 'े', 'ै', 'ो', 'ौ', 'ॅ', 'ॉ',
+]);
+
+const SPEAKER_LINE_RE =
+  /^(?:धृतराष्ट्र|सञ्जय|संजय|श्रीभगवान्|श्रीभगवान|अर्जुन|भीष्म|विदुर|सूत|शौनक|शुकदेव|श्रीशुक|परीक्षित्|परीक्षित|मैत्रेय|नारद|व्यास|वाल्मीकि|श्रीराम|लक्ष्मण|हनुमान|रावण|वसिष्ठ|विश्वामित्र|दशरथ|देवी|ऋषि|ब्रह्मा|इन्द्र|शिव|मार्कण्डेय|मेधा|सुरथ|समाधि)[\s\u0900-\u097F]*(?:उवाच|ऊचुः|ऊचु:|उवाच\s*[:ः]?)\s*[।॥:\-—]*$/i;
+
+const INLINE_SPEAKER_RE =
+  /^(?:धृतराष्ट्र|सञ्जय|संजय|श्रीभगवानुवाच|श्रीभगवान्\s*उवाच|अर्जुन\s*उवाच|सूत\s*उवाच|श्रीशुक\s*उवाच|राजोवाच|देव्युवाच|ऋषय\s*ऊचुः)\s*[:ः\-—।]*\s*/i;
+
+export function transliterateForSlug(text) {
+  if (!text) return '';
+  let out = '';
+  const chars = Array.from(String(text));
+  for (let i = 0; i < chars.length; i++) {
+    const ch = chars[i];
+    const next = chars[i + 1] || '';
+    const combo = ch + next;
+    if (SLUG_DEV_TO_ROMAN[combo] !== undefined) {
+      out += SLUG_DEV_TO_ROMAN[combo];
+      i++;
+      continue;
+    }
+    if (ch === '्') {
+      if (out.endsWith('a')) out = out.slice(0, -1);
+      continue;
+    }
+    const mapped = SLUG_DEV_TO_ROMAN[ch];
+    if (mapped !== undefined) {
+      out += mapped;
+      if (SLUG_CONSONANTS.has(ch)) {
+        const nextIsBoundary =
+          SLUG_MATRAS.has(next) ||
+          next === '्' ||
+          next === '' ||
+          /[\s\n\t।॥,.\-?!'"()\[\]]/.test(next);
+        if (nextIsBoundary && out.endsWith('a')) {
+          out = out.slice(0, -1);
+        }
+      }
+    } else {
+      out += ch;
+    }
+  }
+  return out
+    .toLowerCase()
+    .replace(/['’"`.,।॥]+/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+/**
+ * Generates an SEO-friendly, content-first canonical shloka slug:
+ * e.g. "chiram-nah-pahi-dasharha-sanujo-shlok-3" (while keeping pad.id intact for 301 redirects).
+ */
+export function buildEpicShlokaSlug(epicId, pad, indexInChapter = 0) {
+  const vNum = pad?.verseNumber || indexInChapter + 1;
+  const rawId = String(pad?.id || '').trim();
+  const unitWord = epicId === 'ramcharitmanas' && /doha/i.test(rawId) ? 'doha' : 'shlok';
+
+  const lines = [];
+  for (const st of pad?.verses || []) {
+    for (const l of st?.linesDevanagari || []) {
+      const clean = String(l || '').replace(/\s+/g, ' ').trim();
+      if (clean) lines.push(clean);
+    }
+  }
+
+  let chosen = '';
+  for (const l of lines) {
+    if (SPEAKER_LINE_RE.test(l)) continue;
+    const stripped = l.replace(INLINE_SPEAKER_RE, '').trim();
+    if (stripped.length >= 6) {
+      chosen = stripped;
+      break;
+    }
+  }
+  if (!chosen && lines.length > 0) chosen = lines[0];
+  chosen = chosen
+    .replace(/[।॥|]+\s*[\d०-९.\-–]+\s*[।॥|]*\s*$/g, '')
+    .replace(/[।॥|]+$/g, '')
+    .trim();
+
+  let hookAscii = chosen ? transliterateForSlug(chosen) : '';
+  if (hookAscii.length > 48) {
+    const sliced = hookAscii.slice(0, 48);
+    const lastDash = sliced.lastIndexOf('-');
+    hookAscii = (lastDash >= 18 ? sliced.slice(0, lastDash) : sliced).replace(/-+$/g, '');
+  }
+
+  if (hookAscii && hookAscii.length >= 4) {
+    return `${hookAscii}-${unitWord}-${vNum}`;
+  }
+  return String(pad?.slug || pad?.id || `${epicId}-${unitWord}-${vNum}`).trim();
+}

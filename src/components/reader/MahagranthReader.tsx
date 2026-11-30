@@ -16,11 +16,12 @@ import {
   Maximize2,
   Minimize2,
   Languages,
+  Share2,
 } from 'lucide-react';
 import { transliterateDevanagari } from '../../utils/transliterate';
 import { SacredDatabase } from '../../services/sacredDatabase';
 import { useSidebarState } from '../../hooks/useSidebarState';
-import { getEpicDarshanVisual } from '../../services/devotionalVisuals';
+import { getEpicDarshanVisual, getSaintPortrait } from '../../services/devotionalVisuals';
 import { SacredPad, EpicIndexData } from '../../types/devotional';
 import { DevotionalVersePresenter } from './DevotionalVersePresenter';
 import { InlinePurportCard } from './InlinePurportCard';
@@ -344,21 +345,15 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
                 (p) =>
                   p.id.toLowerCase() === cleanV ||
                   (p.slug && p.slug.toLowerCase() === cleanV) ||
-                  p.id.toLowerCase().includes(cleanV)
+                  p.id.toLowerCase().includes(cleanV) ||
+                  (p.verseNumber && (cleanV.endsWith(`-shlok-${p.verseNumber}`) || cleanV.endsWith(`-doha-${p.verseNumber}`)))
               );
               if (vFound) {
                 targetVerseId = vFound.id;
+                setFocusedShlokaSlug((vFound.slug || vFound.id || cleanV).trim());
               }
             }
             setActiveVerseId(targetVerseId);
-            if (initialVerseId) {
-              setTimeout(() => {
-                const el = document.getElementById(`shloka-${targetVerseId}`);
-                if (el) {
-                  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                }
-              }, 300);
-            }
           }
         } else {
           setChapterPadas([]);
@@ -722,11 +717,37 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
           const nextUrl = `/grantha/${encodeURIComponent(selectedGranthaId)}/${encodeURIComponent(selectedChapterId)}/${encodeURIComponent(targetSlug)}`;
           window.history.pushState({}, '', nextUrl);
         }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       } catch {}
     }
-    const el = document.getElementById(`shloka-${pad.id}`);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
   };
+
+  const handleExitFocusedShloka = () => {
+    setFocusedShlokaSlug(null);
+    if (typeof window !== 'undefined') {
+      try {
+        const isPath = window.location.hostname.includes('path.');
+        if (isPath || window.location.pathname.startsWith('/grantha/')) {
+          const chapterUrl = `/grantha/${encodeURIComponent(selectedGranthaId)}/${encodeURIComponent(selectedChapterId)}`;
+          window.history.pushState({}, '', chapterUrl);
+        }
+      } catch {}
+    }
+  };
+
+  const handleSharePad = (pad: SacredPad) => {
+    const slug = (pad.slug || pad.id || '').trim();
+    const shareUrl = `https://path.vrindopnishad.in/grantha/${encodeURIComponent(selectedGranthaId)}/${encodeURIComponent(selectedChapterId)}/${encodeURIComponent(slug)}`;
+    const hook = extractShlokaHook(pad.verses?.[0]?.linesDevanagari, pad.titleDevanagari, 80);
+    const verseBody = (pad.verses?.[0]?.linesDevanagari || []).slice(0, 4).join('\n');
+    const text = `🌸 ${hook}\n${currentEpicConfig.name} • ${currentChapter?.name || ''}\n\n${verseBody}\n\n📖 मूल पाठ व भावार्थ: ${shareUrl}`;
+    if (typeof window !== 'undefined') {
+      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+    }
+  };
+
+  const prevFocusedPad = activeVerseIndex > 0 ? chapterPadas[activeVerseIndex - 1] : null;
+  const nextFocusedPad = activeVerseIndex >= 0 && activeVerseIndex < chapterPadas.length - 1 ? chapterPadas[activeVerseIndex + 1] : null;
 
   const handleSelectGrantha = (gId: string) => {
     if (gId === selectedGranthaId && !loadingGranthaId) return;
@@ -1193,116 +1214,208 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
             paperTone === 'chandan' ? 'bg-transparent sm:bg-[#FAF6EE]' : 'bg-transparent sm:bg-white'
           } rounded-none sm:rounded-[28px] p-0 sm:p-8 xl:p-9 2xl:p-10 min-h-[calc(100vh-8rem)] shadow-none sm:shadow-[0_2px_16px_rgba(24,24,27,0.025)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]`}
         >
-          {/* Chapter Header Bar (Desktop Only - on mobile, MobileReaderHeader provides the top chrome) */}
-          <div
-            className={`hidden sm:flex pb-4 mb-6 flex-col sm:flex-row sm:items-center justify-between gap-3 sticky top-24 z-20 ${
-              paperTone === 'chandan' ? 'bg-[#FAF6EE]' : 'bg-white'
-            } -mx-4 sm:-mx-8 xl:-mx-9 2xl:-mx-10 px-4 sm:px-8 xl:px-9 2xl:px-10 pt-3 rounded-t-[28px] shadow-[0_4px_14px_-6px_rgba(0,0,0,0.04)]`}
-          >
-            <div>
-              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-serif font-bold text-amber-800 tracking-wider">
+          {/* Padavali-Clean Editorial Header (Zero sticky billboard overlap) */}
+          <header className="hidden sm:block space-y-4 mb-6 pb-5 border-b border-amber-900/10">
+            {/* Clickable Breadcrumb Navigation */}
+            <nav aria-label="Breadcrumb" className="text-xs font-serif text-neutral-500">
+              <ol className="flex flex-wrap items-center gap-1.5 list-none p-0 m-0">
+                <li>
+                  <a
+                    href={`/grantha/${encodeURIComponent(selectedGranthaId)}`}
+                    onClick={(e) => {
+                      if (!e.metaKey && !e.ctrlKey) {
+                        e.preventDefault();
+                        handleExitFocusedShloka();
+                      }
+                    }}
+                    className="hover:text-amber-800 text-amber-800 font-semibold no-underline"
+                  >
+                    {currentEpicConfig.name}
+                  </a>
+                </li>
+                {currentChapter && (
+                  <>
+                    <li aria-hidden="true">/</li>
+                    <li>
+                      <a
+                        href={`/grantha/${encodeURIComponent(selectedGranthaId)}/${encodeURIComponent(selectedChapterId)}`}
+                        onClick={(e) => {
+                          if (!e.metaKey && !e.ctrlKey) {
+                            e.preventDefault();
+                            handleExitFocusedShloka();
+                          }
+                        }}
+                        className={`no-underline hover:text-amber-800 ${
+                          focusedShlokaSeo ? 'font-semibold text-neutral-700' : 'font-bold text-[#18181B]'
+                        }`}
+                      >
+                        {currentChapter.name}
+                      </a>
+                    </li>
+                  </>
+                )}
+                {focusedShlokaSeo && (
+                  <>
+                    <li aria-hidden="true">/</li>
+                    <li className="text-[#18181B] font-bold truncate max-w-[260px]">
+                      {currentEpicConfig.verseTerm} {formatDevanagariNumerals(activePad?.verseNumber || (activeVerseIndex >= 0 ? activeVerseIndex + 1 : 1))}
+                    </li>
+                  </>
+                )}
+              </ol>
+            </nav>
+
+            {/* Warm Metadata Pill Badges */}
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FEF08A] text-[#78350F] text-xs font-serif font-bold">
                 <BookOpen className="w-3.5 h-3.5" />
                 <span>{currentEpicConfig.name}</span>
-                <span className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
-                  <span aria-hidden="true">•</span>
-                  <span>{!loadingGranthaId && currentChapter?.section ? currentChapter.section : 'पारायण पाठ'}</span>
+              </span>
+
+              {!loadingGranthaId && currentChapter && (
+                <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#FAF8F4] text-amber-900 text-xs font-serif font-semibold">
+                  {currentChapter.name}
                 </span>
-              </div>
-              <h1 className="font-rozha font-bold text-2xl sm:text-3xl text-neutral-900 mt-1">
-                {focusedShlokaSeo
-                  ? focusedShlokaSeo.h1Title
-                  : !loadingGranthaId && currentChapter
-                    ? (currentChapter.openingLine || currentChapter.name)
-                    : 'पावन पाठ'}
-              </h1>
-              <p className="text-xs text-neutral-500 font-serif mt-0.5">
-                {loadingGranthaId || loadingChapter
-                  ? 'पावन महाग्रंथ संकलित हो रहा है...'
-                  : focusedShlokaSeo
-                    ? `${currentChapter?.name || ''} • ${currentEpicConfig.author} • श्लोक पृष्ठ (${focusedShlokaSeo.refLabel})`
-                    : `${currentChapter?.openingLine ? `${currentChapter.name} • ` : ''}कुल ${formatDevanagariNumerals(chapterPadas.length)} ${currentEpicConfig.verseTerm} संकलित • ऑन-डिमांड त्वरित पाठ`}
-              </p>
+              )}
+
+              {focusedShlokaSeo ? (
+                <span className="px-3 py-1 rounded-full bg-[#FAF8F4] text-neutral-700 text-xs font-mono font-bold">
+                  {currentEpicConfig.verseTerm} {formatDevanagariNumerals(activePad?.verseNumber || (activeVerseIndex >= 0 ? activeVerseIndex + 1 : 1))} • {focusedShlokaSeo.refLabel}
+                </span>
+              ) : (
+                !loadingGranthaId && !loadingChapter && (
+                  <span className="px-3 py-1 rounded-full bg-[#FAF8F4] text-neutral-600 text-xs font-serif font-semibold">
+                    कुल {formatDevanagariNumerals(chapterPadas.length)} {currentEpicConfig.verseTerm}
+                  </span>
+                )
+              )}
             </div>
 
-            {/* Quick Reading Comfort Controls */}
-            <div className="flex items-center gap-2 self-start sm:self-auto flex-wrap">
-              <button
-                type="button"
-                onClick={() => setShowRoman((v) => !v)}
-                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-serif font-bold transition-colors cursor-pointer ${
-                  showRoman ? 'bg-[#FEF08A] text-[#78350F]' : 'bg-[#FAF8F4] text-neutral-600 hover:bg-[#F5EFE3]'
-                }`}
-                title="रोमन लिप्यन्तरण (Roman / Hinglish)"
-              >
-                <Languages className="w-3.5 h-3.5" />
-                <span>Roman</span>
-              </button>
+            {/* Clean Editorial Title (never sticky-overlapping content) */}
+            <h1 className="sanctuary-ssr-title font-rozha font-bold text-2xl sm:text-[32px] text-[#18181B] leading-[1.3]">
+              {focusedShlokaSeo
+                ? focusedShlokaSeo.h1Title
+                : !loadingGranthaId && currentChapter
+                  ? (currentChapter.openingLine || currentChapter.name)
+                  : 'पावन पाठ'}
+            </h1>
 
-              <button
-                type="button"
-                onClick={() => setPaperTone((t) => (t === 'porcelain' ? 'chandan' : 'porcelain'))}
-                className={`px-2.5 py-1 rounded-full text-xs font-serif font-bold transition-colors cursor-pointer ${
-                  paperTone === 'chandan'
-                    ? 'bg-[#FEF08A] text-[#78350F]'
-                    : 'bg-[#FAF8F4] text-neutral-600 hover:bg-[#F5EFE3]'
-                }`}
-                title="पत्र रंग (Paper Atmosphere)"
-              >
-                {paperTone === 'porcelain' ? 'चन्दन' : 'श्वेत'}
-              </button>
+            {/* Framed Praneta / Author Strip */}
+            <div className="rounded-[16px] bg-[#FAF8F4] p-2 sm:px-3 sm:py-2 flex flex-wrap items-center justify-between gap-2.5">
+              <div className="inline-flex items-center gap-2.5 p-1 pr-2 min-w-0">
+                <img
+                  src={getSaintPortrait({ name: currentEpicConfig.author })}
+                  alt={`${currentEpicConfig.author} — ${currentEpicConfig.name} प्रणेता`}
+                  className="w-9 h-9 rounded-full object-cover object-top bg-[#EFE7D8] shrink-0"
+                />
+                <div className="min-w-0">
+                  <span className="font-serif font-bold text-xs sm:text-sm text-[#18181B] block leading-tight">
+                    प्रणेता: {currentEpicConfig.author}
+                  </span>
+                  <span className="text-[11px] font-laila text-amber-800 block truncate">
+                    {!loadingGranthaId && currentChapter?.section
+                      ? `${currentChapter.section} • ${currentEpicConfig.tag}`
+                      : `${currentEpicConfig.tag} • सनातन महाग्रंथ पारायण`}
+                  </span>
+                </div>
+              </div>
 
-              <button
-                type="button"
-                onClick={() => setIsZenMode((z) => !z)}
-                className={`p-1.5 rounded-full transition-colors cursor-pointer ${
-                  isZenMode ? 'bg-[#1C140D] text-[#FEF08A]' : 'bg-[#FAF8F4] text-neutral-600 hover:bg-[#F5EFE3]'
-                }`}
-                title={isZenMode ? 'साइडबार दिखाएं (Esc)' : 'एकाग्र पठन (Focus Mode)'}
-                aria-label="Toggle Epic Focus Mode"
-              >
-                {isZenMode ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
-              </button>
-
-              <div className="flex items-center bg-[#FAF8F4] p-1 rounded-full text-xs font-sans font-medium">
+              {focusedShlokaSeo && currentChapter && (
                 <button
                   type="button"
-                  onClick={() => setFontSize('sm')}
-                  className={`px-2.5 py-0.5 rounded-full transition-colors cursor-pointer select-none ${
-                    fontSize === 'sm'
-                      ? 'bg-white text-neutral-900 shadow-2xs font-bold'
-                      : 'text-neutral-500 hover:text-neutral-800'
-                  }`}
-                  title="छोटा आकार"
+                  onClick={handleExitFocusedShloka}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[10px] bg-[#1C140D] hover:bg-[#2F2217] text-[#FEF08A] text-xs font-serif font-bold transition-colors cursor-pointer shrink-0"
                 >
-                  अ
+                  <BookOpen className="w-3.5 h-3.5" />
+                  <span>संपूर्ण {currentEpicConfig.chapterTerm} देखें ({formatDevanagariNumerals(chapterPadas.length)})</span>
                 </button>
+              )}
+            </div>
+
+            {/* Unified Concentric Comfort & Action Toolbar (14px - 6px = 8px inner radius) */}
+            <div className="rounded-[14px] bg-[#FAF8F4] p-1.5 flex flex-wrap items-center justify-between gap-1.5">
+              <div className="flex flex-wrap items-center gap-1">
                 <button
                   type="button"
-                  onClick={() => setFontSize('md')}
-                  className={`px-2.5 py-0.5 rounded-full transition-colors cursor-pointer select-none ${
-                    fontSize === 'md'
-                      ? 'bg-white text-neutral-900 shadow-2xs font-bold'
-                      : 'text-neutral-500 hover:text-neutral-800'
-                  }`}
-                  title="मध्यम आकार"
+                  onClick={() => setPaperTone((t) => (t === 'porcelain' ? 'chandan' : 'porcelain'))}
+                  className="px-3 py-1.5 rounded-[8px] bg-white hover:bg-[#F5EFE3] text-xs font-serif font-semibold text-neutral-800 cursor-pointer shadow-[0_1px_2px_rgba(24,24,27,0.03)] transition-colors"
+                  title="पत्र रंग (Paper Atmosphere)"
                 >
-                  आ
+                  {paperTone === 'chandan' ? 'पृष्ठ: चन्दन' : 'पृष्ठ: श्वेत'}
                 </button>
+
+                <div className="inline-flex items-center rounded-[8px] bg-white p-0.5 shadow-[0_1px_2px_rgba(24,24,27,0.03)]">
+                  {(['sm', 'md', 'lg'] as const).map((sz) => (
+                    <button
+                      key={sz}
+                      type="button"
+                      onClick={() => setFontSize(sz)}
+                      className={`px-2.5 py-1 rounded-[6px] text-xs font-bold cursor-pointer transition-colors ${
+                        fontSize === sz ? 'bg-[#FEF08A] text-[#78350F]' : 'text-neutral-600 hover:text-neutral-900'
+                      }`}
+                    >
+                      {sz === 'sm' ? 'अ' : sz === 'md' ? 'आ' : 'बड़ा'}
+                    </button>
+                  ))}
+                </div>
+
                 <button
                   type="button"
-                  onClick={() => setFontSize('lg')}
-                  className={`px-3 py-0.5 rounded-full transition-colors cursor-pointer select-none whitespace-nowrap ${
-                    fontSize === 'lg'
-                      ? 'bg-white text-neutral-900 shadow-2xs font-bold'
-                      : 'text-neutral-500 hover:text-neutral-800'
+                  onClick={() => setShowRoman((v) => !v)}
+                  className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-[8px] text-xs font-serif font-semibold cursor-pointer transition-colors ${
+                    showRoman
+                      ? 'bg-[#FEF08A] text-[#78350F]'
+                      : 'bg-white text-neutral-700 hover:bg-[#F5EFE3] shadow-[0_1px_2px_rgba(24,24,27,0.03)]'
                   }`}
-                  title="बड़ा आकार"
+                  title="रोमन लिप्यन्तरण (Roman / Hinglish)"
                 >
-                  बड़ा
+                  <Languages className="w-3.5 h-3.5" />
+                  <span>रोमन उच्चारण</span>
+                </button>
+              </div>
+
+              <div className="flex items-center gap-1">
+                {focusedShlokaSeo && activePad && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => handleCopyPad(activePad)}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] bg-white hover:bg-[#F5EFE3] text-xs font-serif font-semibold text-neutral-700 cursor-pointer shadow-[0_1px_2px_rgba(24,24,27,0.03)] transition-colors"
+                    >
+                      {copiedSlug === (activePad.slug || activePad.id) ? (
+                        <Check className="w-3.5 h-3.5 text-emerald-600" />
+                      ) : (
+                        <Copy className="w-3.5 h-3.5" />
+                      )}
+                      <span>{copiedSlug === (activePad.slug || activePad.id) ? 'कॉपी हुआ' : 'श्लोक कॉपी'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleSharePad(activePad)}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] bg-emerald-50 hover:bg-emerald-100 text-xs font-serif font-bold text-emerald-800 cursor-pointer transition-colors"
+                    >
+                      <Share2 className="w-3.5 h-3.5" />
+                      <span>साझा करें</span>
+                    </button>
+                  </>
+                )}
+
+                <button
+                  type="button"
+                  onClick={() => setIsZenMode((z) => !z)}
+                  className={`w-8 h-8 rounded-[8px] flex items-center justify-center cursor-pointer transition-colors ${
+                    isZenMode
+                      ? 'bg-[#1C140D] text-[#FEF08A]'
+                      : 'bg-white hover:bg-[#F5EFE3] text-neutral-700 shadow-[0_1px_2px_rgba(24,24,27,0.03)]'
+                  }`}
+                  title={isZenMode ? 'साइडबार दिखाएं (Esc)' : 'एकाग्र पठन (Focus Mode)'}
+                  aria-label="Toggle Epic Focus Mode"
+                >
+                  {isZenMode ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
                 </button>
               </div>
             </div>
-          </div>
+          </header>
 
           {/* Mobile Epics Sanctuary Header & Quick Reading Controls (< sm) */}
           <div className="sm:hidden rounded-[20px] bg-[#FAF8F4] p-3 mb-4 space-y-2.5">
@@ -1410,7 +1523,112 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
             </div>
           ) : (
             <div className={`space-y-6 transition-opacity duration-200 ${loadingChapter ? 'opacity-50 pointer-events-none' : 'opacity-100'}`}>
-              {chapterPadas.map((pad, idx) => {
+              {/* Dedicated Shloka Spotlight View (matches Padavali Reading Cleanliness) */}
+              {focusedShlokaSeo && activePad && (
+                <section aria-label="चयनित श्लोक पाठ" className="space-y-5 mb-8">
+                  <div
+                    style={{ cornerShape: 'squircle' } as React.CSSProperties}
+                    className={`rounded-[20px] p-5 sm:p-8 space-y-6 border border-amber-200/70 ${
+                      paperTone === 'chandan' ? 'bg-[#F4EBD7]' : 'bg-[#FAF8F4]'
+                    }`}
+                  >
+                    <div className="flex items-center justify-center gap-3 text-[11px] font-serif text-amber-800/80 select-none">
+                      <span className="h-px w-8 bg-amber-800/20" />
+                      <span>॥ {currentEpicConfig.name} • {focusedShlokaSeo.refLabel} ॥</span>
+                      <span className="h-px w-8 bg-amber-800/20" />
+                    </div>
+
+                    {(activePad.verses && activePad.verses.length > 0 && activePad.verses[0]?.linesDevanagari?.length > 0
+                      ? activePad.verses
+                      : [{ stanzaNumber: 1, linesDevanagari: [activePad.titleDevanagari], linesTransliteration: [], linesEnglish: [] }]
+                    ).map((stanza, sIdx) => (
+                      <div key={`${stanza.stanzaNumber}-${sIdx}`} className="max-w-2xl mx-auto text-center space-y-3">
+                        <DevotionalVersePresenter
+                          lines={stanza.linesDevanagari}
+                          fontClass="font-laila"
+                          fontSize={fontSize}
+                          textAlignClass="text-center"
+                          currentTheme={{
+                            lineColor: 'text-[#18181B]',
+                            titleColor: 'text-[#78350F]',
+                            metaColor: 'text-[#92400E]',
+                          }}
+                          hideToolbar={true}
+                        />
+                        {showRoman && (stanza.linesDevanagari?.length ?? 0) > 0 && (
+                          <div className="text-xs sm:text-sm text-amber-900/80 font-serif italic space-y-1 pt-1">
+                            {((stanza.linesTransliteration?.length ?? 0) > 0
+                              ? stanza.linesTransliteration!
+                              : stanza.linesDevanagari.map((l) => transliterateDevanagari(l))
+                            ).map((rl, rIdx) => (
+                              <p key={rIdx} className="m-0">{rl}</p>
+                            ))}
+                          </div>
+                        )}
+                        {stanza.linesEnglish && stanza.linesEnglish.length > 0 && (
+                          <p className="text-xs sm:text-sm text-neutral-700 font-serif leading-relaxed max-w-2xl mx-auto pt-2 border-t border-amber-900/10">
+                            {stanza.linesEnglish.join(' ')}
+                          </p>
+                        )}
+                      </div>
+                    ))}
+
+                    <div className="pt-2">
+                      <InlinePurportCard pad={activePad} isOpen={true} />
+                    </div>
+                  </div>
+
+                  {/* Clean Bidirectional Shloka Navigation */}
+                  <nav
+                    aria-label="श्लोक क्रम"
+                    className="rounded-[16px] bg-[#FAF8F4] p-2 sm:p-2.5 flex flex-wrap items-center justify-between gap-2"
+                  >
+                    {prevFocusedPad ? (
+                      <button
+                        type="button"
+                        onClick={() => handleOpenShlokaPage(prevFocusedPad)}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[10px] bg-white hover:bg-[#FEF08A] text-xs font-serif font-bold text-[#78350F] cursor-pointer transition-colors shadow-[0_1px_2px_rgba(24,24,27,0.03)]"
+                      >
+                        <ChevronLeft className="w-3.5 h-3.5" />
+                        <span>पूर्व {currentEpicConfig.verseTerm} ({formatDevanagariNumerals(prevFocusedPad.verseNumber || activeVerseIndex)})</span>
+                      </button>
+                    ) : <span />}
+
+                    <button
+                      type="button"
+                      onClick={handleExitFocusedShloka}
+                      className="px-3 py-1.5 rounded-[10px] text-xs font-serif font-semibold text-amber-900 hover:bg-white cursor-pointer transition-colors"
+                    >
+                      संपूर्ण {currentEpicConfig.chapterTerm} ({formatDevanagariNumerals(chapterPadas.length)})
+                    </button>
+
+                    {nextFocusedPad ? (
+                      <button
+                        type="button"
+                        onClick={() => handleOpenShlokaPage(nextFocusedPad)}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[10px] bg-[#FEF08A] hover:bg-[#FDE047] text-xs font-serif font-bold text-[#78350F] cursor-pointer transition-colors"
+                      >
+                        <span>अगला {currentEpicConfig.verseTerm} ({formatDevanagariNumerals(nextFocusedPad.verseNumber || activeVerseIndex + 2)})</span>
+                        <ChevronRight className="w-3.5 h-3.5" />
+                      </button>
+                    ) : <span />}
+                  </nav>
+
+                  {chapterPadas.length > 1 && (
+                    <div className="flex items-center gap-3 pt-4">
+                      <span className="h-px flex-1 bg-amber-900/10" />
+                      <span className="text-xs font-serif font-bold text-amber-900/75">
+                        {currentChapter?.name || currentEpicConfig.name} — अन्य {currentEpicConfig.verseTerm}
+                      </span>
+                      <span className="h-px flex-1 bg-amber-900/10" />
+                    </div>
+                  )}
+                </section>
+              )}
+
+              {chapterPadas
+                .filter((pad) => !(focusedShlokaSeo && activePad && pad.id === activePad.id))
+                .map((pad, idx) => {
                 const isBookmarked = bookmarkedIds.includes(pad.id);
                 const isPurportOpen = activePurportId === pad.id;
                 const isCopied = copiedSlug === (pad.slug || pad.id);

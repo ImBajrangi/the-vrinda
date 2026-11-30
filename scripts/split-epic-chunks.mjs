@@ -10,7 +10,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { normalizeEpicChapterSlug } from './epic-slugs.mjs';
+import { buildEpicShlokaSlug, normalizeEpicChapterSlug } from './epic-slugs.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -118,6 +118,15 @@ export function splitEpicChunks() {
       const fileName = `ch-${String(fileCounter).padStart(3, '0')}-${safeId}.json`;
       const filePath = path.resolve(targetEpicDir, fileName);
 
+      const usedChapterSlugs = new Set();
+      chObj.padas.forEach((pad, pIdx) => {
+        let candidateSlug = buildEpicShlokaSlug(epic.id, pad, pIdx);
+        if (usedChapterSlugs.has(candidateSlug)) {
+          candidateSlug = `${candidateSlug}-v${pIdx + 1}`;
+        }
+        usedChapterSlugs.add(candidateSlug);
+        pad.slug = candidateSlug;
+      });
       fs.writeFileSync(filePath, JSON.stringify(chObj.padas), 'utf-8');
 
       // Extract section (Kanda or Skandha) from chapter name if present.
