@@ -33,6 +33,9 @@ import { useScrollDirection } from '../../hooks/useScrollDirection';
 import { normalizeEpicChapterSlug, REVERSE_KAND_MAP } from '../../utils/epicSlugs';
 import { buildShlokaSeoMeta, extractShlokaHook } from '../../utils/shlokaMeta';
 import { SacredDiscoveryShelf } from '../common/SacredDiscoveryShelf';
+import { NITYA_DARSHAN_PLATES } from '../../utils/darshanPlates';
+import { toFullAssetUrl } from '../../utils/thumbUrl';
+import { DarshanLightboxModal } from '../common/DarshanLightboxModal';
 
 interface MahagranthReaderProps {
   isActiveTab?: boolean;
@@ -164,6 +167,7 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
   const [showRoman, setShowRoman] = useState<boolean>(false);
   const [paperTone, setPaperTone] = useState<'porcelain' | 'chandan'>('porcelain');
   const [isZenMode, setIsZenMode] = useState<boolean>(false);
+  const [darshanLightboxIndex, setDarshanLightboxIndex] = useState<number | null>(null);
   const {
     leftCollapsed: isLeftCollapsed,
     rightCollapsed: isRightCollapsed,
@@ -255,6 +259,23 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
   const currentEpicConfig = useMemo(() => {
     return EPICS.find((e) => e.id === selectedGranthaId) || EPICS[0];
   }, [selectedGranthaId]);
+
+  const activeEpicDarshan = useMemo(
+    () => getEpicDarshanVisual(selectedGranthaId),
+    [selectedGranthaId]
+  );
+
+  const epicDarshanSlides = useMemo(() => {
+    const primarySrc = toFullAssetUrl(activeEpicDarshan.src);
+    return [
+      {
+        src: primarySrc,
+        caption: activeEpicDarshan.caption,
+        mandir: currentEpicConfig.name,
+      },
+      ...NITYA_DARSHAN_PLATES.filter((p) => toFullAssetUrl(p.src) !== primarySrc),
+    ];
+  }, [activeEpicDarshan, currentEpicConfig.name]);
 
   // Unified, atomic loader for Grantha switch
   useEffect(() => {
@@ -1307,14 +1328,20 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
             </div>
 
             <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-[10px] overflow-hidden bg-[#EFE7D8] shrink-0">
+              <button
+                type="button"
+                onClick={() => setDarshanLightboxIndex(0)}
+                aria-label={`पूर्ण दर्शन खोलें: ${activeEpicDarshan.caption}`}
+                title="पूर्ण स्क्रीन दर्शन"
+                className="w-11 h-11 rounded-[10px] overflow-hidden bg-[#EFE7D8] shrink-0 cursor-zoom-in"
+              >
                 <img
-                  src={getEpicDarshanVisual(selectedGranthaId).src}
-                  alt={currentEpicConfig.name}
+                  src={toFullAssetUrl(activeEpicDarshan.src)}
+                  alt={activeEpicDarshan.caption}
                   className="w-full h-full object-cover object-top"
                   loading="eager"
                 />
-              </div>
+              </button>
               <div className="min-w-0 flex-1">
                 <div className="text-[10.5px] font-serif font-bold text-amber-800 truncate">
                   {currentEpicConfig.name} • {!loadingGranthaId && currentChapter?.section ? currentChapter.section : 'पारायण'}
@@ -1627,35 +1654,48 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
           ) : (
             <div className="space-y-4 max-h-[calc(100vh-7.5rem)] overflow-y-auto custom-scroll pr-0.5">
               {/* Sacred Contemplative Darshan Plate */}
-              {(() => {
-                const visual = getEpicDarshanVisual(selectedGranthaId);
-                return (
-                  <div className="rounded-3xl border border-amber-900/10 bg-[#FAF8F5] p-3 shadow-xs relative">
-                    <button
-                      type="button"
-                      onClick={toggleRightSidebar}
-                      aria-label="भावार्थ साइडबार संक्षिप्त करें (Shrink Commentary Sidebar)"
-                      aria-expanded="true"
-                      title="साइडबार संक्षिप्त करें (Shrink)"
-                      className="absolute top-4 right-4 z-10 w-7 h-7 rounded-lg bg-[#FAF8F5]/95 hover:bg-[#FEF08A] text-[#78350F] flex items-center justify-center border border-amber-900/15 shadow-xs transition-colors cursor-pointer"
-                    >
-                      <PanelRightClose className="w-3.5 h-3.5" />
-                    </button>
-                    <div className="aspect-[4/3] w-full rounded-[12px] overflow-hidden bg-[#1A120B]">
-                      <img
-                        src={visual.src}
-                        alt={visual.caption}
-                        className="w-full h-full object-cover object-[center_20%]"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </div>
-                    <div className="px-1 pt-2 text-[11px] font-serif font-semibold text-amber-950/90 truncate">
-                      {visual.caption}
-                    </div>
-                  </div>
-                );
-              })()}
+              <div className="rounded-3xl border border-amber-900/10 bg-[#FAF8F5] p-3 shadow-xs relative">
+                <button
+                  type="button"
+                  onClick={toggleRightSidebar}
+                  aria-label="भावार्थ साइडबार संक्षिप्त करें (Shrink Commentary Sidebar)"
+                  aria-expanded="true"
+                  title="साइडबार संक्षिप्त करें (Shrink)"
+                  className="absolute top-4 right-4 z-10 w-7 h-7 rounded-lg bg-[#FAF8F5]/95 hover:bg-[#FEF08A] text-[#78350F] flex items-center justify-center border border-amber-900/15 shadow-xs transition-colors cursor-pointer"
+                >
+                  <PanelRightClose className="w-3.5 h-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setDarshanLightboxIndex(0)}
+                  aria-label={`पूर्ण स्क्रीन दर्शन खोलें: ${activeEpicDarshan.caption}`}
+                  title="पूर्ण स्क्रीन में विस्तारित करें (Click to expand)"
+                  className="block w-full aspect-[4/3] rounded-[12px] overflow-hidden bg-[#1A120B] cursor-zoom-in text-left"
+                >
+                  <img
+                    src={toFullAssetUrl(activeEpicDarshan.src)}
+                    alt={activeEpicDarshan.caption}
+                    className="w-full h-full object-cover object-[center_20%]"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </button>
+                <div className="px-1 pt-2 flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-serif font-semibold text-amber-950/90 truncate min-w-0">
+                    {activeEpicDarshan.caption}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setDarshanLightboxIndex(0)}
+                    aria-label="पूर्ण स्क्रीन दर्शन खोलें"
+                    title="पूर्ण दर्शन"
+                    className="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#FEF08A] hover:bg-[#FDE047] text-[#78350F] text-[10px] font-laila font-bold transition-colors cursor-pointer"
+                  >
+                    <Maximize2 className="w-3 h-3" />
+                    <span>पूर्ण दर्शन</span>
+                  </button>
+                </div>
+              </div>
               <div className="rounded-3xl border border-amber-900/10 bg-[#FAF8F5] p-5 shadow-xs transition-colors duration-300">
                 {/* Header */}
                 <div className="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-amber-900/10">
@@ -1773,6 +1813,14 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
         )}
 
       </div>
+
+      {/* Fullscreen High-Resolution Darshan Lightbox */}
+      <DarshanLightboxModal
+        slides={epicDarshanSlides}
+        activeIndex={darshanLightboxIndex}
+        onChangeIndex={setDarshanLightboxIndex}
+        onClose={() => setDarshanLightboxIndex(null)}
+      />
     </div>
   );
 };

@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef, useMemo, useCallback, lazy, Suspense } from 'react';
-import { Radio, Sun, Heart, Check, Sparkles, ExternalLink, PanelRightClose, PanelRightOpen } from 'lucide-react';
+import { Radio, Sun, Heart, Check, Sparkles, ExternalLink, PanelRightClose, PanelRightOpen, Maximize2 } from 'lucide-react';
+import { DarshanLightboxModal } from './components/common/DarshanLightboxModal';
 import { FloatingNavbar, NavTab } from './components/common/FloatingNavbar';
 import { useSidebarState } from './hooks/useSidebarState';
 import { DynamicNotchNavbar } from './components/common/DynamicNotchNavbar';
@@ -32,7 +33,7 @@ import {
   setAudioEndedHandler,
 } from './utils/sacredAudioEngine';
 import { seo } from './services/seoService';
-import { toThumbAssetUrl } from './utils/thumbUrl';
+import { toFullAssetUrl, toThumbAssetUrl } from './utils/thumbUrl';
 import { useScrollDirection } from './hooks/useScrollDirection';
 import {
   computePanchangForDate,
@@ -720,6 +721,16 @@ export function App({
   const [activeSanctuaryStream, setActiveSanctuaryStream] = useState<'ashtayama' | 'audio' | 'dhyana'>('ashtayama');
   const [templeFilter, setTempleFilter] = useState<'all' | 'open' | 'rajbhog' | 'evening'>('all');
   const { rightCollapsed: isFeedSidebarCollapsed, toggleRight: toggleFeedSidebar } = useSidebarState('feed');
+  const [feedLightboxIndex, setFeedLightboxIndex] = useState<number | null>(null);
+  const feedDarshanSlides = useMemo(
+    () =>
+      SACRED_FEED_POSTS.map((p) => ({
+        src: toFullAssetUrl(p.imageUrl),
+        caption: p.imageAlt || p.authorName,
+        mandir: p.authorName,
+      })),
+    []
+  );
 
   const istParts = useMemo(() => getIstParts(liveNow), [liveNow]);
   const istMins = istParts.minutesOfDay;
@@ -2448,26 +2459,28 @@ export function App({
                 <div className={`min-w-0 w-full md:flex-1 space-y-4 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${isFeedSidebarCollapsed ? 'max-w-3xl mx-auto' : ''}`}>
                   {/* Nitya Darshan Photo Strip: 1-row story strip on mobile (< sm), 6x2 gallery grid on sm+ */}
                   <div className="bg-white rounded-[20px] sm:rounded-[24px] p-2.5 sm:p-3 shadow-[0_2px_12px_rgba(24,24,27,0.025)] mb-2 sm:mb-3 space-y-2">
-                    <div className="flex items-center justify-between px-1">
-                      <h2 className="font-rozha text-base sm:text-xl text-[#1C1611]">
+                    <div className="flex items-center justify-between gap-2 px-1">
+                      <h2 className="font-rozha text-base sm:text-xl text-[#1C1611] truncate">
                         श्री वृन्दावन नित्य संदर्शन गैलरी
                       </h2>
-                      <span className="text-[11px] font-laila text-amber-800 font-semibold">
-                        {SACRED_FEED_POSTS.length} पावन दर्शन
-                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setFeedLightboxIndex(0)}
+                        aria-label="संपूर्ण नित्य दर्शन गैलरी पूर्ण स्क्रीन में देखें"
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FEF08A] hover:bg-[#FDE047] text-[#78350F] text-[11px] font-laila font-bold transition-colors cursor-pointer shrink-0"
+                      >
+                        <Maximize2 className="w-3 h-3" />
+                        <span>{SACRED_FEED_POSTS.length} पूर्ण दर्शन</span>
+                      </button>
                     </div>
                     <div className="flex sm:grid sm:grid-cols-6 gap-2 overflow-x-auto no-scrollbar pb-0.5 sm:pb-0 snap-x">
                       {SACRED_FEED_POSTS.slice(0, 12).map((p, thumbIdx) => (
-                        <a
+                        <button
                           key={`thumb-${p.id}`}
-                          href={`#feed-${p.id}`}
-                          onClick={(e) => {
-                            e.preventDefault();
-                            setActiveFeedTab('विशेष दर्शन');
-                            const el = document.getElementById(`feed-post-${p.id}`);
-                            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                          }}
-                          className="group shrink-0 w-16 h-16 sm:w-auto sm:h-auto block rounded-[12px] sm:rounded-[10px] overflow-hidden aspect-square bg-[#EFE7D8] snap-start"
+                          type="button"
+                          onClick={() => setFeedLightboxIndex(thumbIdx)}
+                          aria-label={`पूर्ण स्क्रीन दर्शन देखें: ${p.authorName}`}
+                          className="group shrink-0 w-16 h-16 sm:w-auto sm:h-auto block rounded-[10px] sm:rounded-[12px] overflow-hidden aspect-square bg-[#EFE7D8] snap-start cursor-zoom-in"
                         >
                           <img
                             src={toThumbAssetUrl(p.imageUrl)}
@@ -2476,7 +2489,7 @@ export function App({
                             loading={thumbIdx < 4 ? 'eager' : 'lazy'}
                             decoding="async"
                           />
-                        </a>
+                        </button>
                       ))}
                     </div>
                   </div>
@@ -2522,11 +2535,20 @@ export function App({
                   <div className="space-y-4">
                     {filteredFeedPosts.length > 0 ? (
                       <Suspense fallback={<ReaderLoadingSkeleton />}>
-                        {filteredFeedPosts.map((post) => (
-                          <div key={post.id} id={`feed-post-${post.id}`}>
-                            <LazyFeedCard post={post} />
-                          </div>
-                        ))}
+                        {filteredFeedPosts.map((post) => {
+                          const postSlideIdx = Math.max(
+                            0,
+                            SACRED_FEED_POSTS.findIndex((item) => item.id === post.id)
+                          );
+                          return (
+                            <div key={post.id} id={`feed-post-${post.id}`}>
+                              <LazyFeedCard
+                                post={post}
+                                onExpandImage={() => setFeedLightboxIndex(postSlideIdx)}
+                              />
+                            </div>
+                          );
+                        })}
                       </Suspense>
                     ) : (
                       <div className="bg-white rounded-[24px] p-8 text-center">
@@ -2659,6 +2681,12 @@ export function App({
                   />
                 </Suspense>
               </div>
+              <DarshanLightboxModal
+                slides={feedDarshanSlides}
+                activeIndex={feedLightboxIndex}
+                onChangeIndex={setFeedLightboxIndex}
+                onClose={() => setFeedLightboxIndex(null)}
+              />
             </div>
           )}
 

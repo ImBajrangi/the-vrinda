@@ -1,111 +1,12 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { createPortal } from 'react-dom';
-import { Flame, Music2, BookOpen, Wind, Disc3, Maximize2, X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Flame, Music2, BookOpen, Wind, Disc3, Maximize2, ChevronLeft, ChevronRight } from 'lucide-react';
 import { SadhanaState, SacredPad } from '../../types/devotional';
 import { computeAshtayamaPhase, formatDevanagariNumerals } from '../../services/cacheService';
 import { computePanchangForDate, getInitialSsrNow } from '../../services/panchangService';
-import { toThumbAssetUrl } from '../../utils/thumbUrl';
+import { toFullAssetUrl, toThumbAssetUrl } from '../../utils/thumbUrl';
+import { NITYA_DARSHAN_PLATES } from '../../utils/darshanPlates';
 import { IOSSpinner, navigationProgress } from '../common/IOSActivityIndicator';
-import { useSoftPresence } from '../../hooks/useSoftPresence';
-
-const NITYA_DARSHAN_PLATES = [
-  {
-    id: 'yugal',
-    label: 'युगल दर्शन',
-    caption: 'श्री राधारमण देव जू • नित्य शृंगार सिंहासन',
-    mandir: 'श्री राधारमण मंदिर, वृन्दावन',
-    pos: 'object-[center_45%]',
-    src: '/assets/darshan/radharaman-yugal.webp',
-  },
-  {
-    id: 'radhavallabh',
-    label: 'राधावल्लभ',
-    caption: 'श्री राधावल्लभ लाल • मोरपंख पीठिका दर्शन',
-    mandir: 'श्री राधावल्लभ मंदिर, वृन्दावन',
-    pos: 'object-[center_22%]',
-    src: '/assets/darshan/radhavallabh-peacock.webp',
-  },
-  {
-    id: 'barsana',
-    label: 'श्री लाड़िली लाल',
-    caption: 'श्री लाड़िली लाल • पावन बरसाना महल झांकी',
-    mandir: 'श्रीजी मंदिर, बरसाना धाम',
-    pos: 'object-[center_25%]',
-    src: '/assets/darshan/barsana-ladili-lal.webp',
-  },
-  {
-    id: 'panch-aarti',
-    label: 'संध्या आरती',
-    caption: 'पावन पंच-आरती ज्योति • नित्य संध्या आराधना',
-    mandir: 'श्री राधारमण मंदिर, वृन्दावन',
-    pos: 'object-[center_35%]',
-    src: '/assets/darshan/radharaman-panch-aarti.webp',
-  },
-  {
-    id: 'phoolbangla',
-    label: 'फूल बंगला',
-    caption: 'दिव्य पुष्प सज्जा • नित्य फूल बंगला झांकी',
-    mandir: 'निकुञ्ज महोत्सव दर्शन',
-    pos: 'object-[center_62%]',
-    src: '/assets/darshan/radharaman-phoolbangla.webp',
-  },
-  {
-    id: 'rajat-singhasan',
-    label: 'रजत सिंहासन',
-    caption: 'श्री राधारमण देव जू • श्वेत-सुवर्ण रजत सिंहासन',
-    mandir: 'श्री राधारमण मंदिर, वृन्दावन',
-    pos: 'object-[center_30%]',
-    src: '/assets/darshan/radharaman-rajat-singhasan.webp',
-  },
-  {
-    id: 'mayur-mukut',
-    label: 'मोर मुकुट',
-    caption: 'नील पाग व मोर मुकुट • रसभरी मुस्कान छवि',
-    mandir: 'नित्य शृंगार दर्शन',
-    pos: 'object-[center_18%]',
-    src: '/assets/darshan/radharaman-mayur-mukut.webp',
-  },
-  {
-    id: 'swarna-murali',
-    label: 'वेणु माधुरी',
-    caption: 'रत्नजड़ित स्वर्ण मुरली व कुण्डल शृंगार',
-    mandir: 'श्री राधारमण लाल',
-    pos: 'object-[center_35%]',
-    src: '/assets/darshan/radharaman-swarna-murali.webp',
-  },
-  {
-    id: 'nikunj-lata',
-    label: 'निकुञ्ज लता',
-    caption: 'हरित लता मण्डप • प्रिया-प्रियतम विहार छवि',
-    mandir: 'श्री वृन्दावन निकुञ्ज',
-    pos: 'object-[center_25%]',
-    src: '/assets/darshan/barsana-nikunj-lata.webp',
-  },
-  {
-    id: 'mukharavind',
-    label: 'मुखारविंद',
-    caption: 'श्री राधारमण लाल • निकट मुखारविंद दर्शन',
-    mandir: 'नित्य शृंगार दर्शन',
-    pos: 'object-[center_18%]',
-    src: '/assets/darshan/radharaman-mukharavind.webp',
-  },
-  {
-    id: 'bihari',
-    label: 'बाँके बिहारी',
-    caption: 'श्री बाँके बिहारी लाल जी • मंगला व संध्या झांकी',
-    mandir: 'श्री बाँके बिहारी मंदिर, वृन्दावन',
-    pos: 'object-[center_25%]',
-    src: '/assets/temples/banke-bihari-v2.webp',
-  },
-  {
-    id: 'mandapa',
-    label: 'मण्डप सेवा',
-    caption: 'गोस्वामी सेवक मण्डप • नित्य चंवर व पुष्प अर्पण',
-    mandir: 'श्री वृन्दावन धाम सेवा',
-    pos: 'object-[center_20%]',
-    src: '/assets/darshan/mandapa-aarti-seva.webp',
-  },
-];
+import { DarshanLightboxModal } from '../common/DarshanLightboxModal';
 
 interface SadhanaRingProgressProps {
   sadhana: SadhanaState;
@@ -150,13 +51,7 @@ export const SadhanaRingProgress: React.FC<SadhanaRingProgressProps> = ({
 }) => {
   const [plateIndex, setPlateIndex] = useState(0);
   const [isOpeningReader, setIsOpeningReader] = useState(false);
-  const [lightboxImage, setLightboxImage] = useState<{ src: string; caption: string } | null>(null);
-  const [cachedLightbox, setCachedLightbox] = useState<{ src: string; caption: string } | null>(null);
-  useEffect(() => {
-    if (lightboxImage) setCachedLightbox(lightboxImage);
-  }, [lightboxImage]);
-  const { isRendered: isLightboxRendered, isClosing: isLightboxClosing } = useSoftPresence(Boolean(lightboxImage), 280);
-  const activeLightbox = lightboxImage || cachedLightbox;
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const ssrBaseline = useMemo(() => getInitialSsrNow(), []);
   const [livePrahar, setLivePrahar] = useState(() => computeAshtayamaPhase(ssrBaseline));
@@ -172,15 +67,6 @@ export const SadhanaRingProgress: React.FC<SadhanaRingProgressProps> = ({
     const timer = setInterval(syncHeroClock, 60000);
     return () => clearInterval(timer);
   }, []);
-
-  useEffect(() => {
-    if (!lightboxImage) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setLightboxImage(null);
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [lightboxImage]);
 
   const handleEnterReader = () => {
     if (isOpeningReader) return;
@@ -477,21 +363,17 @@ export const SadhanaRingProgress: React.FC<SadhanaRingProgressProps> = ({
               <div
                 role="button"
                 tabIndex={0}
-                onClick={() =>
-                  setLightboxImage({ src: activePlate.src, caption: activePlate.caption })
-                }
-                onKeyDown={(e) =>
-                  (e.key === 'Enter' || e.key === ' ') &&
-                  setLightboxImage({ src: activePlate.src, caption: activePlate.caption })
-                }
+                onClick={() => setLightboxIndex(plateIndex)}
+                onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && setLightboxIndex(plateIndex)}
                 aria-label={`पूर्ण दर्शन देखें: ${activePlate.caption}`}
-                className="aspect-[16/11] w-full rounded-[10px] overflow-hidden bg-[#EFE7D8] cursor-pointer"
+                className="aspect-[16/11] w-full rounded-[10px] overflow-hidden bg-[#EFE7D8] cursor-zoom-in"
               >
                 <img
-                  src={activePlate.src}
+                  src={toFullAssetUrl(activePlate.src)}
                   alt={activePlate.caption}
                   className={`w-full h-full object-cover ${activePlate.pos}`}
                   loading="eager"
+                  fetchPriority="high"
                   decoding="async"
                 />
               </div>
@@ -526,9 +408,7 @@ export const SadhanaRingProgress: React.FC<SadhanaRingProgressProps> = ({
                   </button>
                   <button
                     type="button"
-                    onClick={() =>
-                      setLightboxImage({ src: activePlate.src, caption: activePlate.caption })
-                    }
+                    onClick={() => setLightboxIndex(plateIndex)}
                     aria-label="पूर्ण दर्शन खोलें"
                     title="पूर्ण दर्शन"
                     className="w-7 h-7 rounded-full bg-[#FEF08A] hover:bg-[#FDE047] text-[#78350F] flex items-center justify-center transition-colors cursor-pointer"
@@ -571,81 +451,16 @@ export const SadhanaRingProgress: React.FC<SadhanaRingProgressProps> = ({
         </div>
       </section>
 
-      {/* Fullscreen Sacred Nitya Darshan Lightbox Portal */}
-      {isLightboxRendered &&
-        activeLightbox &&
-        typeof document !== 'undefined' &&
-        createPortal(
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label={activeLightbox.caption}
-            onClick={() => setLightboxImage(null)}
-            className={`fixed inset-0 z-[100] bg-[#0D0805]/95 flex flex-col items-center justify-center p-4 sm:p-8 ${
-              isLightboxClosing ? 'modal-backdrop-exit' : 'modal-backdrop-enter'
-            }`}
-          >
-            <button
-              type="button"
-              onClick={() => setLightboxImage(null)}
-              aria-label="दर्शन बंद करें"
-              className="absolute top-4 right-4 sm:top-6 sm:right-6 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
-            >
-              <X className="w-5 h-5" />
-            </button>
-
-            <div
-              onClick={(e) => e.stopPropagation()}
-              className={`relative max-w-2xl w-full flex flex-col items-center gap-3 ${
-                isLightboxClosing ? 'modal-dialog-exit' : 'modal-dialog-enter'
-              }`}
-            >
-              <div className="relative w-full max-h-[78vh] rounded-[16px] overflow-hidden bg-black border border-amber-200/20 shadow-2xl flex items-center justify-center">
-                <img
-                  src={activeLightbox.src}
-                  alt={activeLightbox.caption}
-                  className="max-h-[78vh] w-auto object-contain"
-                />
-              </div>
-
-              <div className="flex items-center justify-between w-full px-2 text-amber-100 font-laila text-xs sm:text-sm gap-3">
-                <button
-                  type="button"
-                  onClick={() => {
-                    const prev =
-                      (plateIndex - 1 + NITYA_DARSHAN_PLATES.length) % NITYA_DARSHAN_PLATES.length;
-                    selectPlate(prev);
-                    setLightboxImage({
-                      src: NITYA_DARSHAN_PLATES[prev].src,
-                      caption: NITYA_DARSHAN_PLATES[prev].caption,
-                    });
-                  }}
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white cursor-pointer"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                  <span>पिछला</span>
-                </button>
-                <span className="text-center font-semibold truncate">{activeLightbox.caption}</span>
-                <button
-                  type="button"
-                  onClick={() => {
-                    const next = (plateIndex + 1) % NITYA_DARSHAN_PLATES.length;
-                    selectPlate(next);
-                    setLightboxImage({
-                      src: NITYA_DARSHAN_PLATES[next].src,
-                      caption: NITYA_DARSHAN_PLATES[next].caption,
-                    });
-                  }}
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white cursor-pointer"
-                >
-                  <span>अगला</span>
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-          </div>,
-          document.body
-        )}
+      {/* Fullscreen High-Resolution Nitya Darshan Lightbox Portal */}
+      <DarshanLightboxModal
+        slides={NITYA_DARSHAN_PLATES}
+        activeIndex={lightboxIndex}
+        onChangeIndex={(nextIdx) => {
+          selectPlate(nextIdx);
+          setLightboxIndex(nextIdx);
+        }}
+        onClose={() => setLightboxIndex(null)}
+      />
 
       {/* 2. Lightweight 3-Pillar Interactive Row (Compact 3-col tiles on < md, horizontal row on md+) */}
       <div className="grid grid-cols-3 gap-2 md:gap-3">

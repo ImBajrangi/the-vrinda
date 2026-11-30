@@ -71,11 +71,17 @@ export async function runIndexNowSubmission() {
     ...extractUrls(path.resolve(projectRoot, 'public/sitemap-padas-3.xml')),
   ];
 
-  // 2. Gather URLs for path domain
+  // 2. Gather URLs for path domain (epics, chapters, sections, and all 35,955 dedicated shloka pages)
   const pathUrls = [
     ...extractUrls(path.resolve(projectRoot, 'public/sitemap-path-main.xml')),
     ...extractUrls(path.resolve(projectRoot, 'public/sitemap-path-granthas.xml')),
   ];
+  for (let i = 1; i <= 10; i++) {
+    const shlokaFile = path.resolve(projectRoot, `public/sitemap-path-shlokas-${i}.xml`);
+    if (fs.existsSync(shlokaFile)) {
+      pathUrls.push(...extractUrls(shlokaFile));
+    }
+  }
 
   const MAX_BATCH = 10000;
   const submitInChunks = async (host, urls) => {

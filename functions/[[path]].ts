@@ -1528,7 +1528,12 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     ) {
       return Response.redirect(`https://bhav.vrindopnishad.in${pathname}${url.search}`, 301);
     }
-    if (qGrantha && EPICS_META[qGrantha]) {
+    if (epicPad) {
+      return Response.redirect(
+        `https://path.vrindopnishad.in/grantha/${encodeURIComponent(epicPad.grantha)}/${encodeURIComponent(epicPad.chapter)}/${encodeURIComponent(epicPad.verseId)}`,
+        301
+      );
+    } else if (qGrantha && EPICS_META[qGrantha]) {
       // Canonicalize legacy query-param epic/chapter/verse URLs on path.vrindopnishad.in in a single 301 hop
       if (url.searchParams.has('grantha') || url.searchParams.has('chapter') || url.searchParams.has('verse') || (qTab && qTab !== 'granthas')) {
         const cleanCh = qChapter ? normalizeEpicChapterSlug(qGrantha, qChapter) : '';
@@ -1536,12 +1541,10 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
         const targetShloka = cleanCh && qShloka ? `/${encodeURIComponent(qShloka)}` : '';
         return Response.redirect(`https://path.vrindopnishad.in/grantha/${encodeURIComponent(qGrantha)}${targetChapter}${targetShloka}`, 301);
       }
-    } else if (epicPad) {
-      return Response.redirect(
-        `https://path.vrindopnishad.in/grantha/${encodeURIComponent(epicPad.grantha)}/${encodeURIComponent(epicPad.chapter)}/${encodeURIComponent(epicPad.verseId)}`,
-        301
-      );
     } else {
+      if (qPad) {
+        return Response.redirect(`https://bhav.vrindopnishad.in/pad/${encodeURIComponent(qPad)}`, 301);
+      }
       if (qGrantha && !EPICS_META[qGrantha]) {
         return Response.redirect(`https://bhav.vrindopnishad.in/grantha/${encodeURIComponent(qGrantha)}`, 301);
       }
@@ -1554,9 +1557,6 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
       }
       if (qTab && qTab !== 'granthas') {
         return Response.redirect(`https://bhav.vrindopnishad.in${url.search}`, 301);
-      }
-      if (qPad) {
-        return Response.redirect(`https://bhav.vrindopnishad.in/pad/${encodeURIComponent(qPad)}`, 301);
       }
       if (qAuthor) {
         return Response.redirect(`https://bhav.vrindopnishad.in/sant/${encodeURIComponent(qAuthor)}`, 301);
@@ -1576,17 +1576,17 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     if (pathname === '/grantha/all') {
       return Response.redirect('https://bhav.vrindopnishad.in/rasik-vani-granthas-list', 301);
     }
-    if (qGrantha && EPICS_META[qGrantha]) {
-      const cleanCh = qChapter ? normalizeEpicChapterSlug(qGrantha, qChapter) : '';
-      const targetChapter = cleanCh ? `/${encodeURIComponent(cleanCh)}` : '';
-      const targetShloka = cleanCh && qShloka ? `/${encodeURIComponent(qShloka)}` : '';
-      return Response.redirect(`https://path.vrindopnishad.in/grantha/${encodeURIComponent(qGrantha)}${targetChapter}${targetShloka}`, 301);
-    }
     if (epicPad) {
       return Response.redirect(
         `https://path.vrindopnishad.in/grantha/${encodeURIComponent(epicPad.grantha)}/${encodeURIComponent(epicPad.chapter)}/${encodeURIComponent(epicPad.verseId)}`,
         301
       );
+    }
+    if (qGrantha && EPICS_META[qGrantha]) {
+      const cleanCh = qChapter ? normalizeEpicChapterSlug(qGrantha, qChapter) : '';
+      const targetChapter = cleanCh ? `/${encodeURIComponent(cleanCh)}` : '';
+      const targetShloka = cleanCh && qShloka ? `/${encodeURIComponent(qShloka)}` : '';
+      return Response.redirect(`https://path.vrindopnishad.in/grantha/${encodeURIComponent(qGrantha)}${targetChapter}${targetShloka}`, 301);
     }
   }
 

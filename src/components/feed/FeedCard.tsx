@@ -11,8 +11,10 @@ import {
   Copy,
   Sparkles,
   X,
+  Maximize2,
 } from 'lucide-react';
 import { DevotionalFeedPost } from '../../types/devotional';
+import { toFullAssetUrl } from '../../utils/thumbUrl';
 import { EmojiTray } from './EmojiTray';
 import {
   getFeedInteractionsSync,
@@ -27,9 +29,10 @@ import { IOSSpinner } from '../common/IOSActivityIndicator';
 
 interface FeedCardProps {
   post: DevotionalFeedPost;
+  onExpandImage?: () => void;
 }
 
-export const FeedCard: React.FC<FeedCardProps> = ({ post }) => {
+export const FeedCard: React.FC<FeedCardProps> = ({ post, onExpandImage }) => {
   // Two-tier cache initialization: read L1 synchronous interaction state
   const cachedInteractions = getFeedInteractionsSync();
   const cached = cachedInteractions[post.id];
@@ -496,7 +499,7 @@ export const FeedCard: React.FC<FeedCardProps> = ({ post }) => {
         className="relative rounded-[20px] sm:rounded-[24px] overflow-hidden mb-3 aspect-[4/4] bg-[#1A120B] cursor-pointer select-none group"
       >
         <img
-          src={post.imageUrl}
+          src={toFullAssetUrl(post.imageUrl)}
           alt={post.imageAlt}
           className="w-full h-full object-cover object-[center_20%]"
           loading="lazy"
@@ -573,23 +576,36 @@ export const FeedCard: React.FC<FeedCardProps> = ({ post }) => {
           </div>
         </div>
 
-        {/* Bookmark Pill */}
-        <button
-          type="button"
-          onClick={toggleBookmark}
-          aria-label={isBookmarked ? 'उर से हटाएं' : 'उर धरें (सहेजें)'}
-          className={`w-9 h-9 rounded-full flex items-center justify-center cursor-pointer shrink-0 transition-colors ${
-            isBookmarked
-              ? 'bg-[#FEF08A] text-[#78350F]'
-              : 'bg-[#FAF6EE] text-[#71717A] hover:text-[#18181B]'
-          }`}
-        >
-          <Bookmark
-            className={`w-4 h-4 ${
-              isBookmarked ? 'fill-current text-[#78350F]' : ''
+        {/* Expand & Bookmark Pills */}
+        <div className="flex items-center gap-1.5 shrink-0">
+          {onExpandImage && (
+            <button
+              type="button"
+              onClick={onExpandImage}
+              aria-label="पूर्ण स्क्रीन दर्शन खोलें"
+              title="पूर्ण दर्शन (Full Screen)"
+              className="w-9 h-9 rounded-full bg-[#FAF6EE] hover:bg-[#FEF08A] text-[#78350F] flex items-center justify-center cursor-pointer transition-colors"
+            >
+              <Maximize2 className="w-4 h-4" />
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={toggleBookmark}
+            aria-label={isBookmarked ? 'उर से हटाएं' : 'उर धरें (सहेजें)'}
+            className={`w-9 h-9 rounded-full flex items-center justify-center cursor-pointer shrink-0 transition-colors ${
+              isBookmarked
+                ? 'bg-[#FEF08A] text-[#78350F]'
+                : 'bg-[#FAF6EE] text-[#71717A] hover:text-[#18181B]'
             }`}
-          />
-        </button>
+          >
+            <Bookmark
+              className={`w-4 h-4 ${
+                isBookmarked ? 'fill-current text-[#78350F]' : ''
+              }`}
+            />
+          </button>
+        </div>
       </div>
     </article>
   );
