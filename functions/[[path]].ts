@@ -1317,6 +1317,17 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     const res = await next();
 
     // Guard: Prevent Cloudflare Pages SPA fallback from returning index.html with 200 OK for missing XML/sitemap files
+    // Guard: Prevent Cloudflare Pages SPA fallback from returning index.html with 200 OK for missing /assets/ or XML files
+    if (pathname.startsWith('/assets/') && (res.headers.get('content-type') || '').includes('text/html')) {
+      return new Response('404 Not Found: Static asset does not exist.', {
+        status: 404,
+        headers: {
+          'Content-Type': 'text/plain; charset=UTF-8',
+          'X-Robots-Tag': 'noindex, nofollow',
+          'Cache-Control': 'public, max-age=60',
+        },
+      });
+    }
     // Inspect response body prefix (not just content-type, since _headers forces application/xml on /*.xml)
     if (pathname.endsWith('.xml') || pathname.endsWith('.xml.gz')) {
       const contentTypeHeader = res.headers.get('content-type') || '';
@@ -3803,10 +3814,10 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     resHeaders.set('CDN-Cache-Control', 'public, max-age=300, stale-while-revalidate=600');
     resHeaders.set('Cloudflare-CDN-Cache-Control', 'public, max-age=300, stale-while-revalidate=600');
   } else {
-    // 1-hour browser cache, 24-hour Cloudflare Edge cache, 7-day stale-while-revalidate
-    resHeaders.set('Cache-Control', 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800');
-    resHeaders.set('CDN-Cache-Control', 'public, max-age=86400, stale-while-revalidate=604800');
-    resHeaders.set('Cloudflare-CDN-Cache-Control', 'public, max-age=86400, stale-while-revalidate=604800');
+    // Keep HTML fresh enough across deploys so CDN never serves stale hashed <script> URLs for 24h
+    resHeaders.set('Cache-Control', 'public, max-age=60, s-maxage=300, stale-while-revalidate=600');
+    resHeaders.set('CDN-Cache-Control', 'public, max-age=300, stale-while-revalidate=600');
+    resHeaders.set('Cloudflare-CDN-Cache-Control', 'public, max-age=300, stale-while-revalidate=600');
   }
 
   return rewriter.transform(
