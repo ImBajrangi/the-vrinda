@@ -3667,7 +3667,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
       case 'granthas':
         title = 'Sanatan Mahagranth Parayana • संपूर्ण वाल्मीकि रामायण (७ काण्ड), भागवत, गीता | वृन्दोपनिषद् 2.0';
         description = 'सनातन महाग्रंथ पारायण पीठ (path.vrindopnishad.in)। महर्षि वाल्मीकि रामायण (६४८ सर्ग), श्रीमद्भागवत महापुराण (३३४ अध्याय), श्री रामचरितमानस (७ काण्ड), श्रीमद्भगवद्गीता एवं श्री दुर्गा सप्तशती के ३५,९५५ प्रामाणिक श्लोकों का संपूर्ण मूल पाठ व अर्थ।';
-        canonicalUrl = 'https://path.vrindopnishad.in/';
+        canonicalUrl = 'https://path.vrindopnishad.in/granthas';
         customKeywords = 'Valmiki Ramayana, Shrimad Bhagavatam, Ramcharitmanas, Bhagavad Gita, Durga Saptashati, Sanatan Mahagranth Parayana, Sanskrit Shlokas Hindi Meaning';
         dynamicRootHtml = `
           <article class="sanctuary-ssr-content" style="max-width: 860px; margin: 0 auto; padding: 2.5rem 1.25rem; font-family: 'Noto Serif Devanagari', serif; line-height: 1.8;">

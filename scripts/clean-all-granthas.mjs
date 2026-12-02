@@ -56,11 +56,13 @@ const IAST_CONSONANTS = [
   ['ś', 'श'], ['ṣ', 'ष'], ['s', 'स'], ['h', 'ह'],
 ];
 
+const DEV_LETTER_RE = /[\u0900-\u0963\u0966-\u097F]/;
+
 function isPureIastVerse(raw) {
   const line = String(raw || '').normalize('NFC');
-  if (/[\u0900-\u097F]/.test(line)) return false;
+  if (DEV_LETTER_RE.test(line)) return false;
   if (/[āīūṛṝḷṃḥṅñṭḍṇśṣēō]/i.test(line)) return true;
-  if (/^\s*[a-zA-Z\s.,'’‘\-।॥\d]+(?:।|॥\d*॥?)\s*$/.test(line) && !/\b(?:the|this|chapter|skandh|these|two|only|found|commented|description|crossing)\b/i.test(line)) {
+  if (/^\s*[a-zA-Z\s.,'’‘\-।॥\d]+(?:।|॥\d*॥?)\s*$/.test(line) && !/\b(?:the|this|chapter|skandh|these|two|only|found|commented|description|crossing|oh|god|who|helps|people)\b/i.test(line)) {
     return true;
   }
   return false;
@@ -68,8 +70,10 @@ function isPureIastVerse(raw) {
 
 function isPureEnglishProse(raw) {
   const line = String(raw || '').normalize('NFC');
-  if (/[\u0900-\u097F]/.test(line)) return false;
-  return /\b(?:the|these|two|only|found|chapter|skandh|adhyay|description|crossing|situated|commented|edition|school)\b/i.test(line);
+  if (DEV_LETTER_RE.test(line)) return false;
+  if (/[āīūṛṝḷṃḥṅñṭḍṇśṣēō]/i.test(line)) return false;
+  if (/^\s*\d+\s+CHAPTER\s*$/i.test(line)) return true;
+  return /\b(?:the|these|two|only|found|chapter|skandh|adhyay|description|crossing|situated|commented|edition|school|oh\s+god|please\s+help|who\s+helps|people\s+to\s+cross|though\s+i\s+am)\b/i.test(line) || (/[a-zA-Z]{3,}\s+[a-zA-Z]{2,}/.test(line) && !/[।॥]/.test(line));
 }
 
 function iastToDevanagari(input) {
@@ -214,7 +218,14 @@ function run() {
       if (!Array.isArray(row.verses)) continue;
       for (const verse of row.verses) {
         if (!Array.isArray(verse.linesDevanagari)) continue;
+        const devPrefixes = new Set(
+          verse.linesDevanagari
+            .filter((raw) => DEV_LETTER_RE.test(String(raw || '')))
+            .map((raw) => String(raw).replace(/[^ऀ-ॣ०-ॿ]/g, '').slice(0, 8))
+            .filter((k) => k.length >= 4)
+        );
         const nextDev = [];
+        const seenDevSet = new Set();
         const movedEnglish = [];
         const preservedTranslit = Array.isArray(verse.linesTransliteration)
           ? [...verse.linesTransliteration]
@@ -228,7 +239,10 @@ function run() {
           const mixedEngMatch = orig.match(/^([\u0900-\u097F\s।॥,\-–—'"‘’“”()०-९]+)\s+((?:It|The|This|There|He|She|In|On|At)\s+[A-Za-z].+)$/);
           if (mixedEngMatch) {
             const devPart = cleanSingleDevanagariLine(mixedEngMatch[1], epicId);
-            if (devPart) nextDev.push(devPart);
+            if (devPart && !seenDevSet.has(devPart)) {
+              seenDevSet.add(devPart);
+              nextDev.push(devPart);
+            }
             movedEnglish.push(mixedEngMatch[2].trim());
             fileChanged = true;
             totalLinesModified++;
@@ -236,19 +250,27 @@ function run() {
           }
 
           if (isPureEnglishProse(orig)) {
-            movedEnglish.push(orig);
+            if (!/^(?:Skandh\s+\d+|\d+(?:st|nd|rd|th)?\s+chapter)$/i.test(orig)) {
+              movedEnglish.push(orig);
+            }
             fileChanged = true;
             totalLinesModified++;
             continue;
           }
 
           if (isPureIastVerse(orig)) {
-            if (preservedTranslit.length < verse.linesDevanagari.length) {
+            if (!preservedTranslit.includes(orig)) {
               preservedTranslit.push(orig);
             }
             const dev = cleanSingleDevanagariLine(iastToDevanagari(orig), epicId);
-            if (dev) nextDev.push(dev);
-            totalIastConverted++;
+            const devKey = dev.replace(/[^ऀ-ॣ०-ॿ]/g, '').slice(0, 8);
+            const alreadyHasDevanagariCopy = devKey.length >= 4 && devPrefixes.has(devKey);
+            if (dev && !alreadyHasDevanagariCopy && !seenDevSet.has(dev)) {
+              seenDevSet.add(dev);
+              if (devKey.length >= 4) devPrefixes.add(devKey);
+              nextDev.push(dev);
+              totalIastConverted++;
+            }
             totalLinesModified++;
             fileChanged = true;
             continue;
@@ -259,10 +281,13 @@ function run() {
             fileChanged = true;
             totalLinesModified++;
           }
-          if (cleaned) nextDev.push(cleaned);
+          if (cleaned && !seenDevSet.has(cleaned)) {
+            seenDevSet.add(cleaned);
+            nextDev.push(cleaned);
+          }
         }
 
-        if (nextDev.length > 0) {
+        if (nextDev.length > 0 || row.verses.length > 1) {
           verse.linesDevanagari = nextDev;
         }
         if (movedEnglish.length > 0 && (!Array.isArray(verse.linesEnglish) || verse.linesEnglish.length === 0)) {
@@ -272,10 +297,21 @@ function run() {
           verse.linesTransliteration = preservedTranslit;
         }
       }
+      if (row.verses.length > 1) {
+        const nonEmpty = row.verses.filter((v) => Array.isArray(v.linesDevanagari) && v.linesDevanagari.length > 0);
+        if (nonEmpty.length > 0 && nonEmpty.length !== row.verses.length) {
+          row.verses = nonEmpty;
+          fileChanged = true;
+        }
+      }
     }
 
     if (fileChanged) {
-      fs.writeFileSync(fullPath, JSON.stringify(arr, null, 2), 'utf8');
+      fs.writeFileSync(
+        fullPath,
+        arr.length > 400 ? JSON.stringify(arr) : JSON.stringify(arr, null, 2),
+        'utf8'
+      );
       totalFilesChanged++;
       console.log(`  ✓ Cleaned ${file}`);
     }

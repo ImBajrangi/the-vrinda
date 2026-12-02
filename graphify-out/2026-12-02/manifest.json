@@ -1,7 +1,7 @@
 {
   "functions/[[path]].ts": {
-    "mtime": 1796200635.1562364,
-    "ast_hash": "c34900282eec105285d0ddfa566998a5",
+    "mtime": 1796201337.3122184,
+    "ast_hash": "feac2443df1bd9b8df8786969acab623",
     "semantic_hash": ""
   },
   "package.json": {
@@ -2140,8 +2140,8 @@
     "semantic_hash": ""
   },
   "scripts/generate-sitemap.js": {
-    "mtime": 1796200639.9424903,
-    "ast_hash": "c0189887dedeee0950fd9d97c9ba296d",
+    "mtime": 1796201427.247636,
+    "ast_hash": "9e2b5556f69f16ed7876f2caf543895f",
     "semantic_hash": ""
   },
   "scripts/generate-static-granthas.js": {
@@ -2185,8 +2185,8 @@
     "semantic_hash": ""
   },
   "scripts/submit-indexnow.mjs": {
-    "mtime": 1796200618.6084423,
-    "ast_hash": "21932528385317c043fe0ad95575a61b",
+    "mtime": 1796201431.9229796,
+    "ast_hash": "e94bc6035a5a535835d30ea677db5a7b",
     "semantic_hash": ""
   },
   "scripts/supabase_schema.sql": {
@@ -2325,8 +2325,8 @@
     "semantic_hash": ""
   },
   "src/components/reader/PadavaliReader.tsx": {
-    "mtime": 1796200827.2848268,
-    "ast_hash": "eba369f953c9d0c682882e0dd9385685",
+    "mtime": 1796201471.425717,
+    "ast_hash": "d683451aa53206ff75cde24812f1557e",
     "semantic_hash": ""
   },
   "src/components/smaran/AshtayamaTimelineDeck.tsx": {
@@ -2520,8 +2520,8 @@
     "semantic_hash": ""
   },
   "src/services/seoService.ts": {
-    "mtime": 1796200523.0703309,
-    "ast_hash": "b7f44c42d4d4bbbd31ed2571a8596be8",
+    "mtime": 1796201424.6425865,
+    "ast_hash": "cbd67d04f3aa9e45db3e61e07423ae25",
     "semantic_hash": ""
   },
   "src/services/sitemapService.ts": {
@@ -3625,13 +3625,13 @@
     "semantic_hash": ""
   },
   "scripts/generate-rss.mjs": {
-    "mtime": 1796200578.294658,
-    "ast_hash": "3f2197d4db6d1fcfe12b6ab690fa7b63",
+    "mtime": 1796201483.5307643,
+    "ast_hash": "a96977fc3e13f9ab9438622421f515b2",
     "semantic_hash": ""
   },
   "scripts/submit-google-indexing.mjs": {
-    "mtime": 1796200635.1802475,
-    "ast_hash": "a390e38d0dca87c24606c55392bd7cbe",
+    "mtime": 1796201442.1573331,
+    "ast_hash": "50ff3be2bc0dbcb9b1616e11313de5ba",
     "semantic_hash": ""
   },
   "public/data/epics/ramcharitmanas/ch-001-bal-kand.json": {
@@ -4975,8 +4975,8 @@
     "semantic_hash": ""
   },
   "scripts/batch-google-index-all.mjs": {
-    "mtime": 1796200635.1809556,
-    "ast_hash": "21a1a767f5bbd5b1ffa40897c9fde267",
+    "mtime": 1796201444.0847342,
+    "ast_hash": "10a4d87fb94680b36fa446bf5c0a9b89",
     "semantic_hash": ""
   },
   "scripts/epic-slugs.mjs": {
@@ -6610,8 +6610,8 @@
     "semantic_hash": ""
   },
   "src/components/reader/DedicatedPadReadingView.tsx": {
-    "mtime": 1796200578.289503,
-    "ast_hash": "d650275f887285193df9c083f94e36fe",
+    "mtime": 1796201471.4234076,
+    "ast_hash": "3777d75c75b8ac4c0e73d1e09f3707de",
     "semantic_hash": ""
   },
   "src/components/reader/EntityOverviewBanner.tsx": {
@@ -6620,13 +6620,13 @@
     "semantic_hash": ""
   },
   "src/components/sections/RagaDirectoryView.tsx": {
-    "mtime": 1796200578.2863994,
-    "ast_hash": "12701a0661f1fb7599c453e0b16a8b16",
+    "mtime": 1796201471.3987179,
+    "ast_hash": "fc4dc8d4170889e924a82f2348a1bfb7",
     "semantic_hash": ""
   },
   "src/components/sections/ThemeHubView.tsx": {
-    "mtime": 1796200578.285659,
-    "ast_hash": "ddae36b7ef07a12d7875a5adfb780146",
+    "mtime": 1796201471.4208145,
+    "ast_hash": "22b2019cb16c06bc1758e8ddd2ab351f",
     "semantic_hash": ""
   },
   "src/services/botGroqEngine.ts": {
@@ -10472,66 +10472,6 @@
   "TODO_InFuture/audio_playlist_plan.md": {
     "mtime": 1796049444.3504813,
     "ast_hash": "e46d06bc95c8d65670c87b2cffe33eb0",
-    "semantic_hash": ""
-  },
-  "scratch/mob-after-grantha-chapter.png": {
-    "mtime": 1796200992.3864386,
-    "ast_hash": "dcff137983a528555ac844f0d770c16a",
-    "semantic_hash": ""
-  },
-  "scratch/mob-after-granthas.png": {
-    "mtime": 1796200991.2822204,
-    "ast_hash": "c10b844515171a20d6f5c63bc1823b13",
-    "semantic_hash": ""
-  },
-  "scratch/mob-after-home.png": {
-    "mtime": 1796200988.8461943,
-    "ast_hash": "329c2976c7e696bc5d1b992be0326b77",
-    "semantic_hash": ""
-  },
-  "scratch/mob-after-menu.png": {
-    "mtime": 1796200993.7984786,
-    "ast_hash": "fd9da1cf8b573228cc588a8f2b2ceb88",
-    "semantic_hash": ""
-  },
-  "scratch/mob-after-padavali.png": {
-    "mtime": 1796200990.0923343,
-    "ast_hash": "deeec3069a251977702256118ec51af6",
-    "semantic_hash": ""
-  },
-  "scratch/mob-feed.png": {
-    "mtime": 1796200291.3398223,
-    "ast_hash": "3131a84b18733f84e6f073a023c0650a",
-    "semantic_hash": ""
-  },
-  "scratch/mob-grantha-chapter.png": {
-    "mtime": 1796200289.9514923,
-    "ast_hash": "a3e8c046f5ab2c0de15b5c25b32d8cda",
-    "semantic_hash": ""
-  },
-  "scratch/mob-granthas.png": {
-    "mtime": 1796200288.845707,
-    "ast_hash": "378b70aff6c4da6a4149007987d898b9",
-    "semantic_hash": ""
-  },
-  "scratch/mob-home.png": {
-    "mtime": 1796200286.3025687,
-    "ast_hash": "64e85d8b07ca3f43c00742fc883d0d01",
-    "semantic_hash": ""
-  },
-  "scratch/mob-menu.png": {
-    "mtime": 1796200293.9800136,
-    "ast_hash": "e63d56dfb05b6fc879095cde06b811f6",
-    "semantic_hash": ""
-  },
-  "scratch/mob-milestones.png": {
-    "mtime": 1796200292.4178612,
-    "ast_hash": "4a3b78970f8885c095846396a85befe5",
-    "semantic_hash": ""
-  },
-  "scratch/mob-padavali.png": {
-    "mtime": 1796200287.71043,
-    "ast_hash": "c4bfb1cdf20f162b9542345709a68aff",
     "semantic_hash": ""
   }
 }
