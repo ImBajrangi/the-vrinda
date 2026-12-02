@@ -319,9 +319,7 @@ export const DynamicNotchNavbar: React.FC<DynamicNotchNavbarProps> = ({
       <header
         style={{
           transform: hideOnScroll && !isMenuRendered ? 'translate3d(0, -100%, 0)' : 'translate3d(0, 0, 0)',
-          transition: hideOnScroll && !isMenuRendered
-            ? 'transform 300ms cubic-bezier(0.4, 0, 0.2, 1), opacity 240ms ease'
-            : 'transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms ease',
+          transition: 'transform 340ms cubic-bezier(0.22, 1, 0.36, 1), opacity 280ms cubic-bezier(0.22, 1, 0.36, 1)',
         }}
         className={`sticky top-0 z-50 w-full bg-white shadow-[0_2px_18px_rgba(24,24,27,0.045)] select-none will-change-transform md:!transform-none ${
           !isVisibleOnMobile ? 'hidden md:block' : 'block'
@@ -333,9 +331,9 @@ export const DynamicNotchNavbar: React.FC<DynamicNotchNavbarProps> = ({
       >
       <div className="relative w-full max-w-full md:max-w-6xl xl:max-w-[1440px] 2xl:max-w-[1680px] mx-auto px-3 sm:px-6 lg:px-8 2xl:px-12 flex flex-col">
         
-        {/* Clean Borderless Solid Header Row — FarmDirect Sticky Flow + Apple Spatial Rhythm */}
-        <div className="w-full py-1.5 sm:py-2">
-          <div className="flex items-center justify-between gap-2 sm:gap-3 min-h-[44px]">
+        {/* Clean Borderless Solid Header Row — Locked 56px mobile height for lockstep sticky child velocity */}
+        <div className="w-full h-[56px] sm:h-auto py-1.5 sm:py-2 flex items-center">
+          <div className="w-full flex items-center justify-between gap-2 sm:gap-3 min-h-[44px]">
             
             {/* 1. Left: Brand Identity & Sacred Logo */}
             <div

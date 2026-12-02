@@ -1,5 +1,6 @@
 // Devotional Visual Assets & Styling Helper
 // Provides authentic local portrait imagery for rasik saints and pothi book cover styling
+import { resolveDarshanChoicesForContent } from '../config/darshanVisualRules';
 
 export interface BookCoverConfig {
   bg: string;
@@ -384,18 +385,23 @@ export const getArtworkObjectPosition = (src: string): string => {
   return 'object-[center_24%]';
 };
 
-/** Reader Sanctuary contemplative plate for Mahagranth sidebar */
-export const getEpicDarshanVisual = (granthaId: string): { src: string; caption: string } => {
-  if (granthaId.includes('bhagavatam') || granthaId.includes('gita')) {
-    return { src: '/assets/darshan/radharaman-mukharavind.webp', caption: 'श्री राधारमण लाल • नित्य संदर्शन' };
-  }
-  if (granthaId.includes('ramayana') || granthaId.includes('ramcharitmanas')) {
-    return { src: '/assets/darshan/mandapa-aarti-seva.webp', caption: 'पावन मन्दिर आरती व पारायण सेवा' };
-  }
+/** Reader Sanctuary dynamic contemplative plate resolved via developer darshan rules */
+export const getEpicDarshanVisual = (
+  granthaId: string,
+  verseSeed?: string | number
+): { src: string; caption: string } => {
   if (granthaId.includes('durga')) {
     return { src: '/assets/temples/diya-pujan.webp', caption: 'पावन दीपदान व शक्ति आराधना' };
   }
-  return { src: '/assets/darshan/radharaman-yugal.webp', caption: 'श्री वृन्दावन युगल दर्शन' };
+  const { recommended } = resolveDarshanChoicesForContent({
+    granthaId,
+    category: 'महाग्रंथ',
+    verseSeed: verseSeed ?? granthaId,
+  });
+  return {
+    src: recommended.src,
+    caption: `${recommended.label} • ${recommended.mandir}`,
+  };
 };
 
 

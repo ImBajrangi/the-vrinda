@@ -67,9 +67,15 @@ const LazyBrajWordStudyPanel = lazy(() =>
   import('./BrajWordStudyPanel').then((m) => ({ default: m.BrajWordStudyPanel }))
 );
 import { EntityOverviewBanner } from './EntityOverviewBanner';
+import type { SacredSharePayload } from '../../utils/sacredShareRenderer';
+
+const LazySacredShareStudioModal = lazy(() =>
+  import('../common/SacredShareStudioModal').then((m) => ({ default: m.SacredShareStudioModal }))
+);
 
 interface PadavaliReaderProps {
   isActiveTab?: boolean;
+  isChromeVisible?: boolean;
   onPlayPad: (pad: SacredPad) => void;
   activePlayingPadId?: string;
   isPlaying?: boolean;
@@ -193,6 +199,7 @@ const themeStyles: Record<
 
 export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
   isActiveTab = true,
+  isChromeVisible,
   onPlayPad,
   activePlayingPadId,
   isPlaying,
@@ -273,8 +280,10 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
   const isProgrammaticScrollRef = useRef<boolean>(false);
   const scrollTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState<boolean>(false);
+  const [sharePayload, setSharePayload] = useState<SacredSharePayload | null>(null);
   const [drawerMode, setDrawerMode] = useState<'padas' | 'granthas' | 'authors'>('padas');
-  const { showChrome } = useScrollDirection();
+  const { showChrome } = useScrollDirection({ enabled: isChromeVisible === undefined });
+  const effectiveChromeVisible = isChromeVisible ?? showChrome;
   const {
     leftCollapsed: isLeftCollapsed,
     rightCollapsed: isRightCollapsed,
@@ -1242,13 +1251,16 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
     }
   };
 
+  const openShareStudioRef = useRef<(targetPad: SacredPad) => void>(() => {});
+
+  const openShareStudioForPad = useCallback((targetPad: SacredPad) => {
+    openShareStudioRef.current(targetPad);
+  }, []);
+
   const handleWhatsAppShare = useCallback(() => {
     if (!selectedPad) return;
-    const firstLine = selectedPad.verses?.[0]?.linesDevanagari?.[0] || selectedPad.titleDevanagari;
-    const text = `🌸 *${cleanTitle || selectedPad.titleDevanagari}*\n«${firstLine}»\n\n— रचयिता: ${authorName || selectedPad.author} (${granthaRef || selectedPad.collectionId || 'रसिक वाणी'})\n📖 संपूर्ण पद पाठ, भावार्थ व स्वर-राग यहाँ देखें:\n${getCanonicalOrigin()}/pad/${encodeURIComponent(selectedPad.slug || selectedPad.id)}`;
-    const url = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
-    window.open(url, '_blank', 'noopener,noreferrer');
-  }, [selectedPad, cleanTitle, authorName, granthaRef]);
+    openShareStudioForPad(selectedPad);
+  }, [selectedPad, openShareStudioForPad]);
 
   useEffect(() => {
     let isMounted = true;
@@ -1743,6 +1755,50 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
     selectedRaga,
   ]);
 
+  useEffect(() => {
+    openShareStudioRef.current = (targetPad: SacredPad) => {
+      const cleanPadTitle = targetPad.titleDevanagari.split(' - ')[0].trim();
+      const grantha =
+        allGranthas.find((g) => g.id === targetPad.collectionId)?.name ||
+        granthaRef ||
+        targetPad.collectionId ||
+        'रसिक वाणी';
+      const lines = targetPad.verses?.flatMap((v) => v.linesDevanagari || []).filter(Boolean) || [];
+      const slug = (targetPad.slug || targetPad.id || '').trim();
+      const origin = getCanonicalOrigin();
+      let domainLabel = 'bhav.vrindopnishad.in';
+      try {
+        domainLabel = new URL(origin).hostname;
+      } catch {}
+
+      setSharePayload({
+        title: cleanPadTitle,
+        scriptureName: grantha,
+        subtitle: targetPad.rag ? `राग ${targetPad.rag}` : currentChapter?.name || undefined,
+        author: targetPad.author || authorName || 'रसिक संत',
+        verseLabel: targetPad.verseNumber
+          ? `॥ पद ${formatDevanagariNumerals(targetPad.verseNumber)} ॥`
+          : '॥ पावन पद ॥',
+        lines: lines.length > 0 ? lines : [cleanPadTitle],
+        shareUrl: `${origin}/pad/${encodeURIComponent(slug)}`,
+        domainLabel,
+        granthaId: targetPad.collectionId || selectedGrantha,
+        category: granthaCategory !== 'all' ? granthaCategory : 'रसिक वाणी',
+        raga: targetPad.rag,
+        searchQuery,
+        verseSeed: targetPad.id || targetPad.verseNumber,
+        fullDocumentTitle: `${grantha}${currentChapter?.name ? ` • ${currentChapter.name}` : ''}`,
+        fullDocumentVerses: filteredPads.map((entry, idx) => ({
+          verseLabel: `॥ पद ${formatDevanagariNumerals(entry.verseNumber || idx + 1)} ॥`,
+          lines:
+            entry.verses?.flatMap((v) => v.linesDevanagari || []).filter(Boolean) || [
+              entry.titleDevanagari,
+            ],
+        })),
+      });
+    };
+  }, [allGranthas, granthaRef, currentChapter, authorName, filteredPads, selectedGrantha, granthaCategory, searchQuery]);
+
   // Ensure selectedPad automatically syncs to active filtered subset
   useEffect(() => {
     if (filteredPads.length > 0 && !filteredPads.some((p) => p.id === selectedPad.id)) {
@@ -2035,7 +2091,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
         onToggleAudio={() => onPlayPad(selectedPad)}
         hasAudio={true}
         onOpenSearch={onOpenSearch}
-        isVisible={showChrome}
+        isVisible={effectiveChromeVisible}
       />
 
       {/* Mobile Scripture, Pada & Author Bottom Sheet Selector */}
@@ -3209,12 +3265,13 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
               {/* Sticky Mobile Minimal Cylindrical Floating Bar */}
               <div
                 data-testid="mobile-verse-scrubber-bar"
-                className="md:hidden sticky z-30 pt-1 pb-1.5 -mx-1 px-1 transition-[top] duration-[260ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+                className="md:hidden sticky top-[62px] z-30 pt-1.5 pb-2 -mx-1 px-1 bg-gradient-to-b from-[#FDFBF7]/92 via-[#FDFBF7]/68 to-transparent pointer-events-none will-change-transform"
                 style={{
-                  top: showChrome ? '64px' : '10px',
+                  transform: effectiveChromeVisible ? 'translate3d(0, 0, 0)' : 'translate3d(0, -54px, 0)',
+                  transition: 'transform 340ms cubic-bezier(0.22, 1, 0.36, 1)',
                 }}
               >
-                <div className="flex items-center gap-1 rounded-full bg-[#FAF8F4] p-1 shadow-[0_6px_20px_rgba(24,24,27,0.05),0_1px_4px_rgba(24,24,27,0.03)] border border-amber-900/[0.08]">
+                <div className="pointer-events-auto flex items-center gap-1 rounded-full bg-[#FFFDF9] p-1.5 shadow-[0_6px_20px_rgba(24,24,27,0.06),0_1px_4px_rgba(24,24,27,0.03)] border border-amber-900/[0.08]">
                   <button
                     type="button"
                     onClick={handleToggleWordStudy}
@@ -3580,15 +3637,9 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                             </button>
                             <button
                               type="button"
-                              onClick={() => {
-                                const firstLine = pad.verses?.[0]?.linesDevanagari?.[0] || pad.titleDevanagari;
-                                const cleanPadTitle = pad.titleDevanagari.split(' - ')[0].trim();
-                                const grantha = allGranthas.find((g) => g.id === pad.collectionId)?.name || pad.collectionId || 'रसिक वाणी';
-                                const text = `🌸 *${cleanPadTitle}*\n«${firstLine}»\n\n— रचयिता: ${pad.author} (${grantha})\n📖 संपूर्ण पद पाठ, भावार्थ व स्वर-राग यहाँ देखें:\n${getCanonicalOrigin()}/pad/${encodeURIComponent(pad.slug || pad.id)}`;
-                                window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
-                              }}
+                              onClick={() => openShareStudioForPad(pad)}
                               className="w-7 h-7 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200/60 flex items-center justify-center cursor-pointer transition-colors"
-                              title="व्हाट्सएप पर पद साझा करें"
+                              title="चित्र (JPG) या संपूर्ण PDF साझा करें"
                             >
                               <Share2 className="w-3.5 h-3.5 text-emerald-600" />
                             </button>
@@ -4444,6 +4495,17 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
           </div>
         </div>,
         document.body
+      )}
+
+      {/* Sacred Branded JPG & Full-Padavali PDF Share Studio */}
+      {sharePayload && (
+        <Suspense fallback={null}>
+          <LazySacredShareStudioModal
+            isOpen={Boolean(sharePayload)}
+            onClose={() => setSharePayload(null)}
+            payload={sharePayload}
+          />
+        </Suspense>
       )}
     </div>
   );

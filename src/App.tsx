@@ -2469,6 +2469,7 @@ export function App({
               <Suspense fallback={<ReaderLoadingSkeleton />}>
                 <PadavaliReaderComp
                   isActiveTab={activeTab === 'padavali'}
+                  isChromeVisible={showChrome}
                   onPlayPad={handlePlayPad}
                   activePlayingPadId={currentPad?.id}
                   isPlaying={isPlayingAudio}

@@ -169,10 +169,8 @@ export const FloatingNavbar: React.FC<FloatingNavbarProps> = ({
     // Crisp labeled mobile dock (< md): uniform 5 labeled tabs + labeled flute audio trigger with smooth #FEF08A sliding capsule
     <div
       style={{
-        transform: effectiveVisible ? 'translate3d(0, 0, 0)' : 'translate3d(0, calc(100% + 24px), 0)',
-        transition: effectiveVisible
-          ? 'transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease'
-          : 'transform 220ms cubic-bezier(0.4, 0, 0.2, 1), opacity 180ms ease',
+        transform: effectiveVisible ? 'translate3d(0, 0, 0)' : 'translate3d(0, calc(100% + 28px), 0)',
+        transition: 'transform 340ms cubic-bezier(0.22, 1, 0.36, 1), opacity 280ms cubic-bezier(0.22, 1, 0.36, 1)',
       }}
       className={`md:hidden fixed bottom-2 min-[380px]:bottom-3 left-0 right-0 z-40 flex items-center justify-center px-2.5 max-w-md w-full mx-auto pointer-events-none box-border will-change-transform ${
         effectiveVisible ? 'opacity-100' : 'opacity-0'

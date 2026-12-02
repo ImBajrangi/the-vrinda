@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useRef, useCallback, memo } from 'react';
+import React, { useState, useEffect, useMemo, useRef, useCallback, memo, lazy, Suspense } from 'react';
 import {
   BookOpen,
   ChevronRight,
@@ -31,12 +31,18 @@ import { seo } from '../../services/seoService';
 import { MobileReaderHeader } from './MobileReaderHeader';
 import { MobileScriptureDrawer } from './MobileScriptureDrawer';
 import { useScrollDirection } from '../../hooks/useScrollDirection';
+import { useSlidingIndicator } from '../../hooks/useSlidingIndicator';
 import { normalizeEpicChapterSlug, REVERSE_KAND_MAP } from '../../utils/epicSlugs';
 import { buildShlokaSeoMeta, extractShlokaHook } from '../../utils/shlokaMeta';
 import { SacredDiscoveryShelf } from '../common/SacredDiscoveryShelf';
 import { NITYA_DARSHAN_PLATES } from '../../utils/darshanPlates';
 import { toFullAssetUrl } from '../../utils/thumbUrl';
 import { DarshanLightboxModal } from '../common/DarshanLightboxModal';
+import type { SacredSharePayload } from '../../utils/sacredShareRenderer';
+
+const LazySacredShareStudioModal = lazy(() =>
+  import('../common/SacredShareStudioModal').then((m) => ({ default: m.SacredShareStudioModal }))
+);
 
 interface MahagranthReaderProps {
   isActiveTab?: boolean;
@@ -147,6 +153,7 @@ interface EpicShlokaCardProps {
   onFocusVerse: (padId: string) => void;
   onOpenShlokaPage: (pad: SacredPad) => void;
   onCopyPad: (pad: SacredPad) => void;
+  onSharePad: (pad: SacredPad) => void;
   onToggleBookmark: (padId: string) => void;
   onTogglePurport: (padId: string) => void;
 }
@@ -169,6 +176,7 @@ const EpicShlokaCard = memo<EpicShlokaCardProps>(({
   onFocusVerse,
   onOpenShlokaPage,
   onCopyPad,
+  onSharePad,
   onToggleBookmark,
   onTogglePurport,
 }) => {
@@ -216,6 +224,14 @@ const EpicShlokaCard = memo<EpicShlokaCardProps>(({
             title="श्लोक प्रतिलिपि करें"
           >
             {isCopied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+          </button>
+          <button
+            type="button"
+            onClick={() => onSharePad(pad)}
+            className="w-7 h-7 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200/60 flex items-center justify-center cursor-pointer transition-colors shadow-2xs"
+            title="चित्र (JPG) या संपूर्ण अध्याय PDF साझा करें"
+          >
+            <Share2 className="w-3.5 h-3.5 text-emerald-700" />
           </button>
           <button
             type="button"
@@ -343,6 +359,7 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
   const isProgrammaticEpicScrollRef = useRef<boolean>(false);
   const epicScrollTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState<boolean>(false);
+  const [isMobileAppearanceOpen, setIsMobileAppearanceOpen] = useState<boolean>(false);
   const { showChrome } = useScrollDirection();
 
   const [tocFilterSection, setTocFilterSection] = useState<string>('all');
@@ -355,6 +372,15 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
   const [paperTone, setPaperTone] = useState<'porcelain' | 'chandan'>('porcelain');
   const [isZenMode, setIsZenMode] = useState<boolean>(false);
   const [darshanLightboxIndex, setDarshanLightboxIndex] = useState<number | null>(null);
+  const [sharePayload, setSharePayload] = useState<SacredSharePayload | null>(null);
+  const mobileFontIndicator = useSlidingIndicator<'sm' | 'md' | 'lg'>(
+    fontSize === 'xl' ? 'lg' : fontSize,
+    [isMobileAppearanceOpen]
+  );
+  const mobileToneIndicator = useSlidingIndicator<'porcelain' | 'chandan'>(
+    paperTone,
+    [isMobileAppearanceOpen]
+  );
   const {
     leftCollapsed: isLeftCollapsed,
     rightCollapsed: isRightCollapsed,
@@ -448,8 +474,8 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
   }, [selectedGranthaId]);
 
   const activeEpicDarshan = useMemo(
-    () => getEpicDarshanVisual(selectedGranthaId),
-    [selectedGranthaId]
+    () => getEpicDarshanVisual(selectedGranthaId, activeVerseId || selectedChapterId),
+    [selectedGranthaId, selectedChapterId, activeVerseId]
   );
 
   const epicDarshanSlides = useMemo(() => {
@@ -1002,16 +1028,32 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
     }
   };
 
-  const handleSharePad = (pad: SacredPad) => {
+  const handleSharePad = useCallback((pad: SacredPad) => {
     const slug = (pad.slug || pad.id || '').trim();
     const shareUrl = `https://path.vrindopnishad.in/grantha/${encodeURIComponent(selectedGranthaId)}/${encodeURIComponent(selectedChapterId)}/${encodeURIComponent(slug)}`;
     const hook = extractShlokaHook(pad.verses?.[0]?.linesDevanagari, pad.titleDevanagari, 80);
-    const verseBody = (pad.verses?.[0]?.linesDevanagari || []).slice(0, 4).join('\n');
-    const text = `🌸 ${hook}\n${currentEpicConfig.name} • ${currentChapter?.name || ''}\n\n${verseBody}\n\n📖 मूल पाठ व भावार्थ: ${shareUrl}`;
-    if (typeof window !== 'undefined') {
-      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
-    }
-  };
+    const lines = pad.verses?.flatMap((v) => v.linesDevanagari || []).filter(Boolean) || [];
+    const vNum = formatDevanagariNumerals(pad.verseNumber || 1);
+
+    setSharePayload({
+      title: hook,
+      scriptureName: currentEpicConfig.name,
+      subtitle: currentChapter?.name || undefined,
+      author: pad.author || currentEpicConfig.author,
+      verseLabel: `॥ ${currentEpicConfig.verseTerm} ${vNum} ॥`,
+      lines: lines.length > 0 ? lines : [pad.titleDevanagari],
+      shareUrl,
+      domainLabel: 'path.vrindopnishad.in',
+      granthaId: selectedGranthaId,
+      category: 'महाग्रंथ',
+      verseSeed: pad.id || pad.verseNumber,
+      fullDocumentTitle: `${currentEpicConfig.name}${currentChapter?.name ? ` • ${currentChapter.name}` : ''}`,
+      fullDocumentVerses: chapterPadas.map((entry, idx) => ({
+        verseLabel: `॥ ${currentEpicConfig.verseTerm} ${formatDevanagariNumerals(entry.verseNumber || idx + 1)} ॥`,
+        lines: entry.verses?.flatMap((v) => v.linesDevanagari || []).filter(Boolean) || [entry.titleDevanagari],
+      })),
+    });
+  }, [selectedGranthaId, selectedChapterId, currentEpicConfig, currentChapter, chapterPadas]);
 
   const prevFocusedPad = focusedPadIndex > 0 ? chapterPadas[focusedPadIndex - 1] : null;
   const nextFocusedPad = focusedPadIndex >= 0 && focusedPadIndex < chapterPadas.length - 1 ? chapterPadas[focusedPadIndex + 1] : null;
@@ -1181,16 +1223,173 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
         chapterTitle={!loadingGranthaId && currentChapter ? currentChapter.name : undefined}
         progressLabel={
           !loadingGranthaId && !loadingChapter && chapterPadas.length > 0
-            ? `${activePad?.verseNumber || (activeVerseIndex >= 0 ? activeVerseIndex + 1 : 1)}/${chapterPadas.length}`
+            ? `${activeVerseIndex >= 0 ? activeVerseIndex + 1 : 1}/${chapterPadas.length}`
             : undefined
         }
         onBack={focusedShlokaSeo ? handleExitFocusedShloka : undefined}
-        onOpenSelector={() => setIsMobileDrawerOpen(true)}
-        onToggleAppearance={() =>
-          setFontSize((prev) => (prev === 'sm' ? 'md' : prev === 'md' ? 'lg' : 'sm'))
-        }
+        onOpenSelector={() => {
+          setIsMobileAppearanceOpen(false);
+          setIsMobileDrawerOpen(true);
+        }}
+        onToggleAppearance={() => setIsMobileAppearanceOpen((prev) => !prev)}
+        isAppearanceOpen={isMobileAppearanceOpen}
         isVisible={isChromeVisible ?? showChrome}
       />
+
+      {/* Mobile Compact Typography & Reading Controls Popover (< md) */}
+      {isMobileAppearanceOpen && (
+        <>
+          <div
+            className="md:hidden fixed inset-0 z-30 bg-black/15"
+            onClick={() => setIsMobileAppearanceOpen(false)}
+            aria-hidden="true"
+          />
+          <div
+            role="dialog"
+            aria-label="पठन व अक्षर सेटिंग्स"
+            style={{
+              transform: (isChromeVisible ?? showChrome) ? 'translate3d(0, 0, 0)' : 'translate3d(0, -56px, 0)',
+              transition: 'transform 340ms cubic-bezier(0.22, 1, 0.36, 1)',
+            }}
+            className="md:hidden fixed top-[110px] left-3 right-3 z-40 rounded-[24px] bg-[#FFFDF9] border border-[#E6DEC8] shadow-[0_14px_34px_-8px_rgba(28,20,13,0.18)] p-3.5 space-y-3 will-change-transform select-none"
+          >
+            {/* Row 1: Font Size Segmented Track with Sliding Active Capsule */}
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between px-1">
+                <span className="text-[11px] font-serif font-bold text-stone-600">अक्षर आकार</span>
+                <span className="text-[11px] font-serif text-amber-800/80">
+                  {fontSize === 'sm' ? 'सुगठित (छोटा)' : fontSize === 'md' ? 'संतुलित (मध्यम)' : 'स्पष्ट (बड़ा)'}
+                </span>
+              </div>
+              <div
+                ref={mobileFontIndicator.containerRef}
+                role="tablist"
+                aria-label="अक्षर आकार"
+                className="relative flex items-center bg-[#FAF6EE] border border-amber-900/[0.08] rounded-full p-1"
+              >
+                {mobileFontIndicator.pillStyle.ready && (
+                  <span
+                    aria-hidden="true"
+                    style={{
+                      transform: `translate3d(${mobileFontIndicator.pillStyle.left}px, 0, 0)`,
+                      width: `${mobileFontIndicator.pillStyle.width}px`,
+                    }}
+                    className="absolute left-0 top-1 bottom-1 rounded-full bg-[#FEF08A] transition-[transform,width] duration-[300ms] ease-[cubic-bezier(0.22,1,0.36,1)] pointer-events-none"
+                  />
+                )}
+                {(['sm', 'md', 'lg'] as const).map((sz) => {
+                  const active = (fontSize === 'xl' ? 'lg' : fontSize) === sz;
+                  return (
+                    <button
+                      key={sz}
+                      ref={mobileFontIndicator.setItemRef(sz)}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => setFontSize(sz)}
+                      className={`relative z-10 flex-1 h-8 rounded-full font-serif text-xs transition-colors cursor-pointer touch-manipulation ${
+                        active ? 'text-[#78350F] font-bold' : 'text-stone-600 font-medium'
+                      }`}
+                    >
+                      {sz === 'sm' ? 'अ छोटा' : sz === 'md' ? 'आ मध्यम' : 'अ बड़ा'}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Row 2: Paper Tone Segmented Track */}
+            <div className="space-y-1.5">
+              <span className="block px-1 text-[11px] font-serif font-bold text-stone-600">पृष्ठ आभा</span>
+              <div
+                ref={mobileToneIndicator.containerRef}
+                role="tablist"
+                aria-label="पृष्ठ आभा"
+                className="relative flex items-center bg-[#FAF6EE] border border-amber-900/[0.08] rounded-full p-1"
+              >
+                {mobileToneIndicator.pillStyle.ready && (
+                  <span
+                    aria-hidden="true"
+                    style={{
+                      transform: `translate3d(${mobileToneIndicator.pillStyle.left}px, 0, 0)`,
+                      width: `${mobileToneIndicator.pillStyle.width}px`,
+                    }}
+                    className="absolute left-0 top-1 bottom-1 rounded-full bg-[#FEF08A] transition-[transform,width] duration-[300ms] ease-[cubic-bezier(0.22,1,0.36,1)] pointer-events-none"
+                  />
+                )}
+                {(['porcelain', 'chandan'] as const).map((tone) => {
+                  const active = paperTone === tone;
+                  return (
+                    <button
+                      key={tone}
+                      ref={mobileToneIndicator.setItemRef(tone)}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => setPaperTone(tone)}
+                      className={`relative z-10 flex-1 h-8 rounded-full font-serif text-xs transition-colors cursor-pointer touch-manipulation ${
+                        active ? 'text-[#78350F] font-bold' : 'text-stone-600 font-medium'
+                      }`}
+                    >
+                      {tone === 'porcelain' ? 'श्वेत स्फटिक' : 'चन्दन पत्र'}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Row 3: Roman Transliteration & Single Shloka Focus Toggles */}
+            <div className="grid grid-cols-2 gap-2 pt-0.5">
+              <button
+                type="button"
+                onClick={() => setShowRoman((v) => !v)}
+                className={`h-9 px-3 rounded-full text-xs font-serif font-semibold flex items-center justify-center gap-1.5 border transition-colors cursor-pointer touch-manipulation ${
+                  showRoman
+                    ? 'bg-[#1C140D] text-[#FEF08A] border-[#1C140D]'
+                    : 'bg-[#FAF6EE] text-stone-700 border-amber-900/[0.08]'
+                }`}
+              >
+                <Languages className="w-3.5 h-3.5 shrink-0" />
+                <span>{showRoman ? 'रोमन चालू' : 'रोमन लिपि'}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setIsMobileAppearanceOpen(false);
+                  if (focusedShlokaSeo) {
+                    handleExitFocusedShloka();
+                  } else {
+                    const target = activePad || chapterPadas[0];
+                    if (target) handleOpenShlokaPage(target);
+                  }
+                }}
+                className={`h-9 px-3 rounded-full text-xs font-serif font-semibold flex items-center justify-center gap-1.5 border transition-colors cursor-pointer touch-manipulation ${
+                  focusedShlokaSeo
+                    ? 'bg-[#1C140D] text-[#FEF08A] border-[#1C140D]'
+                    : 'bg-[#FAF6EE] text-stone-700 border-amber-900/[0.08]'
+                }`}
+              >
+                <BookOpen className="w-3.5 h-3.5 shrink-0" />
+                <span>{focusedShlokaSeo ? 'अखंड पाठ' : 'एकल श्लोक'}</span>
+              </button>
+            </div>
+            {(activePad || chapterPadas[0]) && (
+              <button
+                type="button"
+                onClick={() => {
+                  setIsMobileAppearanceOpen(false);
+                  const target = focusedPad || activePad || chapterPadas[0];
+                  if (target) handleSharePad(target);
+                }}
+                className="w-full h-9 px-3 rounded-full bg-emerald-50 hover:bg-emerald-100 border border-emerald-200/80 text-emerald-900 text-xs font-serif font-bold flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation transition-colors"
+              >
+                <Share2 className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
+                <span>चित्र (JPG) या संपूर्ण अध्याय PDF बनाएँ</span>
+              </button>
+            )}
+          </div>
+        </>
+      )}
 
       {/* Mobile Scripture & Chapter Bottom Sheet Selector */}
       <MobileScriptureDrawer
@@ -1862,6 +2061,20 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
                 >
                   {focusedShlokaSeo ? 'अखंड पाठ' : 'एकल श्लोक'}
                 </button>
+                {(activePad || chapterPadas[0]) && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const target = focusedPad || activePad || chapterPadas[0];
+                      if (target) handleSharePad(target);
+                    }}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 text-[11px] font-serif font-bold text-emerald-800 border border-emerald-200/70 transition-colors cursor-pointer whitespace-nowrap"
+                    title="श्लोक चित्र (JPG) या संपूर्ण अध्याय PDF साझा करें"
+                  >
+                    <Share2 className="w-3 h-3 shrink-0" />
+                    <span>PDF / साझा</span>
+                  </button>
+                )}
               </div>
 
               <div className="flex items-center bg-white p-0.5 rounded-full text-[11px] font-sans shrink-0">
@@ -2018,6 +2231,7 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
                     onFocusVerse={handleFocusVerse}
                     onOpenShlokaPage={handleOpenShlokaPage}
                     onCopyPad={handleCopyPad}
+                    onSharePad={handleSharePad}
                     onToggleBookmark={handleToggleBookmark}
                     onTogglePurport={handleTogglePurport}
                   />
@@ -2333,6 +2547,17 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
         onChangeIndex={setDarshanLightboxIndex}
         onClose={() => setDarshanLightboxIndex(null)}
       />
+
+      {/* Sacred Branded JPG & Full-Chapter PDF Share Studio */}
+      {sharePayload && (
+        <Suspense fallback={null}>
+          <LazySacredShareStudioModal
+            isOpen={Boolean(sharePayload)}
+            onClose={() => setSharePayload(null)}
+            payload={sharePayload}
+          />
+        </Suspense>
+      )}
     </div>
   );
 };

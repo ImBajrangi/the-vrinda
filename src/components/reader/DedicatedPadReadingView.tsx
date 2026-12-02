@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState, lazy, Suspense } from 'react';
 import { SectionBotCompanion } from '../common/SectionBotCompanion';
 import {
   ArrowLeft,
@@ -33,6 +33,11 @@ import { getSaintPortrait } from '../../services/devotionalVisuals';
 import { formatDevanagariNumerals } from '../../services/cacheService';
 import { IOSSpinner } from '../common/IOSActivityIndicator';
 import { resetScrollToTop } from '../../utils/scrollTop';
+import type { SacredSharePayload } from '../../utils/sacredShareRenderer';
+
+const LazySacredShareStudioModal = lazy(() =>
+  import('../common/SacredShareStudioModal').then((m) => ({ default: m.SacredShareStudioModal }))
+);
 import { getAudioEngineSnapshot, subscribeAudioEngine } from '../../utils/sacredAudioEngine';
 import { seo, getCanonicalOrigin } from '../../services/seoService';
 import ragaIndexData from '../../data/ragaIndex.json';
@@ -232,12 +237,44 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
     } catch {}
   };
 
+  const [sharePayload, setSharePayload] = useState<SacredSharePayload | null>(null);
+
   const handleWhatsAppShare = () => {
-    const shareUrl = `${getCanonicalOrigin()}/pad/${encodeURIComponent(pad?.slug || padSlug)}`;
-    const text = `🌸 ${parsedTitle.title}\nरचयिता: ${pad?.author || 'रसिक संत'} • ${granthaLabel}\n\n${fullVerseText.split('\n').slice(0, 4).join('\n')}\n\n📖 पूरा पाठ व भावार्थ: ${shareUrl}`;
-    if (typeof window !== 'undefined') {
-      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
-    }
+    if (!pad) return;
+    const origin = getCanonicalOrigin();
+    let domainLabel = 'bhav.vrindopnishad.in';
+    try {
+      domainLabel = new URL(origin).hostname;
+    } catch {}
+    const primaryLines = pad.verses?.[0]?.linesDevanagari || fullVerseText.split('\n').slice(0, 6);
+    const meaning = aiReflection || '';
+    const stanzas = (pad.verses || []).map((v, idx) => ({
+      verseLabel: pad.verses && pad.verses.length > 1
+        ? `॥ छन्द ${formatDevanagariNumerals(v.stanzaNumber || idx + 1)} ॥`
+        : pad.verseNumber
+        ? `॥ पद ${formatDevanagariNumerals(pad.verseNumber)} ॥`
+        : undefined,
+      lines: v.linesDevanagari || [],
+      meaning: idx === 0 ? meaning || undefined : undefined,
+    }));
+
+    setSharePayload({
+      title: parsedTitle.title,
+      scriptureName: granthaLabel,
+      subtitle: pad.rag ? `राग ${pad.rag}` : undefined,
+      author: pad.author || 'रसिक संत',
+      verseLabel: pad.verseNumber ? `॥ पद ${formatDevanagariNumerals(pad.verseNumber)} ॥` : '॥ पावन पद ॥',
+      lines: primaryLines.length > 0 ? primaryLines : [parsedTitle.title],
+      meaning,
+      shareUrl: `${origin}/pad/${encodeURIComponent(pad.slug || padSlug)}`,
+      domainLabel,
+      granthaId: pad.collectionId,
+      category: 'रसिक वाणी',
+      raga: pad.rag,
+      verseSeed: pad.id || pad.verseNumber,
+      fullDocumentTitle: `${parsedTitle.title} • ${granthaLabel}`,
+      fullDocumentVerses: stanzas.length > 0 ? stanzas : undefined,
+    });
   };
 
   const isThisPlaying = isPlayingAudio && pad && activePlayingPadId === pad.id;
@@ -878,6 +915,17 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
           />
         )}
       </div>
+
+      {/* Sacred Branded JPG & Full-Pad PDF Share Studio */}
+      {sharePayload && (
+        <Suspense fallback={null}>
+          <LazySacredShareStudioModal
+            isOpen={Boolean(sharePayload)}
+            onClose={() => setSharePayload(null)}
+            payload={sharePayload}
+          />
+        </Suspense>
+      )}
     </div>
   );
 };

@@ -27,7 +27,7 @@ interface ScrollDirectionState {
  * Avoids layout thrashing — reads scrollY only, never triggers reflows.
  */
 export function useScrollDirection(options: UseScrollDirectionOptions = {}): ScrollDirectionState {
-  const { threshold = 22, enabled = true, autoRevealOnIdle = true } = options;
+  const { threshold = 28, enabled = true, autoRevealOnIdle = true } = options;
 
   const [state, setState] = useState<ScrollDirectionState>({
     direction: 'idle',
@@ -46,14 +46,18 @@ export function useScrollDirection(options: UseScrollDirectionOptions = {}): Scr
     // Ignore iOS Safari negative rubber-band overscroll so bounce never flips chrome state
     const currentY = rawY < 0 ? 0 : rawY;
     const delta = currentY - lastScrollY.current;
-    const isNearTop = currentY < 140;
+    const isNearTop = currentY < 110;
 
     const windowHeight = window.innerHeight;
     const documentHeight = typeof document !== 'undefined' ? document.documentElement.scrollHeight : 0;
-    const isNearBottom = documentHeight > 0 && windowHeight + currentY >= documentHeight - 160;
+    const isScrollableLong = documentHeight > windowHeight + 240;
+    const isNearBottom = isScrollableLong && windowHeight + currentY >= documentHeight - 120;
 
     let direction: ScrollDirection = lastDirection.current;
-    const effectiveThreshold = direction === 'down' ? threshold : Math.max(threshold, 26);
+    // Decisive downward threshold prevents micro-jitter hiding; responsive upward threshold feels natural
+    const hideThreshold = Math.max(threshold, 30);
+    const revealThreshold = Math.max(Math.round(threshold * 0.78), 20);
+    const effectiveThreshold = delta > 0 ? hideThreshold : revealThreshold;
 
     if (Math.abs(delta) >= effectiveThreshold) {
       direction = delta > 0 ? 'down' : 'up';

@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowLeft, ChevronDown, BookOpen } from 'lucide-react';
+import { ArrowLeft, ChevronDown, BookOpen, ALargeSmall } from 'lucide-react';
 
 interface MobileReaderHeaderProps {
   /** Title of current scripture / epic, e.g. "श्री हित चौरासी" */
@@ -48,20 +48,27 @@ export const MobileReaderHeader: React.FC<MobileReaderHeaderProps> = ({
 
   return (
     <div
-      style={sticky ? { top: isVisible ? '54px' : '0px' } : undefined}
+      style={
+        sticky
+          ? {
+              transform: isVisible ? 'translate3d(0, 0, 0)' : 'translate3d(0, -56px, 0)',
+              transition: 'transform 340ms cubic-bezier(0.22, 1, 0.36, 1)',
+            }
+          : undefined
+      }
       className={`md:hidden ${
         sticky
-          ? 'sticky z-30 bg-[#FDFBF7] pt-1.5 pb-2 -mx-3 px-3 mb-2 transition-[top] duration-[260ms] ease-[cubic-bezier(0.22,1,0.36,1)]'
+          ? 'sticky top-[56px] z-30 bg-gradient-to-b from-[#FDFBF7]/92 via-[#FDFBF7]/68 to-transparent pt-1.5 pb-2.5 -mx-3 px-3 mb-2 pointer-events-none will-change-transform'
           : 'relative z-20 mb-3'
       } w-auto select-none`}
     >
-      <div className="w-full rounded-full bg-white border border-amber-900/[0.08] shadow-[0_4px_14px_rgba(24,24,27,0.05)] p-1.5 flex items-center justify-between gap-1.5">
+      <div className="pointer-events-auto w-full h-11 rounded-full bg-[#FFFDF9] border border-amber-900/[0.08] shadow-[0_6px_20px_rgba(24,24,27,0.06),0_1px_4px_rgba(24,24,27,0.03)] p-1.5 flex items-center gap-1">
         {/* Left: Back button when inside focused shloka / sub-view */}
         {onBack && (
           <button
             type="button"
             onClick={onBack}
-            className="w-9 h-9 rounded-full bg-[#FAF8F4] flex items-center justify-center text-stone-700 hover:text-stone-900 active:scale-95 transition-colors cursor-pointer shrink-0 touch-manipulation"
+            className="w-8 h-8 rounded-full flex items-center justify-center text-stone-700 hover:bg-[#F4EDE0]/75 hover:text-stone-900 active:bg-[#EBE1CE] active:scale-95 transition-colors cursor-pointer shrink-0 touch-manipulation"
             title="पीछे जाएँ (Back)"
             aria-label="Back"
           >
@@ -69,15 +76,15 @@ export const MobileReaderHeader: React.FC<MobileReaderHeaderProps> = ({
           </button>
         )}
 
-        {/* Center: Unified Cylindrical Scripture & Chapter Switcher */}
+        {/* Center: Unified Borderless Scripture & Chapter Switcher */}
         <button
           type="button"
           onClick={onOpenSelector}
-          className="flex-1 min-w-0 h-9 px-3 rounded-full bg-[#FAF8F4] border border-amber-900/[0.08] active:bg-amber-100/60 flex items-center justify-start min-[360px]:justify-center gap-1.5 transition-colors cursor-pointer select-none overflow-hidden touch-manipulation"
+          className="flex-1 min-w-0 h-8 px-2.5 rounded-full hover:bg-[#F4EDE0]/65 active:bg-[#EBE1CE]/80 flex items-center justify-start min-[360px]:justify-center gap-1.5 transition-colors cursor-pointer select-none overflow-hidden touch-manipulation"
           title="ग्रंथ व पद/अध्याय सूची खोलें"
           aria-label="Table of Contents and Chapter Selection"
         >
-          <BookOpen className="w-3.5 h-3.5 text-amber-800 shrink-0" />
+          <BookOpen className="w-3.5 h-3.5 text-amber-800/90 shrink-0" />
           <span className="font-serif font-bold text-xs text-stone-900 truncate shrink min-w-0">
             {scriptureTitle}
           </span>
@@ -89,31 +96,35 @@ export const MobileReaderHeader: React.FC<MobileReaderHeaderProps> = ({
               </span>
             </span>
           )}
-          <ChevronDown className="w-3.5 h-3.5 text-amber-800 shrink-0 opacity-75 ml-auto min-[360px]:ml-0" />
+          <ChevronDown className="w-3.5 h-3.5 text-amber-800/75 shrink-0 ml-auto min-[360px]:ml-0" />
         </button>
 
-        {/* Optional Progress Chip (e.g. 1 / 89) */}
+        {/* Optional Compact Progress Badge (e.g. 1/89) */}
         {progressLabel && (
-          <span className="notranslate shrink-0 h-9 px-2.5 rounded-full bg-[#FEF08A] text-[#78350F] text-[11px] font-mono font-bold inline-flex items-center justify-center">
+          <span className="notranslate shrink-0 h-8 px-2.5 rounded-full bg-[#FEF08A] text-[#78350F] text-[11px] font-mono font-bold tabular-nums inline-flex items-center justify-center">
             {progressLabel}
           </span>
         )}
 
-        {/* Right: Typography & Theme Drawer Toggle (Aa) */}
+        {/* Right: Clean Hairline Divider + Crisp Typography Toggle Icon */}
         {onToggleAppearance && (
-          <button
-            type="button"
-            onClick={onToggleAppearance}
-            className={`w-9 h-9 rounded-full flex items-center justify-center text-xs font-serif font-bold transition-colors cursor-pointer select-none border shrink-0 active:scale-95 ${
-              isAppearanceOpen
-                ? 'bg-[#FEF08A] text-[#78350F] border-amber-300'
-                : 'bg-[#FAF8F4] text-stone-800 hover:text-stone-900 border-amber-900/[0.08]'
-            }`}
-            title="अक्षर व परिवेश (Typography & Themes)"
-            aria-label="Typography and Themes"
-          >
-            Aa
-          </button>
+          <>
+            <span className="w-px h-4 bg-amber-900/12 mx-0.5 shrink-0" aria-hidden="true" />
+            <button
+              type="button"
+              onClick={onToggleAppearance}
+              className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors cursor-pointer select-none shrink-0 active:scale-95 touch-manipulation ${
+                isAppearanceOpen
+                  ? 'bg-[#FEF08A] text-[#78350F]'
+                  : 'text-stone-700 hover:bg-[#F4EDE0]/75 hover:text-stone-900 active:bg-[#EBE1CE]'
+              }`}
+              title="अक्षर व परिवेश (Typography & Themes)"
+              aria-label="Typography and Themes"
+              aria-expanded={isAppearanceOpen}
+            >
+              <ALargeSmall className="w-4 h-4 stroke-[1.9]" />
+            </button>
+          </>
         )}
       </div>
     </div>
