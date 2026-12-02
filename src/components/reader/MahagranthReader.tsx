@@ -40,6 +40,7 @@ import { DarshanLightboxModal } from '../common/DarshanLightboxModal';
 
 interface MahagranthReaderProps {
   isActiveTab?: boolean;
+  isChromeVisible?: boolean;
   initialGranthaId?: string;
   initialChapterId?: string;
   initialVerseId?: string;
@@ -150,9 +151,8 @@ interface EpicShlokaCardProps {
   onTogglePurport: (padId: string) => void;
 }
 
-const STREAM_CARD_CONTAIN_STYLE: React.CSSProperties = {
-  contain: 'layout style',
-};
+// Empty static style avoids Android Blink paint-discard blanking on long chapters while preserving scroll stability
+const STREAM_CARD_CONTAIN_STYLE: React.CSSProperties = {};
 
 const EpicShlokaCard = memo<EpicShlokaCardProps>(({
   pad,
@@ -292,6 +292,7 @@ EpicShlokaCard.displayName = 'EpicShlokaCard';
 
 export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
   isActiveTab = true,
+  isChromeVisible,
   initialGranthaId = 'valmiki-ramayana',
   initialChapterId,
   initialVerseId,
@@ -979,7 +980,12 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
       try {
         const nextUrl = `/grantha/${encodeURIComponent(selectedGranthaId)}/${encodeURIComponent(selectedChapterId)}/${encodeURIComponent(targetSlug)}`;
         window.history.pushState({}, '', nextUrl);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: 'auto' });
+        document.documentElement.scrollTop = 0;
+        requestAnimationFrame(() => {
+          window.scrollTo({ top: 0, behavior: 'auto' });
+          document.documentElement.scrollTop = 0;
+        });
       } catch {}
     }
   }, [selectedGranthaId, selectedChapterId]);
@@ -990,6 +996,8 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
       try {
         const chapterUrl = `/grantha/${encodeURIComponent(selectedGranthaId)}/${encodeURIComponent(selectedChapterId)}`;
         window.history.pushState({}, '', chapterUrl);
+        window.scrollTo({ top: 0, behavior: 'auto' });
+        document.documentElement.scrollTop = 0;
       } catch {}
     }
   };
@@ -1181,7 +1189,7 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
         onToggleAppearance={() =>
           setFontSize((prev) => (prev === 'sm' ? 'md' : prev === 'md' ? 'lg' : 'sm'))
         }
-        isVisible={showChrome}
+        isVisible={isChromeVisible ?? showChrome}
       />
 
       {/* Mobile Scripture & Chapter Bottom Sheet Selector */}
@@ -1837,6 +1845,22 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
                   }`}
                 >
                   {paperTone === 'porcelain' ? 'चन्दन' : 'श्वेत'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (focusedShlokaSeo) {
+                      handleExitFocusedShloka();
+                    } else {
+                      const target = activePad || chapterPadas[0];
+                      if (target) handleOpenShlokaPage(target);
+                    }
+                  }}
+                  className={`px-2.5 py-1 rounded-full text-[11px] font-serif font-bold transition-colors cursor-pointer whitespace-nowrap ${
+                    focusedShlokaSeo ? 'bg-[#1C140D] text-[#FEF08A]' : 'bg-white text-[#78350F]'
+                  }`}
+                >
+                  {focusedShlokaSeo ? 'अखंड पाठ' : 'एकल श्लोक'}
                 </button>
               </div>
 

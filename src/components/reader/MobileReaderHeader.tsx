@@ -40,7 +40,7 @@ export const MobileReaderHeader: React.FC<MobileReaderHeaderProps> = ({
   onToggleAppearance,
   isAppearanceOpen = false,
   sticky = false,
-  isVisible: _isVisible = true,
+  isVisible = true,
 }) => {
   const showChapter = Boolean(
     chapterTitle && chapterTitle.trim() !== '' && chapterTitle.trim() !== scriptureTitle.trim()
@@ -48,9 +48,14 @@ export const MobileReaderHeader: React.FC<MobileReaderHeaderProps> = ({
 
   return (
     <div
-      className={`md:hidden ${sticky ? 'sticky top-2 z-30' : 'relative z-20'} w-full mb-3 select-none rounded-full bg-white border border-amber-900/[0.08] shadow-[0_4px_14px_rgba(24,24,27,0.05)]`}
+      style={sticky ? { top: isVisible ? '54px' : '0px' } : undefined}
+      className={`md:hidden ${
+        sticky
+          ? 'sticky z-30 bg-[#FDFBF7] pt-1.5 pb-2 -mx-3 px-3 mb-2 transition-[top] duration-[260ms] ease-[cubic-bezier(0.22,1,0.36,1)]'
+          : 'relative z-20 mb-3'
+      } w-auto select-none`}
     >
-      <div className="w-full p-1.5 flex items-center justify-between gap-1.5">
+      <div className="w-full rounded-full bg-white border border-amber-900/[0.08] shadow-[0_4px_14px_rgba(24,24,27,0.05)] p-1.5 flex items-center justify-between gap-1.5">
         {/* Left: Back button when inside focused shloka / sub-view */}
         {onBack && (
           <button

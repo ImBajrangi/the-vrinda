@@ -82,6 +82,19 @@ function renderShlokaLayout(
 
     // Extract inline trailing verse reference marker (e.g. "।।1.1.26।।") so it renders cleanly BELOW the verse
     const citMatch = line.match(TRAILING_CITATION_RE);
+    const pushBalanced = (textLine: string) => {
+      const t = textLine.trim();
+      if (!t) return;
+      // Break combined two-hemistich lines cleanly at single danda (।) so mobile screens don't wrap awkwardly mid-phrase
+      if (t.length > 36 && /।\s+\S/.test(t)) {
+        const subLines = t.split(/(?<=।)\s+/).map((s) => s.trim()).filter(Boolean);
+        if (subLines.length >= 2) {
+          for (const sl of subLines) bufLines.push(sl);
+          return;
+        }
+      }
+      bufLines.push(t);
+    };
     if (citMatch) {
       const stripped = line.slice(0, citMatch.index).trim();
       const normalizedLine = stripped
@@ -89,10 +102,10 @@ function renderShlokaLayout(
           ? stripped
           : `${stripped} ।`
         : '';
-      if (normalizedLine) bufLines.push(normalizedLine);
+      if (normalizedLine) pushBalanced(normalizedLine);
       bufCitations.push(citMatch[1].trim());
     } else {
-      bufLines.push(line);
+      pushBalanced(line);
     }
   }
   flushBuf();

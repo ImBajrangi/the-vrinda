@@ -2431,6 +2431,7 @@ export function App({
               <Suspense fallback={<ReaderLoadingSkeleton />}>
                 <MahagranthReaderComp
                   isActiveTab={activeTab === 'granthas'}
+                  isChromeVisible={showChrome}
                   initialGranthaId={selectedEpicGranthaId}
                   initialChapterId={selectedEpicChapterId}
                   initialVerseId={selectedEpicVerseId}
