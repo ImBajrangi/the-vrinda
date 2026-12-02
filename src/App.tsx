@@ -1287,12 +1287,19 @@ export function App({
   const handleSelectRelation = (relationId: string) => {
     navigationProgress.start();
     if (relationId === 'ashtayama' || relationId === 'ragas') {
-      const el = document.getElementById('ashtayama-section');
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth' });
-      }
+      setActiveTab('smaran');
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          const el = document.getElementById('ashtayama-section');
+          if (el) {
+            const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - 96);
+            window.scrollTo({ top, behavior: 'smooth' });
+          }
+        }, 60);
+      });
     } else {
       setActiveTab('feed');
+      resetScrollToTop();
     }
     requestAnimationFrame(() => {
       navigationProgress.done();
@@ -2479,7 +2486,7 @@ export function App({
             <div className="w-full pt-1 pb-48 md:pb-28">
               <div className="w-full md:flex md:items-start gap-6">
                 {/* Main Feed Column (Fluid flex-1 adapts dynamically as right Panchang sidebar expands/shrinks) */}
-                <div className={`min-w-0 w-full md:flex-1 space-y-4 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${isFeedSidebarCollapsed ? 'max-w-3xl mx-auto' : ''}`}>
+                <div className={`min-w-0 w-full md:flex-1 space-y-4 ${isFeedSidebarCollapsed ? 'max-w-3xl mx-auto' : ''}`}>
                   {/* Nitya Darshan Photo Strip: 1-row story strip on mobile (< sm), 6x2 gallery grid on sm+ */}
                   <div className="bg-white rounded-[20px] sm:rounded-[24px] p-2.5 sm:p-3 shadow-[0_2px_12px_rgba(24,24,27,0.025)] mb-2 sm:mb-3 space-y-2">
                     <div className="flex items-center justify-between gap-2 px-1">
@@ -2823,7 +2830,7 @@ export function App({
 
         {/* Mobile Floating Bottom Ambient Scrim: Whisper-light parchment fade (Zero GPU blur overhead) */}
         <div
-          className={`md:hidden fixed bottom-0 left-0 right-0 ${showPlayer ? 'h-24' : 'h-14'} bg-gradient-to-t ${getScrimGradient()} pointer-events-none z-30 transition-all duration-300 ${
+          className={`md:hidden fixed bottom-0 left-0 right-0 ${showPlayer ? 'h-24' : 'h-14'} bg-gradient-to-t ${getScrimGradient()} pointer-events-none z-30 transition-opacity duration-300 ${
             showChrome || showPlayer ? 'opacity-100' : 'opacity-0'
           }`}
           aria-hidden="true"

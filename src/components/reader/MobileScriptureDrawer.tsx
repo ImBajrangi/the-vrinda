@@ -155,6 +155,7 @@ export const MobileScriptureDrawer: React.FC<MobileScriptureDrawerProps> = ({
   const handleDismiss = useCallback(() => {
     if (isDismissing.current) return;
     isDismissing.current = true;
+    document.body.style.overflow = '';
 
     // Blur search input immediately so virtual keyboard dismisses synchronously
     if (searchInputRef.current) {
@@ -215,15 +216,17 @@ export const MobileScriptureDrawer: React.FC<MobileScriptureDrawerProps> = ({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, handleDismiss]);
 
-  // Auto-scroll to selected item when drawer is opened
+  // Auto-scroll ONLY inside drawer container without disturbing outer viewport scroll
   useEffect(() => {
     if (isOpen && selectedId && scrollContainerRef.current) {
       const timer = setTimeout(() => {
-        const selectedEl = scrollContainerRef.current?.querySelector(`[data-selected="true"]`);
-        if (selectedEl) {
-          selectedEl.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        const container = scrollContainerRef.current;
+        const selectedEl = container?.querySelector<HTMLElement>(`[data-selected="true"]`);
+        if (container && selectedEl) {
+          const top = Math.max(0, selectedEl.offsetTop - container.clientHeight / 2 + selectedEl.offsetHeight / 2);
+          container.scrollTo({ top, behavior: 'auto' });
         }
-      }, 140);
+      }, 120);
       return () => clearTimeout(timer);
     }
   }, [isOpen, selectedId, activeCategory]);
@@ -406,8 +409,11 @@ export const MobileScriptureDrawer: React.FC<MobileScriptureDrawerProps> = ({
   const handleSelect = useCallback(
     (id: string) => {
       triggerHaptic(10);
-      onSelect(id);
+      document.body.style.overflow = '';
       handleDismiss();
+      requestAnimationFrame(() => {
+        onSelect(id);
+      });
     },
     [onSelect, handleDismiss]
   );

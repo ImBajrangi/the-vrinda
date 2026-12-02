@@ -208,11 +208,6 @@ export const FloatingNavbar: React.FC<FloatingNavbarProps> = ({
                 aria-label={tab.label}
                 aria-current={isActive ? 'page' : undefined}
                 title={tab.title}
-                onPointerDown={() => {
-                  if (resolvedBottomTab !== tab.id || activeSpecialView) {
-                    onSelectTab(tab.id);
-                  }
-                }}
                 onClick={(e) => {
                   e.stopPropagation();
                   if (resolvedBottomTab !== tab.id || activeSpecialView) {

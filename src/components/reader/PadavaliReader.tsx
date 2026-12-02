@@ -298,15 +298,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
     if (typeof window !== 'undefined') {
       localStorage.setItem('vrind_reading_mode', mode);
     }
-    setTimeout(() => {
-      if (mode === 'continuous') {
-        const el = document.getElementById(`verse-stream-${selectedPad.id}`);
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      } else {
-        const canvasEl = document.getElementById('reading-canvas-top');
-        if (canvasEl) canvasEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    }, 120);
+    pendingScrollPadIdRef.current = selectedPad.id;
   };
 
   const [expandedPurportPadIds, setExpandedPurportPadIds] = useState<Set<string>>(new Set());
@@ -879,10 +871,10 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
           const el = wordStudyAnchorRef.current;
           if (!el) return;
           const rect = el.getBoundingClientRect();
-          const minTopOffset = window.innerWidth < 768 ? 72 : 176;
+          const minTopOffset = window.innerWidth < 768 ? 88 : 148;
           // Ensure panel header clears sticky reader bars on both mobile and desktop
           if (rect.top < minTopOffset || rect.top > window.innerHeight - 120) {
-            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            window.scrollTo({ top: Math.max(0, rect.top + window.scrollY - minTopOffset), behavior: 'smooth' });
           }
         });
       }
@@ -1309,28 +1301,34 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
     });
   };
 
-  const scrollToPadView = useCallback((padId: string, attempt = 0) => {
+  const pendingScrollPadIdRef = useRef<string | null>(null);
+
+  const performPadCanvasScroll = useCallback((padId: string): boolean => {
+    if (typeof window === 'undefined') return false;
+    if (readingMode === 'continuous') {
+      const el = document.getElementById(`verse-stream-${padId}`);
+      if (!el) return false;
+      const clearance = window.innerWidth >= 768 ? 132 : 118;
+      const rect = el.getBoundingClientRect();
+      window.scrollTo({ top: Math.max(0, rect.top + window.scrollY - clearance), behavior: 'smooth' });
+      return true;
+    } else {
+      const canvasEl = document.getElementById('reading-canvas-top');
+      if (!canvasEl) return false;
+      const rect = canvasEl.getBoundingClientRect();
+      window.scrollTo({ top: Math.max(0, rect.top + window.scrollY - 96), behavior: 'smooth' });
+      return true;
+    }
+  }, [readingMode]);
+
+  const scrollToPadView = useCallback((padId: string) => {
     isProgrammaticScrollRef.current = true;
     if (scrollTimeoutRef.current) clearTimeout(scrollTimeoutRef.current);
     scrollTimeoutRef.current = setTimeout(() => {
       isProgrammaticScrollRef.current = false;
     }, 900);
 
-    if (readingMode === 'continuous') {
-      const el = document.getElementById(`verse-stream-${padId}`);
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      } else if (attempt < 8) {
-        setTimeout(() => scrollToPadView(padId, attempt + 1), 60);
-      }
-    } else {
-      const canvasEl = document.getElementById('reading-canvas-top');
-      if (canvasEl) {
-        canvasEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    }
-
-    // Scroll desktop scrubber & mobile track purely horizontally (never hijacking window scroll)
+    // Sync desktop & mobile horizontal scrubber tracks purely horizontally
     const scrubEl = scrubberBtnRefs.current[padId];
     if (scrubEl && scrubEl.offsetParent !== null) {
       const parentTrack = scrubEl.parentElement;
@@ -1341,12 +1339,27 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
     }
     centerMobileScrubberBtn(padId);
 
-    // Scroll sidebar item into view cleanly on desktop only
+    // Sync left sidebar cleanly via bounded container scrollTop (never sideEl.scrollIntoView which cancels window scroll!)
     const sideEl = sidebarItemRefs.current[padId];
     if (sideEl && sideEl.offsetParent !== null) {
-      sideEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      const sideContainer = sideEl.closest('.overflow-y-auto') as HTMLElement | null;
+      if (sideContainer) {
+        const elTop = sideEl.offsetTop;
+        const elBottom = elTop + sideEl.offsetHeight;
+        if (elTop < sideContainer.scrollTop + 8) {
+          sideContainer.scrollTop = Math.max(0, elTop - 12);
+        } else if (elBottom > sideContainer.scrollTop + sideContainer.clientHeight - 8) {
+          sideContainer.scrollTop = elBottom - sideContainer.clientHeight + 12;
+        }
+      }
     }
-  }, [readingMode, centerMobileScrubberBtn]);
+
+    if (!performPadCanvasScroll(padId)) {
+      pendingScrollPadIdRef.current = padId;
+    } else {
+      pendingScrollPadIdRef.current = null;
+    }
+  }, [centerMobileScrubberBtn, performPadCanvasScroll]);
 
   const handleSelectPad = async (pad: SacredPad, options: { scroll?: boolean } = { scroll: true }) => {
     // 1. Immediately sync active verse highlight for scrubber and sidebar
@@ -1595,7 +1608,11 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
     requestAnimationFrame(() => {
       navigationProgress.done();
       const el = document.getElementById('reading-canvas-top');
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (el) {
+        const clearance = window.innerWidth >= 768 ? 104 : 80;
+        const targetY = Math.max(0, el.getBoundingClientRect().top + window.scrollY - clearance);
+        window.scrollTo({ top: targetY, behavior: 'smooth' });
+      }
     });
   };
 
@@ -1852,6 +1869,18 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
     };
   }, [readingMode, filteredPads, streamLimit, centerMobileScrubberBtn]);
 
+  // Execute deferred scroll cleanly right after React commits expanded streamLimit or mode
+  useEffect(() => {
+    const targetId = pendingScrollPadIdRef.current;
+    if (!targetId) return;
+    const raf = requestAnimationFrame(() => {
+      if (performPadCanvasScroll(targetId)) {
+        pendingScrollPadIdRef.current = null;
+      }
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [streamLimit, filteredPads, readingMode, performPadCanvasScroll]);
+
   // Current Pada Index in Filtered List for Prev/Next
   const currentIdx = filteredPads.findIndex((p) => p.id === selectedPad.id);
   const hasPrev = currentIdx > 0;
@@ -2046,12 +2075,6 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
             const p = allPadas.find((item) => item.id === id);
             if (p) {
               handleSelectPad(p);
-              if (readingMode === 'continuous') {
-                setTimeout(() => {
-                  const el = document.getElementById(`verse-stream-${p.id}`);
-                  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }, 100);
-              }
             }
           }
         }}
@@ -2073,7 +2096,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
 
         {/* Search Input, Reading Controls & IAST Toggle */}
         <div className="flex flex-col sm:flex-row sm:items-center gap-2 w-full md:w-auto">
-          <div className="relative flex items-center w-full sm:w-60 px-3 py-1.5 rounded-full bg-[#FAF8F5] border border-amber-900/10 focus-within:border-amber-400/80 focus-within:bg-white focus-within:shadow-[0_2px_8px_rgba(217,119,6,0.08)] transition-all duration-200">
+          <div className="relative flex items-center w-full sm:w-60 px-3 py-1.5 rounded-full bg-[#FAF8F5] border border-amber-900/10 focus-within:border-amber-400/80 focus-within:bg-white transition-colors duration-200">
             <Search className="w-3.5 h-3.5 text-amber-800/50 shrink-0 pointer-events-none transition-colors" />
             <input
               type="text"
@@ -2225,7 +2248,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                       key={t.id}
                       type="button"
                       onClick={() => handleSetReaderTheme(t.id)}
-                      className={`group relative flex items-center justify-between p-3 rounded-2xl text-left transition-all duration-200 cursor-pointer border ${t.cardBg} ${isThemeActive
+                      className={`group relative flex items-center justify-between p-3 rounded-2xl text-left transition-colors duration-200 cursor-pointer border ${t.cardBg} ${isThemeActive
                           ? `${t.activeRing} font-bold`
                           : `${t.borderColor} opacity-85 hover:opacity-100`
                         }`}
@@ -2822,7 +2845,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                   </div>
 
                     {/* Instant In-Sidebar Quick Filter */}
-                    <div className="relative flex items-center w-full px-3 py-1.5 rounded-full bg-[#FAF8F5] border border-amber-900/10 focus-within:border-amber-400/80 focus-within:bg-white focus-within:shadow-[0_2px_8px_rgba(217,119,6,0.08)] transition-all duration-200">
+                    <div className="relative flex items-center w-full px-3 py-1.5 rounded-full bg-[#FAF8F5] border border-amber-900/10 focus-within:border-amber-400/80 focus-within:bg-white transition-colors duration-200">
                       <Search className="w-3.5 h-3.5 text-amber-800/50 shrink-0 pointer-events-none transition-colors" />
                       <input
                         ref={sidebarSearchInputRef}
@@ -2950,9 +2973,9 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                               onPlayPad(pad);
                             }}
                             aria-label={`Play ${pad.titleDevanagari}`}
-                            className={`w-7 h-7 rounded-full shrink-0 flex items-center justify-center transition-all cursor-pointer ${isCurrentlyPlaying || isSelected
+                            className={`w-7 h-7 rounded-full shrink-0 flex items-center justify-center transition-colors cursor-pointer ${isCurrentlyPlaying || isSelected
                                 ? 'bg-[#FACC15] hover:bg-[#FDE047] text-[#18181B] font-bold'
-                                : 'bg-[#F1F5F9] text-[#64748B] hover:text-[#0F172A] hover:bg-[#E2E8F0]'
+                                : 'bg-[#FAF6EE] text-[#6E675F] hover:text-[#1C140D] hover:bg-[#EFE7D8]'
                               }`}
                           >
                             {isCurrentlyPlaying ? (
@@ -2986,7 +3009,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
         {/* ========================================================================= */}
         <article
           id="reading-canvas-top"
-          className={`scroll-mt-24 sm:scroll-mt-28 min-w-0 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          className={`scroll-mt-24 sm:scroll-mt-28 min-w-0 ${
             isFocusReadingMode
               ? `w-full dhyana-reader-canvas p-4 sm:p-10 min-h-[calc(100vh-8rem)] ${currentTheme.canvasBg} ${currentTheme.canvasText}`
               : `w-full md:flex-1 ${isLeftCollapsed && isRightCollapsed ? 'max-w-4xl mx-auto' : ''} rounded-2xl sm:rounded-3xl p-3 sm:p-8 xl:p-9 2xl:p-10 min-h-[calc(100vh-8rem)] ${currentTheme.canvasBg} ${currentTheme.canvasText}`
@@ -3267,15 +3290,29 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
               {/* Header Title for Chapter Stream (Desktop Only - MobileReaderHeader provides top chrome on mobile) */}
               <div className={`hidden sm:flex pb-3 sm:pb-5 border-b ${currentTheme.borderColor} items-center justify-between gap-3 flex-wrap`}>
                 <div>
-                  <div className={`flex flex-wrap items-center gap-x-2 gap-y-0.5 ${currentTheme.metaColor} font-mono text-[10px] sm:text-[11px] font-bold tracking-wider uppercase`}>
-                    <span>{granthaDisplayName}</span>
+                  <nav aria-label="पद्यावली पथ" className={`flex flex-wrap items-center gap-1.5 text-[11px] font-serif ${currentTheme.metaColor}`}>
+                    <button
+                      type="button"
+                      onClick={() => handleSelectGrantha('all')}
+                      className="hover:underline cursor-pointer opacity-80 hover:opacity-100"
+                    >
+                      पद्यावली संग्रह
+                    </button>
+                    <span aria-hidden="true" className="opacity-45">›</span>
+                    <button
+                      type="button"
+                      onClick={() => handleSelectChapter('all')}
+                      className="font-bold hover:underline cursor-pointer"
+                    >
+                      {granthaDisplayName}
+                    </button>
                     {currentChapter && (
-                      <span className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
-                        <span className="text-[#FACC15]" aria-hidden="true">•</span>
-                        <span>{currentChapter.name}</span>
-                      </span>
+                      <>
+                        <span aria-hidden="true" className="opacity-45">›</span>
+                        <span className="font-semibold text-neutral-700">{currentChapter.name}</span>
+                      </>
                     )}
-                  </div>
+                  </nav>
                   {entityLanding === 'saint' || (entityLanding === 'grantha' && selectedGrantha !== 'all' && !selectedAuthor) ? (
                     <h2 className={`${fontFamily === 'native' ? 'font-native' : 'font-rozha'} font-bold text-2xl sm:text-3xl lg:text-[34px] text-neutral-900 mt-1 tracking-wide leading-snug`}>
                       {currentChapter ? currentChapter.name : cleanTitle}
@@ -3286,7 +3323,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                     </h1>
                   )}
                   <p className="text-[11px] sm:text-xs text-neutral-500 font-serif mt-0.5 sm:mt-1">
-                    अखंड स्वाध्याय धारा • {filteredPads.length} पावन पद उपलब्ध
+                    {authorName} • {formatDevanagariNumerals(filteredPads.length)} पद
                   </p>
                 </div>
 
@@ -3465,7 +3502,20 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                       <div
                         key={pad.id}
                         id={`verse-stream-${pad.id}`}
-                        className={`pad-stream-card scroll-mt-24 sm:scroll-mt-28 p-3.5 sm:p-7 rounded-[18px] sm:rounded-2xl border-0 sm:border transition-colors duration-200 ${
+                        onClick={(e) => {
+                          if ((e.target as HTMLElement).closest('button, a')) return;
+                          if (selectedPad.id !== pad.id || activeScrollerVerseId !== pad.id) {
+                            handleSelectPad(pad, { scroll: false });
+                          }
+                          const cardEl = e.currentTarget;
+                          const rect = cardEl.getBoundingClientRect();
+                          const topSafe = window.innerWidth >= 768 ? 128 : 112;
+                          const bottomSafe = window.innerHeight - 68;
+                          if (rect.top < topSafe || (rect.bottom > bottomSafe && rect.height < window.innerHeight * 0.78)) {
+                            window.scrollTo({ top: Math.max(0, rect.top + window.scrollY - topSafe), behavior: 'smooth' });
+                          }
+                        }}
+                        className={`pad-stream-card scroll-mt-24 sm:scroll-mt-28 p-3.5 sm:p-7 rounded-[18px] sm:rounded-2xl border-0 sm:border transition-colors duration-200 cursor-pointer ${
                           selectedPad.id === pad.id
                             ? 'bg-[#FFFDF9] sm:border-amber-300/70 shadow-[0_2px_12px_rgba(251,191,36,0.07)]'
                             : `${currentTheme.cardHoverBg} sm:${currentTheme.borderColor}`
@@ -3979,7 +4029,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                         handlePrevPad();
                       }
                     }}
-                    className="flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer bg-[#F1F5F9] text-[#1E293B] hover:bg-[#E2E8F0] no-underline"
+                    className="flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold transition-colors cursor-pointer bg-[#FAF6EE] text-[#443528] hover:bg-[#EFE7D8] no-underline"
                   >
                     <ChevronLeft className="w-4 h-4" />
                     <span>पिछला पद</span>
@@ -4004,7 +4054,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                         handleNextPad();
                       }
                     }}
-                    className="flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer bg-[#FEF08A] hover:bg-[#FDE047] text-[#78350F] font-bold no-underline"
+                    className="flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold transition-colors cursor-pointer bg-[#FEF08A] hover:bg-[#FDE047] text-[#78350F] font-bold no-underline"
                   >
                     <span>अगला पद</span>
                     <ChevronRight className="w-4 h-4 text-[#CA8A04]" />

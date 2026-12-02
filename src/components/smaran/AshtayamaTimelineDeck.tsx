@@ -87,7 +87,7 @@ export const AshtayamaTimelineDeck: React.FC<AshtayamaTimelineDeckProps> = ({ on
         {pillStyle.ready && (
           <span
             aria-hidden="true"
-            className="absolute top-1 bottom-1 rounded-full bg-[#FEF08A] pointer-events-none transition-all duration-[380ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+            className="absolute top-1 bottom-1 rounded-full bg-[#FEF08A] pointer-events-none transition-[transform,width] duration-[320ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
             style={{
               transform: `translateX(${pillStyle.left}px)`,
               width: `${pillStyle.width}px`,

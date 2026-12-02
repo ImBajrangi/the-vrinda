@@ -3,6 +3,7 @@ import {
   BookOpen,
   ChevronRight,
   ChevronLeft,
+  ChevronDown,
   Sparkles,
   Bookmark,
   Copy,
@@ -150,9 +151,8 @@ interface EpicShlokaCardProps {
   onTogglePurport: (padId: string) => void;
 }
 
-const STREAM_CARD_CV_STYLE: React.CSSProperties = {
-  contentVisibility: 'auto',
-  containIntrinsicSize: 'auto 220px',
+const STREAM_CARD_CONTAIN_STYLE: React.CSSProperties = {
+  contain: 'layout style',
 };
 
 const EpicShlokaCard = memo<EpicShlokaCardProps>(({
@@ -177,7 +177,7 @@ const EpicShlokaCard = memo<EpicShlokaCardProps>(({
     <div
       id={`shloka-${pad.id}`}
       onClick={() => onFocusVerse(pad.id)}
-      style={isPurportOpen ? undefined : STREAM_CARD_CV_STYLE}
+      style={STREAM_CARD_CONTAIN_STYLE}
       className={`pad-stream-card scroll-mt-28 p-3.5 sm:p-6 rounded-[18px] sm:rounded-[20px] border-0 sm:border transition-colors duration-200 space-y-4 cursor-pointer select-text ${
         isActive
           ? 'bg-[#FFFDF9] sm:border-amber-300/70 shadow-[0_2px_12px_rgba(251,191,36,0.07)]'
@@ -339,6 +339,7 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
   const loadedChapterKeyRef = useRef<string>('');
   const streamSentinelRef = useRef<HTMLDivElement | null>(null);
   const shlokaGridContainerRef = useRef<HTMLDivElement | null>(null);
+  const pendingEpicScrollIdRef = useRef<string | null>(null);
   const isProgrammaticEpicScrollRef = useRef<boolean>(false);
   const epicScrollTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState<boolean>(false);
@@ -1114,8 +1115,48 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
     }
   };
 
+  const scrollShlokaIntoComfortView = useCallback((padId: string) => {
+    if (typeof window === 'undefined') return false;
+    const el = document.getElementById(`shloka-${padId}`);
+    if (!el) return false;
+    const rect = el.getBoundingClientRect();
+    const clearance = window.innerWidth >= 768 ? 108 : 84;
+    const targetY = Math.max(0, rect.top + window.scrollY - clearance);
+    window.scrollTo({ top: targetY, behavior: 'smooth' });
+    return true;
+  }, []);
+
+  // Deterministic pending scroll after progressive slice or chapter renders
+  useEffect(() => {
+    const targetId = pendingEpicScrollIdRef.current;
+    if (!targetId || loadingChapter) return;
+    const timer = requestAnimationFrame(() => {
+      if (scrollShlokaIntoComfortView(targetId)) {
+        pendingEpicScrollIdRef.current = null;
+      }
+    });
+    return () => cancelAnimationFrame(timer);
+  }, [verseRenderLimit, chapterPadas, loadingChapter, scrollShlokaIntoComfortView]);
+
   const handleFocusVerse = useCallback((padId: string) => {
     setActiveVerseId((prev) => (prev === padId ? prev : padId));
+    if (typeof window === 'undefined') return;
+    const el = document.getElementById(`shloka-${padId}`);
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const topSafe = window.innerWidth >= 768 ? 100 : 72;
+    const bottomSafe = window.innerHeight - 68;
+    const partiallyObscuredTop = rect.top < topSafe;
+    const partiallyClippedBottom = rect.bottom > bottomSafe && rect.height < window.innerHeight * 0.78;
+    if (partiallyObscuredTop || partiallyClippedBottom) {
+      isProgrammaticEpicScrollRef.current = true;
+      if (epicScrollTimeoutRef.current) clearTimeout(epicScrollTimeoutRef.current);
+      epicScrollTimeoutRef.current = setTimeout(() => {
+        isProgrammaticEpicScrollRef.current = false;
+      }, 650);
+      const targetY = Math.max(0, rect.top + window.scrollY - topSafe - 8);
+      window.scrollTo({ top: targetY, behavior: 'smooth' });
+    }
   }, []);
 
   const handleCopyPad = useCallback((pad: SacredPad) => {
@@ -1183,20 +1224,15 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
         {/* Top Title & Quick Routing Row */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 sm:gap-3 pb-2.5 sm:pb-3 border-b border-neutral-100">
           <div>
-            <div className="flex items-center gap-2 flex-wrap">
-              <span className="px-2.5 py-0.5 rounded-[6px] text-[10.5px] font-serif font-bold tracking-wider uppercase bg-[#FEF08A] text-[#78350F]">
-                सनातन महाग्रंथ पारायण
-              </span>
-              <span className="text-xs font-serif text-neutral-400 hidden sm:inline">
-                अखण्ड मूल शास्त्र एवं ऑन-डिमांड त्वरित पाठ
-              </span>
-            </div>
-            <h2 className="font-rozha font-bold text-xl sm:text-2xl text-neutral-900 mt-1 flex items-center gap-2">
+            <h2 className="font-rozha font-bold text-xl sm:text-2xl text-neutral-900 flex items-center gap-2">
               <BookOpen className="w-4 h-4 sm:w-5 sm:h-5 text-amber-600 shrink-0" />
               <span>{currentEpicConfig.name}</span>
+              <span className="text-xs font-serif font-medium text-amber-800 bg-[#FAF8F4] px-2.5 py-0.5 rounded-full">
+                {currentEpicConfig.tag}
+              </span>
             </h2>
-            <p className="hidden sm:block text-xs sm:text-sm text-neutral-500 mt-0.5 max-w-2xl">
-              {currentEpicConfig.description} • प्रणेता: <strong className="text-neutral-800">{currentEpicConfig.author}</strong>
+            <p className="hidden sm:block text-xs text-neutral-500 mt-1 max-w-2xl">
+              {currentEpicConfig.description} • <span className="text-neutral-700 font-medium">{currentEpicConfig.author}</span>
             </p>
           </div>
         </div>
@@ -1524,77 +1560,80 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
             paperTone === 'chandan' ? 'bg-transparent sm:bg-[#FAF6EE]' : 'bg-transparent sm:bg-white'
           } rounded-none sm:rounded-[28px] p-0 sm:p-8 xl:p-9 2xl:p-10 min-h-[calc(100vh-8rem)] shadow-none sm:shadow-[0_2px_16px_rgba(24,24,27,0.025)] transition-colors duration-200`}
         >
-          {/* Padavali-Clean Editorial Header (Zero sticky billboard overlap) */}
+          {/* Clean Wayfinder Breadcrumb Trail */}
           <header className="hidden sm:block space-y-4 mb-6 pb-5 border-b border-amber-900/10">
-            {/* Clickable Breadcrumb Navigation */}
-            <nav aria-label="Breadcrumb" className="text-xs font-serif text-neutral-500">
-              <ol className="flex flex-wrap items-center gap-1.5 list-none p-0 m-0">
-                <li>
-                  <a
-                    href={`/grantha/${encodeURIComponent(selectedGranthaId)}`}
-                    onClick={(e) => {
-                      if (!e.metaKey && !e.ctrlKey) {
-                        e.preventDefault();
-                        handleExitFocusedShloka();
-                      }
-                    }}
-                    className="hover:text-amber-800 text-amber-800 font-semibold no-underline"
-                  >
-                    {currentEpicConfig.name}
-                  </a>
-                </li>
-                {currentChapter && (
-                  <>
-                    <li aria-hidden="true">/</li>
-                    <li>
-                      <a
-                        href={`/grantha/${encodeURIComponent(selectedGranthaId)}/${encodeURIComponent(selectedChapterId)}`}
-                        onClick={(e) => {
-                          if (!e.metaKey && !e.ctrlKey) {
-                            e.preventDefault();
-                            handleExitFocusedShloka();
-                          }
-                        }}
-                        className={`no-underline hover:text-amber-800 ${
-                          focusedShlokaSeo ? 'font-semibold text-neutral-700' : 'font-bold text-[#18181B]'
-                        }`}
-                      >
-                        {currentChapter.name}
-                      </a>
-                    </li>
-                  </>
-                )}
-                {focusedShlokaSeo && (
-                  <>
-                    <li aria-hidden="true">/</li>
-                    <li className="text-[#18181B] font-bold truncate max-w-[260px]">
-                      {currentEpicConfig.verseTerm} {formatDevanagariNumerals(activePad?.verseNumber || (activeVerseIndex >= 0 ? activeVerseIndex + 1 : 1))}
-                    </li>
-                  </>
-                )}
-              </ol>
-            </nav>
-
-            {/* Warm Metadata Pill Badges */}
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FEF08A] text-[#78350F] text-xs font-serif font-bold">
-                <BookOpen className="w-3.5 h-3.5" />
-                <span>{currentEpicConfig.name}</span>
-              </span>
-
-              {!loadingGranthaId && currentChapter && (
-                <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#FAF8F4] text-amber-900 text-xs font-serif font-semibold">
-                  {currentChapter.name}
-                </span>
-              )}
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <nav aria-label="Breadcrumb" className="text-xs font-serif text-neutral-500">
+                <ol className="flex flex-wrap items-center gap-1.5 list-none p-0 m-0">
+                  <li>
+                    <a
+                      href="/"
+                      onClick={(e) => {
+                        if (!e.metaKey && !e.ctrlKey) {
+                          e.preventDefault();
+                          handleExitFocusedShloka();
+                          window.scrollTo({ top: 0, behavior: 'smooth' });
+                        }
+                      }}
+                      className="hover:text-amber-800 text-neutral-500 no-underline transition-colors"
+                    >
+                      महाग्रंथ
+                    </a>
+                  </li>
+                  <li aria-hidden="true" className="text-neutral-300">›</li>
+                  <li>
+                    <a
+                      href={`/grantha/${encodeURIComponent(selectedGranthaId)}`}
+                      onClick={(e) => {
+                        if (!e.metaKey && !e.ctrlKey) {
+                          e.preventDefault();
+                          handleExitFocusedShloka();
+                        }
+                      }}
+                      className="hover:text-amber-800 text-amber-800 font-semibold no-underline"
+                    >
+                      {currentEpicConfig.name}
+                    </a>
+                  </li>
+                  {currentChapter && (
+                    <>
+                      <li aria-hidden="true" className="text-neutral-300">›</li>
+                      <li>
+                        <a
+                          href={`/grantha/${encodeURIComponent(selectedGranthaId)}/${encodeURIComponent(selectedChapterId)}`}
+                          onClick={(e) => {
+                            if (!e.metaKey && !e.ctrlKey) {
+                              e.preventDefault();
+                              handleExitFocusedShloka();
+                            }
+                          }}
+                          className={`no-underline hover:text-amber-800 ${
+                            focusedShlokaSeo ? 'font-semibold text-neutral-700' : 'font-bold text-[#18181B]'
+                          }`}
+                        >
+                          {currentChapter.name}
+                        </a>
+                      </li>
+                    </>
+                  )}
+                  {focusedShlokaSeo && focusedPad && (
+                    <>
+                      <li aria-hidden="true" className="text-neutral-300">›</li>
+                      <li className="px-2 py-0.5 rounded-full bg-[#FEF08A] text-[#78350F] font-bold truncate max-w-[240px]">
+                        {currentEpicConfig.verseTerm} {formatDevanagariNumerals(focusedPad.verseNumber || (focusedPadIndex >= 0 ? focusedPadIndex + 1 : 1))}
+                      </li>
+                    </>
+                  )}
+                </ol>
+              </nav>
 
               {focusedShlokaSeo ? (
-                <span className="px-3 py-1 rounded-full bg-[#FAF8F4] text-neutral-700 text-xs font-mono font-bold">
-                  {currentEpicConfig.verseTerm} {formatDevanagariNumerals(activePad?.verseNumber || (activeVerseIndex >= 0 ? activeVerseIndex + 1 : 1))} • {focusedShlokaSeo.refLabel}
+                <span className="px-2.5 py-0.5 rounded-full bg-[#FAF8F4] text-neutral-600 text-[11px] font-mono font-semibold">
+                  {focusedShlokaSeo.refLabel}
                 </span>
               ) : (
                 !loadingGranthaId && !loadingChapter && (
-                  <span className="px-3 py-1 rounded-full bg-[#FAF8F4] text-neutral-600 text-xs font-serif font-semibold">
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#FAF8F4] text-neutral-600 text-[11px] font-serif font-semibold">
                     कुल {formatDevanagariNumerals(chapterPadas.length)} {currentEpicConfig.verseTerm}
                   </span>
                 )
@@ -1685,23 +1724,23 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
               </div>
 
               <div className="flex items-center gap-1">
-                {focusedShlokaSeo && activePad && (
+                {focusedShlokaSeo && focusedPad && (
                   <>
                     <button
                       type="button"
-                      onClick={() => handleCopyPad(activePad)}
+                      onClick={() => handleCopyPad(focusedPad)}
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] bg-white hover:bg-[#F5EFE3] text-xs font-serif font-semibold text-neutral-700 cursor-pointer shadow-[0_1px_2px_rgba(24,24,27,0.03)] transition-colors"
                     >
-                      {copiedSlug === (activePad.slug || activePad.id) ? (
+                      {copiedSlug === (focusedPad.slug || focusedPad.id) ? (
                         <Check className="w-3.5 h-3.5 text-emerald-600" />
                       ) : (
                         <Copy className="w-3.5 h-3.5" />
                       )}
-                      <span>{copiedSlug === (activePad.slug || activePad.id) ? 'कॉपी हुआ' : 'श्लोक कॉपी'}</span>
+                      <span>{copiedSlug === (focusedPad.slug || focusedPad.id) ? 'कॉपी हुआ' : 'श्लोक कॉपी'}</span>
                     </button>
                     <button
                       type="button"
-                      onClick={() => handleSharePad(activePad)}
+                      onClick={() => handleSharePad(focusedPad)}
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] bg-emerald-50 hover:bg-emerald-100 text-xs font-serif font-bold text-emerald-800 cursor-pointer transition-colors"
                     >
                       <Share2 className="w-3.5 h-3.5" />
@@ -1728,7 +1767,7 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
           </header>
 
           {/* Mobile Epics Sanctuary Header & Quick Reading Controls (< sm) */}
-          <div className="sm:hidden rounded-[20px] bg-[#FAF8F4] p-3 mb-4 space-y-2.5">
+          <div className="sm:hidden rounded-[20px] bg-[#FAF8F4] p-3 mb-3 space-y-2.5">
             {/* Compact 5-Epic Selector Pill Strip */}
             <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
               {EPICS.map((epic) => {
@@ -1827,6 +1866,24 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
               </div>
             </div>
           </div>
+
+          {/* Sticky Mobile Location & Chapter Switcher Anchor (< sm) — never feel lost mid-scroll */}
+          {!loadingGranthaId && currentChapter && (
+            <div className="sm:hidden sticky top-2 z-25 mb-3 flex items-center justify-between gap-2 px-2 py-1 rounded-full bg-[#FAF8F4] border border-amber-900/[0.08] shadow-[0_4px_14px_rgba(24,24,27,0.05)]">
+              <button
+                type="button"
+                onClick={() => setIsMobileDrawerOpen(true)}
+                className="flex items-center gap-1.5 min-w-0 px-2 py-1 rounded-full text-[11px] font-serif font-bold text-[#78350F] cursor-pointer active:scale-95 transition-colors truncate"
+              >
+                <BookOpen className="w-3 h-3 shrink-0" />
+                <span className="truncate">{currentEpicConfig.shortName || currentEpicConfig.name} • {currentChapter.name}</span>
+                <ChevronDown className="w-3 h-3 shrink-0 opacity-75" />
+              </button>
+              <span className="notranslate shrink-0 px-2.5 py-0.5 rounded-full bg-[#FEF08A] text-[#78350F] text-[10.5px] font-mono font-bold">
+                {activePad?.verseNumber || (activeVerseIndex >= 0 ? activeVerseIndex + 1 : 1)} / {chapterPadas.length}
+              </span>
+            </div>
+          )}
 
           {/* Reading Stream */}
           {loadingGranthaId || loadingChapter || chapterPadas.length === 0 ? (
@@ -2243,14 +2300,13 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
                             epicScrollTimeoutRef.current = setTimeout(() => {
                               isProgrammaticEpicScrollRef.current = false;
                             }, 900);
-                            if (idx + 1 > verseRenderLimit) {
-                              setVerseRenderLimit(Math.min(chapterPadas.length, idx + 16));
-                            }
                             setActiveVerseId(pad.id);
-                            requestAnimationFrame(() => {
-                              const el = document.getElementById(`shloka-${pad.id}`);
-                              if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                            });
+                            if (idx + 1 > verseRenderLimit) {
+                              pendingEpicScrollIdRef.current = pad.id;
+                              setVerseRenderLimit(Math.min(chapterPadas.length, idx + 16));
+                            } else if (!scrollShlokaIntoComfortView(pad.id)) {
+                              pendingEpicScrollIdRef.current = pad.id;
+                            }
                           }}
                           className={`relative z-10 h-7 rounded-[6px] text-[11px] font-mono font-semibold transition-colors duration-150 cursor-pointer flex items-center justify-center select-none ${
                             isSelected

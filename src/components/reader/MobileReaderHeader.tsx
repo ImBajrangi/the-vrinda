@@ -44,13 +44,11 @@ export const MobileReaderHeader: React.FC<MobileReaderHeaderProps> = ({
   onToggleAudio,
   hasAudio = true,
   onOpenSearch,
-  isVisible = true,
+  isVisible: _isVisible = true,
 }) => {
   return (
     <div
-      className={`md:hidden relative z-20 w-full mb-3 select-none rounded-[18px] bg-white border border-amber-900/[0.08] shadow-[0_2px_10px_rgba(24,24,27,0.03)] transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-        isVisible ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
-      }`}
+      className="md:hidden relative z-20 w-full mb-3 select-none rounded-[18px] bg-white border border-amber-900/[0.08] shadow-[0_2px_10px_rgba(24,24,27,0.03)]"
     >
       <div className="w-full px-2.5 py-1.5 flex items-center justify-between gap-1.5">
         {/* Left: Back button if present in nested navigation */}

@@ -193,7 +193,7 @@ export const IOSPillLoader: React.FC<IOSPillLoaderProps> = ({
     role="status"
     aria-busy="true"
     aria-live="polite"
-    className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/95 backdrop-blur-md border border-amber-200/70 shadow-[0_4px_18px_rgba(24,24,27,0.06)] text-xs font-laila font-semibold text-[#1C140D] select-none ${className}`}
+    className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFFDF9] border border-amber-200/70 shadow-[0_4px_18px_rgba(24,24,27,0.06)] text-xs font-laila font-semibold text-[#1C140D] select-none ${className}`}
   >
     <IOSSpinner size={size} theme={theme} />
     <span>{label}</span>
