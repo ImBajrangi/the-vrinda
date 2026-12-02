@@ -182,7 +182,7 @@ export const FloatingNavbar: React.FC<FloatingNavbarProps> = ({
           effectiveVisible ? 'pointer-events-auto' : 'pointer-events-none'
         }`}
       >
-        <div ref={trackRef} className="relative flex-1 min-w-0 h-full flex items-center justify-between gap-1">
+        <div ref={trackRef} dir="ltr" className="relative flex-1 min-w-0 h-full flex items-center justify-between gap-1">
           {/* Layer 1 (z-[5]): True cylindrical flat matte sliding pill (zero squircle flattening) */}
           <div
             data-testid="floating-nav-slider"

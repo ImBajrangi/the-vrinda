@@ -137,10 +137,13 @@ const SLUG_MATRAS = new Set([
 ]);
 
 const SPEAKER_LINE_RE =
-  /^[\u0900-\u097F\s]{2,52}(?:उवाच|ऊचुः|ऊचु:)\s*(?:[।॥|]+\s*[\d०-९.\-–]+\s*[।॥|]*)?$/i;
+  /^[\u0900-\u097F\s]{2,52}(?:उवाच|ऊचुः|ऊचु:)\s*(?:[।॥|:\-–—\d०-९.\s]*)$/u;
+
+const NOISE_SLUG_LINE_RE =
+  /^(?:\d+\s*chapter|श्रीमद्भागवतपुराणम्\/.*|\(\s*[^)]{2,30}\s*\)|ॐ\s*नमश्चण्डिकायै|ध्यान)$/iu;
 
 const INLINE_SPEAKER_RE =
-  /^(?:धृतराष्ट्र|सञ्जय|संजय|श्रीभगवानुवाच|श्रीभगवान्\s*उवाच|अर्जुन\s*उवाच|सूत\s*उवाच|श्रीशुक\s*उवाच|शुक\s*उवाच|नारद\s*उवाच|उत्तरोवाच|कुन्त्युवाच|राजोवाच|देव्युवाच|ऋषिरुवाच|ऋषय\s*ऊचुः)\s*(?:उवाच)?\s*[:ः\-—।॥\d०-९]*\s*/i;
+  /^(?:धृतराष्ट्र|सञ्जय|संजय|श्रीभगवानुवाच|श्रीभगवान्\s*उवाच|अर्जुन\s*उवाच|सूत\s*उवाच|श्रीशुक\s*उवाच|शुक\s*उवाच|नारद\s*उवाच|सैरन्ध्रि\s*उवाच|उत्तरोवाच|कुन्त्युवाच|राजोवाच|देव्युवाच|ऋषिरुवाच|ऋषय\s*ऊचुः)\s*(?:उवाच)?\s*[:ः\-—–।॥\d०-९]*\s*/iu;
 
 export function transliterateForSlug(text) {
   if (!text) return '';
@@ -196,9 +199,9 @@ export function buildEpicShlokaSlug(epicId, pad, indexInChapter = 0) {
 
   let chosen = '';
   for (const l of lines) {
-    if (SPEAKER_LINE_RE.test(l)) continue;
+    if (SPEAKER_LINE_RE.test(l) || NOISE_SLUG_LINE_RE.test(l)) continue;
     const stripped = l.replace(INLINE_SPEAKER_RE, '').trim();
-    if (stripped.length >= 6) {
+    if (stripped.length >= 6 && !NOISE_SLUG_LINE_RE.test(stripped)) {
       chosen = stripped;
       break;
     }

@@ -2506,8 +2506,9 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
             const citTags: string[] = [];
             const devLines = (rawDevanagari || [])
               .filter(Boolean)
-              .map((rawLine) => {
-                const line = String(rawLine).trim();
+              .map((rawLine) => String(rawLine).replace(/\s+/g, ' ').trim())
+              .filter((line) => line && !/^(?:\d+\s*chapter|श्रीमद्भागवतपुराणम्\/.*|\(\s*[^)]{2,30}\s*\)|ॐ\s*नमश्चण्डिकायै|ध्यान)$/iu.test(line))
+              .map((line) => {
                 const m = line.match(/\s*(?:॥|।।)\s*([\d०-९]+(?:\.[\d०-९]+)*(?:\s*[खगघक]?))\s*(?:॥|।।)\s*$/u);
                 if (m) {
                   citTags.push(m[1].trim());
@@ -2676,8 +2677,9 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
                 const citTags: string[] = [];
                 const cleanedLines = (st.linesDevanagari || [])
                   .filter(Boolean)
-                  .map((rawLine) => {
-                    const line = String(rawLine).trim();
+                  .map((rawLine) => String(rawLine).replace(/\s+/g, ' ').trim())
+                  .filter((line) => line && !/^(?:\d+\s*chapter|श्रीमद्भागवतपुराणम्\/.*|\(\s*[^)]{2,30}\s*\)|ॐ\s*नमश्चण्डिकायै|ध्यान)$/iu.test(line))
+                  .map((line) => {
                     const m = line.match(/\s*(?:॥|।।)\s*([\d०-९]+(?:\.[\d०-९]+)*(?:\s*[खगघक]?))\s*(?:॥|।।)\s*$/u);
                     if (m) {
                       citTags.push(m[1].trim());

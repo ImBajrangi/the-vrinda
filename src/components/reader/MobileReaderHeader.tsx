@@ -75,11 +75,11 @@ export const MobileReaderHeader: React.FC<MobileReaderHeaderProps> = ({
           aria-label="Table of Contents and Chapter Selection"
         >
           <BookOpen className="w-3.5 h-3.5 text-amber-800 shrink-0" />
-          <span className="font-serif font-bold text-xs text-stone-900 truncate shrink-0 max-w-[120px] min-[360px]:max-w-[150px] min-[400px]:max-w-[180px]">
+          <span className="font-serif font-bold text-xs text-stone-900 truncate shrink min-w-0 max-w-[44%]">
             {scriptureTitle}
           </span>
           {chapterTitle && (
-            <span className="inline-flex items-center gap-1.5 min-w-0 whitespace-nowrap shrink-0">
+            <span className="inline-flex items-center gap-1 min-w-0 shrink overflow-hidden">
               <span className="text-[10px] text-amber-700/60 font-serif shrink-0" aria-hidden="true">•</span>
               <span className="font-serif text-xs text-amber-900 font-semibold truncate min-w-0">
                 {chapterTitle}

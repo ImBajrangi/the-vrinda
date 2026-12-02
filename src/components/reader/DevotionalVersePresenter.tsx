@@ -28,10 +28,10 @@ interface DevotionalVersePresenterProps {
 }
 
 const SHLOKA_SPEAKER_RE =
-  /^[\u0900-\u097F\s]{2,52}(?:उवाच|ऊचुः|ऊचु:)\s*(?:[।॥|]+\s*[\d०-९.\-–]+\s*[।॥|]*)?$/u;
+  /^[\u0900-\u097F\s]{2,52}(?:उवाच|ऊचुः|ऊचु:)\s*(?:[।॥|:\-–—\d०-९.\s]*)$/u;
 const SHLOKA_METER_RE = /^॥\s*(दोहा|चौपाई|सोरठा|छन्द|छंद|श्लोक|सवैया|कवित्त)\s*॥$/u;
 const SHLOKA_STRAY_LINE_RE =
-  /^(?:ॐ\s*नमश्चण्डिकायै|ध्यान|\(अनुष्टुप्\)|[।॥|]+|\*+|-+|मासपारायण|.*विश्राम|\([^)]*समाप्त\))$/u;
+  /^(?:ॐ\s*नमश्चण्डिकायै|ध्यान|\(\s*[^)]{2,30}\s*\)|\d+\s*chapter|श्रीमद्भागवतपुराणम्\/.*|[।॥|]+|\*+|-+|मासपारायण|.*विश्राम|\([^)]*समाप्त\))$/iu;
 const TRAILING_CITATION_RE = /\s*(?:॥|।।)\s*([\d०-९]+(?:\.[\d०-९]+)*(?:\s*[खगघक]?))\s*(?:॥|।।)\s*$/u;
 
 function renderShlokaLayout(
@@ -70,7 +70,7 @@ function renderShlokaLayout(
   for (const line of cleaned) {
     if (SHLOKA_SPEAKER_RE.test(line)) {
       flushBuf();
-      blocks.push({ kind: 'speaker', text: line.replace(/[।॥|]+$/g, '').trim() });
+      blocks.push({ kind: 'speaker', text: line.replace(/[।॥|:\-–—]+$/g, '').trim() });
       continue;
     }
     const mm = line.match(SHLOKA_METER_RE);

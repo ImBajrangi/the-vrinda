@@ -56,10 +56,24 @@ export function useSlidingIndicator<K extends string | number>(
     const container = containerRef.current;
     const target = activeKey !== null && activeKey !== undefined ? itemRefs.current.get(activeKey) : null;
     if ((!container && !target) || typeof ResizeObserver === 'undefined') return;
-    const ro = new ResizeObserver(() => measure());
+    let rafId = 0;
+    const scheduleMeasure = () => {
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => measure());
+    };
+    const ro = new ResizeObserver(scheduleMeasure);
     if (container) ro.observe(container);
     if (target) ro.observe(target);
-    return () => ro.disconnect();
+    let mo: MutationObserver | null = null;
+    if (container && typeof MutationObserver !== 'undefined') {
+      mo = new MutationObserver(scheduleMeasure);
+      mo.observe(container, { childList: true, subtree: true, characterData: true });
+    }
+    return () => {
+      cancelAnimationFrame(rafId);
+      ro.disconnect();
+      mo?.disconnect();
+    };
   }, [measure, activeKey]);
 
   return { containerRef, setItemRef, pillStyle, remeasure: measure };

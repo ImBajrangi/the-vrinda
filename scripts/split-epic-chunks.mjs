@@ -48,31 +48,43 @@ function extractEpicSampleLine(padas) {
 }
 
 const EPIC_STRAY_LINE_RE =
-  /^(?:ॐ\s*नमश्चण्डिकायै|ध्यान|\(अनुष्टुप्\)|[।॥|]+|\*+|-+|मासपारायण|.*विश्राम|\([^)]*समाप्त\))$/u;
+  /^(?:ॐ\s*नमश्चण्डिकायै|ध्यान|\(\s*[^)]{2,30}\s*\)|\d+(?:st|nd|rd|th)?\s*(?:chapter|skandh)|श्रीमद्भागवतपुराणम्\/.*|[।॥|]+|\*+|-+|मासपारायण|.*विश्राम|\([^)]*समाप्त\))$/iu;
 const EPIC_METER_ONLY_RE = /^॥\s*(?:दोहा|चौपाई|सोरठा|छन्द|छंद|श्लोक|सवैया|कवित्त)\s*॥$/u;
 const HINDI_TRANSLATION_LEAK_RE =
-  /(?:[!?]\s*$|\b(?:अत्यंत|प्रत्येक|बहुत ही|तुम्हारे|मेरा|उसका|तुमने|क्योंकि)\b|\b(?:सुंदर|रहे हैं|रही है|करते हैं|गए थे)\s*$)/u;
+  /(?:[!?]\s*$|\b(?:अत्यंत|प्रत्येक|बहुत ही|तुम्हारे|मेरा|उसका|तुमने|क्योंकि|इसलिये|जैसे भगवान्)\b|(?:सुंदर|रहे हैं|रही है|करते हैं|गए थे|उत्तर देने|चाहिये।?\s*वे किसका|श्रीशुकदेवजी उनका उत्तर देने)\s*$)/u;
 
-function sanitizeEpicPadInPlace(epicId, pad) {
-  if (!pad || !Array.isArray(pad.verses)) return;
+function repairCorruptedVerseLine(line) {
+  let out = String(line || '').replace(/\s+/g, ' ').trim();
+  // Repair OCR-corrupted dandas: "113%" / "112%" -> clean double-danda "॥" without inventing false digits
+  out = out.replace(/\s+11\d{1,2}%\s*$/u, ' ॥');
+  out = out.replace(/\s+\d{1,2}%\s*$/u, ' ॥');
+  out = out.replace(/\s+11(\d{1,2})(?:11|1)?\s*$/u, ' ॥$1॥');
+  // Close half-opened trailing verse citations like "।।1" / "।।36" / "।।40"
+  out = out.replace(/(?:\s*)(?:।।|॥)\s*([\d०-९]{1,3})\s*$/u, ' ।।$1।।');
+  return out.replace(/\s+/g, ' ').trim();
+}
+
+function sanitizeEpicPadInPlace(epicId, pad, prevVnum = 0) {
+  if (!pad || !Array.isArray(pad.verses)) return prevVnum;
+  const rawVnumBeforeClean = typeof pad.verseNumber === 'number' ? pad.verseNumber : 0;
+
   for (const v of pad.verses) {
     if (Array.isArray(v.linesDevanagari)) {
       const merged = [];
       for (let i = 0; i < v.linesDevanagari.length; i++) {
-        let line = String(v.linesDevanagari[i] || '').replace(/\s+/g, ' ').trim();
+        let line = repairCorruptedVerseLine(v.linesDevanagari[i]);
         if (!line || EPIC_STRAY_LINE_RE.test(line)) continue;
-        line = line.replace(/\s+11(\d{1,3})\s*$/u, ' ॥$1॥');
         if (line.endsWith('-') && i + 1 < v.linesDevanagari.length) {
-          const nextLine = String(v.linesDevanagari[i + 1] || '').replace(/\s+/g, ' ').trim();
+          const nextLine = repairCorruptedVerseLine(v.linesDevanagari[i + 1]);
           if (nextLine && !EPIC_STRAY_LINE_RE.test(nextLine)) {
-            line = `${line.slice(0, -1)}${nextLine}`.replace(/\s+11(\d{1,3})\s*$/u, ' ॥$1॥');
+            line = repairCorruptedVerseLine(`${line.slice(0, -1)}${nextLine}`);
             i++;
           }
         }
         merged.push(line);
       }
 
-      if (epicId === 'durga-saptashati') {
+      if (epicId === 'durga-saptashati' || epicId === 'shrimad-bhagavatam') {
         while (merged.length > 1) {
           const tail = merged[merged.length - 1];
           const prev = merged[merged.length - 2];
@@ -88,7 +100,41 @@ function sanitizeEpicPadInPlace(epicId, pad) {
         merged.pop();
       }
 
+      if (merged.length === 0 && (pad.chapterName || pad.titleDevanagari)) {
+        merged.push(`॥ ${pad.chapterName || pad.titleDevanagari} ॥`);
+      }
+
       v.linesDevanagari = merged;
+    }
+
+    if (epicId === 'shrimad-bhagavatam' && rawVnumBeforeClean > 115) {
+      // Strip OCR bars ("11") and trailing bar OCR ("1"/"11") from original raw verseNumber first
+      const rawStr = String(rawVnumBeforeClean);
+      const stripped = rawStr.replace(/^11/, '').replace(/(?:11|1)$/, '');
+      let fixedNum = parseInt(stripped, 10);
+      if (!(fixedNum > 0 && fixedNum <= 115)) {
+        fixedNum = 0;
+        const allLines = v.linesDevanagari || [];
+        for (let li = allLines.length - 1; li >= 0; li--) {
+          const m = allLines[li].match(/॥\s*([\d०-९]{1,3})\s*॥/u);
+          if (m) {
+            const ascii = m[1].replace(/[०-९]/g, (d) => String(d.charCodeAt(0) - 0x0966));
+            const n = parseInt(ascii, 10);
+            if (n > 0 && n <= 115) {
+              fixedNum = n;
+              break;
+            }
+          }
+        }
+      }
+      if (!(fixedNum > 0 && fixedNum <= 115)) fixedNum = prevVnum + 1;
+      pad.verseNumber = fixedNum;
+      if (pad.titleDevanagari) {
+        pad.titleDevanagari = pad.titleDevanagari.replace(/श्लोक\s*[\d०-९,]+/u, `श्लोक ${fixedNum}`);
+      }
+      if (pad.titleEnglish) {
+        pad.titleEnglish = pad.titleEnglish.replace(/Shloka\s*\d+/i, `Shloka ${fixedNum}`);
+      }
     }
 
     if (Array.isArray(v.linesTransliteration)) {
@@ -188,8 +234,12 @@ export function splitEpicChunks() {
       const filePath = path.resolve(targetEpicDir, fileName);
 
       const usedChapterSlugs = new Set();
+      let lastVnum = 0;
       chObj.padas.forEach((pad, pIdx) => {
-        sanitizeEpicPadInPlace(epic.id, pad);
+        sanitizeEpicPadInPlace(epic.id, pad, lastVnum);
+        if (typeof pad.verseNumber === 'number' && pad.verseNumber > 0) {
+          lastVnum = pad.verseNumber;
+        }
         let candidateSlug = buildEpicShlokaSlug(epic.id, pad, pIdx);
         if (usedChapterSlugs.has(candidateSlug)) {
           candidateSlug = `${candidateSlug}-v${pIdx + 1}`;
@@ -197,6 +247,7 @@ export function splitEpicChunks() {
         usedChapterSlugs.add(candidateSlug);
         pad.slug = candidateSlug;
       });
+      chObj.padas.sort((a, b) => (a.verseNumber || 0) - (b.verseNumber || 0));
       fs.writeFileSync(filePath, JSON.stringify(chObj.padas), 'utf-8');
 
       // Extract section (Kanda or Skandha) from chapter name if present.

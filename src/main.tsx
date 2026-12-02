@@ -3,9 +3,25 @@ import { createRoot, hydrateRoot } from 'react-dom/client';
 import App from './App';
 import './index.css';
 
-// Enable instantaneous :active touch feedback on iOS Safari
+// Enable instantaneous :active touch feedback on iOS Safari & harden React DOM reconciliation against browser translators (Chrome/Google Translate <font> node wrapping)
 if (typeof window !== 'undefined') {
   document.addEventListener('touchstart', () => {}, { passive: true });
+  if (typeof Node === 'function' && Node.prototype) {
+    const originalRemoveChild = Node.prototype.removeChild;
+    Node.prototype.removeChild = function <T extends Node>(child: T): T {
+      if (child && child.parentNode !== this) {
+        return child;
+      }
+      return originalRemoveChild.call(this, child) as T;
+    };
+    const originalInsertBefore = Node.prototype.insertBefore;
+    Node.prototype.insertBefore = function <T extends Node>(newNode: T, referenceNode: Node | null): T {
+      if (referenceNode && referenceNode.parentNode !== this) {
+        return newNode;
+      }
+      return originalInsertBefore.call(this, newNode, referenceNode) as T;
+    };
+  }
 }
 
 const rootElement = document.getElementById('root');

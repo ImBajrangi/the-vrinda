@@ -5,14 +5,17 @@
  */
 
 const SPEAKER_ONLY_LINE_RE =
-  /^[\u0900-\u097F\s]{2,52}(?:उवाच|ऊचुः|ऊचु:)\s*(?:[।॥|]+\s*[\d०-९.\-–]+\s*[।॥|]*)?$/i;
+  /^[\u0900-\u097F\s]{2,52}(?:उवाच|ऊचुः|ऊचु:)\s*(?:[।॥|:\-–—\d०-९.\s]*)$/u;
+
+const META_NOISE_LINE_RE =
+  /^(?:\d+\s*chapter|श्रीमद्भागवतपुराणम्\/.*|\(\s*[^)]{2,30}\s*\)|ॐ\s*नमश्चण्डिकायै|ध्यान)$/iu;
 
 const INLINE_SPEAKER_PREFIX_RE =
-  /^(?:धृतराष्ट्र|सञ्जय|संजय|श्रीभगवानुवाच|श्रीभगवान्\s*उवाच|अर्जुन\s*उवाच|सूत\s*उवाच|श्रीशुक\s*उवाच|शुक\s*उवाच|नारद\s*उवाच|उत्तरोवाच|कुन्त्युवाच|राजोवाच|देव्युवाच|ऋषिरुवाच|ऋषय\s*ऊचुः)\s*(?:उवाच)?\s*[:ः\-—।॥\d०-९]*\s*/i;
+  /^(?:धृतराष्ट्र|सञ्जय|संजय|श्रीभगवानुवाच|श्रीभगवान्\s*उवाच|अर्जुन\s*उवाच|सूत\s*उवाच|श्रीशुक\s*उवाच|शुक\s*उवाच|नारद\s*उवाच|सैरन्ध्रि\s*उवाच|उत्तरोवाच|कुन्त्युवाच|राजोवाच|देव्युवाच|ऋषिरुवाच|ऋषय\s*ऊचुः)\s*(?:उवाच)?\s*[:ः\-—–।॥\d०-९]*\s*/iu;
 
 /**
  * Extracts a clean, meaningful opening-verse hook (Pratham Pada) from Devanagari shloka lines.
- * Skips standalone speaker lines like "धृतराष्ट्र उवाच" so the actual shloka content leads <title> and <h1>.
+ * Skips standalone speaker lines like "धृतराष्ट्र उवाच" and Chhanda/metadata tags so the actual shloka content leads <title> and <h1>.
  */
 export function extractShlokaHook(
   linesDevanagari: string[] | undefined,
@@ -25,9 +28,9 @@ export function extractShlokaHook(
 
   let chosen = '';
   for (const line of lines) {
-    if (SPEAKER_ONLY_LINE_RE.test(line)) continue;
+    if (SPEAKER_ONLY_LINE_RE.test(line) || META_NOISE_LINE_RE.test(line)) continue;
     const stripped = line.replace(INLINE_SPEAKER_PREFIX_RE, '').trim();
-    if (stripped.length >= 6) {
+    if (stripped.length >= 6 && !META_NOISE_LINE_RE.test(stripped)) {
       chosen = stripped;
       break;
     }

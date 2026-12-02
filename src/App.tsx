@@ -2411,10 +2411,13 @@ export function App({
                     setSelectedEpicGranthaId(gId);
                     if (typeof window !== 'undefined') {
                       try {
-                        const url = new URL(window.location.href);
-                        url.searchParams.set('tab', 'granthas');
-                        url.searchParams.set('grantha', gId);
-                        window.history.replaceState({}, '', url.toString());
+                        const isPath = window.location.hostname.includes('path.') || window.location.pathname.startsWith('/grantha/');
+                        if (!isPath) {
+                          const url = new URL(window.location.href);
+                          url.searchParams.set('tab', 'granthas');
+                          url.searchParams.set('grantha', gId);
+                          window.history.replaceState({}, '', url.toString());
+                        }
                       } catch {}
                     }
                   }}

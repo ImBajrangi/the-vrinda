@@ -249,24 +249,51 @@ export const DynamicNotchNavbar: React.FC<DynamicNotchNavbarProps> = ({
   const ActiveCtxIcon = activeMobileContext?.icon;
 
   useEffect(() => {
+    let rafId = 0;
     const updateIndicator = () => {
       const targetTabKey = isKnowledgeActive ? 'rituals' : activeTab;
       const el = tabRefs.current[targetTabKey];
       const navEl = navRef.current;
-      if (el && navEl) {
+      if (el && navEl && el.offsetParent !== null) {
         const navRect = navEl.getBoundingClientRect();
         const elRect = el.getBoundingClientRect();
         const left = el.offsetParent === navEl ? el.offsetLeft : elRect.left - navRect.left;
-        setIndicatorStyle({
-          left,
-          width: el.offsetWidth,
-          ready: true,
-        });
+        const width = el.offsetWidth;
+        setIndicatorStyle((prev) =>
+          prev.ready && prev.left === left && prev.width === width
+            ? prev
+            : { left, width, ready: true }
+        );
       }
     };
+    const scheduleUpdate = () => {
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(updateIndicator);
+    };
     updateIndicator();
-    window.addEventListener('resize', updateIndicator);
-    return () => window.removeEventListener('resize', updateIndicator);
+    window.addEventListener('resize', scheduleUpdate);
+    const navEl = navRef.current;
+    let ro: ResizeObserver | null = null;
+    let mo: MutationObserver | null = null;
+    if (navEl) {
+      if (typeof ResizeObserver !== 'undefined') {
+        ro = new ResizeObserver(scheduleUpdate);
+        ro.observe(navEl);
+        Object.values(tabRefs.current).forEach((tabEl) => {
+          if (tabEl) ro?.observe(tabEl);
+        });
+      }
+      if (typeof MutationObserver !== 'undefined') {
+        mo = new MutationObserver(scheduleUpdate);
+        mo.observe(navEl, { childList: true, subtree: true, characterData: true });
+      }
+    }
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', scheduleUpdate);
+      ro?.disconnect();
+      mo?.disconnect();
+    };
   }, [activeTab, isKnowledgeActive]);
 
   const handleSelectNav = (tabId: NavTab) => {
@@ -320,7 +347,7 @@ export const DynamicNotchNavbar: React.FC<DynamicNotchNavbarProps> = ({
               title="श्री वृन्दोपनिषद् 2.0 • Daily Sadhana Sanctuary"
             >
               <SacredLogo size={30} className="shrink-0 sm:w-8 sm:h-8" />
-              <div className="flex items-baseline gap-1.5">
+              <div className="flex items-baseline gap-1.5 notranslate" translate="no">
                 <span className="font-devanagari font-bold text-[15px] sm:text-[18px] leading-[1.45] py-0.5 text-[#1C140D] tracking-tight whitespace-nowrap">
                   वृन्दोपनिषद्
                 </span>
@@ -333,8 +360,9 @@ export const DynamicNotchNavbar: React.FC<DynamicNotchNavbarProps> = ({
             {/* 2. Center: Open Borderless Navigation Rail (Desktop & Tablet >= md) */}
             <nav
               ref={navRef}
+              dir="ltr"
               aria-label="Main Navigation Menu"
-              className="relative hidden md:flex items-center gap-0.5 xl:gap-1"
+              className="relative hidden md:flex items-center gap-0.5 xl:gap-1 min-w-0 max-w-full overflow-x-auto no-scrollbar"
             >
               {/* Dynamic Elastic Sliding Indicator Bar */}
               {indicatorStyle.ready && (
@@ -506,7 +534,7 @@ export const DynamicNotchNavbar: React.FC<DynamicNotchNavbarProps> = ({
                 >
                   <Search className="w-3.5 h-3.5 text-amber-900 stroke-[2.2]" />
                   <span className="hidden sm:inline text-xs">Search</span>
-                  <kbd className="hidden lg:inline text-[9.5px] font-mono text-amber-900/70">⌘K</kbd>
+                  <kbd translate="no" className="notranslate hidden lg:inline text-[9.5px] font-mono text-amber-900/70">⌘K</kbd>
                 </button>
               )}
 
@@ -542,7 +570,7 @@ export const DynamicNotchNavbar: React.FC<DynamicNotchNavbarProps> = ({
                   title={`Track: ${currentTrackTitle ? extractPurePadaTitle(currentTrackTitle).title : ''}`}
                   className="hidden sm:inline text-xs font-semibold truncate max-w-[80px] lg:max-w-[110px] cursor-pointer"
                 >
-                  {isPlayingAudio ? 'Playing' : 'Audio'}
+                  <span key={isPlayingAudio ? 'playing' : 'audio'}>{isPlayingAudio ? 'Playing' : 'Audio'}</span>
                 </button>
               </div>
 

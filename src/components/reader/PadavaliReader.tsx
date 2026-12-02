@@ -274,9 +274,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
   const scrollTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState<boolean>(false);
   const [drawerMode, setDrawerMode] = useState<'padas' | 'granthas' | 'authors'>('padas');
-  const { showChrome } = useScrollDirection({ autoRevealOnIdle: false });
-  const scrubberSentinelRef = useRef<HTMLDivElement | null>(null);
-  const [isMobileScrubberPinned, setIsMobileScrubberPinned] = useState(false);
+  const { showChrome } = useScrollDirection();
   const {
     leftCollapsed: isLeftCollapsed,
     rightCollapsed: isRightCollapsed,
@@ -294,23 +292,6 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
     }
     return 'continuous';
   });
-
-  useEffect(() => {
-    if (typeof window === 'undefined' || typeof IntersectionObserver === 'undefined') return;
-    const sentinel = scrubberSentinelRef.current;
-    if (!sentinel) {
-      setIsMobileScrubberPinned(false);
-      return;
-    }
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setIsMobileScrubberPinned(!entry.isIntersecting && entry.boundingClientRect.top < 60);
-      },
-      { root: null, rootMargin: '-58px 0px 0px 0px', threshold: 0 }
-    );
-    observer.observe(sentinel);
-    return () => observer.disconnect();
-  }, [readingMode]);
 
   const handleSetReadingMode = (mode: ReadingMode) => {
     setReadingMode(mode);
@@ -615,6 +596,19 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
     selectedAuthor,
     selectedChapter,
     selectedGrantha,
+    readingMode,
+  ]);
+  const {
+    containerRef: desktopVerseTrackRef,
+    setItemRef: setDesktopVerseRef,
+    pillStyle: desktopVersePillStyle,
+  } = useSlidingIndicator<string>(activeMobileVerseKey, [
+    streamLimit,
+    searchQuery,
+    selectedAuthor,
+    selectedChapter,
+    selectedGrantha,
+    readingMode,
   ]);
   const mobileVerseBtnMapRef = useRef<Map<string, HTMLButtonElement | null>>(new Map());
   const attachMobileVerseRef = useCallback(
@@ -623,6 +617,13 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
       setMobileVerseRef(padId)(el);
     },
     [setMobileVerseRef]
+  );
+  const attachDesktopVerseRef = useCallback(
+    (padId: string) => (el: HTMLButtonElement | null) => {
+      scrubberBtnRefs.current[padId] = el;
+      setDesktopVerseRef(padId)(el);
+    },
+    [setDesktopVerseRef]
   );
   const centerMobileScrubberBtn = useCallback((padId: string) => {
     const track = mobileVerseTrackRef.current;
@@ -3177,21 +3178,15 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                 </div>
               </div>
 
-              {/* Sticky GPU-Composited Mobile Icon Bar & Softly Masked Quick Verse Scrubber */}
-              <div ref={scrubberSentinelRef} className="md:hidden h-px w-full -mb-px pointer-events-none" aria-hidden="true" />
+              {/* Sticky Mobile Minimal Cylindrical Floating Bar */}
               <div
                 data-testid="mobile-verse-scrubber-bar"
-                className="md:hidden sticky top-[58px] z-30 pt-1.5 pb-1.5 -mx-1 px-1 transition-transform duration-[300ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform transform-gpu"
+                className="md:hidden sticky z-30 pt-1 pb-1.5 -mx-1 px-1 transition-[top] duration-[260ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
                 style={{
-                  transform: isMobileScrubberPinned && !showChrome ? 'translate3d(0, -52px, 0)' : 'translate3d(0, 0, 0)',
-                  background: currentTheme.canvasBg.includes('FAF7EE')
-                    ? 'linear-gradient(180deg, #FAF7EE 72%, rgba(250,247,238,0) 100%)'
-                    : currentTheme.canvasBg.includes('18181B')
-                      ? 'linear-gradient(180deg, #18181B 72%, rgba(24,24,27,0) 100%)'
-                      : 'linear-gradient(180deg, #FFFDF9 72%, rgba(255,253,249,0) 100%)',
+                  top: showChrome ? '64px' : '10px',
                 }}
               >
-                <div className="flex items-center gap-1 rounded-full bg-white p-1.5 shadow-[0_6px_20px_rgba(24,24,27,0.06),0_1px_4px_rgba(24,24,27,0.03)] border border-neutral-900/[0.06]">
+                <div className="flex items-center gap-1 rounded-full bg-[#FAF8F4] p-1 shadow-[0_6px_20px_rgba(24,24,27,0.05),0_1px_4px_rgba(24,24,27,0.03)] border border-amber-900/[0.08]">
                   <button
                     type="button"
                     onClick={handleToggleWordStudy}
@@ -3200,7 +3195,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                     className={`h-8 rounded-full inline-flex items-center justify-center shrink-0 transition-[min-width,background-color,color,padding] duration-200 cursor-pointer active:scale-95 ${
                       isWordStudyOpen
                         ? 'min-w-[44px] px-3 bg-[#1C140D] text-[#FEF08A]'
-                        : 'w-9 bg-[#FAF8F4] text-[#78350F]'
+                        : 'w-8 text-[#78350F] hover:bg-white'
                     }`}
                   >
                     <BookOpen className="w-3.5 h-3.5 shrink-0" />
@@ -3214,20 +3209,18 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                     className={`h-8 rounded-full inline-flex items-center justify-center shrink-0 transition-[min-width,background-color,color,padding] duration-200 cursor-pointer active:scale-95 ${
                       isAutoScrolling
                         ? 'min-w-[44px] px-3 bg-amber-600 text-white'
-                        : 'w-9 bg-[#FEF08A] text-[#78350F]'
+                        : 'w-8 bg-[#FEF08A] text-[#78350F]'
                     }`}
                   >
-                    {isAutoScrolling ? <Pause className="w-3.5 h-3.5 fill-current shrink-0" /> : <Play className="w-3.5 h-3.5 fill-current shrink-0" />}
+                    {isAutoScrolling ? <Pause className="w-3.5 h-3.5 fill-current shrink-0" /> : <Play className="w-3.5 h-3.5 fill-current ml-0.5 shrink-0" />}
                     <span className="sr-only">{isAutoScrolling ? 'विराम' : 'स्वाध्याय'}</span>
                   </button>
-                  <div className="h-5 w-px bg-neutral-900/[0.08] shrink-0 ml-0.5" aria-hidden="true" />
+                  <div className="h-4 w-px bg-amber-900/[0.1] shrink-0 mx-0.5" aria-hidden="true" />
                   <div
                     ref={mobileVerseTrackRef}
-                    className="relative flex items-center gap-1 overflow-x-auto no-scrollbar flex-1 min-w-0 px-2"
-                    style={{
-                      maskImage: 'linear-gradient(to right, transparent 0px, black 10px, black calc(100% - 12px), transparent 100%)',
-                      WebkitMaskImage: 'linear-gradient(to right, transparent 0px, black 10px, black calc(100% - 12px), transparent 100%)',
-                    }}
+                    dir="ltr"
+                    translate="no"
+                    className="notranslate relative flex items-center gap-1 overflow-x-auto no-scrollbar touch-pan-x flex-1 min-w-0 px-0.5"
                   >
                     {mobileVersePillStyle.ready && (
                       <span
@@ -3248,15 +3241,11 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                           ref={attachMobileVerseRef(pad.id)}
                           type="button"
                           onClick={() => handleSelectPad(pad)}
-                          className={`relative h-8 min-w-[36px] px-2.5 rounded-full text-[11px] font-mono font-bold flex items-center justify-center shrink-0 cursor-pointer transition-colors duration-200 active:scale-95 ${
+                          className={`relative z-10 h-7 min-w-[36px] px-2.5 rounded-full text-[11px] font-mono font-bold flex items-center justify-center shrink-0 cursor-pointer transition-colors duration-200 active:scale-95 ${
                             isActive ? 'text-[#78350F]' : 'text-neutral-600'
                           }`}
                         >
-                          <span
-                            aria-hidden="true"
-                            className="absolute inset-0 z-0 rounded-full bg-[#FAF8F4] pointer-events-none"
-                          />
-                          <span className="relative z-10 tabular-nums">{idx + 1}</span>
+                          <span className="tabular-nums">{idx + 1}</span>
                         </button>
                       );
                     })}
@@ -3266,7 +3255,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                         onClick={() => setStreamLimit((prev) => Math.min(filteredPads.length, prev + 24))}
                         aria-label={`और ${filteredPads.length - streamLimit} पद दिखाएँ`}
                         title="और पद दिखाएँ"
-                        className="relative z-10 h-8 px-2.5 rounded-full bg-[#FAF8F4] text-[#78350F] text-[11px] font-mono font-bold shrink-0 cursor-pointer active:scale-95 hover:bg-[#FEF08A]/70 transition-colors"
+                        className="relative z-10 h-7 px-2.5 rounded-full text-[#78350F] hover:bg-white/70 text-[11px] font-mono font-bold shrink-0 cursor-pointer active:scale-95 transition-colors"
                       >
                         +{filteredPads.length - streamLimit}
                       </button>
@@ -3314,46 +3303,79 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                 </div>
               </div>
 
-              {/* Sticky Quick-Jump Verse Scrubber (Desktop Only) */}
-              <div className="pad-action-bar hidden md:flex sticky top-24 z-20 p-2 rounded-2xl bg-white border border-amber-900/10 shadow-xs items-center gap-2">
-                <span className="text-[10px] font-mono font-bold text-amber-800 shrink-0 uppercase tracking-wider pl-1.5">
-                  पद क्रम:
+              {/* Sticky Minimal Cylindrical Floating Bar (Desktop & Tablet >= md) */}
+              <div className="pad-action-bar hidden md:flex sticky top-[76px] lg:top-[84px] z-20 p-1.5 rounded-full bg-[#FAF8F4] border border-amber-900/[0.08] shadow-[0_6px_22px_rgba(24,24,27,0.05)] items-center gap-1.5 max-w-full">
+                <span className="pl-2.5 pr-1 text-[10.5px] font-mono font-bold text-[#92400E] shrink-0 tracking-wide">
+                  पद क्रम
                 </span>
-                <div className="flex items-center gap-1 overflow-x-auto no-scrollbar py-0.5 pr-1 flex-1 min-w-0">
+                <div
+                  ref={desktopVerseTrackRef}
+                  dir="ltr"
+                  translate="no"
+                  onWheel={(e) => {
+                    const el = e.currentTarget;
+                    if (el.scrollWidth > el.clientWidth && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+                      el.scrollLeft += e.deltaY;
+                    }
+                  }}
+                  className="notranslate relative flex items-center gap-1 overflow-x-auto no-scrollbar touch-pan-x px-0.5 flex-1 min-w-0"
+                >
+                  {desktopVersePillStyle.ready && (
+                    <span
+                      data-testid="desktop-verse-slider"
+                      aria-hidden="true"
+                      className="absolute top-0 bottom-0 left-0 z-[5] rounded-full bg-[#FEF08A] pointer-events-none transition-[transform,width] duration-[280ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+                      style={{
+                        width: `${desktopVersePillStyle.width}px`,
+                        transform: `translate3d(${desktopVersePillStyle.left}px, 0, 0)`,
+                      }}
+                    />
+                  )}
                   {filteredPads.slice(0, streamLimit).map((pad, idx) => {
                     const isActive = (activeScrollerVerseId || selectedPad.id) === pad.id;
                     const displayNumber = idx + 1;
                     return (
                       <button
                         key={pad.id}
-                        ref={(el) => {
-                          scrubberBtnRefs.current[pad.id] = el;
-                        }}
+                        ref={attachDesktopVerseRef(pad.id)}
                         type="button"
                         onClick={() => {
                           handleSelectPad(pad);
                         }}
-                        className={`min-w-7 h-7 px-2 rounded-full text-xs font-mono font-bold flex items-center justify-center transition-colors cursor-pointer shrink-0 ${isActive
-                            ? 'bg-[#FEF08A] text-[#78350F] font-bold shadow-2xs'
-                            : 'bg-neutral-100 text-neutral-600 hover:bg-neutral-200'
-                          }`}
+                        className={`relative z-10 h-7 min-w-[38px] px-2.5 rounded-full text-xs font-mono font-bold flex items-center justify-center transition-colors duration-200 cursor-pointer shrink-0 active:scale-95 ${
+                          isActive
+                            ? 'text-[#78350F] font-bold'
+                            : 'text-[#6E675F] hover:text-[#1C140D] hover:bg-white/70'
+                        }`}
                         title={pad.verseNumber ? `पद ${pad.verseNumber}: ${pad.titleDevanagari}` : pad.titleDevanagari}
                       >
-                        {displayNumber}
+                        <span className="tabular-nums">{displayNumber}</span>
                       </button>
                     );
                   })}
+                  {filteredPads.length > streamLimit && (
+                    <button
+                      type="button"
+                      onClick={() => setStreamLimit((prev) => Math.min(filteredPads.length, prev + 24))}
+                      aria-label={`और ${filteredPads.length - streamLimit} पद दिखाएँ`}
+                      title="और पद दिखाएँ"
+                      className="relative z-10 h-7 px-2.5 rounded-full text-[#78350F] hover:bg-white/70 text-xs font-mono font-bold shrink-0 cursor-pointer transition-colors"
+                    >
+                      +{filteredPads.length - streamLimit}
+                    </button>
+                  )}
                 </div>
 
-                {/* Swadhyay & Word Study Controls */}
-                <div className="flex items-center gap-1.5 shrink-0">
+                {/* Minimal Bg-Related Controls */}
+                <div className="h-4 w-px bg-amber-900/[0.1] shrink-0 mx-0.5" aria-hidden="true" />
+                <div className="flex items-center gap-1 shrink-0">
                   <button
                     type="button"
                     onClick={handleToggleWordStudy}
-                    className={`pad-action-btn h-7 px-3 rounded-full text-xs font-semibold flex items-center gap-1.5 shrink-0 transition-colors cursor-pointer select-none ${
+                    className={`pad-action-btn h-7 px-3 rounded-full text-xs font-semibold flex items-center gap-1.5 shrink-0 transition-colors cursor-pointer select-none active:scale-95 ${
                       isWordStudyOpen
                         ? 'bg-[#1C140D] text-[#FEF08A]'
-                        : 'bg-[#FAF8F4] hover:bg-[#F5EFE3] text-[#78350F]'
+                        : 'text-[#78350F] hover:bg-white/80'
                     }`}
                     aria-label="ब्रज शब्दकोश अध्ययन (शब्दार्थ)"
                     title="ब्रज शब्दकोश अध्ययन (शब्दार्थ)"
@@ -3365,15 +3387,16 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                   <button
                     type="button"
                     onClick={() => setIsAutoScrolling(!isAutoScrolling)}
-                    className={`pad-action-btn h-7 px-3 rounded-full text-xs font-semibold flex items-center gap-1.5 shrink-0 transition-colors cursor-pointer select-none ${isAutoScrolling
-                        ? 'bg-amber-600 text-white font-bold animate-pulse'
-                        : 'bg-amber-100 hover:bg-amber-200 text-amber-900'
-                      }`}
+                    className={`pad-action-btn h-7 px-3.5 rounded-full text-xs font-semibold flex items-center gap-1.5 shrink-0 transition-colors cursor-pointer select-none active:scale-95 ${
+                      isAutoScrolling
+                        ? 'bg-[#1C140D] text-[#FEF08A] font-bold'
+                        : 'bg-[#FEF08A] hover:bg-[#FDE047] text-[#78350F] font-bold'
+                    }`}
                     aria-label={isAutoScrolling ? 'स्वाध्याय प्रवाह रोकें' : 'स्वाध्याय प्रवाह शुरू करें'}
                     title={isAutoScrolling ? 'स्वाध्याय प्रवाह रोकें (विराम)' : 'स्वाध्याय प्रवाह (स्वचालित पाठ)'}
                   >
                     {isAutoScrolling ? <Pause className="w-3.5 h-3.5 fill-current shrink-0" /> : <Play className="w-3.5 h-3.5 fill-current ml-0.5 shrink-0" />}
-                    <span className="pad-action-label">{isAutoScrolling ? 'विराम' : 'स्वाध्याय प्रवाह'}</span>
+                    <span key={isAutoScrolling ? 'pause' : 'play'} className="pad-action-label">{isAutoScrolling ? 'विराम' : 'प्रवाह'}</span>
                   </button>
                 </div>
               </div>

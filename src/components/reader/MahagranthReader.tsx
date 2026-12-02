@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useRef } from 'react';
+import React, { useState, useEffect, useMemo, useRef, useCallback, memo } from 'react';
 import {
   BookOpen,
   ChevronRight,
@@ -131,6 +131,166 @@ const EPICS = [
   }
 ];
 
+interface EpicShlokaCardProps {
+  pad: SacredPad;
+  index: number;
+  selectedGranthaId: string;
+  selectedChapterId: string;
+  verseTerm: string;
+  fontSize: 'sm' | 'md' | 'lg' | 'xl';
+  showRoman: boolean;
+  isActive: boolean;
+  isBookmarked: boolean;
+  isPurportOpen: boolean;
+  isCopied: boolean;
+  onFocusVerse: (padId: string) => void;
+  onOpenShlokaPage: (pad: SacredPad) => void;
+  onCopyPad: (pad: SacredPad) => void;
+  onToggleBookmark: (padId: string) => void;
+  onTogglePurport: (padId: string) => void;
+}
+
+const STREAM_CARD_CV_STYLE: React.CSSProperties = {
+  contentVisibility: 'auto',
+  containIntrinsicSize: 'auto 220px',
+};
+
+const EpicShlokaCard = memo<EpicShlokaCardProps>(({
+  pad,
+  index,
+  selectedGranthaId,
+  selectedChapterId,
+  verseTerm,
+  fontSize,
+  showRoman,
+  isActive,
+  isBookmarked,
+  isPurportOpen,
+  isCopied,
+  onFocusVerse,
+  onOpenShlokaPage,
+  onCopyPad,
+  onToggleBookmark,
+  onTogglePurport,
+}) => {
+  return (
+    <div
+      id={`shloka-${pad.id}`}
+      onClick={() => onFocusVerse(pad.id)}
+      style={isPurportOpen ? undefined : STREAM_CARD_CV_STYLE}
+      className={`pad-stream-card scroll-mt-28 p-3.5 sm:p-6 rounded-[18px] sm:rounded-[20px] border-0 sm:border transition-colors duration-200 space-y-4 cursor-pointer select-text ${
+        isActive
+          ? 'bg-[#FFFDF9] sm:border-amber-300/70 shadow-[0_2px_12px_rgba(251,191,36,0.07)]'
+          : 'bg-white sm:bg-[#FAF8F5]/60 hover:bg-[#FAF8F5] sm:border-amber-900/10 shadow-2xs sm:shadow-none'
+      }`}
+    >
+      {/* Verse Meta Header */}
+      <div className="flex items-center justify-between pb-2.5 border-b border-amber-900/10 gap-2 flex-nowrap text-xs">
+        <div className="flex items-center gap-2 min-w-0">
+          <span className={`px-2.5 py-0.5 rounded-[6px] font-serif font-bold text-xs transition-colors shrink-0 ${
+            isActive
+              ? 'bg-amber-100 text-amber-950 border border-amber-300/60 shadow-2xs'
+              : 'bg-amber-100/40 text-amber-900 border border-amber-200/40'
+          }`}>
+            ॥ {verseTerm} {formatDevanagariNumerals(pad.verseNumber || index + 1)} ॥
+          </span>
+          <a
+            href={`/grantha/${encodeURIComponent(selectedGranthaId)}/${encodeURIComponent(selectedChapterId)}/${encodeURIComponent((pad.slug || pad.id || '').trim())}`}
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              onOpenShlokaPage(pad);
+            }}
+            className="font-serif font-semibold text-neutral-800 hover:text-amber-800 text-xs sm:text-sm hidden sm:inline truncate max-w-xs no-underline"
+            title={pad.titleDevanagari}
+          >
+            {extractShlokaHook(pad.verses?.[0]?.linesDevanagari, pad.titleDevanagari, 52)}
+          </a>
+        </div>
+
+        {/* Utility Action Buttons */}
+        <div className="flex items-center gap-1.5" onClick={(e) => e.stopPropagation()}>
+          <button
+            type="button"
+            onClick={() => onCopyPad(pad)}
+            className="w-7 h-7 rounded-full bg-white hover:bg-neutral-100 text-neutral-600 flex items-center justify-center cursor-pointer transition-colors shadow-2xs"
+            title="श्लोक प्रतिलिपि करें"
+          >
+            {isCopied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+          </button>
+          <button
+            type="button"
+            onClick={() => onToggleBookmark(pad.id)}
+            className={`w-7 h-7 rounded-full flex items-center justify-center cursor-pointer transition-colors shadow-2xs ${
+              isBookmarked ? 'bg-[#FEF08A] text-[#78350F]' : 'bg-white hover:bg-neutral-100 text-neutral-600'
+            }`}
+            title="बुकमार्क करें"
+          >
+            <Bookmark className={`w-3.5 h-3.5 ${isBookmarked ? 'fill-[#CA8A04] text-[#CA8A04]' : ''}`} />
+          </button>
+          <button
+            type="button"
+            onClick={() => onTogglePurport(pad.id)}
+            className={`px-2.5 py-1 rounded-full text-xs font-semibold flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer transition-colors shadow-2xs ${
+              isPurportOpen ? 'bg-amber-200 text-amber-950 font-bold' : 'bg-white hover:bg-amber-100/70 text-amber-900 border border-amber-200/60'
+            }`}
+          >
+            <Sparkles className="w-3 h-3 text-amber-700 shrink-0" />
+            <span className="whitespace-nowrap">भावार्थ ▾</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Verse Typography Presentation */}
+      {pad.verses && pad.verses.length > 0 && pad.verses[0]?.linesDevanagari?.length > 0 ? (
+        pad.verses.map((v, vIdx) => (
+          <div key={vIdx} className={vIdx > 0 ? 'mt-4 pt-3 border-t border-amber-900/10' : ''}>
+            <DevotionalVersePresenter
+              lines={v.linesDevanagari}
+              fontClass="font-laila"
+              fontSize={fontSize}
+              textAlignClass="text-center"
+              variant="shloka"
+              currentTheme={{
+                lineColor: 'text-[#18181B]',
+                titleColor: 'text-[#78350F]',
+                metaColor: 'text-[#92400E]'
+              }}
+              hideToolbar={true}
+            />
+            {showRoman && (v.linesDevanagari?.length ?? 0) > 0 && (
+              <div className="mt-2.5 pt-2 text-center space-y-1 text-xs sm:text-sm font-serif italic text-neutral-600">
+                {((v.linesTransliteration?.length ?? 0) > 0
+                  ? v.linesTransliteration!
+                  : v.linesDevanagari.map((l) => transliterateDevanagari(l))
+                ).map((rl, rIdx) => (
+                  <p key={rIdx}>{rl}</p>
+                ))}
+              </div>
+            )}
+            {pad.verses.length > 1 && (
+              <div className="flex items-center justify-center my-3 select-none">
+                <span className="font-serif font-bold text-xs tracking-widest text-[#92400E]">
+                  ॥ {formatDevanagariNumerals(v.stanzaNumber || vIdx + 1)} ॥
+                </span>
+              </div>
+            )}
+          </div>
+        ))
+      ) : (
+        <div className="py-4 flex flex-col items-center justify-center text-center space-y-1 select-none">
+          <IOSSpinner size="xs" theme="amber" />
+          <p className="font-serif text-xs text-neutral-500">श्लोक संकलित हो रहा है...</p>
+        </div>
+      )}
+
+      {/* Conditionally Mounted Inline Purport Drawer (Zero Closed-Card Overhead) */}
+      {isPurportOpen && <InlinePurportCard pad={pad} isOpen={true} />}
+    </div>
+  );
+});
+EpicShlokaCard.displayName = 'EpicShlokaCard';
+
 export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
   isActiveTab = true,
   initialGranthaId = 'valmiki-ramayana',
@@ -149,6 +309,7 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
   const [chapterPadas, setChapterPadas] = useState<SacredPad[]>([]);
   const [loadingChapter, setLoadingChapter] = useState<boolean>(false);
   const [activeVerseId, setActiveVerseId] = useState<string>('');
+  const [verseRenderLimit, setVerseRenderLimit] = useState<number>(30);
   const [focusedShlokaSlug, setFocusedShlokaSlug] = useState<string | null>(initialVerseId || null);
 
   useEffect(() => {
@@ -161,18 +322,22 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
       (!expectedChapter || !activeLoadedChapter || activeLoadedChapter === expectedChapter)
     ) {
       const cleanV = decodeURIComponent(initialVerseId).trim().toLowerCase();
-      const vFound = chapterPadas.find(
+      const vIdx = chapterPadas.findIndex(
         (p) =>
           p.id.toLowerCase() === cleanV ||
           (p.slug && p.slug.toLowerCase() === cleanV) ||
           (p.verseNumber && (cleanV.endsWith(`-shlok-${p.verseNumber}`) || cleanV.endsWith(`-doha-${p.verseNumber}`)))
       );
-      if (vFound) setActiveVerseId(vFound.id);
+      if (vIdx >= 0) {
+        setActiveVerseId(chapterPadas[vIdx].id);
+        setVerseRenderLimit((prev) => Math.max(prev, vIdx + 16));
+      }
     }
   }, [initialVerseId, initialChapterId, selectedGranthaId, selectedChapterId, chapterPadas]);
   const activeVerseIdRef = useRef<string>(activeVerseId);
   activeVerseIdRef.current = activeVerseId;
   const loadedChapterKeyRef = useRef<string>('');
+  const streamSentinelRef = useRef<HTMLDivElement | null>(null);
   const shlokaGridContainerRef = useRef<HTMLDivElement | null>(null);
   const isProgrammaticEpicScrollRef = useRef<boolean>(false);
   const epicScrollTimeoutRef = useRef<NodeJS.Timeout | null>(null);
@@ -544,26 +709,37 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
   }, [epicIndex]);
 
   useEffect(() => {
+    let rafId = 0;
     const updateSectionPill = () => {
       const el = sectionRefs.current[tocFilterSection];
-      if (el) {
-        setSectionPillStyle({
-          left: el.offsetLeft,
-          width: el.offsetWidth,
-          ready: true,
-        });
+      if (el && el.offsetParent !== null) {
+        const left = el.offsetLeft;
+        const width = el.offsetWidth;
+        setSectionPillStyle((prev) =>
+          prev.ready && prev.left === left && prev.width === width
+            ? prev
+            : { left, width, ready: true }
+        );
       } else {
-        setSectionPillStyle((prev) => ({ ...prev, ready: false }));
+        setSectionPillStyle((prev) => (prev.ready ? { ...prev, ready: false } : prev));
       }
     };
-    updateSectionPill();
-    const frame = requestAnimationFrame(updateSectionPill);
-    const timer = setTimeout(updateSectionPill, 40);
-    window.addEventListener('resize', updateSectionPill);
+    const schedule = () => {
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(updateSectionPill);
+    };
+    schedule();
+    window.addEventListener('resize', schedule);
+    const activeEl = sectionRefs.current[tocFilterSection];
+    let ro: ResizeObserver | null = null;
+    if (activeEl && typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(schedule);
+      ro.observe(activeEl);
+    }
     return () => {
-      cancelAnimationFrame(frame);
-      clearTimeout(timer);
-      window.removeEventListener('resize', updateSectionPill);
+      cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', schedule);
+      ro?.disconnect();
     };
   }, [tocFilterSection, sectionsList]);
 
@@ -591,23 +767,22 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
   useEffect(() => {
     const updateChapterPill = () => {
       const el = chapterItemRefs.current[selectedChapterId];
-      if (el) {
-        setChapterPillStyle({
-          top: el.offsetTop,
-          height: el.offsetHeight,
-          ready: true,
-        });
+      if (el && el.offsetParent !== null) {
+        const nextTop = el.offsetTop;
+        const nextHeight = el.offsetHeight;
+        setChapterPillStyle((prev) =>
+          prev.ready && prev.top === nextTop && prev.height === nextHeight
+            ? prev
+            : { top: nextTop, height: nextHeight, ready: true }
+        );
       } else {
-        setChapterPillStyle((prev) => ({ ...prev, ready: false }));
+        setChapterPillStyle((prev) => (prev.ready ? { ...prev, ready: false } : prev));
       }
     };
-    updateChapterPill();
     const frame = requestAnimationFrame(updateChapterPill);
-    const timer = setTimeout(updateChapterPill, 40);
     window.addEventListener('resize', updateChapterPill);
     return () => {
       cancelAnimationFrame(frame);
-      clearTimeout(timer);
       window.removeEventListener('resize', updateChapterPill);
     };
   }, [selectedChapterId, filteredChapters]);
@@ -631,7 +806,7 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
   useEffect(() => {
     const updateShlokaPill = () => {
       const el = shlokaGridRefs.current[activeVerseId];
-      if (el) {
+      if (el && el.offsetParent !== null) {
         const nextLeft = el.offsetLeft;
         const nextTop = el.offsetTop;
         const nextWidth = el.offsetWidth;
@@ -657,16 +832,37 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
     };
   }, [activeVerseId, chapterPadas]);
 
-  // Active Shloka ScrollSpy: Mounted once per chapter (zero disconnect/reconnect flicker loop!)
+  // Progressive Scroll-Expand Sentinel: mounts remaining shlokas smoothly as reader scrolls
+  useEffect(() => {
+    if (typeof window === 'undefined' || !('IntersectionObserver' in window) || verseRenderLimit >= chapterPadas.length) {
+      return;
+    }
+    const sentinel = streamSentinelRef.current;
+    if (!sentinel) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setVerseRenderLimit((prev) => Math.min(chapterPadas.length, prev + 25));
+        }
+      },
+      { root: null, rootMargin: '600px 0px', threshold: 0 }
+    );
+    observer.observe(sentinel);
+    return () => observer.disconnect();
+  }, [chapterPadas.length, verseRenderLimit]);
+
+  // Active Shloka ScrollSpy with cooldown + boundary hysteresis (eliminates flicker/ping-pong)
   useEffect(() => {
     if (typeof window === 'undefined' || !('IntersectionObserver' in window) || chapterPadas.length === 0) {
       return;
     }
 
-    let spyTimer: ReturnType<typeof setTimeout> | null = null;
+    let lastCommitAt = 0;
     const observer = new IntersectionObserver(
       (entries) => {
         if (isProgrammaticEpicScrollRef.current) return;
+        const now = Date.now();
+        if (now - lastCommitAt < 140) return;
 
         const visibleEntries = entries.filter((e) => e.isIntersecting);
         if (visibleEntries.length === 0) return;
@@ -676,26 +872,33 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
         );
         const topEntry = visibleEntries[0];
         const shlokaId = topEntry.target.id.replace('shloka-', '');
+        const currentActiveId = activeVerseIdRef.current;
 
-        if (shlokaId && shlokaId !== activeVerseIdRef.current) {
-          if (spyTimer) clearTimeout(spyTimer);
-          spyTimer = setTimeout(() => {
-            if (isProgrammaticEpicScrollRef.current || shlokaId === activeVerseIdRef.current) return;
-            setActiveVerseId(shlokaId);
+        if (!shlokaId || shlokaId === currentActiveId) return;
 
-            // Bounded internal scroll ONLY inside the sidebar grid box (never hijacks window scroll)
-            const container = shlokaGridContainerRef.current;
-            const gridEl = shlokaGridRefs.current[shlokaId];
-            if (container && gridEl) {
-              const elTop = gridEl.offsetTop;
-              const elBottom = elTop + gridEl.offsetHeight;
-              if (elTop < container.scrollTop) {
-                container.scrollTop = Math.max(0, elTop - 6);
-              } else if (elBottom > container.scrollTop + container.clientHeight) {
-                container.scrollTop = elBottom - container.clientHeight + 6;
-              }
-            }
-          }, 90);
+        const currentEl = currentActiveId ? document.getElementById(`shloka-${currentActiveId}`) : null;
+        if (currentEl) {
+          const curRect = currentEl.getBoundingClientRect();
+          const curVisible = curRect.bottom > 110 && curRect.top < window.innerHeight * 0.55;
+          const nextDist = Math.abs(topEntry.boundingClientRect.top - 160);
+          const curDist = Math.abs(curRect.top - 160);
+          if (curVisible && curDist <= nextDist + 40) return;
+        }
+
+        lastCommitAt = now;
+        setActiveVerseId(shlokaId);
+
+        // Bounded internal scroll ONLY inside the sidebar grid box (never hijacks window scroll)
+        const container = shlokaGridContainerRef.current;
+        const gridEl = shlokaGridRefs.current[shlokaId];
+        if (container && gridEl) {
+          const elTop = gridEl.offsetTop;
+          const elBottom = elTop + gridEl.offsetHeight;
+          if (elTop < container.scrollTop) {
+            container.scrollTop = Math.max(0, elTop - 6);
+          } else if (elBottom > container.scrollTop + container.clientHeight) {
+            container.scrollTop = elBottom - container.clientHeight + 6;
+          }
         }
       },
       {
@@ -709,10 +912,9 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
     shlokaItems.forEach((item) => observer.observe(item));
 
     return () => {
-      if (spyTimer) clearTimeout(spyTimer);
       observer.disconnect();
     };
-  }, [chapterPadas]);
+  }, [chapterPadas, verseRenderLimit]);
 
   const activePad = useMemo(() => {
     return chapterPadas.find((p) => p.id === activeVerseId) || chapterPadas[0] || null;
@@ -722,23 +924,39 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
     return chapterPadas.findIndex((p) => p.id === activeVerseId);
   }, [chapterPadas, activeVerseId]);
 
+  // Strictly decouple Dedicated Spotlight Verse from ScrollSpy activeVerseId to prevent height-jump flicker
+  const { focusedPad, focusedPadIndex } = useMemo(() => {
+    if (!focusedShlokaSlug || chapterPadas.length === 0) {
+      return { focusedPad: null as SacredPad | null, focusedPadIndex: -1 };
+    }
+    const cleanV = decodeURIComponent(focusedShlokaSlug).trim().toLowerCase();
+    const idx = chapterPadas.findIndex(
+      (p) =>
+        p.id.toLowerCase() === cleanV ||
+        (p.slug && p.slug.toLowerCase() === cleanV) ||
+        (p.verseNumber && (cleanV.endsWith(`-shlok-${p.verseNumber}`) || cleanV.endsWith(`-doha-${p.verseNumber}`)))
+    );
+    if (idx >= 0) return { focusedPad: chapterPadas[idx], focusedPadIndex: idx };
+    return { focusedPad: chapterPadas[0] || null, focusedPadIndex: chapterPadas.length > 0 ? 0 : -1 };
+  }, [focusedShlokaSlug, chapterPadas]);
+
   const focusedShlokaSeo = useMemo(() => {
-    if (!focusedShlokaSlug || !activePad || !currentChapter || loadingChapter || loadingGranthaId) return null;
-    if (activePad.chapterId && selectedChapterId && activePad.chapterId !== selectedChapterId) return null;
-    const allDev = (activePad.verses || []).flatMap((v) => v.linesDevanagari || []).filter(Boolean);
-    const allEng = (activePad.verses || []).flatMap((v) => v.linesEnglish || []).filter(Boolean);
+    if (!focusedShlokaSlug || !focusedPad || !currentChapter || loadingChapter || loadingGranthaId) return null;
+    if (focusedPad.chapterId && selectedChapterId && focusedPad.chapterId !== selectedChapterId) return null;
+    const allDev = (focusedPad.verses || []).flatMap((v) => v.linesDevanagari || []).filter(Boolean);
+    const allEng = (focusedPad.verses || []).flatMap((v) => v.linesEnglish || []).filter(Boolean);
     return buildShlokaSeoMeta({
       epicId: selectedGranthaId,
       epicName: currentEpicConfig.name,
       epicAuthor: currentEpicConfig.author,
       chapterId: selectedChapterId,
       chapterName: currentChapter.name,
-      verseNumber: activePad.verseNumber || activeVerseIndex + 1,
+      verseNumber: focusedPad.verseNumber || focusedPadIndex + 1,
       linesDevanagari: allDev,
       linesEnglish: allEng,
-      fallbackTitle: activePad.titleDevanagari,
+      fallbackTitle: focusedPad.titleDevanagari,
     });
-  }, [focusedShlokaSlug, activePad, currentChapter, loadingChapter, loadingGranthaId, selectedGranthaId, currentEpicConfig, selectedChapterId, activeVerseIndex]);
+  }, [focusedShlokaSlug, focusedPad, currentChapter, loadingChapter, loadingGranthaId, selectedGranthaId, currentEpicConfig, selectedChapterId, focusedPadIndex]);
 
   useEffect(() => {
     if (!isActiveTab || !focusedShlokaSeo || typeof document === 'undefined') return;
@@ -747,9 +965,14 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
     if (descEl) descEl.setAttribute('content', focusedShlokaSeo.metaDescription);
   }, [isActiveTab, focusedShlokaSeo]);
 
-  const handleOpenShlokaPage = (pad: SacredPad) => {
+  const handleOpenShlokaPage = useCallback((pad: SacredPad) => {
     const targetSlug = (pad.slug || pad.id || '').trim();
     if (!targetSlug) return;
+    isProgrammaticEpicScrollRef.current = true;
+    if (epicScrollTimeoutRef.current) clearTimeout(epicScrollTimeoutRef.current);
+    epicScrollTimeoutRef.current = setTimeout(() => {
+      isProgrammaticEpicScrollRef.current = false;
+    }, 550);
     setActiveVerseId(pad.id);
     setFocusedShlokaSlug(targetSlug);
     if (typeof window !== 'undefined') {
@@ -762,7 +985,7 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } catch {}
     }
-  };
+  }, [selectedGranthaId, selectedChapterId]);
 
   const handleExitFocusedShloka = () => {
     setFocusedShlokaSlug(null);
@@ -788,8 +1011,8 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
     }
   };
 
-  const prevFocusedPad = activeVerseIndex > 0 ? chapterPadas[activeVerseIndex - 1] : null;
-  const nextFocusedPad = activeVerseIndex >= 0 && activeVerseIndex < chapterPadas.length - 1 ? chapterPadas[activeVerseIndex + 1] : null;
+  const prevFocusedPad = focusedPadIndex > 0 ? chapterPadas[focusedPadIndex - 1] : null;
+  const nextFocusedPad = focusedPadIndex >= 0 && focusedPadIndex < chapterPadas.length - 1 ? chapterPadas[focusedPadIndex + 1] : null;
 
   const handleSelectGrantha = (gId: string) => {
     if (gId === selectedGranthaId && !loadingGranthaId) return;
@@ -836,6 +1059,7 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
     }, 450);
 
     setFocusedShlokaSlug(null);
+    setVerseRenderLimit(30);
     navigationProgress.start();
     setSelectedChapterId(normChId);
     // Crucial: reset chapter padas immediately so previous chapter verses never linger
@@ -890,19 +1114,29 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
     }
   };
 
-  const handleCopyPad = (pad: SacredPad) => {
+  const handleFocusVerse = useCallback((padId: string) => {
+    setActiveVerseId((prev) => (prev === padId ? prev : padId));
+  }, []);
+
+  const handleCopyPad = useCallback((pad: SacredPad) => {
     const text = (pad.verses?.[0]?.linesDevanagari || []).join('\n') || pad.titleDevanagari;
     navigator.clipboard?.writeText(text);
     setCopiedSlug(pad.slug || pad.id);
     setTimeout(() => setCopiedSlug(null), 2500);
-  };
+  }, []);
 
-  const handleToggleBookmark = (padId: string) => {
-    const exists = bookmarkedIds.includes(padId);
-    const updated = exists ? bookmarkedIds.filter((id) => id !== padId) : [...bookmarkedIds, padId];
-    setBookmarkedIds(updated);
-    saveCachedBookmarks(updated);
-  };
+  const handleToggleBookmark = useCallback((padId: string) => {
+    setBookmarkedIds((prev) => {
+      const exists = prev.includes(padId);
+      const updated = exists ? prev.filter((id) => id !== padId) : [...prev, padId];
+      saveCachedBookmarks(updated);
+      return updated;
+    });
+  }, []);
+
+  const handleTogglePurport = useCallback((padId: string) => {
+    setActivePurportId((prev) => (prev === padId ? null : padId));
+  }, []);
 
   return (
     <div className="w-full pb-20 sm:pb-24 md:pb-16 pt-0 sm:pt-4 px-0 sm:px-0">
@@ -957,10 +1191,10 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
                 अखण्ड मूल शास्त्र एवं ऑन-डिमांड त्वरित पाठ
               </span>
             </div>
-            <h1 className="font-rozha font-bold text-xl sm:text-3xl text-neutral-900 mt-1 flex items-center gap-2">
+            <h2 className="font-rozha font-bold text-xl sm:text-2xl text-neutral-900 mt-1 flex items-center gap-2">
               <BookOpen className="w-4 h-4 sm:w-5 sm:h-5 text-amber-600 shrink-0" />
               <span>{currentEpicConfig.name}</span>
-            </h1>
+            </h2>
             <p className="hidden sm:block text-xs sm:text-sm text-neutral-500 mt-0.5 max-w-2xl">
               {currentEpicConfig.description} • प्रणेता: <strong className="text-neutral-800">{currentEpicConfig.author}</strong>
             </p>
@@ -1245,6 +1479,7 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
                           chapterItemRefs.current[ch.id] = el;
                         }}
                         href={`/grantha/${encodeURIComponent(selectedGranthaId)}/${encodeURIComponent(ch.id)}`}
+                        style={{ contentVisibility: 'auto', containIntrinsicSize: 'auto 56px' }}
                         onClick={(e) => {
                           if (!e.metaKey && !e.ctrlKey) {
                             e.preventDefault();
@@ -1534,13 +1769,21 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
                 <div className="text-[10.5px] font-serif font-bold text-amber-800 truncate">
                   {currentEpicConfig.name} • {!loadingGranthaId && currentChapter?.section ? currentChapter.section : 'पारायण'}
                 </div>
-                <h2 className="font-rozha text-base font-bold text-neutral-900 truncate leading-tight">
-                  {!loadingGranthaId && currentChapter ? currentChapter.name : 'पावन पाठ'}
-                </h2>
+                {focusedShlokaSeo ? (
+                  <p className="font-rozha text-lg font-bold text-neutral-900 leading-snug mt-0.5">
+                    {focusedShlokaSeo.h1Title}
+                  </p>
+                ) : (
+                  <h2 className="font-rozha text-base font-bold text-neutral-900 truncate leading-tight">
+                    {!loadingGranthaId && currentChapter ? currentChapter.name : 'पावन पाठ'}
+                  </h2>
+                )}
                 <div className="text-[11px] font-serif text-neutral-500">
                   {loadingGranthaId || loadingChapter
                     ? 'संकलित हो रहा है...'
-                    : `${formatDevanagariNumerals(chapterPadas.length)} ${currentEpicConfig.verseTerm}`}
+                    : focusedShlokaSeo
+                      ? `${currentChapter?.name || ''} • ${focusedShlokaSeo.refLabel}`
+                      : `${formatDevanagariNumerals(chapterPadas.length)} ${currentEpicConfig.verseTerm}`}
                 </div>
               </div>
             </div>
@@ -1598,8 +1841,8 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
             </div>
           ) : (
             <div className={`space-y-6 transition-opacity duration-200 ${loadingChapter ? 'opacity-50 pointer-events-none' : 'opacity-100'}`}>
-              {/* Dedicated Shloka Spotlight View (matches Padavali Reading Cleanliness) */}
-              {focusedShlokaSeo && activePad && (
+              {/* Dedicated Shloka Spotlight View (decoupled from ScrollSpy to prevent flicker/jumps) */}
+              {focusedShlokaSeo && focusedPad && (
                 <section aria-label="चयनित श्लोक पाठ" className="space-y-5 mb-8">
                   <div
                     style={{ cornerShape: 'squircle' } as React.CSSProperties}
@@ -1613,9 +1856,9 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
                       <span className="h-px w-8 bg-amber-800/20" />
                     </div>
 
-                    {(activePad.verses && activePad.verses.length > 0 && activePad.verses[0]?.linesDevanagari?.length > 0
-                      ? activePad.verses
-                      : [{ stanzaNumber: 1, linesDevanagari: [activePad.titleDevanagari], linesTransliteration: [], linesEnglish: [] }]
+                    {(focusedPad.verses && focusedPad.verses.length > 0 && focusedPad.verses[0]?.linesDevanagari?.length > 0
+                      ? focusedPad.verses
+                      : [{ stanzaNumber: 1, linesDevanagari: [focusedPad.titleDevanagari], linesTransliteration: [], linesEnglish: [] }]
                     ).map((stanza, sIdx) => (
                       <div key={`${stanza.stanzaNumber}-${sIdx}`} className="max-w-2xl mx-auto text-center space-y-3">
                         <DevotionalVersePresenter
@@ -1650,30 +1893,30 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
                     ))}
 
                     <div className="pt-2">
-                      <InlinePurportCard pad={activePad} isOpen={true} />
+                      <InlinePurportCard pad={focusedPad} isOpen={true} autoFetch={false} />
                     </div>
                   </div>
 
-                  {/* Clean Bidirectional Shloka Navigation */}
+                  {/* Clean Bidirectional Shloka Navigation (Single crisp row on mobile & desktop) */}
                   <nav
                     aria-label="श्लोक क्रम"
-                    className="rounded-[16px] bg-[#FAF8F4] p-2 sm:p-2.5 flex flex-wrap items-center justify-between gap-2"
+                    className="rounded-[16px] bg-[#FAF8F4] p-1.5 sm:p-2.5 flex items-center justify-between gap-1.5 sm:gap-2"
                   >
                     {prevFocusedPad ? (
                       <button
                         type="button"
                         onClick={() => handleOpenShlokaPage(prevFocusedPad)}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[10px] bg-white hover:bg-[#FEF08A] text-xs font-serif font-bold text-[#78350F] cursor-pointer transition-colors shadow-[0_1px_2px_rgba(24,24,27,0.03)]"
+                        className="inline-flex items-center gap-1 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-[10px] bg-white hover:bg-[#FEF08A] text-[11px] sm:text-xs font-serif font-bold text-[#78350F] cursor-pointer transition-colors shadow-[0_1px_2px_rgba(24,24,27,0.03)] whitespace-nowrap"
                       >
-                        <ChevronLeft className="w-3.5 h-3.5" />
-                        <span>पूर्व {currentEpicConfig.verseTerm} ({formatDevanagariNumerals(prevFocusedPad.verseNumber || activeVerseIndex)})</span>
+                        <ChevronLeft className="w-3.5 h-3.5 shrink-0" />
+                        <span>पूर्व ({formatDevanagariNumerals(prevFocusedPad.verseNumber || focusedPadIndex)})</span>
                       </button>
                     ) : <span />}
 
                     <button
                       type="button"
                       onClick={handleExitFocusedShloka}
-                      className="px-3 py-1.5 rounded-[10px] text-xs font-serif font-semibold text-amber-900 hover:bg-white cursor-pointer transition-colors"
+                      className="px-2 sm:px-3 py-1.5 rounded-[10px] text-[11px] sm:text-xs font-serif font-semibold text-amber-900 hover:bg-white cursor-pointer transition-colors whitespace-nowrap truncate"
                     >
                       संपूर्ण {currentEpicConfig.chapterTerm} ({formatDevanagariNumerals(chapterPadas.length)})
                     </button>
@@ -1682,10 +1925,10 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
                       <button
                         type="button"
                         onClick={() => handleOpenShlokaPage(nextFocusedPad)}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[10px] bg-[#FEF08A] hover:bg-[#FDE047] text-xs font-serif font-bold text-[#78350F] cursor-pointer transition-colors"
+                        className="inline-flex items-center gap-1 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-[10px] bg-[#FEF08A] hover:bg-[#FDE047] text-[11px] sm:text-xs font-serif font-bold text-[#78350F] cursor-pointer transition-colors whitespace-nowrap"
                       >
-                        <span>अगला {currentEpicConfig.verseTerm} ({formatDevanagariNumerals(nextFocusedPad.verseNumber || activeVerseIndex + 2)})</span>
-                        <ChevronRight className="w-3.5 h-3.5" />
+                        <span>अगला ({formatDevanagariNumerals(nextFocusedPad.verseNumber || focusedPadIndex + 2)})</span>
+                        <ChevronRight className="w-3.5 h-3.5 shrink-0" />
                       </button>
                     ) : <span />}
                   </nav>
@@ -1703,129 +1946,41 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
               )}
 
               {chapterPadas
-                .filter((pad) => !(focusedShlokaSeo && activePad && pad.id === activePad.id))
-                .map((pad, idx) => {
-                const isBookmarked = bookmarkedIds.includes(pad.id);
-                const isPurportOpen = activePurportId === pad.id;
-                const isCopied = copiedSlug === (pad.slug || pad.id);
-                const isActive = activeVerseId === pad.id;
-
-                return (
-                  <div
+                .filter((pad) => !(focusedShlokaSeo && focusedPad && pad.id === focusedPad.id))
+                .slice(0, verseRenderLimit)
+                .map((pad, idx) => (
+                  <EpicShlokaCard
                     key={pad.id}
-                    id={`shloka-${pad.id}`}
-                    onClick={() => setActiveVerseId(pad.id)}
-                    className={`pad-stream-card scroll-mt-28 p-3.5 sm:p-6 rounded-[18px] sm:rounded-[20px] border-0 sm:border transition-colors duration-200 space-y-4 cursor-pointer select-text ${
-                      isActive
-                        ? 'bg-[#FFFDF9] sm:border-amber-300/70 shadow-[0_2px_12px_rgba(251,191,36,0.07)]'
-                        : 'bg-white sm:bg-[#FAF8F5]/60 hover:bg-[#FAF8F5] sm:border-amber-900/10 shadow-2xs sm:shadow-none'
-                    }`}
+                    pad={pad}
+                    index={idx}
+                    selectedGranthaId={selectedGranthaId}
+                    selectedChapterId={selectedChapterId}
+                    verseTerm={currentEpicConfig.verseTerm}
+                    fontSize={fontSize}
+                    showRoman={showRoman}
+                    isActive={activeVerseId === pad.id}
+                    isBookmarked={bookmarkedIds.includes(pad.id)}
+                    isPurportOpen={activePurportId === pad.id}
+                    isCopied={copiedSlug === (pad.slug || pad.id)}
+                    onFocusVerse={handleFocusVerse}
+                    onOpenShlokaPage={handleOpenShlokaPage}
+                    onCopyPad={handleCopyPad}
+                    onToggleBookmark={handleToggleBookmark}
+                    onTogglePurport={handleTogglePurport}
+                  />
+                ))}
+
+              {chapterPadas.length > verseRenderLimit && (
+                <div ref={streamSentinelRef} className="py-4 flex items-center justify-center">
+                  <button
+                    type="button"
+                    onClick={() => setVerseRenderLimit((prev) => Math.min(chapterPadas.length, prev + 30))}
+                    className="px-4 py-2 rounded-full bg-[#FAF8F4] hover:bg-[#FEF08A] text-xs font-serif font-bold text-[#78350F] border border-amber-900/15 transition-colors cursor-pointer"
                   >
-                    {/* Verse Meta Header */}
-                    <div className="flex items-center justify-between pb-2.5 border-b border-amber-900/10 gap-2 flex-nowrap text-xs">
-                      <div className="flex items-center gap-2 min-w-0">
-                        <span className={`px-2.5 py-0.5 rounded-[6px] font-serif font-bold text-xs transition-colors shrink-0 ${
-                          isActive
-                            ? 'bg-amber-100 text-amber-950 border border-amber-300/60 shadow-2xs'
-                            : 'bg-amber-100/40 text-amber-900 border border-amber-200/40'
-                        }`}>
-                          ॥ {currentEpicConfig.verseTerm} {formatDevanagariNumerals(pad.verseNumber || idx + 1)} ॥
-                        </span>
-                        <a
-                          href={`/grantha/${encodeURIComponent(selectedGranthaId)}/${encodeURIComponent(selectedChapterId)}/${encodeURIComponent((pad.slug || pad.id || '').trim())}`}
-                          onClick={(e) => {
-                            e.preventDefault();
-                            e.stopPropagation();
-                            handleOpenShlokaPage(pad);
-                          }}
-                          className="font-serif font-semibold text-neutral-800 hover:text-amber-800 text-xs sm:text-sm hidden sm:inline truncate max-w-xs no-underline"
-                          title={pad.titleDevanagari}
-                        >
-                          {extractShlokaHook(pad.verses?.[0]?.linesDevanagari, pad.titleDevanagari, 52)}
-                        </a>
-                      </div>
-
-                      {/* Utility Action Buttons */}
-                      <div className="flex items-center gap-1.5" onClick={(e) => e.stopPropagation()}>
-                        <button
-                          type="button"
-                          onClick={() => handleCopyPad(pad)}
-                          className="w-7 h-7 rounded-full bg-white hover:bg-neutral-100 text-neutral-600 flex items-center justify-center cursor-pointer transition-colors shadow-2xs"
-                          title="श्लोक प्रतिलिपि करें"
-                        >
-                          {isCopied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => handleToggleBookmark(pad.id)}
-                          className={`w-7 h-7 rounded-full flex items-center justify-center cursor-pointer transition-colors shadow-2xs ${
-                            isBookmarked ? 'bg-[#FEF08A] text-[#78350F]' : 'bg-white hover:bg-neutral-100 text-neutral-600'
-                          }`}
-                          title="बुकमार्क करें"
-                        >
-                          <Bookmark className={`w-3.5 h-3.5 ${isBookmarked ? 'fill-[#CA8A04] text-[#CA8A04]' : ''}`} />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setActivePurportId(isPurportOpen ? null : pad.id)}
-                          className={`px-2.5 py-1 rounded-full text-xs font-semibold flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer transition-colors shadow-2xs ${
-                            isPurportOpen ? 'bg-amber-200 text-amber-950 font-bold' : 'bg-white hover:bg-amber-100/70 text-amber-900 border border-amber-200/60'
-                          }`}
-                        >
-                          <Sparkles className="w-3 h-3 text-amber-700 shrink-0" />
-                          <span className="whitespace-nowrap">भावार्थ ▾</span>
-                        </button>
-                      </div>
-                    </div>
-
-                    {/* Verse Typography Presentation */}
-                    {pad.verses && pad.verses.length > 0 && pad.verses[0]?.linesDevanagari?.length > 0 ? (
-                      pad.verses.map((v, vIdx) => (
-                        <div key={vIdx} className={vIdx > 0 ? 'mt-4 pt-3 border-t border-amber-900/10' : ''}>
-                          <DevotionalVersePresenter
-                            lines={v.linesDevanagari}
-                            fontClass="font-laila"
-                            fontSize={fontSize}
-                            textAlignClass="text-center"
-                            variant="shloka"
-                            currentTheme={{
-                              lineColor: 'text-[#18181B]',
-                              titleColor: 'text-[#78350F]',
-                              metaColor: 'text-[#92400E]'
-                            }}
-                            hideToolbar={true}
-                          />
-                          {showRoman && (v.linesDevanagari?.length ?? 0) > 0 && (
-                            <div className="mt-2.5 pt-2 text-center space-y-1 text-xs sm:text-sm font-serif italic text-neutral-600">
-                              {((v.linesTransliteration?.length ?? 0) > 0
-                                ? v.linesTransliteration!
-                                : v.linesDevanagari.map((l) => transliterateDevanagari(l))
-                              ).map((rl, rIdx) => (
-                                <p key={rIdx}>{rl}</p>
-                              ))}
-                            </div>
-                          )}
-                          {pad.verses.length > 1 && (
-                            <div className="flex items-center justify-center my-3 select-none">
-                              <span className="font-serif font-bold text-xs tracking-widest text-[#92400E]">
-                                ॥ {formatDevanagariNumerals(v.stanzaNumber || vIdx + 1)} ॥
-                              </span>
-                            </div>
-                          )}
-                        </div>
-                      ))
-                    ) : (
-                      <div className="py-4 flex flex-col items-center justify-center text-center space-y-1 select-none">
-                        <IOSSpinner size="xs" theme="amber" />
-                        <p className="font-serif text-xs text-neutral-500">श्लोक संकलित हो रहा है...</p>
-                      </div>
-                    )}
-
-                    {/* Inline Purport Drawer */}
-                    <InlinePurportCard pad={pad} isOpen={isPurportOpen} />
-                  </div>
-                );
-              })}
+                    शेष {formatDevanagariNumerals(chapterPadas.length - verseRenderLimit)} {currentEpicConfig.verseTerm} और दिखाएँ
+                  </button>
+                </div>
+              )}
             </div>
           )}
 
@@ -2055,7 +2210,9 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
                   </span>
                   <div
                     ref={shlokaGridContainerRef}
-                    className="relative grid grid-cols-5 gap-1.5 max-h-[30vh] overflow-y-auto no-scrollbar pt-1 p-0.5"
+                    dir="ltr"
+                    translate="no"
+                    className="notranslate relative grid grid-cols-5 gap-1.5 max-h-[30vh] overflow-y-auto no-scrollbar pt-1 p-0.5"
                   >
                     {/* Dynamic 2D Elastic Sliding Indicator Bar */}
                     {shlokaPillStyle.ready && (
@@ -2086,9 +2243,14 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
                             epicScrollTimeoutRef.current = setTimeout(() => {
                               isProgrammaticEpicScrollRef.current = false;
                             }, 900);
+                            if (idx + 1 > verseRenderLimit) {
+                              setVerseRenderLimit(Math.min(chapterPadas.length, idx + 16));
+                            }
                             setActiveVerseId(pad.id);
-                            const el = document.getElementById(`shloka-${pad.id}`);
-                            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                            requestAnimationFrame(() => {
+                              const el = document.getElementById(`shloka-${pad.id}`);
+                              if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                            });
                           }}
                           className={`relative z-10 h-7 rounded-[6px] text-[11px] font-mono font-semibold transition-colors duration-150 cursor-pointer flex items-center justify-center select-none ${
                             isSelected
