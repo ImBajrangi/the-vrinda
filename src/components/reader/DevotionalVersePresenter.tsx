@@ -32,6 +32,7 @@ const SHLOKA_SPEAKER_RE =
 const SHLOKA_METER_RE = /^॥\s*(दोहा|चौपाई|सोरठा|छन्द|छंद|श्लोक|सवैया|कवित्त)\s*॥$/u;
 const SHLOKA_STRAY_LINE_RE =
   /^(?:ॐ\s*नमश्चण्डिकायै|ध्यान|\(अनुष्टुप्\)|[।॥|]+|\*+|-+|मासपारायण|.*विश्राम|\([^)]*समाप्त\))$/u;
+const TRAILING_CITATION_RE = /\s*(?:॥|।।)\s*([\d०-९]+(?:\.[\d०-९]+)*(?:\s*[खगघक]?))\s*(?:॥|।।)\s*$/u;
 
 function renderShlokaLayout(
   rawLines: string[],
@@ -52,14 +53,17 @@ function renderShlokaLayout(
   type Block =
     | { kind: 'speaker'; text: string }
     | { kind: 'meter'; text: string }
-    | { kind: 'stanza'; lines: string[] };
+    | { kind: 'stanza'; lines: string[]; citations: string[] };
 
   const blocks: Block[] = [];
-  let buf: string[] = [];
+  let bufLines: string[] = [];
+  let bufCitations: string[] = [];
+
   const flushBuf = () => {
-    if (buf.length > 0) {
-      blocks.push({ kind: 'stanza', lines: buf });
-      buf = [];
+    if (bufLines.length > 0) {
+      blocks.push({ kind: 'stanza', lines: bufLines, citations: bufCitations });
+      bufLines = [];
+      bufCitations = [];
     }
   };
 
@@ -75,21 +79,32 @@ function renderShlokaLayout(
       blocks.push({ kind: 'meter', text: `॥ ${mm[1]} ॥` });
       continue;
     }
-    buf.push(line);
-    if (/([॥\u0965]|\|\||॥\s*[\d०-९]+(?:\.[\d०-९]+)*\s*॥|।।\s*[\d०-९]+(?:\.[\d०-९]+)*\s*।।)\s*$/u.test(line)) {
-      flushBuf();
+
+    // Extract inline trailing verse reference marker (e.g. "।।1.1.26।।") so it renders cleanly BELOW the verse
+    const citMatch = line.match(TRAILING_CITATION_RE);
+    if (citMatch) {
+      const stripped = line.slice(0, citMatch.index).trim();
+      const normalizedLine = stripped
+        ? /[।॥|]$/.test(stripped)
+          ? stripped
+          : `${stripped} ।`
+        : '';
+      if (normalizedLine) bufLines.push(normalizedLine);
+      bufCitations.push(citMatch[1].trim());
+    } else {
+      bufLines.push(line);
     }
   }
   flushBuf();
 
   return (
-    <div className={`space-y-3 py-1 select-text ${textAlignClass}`}>
+    <div className={`space-y-4 py-1 select-text ${textAlignClass}`}>
       {blocks.map((blk, bIdx) => {
         if (blk.kind === 'speaker') {
           return (
             <p
               key={bIdx}
-              className="text-xs sm:text-sm font-serif font-bold text-amber-800 tracking-wide pt-0.5"
+              className="text-xs sm:text-sm font-serif font-semibold text-amber-800 tracking-wide pt-0.5"
             >
               — {blk.text} —
             </p>
@@ -104,16 +119,27 @@ function renderShlokaLayout(
             </div>
           );
         }
+        const citationLabel =
+          blk.citations.length === 1
+            ? `।।${blk.citations[0]}।।`
+            : blk.citations.length > 1
+              ? `।।${blk.citations[0]} – ${blk.citations[blk.citations.length - 1]}।।`
+              : '';
         return (
-          <div key={bIdx} className="space-y-1.5">
+          <div key={bIdx} className="space-y-1.5 sm:space-y-2">
             {blk.lines.map((ln, lIdx) => (
               <p
                 key={lIdx}
-                className={`${fontClass} font-normal tracking-normal ${lineColor} ${verseSizeClass}`}
+                className={`${fontClass} ${lIdx === 0 ? 'font-semibold' : 'font-normal sm:font-medium'} tracking-normal ${lineColor} ${verseSizeClass}`}
               >
                 {ln}
               </p>
             ))}
+            {citationLabel && (
+              <p className="pt-1.5 text-center font-serif text-xs sm:text-sm font-semibold tracking-wider text-amber-800/85 select-none">
+                {citationLabel}
+              </p>
+            )}
           </div>
         );
       })}

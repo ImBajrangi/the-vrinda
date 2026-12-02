@@ -153,7 +153,13 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
 
   useEffect(() => {
     setFocusedShlokaSlug(initialVerseId || null);
-    if (initialVerseId && chapterPadas.length > 0) {
+    const activeLoadedChapter = chapterPadas[0]?.chapterId;
+    const expectedChapter = initialChapterId ? normalizeEpicChapterSlug(selectedGranthaId, initialChapterId) : selectedChapterId;
+    if (
+      initialVerseId &&
+      chapterPadas.length > 0 &&
+      (!expectedChapter || !activeLoadedChapter || activeLoadedChapter === expectedChapter)
+    ) {
       const cleanV = decodeURIComponent(initialVerseId).trim().toLowerCase();
       const vFound = chapterPadas.find(
         (p) =>
@@ -163,7 +169,7 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
       );
       if (vFound) setActiveVerseId(vFound.id);
     }
-  }, [initialVerseId, chapterPadas]);
+  }, [initialVerseId, initialChapterId, selectedGranthaId, selectedChapterId, chapterPadas]);
   const activeVerseIdRef = useRef<string>(activeVerseId);
   activeVerseIdRef.current = activeVerseId;
   const loadedChapterKeyRef = useRef<string>('');
@@ -717,7 +723,8 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
   }, [chapterPadas, activeVerseId]);
 
   const focusedShlokaSeo = useMemo(() => {
-    if (!focusedShlokaSlug || !activePad || !currentChapter) return null;
+    if (!focusedShlokaSlug || !activePad || !currentChapter || loadingChapter || loadingGranthaId) return null;
+    if (activePad.chapterId && selectedChapterId && activePad.chapterId !== selectedChapterId) return null;
     const allDev = (activePad.verses || []).flatMap((v) => v.linesDevanagari || []).filter(Boolean);
     const allEng = (activePad.verses || []).flatMap((v) => v.linesEnglish || []).filter(Boolean);
     return buildShlokaSeoMeta({
@@ -731,7 +738,7 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
       linesEnglish: allEng,
       fallbackTitle: activePad.titleDevanagari,
     });
-  }, [focusedShlokaSlug, activePad, currentChapter, selectedGranthaId, currentEpicConfig, selectedChapterId, activeVerseIndex]);
+  }, [focusedShlokaSlug, activePad, currentChapter, loadingChapter, loadingGranthaId, selectedGranthaId, currentEpicConfig, selectedChapterId, activeVerseIndex]);
 
   useEffect(() => {
     if (!isActiveTab || !focusedShlokaSeo || typeof document === 'undefined') return;

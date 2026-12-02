@@ -1112,10 +1112,21 @@ export function App({
       if (SacredDatabase.isEpicGrantha(pad.collectionId)) {
         setSelectedEpicGranthaId(pad.collectionId);
         const mapped = mapPadToEpicChapter(pad.id);
-        if (pad.chapterId || mapped?.chapter) {
-          setSelectedEpicChapterId(pad.chapterId || mapped?.chapter);
+        const targetCh = pad.chapterId || mapped?.chapter;
+        const targetSlug = (pad.slug || pad.id || '').trim();
+        if (targetCh) {
+          setSelectedEpicChapterId(targetCh);
         }
-        setSelectedEpicVerseId(pad.slug || pad.id);
+        setSelectedEpicVerseId(targetSlug);
+        if (typeof window !== 'undefined' && targetCh && targetSlug) {
+          try {
+            window.history.pushState(
+              {},
+              '',
+              `/grantha/${encodeURIComponent(pad.collectionId)}/${encodeURIComponent(targetCh)}/${encodeURIComponent(targetSlug)}`
+            );
+          } catch {}
+        }
       } else {
         setSelectedPadavaliGranthaId(pad.collectionId);
       }

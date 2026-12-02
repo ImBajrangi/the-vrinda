@@ -162,15 +162,9 @@ export function transliterateForSlug(text) {
     const mapped = SLUG_DEV_TO_ROMAN[ch];
     if (mapped !== undefined) {
       out += mapped;
-      if (SLUG_CONSONANTS.has(ch)) {
-        const nextIsBoundary =
-          SLUG_MATRAS.has(next) ||
-          next === '्' ||
-          next === '' ||
-          /[\s\n\t।॥,.\-?!'"()\[\]]/.test(next);
-        if (nextIsBoundary && out.endsWith('a')) {
-          out = out.slice(0, -1);
-        }
+      // Sanskrit keeps inherent 'a' at word boundaries; only replace inherent 'a' before a vowel matra or halant
+      if (SLUG_CONSONANTS.has(ch) && (SLUG_MATRAS.has(next) || next === '्') && out.endsWith('a')) {
+        out = out.slice(0, -1);
       }
     } else {
       out += ch;
@@ -185,7 +179,7 @@ export function transliterateForSlug(text) {
 
 /**
  * Generates an SEO-friendly, content-first canonical shloka slug:
- * e.g. "chiram-nah-pahi-dasharha-sanujo-shlok-3" (while keeping pad.id intact for 301 redirects).
+ * e.g. "chiram-nah-pahi-dasharha-shlok-3" (while keeping pad.id intact for 301 redirects).
  */
 export function buildEpicShlokaSlug(epicId, pad, indexInChapter = 0) {
   const vNum = pad?.verseNumber || indexInChapter + 1;
@@ -216,10 +210,12 @@ export function buildEpicShlokaSlug(epicId, pad, indexInChapter = 0) {
     .trim();
 
   let hookAscii = chosen ? transliterateForSlug(chosen) : '';
-  if (hookAscii.length > 48) {
-    const sliced = hookAscii.slice(0, 48);
+  const words = hookAscii.split('-').filter(Boolean).slice(0, 5);
+  hookAscii = words.join('-');
+  if (hookAscii.length > 44) {
+    const sliced = hookAscii.slice(0, 44);
     const lastDash = sliced.lastIndexOf('-');
-    hookAscii = (lastDash >= 18 ? sliced.slice(0, lastDash) : sliced).replace(/-+$/g, '');
+    hookAscii = (lastDash >= 16 ? sliced.slice(0, lastDash) : sliced).replace(/-+$/g, '');
   }
 
   if (hookAscii && hookAscii.length >= 4) {

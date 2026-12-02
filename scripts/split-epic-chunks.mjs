@@ -36,7 +36,11 @@ function extractEpicSampleLine(padas) {
   }
   const BOILERPLATE_RE = /^(?:॥\s*(?:श्लोक|दोहा|चौपाई|सोरठा|छन्द)\s*॥|.*(?:उवाच|ऊचुः)\s*[।:]?\s*)$/u;
   const chosen = lines.find((l) => !BOILERPLATE_RE.test(l) && l.length >= 12) || lines[0] || '';
-  const trimmed = chosen.replace(/[॥।]+\s*[०-९\d]*\s*[॥।]*$/u, '').replace(/[•]+/g, '').trim();
+  const trimmed = chosen
+    .replace(/[॥।]+\s*[०-९\d]*\s*[॥।]*$/u, '')
+    .replace(/^[.\s।॥•\-–—]+/u, '')
+    .replace(/[•]+/g, '')
+    .trim();
   if (trimmed.length <= 62) return trimmed;
   const cut = trimmed.slice(0, 62);
   const lastSpace = cut.lastIndexOf(' ');

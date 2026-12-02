@@ -1048,7 +1048,8 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
   const url = new URL(request.url);
 
   const host = url.hostname;
-  const isStaging = host.endsWith('.pages.dev') || host.includes('vercel.app');
+  const isLocalHost = host === 'localhost' || host === '127.0.0.1';
+  const isStaging = host.endsWith('.pages.dev') || host.includes('vercel.app') || (isLocalHost && !request.headers.get('x-forwarded-host'));
   const isPathDomain = host === 'path.vrindopnishad.in' || host.startsWith('path.');
   const isApexOrWww = host === 'vrindopnishad.in' || host === 'www.vrindopnishad.in';
   const pathname = url.pathname.replace(/\/+$/, '') || '/';
@@ -2501,13 +2502,39 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
             'itemListElement': shlokaBreadcrumb,
           });
 
+          const formatSsrEpicStanza = (rawDevanagari: string[]) => {
+            const citTags: string[] = [];
+            const devLines = (rawDevanagari || [])
+              .filter(Boolean)
+              .map((rawLine) => {
+                const line = String(rawLine).trim();
+                const m = line.match(/\s*(?:॥|।।)\s*([\d०-९]+(?:\.[\d०-९]+)*(?:\s*[खगघक]?))\s*(?:॥|।।)\s*$/u);
+                if (m) {
+                  citTags.push(m[1].trim());
+                  const head = line.slice(0, m.index).trim();
+                  if (!head) return '';
+                  return /[।॥|]$/.test(head) ? head : `${head} ।`;
+                }
+                return line;
+              })
+              .filter(Boolean);
+            const bottomCit =
+              citTags.length === 1
+                ? `<div style="margin-top:0.45rem;text-align:center;font-size:0.85rem;font-weight:600;color:#92400e;">।।${escapeHtml(citTags[0])}।।</div>`
+                : citTags.length > 1
+                  ? `<div style="margin-top:0.45rem;text-align:center;font-size:0.85rem;font-weight:600;color:#92400e;">।।${escapeHtml(citTags[0])} – ${escapeHtml(citTags[citTags.length - 1])}।।</div>`
+                  : '';
+            return { devLines, bottomCit };
+          };
+
           const shlokaStanzasHtml = (matchedRow.verses && matchedRow.verses.length > 0 ? matchedRow.verses : [{ linesDevanagari: [matchedRow.titleDevanagari || ''] }]).map((st) => {
-            const devLines = (st.linesDevanagari || []).filter(Boolean).map((l) => `<div style="margin:0.25rem 0;">${escapeHtml(l)}</div>`).join('');
+            const { devLines, bottomCit } = formatSsrEpicStanza(st.linesDevanagari || []);
+            const devHtml = devLines.map((l) => `<div style="margin:0.25rem 0;">${escapeHtml(l)}</div>`).join('');
             const trLines = (st.linesTransliteration || []).filter(Boolean);
             const trHtml = trLines.length > 0 ? `<p style="margin:0.75rem 0 0;font-size:0.95rem;color:#78716c;font-style:italic;font-family:Georgia,serif;">${escapeHtml(trLines.join(' '))}</p>` : '';
             const enLines = (st.linesEnglish || []).filter(Boolean);
             const enHtml = enLines.length > 0 ? `<p style="margin:0.65rem 0 0;font-size:1rem;color:#44403c;font-family:system-ui,sans-serif;line-height:1.65;">${escapeHtml(enLines.join(' '))}</p>` : '';
-            return `<div style="font-size:1.35rem;line-height:2.05;color:#1c1917;">${devLines}</div>${trHtml}${enHtml}`;
+            return `<div style="font-size:1.35rem;line-height:2.05;color:#1c1917;text-align:center;">${devHtml}${bottomCit}</div>${trHtml}${enHtml}`;
           }).join('');
 
           const bhavarthHtml = matchedRow.bhavarth
@@ -2646,12 +2673,33 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
             ${chapterVerses.map((row, rIdx) => {
               const vNum = row.verseNumber || rIdx + 1;
               const stanzaBlocks = (row.verses && row.verses.length > 0 ? row.verses : [{ linesDevanagari: [row.titleDevanagari || ''] }]).map((st) => {
-                const devLines = (st.linesDevanagari || []).filter(Boolean).map((l) => `<div class="vl">${escapeHtml(l)}</div>`).join('');
+                const citTags: string[] = [];
+                const cleanedLines = (st.linesDevanagari || [])
+                  .filter(Boolean)
+                  .map((rawLine) => {
+                    const line = String(rawLine).trim();
+                    const m = line.match(/\s*(?:॥|।।)\s*([\d०-९]+(?:\.[\d०-९]+)*(?:\s*[खगघक]?))\s*(?:॥|।।)\s*$/u);
+                    if (m) {
+                      citTags.push(m[1].trim());
+                      const head = line.slice(0, m.index).trim();
+                      if (!head) return '';
+                      return /[।॥|]$/.test(head) ? head : `${head} ।`;
+                    }
+                    return line;
+                  })
+                  .filter(Boolean);
+                const devLines = cleanedLines.map((l) => `<div class="vl">${escapeHtml(l)}</div>`).join('');
+                const bottomCit =
+                  citTags.length === 1
+                    ? `<div style="margin-top:.3rem;text-align:center;font-size:.8rem;font-weight:600;color:#92400e;">।।${escapeHtml(citTags[0])}।।</div>`
+                    : citTags.length > 1
+                      ? `<div style="margin-top:.3rem;text-align:center;font-size:.8rem;font-weight:600;color:#92400e;">।।${escapeHtml(citTags[0])} – ${escapeHtml(citTags[citTags.length - 1])}।।</div>`
+                      : '';
                 const trLines = (st.linesTransliteration || []).filter(Boolean);
                 const trHtml = trLines.length > 0 ? `<p class="tr">${escapeHtml(trLines.join(' '))}</p>` : '';
                 const enLines = (st.linesEnglish || []).filter(Boolean);
                 const enHtml = enLines.length > 0 ? `<p class="en">${escapeHtml(enLines.join(' '))}</p>` : '';
-                return `<div class="sv">${devLines}</div>${trHtml}${enHtml}`;
+                return `<div class="sv">${devLines}${bottomCit}</div>${trHtml}${enHtml}`;
               }).join('');
               const shlokaLinkSlug = (row.slug || row.id || `${targetChapter}-shlok-${vNum}`).trim();
               return `<article id="${escapeHtml(row.id || `shloka-${vNum}`)}" class="vs"><div class="vt"><a href="${chapterCanonicalUrl}/${encodeURIComponent(shlokaLinkSlug)}" style="color:#92400e;text-decoration:none;">${escapeHtml(row.titleDevanagari || `${chName}, श्लोक ${vNum}`)}</a></div>${stanzaBlocks}</article>`;

@@ -239,8 +239,18 @@ function extractDocs() {
   // 10. All 28,680 Individual Epic Shlokas & Chaupais (whole text!)
   const epicIds = ['bhagavad-gita', 'ramcharitmanas', 'durga-saptashati', 'valmiki-ramayana', 'shrimad-bhagavatam'];
   for (const eId of epicIds) {
-    const arr = readJson(`public/data/granthas/${eId}.json`) || [];
+    const epicIdx = readJson(`public/data/epics/${eId}/index.json`);
     const gName = granthaNameById.get(eId) || eId;
+    const arr = [];
+    if (epicIdx?.chapters?.length) {
+      for (const ch of epicIdx.chapters) {
+        const chRows = readJson(`public/data/epics/${eId}/${ch.file}`);
+        if (Array.isArray(chRows)) arr.push(...chRows);
+      }
+    } else {
+      const rawArr = readJson(`public/data/granthas/${eId}.json`);
+      if (Array.isArray(rawArr)) arr.push(...rawArr);
+    }
     for (const p of arr) {
       const devLines = (p.verses || []).flatMap((v) => v.linesDevanagari || []);
       const engLines = (p.verses || []).flatMap((v) => v.linesEnglish || []);
