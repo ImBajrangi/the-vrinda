@@ -1122,7 +1122,8 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
     const rect = el.getBoundingClientRect();
     const clearance = window.innerWidth >= 768 ? 108 : 84;
     const targetY = Math.max(0, rect.top + window.scrollY - clearance);
-    window.scrollTo({ top: targetY, behavior: 'smooth' });
+    const dist = Math.abs(targetY - window.scrollY);
+    window.scrollTo({ top: targetY, behavior: dist > 1800 ? 'auto' : 'smooth' });
     return true;
   }, []);
 

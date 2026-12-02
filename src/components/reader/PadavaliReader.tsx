@@ -1310,13 +1310,17 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
       if (!el) return false;
       const clearance = window.innerWidth >= 768 ? 132 : 118;
       const rect = el.getBoundingClientRect();
-      window.scrollTo({ top: Math.max(0, rect.top + window.scrollY - clearance), behavior: 'smooth' });
+      const targetY = Math.max(0, rect.top + window.scrollY - clearance);
+      const dist = Math.abs(targetY - window.scrollY);
+      window.scrollTo({ top: targetY, behavior: dist > 1800 ? 'auto' : 'smooth' });
       return true;
     } else {
       const canvasEl = document.getElementById('reading-canvas-top');
       if (!canvasEl) return false;
       const rect = canvasEl.getBoundingClientRect();
-      window.scrollTo({ top: Math.max(0, rect.top + window.scrollY - 96), behavior: 'smooth' });
+      const targetY = Math.max(0, rect.top + window.scrollY - 96);
+      const dist = Math.abs(targetY - window.scrollY);
+      window.scrollTo({ top: targetY, behavior: dist > 1800 ? 'auto' : 'smooth' });
       return true;
     }
   }, [readingMode]);

@@ -131,8 +131,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "functions_path_normpadkey",
-      "community": 220,
-      "community_name": "recoverMissingPadSlug",
+      "community": 257,
+      "community_name": "transliterate.ts",
       "norm_label": "normpadkey()"
     },
     {
@@ -143,8 +143,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "functions_path_recovermissingpadslug",
-      "community": 220,
-      "community_name": "recoverMissingPadSlug",
+      "community": 257,
+      "community_name": "transliterate.ts",
       "norm_label": "recovermissingpadslug()"
     },
     {
@@ -440,8 +440,8 @@
       "source_location": "L402",
       "_origin": "ast",
       "id": "functions_path_saints_map",
-      "community": 257,
-      "community_name": "transliterate.ts",
+      "community": 220,
+      "community_name": "resolveEdgeSaint",
       "norm_label": "saints_map"
     },
     {
@@ -451,8 +451,8 @@
       "source_location": "L403",
       "_origin": "ast",
       "id": "functions_path_saints_compact_map",
-      "community": 257,
-      "community_name": "transliterate.ts",
+      "community": 220,
+      "community_name": "resolveEdgeSaint",
       "norm_label": "saints_compact_map"
     },
     {
@@ -463,8 +463,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "functions_path_resolveedgesaint",
-      "community": 257,
-      "community_name": "transliterate.ts",
+      "community": 220,
+      "community_name": "resolveEdgeSaint",
       "norm_label": "resolveedgesaint()"
     },
     {
@@ -618,8 +618,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "functions_path_safedecodeuricomponent",
-      "community": 257,
-      "community_name": "transliterate.ts",
+      "community": 220,
+      "community_name": "resolveEdgeSaint",
       "norm_label": "safedecodeuricomponent()"
     },
     {
@@ -13541,8 +13541,8 @@
       "source_location": "L161",
       "_origin": "ast",
       "id": "src_app_topical_guide_slugs",
-      "community": 7,
-      "community_name": "App.tsx",
+      "community": 242,
+      "community_name": "MahagranthReader.tsx",
       "norm_label": "topical_guide_slugs"
     },
     {
@@ -13630,8 +13630,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_app_resolvecurrentroute",
-      "community": 7,
-      "community_name": "App.tsx",
+      "community": 242,
+      "community_name": "MahagranthReader.tsx",
       "norm_label": "resolvecurrentroute()"
     },
     {
@@ -13799,8 +13799,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_common_darshanlightboxmodal",
-      "community": 16,
-      "community_name": "SadhanaRingProgress.tsx",
+      "community": 7,
+      "community_name": "App.tsx",
       "norm_label": "darshanlightboxmodal.tsx"
     },
     {
@@ -13812,8 +13812,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_components_common_darshanlightboxmodal_darshanlightboxslide",
-      "community": 16,
-      "community_name": "SadhanaRingProgress.tsx",
+      "community": 7,
+      "community_name": "App.tsx",
       "norm_label": "darshanlightboxslide"
     },
     {
@@ -13825,8 +13825,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_components_common_darshanlightboxmodal_darshanlightboxmodalprops",
-      "community": 16,
-      "community_name": "SadhanaRingProgress.tsx",
+      "community": 7,
+      "community_name": "App.tsx",
       "norm_label": "darshanlightboxmodalprops"
     },
     {
@@ -13837,8 +13837,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_components_common_darshanlightboxmodal_darshanlightboxmodal",
-      "community": 16,
-      "community_name": "SadhanaRingProgress.tsx",
+      "community": 7,
+      "community_name": "App.tsx",
       "norm_label": "darshanlightboxmodal()"
     },
     {
@@ -13884,8 +13884,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_common_dynamicnotchnavbar",
-      "community": 16,
-      "community_name": "SadhanaRingProgress.tsx",
+      "community": 255,
+      "community_name": "PadavaliReader.tsx",
       "norm_label": "dynamicnotchnavbar.tsx"
     },
     {
@@ -13897,8 +13897,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_components_common_dynamicnotchnavbar_dynamicnotchnavbarprops",
-      "community": 16,
-      "community_name": "SadhanaRingProgress.tsx",
+      "community": 255,
+      "community_name": "PadavaliReader.tsx",
       "norm_label": "dynamicnotchnavbarprops"
     },
     {
@@ -13908,8 +13908,8 @@
       "source_location": "L58",
       "_origin": "ast",
       "id": "src_components_common_dynamicnotchnavbar_collection_items",
-      "community": 16,
-      "community_name": "SadhanaRingProgress.tsx",
+      "community": 255,
+      "community_name": "PadavaliReader.tsx",
       "norm_label": "collection_items"
     },
     {
@@ -13919,8 +13919,8 @@
       "source_location": "L73",
       "_origin": "ast",
       "id": "src_components_common_dynamicnotchnavbar_study_hub_items",
-      "community": 16,
-      "community_name": "SadhanaRingProgress.tsx",
+      "community": 255,
+      "community_name": "PadavaliReader.tsx",
       "norm_label": "study_hub_items"
     },
     {
@@ -13931,8 +13931,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_components_common_dynamicnotchnavbar_dynamicnotchnavbar",
-      "community": 16,
-      "community_name": "SadhanaRingProgress.tsx",
+      "community": 255,
+      "community_name": "PadavaliReader.tsx",
       "norm_label": "dynamicnotchnavbar()"
     },
     {
@@ -14155,8 +14155,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_components_common_iosactivityindicator_iosspinner",
-      "community": 16,
-      "community_name": "SadhanaRingProgress.tsx",
+      "community": 7,
+      "community_name": "App.tsx",
       "norm_label": "iosspinner()"
     },
     {
@@ -14323,8 +14323,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_common_sacredlogo",
-      "community": 16,
-      "community_name": "SadhanaRingProgress.tsx",
+      "community": 255,
+      "community_name": "PadavaliReader.tsx",
       "norm_label": "sacredlogo.tsx"
     },
     {
@@ -14336,8 +14336,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_components_common_sacredlogo_sacredlogoprops",
-      "community": 16,
-      "community_name": "SadhanaRingProgress.tsx",
+      "community": 255,
+      "community_name": "PadavaliReader.tsx",
       "norm_label": "sacredlogoprops"
     },
     {
@@ -14348,8 +14348,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_components_common_sacredlogo_sacredlogo",
-      "community": 16,
-      "community_name": "SadhanaRingProgress.tsx",
+      "community": 255,
+      "community_name": "PadavaliReader.tsx",
       "norm_label": "sacredlogo()"
     },
     {
@@ -14648,8 +14648,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_common_topannouncementmarquee",
-      "community": 16,
-      "community_name": "SadhanaRingProgress.tsx",
+      "community": 255,
+      "community_name": "PadavaliReader.tsx",
       "norm_label": "topannouncementmarquee.tsx"
     },
     {
@@ -14674,8 +14674,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_components_common_topannouncementmarquee_marqueeitemdata",
-      "community": 16,
-      "community_name": "SadhanaRingProgress.tsx",
+      "community": 255,
+      "community_name": "PadavaliReader.tsx",
       "norm_label": "marqueeitemdata"
     },
     {
@@ -14686,8 +14686,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_components_common_topannouncementmarquee_topannouncementmarquee",
-      "community": 16,
-      "community_name": "SadhanaRingProgress.tsx",
+      "community": 255,
+      "community_name": "PadavaliReader.tsx",
       "norm_label": "topannouncementmarquee()"
     },
     {
@@ -14987,7 +14987,7 @@
       "_origin": "ast",
       "id": "src_components_reader_dedicatedpadreadingview_resolveragaslug",
       "community": 255,
-      "community_name": "formatDevanagariNumerals",
+      "community_name": "PadavaliReader.tsx",
       "norm_label": "resolveragaslug()"
     },
     {
@@ -15012,7 +15012,7 @@
       "_origin": "ast",
       "id": "src_components_reader_dedicatedpadreadingview_dedicatedpadreadingview",
       "community": 255,
-      "community_name": "formatDevanagariNumerals",
+      "community_name": "PadavaliReader.tsx",
       "norm_label": "dedicatedpadreadingview()"
     },
     {
@@ -15071,7 +15071,7 @@
       "_origin": "ast",
       "id": "src_components_reader_entityoverviewbanner",
       "community": 255,
-      "community_name": "formatDevanagariNumerals",
+      "community_name": "PadavaliReader.tsx",
       "norm_label": "entityoverviewbanner.tsx"
     },
     {
@@ -15096,7 +15096,7 @@
       "_origin": "ast",
       "id": "src_components_reader_entityoverviewbanner_entityoverviewbanner",
       "community": 255,
-      "community_name": "formatDevanagariNumerals",
+      "community_name": "PadavaliReader.tsx",
       "norm_label": "entityoverviewbanner()"
     },
     {
@@ -15154,7 +15154,7 @@
       "_origin": "ast",
       "id": "src_components_reader_mahagranthreader",
       "community": 242,
-      "community_name": "PadavaliReader.tsx",
+      "community_name": "MahagranthReader.tsx",
       "norm_label": "mahagranthreader.tsx"
     },
     {
@@ -15167,7 +15167,7 @@
       "_origin": "ast",
       "id": "src_components_reader_mahagranthreader_mahagranthreaderprops",
       "community": 242,
-      "community_name": "PadavaliReader.tsx",
+      "community_name": "MahagranthReader.tsx",
       "norm_label": "mahagranthreaderprops"
     },
     {
@@ -15178,7 +15178,7 @@
       "_origin": "ast",
       "id": "src_components_reader_mahagranthreader_epics",
       "community": 242,
-      "community_name": "PadavaliReader.tsx",
+      "community_name": "MahagranthReader.tsx",
       "norm_label": "epics"
     },
     {
@@ -15191,7 +15191,7 @@
       "_origin": "ast",
       "id": "src_components_reader_mahagranthreader_epicshlokacardprops",
       "community": 242,
-      "community_name": "PadavaliReader.tsx",
+      "community_name": "MahagranthReader.tsx",
       "norm_label": "epicshlokacardprops"
     },
     {
@@ -15202,7 +15202,7 @@
       "_origin": "ast",
       "id": "src_components_reader_mahagranthreader_stream_card_cv_style",
       "community": 242,
-      "community_name": "PadavaliReader.tsx",
+      "community_name": "MahagranthReader.tsx",
       "norm_label": "stream_card_cv_style"
     },
     {
@@ -15213,7 +15213,7 @@
       "_origin": "ast",
       "id": "src_components_reader_mahagranthreader_epicshlokacard",
       "community": 242,
-      "community_name": "PadavaliReader.tsx",
+      "community_name": "MahagranthReader.tsx",
       "norm_label": "epicshlokacard"
     },
     {
@@ -15225,7 +15225,7 @@
       "_origin": "ast",
       "id": "src_components_reader_mahagranthreader_mahagranthreader",
       "community": 242,
-      "community_name": "PadavaliReader.tsx",
+      "community_name": "MahagranthReader.tsx",
       "norm_label": "mahagranthreader()"
     },
     {
@@ -15236,7 +15236,7 @@
       "_origin": "ast",
       "id": "src_components_reader_mobilereaderheader",
       "community": 242,
-      "community_name": "PadavaliReader.tsx",
+      "community_name": "MahagranthReader.tsx",
       "norm_label": "mobilereaderheader.tsx"
     },
     {
@@ -15249,7 +15249,7 @@
       "_origin": "ast",
       "id": "src_components_reader_mobilereaderheader_mobilereaderheaderprops",
       "community": 242,
-      "community_name": "PadavaliReader.tsx",
+      "community_name": "MahagranthReader.tsx",
       "norm_label": "mobilereaderheaderprops"
     },
     {
@@ -15261,7 +15261,7 @@
       "_origin": "ast",
       "id": "src_components_reader_mobilereaderheader_mobilereaderheader",
       "community": 242,
-      "community_name": "PadavaliReader.tsx",
+      "community_name": "MahagranthReader.tsx",
       "norm_label": "mobilereaderheader()"
     },
     {
@@ -15272,7 +15272,7 @@
       "_origin": "ast",
       "id": "src_components_reader_mobilescripturedrawer",
       "community": 242,
-      "community_name": "PadavaliReader.tsx",
+      "community_name": "MahagranthReader.tsx",
       "norm_label": "mobilescripturedrawer.tsx"
     },
     {
@@ -15285,7 +15285,7 @@
       "_origin": "ast",
       "id": "src_components_reader_mobilescripturedrawer_scriptureitem",
       "community": 242,
-      "community_name": "PadavaliReader.tsx",
+      "community_name": "MahagranthReader.tsx",
       "norm_label": "scriptureitem"
     },
     {
@@ -15298,7 +15298,7 @@
       "_origin": "ast",
       "id": "src_components_reader_mobilescripturedrawer_mobilescripturedrawerprops",
       "community": 242,
-      "community_name": "PadavaliReader.tsx",
+      "community_name": "MahagranthReader.tsx",
       "norm_label": "mobilescripturedrawerprops"
     },
     {
@@ -15310,7 +15310,7 @@
       "_origin": "ast",
       "id": "src_components_reader_mobilescripturedrawer_triggerhaptic",
       "community": 242,
-      "community_name": "PadavaliReader.tsx",
+      "community_name": "MahagranthReader.tsx",
       "norm_label": "triggerhaptic()"
     },
     {
@@ -15322,7 +15322,7 @@
       "_origin": "ast",
       "id": "src_components_reader_mobilescripturedrawer_mobilescripturedrawer",
       "community": 242,
-      "community_name": "PadavaliReader.tsx",
+      "community_name": "MahagranthReader.tsx",
       "norm_label": "mobilescripturedrawer()"
     },
     {
@@ -15332,7 +15332,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_reader_padavalireader",
-      "community": 242,
+      "community": 255,
       "community_name": "PadavaliReader.tsx",
       "norm_label": "padavalireader.tsx"
     },
@@ -15343,7 +15343,7 @@
       "source_location": "L66",
       "_origin": "ast",
       "id": "src_components_reader_padavalireader_lazybrajwordstudypanel",
-      "community": 242,
+      "community": 255,
       "community_name": "PadavaliReader.tsx",
       "norm_label": "lazybrajwordstudypanel"
     },
@@ -15369,7 +15369,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_components_reader_padavalireader_readertheme",
-      "community": 242,
+      "community": 255,
       "community_name": "PadavaliReader.tsx",
       "norm_label": "readertheme"
     },
@@ -15382,7 +15382,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_components_reader_padavalireader_readerfontsize",
-      "community": 242,
+      "community": 255,
       "community_name": "PadavaliReader.tsx",
       "norm_label": "readerfontsize"
     },
@@ -15395,7 +15395,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_components_reader_padavalireader_readerfontfamily",
-      "community": 242,
+      "community": 255,
       "community_name": "PadavaliReader.tsx",
       "norm_label": "readerfontfamily"
     },
@@ -15408,7 +15408,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_components_reader_padavalireader_readertextalign",
-      "community": 242,
+      "community": 255,
       "community_name": "PadavaliReader.tsx",
       "norm_label": "readertextalign"
     },
@@ -15419,7 +15419,7 @@
       "source_location": "L95",
       "_origin": "ast",
       "id": "src_components_reader_padavalireader_entity_regex_map",
-      "community": 242,
+      "community": 255,
       "community_name": "PadavaliReader.tsx",
       "norm_label": "entity_regex_map"
     },
@@ -15431,7 +15431,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_components_reader_padavalireader_sanitizesacredtext",
-      "community": 242,
+      "community": 255,
       "community_name": "PadavaliReader.tsx",
       "norm_label": "sanitizesacredtext()"
     },
@@ -15442,7 +15442,7 @@
       "source_location": "L129",
       "_origin": "ast",
       "id": "src_components_reader_padavalireader_themestyles",
-      "community": 242,
+      "community": 255,
       "community_name": "PadavaliReader.tsx",
       "norm_label": "themestyles"
     },
@@ -15454,8 +15454,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_components_reader_padavalireader_padavalireader",
-      "community": 247,
-      "community_name": "App",
+      "community": 255,
+      "community_name": "PadavaliReader.tsx",
       "norm_label": "padavalireader()"
     },
     {
@@ -16451,7 +16451,7 @@
       "_origin": "ast",
       "id": "src_components_smaran_sadhanapillarmodal",
       "community": 255,
-      "community_name": "formatDevanagariNumerals",
+      "community_name": "PadavaliReader.tsx",
       "norm_label": "sadhanapillarmodal.tsx"
     },
     {
@@ -16464,7 +16464,7 @@
       "_origin": "ast",
       "id": "src_components_smaran_sadhanapillarmodal_pillartype",
       "community": 255,
-      "community_name": "formatDevanagariNumerals",
+      "community_name": "PadavaliReader.tsx",
       "norm_label": "pillartype"
     },
     {
@@ -16476,8 +16476,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_components_smaran_sadhanapillarmodal_sadhanapillarmodalprops",
-      "community": 16,
-      "community_name": "SadhanaRingProgress.tsx",
+      "community": 255,
+      "community_name": "PadavaliReader.tsx",
       "norm_label": "sadhanapillarmodalprops"
     },
     {
@@ -16489,7 +16489,7 @@
       "_origin": "ast",
       "id": "src_components_smaran_sadhanapillarmodal_sadhanapillarmodal",
       "community": 255,
-      "community_name": "formatDevanagariNumerals",
+      "community_name": "PadavaliReader.tsx",
       "norm_label": "sadhanapillarmodal()"
     },
     {
@@ -16499,8 +16499,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_smaran_sadhanaringprogress",
-      "community": 16,
-      "community_name": "SadhanaRingProgress.tsx",
+      "community": 7,
+      "community_name": "App.tsx",
       "norm_label": "sadhanaringprogress.tsx"
     },
     {
@@ -16512,8 +16512,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_components_smaran_sadhanaringprogress_sadhanaringprogressprops",
-      "community": 16,
-      "community_name": "SadhanaRingProgress.tsx",
+      "community": 255,
+      "community_name": "PadavaliReader.tsx",
       "norm_label": "sadhanaringprogressprops"
     },
     {
@@ -16524,8 +16524,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_components_smaran_sadhanaringprogress_sadhanaringprogress",
-      "community": 16,
-      "community_name": "SadhanaRingProgress.tsx",
+      "community": 7,
+      "community_name": "App.tsx",
       "norm_label": "sadhanaringprogress()"
     },
     {
@@ -17063,7 +17063,7 @@
       "_origin": "ast",
       "id": "src_hooks_usescrolldirection",
       "community": 242,
-      "community_name": "PadavaliReader.tsx",
+      "community_name": "MahagranthReader.tsx",
       "norm_label": "usescrolldirection.ts"
     },
     {
@@ -17076,7 +17076,7 @@
       "_origin": "ast",
       "id": "src_hooks_usescrolldirection_scrolldirection",
       "community": 242,
-      "community_name": "PadavaliReader.tsx",
+      "community_name": "MahagranthReader.tsx",
       "norm_label": "scrolldirection"
     },
     {
@@ -17089,7 +17089,7 @@
       "_origin": "ast",
       "id": "src_hooks_usescrolldirection_usescrolldirectionoptions",
       "community": 242,
-      "community_name": "PadavaliReader.tsx",
+      "community_name": "MahagranthReader.tsx",
       "norm_label": "usescrolldirectionoptions"
     },
     {
@@ -17102,7 +17102,7 @@
       "_origin": "ast",
       "id": "src_hooks_usescrolldirection_scrolldirectionstate",
       "community": 242,
-      "community_name": "PadavaliReader.tsx",
+      "community_name": "MahagranthReader.tsx",
       "norm_label": "scrolldirectionstate"
     },
     {
@@ -17114,7 +17114,7 @@
       "_origin": "ast",
       "id": "src_hooks_usescrolldirection_usescrolldirection",
       "community": 242,
-      "community_name": "PadavaliReader.tsx",
+      "community_name": "MahagranthReader.tsx",
       "norm_label": "usescrolldirection()"
     },
     {
@@ -17126,7 +17126,7 @@
       "_origin": "ast",
       "id": "src_hooks_usescrolldirection_usetaptotoggle",
       "community": 242,
-      "community_name": "PadavaliReader.tsx",
+      "community_name": "MahagranthReader.tsx",
       "norm_label": "usetaptotoggle()"
     },
     {
@@ -17137,7 +17137,7 @@
       "_origin": "ast",
       "id": "src_hooks_usesidebarstate",
       "community": 242,
-      "community_name": "PadavaliReader.tsx",
+      "community_name": "MahagranthReader.tsx",
       "norm_label": "usesidebarstate.ts"
     },
     {
@@ -17150,7 +17150,7 @@
       "_origin": "ast",
       "id": "src_hooks_usesidebarstate_sidebarstate",
       "community": 242,
-      "community_name": "PadavaliReader.tsx",
+      "community_name": "MahagranthReader.tsx",
       "norm_label": "sidebarstate"
     },
     {
@@ -17162,7 +17162,7 @@
       "_origin": "ast",
       "id": "src_hooks_usesidebarstate_usesidebarstate",
       "community": 242,
-      "community_name": "PadavaliReader.tsx",
+      "community_name": "MahagranthReader.tsx",
       "norm_label": "usesidebarstate()"
     },
     {
@@ -17208,8 +17208,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_hooks_usesoftpresence",
-      "community": 16,
-      "community_name": "SadhanaRingProgress.tsx",
+      "community": 255,
+      "community_name": "PadavaliReader.tsx",
       "norm_label": "usesoftpresence.ts"
     },
     {
@@ -17220,8 +17220,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_hooks_usesoftpresence_usesoftpresence",
-      "community": 16,
-      "community_name": "SadhanaRingProgress.tsx",
+      "community": 255,
+      "community_name": "PadavaliReader.tsx",
       "norm_label": "usesoftpresence()"
     },
     {
@@ -17231,8 +17231,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_main",
-      "community": 7,
-      "community_name": "App.tsx",
+      "community": 247,
+      "community_name": "App",
       "norm_label": "main.tsx"
     },
     {
@@ -17266,8 +17266,8 @@
       "source_location": "L27",
       "_origin": "ast",
       "id": "src_main_rootelement",
-      "community": 7,
-      "community_name": "App.tsx",
+      "community": 247,
+      "community_name": "App",
       "norm_label": "rootelement"
     },
     {
@@ -17277,8 +17277,8 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "src_main_seoprerender",
-      "community": 7,
-      "community_name": "App.tsx",
+      "community": 247,
+      "community_name": "App",
       "norm_label": "seoprerender"
     },
     {
@@ -18211,7 +18211,7 @@
       "_origin": "ast",
       "id": "src_services_cacheservice_getcachedbookmarks",
       "community": 242,
-      "community_name": "PadavaliReader.tsx",
+      "community_name": "MahagranthReader.tsx",
       "norm_label": "getcachedbookmarks()"
     },
     {
@@ -18258,7 +18258,7 @@
       "_origin": "ast",
       "id": "src_services_cacheservice_formatdevanagarinumerals",
       "community": 255,
-      "community_name": "formatDevanagariNumerals",
+      "community_name": "PadavaliReader.tsx",
       "norm_label": "formatdevanagarinumerals()"
     },
     {
@@ -18270,7 +18270,7 @@
       "_origin": "ast",
       "id": "src_services_cacheservice_computemantracount",
       "community": 255,
-      "community_name": "formatDevanagariNumerals",
+      "community_name": "PadavaliReader.tsx",
       "norm_label": "computemantracount()"
     },
     {
@@ -18282,7 +18282,7 @@
       "_origin": "ast",
       "id": "src_services_cacheservice_computeprogresspercent",
       "community": 255,
-      "community_name": "formatDevanagariNumerals",
+      "community_name": "PadavaliReader.tsx",
       "norm_label": "computeprogresspercent()"
     },
     {
@@ -18294,7 +18294,7 @@
       "_origin": "ast",
       "id": "src_services_cacheservice_computestreakstatus",
       "community": 255,
-      "community_name": "formatDevanagariNumerals",
+      "community_name": "PadavaliReader.tsx",
       "norm_label": "computestreakstatus()"
     },
     {
@@ -18319,7 +18319,7 @@
       "_origin": "ast",
       "id": "src_services_cacheservice_computesadhanasummary",
       "community": 255,
-      "community_name": "formatDevanagariNumerals",
+      "community_name": "PadavaliReader.tsx",
       "norm_label": "computesadhanasummary()"
     },
     {
@@ -19823,7 +19823,7 @@
       "_origin": "ast",
       "id": "src_services_devotionalvisuals_getsaintportrait",
       "community": 255,
-      "community_name": "formatDevanagariNumerals",
+      "community_name": "PadavaliReader.tsx",
       "norm_label": "getsaintportrait()"
     },
     {
@@ -19907,7 +19907,7 @@
       "_origin": "ast",
       "id": "src_services_devotionalvisuals_getepicdarshanvisual",
       "community": 242,
-      "community_name": "PadavaliReader.tsx",
+      "community_name": "MahagranthReader.tsx",
       "norm_label": "getepicdarshanvisual()"
     },
     {
@@ -19954,8 +19954,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_services_panchangservice_getinitialssrnow",
-      "community": 16,
-      "community_name": "SadhanaRingProgress.tsx",
+      "community": 255,
+      "community_name": "PadavaliReader.tsx",
       "norm_label": "getinitialssrnow()"
     },
     {
@@ -21721,8 +21721,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_types_devotional_sadhanastate",
-      "community": 16,
-      "community_name": "SadhanaRingProgress.tsx",
+      "community": 255,
+      "community_name": "PadavaliReader.tsx",
       "norm_label": "sadhanastate"
     },
     {
@@ -21891,7 +21891,7 @@
       "_origin": "ast",
       "id": "src_types_devotional_epicindexdata",
       "community": 242,
-      "community_name": "PadavaliReader.tsx",
+      "community_name": "MahagranthReader.tsx",
       "norm_label": "epicindexdata"
     },
     {
@@ -22463,8 +22463,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_utils_darshanplates",
-      "community": 16,
-      "community_name": "SadhanaRingProgress.tsx",
+      "community": 242,
+      "community_name": "MahagranthReader.tsx",
       "norm_label": "darshanplates.ts"
     },
     {
@@ -22476,8 +22476,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_utils_darshanplates_darshanplateitem",
-      "community": 16,
-      "community_name": "SadhanaRingProgress.tsx",
+      "community": 242,
+      "community_name": "MahagranthReader.tsx",
       "norm_label": "darshanplateitem"
     },
     {
@@ -22487,8 +22487,8 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "src_utils_darshanplates_nitya_darshan_plates",
-      "community": 16,
-      "community_name": "SadhanaRingProgress.tsx",
+      "community": 242,
+      "community_name": "MahagranthReader.tsx",
       "norm_label": "nitya_darshan_plates"
     },
     {
@@ -22651,7 +22651,7 @@
       "_origin": "ast",
       "id": "src_utils_epicslugs",
       "community": 242,
-      "community_name": "PadavaliReader.tsx",
+      "community_name": "MahagranthReader.tsx",
       "norm_label": "epicslugs.ts"
     },
     {
@@ -22662,7 +22662,7 @@
       "_origin": "ast",
       "id": "src_utils_epicslugs_dev_digits_map",
       "community": 242,
-      "community_name": "PadavaliReader.tsx",
+      "community_name": "MahagranthReader.tsx",
       "norm_label": "dev_digits_map"
     },
     {
@@ -22674,7 +22674,7 @@
       "_origin": "ast",
       "id": "src_utils_epicslugs_toasciidigits",
       "community": 242,
-      "community_name": "PadavaliReader.tsx",
+      "community_name": "MahagranthReader.tsx",
       "norm_label": "toasciidigits()"
     },
     {
@@ -22685,7 +22685,7 @@
       "_origin": "ast",
       "id": "src_utils_epicslugs_kand_slug_map",
       "community": 242,
-      "community_name": "PadavaliReader.tsx",
+      "community_name": "MahagranthReader.tsx",
       "norm_label": "kand_slug_map"
     },
     {
@@ -22696,7 +22696,7 @@
       "_origin": "ast",
       "id": "src_utils_epicslugs_reverse_kand_map",
       "community": 242,
-      "community_name": "PadavaliReader.tsx",
+      "community_name": "MahagranthReader.tsx",
       "norm_label": "reverse_kand_map"
     },
     {
@@ -22708,7 +22708,7 @@
       "_origin": "ast",
       "id": "src_utils_epicslugs_normalizeepicchapterslug",
       "community": 242,
-      "community_name": "PadavaliReader.tsx",
+      "community_name": "MahagranthReader.tsx",
       "norm_label": "normalizeepicchapterslug()"
     },
     {
@@ -22718,8 +22718,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_utils_gnanittshelper",
-      "community": 255,
-      "community_name": "formatDevanagariNumerals",
+      "community": 16,
+      "community_name": "gnaniTtsHelper.ts",
       "norm_label": "gnanittshelper.ts"
     },
     {
@@ -22729,8 +22729,8 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "src_utils_gnanittshelper_max_gnani_tts_chars",
-      "community": 255,
-      "community_name": "formatDevanagariNumerals",
+      "community": 16,
+      "community_name": "gnaniTtsHelper.ts",
       "norm_label": "max_gnani_tts_chars"
     },
     {
@@ -22740,8 +22740,8 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "src_utils_gnanittshelper_default_gnani_model",
-      "community": 255,
-      "community_name": "formatDevanagariNumerals",
+      "community": 16,
+      "community_name": "gnaniTtsHelper.ts",
       "norm_label": "default_gnani_model"
     },
     {
@@ -22751,8 +22751,8 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "src_utils_gnanittshelper_default_gnani_voice",
-      "community": 255,
-      "community_name": "formatDevanagariNumerals",
+      "community": 16,
+      "community_name": "gnaniTtsHelper.ts",
       "norm_label": "default_gnani_voice"
     },
     {
@@ -22762,8 +22762,8 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "src_utils_gnanittshelper_fallback_gnani_model",
-      "community": 255,
-      "community_name": "formatDevanagariNumerals",
+      "community": 16,
+      "community_name": "gnaniTtsHelper.ts",
       "norm_label": "fallback_gnani_model"
     },
     {
@@ -22773,8 +22773,8 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "src_utils_gnanittshelper_fallback_gnani_voice",
-      "community": 255,
-      "community_name": "formatDevanagariNumerals",
+      "community": 16,
+      "community_name": "gnaniTtsHelper.ts",
       "norm_label": "fallback_gnani_voice"
     },
     {
@@ -22785,8 +22785,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_utils_gnanittshelper_cleanverselineforspeech",
-      "community": 255,
-      "community_name": "formatDevanagariNumerals",
+      "community": 16,
+      "community_name": "gnaniTtsHelper.ts",
       "norm_label": "cleanverselineforspeech()"
     },
     {
@@ -22797,8 +22797,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_utils_gnanittshelper_isattributionline",
-      "community": 255,
-      "community_name": "formatDevanagariNumerals",
+      "community": 16,
+      "community_name": "gnaniTtsHelper.ts",
       "norm_label": "isattributionline()"
     },
     {
@@ -22809,8 +22809,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_utils_gnanittshelper_extractmainspeakableverselines",
-      "community": 255,
-      "community_name": "formatDevanagariNumerals",
+      "community": 16,
+      "community_name": "gnaniTtsHelper.ts",
       "norm_label": "extractmainspeakableverselines()"
     },
     {
@@ -22821,8 +22821,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_utils_gnanittshelper_extractmainspeakableversetext",
-      "community": 255,
-      "community_name": "formatDevanagariNumerals",
+      "community": 16,
+      "community_name": "gnaniTtsHelper.ts",
       "norm_label": "extractmainspeakableversetext()"
     },
     {
@@ -22845,7 +22845,7 @@
       "_origin": "ast",
       "id": "src_utils_padatitle",
       "community": 255,
-      "community_name": "formatDevanagariNumerals",
+      "community_name": "PadavaliReader.tsx",
       "norm_label": "padatitle.ts"
     },
     {
@@ -22856,7 +22856,7 @@
       "_origin": "ast",
       "id": "src_utils_padatitle_epic_collection_ids",
       "community": 255,
-      "community_name": "formatDevanagariNumerals",
+      "community_name": "PadavaliReader.tsx",
       "norm_label": "epic_collection_ids"
     },
     {
@@ -22879,7 +22879,7 @@
       "_origin": "ast",
       "id": "src_utils_padatitle_known_granthas",
       "community": 255,
-      "community_name": "formatDevanagariNumerals",
+      "community_name": "PadavaliReader.tsx",
       "norm_label": "known_granthas"
     },
     {
@@ -22891,7 +22891,7 @@
       "_origin": "ast",
       "id": "src_utils_padatitle_extractpurepadatitle",
       "community": 255,
-      "community_name": "formatDevanagariNumerals",
+      "community_name": "PadavaliReader.tsx",
       "norm_label": "extractpurepadatitle()"
     },
     {
@@ -22903,7 +22903,7 @@
       "_origin": "ast",
       "id": "src_utils_padatitle_canonicalpadatextkey",
       "community": 255,
-      "community_name": "formatDevanagariNumerals",
+      "community_name": "PadavaliReader.tsx",
       "norm_label": "canonicalpadatextkey()"
     },
     {
@@ -22915,7 +22915,7 @@
       "_origin": "ast",
       "id": "src_utils_padatitle_scorepadarichness",
       "community": 255,
-      "community_name": "formatDevanagariNumerals",
+      "community_name": "PadavaliReader.tsx",
       "norm_label": "scorepadarichness()"
     },
     {
@@ -22927,7 +22927,7 @@
       "_origin": "ast",
       "id": "src_utils_padatitle_deduplicatepadas",
       "community": 255,
-      "community_name": "formatDevanagariNumerals",
+      "community_name": "PadavaliReader.tsx",
       "norm_label": "deduplicatepadas()"
     },
     {
@@ -23420,7 +23420,7 @@
       "_origin": "ast",
       "id": "src_utils_shlokameta",
       "community": 242,
-      "community_name": "PadavaliReader.tsx",
+      "community_name": "MahagranthReader.tsx",
       "norm_label": "shlokameta.ts"
     },
     {
@@ -23432,7 +23432,7 @@
       "_origin": "ast",
       "id": "src_utils_shlokameta_extractshlokahook",
       "community": 242,
-      "community_name": "PadavaliReader.tsx",
+      "community_name": "MahagranthReader.tsx",
       "norm_label": "extractshlokahook()"
     },
     {
@@ -23443,7 +23443,7 @@
       "_origin": "ast",
       "id": "src_utils_shlokameta_ramayana_kand_nums",
       "community": 242,
-      "community_name": "PadavaliReader.tsx",
+      "community_name": "MahagranthReader.tsx",
       "norm_label": "ramayana_kand_nums"
     },
     {
@@ -23455,7 +23455,7 @@
       "_origin": "ast",
       "id": "src_utils_shlokameta_extractchapterrefnumber",
       "community": 242,
-      "community_name": "PadavaliReader.tsx",
+      "community_name": "MahagranthReader.tsx",
       "norm_label": "extractchapterrefnumber()"
     },
     {
@@ -23468,7 +23468,7 @@
       "_origin": "ast",
       "id": "src_utils_shlokameta_shlokaseometa",
       "community": 242,
-      "community_name": "PadavaliReader.tsx",
+      "community_name": "MahagranthReader.tsx",
       "norm_label": "shlokaseometa"
     },
     {
@@ -23480,7 +23480,7 @@
       "_origin": "ast",
       "id": "src_utils_shlokameta_buildshlokaseometa",
       "community": 242,
-      "community_name": "PadavaliReader.tsx",
+      "community_name": "MahagranthReader.tsx",
       "norm_label": "buildshlokaseometa()"
     },
     {
@@ -23490,8 +23490,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_utils_thumburl",
-      "community": 16,
-      "community_name": "SadhanaRingProgress.tsx",
+      "community": 7,
+      "community_name": "App.tsx",
       "norm_label": "thumburl.ts"
     },
     {
@@ -23502,8 +23502,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_utils_thumburl_tothumbasseturl",
-      "community": 16,
-      "community_name": "SadhanaRingProgress.tsx",
+      "community": 7,
+      "community_name": "App.tsx",
       "norm_label": "tothumbasseturl()"
     },
     {
@@ -23514,8 +23514,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_utils_thumburl_tofullasseturl",
-      "community": 16,
-      "community_name": "SadhanaRingProgress.tsx",
+      "community": 7,
+      "community_name": "App.tsx",
       "norm_label": "tofullasseturl()"
     },
     {
@@ -59931,7 +59931,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/components/reader/PadavaliReader.tsx",
-      "source_location": "L3570",
+      "source_location": "L3568",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_components_reader_padavalireader_padavalireader",
