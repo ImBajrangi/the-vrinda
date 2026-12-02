@@ -6,7 +6,7 @@
 
 import { SacredDatabase } from './sacredDatabase';
 
-const DEFAULT_BASE_URL = 'https://bhav.vrindopnishad.in';
+const DEFAULT_BASE_URL = 'https://path.vrindopnishad.in';
 
 function escapeXml(str: string): string {
   return str

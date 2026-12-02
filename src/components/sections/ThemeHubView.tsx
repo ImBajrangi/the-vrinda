@@ -7,7 +7,7 @@ import { SacredDatabase } from '../../services/sacredDatabase';
 import { extractPurePadaTitle } from '../../utils/padaTitle';
 import { formatDevanagariNumerals } from '../../services/cacheService';
 import { resetScrollToTop } from '../../utils/scrollTop';
-import { seo } from '../../services/seoService';
+import { seo, getCanonicalOrigin } from '../../services/seoService';
 import { IOSSpinner } from '../common/IOSActivityIndicator';
 import { SacredPad } from '../../types/devotional';
 
@@ -85,11 +85,11 @@ export const ThemeHubView: React.FC<ThemeHubViewProps> = ({
         ogType: 'website',
         title: `${activeTheme.nameDevanagari} (${activeTheme.padas.length} पावन पद) • ${activeTheme.nameEnglish} | वृन्दोपनिषद् 2.0`,
         description: activeTheme.description,
-        canonicalUrl: `https://bhav.vrindopnishad.in/theme/${encodeURIComponent(activeTheme.slug)}`,
+        canonicalUrl: `${getCanonicalOrigin()}/theme/${encodeURIComponent(activeTheme.slug)}`,
         collection: {
           name: activeTheme.nameDevanagari,
           description: activeTheme.description,
-          url: `https://bhav.vrindopnishad.in/theme/${encodeURIComponent(activeTheme.slug)}`,
+          url: `${getCanonicalOrigin()}/theme/${encodeURIComponent(activeTheme.slug)}`,
         },
       });
     } else {
@@ -98,11 +98,11 @@ export const ThemeHubView: React.FC<ThemeHubViewProps> = ({
         ogType: 'website',
         title: 'ब्रज उत्सव एवं लीला प्रसंग संग्रह (Themes & Festivals) | वृन्दोपनिषद् 2.0',
         description: 'होली-फाग, श्री राधाष्टमी, झूलन महोत्सव, शरद पूर्णिमा महारास, अष्टयाम सेवा एवं एकादशी व्रत के पावन पदों का विषयवार संग्रह।',
-        canonicalUrl: 'https://bhav.vrindopnishad.in/themes',
+        canonicalUrl: `${getCanonicalOrigin()}/themes`,
         collection: {
           name: 'ब्रज उत्सव एवं लीला प्रसंग संग्रह',
           description: 'होली-फाग, राधाष्टमी, झूलन महोत्सव, शरद रास एवं अष्टयाम पदों के विषयवार केंद्र।',
-          url: 'https://bhav.vrindopnishad.in/themes',
+          url: `${getCanonicalOrigin()}/themes`,
         },
       });
     }

@@ -640,10 +640,6 @@ export const SacredDatabase = {
           } catch {}
         }
 
-        const isPathHost =
-          typeof window !== 'undefined' &&
-          (window.location.hostname === 'path.vrindopnishad.in' || window.location.hostname.startsWith('path.'));
-
         if (requestedPad) {
           // Deep link: fetch target pad fast-path
           await this.fetchPadBySlug(requestedPad).catch(() => {});
@@ -653,8 +649,8 @@ export const SacredDatabase = {
         } else if (requestedAuthor) {
           // Saint scoped link: hydrate only target author
           await this.ensureAuthorPadasLoaded(requestedAuthor).catch(() => {});
-        } else if (!isPathHost && requestedTab === 'padavali') {
-          // Padavali reader route on bhav: hydrate Hit Chaurasi default reader seed on demand
+        } else if (requestedTab === 'padavali') {
+          // Padavali reader route: hydrate Hit Chaurasi default reader seed on demand
           const hitPadas = padasByGrantha.get('hit-chaurasi');
           if (!hitPadas || hitPadas.length < 80 || !hitPadas[0]?.chapterId) {
             const currentHitMeta = activeManifest?.granthas?.['hit-chaurasi'];
@@ -678,8 +674,8 @@ export const SacredDatabase = {
         // Step 4: Restore Cloud Bookmarks in Background (non-blocking)
         this.syncCloudBookmarks().catch(() => {});
 
-        // Step 5: Idle Pre-warming of Monumental Epics strictly when user is on Path / Granthas view
-        if (typeof window !== 'undefined' && (isPathHost || requestedTab === 'granthas')) {
+        // Step 5: Idle Pre-warming of Monumental Epics when user is on Granthas view
+        if (typeof window !== 'undefined' && requestedTab === 'granthas') {
           const scheduleIdle = 'requestIdleCallback' in window
             ? (cb: () => void) => (window as any).requestIdleCallback(cb, { timeout: 3000 })
             : (cb: () => void) => setTimeout(cb, 1200);

@@ -39,7 +39,7 @@ import { useSlidingIndicator } from '../../hooks/useSlidingIndicator';
 import { SacredPad, AuthorHierarchyInfo } from '../../types/devotional';
 import { InlinePurportCard } from './InlinePurportCard';
 import { DevotionalVersePresenter } from './DevotionalVersePresenter';
-import { seo } from '../../services/seoService';
+import { seo, getCanonicalOrigin } from '../../services/seoService';
 import { getSaintPortrait } from '../../services/devotionalVisuals';
 import {
   getReaderStateSync,
@@ -1245,7 +1245,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
   const handleWhatsAppShare = useCallback(() => {
     if (!selectedPad) return;
     const firstLine = selectedPad.verses?.[0]?.linesDevanagari?.[0] || selectedPad.titleDevanagari;
-    const text = `🌸 *${cleanTitle || selectedPad.titleDevanagari}*\n«${firstLine}»\n\n— रचयिता: ${authorName || selectedPad.author} (${granthaRef || selectedPad.collectionId || 'रसिक वाणी'})\n📖 संपूर्ण पद पाठ, भावार्थ व स्वर-राग यहाँ देखें:\nhttps://bhav.vrindopnishad.in/pad/${encodeURIComponent(selectedPad.slug || selectedPad.id)}`;
+    const text = `🌸 *${cleanTitle || selectedPad.titleDevanagari}*\n«${firstLine}»\n\n— रचयिता: ${authorName || selectedPad.author} (${granthaRef || selectedPad.collectionId || 'रसिक वाणी'})\n📖 संपूर्ण पद पाठ, भावार्थ व स्वर-राग यहाँ देखें:\n${getCanonicalOrigin()}/pad/${encodeURIComponent(selectedPad.slug || selectedPad.id)}`;
     const url = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
     window.open(url, '_blank', 'noopener,noreferrer');
   }, [selectedPad, cleanTitle, authorName, granthaRef]);
@@ -3183,13 +3183,14 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                       />
                     </div>
                     <div className="min-w-0">
-                      <div className="text-[10.5px] font-serif font-bold text-amber-800 truncate">
-                        {granthaDisplayName}
-                      </div>
                       <h2 className="font-rozha text-base font-bold text-neutral-900 truncate leading-tight">
-                        {currentChapter ? currentChapter.name.replace(/\s*\([^)]*पद[^)]*\)/g, '').trim() : cleanTitle}
+                        {currentChapter
+                          ? currentChapter.name.replace(/\s*\([^)]*पद[^)]*\)/g, '').trim()
+                          : (cleanTitle && cleanTitle !== granthaDisplayName.replace(/\s*\([^)]*\)/g, '').trim()
+                              ? cleanTitle
+                              : granthaDisplayName.replace(/\s*\([^)]*\)/g, '').trim())}
                       </h2>
-                      <div className="text-[11px] font-serif text-neutral-500 truncate">
+                      <div className="text-[11px] font-serif text-amber-800 font-semibold truncate">
                         {authorName} • {formatDevanagariNumerals(filteredPads.length)} पद
                       </div>
                     </div>
@@ -3583,7 +3584,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                                 const firstLine = pad.verses?.[0]?.linesDevanagari?.[0] || pad.titleDevanagari;
                                 const cleanPadTitle = pad.titleDevanagari.split(' - ')[0].trim();
                                 const grantha = allGranthas.find((g) => g.id === pad.collectionId)?.name || pad.collectionId || 'रसिक वाणी';
-                                const text = `🌸 *${cleanPadTitle}*\n«${firstLine}»\n\n— रचयिता: ${pad.author} (${grantha})\n📖 संपूर्ण पद पाठ, भावार्थ व स्वर-राग यहाँ देखें:\nhttps://bhav.vrindopnishad.in/pad/${encodeURIComponent(pad.slug || pad.id)}`;
+                                const text = `🌸 *${cleanPadTitle}*\n«${firstLine}»\n\n— रचयिता: ${pad.author} (${grantha})\n📖 संपूर्ण पद पाठ, भावार्थ व स्वर-राग यहाँ देखें:\n${getCanonicalOrigin()}/pad/${encodeURIComponent(pad.slug || pad.id)}`;
                                 window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
                               }}
                               className="w-7 h-7 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200/60 flex items-center justify-center cursor-pointer transition-colors"

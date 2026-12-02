@@ -343,8 +343,6 @@ function resolveCurrentRoute(): AppRouteState {
     }
 
     const mappedEpic = targetPad ? mapPadToEpicChapter(targetPad) : null;
-    const host = window.location.hostname;
-    const isPathDomain = host === 'path.vrindopnishad.in' || host.startsWith('path.');
 
     let resolvedGrantha = qGrantha || pathGrantha || (mappedEpic ? mappedEpic.grantha : 'all');
     let resolvedChapter = qChapter
@@ -450,7 +448,7 @@ function resolveCurrentRoute(): AppRouteState {
       determinedTab = qTab;
     } else if (targetPad || resolvedAuthor || (resolvedGrantha !== 'all' && !SacredDatabase.isEpicGrantha(resolvedGrantha))) {
       determinedTab = 'padavali';
-    } else if (isPathDomain || isEpic) {
+    } else if (isEpic || rawPath === '/granthas') {
       determinedTab = 'granthas';
     }
 
@@ -1055,12 +1053,10 @@ export function App({
     if (typeof window !== 'undefined') {
       try {
         const url = new URL(window.location.href);
-        if (hadOverlay || url.pathname.startsWith('/pad/') || url.pathname.startsWith('/rag') || url.pathname.startsWith('/them')) {
+        if (hadOverlay || url.pathname !== '/') {
           url.pathname = '/';
         }
-        const host = window.location.hostname;
-        const isPath = host === 'path.vrindopnishad.in' || host.startsWith('path.');
-        if ((isPath && tab === 'granthas') || (!isPath && tab === 'smaran')) {
+        if (tab === 'smaran') {
           url.searchParams.delete('tab');
         } else {
           url.searchParams.set('tab', tab);
@@ -1800,6 +1796,30 @@ export function App({
               style={{ display: activeTab === 'smaran' ? 'block' : 'none' }}
               aria-hidden={activeTab !== 'smaran'}
             >
+              {/* Mobile Sanctuary Quick-Jump Rail (< md): Instant 1-tap clarity on first arrival */}
+              <div className="md:hidden -mx-1 px-1 mb-3 overflow-x-auto no-scrollbar">
+                <div className="flex items-center gap-1.5 w-max pb-0.5">
+                  {[
+                    { label: 'महाग्रंथ · Epics', onClick: () => handleTabSwitch('granthas'), tone: 'bg-[#FEF08A] text-[#78350F] font-bold' },
+                    { label: 'रसिक वाणी · Vani', onClick: () => handleTabSwitch('padavali'), tone: 'bg-white text-[#1C140D] border border-amber-900/10 font-semibold' },
+                    { label: 'आरती व स्तोत्र', onClick: () => handleTabSwitch('rituals'), tone: 'bg-white text-[#1C140D] border border-amber-900/10 font-semibold' },
+                    { label: 'दिव्य कथा', onClick: () => handleTabSwitch('stories'), tone: 'bg-white text-[#1C140D] border border-amber-900/10 font-semibold' },
+                    { label: 'संत चरित्र', onClick: () => handleTabSwitch('biographies'), tone: 'bg-white text-[#1C140D] border border-amber-900/10 font-semibold' },
+                    { label: 'ब्रज तीर्थ', onClick: () => handleTabSwitch('places'), tone: 'bg-white text-[#1C140D] border border-amber-900/10 font-semibold' },
+                    { label: 'राग कोष', onClick: () => handleNavigatePath('/ragas'), tone: 'bg-white text-[#1C140D] border border-amber-900/10 font-semibold' },
+                  ].map((pill) => (
+                    <button
+                      key={pill.label}
+                      type="button"
+                      onClick={pill.onClick}
+                      className={`h-8 px-3 rounded-full text-[11.5px] font-serif whitespace-nowrap cursor-pointer active:scale-95 transition-colors shadow-2xs ${pill.tone}`}
+                    >
+                      {pill.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
               {/* Daily Sadhana Sanctuary Hero Workstation (Unified Apple/Calm-Grade Station) */}
               <div className="mb-6">
                 <SadhanaRingProgress

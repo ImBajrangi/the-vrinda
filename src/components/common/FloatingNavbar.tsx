@@ -88,11 +88,11 @@ export const SacredFluteIcon: React.FC<{ className?: string; size?: number }> = 
 );
 
 const TABS = [
-  { id: 'smaran' as NavTab, label: 'Sadhana', title: 'Home · साधना स्मरण', icon: Home },
+  { id: 'smaran' as NavTab, label: 'Home', title: 'Home · साधना स्मरण', icon: Home },
   { id: 'granthas' as NavTab, label: 'Epics', title: 'Sanatan Epics · महाग्रंथ', icon: BookOpen },
-  { id: 'padavali' as NavTab, label: 'Padavali', title: 'Rasik Padavali · वाणी', icon: Feather },
+  { id: 'padavali' as NavTab, label: 'Vani', title: 'Rasik Padavali · वाणी', icon: Feather },
   { id: 'feed' as NavTab, label: 'Darshan', title: 'Darshan Feed · दर्शन', icon: Users },
-  { id: 'milestones' as NavTab, label: 'Streaks', title: 'Sadhana Streaks · नियम', icon: Award },
+  { id: 'milestones' as NavTab, label: 'Sadhana', title: 'Sadhana Streaks · नियम', icon: Award },
 ];
 
 export const FloatingNavbar: React.FC<FloatingNavbarProps> = ({
@@ -116,22 +116,25 @@ export const FloatingNavbar: React.FC<FloatingNavbarProps> = ({
   const hasActivePill = activeIndex >= 0;
 
   const trackRef = useRef<HTMLDivElement | null>(null);
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const [sliderGeom, setSliderGeom] = useState<{ left: number; width: number; ready: boolean }>({
     left: 0,
-    width: 74,
+    width: 56,
     ready: false,
   });
 
   const computeTargetGeometry = () => {
     const track = trackRef.current;
     if (!track || activeIndex < 0) return null;
+    const btn = tabRefs.current[activeIndex];
+    if (btn && btn.offsetWidth > 0) {
+      return { left: btn.offsetLeft, width: btn.offsetWidth };
+    }
     const trackWidth = track.clientWidth;
     if (!trackWidth) return null;
-    const restWidth = typeof window !== 'undefined' && window.innerWidth >= 375 ? 44 : 40;
-    const gap = 4; // gap-1
-    const activeWidth = Math.max(70, trackWidth - (TABS.length - 1) * restWidth - (TABS.length - 1) * gap);
-    const activeLeft = activeIndex * (restWidth + gap);
-    return { left: activeLeft, width: activeWidth };
+    const gap = 3;
+    const colWidth = (trackWidth - (TABS.length - 1) * gap) / TABS.length;
+    return { left: activeIndex * (colWidth + gap), width: colWidth };
   };
 
   useLayoutEffect(() => {
@@ -163,7 +166,7 @@ export const FloatingNavbar: React.FC<FloatingNavbarProps> = ({
   const effectiveVisible = isVisible && !isKeyboardOpen;
 
   return (
-    // Minimal icon-only mobile dock (< md): clean matte #FEF08A sliding cylindrical pill + hides when keyboard opens
+    // Crisp labeled mobile dock (< md): uniform 5 labeled tabs + labeled flute audio trigger with smooth #FEF08A sliding capsule
     <div
       style={{
         transform: effectiveVisible ? 'translate3d(0, 0, 0)' : 'translate3d(0, calc(100% + 24px), 0)',
@@ -171,19 +174,19 @@ export const FloatingNavbar: React.FC<FloatingNavbarProps> = ({
           ? 'transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease'
           : 'transform 220ms cubic-bezier(0.4, 0, 0.2, 1), opacity 180ms ease',
       }}
-      className={`md:hidden fixed bottom-2.5 min-[380px]:bottom-3.5 left-0 right-0 z-40 flex items-center justify-center px-3 max-w-md w-full mx-auto pointer-events-none box-border will-change-transform ${
+      className={`md:hidden fixed bottom-2 min-[380px]:bottom-3 left-0 right-0 z-40 flex items-center justify-center px-2.5 max-w-md w-full mx-auto pointer-events-none box-border will-change-transform ${
         effectiveVisible ? 'opacity-100' : 'opacity-0'
       }`}
     >
-      {/* Concentric floating dock: true cylindrical rounded-full caps + soft circular seats + flat matte #FEF08A sliding cylinder */}
+      {/* Concentric floating dock: rounded-full caps + crisp 9.5px labels + flat matte #FEF08A sliding cylinder */}
       <nav
         aria-label="Mobile Navigation"
-        className={`relative w-full max-w-[336px] h-[56px] rounded-full bg-white border border-neutral-900/[0.06] shadow-[0_8px_28px_rgba(24,24,27,0.10),0_2px_6px_rgba(0,0,0,0.03)] flex items-center p-[6px] gap-1.5 box-border transform-gpu touch-manipulation select-none ${
+        className={`relative w-full max-w-[368px] h-[58px] rounded-full bg-white border border-amber-900/[0.08] shadow-[0_8px_28px_rgba(24,24,27,0.10),0_2px_6px_rgba(0,0,0,0.03)] flex items-center p-[5px] gap-1 box-border transform-gpu touch-manipulation select-none ${
           effectiveVisible ? 'pointer-events-auto' : 'pointer-events-none'
         }`}
       >
-        <div ref={trackRef} dir="ltr" className="relative flex-1 min-w-0 h-full flex items-center justify-between gap-1">
-          {/* Layer 1 (z-[5]): True cylindrical flat matte sliding pill (zero squircle flattening) */}
+        <div ref={trackRef} dir="ltr" className="relative flex-1 min-w-0 h-full flex items-center gap-[3px]">
+          {/* Layer 1 (z-[5]): True cylindrical flat matte sliding pill */}
           <div
             data-testid="floating-nav-slider"
             aria-hidden="true"
@@ -193,17 +196,20 @@ export const FloatingNavbar: React.FC<FloatingNavbarProps> = ({
               opacity: hasActivePill && sliderGeom.ready ? 1 : 0,
               transform: `translate3d(${sliderGeom.left}px, 0, 0)`,
               transition:
-                'transform 320ms cubic-bezier(0.22, 1, 0.36, 1), width 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease',
+                'transform 300ms cubic-bezier(0.22, 1, 0.36, 1), width 300ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease',
             }}
           />
 
-          {TABS.map((tab) => {
+          {TABS.map((tab, idx) => {
             const Icon = tab.icon;
             const isActive = resolvedBottomTab === tab.id;
 
             return (
               <button
                 key={tab.id}
+                ref={(el) => {
+                  tabRefs.current[idx] = el;
+                }}
                 type="button"
                 aria-label={tab.label}
                 aria-current={isActive ? 'page' : undefined}
@@ -214,15 +220,9 @@ export const FloatingNavbar: React.FC<FloatingNavbarProps> = ({
                     onSelectTab(tab.id);
                   }
                 }}
-                className={`relative border-0 h-[44px] rounded-full flex items-center justify-center transition-[flex-grow,width] duration-[280ms] ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer touch-manipulation select-none active:scale-95 ${
-                  isActive
-                    ? 'flex-1 min-w-[70px]'
-                    : hasActivePill
-                      ? 'w-[40px] min-[375px]:w-[44px] shrink-0'
-                      : 'flex-1'
-                }`}
+                className="relative flex-1 min-w-0 border-0 h-[48px] rounded-full flex flex-col items-center justify-center gap-[2px] px-1 cursor-pointer touch-manipulation select-none active:scale-95"
               >
-                {/* Layer 0 (z-0): Soft warm circular disc distinguishes every section clearly at rest */}
+                {/* Layer 0 (z-0): Soft warm capsule seat distinguishes every item at rest */}
                 <span
                   aria-hidden="true"
                   className="absolute inset-0 z-0 rounded-full bg-[#FAF6EE] pointer-events-none"
@@ -230,28 +230,38 @@ export const FloatingNavbar: React.FC<FloatingNavbarProps> = ({
                 <Icon
                   className={`relative z-10 shrink-0 transition-colors duration-200 ${
                     isActive
-                      ? 'w-5 h-5 stroke-[2.3] text-[#92400E]'
-                      : 'w-[18px] h-[18px] stroke-[2] text-[#71717A]'
+                      ? 'w-[18px] h-[18px] stroke-[2.3] text-[#78350F]'
+                      : 'w-[16px] h-[16px] stroke-[2] text-[#71717A]'
                   }`}
                 />
+                <span
+                  className={`relative z-10 text-[9.5px] leading-none font-sans tracking-tight truncate max-w-full transition-colors duration-200 ${
+                    isActive ? 'font-bold text-[#78350F]' : 'font-semibold text-[#52525B]'
+                  }`}
+                >
+                  {tab.label}
+                </span>
               </button>
             );
           })}
         </div>
 
-        {/* Flush Circular Sacred Shravan / Audio Trigger */}
+        {/* Flush Labeled Sacred Shravan / Audio Trigger */}
         <button
           type="button"
           onClick={onOpenFab}
           aria-label="Open Sacred Audio Player"
           title="Open Sacred Audio Player"
-          className={`relative z-10 w-[44px] h-[44px] rounded-full shrink-0 flex items-center justify-center text-[#78350F] transition-colors active:scale-95 cursor-pointer ${
+          className={`relative z-10 w-[48px] h-[48px] rounded-full shrink-0 flex flex-col items-center justify-center gap-[2px] transition-colors active:scale-95 cursor-pointer ${
             isPlayingAudio
               ? 'bg-[#1C140D] text-[#FEF08A]'
-              : 'bg-[#FAF6EE] hover:bg-[#FEF08A]'
+              : 'bg-[#FAF6EE] hover:bg-[#FEF08A] text-[#78350F]'
           }`}
         >
-          <SacredFluteIcon className="w-[19px] h-[19px] shrink-0" />
+          <SacredFluteIcon className="w-[17px] h-[17px] shrink-0" />
+          <span className="text-[9px] leading-none font-sans font-bold tracking-tight">
+            {isPlayingAudio ? 'Live' : 'Audio'}
+          </span>
         </button>
       </nav>
     </div>

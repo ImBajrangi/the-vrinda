@@ -88,10 +88,8 @@ if (rootElement) {
   } else if (rootElement.hasChildNodes()) {
     // 2. Full SSG pre-rendered complete component tree:
     // Determine whether server-rendered shell matches the client initial route
-    const host = typeof window !== 'undefined' ? window.location.hostname : '';
     const pathname = typeof window !== 'undefined' ? window.location.pathname.replace(/\/+$/, '') : '';
     const params = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
-    const isPathDomain = host === 'path.vrindopnishad.in' || host.startsWith('path.');
     const qTab = params ? params.get('tab') : null;
 
     const hasNonHomeQuery = Boolean(
@@ -108,7 +106,6 @@ if (rootElement) {
     );
 
     const isStaticSmaranRoute =
-      !isPathDomain &&
       !hasNonHomeQuery &&
       (pathname === '' || pathname === '/smaran' || pathname === '/vrindavan-ashtayama-seva-darshan-timings');
 

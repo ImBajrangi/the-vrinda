@@ -18,8 +18,8 @@ export const BILINGUAL_FAQS: BilingualFaq[] = [
     category: 'platform',
     questionHi: 'वृन्दोपनिषद् (Vrindopnishad) क्या है?',
     questionEn: 'What is Vrindopnishad?',
-    answerHi: 'वृन्दोपनिषद् वैदिक एवं ब्रज रसिक आध्यात्मिक धरोहर के संरक्षण हेतु समर्पित एक निःशुल्क डिजिटल आश्रम है। यहाँ २४ रसिक वाणी ग्रंथों के ११,९५९ ब्रज वाणी पद, १३१ संत चरित्र एवं नित्य अष्टयाम सेवा (bhav.vrindopnishad.in) तथा ५ सनातन महाग्रंथों — श्रीमद् वाल्मीकि रामायण, श्रीमद्भागवत महापुराण, श्री रामचरितमानस, श्रीमद्भगवद्गीता एवं श्री दुर्गा सप्तशती के १,०२१ अध्यायों के ३५,९५५ श्लोक (path.vrindopnishad.in) — अर्थात् कुल ४७,९१४+ प्रामाणिक पद-श्लोक मूल पाठ सहित उपलब्ध हैं।',
-    answerEn: 'Vrindopnishad is a free digital sanctuary dedicated to preserving canonical Vedic and Braj Rasik heritage across two focused portals: bhav.vrindopnishad.in (11,959 Braj Rasik padas across 24 collections, 131 saints, Ashtayama daily seva, stotras, and temples) and path.vrindopnishad.in (35,955 verified Sanskrit/Awadhi verses across 1,021 chapters of 5 Sanatan Mahagranths) — 47,914 authenticated verses in total.'
+    answerHi: 'वृन्दोपनिषद् वैदिक एवं ब्रज रसिक आध्यात्मिक धरोहर के संरक्षण हेतु समर्पित एक निःशुल्क डिजिटल आश्रम है। यहाँ २४ रसिक वाणी ग्रंथों के ११,९५९ ब्रज वाणी पद, १३१ संत चरित्र एवं नित्य अष्टयाम सेवा (path.vrindopnishad.in) तथा ५ सनातन महाग्रंथों — श्रीमद् वाल्मीकि रामायण, श्रीमद्भागवत महापुराण, श्री रामचरितमानस, श्रीमद्भगवद्गीता एवं श्री दुर्गा सप्तशती के १,०२१ अध्यायों के ३५,९५५ श्लोक (path.vrindopnishad.in) — अर्थात् कुल ४७,९१४+ प्रामाणिक पद-श्लोक मूल पाठ सहित उपलब्ध हैं।',
+    answerEn: 'Vrindopnishad is a free digital sanctuary dedicated to preserving canonical Vedic and Braj Rasik heritage across two focused portals: path.vrindopnishad.in (11,959 Braj Rasik padas across 24 collections, 131 saints, Ashtayama daily seva, stotras, and temples) and path.vrindopnishad.in (35,955 verified Sanskrit/Awadhi verses across 1,021 chapters of 5 Sanatan Mahagranths) — 47,914 authenticated verses in total.'
   },
   {
     id: 'etymology',

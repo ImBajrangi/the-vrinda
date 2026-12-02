@@ -34,7 +34,7 @@ import { formatDevanagariNumerals } from '../../services/cacheService';
 import { IOSSpinner } from '../common/IOSActivityIndicator';
 import { resetScrollToTop } from '../../utils/scrollTop';
 import { getAudioEngineSnapshot, subscribeAudioEngine } from '../../utils/sacredAudioEngine';
-import { seo } from '../../services/seoService';
+import { seo, getCanonicalOrigin } from '../../services/seoService';
 import ragaIndexData from '../../data/ragaIndex.json';
 
 const RAW_RAGA_INDEX = (
@@ -197,7 +197,7 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
       pad,
       title: `${parsedTitle.title} - ${pad.author} | लिरिक्स व भावार्थ सहित • ${granthaLabel} - वृन्दोपनिषद्`,
       description: `पढ़िए "${parsedTitle.title}" का प्रामाणिक मूल पाठ, शब्दार्थ व भावार्थ। रचयिता: ${pad.author} (${granthaLabel})${pad.rag ? ` • राग ${pad.rag}` : ''}।`,
-      canonicalUrl: `https://bhav.vrindopnishad.in/pad/${encodeURIComponent(pad.slug || pad.id)}`,
+      canonicalUrl: `${getCanonicalOrigin()}/pad/${encodeURIComponent(pad.slug || pad.id)}`,
     });
   }, [pad, parsedTitle.title, granthaLabel]);
 
@@ -221,7 +221,7 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
   };
 
   const handleCopyLinkOrQuote = async () => {
-    const shareUrl = `https://bhav.vrindopnishad.in/pad/${encodeURIComponent(pad?.slug || padSlug)}`;
+    const shareUrl = `${getCanonicalOrigin()}/pad/${encodeURIComponent(pad?.slug || padSlug)}`;
     const quoteText = `${parsedTitle.title} — ${pad?.author || 'रसिक संत'} (${granthaLabel})\n${fullVerseText.slice(0, 240)}\n${shareUrl}`;
     try {
       if (typeof navigator !== 'undefined' && navigator.clipboard) {
@@ -233,7 +233,7 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
   };
 
   const handleWhatsAppShare = () => {
-    const shareUrl = `https://bhav.vrindopnishad.in/pad/${encodeURIComponent(pad?.slug || padSlug)}`;
+    const shareUrl = `${getCanonicalOrigin()}/pad/${encodeURIComponent(pad?.slug || padSlug)}`;
     const text = `🌸 ${parsedTitle.title}\nरचयिता: ${pad?.author || 'रसिक संत'} • ${granthaLabel}\n\n${fullVerseText.split('\n').slice(0, 4).join('\n')}\n\n📖 पूरा पाठ व भावार्थ: ${shareUrl}`;
     if (typeof window !== 'undefined') {
       window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');

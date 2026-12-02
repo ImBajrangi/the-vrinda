@@ -111,6 +111,16 @@ export interface SEOMetadataResult {
   htmlHead: string;
 }
 
+export function getCanonicalOrigin(): string {
+  if (typeof window !== 'undefined') {
+    const h = window.location.hostname;
+    if (h === 'bhav.vrindopnishad.in' || h.startsWith('bhav.')) {
+      return 'https://bhav.vrindopnishad.in';
+    }
+  }
+  return 'https://path.vrindopnishad.in';
+}
+
 export const DEFAULT_SEO = {
   siteName: 'वृन्दोपनिषद् 2.0 (Vrindopnishad)',
   title: 'वृन्दोपनिषद् 2.0 • Sacred Vrindavan Braj Ras Sanctuary & Sant Padavali',
@@ -130,8 +140,8 @@ export const DEFAULT_SEO = {
     'Vrindavan Panchang',
     'Braj Bhasha',
   ],
-  baseUrl: 'https://bhav.vrindopnishad.in',
-  defaultImage: 'https://bhav.vrindopnishad.in/assets/temples/banke-bihari-v2.webp',
+  baseUrl: 'https://path.vrindopnishad.in',
+  defaultImage: 'https://path.vrindopnishad.in/assets/temples/banke-bihari-v2.webp',
 };
 
 function escapeHtml(str: string): string {
@@ -173,14 +183,15 @@ export function generateSEOMetadata(config: SEOConfig = {}): SEOMetadataResult {
     description = DEFAULT_SEO.description;
   }
 
+  const runtimeBaseUrl = getCanonicalOrigin();
   const canonicalUrl =
     config.canonicalUrl ||
     (padSlug
-      ? `${DEFAULT_SEO.baseUrl}/pad/${encodeURIComponent(padSlug)}`
+      ? `${runtimeBaseUrl}/pad/${encodeURIComponent(padSlug)}`
       : typeof window !== 'undefined'
       ? window.location.href
-      : DEFAULT_SEO.baseUrl);
-  const ogImage = config.ogImage || DEFAULT_SEO.defaultImage;
+      : runtimeBaseUrl);
+  const ogImage = config.ogImage || `${runtimeBaseUrl}/assets/temples/banke-bihari-v2.webp`;
   const ogImageAlt =
     config.ogImageAlt ||
     (config.pad

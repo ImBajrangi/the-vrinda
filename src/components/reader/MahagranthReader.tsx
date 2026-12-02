@@ -3,7 +3,6 @@ import {
   BookOpen,
   ChevronRight,
   ChevronLeft,
-  ChevronDown,
   Sparkles,
   Bookmark,
   Copy,
@@ -298,7 +297,7 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
   initialVerseId,
   onSelectGrantha,
   onSwitchToPadavali: _onSwitchToPadavali,
-  onOpenSearch,
+  onOpenSearch: _onOpenSearch,
 }) => {
   const [selectedGranthaId, setSelectedGranthaId] = useState<string>(initialGranthaId);
   const [loadingGranthaId, setLoadingGranthaId] = useState<string | null>(null);
@@ -978,11 +977,8 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
     setFocusedShlokaSlug(targetSlug);
     if (typeof window !== 'undefined') {
       try {
-        const isPath = window.location.hostname.includes('path.');
-        if (isPath || window.location.pathname.startsWith('/grantha/')) {
-          const nextUrl = `/grantha/${encodeURIComponent(selectedGranthaId)}/${encodeURIComponent(selectedChapterId)}/${encodeURIComponent(targetSlug)}`;
-          window.history.pushState({}, '', nextUrl);
-        }
+        const nextUrl = `/grantha/${encodeURIComponent(selectedGranthaId)}/${encodeURIComponent(selectedChapterId)}/${encodeURIComponent(targetSlug)}`;
+        window.history.pushState({}, '', nextUrl);
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } catch {}
     }
@@ -992,11 +988,8 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
     setFocusedShlokaSlug(null);
     if (typeof window !== 'undefined') {
       try {
-        const isPath = window.location.hostname.includes('path.');
-        if (isPath || window.location.pathname.startsWith('/grantha/')) {
-          const chapterUrl = `/grantha/${encodeURIComponent(selectedGranthaId)}/${encodeURIComponent(selectedChapterId)}`;
-          window.history.pushState({}, '', chapterUrl);
-        }
+        const chapterUrl = `/grantha/${encodeURIComponent(selectedGranthaId)}/${encodeURIComponent(selectedChapterId)}`;
+        window.history.pushState({}, '', chapterUrl);
       } catch {}
     }
   };
@@ -1100,17 +1093,8 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
 
     if (typeof window !== 'undefined') {
       try {
-        const isPath = window.location.hostname.includes('path.');
-        if (isPath || window.location.pathname.startsWith('/grantha/')) {
-          const newPath = `/grantha/${encodeURIComponent(selectedGranthaId)}/${encodeURIComponent(normChId)}`;
-          window.history.replaceState({}, '', newPath);
-        } else {
-          const url = new URL(window.location.href);
-          url.searchParams.set('tab', 'granthas');
-          url.searchParams.set('grantha', selectedGranthaId);
-          url.searchParams.set('chapter', normChId);
-          window.history.replaceState({}, '', url.toString());
-        }
+        const newPath = `/grantha/${encodeURIComponent(selectedGranthaId)}/${encodeURIComponent(normChId)}`;
+        window.history.replaceState({}, '', newPath);
       } catch {}
     }
   };
@@ -1182,17 +1166,22 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
 
   return (
     <div className="w-full pb-20 sm:pb-24 md:pb-16 pt-0 sm:pt-4 px-0 sm:px-0">
-      {/* Mobile-Optimized Reader Header: 1-Tap Chapter Drawer, Auto-Hiding Chrome */}
+      {/* Mobile-Optimized Reader Header: Single Sticky Pill with Chapter Drawer + Progress + Aa */}
       <MobileReaderHeader
+        sticky={true}
         scriptureTitle={currentEpicConfig.shortName || currentEpicConfig.name}
         chapterTitle={!loadingGranthaId && currentChapter ? currentChapter.name : undefined}
+        progressLabel={
+          !loadingGranthaId && !loadingChapter && chapterPadas.length > 0
+            ? `${activePad?.verseNumber || (activeVerseIndex >= 0 ? activeVerseIndex + 1 : 1)}/${chapterPadas.length}`
+            : undefined
+        }
+        onBack={focusedShlokaSeo ? handleExitFocusedShloka : undefined}
         onOpenSelector={() => setIsMobileDrawerOpen(true)}
         onToggleAppearance={() =>
           setFontSize((prev) => (prev === 'sm' ? 'md' : prev === 'md' ? 'lg' : 'sm'))
         }
-        onOpenSearch={onOpenSearch}
         isVisible={showChrome}
-        hasAudio={false}
       />
 
       {/* Mobile Scripture & Chapter Bottom Sheet Selector */}
@@ -1867,24 +1856,6 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
               </div>
             </div>
           </div>
-
-          {/* Sticky Mobile Location & Chapter Switcher Anchor (< sm) — never feel lost mid-scroll */}
-          {!loadingGranthaId && currentChapter && (
-            <div className="sm:hidden sticky top-2 z-25 mb-3 flex items-center justify-between gap-2 px-2 py-1 rounded-full bg-[#FAF8F4] border border-amber-900/[0.08] shadow-[0_4px_14px_rgba(24,24,27,0.05)]">
-              <button
-                type="button"
-                onClick={() => setIsMobileDrawerOpen(true)}
-                className="flex items-center gap-1.5 min-w-0 px-2 py-1 rounded-full text-[11px] font-serif font-bold text-[#78350F] cursor-pointer active:scale-95 transition-colors truncate"
-              >
-                <BookOpen className="w-3 h-3 shrink-0" />
-                <span className="truncate">{currentEpicConfig.shortName || currentEpicConfig.name} • {currentChapter.name}</span>
-                <ChevronDown className="w-3 h-3 shrink-0 opacity-75" />
-              </button>
-              <span className="notranslate shrink-0 px-2.5 py-0.5 rounded-full bg-[#FEF08A] text-[#78350F] text-[10.5px] font-mono font-bold">
-                {activePad?.verseNumber || (activeVerseIndex >= 0 ? activeVerseIndex + 1 : 1)} / {chapterPadas.length}
-              </span>
-            </div>
-          )}
 
           {/* Reading Stream */}
           {loadingGranthaId || loadingChapter || chapterPadas.length === 0 ? (

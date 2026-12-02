@@ -574,7 +574,7 @@ export const DynamicNotchNavbar: React.FC<DynamicNotchNavbarProps> = ({
                 </button>
               </div>
 
-              {/* Mobile Recognizable Location & Explore Drawer Trigger (< md only) */}
+              {/* Mobile Explore & Collections Drawer Trigger (< md only): shows Explore pill cleanly unless inside a sub-collection */}
               <button
                 ref={mobileToggleRef}
                 type="button"
@@ -594,7 +594,7 @@ export const DynamicNotchNavbar: React.FC<DynamicNotchNavbarProps> = ({
                     <X className="w-3.5 h-3.5 shrink-0" />
                     <span className="text-[11px] font-sans font-semibold">Close</span>
                   </>
-                ) : activeMobileContext && ActiveCtxIcon ? (
+                ) : activeMobileContext?.isExplore && ActiveCtxIcon ? (
                   <>
                     <ActiveCtxIcon className="w-3.5 h-3.5 shrink-0" />
                     <span className="max-w-[68px] truncate text-[11px]">{activeMobileContext.label}</span>
@@ -620,6 +620,30 @@ export const DynamicNotchNavbar: React.FC<DynamicNotchNavbarProps> = ({
               isMenuClosing ? 'apple-view-exit' : 'apple-view-enter'
             }`}
           >
+            {/* Current Location Breadcrumb & Quick Home Return (User always knows where they are) */}
+            <div className="flex items-center justify-between gap-2 px-3 py-2 rounded-[14px] bg-[#FAF6EE] border border-amber-900/10">
+              <div className="min-w-0 flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-amber-600 shrink-0" aria-hidden="true" />
+                <div className="min-w-0">
+                  <div className="text-[9.5px] font-mono uppercase tracking-wider text-amber-900/65 font-bold">
+                    वर्तमान पृष्ठ · Location
+                  </div>
+                  <div className="text-xs font-serif font-bold text-[#1C140D] truncate">
+                    {activeMobileContext ? activeMobileContext.label : 'गृह आश्रम · Home Sanctuary'}
+                  </div>
+                </div>
+              </div>
+              {activeMobileContext && (
+                <button
+                  type="button"
+                  onClick={() => handleSelectNav('smaran')}
+                  className="shrink-0 h-7 px-2.5 rounded-full bg-white hover:bg-[#FEF08A] text-[#78350F] border border-amber-900/10 text-[10.5px] font-sans font-bold cursor-pointer transition-colors"
+                >
+                  ← Home
+                </button>
+              )}
+            </div>
+
             {/* Global Search Trigger */}
             {onOpenSearch && (
               <button
@@ -727,30 +751,8 @@ export const DynamicNotchNavbar: React.FC<DynamicNotchNavbarProps> = ({
               </div>
             </div>
 
-            {/* Shelf 3: मुख्य मार्ग (Bottom Bar Mirror) + Quick Utilities */}
-            <div className="pt-2.5 border-t border-amber-900/[0.08] space-y-2.5">
-              <div className="flex items-center gap-1 overflow-x-auto no-scrollbar p-1 rounded-[14px] bg-[#FAF8F4]">
-                {navItems.map((item) => {
-                  const Icon = item.icon;
-                  const isActive = !isKnowledgeActive && activeTab === item.id;
-                  return (
-                    <button
-                      key={`mob-core-${item.id}`}
-                      type="button"
-                      onClick={() => handleSelectNav(item.id)}
-                      className={`flex-1 min-w-[58px] py-1.5 px-2 rounded-[10px] flex flex-col items-center gap-0.5 text-[10px] font-sans whitespace-nowrap cursor-pointer transition-colors ${
-                        isActive
-                          ? 'bg-white text-[#78350F] font-bold shadow-2xs'
-                          : 'text-neutral-600 font-semibold'
-                      }`}
-                    >
-                      <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-amber-700' : 'text-neutral-500'}`} />
-                      <span>{item.shortLabel}</span>
-                    </button>
-                  );
-                })}
-              </div>
-
+            {/* Shelf 3: त्वरित साधन · Quick Sanctuary Tools */}
+            <div className="pt-2.5 border-t border-amber-900/[0.08]">
               <div className="grid grid-cols-2 gap-2">
                 <button
                   type="button"

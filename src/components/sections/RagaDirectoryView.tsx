@@ -8,7 +8,7 @@ import { extractPurePadaTitle } from '../../utils/padaTitle';
 import { computeAshtayamaPhase, formatDevanagariNumerals } from '../../services/cacheService';
 import { getInitialSsrNow } from '../../services/panchangService';
 import { resetScrollToTop } from '../../utils/scrollTop';
-import { seo } from '../../services/seoService';
+import { seo, getCanonicalOrigin } from '../../services/seoService';
 import { IOSSpinner } from '../common/IOSActivityIndicator';
 import { SacredPad } from '../../types/devotional';
 
@@ -139,11 +139,11 @@ export const RagaDirectoryView: React.FC<RagaDirectoryViewProps> = ({
         ogType: 'website',
         title: `राग ${activeRaga.cleanName} के पावन पद (${activeRaga.padas.length} पद) • ब्रज रसिक संगीत | वृन्दोपनिषद् 2.0`,
         description: `शास्त्रीय राग ${activeRaga.cleanName} में निबद्ध ${activeRaga.padas.length} प्रामाणिक ब्रज रसिक पदों का मूल पाठ, रचयिता एवं भावार्थ संग्रह।`,
-        canonicalUrl: `https://bhav.vrindopnishad.in/raga/${encodeURIComponent(activeRaga.slug)}`,
+        canonicalUrl: `${getCanonicalOrigin()}/raga/${encodeURIComponent(activeRaga.slug)}`,
         collection: {
           name: `राग ${activeRaga.cleanName} पद संग्रह`,
           description: `शास्त्रीय राग ${activeRaga.cleanName} में निबद्ध ${activeRaga.padas.length} ब्रज रसिक पद।`,
-          url: `https://bhav.vrindopnishad.in/raga/${encodeURIComponent(activeRaga.slug)}`,
+          url: `${getCanonicalOrigin()}/raga/${encodeURIComponent(activeRaga.slug)}`,
         },
       });
     } else {
@@ -152,11 +152,11 @@ export const RagaDirectoryView: React.FC<RagaDirectoryViewProps> = ({
         ogType: 'website',
         title: `शास्त्रीय राग कोष (${allRagas.length} राग) • ब्रज रस पदावली | वृन्दोपनिषद् 2.0`,
         description: `श्री वृन्दावन रसिक वाणी में निबद्ध ${allRagas.length} शास्त्रीय एवं ब्रज लोक रागों (विभास, कल्याण, केदार, बिलावल, सारंग, मलार) के समस्त पावन पदों का संग्रह।`,
-        canonicalUrl: 'https://bhav.vrindopnishad.in/ragas',
+        canonicalUrl: `${getCanonicalOrigin()}/ragas`,
         collection: {
           name: `शास्त्रीय राग एवं ब्रज संगीत कोष (${allRagas.length} राग)`,
           description: `श्री वृन्दावन रसिक वाणी के ${allRagas.length} शास्त्रीय एवं ब्रज लोक राग।`,
-          url: 'https://bhav.vrindopnishad.in/ragas',
+          url: `${getCanonicalOrigin()}/ragas`,
         },
       });
     }

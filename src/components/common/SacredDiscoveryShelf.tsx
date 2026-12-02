@@ -111,7 +111,7 @@ export const SacredDiscoveryShelf: React.FC<SacredDiscoveryShelfProps> = ({
             window.location.hostname.startsWith('path.') &&
             item.url.startsWith('/') &&
             !item.url.startsWith('/grantha/')
-              ? `https://bhav.vrindopnishad.in${item.url}`
+              ? `https://path.vrindopnishad.in${item.url}`
               : item.url;
 
           return (

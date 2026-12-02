@@ -122,8 +122,8 @@ async function runDomainAudit() {
   console.log('\n--- 5. Cross-Domain Routing & Deep Links ---');
   const crossDomainTests = [
     { from: `${DOMAINS.bhav}/?tab=granthas&grantha=valmiki-ramayana`, expectedHost: 'path.vrindopnishad.in' },
-    { from: `${DOMAINS.path}/?tab=padavali&pad=hit-chaurasi-01`, expectedHost: 'bhav.vrindopnishad.in' },
-    { from: `${DOMAINS.path}/feed`, expectedHost: 'bhav.vrindopnishad.in' },
+    { from: `${DOMAINS.path}/?tab=padavali&pad=hit-chaurasi-01`, expectedHost: 'path.vrindopnishad.in' },
+    { from: `${DOMAINS.path}/feed`, expectedHost: 'path.vrindopnishad.in' },
   ];
   for (const t of crossDomainTests) {
     try {

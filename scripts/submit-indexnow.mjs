@@ -91,8 +91,18 @@ export async function runIndexNowSubmission() {
     }
   };
 
+  const pathFullUrls = [
+    ...pathUrls,
+    ...extractUrls(path.resolve(projectRoot, 'public/sitemap-path-home.xml')),
+    ...extractUrls(path.resolve(projectRoot, 'public/sitemap-path-ras-granthas.xml')),
+    ...extractUrls(path.resolve(projectRoot, 'public/sitemap-path-saints.xml')),
+    ...extractUrls(path.resolve(projectRoot, 'public/sitemap-path-padas-1.xml')),
+    ...extractUrls(path.resolve(projectRoot, 'public/sitemap-path-padas-2.xml')),
+    ...extractUrls(path.resolve(projectRoot, 'public/sitemap-path-padas-3.xml')),
+  ];
+
   await submitInChunks('bhav.vrindopnishad.in', bhavUrls);
-  await submitInChunks('path.vrindopnishad.in', pathUrls);
+  await submitInChunks('path.vrindopnishad.in', pathFullUrls);
 
   console.log('✨ IndexNow submission routine complete!');
 }

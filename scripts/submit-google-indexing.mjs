@@ -3,7 +3,7 @@
  *
  * Capabilities:
  * 1. Pings Google's PubSubHubbub / WebSub hub (https://pubsubhubbub.appspot.com/) to force
- *    immediate Googlebot retrieval of https://bhav.vrindopnishad.in/feed.xml
+ *    immediate Googlebot retrieval of https://path.vrindopnishad.in/feed.xml
  * 2. Authenticates with Google Indexing API via Service Account JWT to submit up to 200 URLs/day
  *    directly into Google's instant crawl queue (typical Googlebot visit within 5-15 mins).
  */
@@ -175,18 +175,17 @@ async function main() {
     const accessToken = await getGoogleAccessToken(serviceAccount);
     console.log('  ✓ Google OAuth2 token received successfully!');
 
-    // Assemble high-authority cornerstone URLs (up to 100 within Google's 200/day quota)
+    // Assemble high-authority cornerstone URLs across both bhav & path
     const targetSet = new Set([
       'https://bhav.vrindopnishad.in/',
+      'https://bhav.vrindopnishad.in/padavali',
       'https://bhav.vrindopnishad.in/rasik-saints-of-vrindavan',
       'https://bhav.vrindopnishad.in/vrindavan-ashtayama-seva-darshan-timings',
       'https://bhav.vrindopnishad.in/rasik-vani-granthas-list',
-      'https://bhav.vrindopnishad.in/online-tulsi-mala-naam-jap',
-      'https://bhav.vrindopnishad.in/padavali',
-      'https://bhav.vrindopnishad.in/granthas',
-      'https://bhav.vrindopnishad.in/feed',
-      'https://bhav.vrindopnishad.in/smaran',
       'https://path.vrindopnishad.in/',
+      'https://path.vrindopnishad.in/padavali',
+      'https://path.vrindopnishad.in/granthas',
+      'https://path.vrindopnishad.in/rasik-saints-of-vrindavan',
       'https://path.vrindopnishad.in/grantha/bhagavad-gita',
       'https://path.vrindopnishad.in/grantha/ramcharitmanas',
       'https://path.vrindopnishad.in/grantha/valmiki-ramayana',
@@ -201,7 +200,7 @@ async function main() {
         const granthas = JSON.parse(fs.readFileSync(granthasPath, 'utf-8'));
         for (const g of granthas) {
           if (!['valmiki-ramayana', 'shrimad-bhagavatam', 'ramcharitmanas', 'bhagavad-gita', 'durga-saptashati'].includes(g.id)) {
-            targetSet.add(`https://bhav.vrindopnishad.in/grantha/${encodeURIComponent(g.id)}`);
+            targetSet.add(`https://path.vrindopnishad.in/grantha/${encodeURIComponent(g.id)}`);
           }
         }
       } catch (e) {}
@@ -229,7 +228,7 @@ async function main() {
           if (pCount >= 30) break;
           const slug = item.id || item.slug;
           if (slug && !slug.startsWith('valmiki-') && !slug.startsWith('shrimad-') && !slug.startsWith('ramcharitmanas')) {
-            targetSet.add(`https://bhav.vrindopnishad.in/pad/${encodeURIComponent(slug)}`);
+            targetSet.add(`https://path.vrindopnishad.in/pad/${encodeURIComponent(slug)}`);
             pCount++;
           }
         }

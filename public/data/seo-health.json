@@ -4,7 +4,7 @@
   "checks": [
     {
       "target": "Primary Domain Robots.txt",
-      "url": "https://bhav.vrindopnishad.in/robots.txt",
+      "url": "https://path.vrindopnishad.in/robots.txt",
       "status": 200,
       "passed": true
     },
@@ -16,7 +16,7 @@
     },
     {
       "target": "Grantha 301 Cross-Domain Redirect",
-      "url": "https://bhav.vrindopnishad.in/granthas",
+      "url": "https://path.vrindopnishad.in/granthas",
       "status": 301,
       "passed": true
     },
@@ -28,7 +28,7 @@
     },
     {
       "target": "Trailing Slash 301 Normalization",
-      "url": "https://bhav.vrindopnishad.in/granthas/",
+      "url": "https://path.vrindopnishad.in/granthas/",
       "status": 301,
       "passed": true
     }

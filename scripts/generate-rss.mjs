@@ -1,7 +1,7 @@
 /**
  * Vrindopnisad 2.0 - Real-Time RSS 2.0 & WebSub Feed Generator
  * Generates Google-compliant RSS feeds:
- * - feed.xml & rss.xml for bhav.vrindopnishad.in (Ras Sanctuary & Padas)
+ * - feed.xml & rss.xml for path.vrindopnishad.in (Ras Sanctuary & Padas)
  * - feed-path.xml for path.vrindopnishad.in (Sanatan Mahagranth Parayana & Epics)
  * with PubSubHubbub hub links to force high-frequency Googlebot crawling.
  */
@@ -203,6 +203,18 @@ ${bhavItems
       guid: `${pathBase}/grantha/${ep.id}`,
       pubDate: buildDateRfc822,
       description: ep.desc,
+    });
+  }
+
+  // Also include full sanctuary pillars & celebrated Ras padas on path.vrindopnishad.in
+  for (const item of bhavItems.slice(0, 25)) {
+    const pathMirrorUrl = item.link.replace(bhavBase, pathBase);
+    pathItems.push({
+      title: item.title,
+      link: pathMirrorUrl,
+      guid: pathMirrorUrl,
+      pubDate: item.pubDate,
+      description: item.description,
     });
   }
 

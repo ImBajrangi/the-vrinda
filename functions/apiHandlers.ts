@@ -63,7 +63,7 @@ function getAllowedOriginHeaders(request: Request): Record<string, string> {
       origin
     )
       ? origin
-      : 'https://bhav.vrindopnishad.in';
+      : 'https://path.vrindopnishad.in';
 
   return {
     'Access-Control-Allow-Origin': allowOrigin,
@@ -270,19 +270,21 @@ export async function handleTtsApi(
 
   let synth = await invokeGnaniUpstream(apiKey, cleanText, model, voice);
   // Only fall back to timbre-v2.5 if validation rejected model/voice (0 tokens consumed on 400/422)
-  if (!synth.ok && (synth.status === 400 || synth.status === 422) && model === 'timbre-v3.0') {
+  if (!synth.ok && 'status' in synth && (synth.status === 400 || synth.status === 422) && model === 'timbre-v3.0') {
     model = 'timbre-v2.5';
     voice = 'Nalini';
     synth = await invokeGnaniUpstream(apiKey, cleanText, model, voice);
   }
 
   if (!synth.ok) {
-    const quotaError = synth.status === 401 || synth.status === 402 || synth.status === 403 || synth.status === 429;
+    const errSynth = synth as { ok: false; status: number; detail: string };
+    const quotaError =
+      errSynth.status === 401 || errSynth.status === 402 || errSynth.status === 403 || errSynth.status === 429;
     return Response.json(
       {
         error: quotaError ? 'quota_exhausted' : 'upstream_error',
-        status: synth.status,
-        detail: synth.detail,
+        status: errSynth.status,
+        detail: errSynth.detail,
         fallback: 'speechSynthesis',
       },
       {
