@@ -40,6 +40,8 @@ import {
   naadAcoustics,
   type NaadAcousticsSnapshot,
   type NaadPitchKey,
+  type NaadSpeechSpeed,
+  type NaadVoiceStyle,
 } from '../../utils/naadAcoustics';
 import { useSlidingIndicator } from '../../hooks/useSlidingIndicator';
 import { useKeyboardOpen } from '../../hooks/useKeyboardOpen';
@@ -94,10 +96,14 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
   const [engineSnap, setEngineSnap] = useState<AudioEngineSnapshot>(() => getAudioEngineSnapshot());
   const [naadSnap, setNaadSnap] = useState<NaadAcousticsSnapshot>({
     tanpuraActive: false,
+    ttsBedActive: false,
+    duckingActive: false,
     pitchKey: 'D',
     ragaRaw: 'कल्याण',
     ragaDisplay: 'राग कल्याण',
     volume: 0.22,
+    voiceStyle: 'mandir',
+    speechSpeed: 0.9,
   });
   const isKeyboardOpen = useKeyboardOpen();
 
@@ -207,6 +213,18 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
     setItemRef: setPitchTabRef,
     pillStyle: pitchPillStyle,
   } = useSlidingIndicator<NaadPitchKey>(isQueueOpen ? naadSnap.pitchKey : null, [isQueueOpen]);
+
+  const {
+    containerRef: styleTabRef,
+    setItemRef: setStyleTabRef,
+    pillStyle: stylePillStyle,
+  } = useSlidingIndicator<NaadVoiceStyle>(isQueueOpen ? naadSnap.voiceStyle : null, [isQueueOpen]);
+
+  const {
+    containerRef: speedTabRef,
+    setItemRef: setSpeedTabRef,
+    pillStyle: speedPillStyle,
+  } = useSlidingIndicator<string>(isQueueOpen ? String(naadSnap.speechSpeed) : null, [isQueueOpen]);
 
   const handleClose = () => {
     if (isClosing) return;
@@ -516,6 +534,87 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
                       }`}
                     >
                       {pk}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Studio Voice Background Sound & Reading Speed Row */}
+              <div className="flex items-center justify-between gap-1.5 flex-wrap pt-1 border-t border-amber-900/[0.06]">
+                <div
+                  ref={styleTabRef}
+                  role="tablist"
+                  aria-label="Voice background ambience style"
+                  className="relative flex items-center p-0.5 rounded-full bg-[#FAF6EE] border border-amber-900/[0.06]"
+                >
+                  {stylePillStyle.ready && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute top-0.5 bottom-0.5 left-0 rounded-full bg-[#1C140D] pointer-events-none transition-[transform,width] duration-[280ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+                      style={{
+                        width: `${stylePillStyle.width}px`,
+                        transform: `translate3d(${stylePillStyle.left}px, 0, 0)`,
+                      }}
+                    />
+                  )}
+                  {(
+                    [
+                      ['mandir', 'मंदिर ध्वनि'],
+                      ['tanpura', 'केवल तानपूरा'],
+                      ['dry', 'शुद्ध वाचन'],
+                    ] as const
+                  ).map(([id, label]) => (
+                    <button
+                      key={id}
+                      ref={setStyleTabRef(id)}
+                      type="button"
+                      role="tab"
+                      aria-selected={naadSnap.voiceStyle === id}
+                      onClick={() => naadAcoustics.setVoiceStyle(id)}
+                      className={`relative z-10 px-2 py-0.5 rounded-full text-[9.5px] font-serif font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                        naadSnap.voiceStyle === id ? 'text-[#FEF08A]' : 'text-[#5C4B3B] hover:text-[#1C140D]'
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+
+                <div
+                  ref={speedTabRef}
+                  role="tablist"
+                  aria-label="Voice recitation cadence"
+                  className="relative flex items-center p-0.5 rounded-full bg-[#FAF6EE] border border-amber-900/[0.06]"
+                >
+                  {speedPillStyle.ready && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute top-0.5 bottom-0.5 left-0 rounded-full bg-[#FEF08A] pointer-events-none transition-[transform,width] duration-[280ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+                      style={{
+                        width: `${speedPillStyle.width}px`,
+                        transform: `translate3d(${speedPillStyle.left}px, 0, 0)`,
+                      }}
+                    />
+                  )}
+                  {(
+                    [
+                      [0.8, '०.८×'],
+                      [0.9, '०.९×'],
+                      [1.05, '१×'],
+                    ] as [NaadSpeechSpeed, string][]
+                  ).map(([spd, lbl]) => (
+                    <button
+                      key={spd}
+                      ref={setSpeedTabRef(String(spd))}
+                      type="button"
+                      role="tab"
+                      aria-selected={naadSnap.speechSpeed === spd}
+                      onClick={() => naadAcoustics.setSpeechSpeed(spd)}
+                      className={`relative z-10 px-1.5 py-0.5 rounded-full text-[9.5px] font-mono font-bold whitespace-nowrap transition-colors cursor-pointer ${
+                        naadSnap.speechSpeed === spd ? 'text-[#78350F]' : 'text-neutral-500 hover:text-[#18181B]'
+                      }`}
+                    >
+                      {lbl}
                     </button>
                   ))}
                 </div>

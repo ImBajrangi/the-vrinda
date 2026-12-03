@@ -36,12 +36,52 @@ const SILENT_UNLOCK_WAV =
 let speechLines: string[] = [];
 let speechLineIdx = 0;
 let speechRunToken = 0;
+let speechRagaRef: string | undefined;
+let speechBridgeTimer: number | null = null;
 let asyncAudioRequestToken = 0;
 let isPrimingGesture = false;
+let activeAudioIsTts = false;
 let naadClockTimer: number | null = null;
 let naadBansuriTimer: number | null = null;
 let naadStepIdx = 0;
 const NAAD_RAGA_MOTIF = [0, 2, 4, 2, 5, 4, 3, 1, 0, 4, 6, 7, 5, 4, 2, 0];
+
+// Live cadence sync: adjust Gnani TTS playbackRate immediately when user taps speed slider
+naadAcoustics.subscribe((ns) => {
+  if (singletonAudio && activeAudioIsTts && state.mode === 'audio') {
+    try {
+      singletonAudio.playbackRate = ns.speechSpeed;
+    } catch {}
+  }
+});
+
+function pickBestHindiVoice(): SpeechSynthesisVoice | null {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return null;
+  try {
+    const voices = window.speechSynthesis.getVoices() || [];
+    const hindiVoices = voices.filter((v) => v.lang && v.lang.toLowerCase().startsWith('hi'));
+    if (hindiVoices.length === 0) return null;
+    const ranked = [
+      hindiVoices.find((v) => /google|natural|enhanced/i.test(v.name)),
+      hindiVoices.find((v) => /lekha|kiyara|kalpana|swara|heera/i.test(v.name)),
+      hindiVoices.find((v) => v.lang.toLowerCase() === 'hi-in'),
+      hindiVoices[0],
+    ];
+    return ranked.find(Boolean) || null;
+  } catch {
+    return null;
+  }
+}
+
+function isSameOriginMediaSrc(src: string): boolean {
+  if (!src || typeof window === 'undefined') return false;
+  return (
+    src.startsWith('blob:') ||
+    src.startsWith('data:') ||
+    src.startsWith('/') ||
+    src.startsWith(window.location.origin)
+  );
+}
 
 function stopNaadLoopOnly() {
   if (typeof window === 'undefined') return;
@@ -118,12 +158,16 @@ function getOrCreateAudio(): HTMLAudioElement | null {
   audio.addEventListener('playing', () => {
     if (isPrimingGesture) return;
     setState({ isPlaying: true, isBuffering: false, error: false });
+    if (activeAudioIsTts) {
+      naadAcoustics.setVoiceDucking(true);
+    }
   });
 
   audio.addEventListener('pause', () => {
     if (isPrimingGesture) return;
     if (state.mode === 'audio' && !audio.ended && !state.isBuffering) {
       setState({ isPlaying: false, isBuffering: false });
+      naadAcoustics.setVoiceDucking(false);
     }
   });
 
@@ -131,6 +175,7 @@ function getOrCreateAudio(): HTMLAudioElement | null {
     if (isPrimingGesture) return;
     if (state.mode === 'audio') {
       setState({ isPlaying: false, isBuffering: false, error: true });
+      naadAcoustics.stopTtsAmbienceBed();
     }
   });
 
@@ -143,6 +188,11 @@ function getOrCreateAudio(): HTMLAudioElement | null {
         setState({ isPlaying: false });
       });
       return;
+    }
+    if (activeAudioIsTts) {
+      naadAcoustics.setVoiceDucking(false);
+      naadAcoustics.playStanzaTransitionCue(speechRagaRef, 0, 'complete');
+      naadAcoustics.stopTtsAmbienceBed();
     }
     if (onTrackEndedCallback) {
       onTrackEndedCallback();
@@ -181,10 +231,16 @@ function primeAudioElementGesture(audio: HTMLAudioElement): void {
 
 function cancelSpeechOnly() {
   speechRunToken += 1;
-  if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-    try {
-      window.speechSynthesis.cancel();
-    } catch {}
+  if (typeof window !== 'undefined') {
+    if (speechBridgeTimer !== null) {
+      window.clearTimeout(speechBridgeTimer);
+      speechBridgeTimer = null;
+    }
+    if ('speechSynthesis' in window) {
+      try {
+        window.speechSynthesis.cancel();
+      } catch {}
+    }
   }
 }
 
@@ -197,6 +253,9 @@ function speakNextLine(token: number, padId: string) {
       speakNextLine(token, padId);
       return;
     }
+    naadAcoustics.setVoiceDucking(false);
+    naadAcoustics.playStanzaTransitionCue(speechRagaRef, 0, 'complete');
+    naadAcoustics.stopTtsAmbienceBed();
     speechLineIdx = 0;
     setState({ isPlaying: false, isBuffering: false, currentTime: 0 });
     if (onTrackEndedCallback) onTrackEndedCallback();
@@ -205,25 +264,51 @@ function speakNextLine(token: number, padId: string) {
 
   const text = speechLines[speechLineIdx];
   const utterance = new SpeechSynthesisUtterance(text);
+  const preferredVoice = pickBestHindiVoice();
+  if (preferredVoice) {
+    utterance.voice = preferredVoice;
+  }
   utterance.lang = 'hi-IN';
-  utterance.rate = 0.86;
-  utterance.pitch = 1.0;
+  utterance.rate = naadAcoustics.getSnapshot().speechSpeed;
+  utterance.pitch = 0.98;
+
+  utterance.onstart = () => {
+    if (token !== speechRunToken) return;
+    naadAcoustics.setVoiceDucking(true);
+  };
 
   utterance.onend = () => {
     if (token !== speechRunToken) return;
+    const completedIdx = speechLineIdx;
     speechLineIdx += 1;
     setState({ currentTime: Math.min(speechLines.length, speechLineIdx) });
-    speakNextLine(token, padId);
+
+    if (speechLineIdx >= speechLines.length) {
+      speakNextLine(token, padId);
+      return;
+    }
+
+    // Unduck BGM briefly + whisper Kartal & Raga breath pause between verses
+    naadAcoustics.setVoiceDucking(false);
+    naadAcoustics.playStanzaTransitionCue(speechRagaRef, completedIdx, 'bridge');
+    speechBridgeTimer = window.setTimeout(() => {
+      speechBridgeTimer = null;
+      if (token !== speechRunToken) return;
+      naadAcoustics.setVoiceDucking(true);
+      speakNextLine(token, padId);
+    }, 420);
   };
 
   utterance.onerror = () => {
     if (token !== speechRunToken) return;
+    naadAcoustics.stopTtsAmbienceBed();
     setState({ isPlaying: false, isBuffering: false, error: true });
   };
 
   try {
     window.speechSynthesis.speak(utterance);
   } catch {
+    naadAcoustics.stopTtsAmbienceBed();
     setState({ isPlaying: false, isBuffering: false, error: true });
   }
 }
@@ -231,6 +316,7 @@ function speakNextLine(token: number, padId: string) {
 function startBrowserSpeechFallback(pad: SacredPad): void {
   const lines = extractMainSpeakableVerseLines(pad);
   if (lines.length === 0 || typeof window === 'undefined' || !('speechSynthesis' in window)) {
+    naadAcoustics.stopTtsAmbienceBed();
     setState({
       mode: 'idle',
       padId: pad.id,
@@ -247,9 +333,12 @@ function startBrowserSpeechFallback(pad: SacredPad): void {
   const isResumingSame = state.mode === 'speech' && state.padId === pad.id && speechLineIdx < lines.length;
   cancelSpeechOnly();
   speechLines = lines;
+  speechRagaRef = pad.rag;
+  activeAudioIsTts = true;
   if (!isResumingSame) {
     speechLineIdx = 0;
   }
+  naadAcoustics.startTtsAmbienceBed(pad.rag, { introChime: !isResumingSame, duck: true });
   const token = speechRunToken;
   setState({
     mode: 'speech',
@@ -333,12 +422,32 @@ async function resolveOrSynthesizeGnaniAudio(pad: SacredPad, cleanVerseText: str
   return promise;
 }
 
-function playResolvedUrlOnAudioElement(audio: HTMLAudioElement, padId: string, src: string): void {
+function playResolvedUrlOnAudioElement(
+  audio: HTMLAudioElement,
+  padId: string,
+  src: string,
+  options?: { isVoiceTts?: boolean }
+): void {
+  const isTts = Boolean(options?.isVoiceTts);
+  activeAudioIsTts = isTts;
+
+  if (isTts && isSameOriginMediaSrc(src)) {
+    naadAcoustics.attachVoiceMasteringChain(audio);
+  }
+
   const isSameSrc = state.padId === padId && state.src === src && state.mode === 'audio';
   if (!isSameSrc) {
     audio.src = src;
     audio.currentTime = 0;
   }
+  try {
+    audio.playbackRate = isTts ? naadAcoustics.getSnapshot().speechSpeed : 1.0;
+  } catch {}
+
+  if (isTts) {
+    naadAcoustics.setVoiceDucking(true);
+  }
+
   setState({
     mode: 'audio',
     padId,
@@ -356,6 +465,7 @@ function playResolvedUrlOnAudioElement(audio: HTMLAudioElement, padId: string, s
     p.catch((err: any) => {
       if (state.padId !== targetPadId) return;
       if (err?.name === 'AbortError') return;
+      if (isTts) naadAcoustics.stopTtsAmbienceBed();
       setState({
         isPlaying: false,
         isBuffering: false,
@@ -368,11 +478,12 @@ function playResolvedUrlOnAudioElement(audio: HTMLAudioElement, padId: string, s
 /**
  * Starts pad playback SYNCHRONOUSLY within the calling click/tap stack frame so strict
  * browser autoplay policies (iOS WebKit, macOS Safari, mobile Chrome) allow audio immediately.
- * Uses free static MP3s for Hit Chaurasi, and cached Gnani Vachana TTS for main Devanagari verses.
+ * Uses free static MP3s for Hit Chaurasi, and studio-mastered + BGM-bedded Gnani/Web Speech TTS for padas.
  */
 export function playPadNow(pad: SacredPad): void {
   if (!pad) return;
   if (pad.id) saveStoredLastAudioPadId(pad.id);
+  speechRagaRef = pad.rag;
   naadAcoustics.updateTuning(pad.rag);
   stopNaadLoopOnly();
 
@@ -382,17 +493,19 @@ export function playPadNow(pad: SacredPad): void {
   const staticSrc = resolvePadAudioSrc(pad);
   const audio = getOrCreateAudio();
 
-  // 1. Free Static CDN Audio (Hit Chaurasi 1..84) -> $0 Gnani token cost
+  // 1. Free Static CDN Audio (Hit Chaurasi 1..84 — already recorded acoustically, no synth BGM overlap)
   if (staticSrc && audio) {
     cancelSpeechOnly();
-    playResolvedUrlOnAudioElement(audio, pad.id, staticSrc);
+    naadAcoustics.stopTtsAmbienceBed();
+    playResolvedUrlOnAudioElement(audio, pad.id, staticSrc, { isVoiceTts: false });
     return;
   }
 
-  // 2. Existing synthesized Gnani audio already attached for this Pad -> resume synchronously
+  // 2. Existing synthesized Gnani audio already attached for this Pad -> resume synchronously with studio BGM
   if (audio && state.mode === 'audio' && state.padId === pad.id && state.src && state.src.startsWith('blob:')) {
     cancelSpeechOnly();
-    playResolvedUrlOnAudioElement(audio, pad.id, state.src);
+    naadAcoustics.startTtsAmbienceBed(pad.rag, { introChime: false, duck: true });
+    playResolvedUrlOnAudioElement(audio, pad.id, state.src, { isVoiceTts: true });
     return;
   }
 
@@ -423,10 +536,12 @@ export function playPadNow(pad: SacredPad): void {
     return;
   }
 
-  // Unlock iOS/Safari HTMLAudioElement inside user tap gesture frame
+  // Unlock iOS/Safari HTMLAudioElement inside user tap gesture frame & start entrance BGM bed
   if (audio) {
     primeAudioElementGesture(audio);
   }
+  activeAudioIsTts = true;
+  naadAcoustics.startTtsAmbienceBed(pad.rag, { introChime: true, duck: true });
 
   // Put UI immediately in deterministic loading/playing state with double-click lock
   cancelSpeechOnly();
@@ -447,11 +562,11 @@ export function playPadNow(pad: SacredPad): void {
       if (reqToken !== asyncAudioRequestToken) return;
 
       if (ttsUrl && audio) {
-        playResolvedUrlOnAudioElement(audio, pad.id, ttsUrl);
+        playResolvedUrlOnAudioElement(audio, pad.id, ttsUrl, { isVoiceTts: true });
         return;
       }
 
-      // Graceful automatic fallback to built-in Devanagari Web Speech if Gnani quota/network is unavailable
+      // Graceful automatic fallback to built-in Devanagari Web Speech with soft verse transitions
       startBrowserSpeechFallback(pad);
     } catch {
       if (reqToken === asyncAudioRequestToken) {
@@ -467,7 +582,9 @@ export function startNaadMeditation(pad: SacredPad): void {
 
   asyncAudioRequestToken += 1;
   cancelSpeechOnly();
+  naadAcoustics.stopTtsAmbienceBed();
   stopNaadLoopOnly();
+  activeAudioIsTts = false;
 
   if (singletonAudio && !singletonAudio.paused) {
     try {
@@ -534,6 +651,7 @@ export function pauseAudioNow(): void {
   }
   cancelSpeechOnly();
   stopNaadLoopOnly();
+  naadAcoustics.stopTtsAmbienceBed();
   setState({ isPlaying: false, isBuffering: false });
 }
 

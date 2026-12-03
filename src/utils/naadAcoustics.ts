@@ -2,6 +2,8 @@
 // SSR-safe, zero external audio downloads, lazy AudioContext inside user gesture, zero idle timers.
 
 export type NaadPitchKey = 'C#' | 'D' | 'E' | 'G#';
+export type NaadVoiceStyle = 'mandir' | 'tanpura' | 'dry';
+export type NaadSpeechSpeed = 0.8 | 0.9 | 1.05;
 
 export const NAAD_PITCH_CONFIG: Record<NaadPitchKey, { label: string; sargam: string; hz: number }> = {
   'C#': { label: 'काली १ (C#)', sargam: 'C#', hz: 138.59 },
@@ -12,6 +14,8 @@ export const NAAD_PITCH_CONFIG: Record<NaadPitchKey, { label: string; sargam: st
 
 const STORAGE_PITCH_KEY = 'vrind_naad_pitch';
 const STORAGE_VOL_KEY = 'vrind_naad_volume';
+const STORAGE_VOICE_STYLE_KEY = 'vrind_naad_voice_style';
+const STORAGE_SPEED_KEY = 'vrind_naad_rate';
 
 interface RagaScaleSpec {
   tokens: string[];
@@ -54,26 +58,47 @@ export function resolveRagaScale(rawRaga?: string): RagaScaleSpec {
 
 export interface NaadAcousticsSnapshot {
   tanpuraActive: boolean;
+  ttsBedActive: boolean;
+  duckingActive: boolean;
   pitchKey: NaadPitchKey;
   ragaRaw: string;
   ragaDisplay: string;
   volume: number;
+  voiceStyle: NaadVoiceStyle;
+  speechSpeed: NaadSpeechSpeed;
 }
 
 type NaadListener = (snap: NaadAcousticsSnapshot) => void;
+
+function isLowTierDevice(): boolean {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return true;
+  if (document.documentElement.classList.contains('low-spec')) return true;
+  const cores = typeof navigator !== 'undefined' ? navigator.hardwareConcurrency || 4 : 4;
+  return cores <= 2;
+}
 
 class NaadAcousticsEngine {
   private ctx: AudioContext | null = null;
   private masterGain: GainNode | null = null;
   private activeOscs: OscillatorNode[] = [];
   private activeNodes: AudioNode[] = [];
+  private bedMasterGain: GainNode | null = null;
+  private bedFilterNode: BiquadFilterNode | null = null;
+  private bedOscs: OscillatorNode[] = [];
+  private bedNodes: AudioNode[] = [];
+  private reverbWetGain: GainNode | null = null;
+  private attachedElements = new WeakSet<HTMLMediaElement>();
   private listeners = new Set<NaadListener>();
   private snap: NaadAcousticsSnapshot = {
     tanpuraActive: false,
+    ttsBedActive: false,
+    duckingActive: false,
     pitchKey: 'D',
     ragaRaw: 'कल्याण',
     ragaDisplay: 'राग कल्याण',
     volume: 0.22,
+    voiceStyle: 'mandir',
+    speechSpeed: 0.9,
   };
 
   constructor() {
@@ -86,6 +111,14 @@ class NaadAcousticsEngine {
         const v = Number(window.localStorage.getItem(STORAGE_VOL_KEY));
         if (Number.isFinite(v) && v >= 0.04 && v <= 0.75) {
           this.snap.volume = v;
+        }
+        const vs = window.localStorage.getItem(STORAGE_VOICE_STYLE_KEY);
+        if (vs === 'mandir' || vs === 'tanpura' || vs === 'dry') {
+          this.snap.voiceStyle = vs;
+        }
+        const sp = Number(window.localStorage.getItem(STORAGE_SPEED_KEY));
+        if (sp === 0.8 || sp === 0.9 || sp === 1.05) {
+          this.snap.speechSpeed = sp;
         }
       } catch {
         // Ignore private browsing storage restriction
@@ -292,7 +325,11 @@ class NaadAcousticsEngine {
     }
     if (this.snap.tanpuraActive) {
       this.startTanpura(this.snap.ragaRaw);
-    } else {
+    }
+    if (this.snap.ttsBedActive) {
+      this.startTtsAmbienceBed(this.snap.ragaRaw, { introChime: false, duck: this.snap.duckingActive });
+    }
+    if (!this.snap.tanpuraActive && !this.snap.ttsBedActive) {
       this.emit();
     }
     this.playSwaraForLine(this.snap.ragaRaw, 0);
@@ -308,6 +345,10 @@ class NaadAcousticsEngine {
     }
     if (this.ctx && this.masterGain && this.snap.tanpuraActive) {
       this.masterGain.gain.setTargetAtTime(clamped * 0.4, this.ctx.currentTime, 0.08);
+    }
+    if (this.ctx && this.bedMasterGain && this.snap.ttsBedActive) {
+      const targetLevel = clamped * (this.snap.duckingActive ? 0.34 : 0.72);
+      this.bedMasterGain.gain.setTargetAtTime(Math.max(0.015, targetLevel), this.ctx.currentTime, 0.08);
     }
     this.emit();
   }
@@ -407,6 +448,347 @@ class NaadAcousticsEngine {
     osc.stop(now + 1.95);
     sub.stop(now + 1.95);
     vib.stop(now + 1.95);
+  }
+
+  public setVoiceStyle(style: NaadVoiceStyle): void {
+    this.snap.voiceStyle = style;
+    if (typeof window !== 'undefined') {
+      try {
+        window.localStorage.setItem(STORAGE_VOICE_STYLE_KEY, style);
+      } catch {}
+    }
+    if (this.ctx && this.reverbWetGain) {
+      this.reverbWetGain.gain.setTargetAtTime(style === 'mandir' ? 0.11 : 0, this.ctx.currentTime, 0.08);
+    }
+    if (style === 'dry') {
+      this.stopTtsAmbienceBed();
+    } else if (this.snap.ttsBedActive) {
+      this.startTtsAmbienceBed(this.snap.ragaRaw, { introChime: false });
+    }
+    this.emit();
+  }
+
+  public setSpeechSpeed(speed: NaadSpeechSpeed): void {
+    this.snap.speechSpeed = speed;
+    if (typeof window !== 'undefined') {
+      try {
+        window.localStorage.setItem(STORAGE_SPEED_KEY, String(speed));
+      } catch {}
+    }
+    this.emit();
+  }
+
+  public playSoftMandirBell(gainScale = 0.11): void {
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const fundamental = 528;
+    const partials: [number, number, number][] = [
+      [1.0, gainScale, 2.5],
+      [2.0, gainScale * 0.55, 2.0],
+      [2.43, gainScale * 0.36, 1.5],
+      [3.88, gainScale * 0.2, 1.0],
+    ];
+    for (const [ratio, level, decay] of partials) {
+      const osc = ctx.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(fundamental * ratio, now);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.linearRampToValueAtTime(level, now + 0.009);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + decay);
+      osc.connect(g);
+      g.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + decay + 0.08);
+    }
+  }
+
+  public playStanzaTransitionCue(
+    ragaRaw: string | undefined,
+    lineIdx: number,
+    kind: 'bridge' | 'complete' = 'bridge'
+  ): void {
+    if (this.snap.voiceStyle !== 'mandir') return;
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+
+    if (kind === 'complete') {
+      // Peaceful resolving motif Pa -> Ga -> Sa + soft closing bell
+      const spec = resolveRagaScale(ragaRaw || this.snap.ragaRaw);
+      const saHz = NAAD_PITCH_CONFIG[this.snap.pitchKey].hz * 2;
+      const steps = [spec.semitones[4] ?? 7, spec.semitones[2] ?? 4, spec.semitones[0] ?? 0];
+      steps.forEach((semi, idx) => {
+        const start = now + idx * 0.28;
+        const osc = ctx.createOscillator();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(saHz * Math.pow(2, semi / 12), start);
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.0001, start);
+        g.gain.linearRampToValueAtTime(0.048, start + 0.05);
+        g.gain.exponentialRampToValueAtTime(0.0001, start + 1.4);
+        osc.connect(g);
+        g.connect(ctx.destination);
+        osc.start(start);
+        osc.stop(start + 1.45);
+      });
+      this.playSoftMandirBell(0.08);
+      return;
+    }
+
+    // Whisper Kartal shimmer + delicate single Raga note between verses
+    const hp = ctx.createBiquadFilter();
+    hp.type = 'highpass';
+    hp.frequency.setValueAtTime(2100, now);
+    const kartalEnv = ctx.createGain();
+    kartalEnv.gain.setValueAtTime(0.0001, now);
+    kartalEnv.gain.linearRampToValueAtTime(0.022, now + 0.006);
+    kartalEnv.gain.exponentialRampToValueAtTime(0.0001, now + 0.19);
+    hp.connect(kartalEnv);
+    kartalEnv.connect(ctx.destination);
+
+    for (const freq of [2340, 3520]) {
+      const kOsc = ctx.createOscillator();
+      kOsc.type = 'triangle';
+      kOsc.frequency.setValueAtTime(freq, now);
+      kOsc.connect(hp);
+      kOsc.start(now);
+      kOsc.stop(now + 0.22);
+    }
+
+    this.playBansuriNote(ragaRaw, lineIdx);
+  }
+
+  private teardownBedImmediate() {
+    for (const o of this.bedOscs) {
+      try {
+        o.stop();
+      } catch {}
+    }
+    for (const n of this.bedNodes) {
+      try {
+        n.disconnect();
+      } catch {}
+    }
+    this.bedOscs = [];
+    this.bedNodes = [];
+    this.bedMasterGain = null;
+    this.bedFilterNode = null;
+  }
+
+  public startTtsAmbienceBed(ragaRaw?: string, options?: { introChime?: boolean; duck?: boolean }): void {
+    if (this.snap.voiceStyle === 'dry') return;
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+
+    const spec = resolveRagaScale(ragaRaw || this.snap.ragaRaw);
+    this.snap.ragaRaw = ragaRaw || this.snap.ragaRaw;
+    this.snap.ragaDisplay = spec.display;
+
+    if (options?.introChime !== false && this.snap.voiceStyle === 'mandir') {
+      this.playSoftMandirBell(0.1);
+    }
+
+    this.teardownBedImmediate();
+
+    const saHz = NAAD_PITCH_CONFIG[this.snap.pitchKey].hz;
+    const now = ctx.currentTime;
+    const isMandir = this.snap.voiceStyle === 'mandir';
+    const isDucked = options?.duck ?? true;
+    const targetLevel = this.snap.volume * (isDucked ? 0.34 : 0.72);
+
+    const bedMaster = ctx.createGain();
+    bedMaster.gain.setValueAtTime(0.0001, now);
+    bedMaster.gain.linearRampToValueAtTime(Math.max(0.015, targetLevel), now + 0.48);
+
+    const warmthFilter = ctx.createBiquadFilter();
+    warmthFilter.type = 'lowpass';
+    warmthFilter.frequency.setValueAtTime(isDucked ? 360 : 480, now);
+    warmthFilter.Q.setValueAtTime(0.95, now);
+
+    warmthFilter.connect(bedMaster);
+    bedMaster.connect(ctx.destination);
+
+    // Rich Tanpura + Velvet Warm Fifth Choir layers
+    const voices: { freq: number; type: OscillatorType; amp: number; lfoHz: number; depth: number }[] = [
+      { freq: saHz, type: 'sine', amp: 0.36, lfoHz: 0.16, depth: 0.08 },
+      { freq: saHz * spec.droneFirstRatio, type: 'triangle', amp: 0.22, lfoHz: 0.21, depth: 0.09 },
+      { freq: saHz * 2.0, type: 'sine', amp: 0.26, lfoHz: 0.24, depth: 0.09 },
+      ...(isMandir
+        ? [
+            { freq: saHz * 2.004, type: 'sine' as OscillatorType, amp: 0.16, lfoHz: 0.12, depth: 0.06 },
+            { freq: saHz * 1.5, type: 'sine' as OscillatorType, amp: 0.12, lfoHz: 0.14, depth: 0.05 },
+          ]
+        : []),
+    ];
+
+    const oscs: OscillatorNode[] = [];
+    const nodes: AudioNode[] = [bedMaster, warmthFilter];
+
+    for (const v of voices) {
+      const osc = ctx.createOscillator();
+      osc.type = v.type;
+      osc.frequency.setValueAtTime(v.freq, now);
+
+      const vGain = ctx.createGain();
+      vGain.gain.setValueAtTime(v.amp, now);
+
+      const lfo = ctx.createOscillator();
+      lfo.type = 'sine';
+      lfo.frequency.setValueAtTime(v.lfoHz, now);
+
+      const lfoDepth = ctx.createGain();
+      lfoDepth.gain.setValueAtTime(v.depth, now);
+
+      lfo.connect(lfoDepth);
+      lfoDepth.connect(vGain.gain);
+      osc.connect(vGain);
+      vGain.connect(warmthFilter);
+
+      osc.start(now);
+      lfo.start(now);
+      oscs.push(osc, lfo);
+      nodes.push(osc, lfo, lfoDepth, vGain);
+    }
+
+    this.bedMasterGain = bedMaster;
+    this.bedFilterNode = warmthFilter;
+    this.bedOscs = oscs;
+    this.bedNodes = nodes;
+    this.snap.ttsBedActive = true;
+    this.snap.duckingActive = isDucked;
+    this.emit();
+  }
+
+  public setVoiceDucking(isSpeaking: boolean): void {
+    if (!this.ctx || !this.bedMasterGain || !this.snap.ttsBedActive) return;
+    const now = this.ctx.currentTime;
+    const nextVol = this.snap.volume * (isSpeaking ? 0.34 : 0.72);
+    const nextCut = isSpeaking ? 360 : 500;
+    this.bedMasterGain.gain.setTargetAtTime(Math.max(0.015, nextVol), now, isSpeaking ? 0.16 : 0.34);
+    this.bedFilterNode?.frequency.setTargetAtTime(nextCut, now, 0.22);
+    if (this.snap.duckingActive !== isSpeaking) {
+      this.snap.duckingActive = isSpeaking;
+      this.emit();
+    }
+  }
+
+  public stopTtsAmbienceBed(): void {
+    if (!this.snap.ttsBedActive && !this.bedMasterGain) return;
+    this.snap.ttsBedActive = false;
+    this.snap.duckingActive = false;
+    this.emit();
+
+    if (!this.ctx || !this.bedMasterGain) {
+      this.teardownBedImmediate();
+      return;
+    }
+
+    const now = this.ctx.currentTime;
+    const master = this.bedMasterGain;
+    const oscs = [...this.bedOscs];
+    const nodes = [...this.bedNodes];
+    this.bedMasterGain = null;
+    this.bedFilterNode = null;
+    this.bedOscs = [];
+    this.bedNodes = [];
+
+    try {
+      master.gain.cancelScheduledValues(now);
+      master.gain.setValueAtTime(Math.max(0.0001, master.gain.value), now);
+      master.gain.exponentialRampToValueAtTime(0.0001, now + 0.42);
+      window.setTimeout(() => {
+        for (const o of oscs) {
+          try {
+            o.stop();
+          } catch {}
+        }
+        for (const n of nodes) {
+          try {
+            n.disconnect();
+          } catch {}
+        }
+      }, 460);
+    } catch {}
+  }
+
+  private buildMandirImpulse(ctx: AudioContext): AudioBuffer {
+    const rate = ctx.sampleRate;
+    const length = Math.floor(rate * 0.85);
+    const buffer = ctx.createBuffer(2, length, rate);
+    for (let ch = 0; ch < 2; ch++) {
+      const data = buffer.getChannelData(ch);
+      let lp = 0;
+      for (let i = 0; i < length; i++) {
+        const decay = Math.pow(1 - i / length, 2.8);
+        const white = Math.random() * 2 - 1;
+        lp = lp * 0.72 + white * 0.28;
+        data[i] = lp * decay;
+      }
+    }
+    return buffer;
+  }
+
+  /**
+   * Routes same-origin / blob HTMLAudioElement vocal playback through studio vocal EQ +
+   * subtle compressor + optional Mandir Hall space without touching cross-origin streams.
+   */
+  public attachVoiceMasteringChain(audioEl: HTMLAudioElement): void {
+    if (typeof window === 'undefined' || this.attachedElements.has(audioEl)) return;
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+
+    try {
+      const source = ctx.createMediaElementSource(audioEl);
+      this.attachedElements.add(audioEl);
+
+      // Warm devotional chest presence + subtle clarity + anti-hiss smoothing
+      const lowWarmth = ctx.createBiquadFilter();
+      lowWarmth.type = 'lowshelf';
+      lowWarmth.frequency.setValueAtTime(220, ctx.currentTime);
+      lowWarmth.gain.setValueAtTime(2.1, ctx.currentTime);
+
+      const presence = ctx.createBiquadFilter();
+      presence.type = 'peaking';
+      presence.frequency.setValueAtTime(2550, ctx.currentTime);
+      presence.Q.setValueAtTime(0.9, ctx.currentTime);
+      presence.gain.setValueAtTime(1.5, ctx.currentTime);
+
+      const airSoft = ctx.createBiquadFilter();
+      airSoft.type = 'highshelf';
+      airSoft.frequency.setValueAtTime(7000, ctx.currentTime);
+      airSoft.gain.setValueAtTime(-2.4, ctx.currentTime);
+
+      const comp = ctx.createDynamicsCompressor();
+      comp.threshold.setValueAtTime(-20, ctx.currentTime);
+      comp.ratio.setValueAtTime(3.2, ctx.currentTime);
+      comp.attack.setValueAtTime(0.012, ctx.currentTime);
+      comp.release.setValueAtTime(0.18, ctx.currentTime);
+
+      const dryGain = ctx.createGain();
+      dryGain.gain.setValueAtTime(0.94, ctx.currentTime);
+
+      source.connect(lowWarmth);
+      lowWarmth.connect(presence);
+      presence.connect(airSoft);
+      airSoft.connect(comp);
+      comp.connect(dryGain);
+      dryGain.connect(ctx.destination);
+
+      if (!isLowTierDevice()) {
+        const convolver = ctx.createConvolver();
+        convolver.buffer = this.buildMandirImpulse(ctx);
+        const wetGain = ctx.createGain();
+        wetGain.gain.setValueAtTime(this.snap.voiceStyle === 'mandir' ? 0.11 : 0, ctx.currentTime);
+        comp.connect(convolver);
+        convolver.connect(wetGain);
+        wetGain.connect(ctx.destination);
+        this.reverbWetGain = wetGain;
+      }
+    } catch {
+      // Fallback safely to untouched direct HTMLAudioElement output
+    }
   }
 }
 

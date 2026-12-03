@@ -108,10 +108,14 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
   const [audioSnap, setAudioSnap] = useState(() => getAudioEngineSnapshot());
   const [naadSnap, setNaadSnap] = useState<NaadAcousticsSnapshot>({
     tanpuraActive: false,
+    ttsBedActive: false,
+    duckingActive: false,
     pitchKey: 'D',
     ragaRaw: 'कल्याण',
     ragaDisplay: 'राग कल्याण',
     volume: 0.22,
+    voiceStyle: 'mandir',
+    speechSpeed: 0.9,
   });
   const zenContainerRef = useRef<HTMLDivElement | null>(null);
 
