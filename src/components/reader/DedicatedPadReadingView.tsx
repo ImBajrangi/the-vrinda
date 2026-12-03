@@ -19,6 +19,7 @@ import {
   Share2,
   Sparkles,
   User,
+  Video,
 } from 'lucide-react';
 import { SacredPad } from '../../types/devotional';
 import { SacredDatabase } from '../../services/sacredDatabase';
@@ -41,11 +42,14 @@ const LazySacredShareStudioModal = lazy(() =>
 );
 import {
   getAudioEngineSnapshot,
+  pauseAudioNow,
   resolveActiveStanzaIndex,
   seekPadToStanza,
   subscribeAudioEngine,
 } from '../../utils/sacredAudioEngine';
 import { naadAcoustics, type NaadAcousticsSnapshot } from '../../utils/naadAcoustics';
+import { findSyncVideoForPad } from '../../utils/naadVideoCatalog';
+import { VerifiedKirtanStage } from '../player/VerifiedKirtanStage';
 import { seo, getCanonicalOrigin } from '../../services/seoService';
 import ragaIndexData from '../../data/ragaIndex.json';
 
@@ -106,6 +110,10 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
   const [aiReflection, setAiReflection] = useState<string | null>(null);
   const [isLoadingReflection, setIsLoadingReflection] = useState(false);
   const [audioSnap, setAudioSnap] = useState(() => getAudioEngineSnapshot());
+  const [showKirtanVideo, setShowKirtanVideo] = useState(false);
+  const [videoTimeSec, setVideoTimeSec] = useState(0);
+  const [videoDurSec, setVideoDurSec] = useState(0);
+  const [videoPlaying, setVideoPlaying] = useState(false);
   const [naadSnap, setNaadSnap] = useState<NaadAcousticsSnapshot>({
     tanpuraActive: false,
     ttsBedActive: false,
@@ -139,6 +147,9 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
   }, [padSlug, initialPad]);
 
   useEffect(() => {
+    setShowKirtanVideo(false);
+    setVideoTimeSec(0);
+    setVideoPlaying(false);
     if (!padSlug) return;
     if (pad?.collectionId && !SacredDatabase.isEpicGrantha(pad.collectionId)) {
       SacredDatabase.fetchGranthaPadas(pad.collectionId).catch(() => {});
@@ -355,6 +366,8 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
     );
   }
 
+  const matchedVideo = findSyncVideoForPad(pad.id, pad.slug, padSlug);
+
   return (
     <div
       ref={zenContainerRef}
@@ -555,6 +568,26 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
                   </button>
                 );
               })()}
+
+              {matchedVideo && (
+                <button
+                  type="button"
+                  aria-pressed={showKirtanVideo}
+                  onClick={() => {
+                    const next = !showKirtanVideo;
+                    if (next) pauseAudioNow();
+                    setShowKirtanVideo(next);
+                  }}
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[10px] text-xs font-serif font-bold transition-colors shrink-0 cursor-pointer ${
+                    showKirtanVideo
+                      ? 'bg-[#1C140D] text-[#FEF08A]'
+                      : 'bg-white border border-amber-900/10 text-[#78350F] hover:bg-[#F5EFE3]'
+                  }`}
+                >
+                  <Video className="w-3.5 h-3.5" />
+                  <span>{showKirtanVideo ? 'वीडियो बंद करें' : 'कीर्तन वीडियो'}</span>
+                </button>
+              )}
             </div>
 
             {/* Unified Concentric Comfort & Action Toolbar */}
@@ -661,6 +694,20 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
             </div>
           </header>
 
+          {/* Optional Matched Playable Kirtan Stage (verified public playable embed) */}
+          {matchedVideo && showKirtanVideo && (
+            <VerifiedKirtanStage
+              videoId={matchedVideo.id}
+              title={matchedVideo.title}
+              subtitle={matchedVideo.raga}
+              onTimeUpdate={(t, d, pl) => {
+                setVideoTimeSec(t);
+                if (d > 0) setVideoDurSec(d);
+                setVideoPlaying(pl);
+              }}
+            />
+          )}
+
           {/* 3. Authentic Devanagari Verse Body */}
           <section
             aria-label="मूल पाठ"
@@ -677,7 +724,13 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
 
             {pad.verses && pad.verses.length > 0 ? (() => {
               const totalStanzas = pad.verses.length;
-              const activeStanzaIdx = resolveActiveStanzaIndex(audioSnap, pad.id, totalStanzas);
+              let activeStanzaIdx = resolveActiveStanzaIndex(audioSnap, pad.id, totalStanzas);
+              if (activeStanzaIdx < 0 && showKirtanVideo && videoPlaying && totalStanzas > 0) {
+                const dur = videoDurSec > 0 ? videoDurSec : matchedVideo?.durationSec || 240;
+                const intro = dur > 30 ? Math.min(14, dur * 0.05) : 0;
+                const ratio = Math.max(0, Math.min(0.999, (videoTimeSec - intro) / Math.max(10, dur - intro)));
+                activeStanzaIdx = Math.min(totalStanzas - 1, Math.floor(ratio * totalStanzas));
+              }
 
               return pad.verses.map((stanza, idx) => {
                 const romanLines =

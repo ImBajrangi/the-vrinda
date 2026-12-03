@@ -40,6 +40,7 @@ let speechRagaRef: string | undefined;
 let speechBridgeTimer: number | null = null;
 let asyncAudioRequestToken = 0;
 let isPrimingGesture = false;
+let speechPrimed = false;
 let activeAudioIsTts = false;
 let naadClockTimer: number | null = null;
 let naadBansuriTimer: number | null = null;
@@ -227,6 +228,17 @@ function primeAudioElementGesture(audio: HTMLAudioElement): void {
   } catch {
     isPrimingGesture = false;
   }
+}
+
+function primeSpeechSynthesisGesture(): void {
+  if (speechPrimed || typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+  speechPrimed = true;
+  try {
+    const u = new SpeechSynthesisUtterance(' ');
+    u.volume = 0;
+    u.rate = 1;
+    window.speechSynthesis.speak(u);
+  } catch {}
 }
 
 function cancelSpeechOnly() {
@@ -536,10 +548,11 @@ export function playPadNow(pad: SacredPad): void {
     return;
   }
 
-  // Unlock iOS/Safari HTMLAudioElement inside user tap gesture frame & start entrance BGM bed
+  // Unlock iOS/Safari HTMLAudioElement + Web Speech inside user tap gesture frame & start entrance BGM bed
   if (audio) {
     primeAudioElementGesture(audio);
   }
+  primeSpeechSynthesisGesture();
   activeAudioIsTts = true;
   naadAcoustics.startTtsAmbienceBed(pad.rag, { introChime: true, duck: true });
 

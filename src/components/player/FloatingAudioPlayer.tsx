@@ -15,6 +15,7 @@ import {
   Loader2,
   Radio,
   Music2,
+  Video,
 } from 'lucide-react';
 import { SacredPad } from '../../types/devotional';
 import { extractPurePadaTitle } from '../../utils/padaTitle';
@@ -29,12 +30,20 @@ import {
 } from '../../utils/chaurasiAudio';
 import {
   getAudioEngineSnapshot,
+  pauseAudioNow,
   playPadNow,
   seekAudioNow,
   startNaadMeditation,
   subscribeAudioEngine,
   type AudioEngineSnapshot,
 } from '../../utils/sacredAudioEngine';
+import {
+  FALLBACK_PLAYABLE_VIDEOS,
+  loadVerifiedKirtanVideos,
+  resolveBestVideoForPad,
+  type NaadKirtanVideo,
+} from '../../utils/naadVideoCatalog';
+import { VerifiedKirtanStage } from './VerifiedKirtanStage';
 import {
   NAAD_PITCH_CONFIG,
   naadAcoustics,
@@ -94,6 +103,10 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
   const [isScrubbing, setIsScrubbing] = useState(false);
   const [scrubOverrideTime, setScrubOverrideTime] = useState(0);
   const [engineSnap, setEngineSnap] = useState<AudioEngineSnapshot>(() => getAudioEngineSnapshot());
+  const [videoModeActive, setVideoModeActive] = useState(false);
+  const [kirtanVideos, setKirtanVideos] = useState<NaadKirtanVideo[]>(FALLBACK_PLAYABLE_VIDEOS);
+  const [selectedVideoId, setSelectedVideoId] = useState<string | null>(null);
+  const [videosLoading, setVideosLoading] = useState(false);
   const [naadSnap, setNaadSnap] = useState<NaadAcousticsSnapshot>({
     tanpuraActive: false,
     ttsBedActive: false,
@@ -200,13 +213,45 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
   const audioError = isCurrentSnap ? engineSnap.error : false;
   const isNaadMode = isCurrentSnap && engineSnap.mode === 'naad';
   const isSpeechMode = isCurrentSnap ? engineSnap.mode === 'speech' : !audioSrc;
-  const activePlayMode: 'vocal' | 'naad' = isNaadMode ? 'naad' : 'vocal';
+  const activePlayMode: 'vocal' | 'naad' | 'video' = videoModeActive ? 'video' : isNaadMode ? 'naad' : 'vocal';
+
+  const activeKirtanVideo = useMemo(() => {
+    if (selectedVideoId) {
+      const picked = kirtanVideos.find((v) => v.id === selectedVideoId);
+      if (picked) return picked;
+    }
+    return resolveBestVideoForPad(currentPad, kirtanVideos);
+  }, [selectedVideoId, kirtanVideos, currentPad]);
+
+  const filteredKirtanVideos = useMemo(() => {
+    const q = queueFilter.trim().toLowerCase();
+    if (!q) return kirtanVideos;
+    return kirtanVideos.filter(
+      (v) =>
+        v.title.toLowerCase().includes(q) ||
+        v.raga.toLowerCase().includes(q) ||
+        v.author.toLowerCase().includes(q) ||
+        v.grantha.toLowerCase().includes(q)
+    );
+  }, [kirtanVideos, queueFilter]);
+
+  const handleOpenVideoMode = async () => {
+    pauseAudioNow();
+    setVideoModeActive(true);
+    setVideosLoading(true);
+    try {
+      const full = await loadVerifiedKirtanVideos();
+      setKirtanVideos(full);
+    } finally {
+      setVideosLoading(false);
+    }
+  };
 
   const {
     containerRef: modeTabRef,
     setItemRef: setModeTabRef,
     pillStyle: modePillStyle,
-  } = useSlidingIndicator<'vocal' | 'naad'>(isQueueOpen ? activePlayMode : null, [isQueueOpen]);
+  } = useSlidingIndicator<'vocal' | 'naad' | 'video'>(isQueueOpen ? activePlayMode : null, [isQueueOpen]);
 
   const {
     containerRef: pitchTabRef,
@@ -228,6 +273,7 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
 
   const handleClose = () => {
     if (isClosing) return;
+    setVideoModeActive(false);
     setIsClosing(true);
     window.setTimeout(() => {
       onClose();
@@ -478,7 +524,10 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
                     type="button"
                     role="tab"
                     aria-selected={activePlayMode === 'vocal'}
-                    onClick={() => playPadNow(currentPad)}
+                    onClick={() => {
+                      setVideoModeActive(false);
+                      playPadNow(currentPad);
+                    }}
                     className={`relative z-10 px-2.5 py-1 rounded-full text-[10px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                       activePlayMode === 'vocal' ? 'text-[#FEF08A]' : 'text-[#5C4B3B] hover:text-[#1C140D]'
                     }`}
@@ -490,13 +539,35 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
                     type="button"
                     role="tab"
                     aria-selected={activePlayMode === 'naad'}
-                    onClick={() => startNaadMeditation(currentPad)}
+                    onClick={() => {
+                      setVideoModeActive(false);
+                      startNaadMeditation(currentPad);
+                    }}
                     className={`relative z-10 px-2.5 py-1 rounded-full text-[10px] font-semibold flex items-center gap-1 transition-colors cursor-pointer whitespace-nowrap ${
                       activePlayMode === 'naad' ? 'text-[#FEF08A]' : 'text-[#5C4B3B] hover:text-[#1C140D]'
                     }`}
                   >
                     <Music2 className="w-2.5 h-2.5" />
                     <span>वेणु नाद</span>
+                  </button>
+                  <button
+                    ref={setModeTabRef('video')}
+                    type="button"
+                    role="tab"
+                    aria-selected={activePlayMode === 'video'}
+                    disabled={videosLoading}
+                    aria-busy={videosLoading}
+                    onClick={() => void handleOpenVideoMode()}
+                    className={`relative z-10 px-2.5 py-1 rounded-full text-[10px] font-semibold flex items-center gap-1 transition-colors cursor-pointer whitespace-nowrap ${
+                      activePlayMode === 'video' ? 'text-[#FEF08A]' : 'text-[#5C4B3B] hover:text-[#1C140D]'
+                    }`}
+                  >
+                    {videosLoading ? (
+                      <Loader2 className="w-2.5 h-2.5 animate-spin" />
+                    ) : (
+                      <Video className="w-2.5 h-2.5" />
+                    )}
+                    <span>कीर्तन</span>
                   </button>
                 </div>
               </div>
@@ -621,6 +692,17 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
               </div>
             </div>
 
+            {/* Verified Streaming Kirtan Stage when Video Tab is Selected */}
+            {videoModeActive && (
+              <div className="shrink-0">
+                <VerifiedKirtanStage
+                  videoId={activeKirtanVideo.id}
+                  title={activeKirtanVideo.title}
+                  subtitle={activeKirtanVideo.raga}
+                />
+              </div>
+            )}
+
             {/* Pill Search Capsule */}
             <div className="relative shrink-0">
               <Search className="w-3.5 h-3.5 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -629,8 +711,8 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
                 type="text"
                 value={queueFilter}
                 onChange={(e) => setQueueFilter(e.target.value)}
-                placeholder="पद नं. (1–84) या राग खोजें..."
-                aria-label="Filter Chaurasi queue"
+                placeholder={videoModeActive ? '७४ कीर्तन, राग या संत खोजें...' : 'पद नं. (1–84) या राग खोजें...'}
+                aria-label="Filter audio or kirtan queue"
                 className="w-full h-9 sm:h-8 pl-8 pr-7 rounded-full bg-white border border-amber-900/[0.08] text-base sm:text-xs text-[#18181B] placeholder:text-neutral-400 focus:outline-none focus:border-amber-600"
               />
               {queueFilter && (
@@ -649,7 +731,7 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
             </div>
 
             {/* Sliding Matte Raga & Favorites Filter Strip */}
-            {ragaOptions.length > 0 && (
+            {!videoModeActive && ragaOptions.length > 0 && (
               <div
                 ref={ragaTabListRef}
                 role="tablist"
@@ -714,13 +796,48 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
               </div>
             )}
 
-            {/* Concentric Pill Queue Rows (p-1.5 around rounded-full circular verse badges -> rounded-full caps!) */}
+            {/* Concentric Pill Queue Rows (Show Verified 74 Playable Kirtans in Video mode, else Hit Chaurasi Pad Queue) */}
             <div
               role="list"
-              aria-label="Shri Hit Chaurasi Ji Audio Queue"
-              className={`${isKeyboardOpen ? 'max-h-[min(22dvh,136px)]' : 'max-h-[min(34dvh,225px)]'} flex-1 min-h-0 overflow-y-auto overscroll-contain space-y-1.5 pr-0.5`}
+              aria-label={videoModeActive ? 'Verified Playable Kirtans' : 'Shri Hit Chaurasi Ji Audio Queue'}
+              className={`${isKeyboardOpen ? 'max-h-[min(22dvh,136px)]' : videoModeActive ? 'max-h-[min(22dvh,148px)]' : 'max-h-[min(34dvh,225px)]'} flex-1 min-h-0 overflow-y-auto overscroll-contain space-y-1.5 pr-0.5`}
             >
-              {queueLoading && queue.length === 0 ? (
+              {videoModeActive ? (
+                filteredKirtanVideos.length === 0 ? (
+                  <div className="py-4 text-center text-xs text-neutral-500">कोई कीर्तन नहीं मिला।</div>
+                ) : (
+                  filteredKirtanVideos.map((kv, idx) => {
+                    const isActive = kv.id === activeKirtanVideo.id;
+                    return (
+                      <button
+                        key={kv.id}
+                        type="button"
+                        role="listitem"
+                        onClick={() => setSelectedVideoId(kv.id)}
+                        className={`w-full flex items-center gap-2.5 p-1.5 pr-3 rounded-full text-left transition-colors cursor-pointer ${
+                          isActive ? 'bg-[#FEF08A] text-[#18181B]' : 'bg-white hover:bg-amber-50/70 text-[#18181B]'
+                        }`}
+                      >
+                        <span
+                          className={`w-8 h-8 rounded-full shrink-0 flex items-center justify-center text-[10px] font-bold tabular-nums ${
+                            isActive ? 'bg-[#1C140D] text-[#FEF08A]' : 'bg-[#FAF6EE] text-[#78350F]'
+                          }`}
+                        >
+                          {toDevanagariDigits(idx + 1)}
+                        </span>
+                        <div className="flex-1 min-w-0">
+                          <div className="font-serif font-semibold text-xs truncate text-[#18181B]">
+                            {kv.title}
+                          </div>
+                          <div className="text-[10px] text-neutral-500 truncate">
+                            {kv.raga} {kv.lines.length > 0 ? '• पद्यावली सहित' : ''}
+                          </div>
+                        </div>
+                      </button>
+                    );
+                  })
+                )
+              ) : queueLoading && queue.length === 0 ? (
                 <div className="py-5 flex items-center justify-center gap-2 text-xs text-neutral-500">
                   <Loader2 className="w-3.5 h-3.5 animate-spin text-amber-700" />
                   <span>चौरासी जी क्रम लोड हो रहा है...</span>
