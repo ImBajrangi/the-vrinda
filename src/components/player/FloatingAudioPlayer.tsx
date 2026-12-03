@@ -13,6 +13,8 @@ import {
   BookOpen,
   Search,
   Loader2,
+  Radio,
+  Music2,
 } from 'lucide-react';
 import { SacredPad } from '../../types/devotional';
 import { extractPurePadaTitle } from '../../utils/padaTitle';
@@ -27,10 +29,18 @@ import {
 } from '../../utils/chaurasiAudio';
 import {
   getAudioEngineSnapshot,
+  playPadNow,
   seekAudioNow,
+  startNaadMeditation,
   subscribeAudioEngine,
   type AudioEngineSnapshot,
 } from '../../utils/sacredAudioEngine';
+import {
+  NAAD_PITCH_CONFIG,
+  naadAcoustics,
+  type NaadAcousticsSnapshot,
+  type NaadPitchKey,
+} from '../../utils/naadAcoustics';
 import { useSlidingIndicator } from '../../hooks/useSlidingIndicator';
 import { useKeyboardOpen } from '../../hooks/useKeyboardOpen';
 
@@ -82,6 +92,13 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
   const [isScrubbing, setIsScrubbing] = useState(false);
   const [scrubOverrideTime, setScrubOverrideTime] = useState(0);
   const [engineSnap, setEngineSnap] = useState<AudioEngineSnapshot>(() => getAudioEngineSnapshot());
+  const [naadSnap, setNaadSnap] = useState<NaadAcousticsSnapshot>({
+    tanpuraActive: false,
+    pitchKey: 'D',
+    ragaRaw: 'कल्याण',
+    ragaDisplay: 'राग कल्याण',
+    volume: 0.22,
+  });
   const isKeyboardOpen = useKeyboardOpen();
 
   const activeRowRef = useRef<HTMLButtonElement | null>(null);
@@ -94,10 +111,20 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
 
   useEffect(() => {
     setEngineSnap(getAudioEngineSnapshot());
-    return subscribeAudioEngine((snap) => {
-      setEngineSnap(snap);
-    });
+    setNaadSnap(naadAcoustics.getSnapshot());
+    const unsubAudio = subscribeAudioEngine((snap) => setEngineSnap(snap));
+    const unsubNaad = naadAcoustics.subscribe((ns) => setNaadSnap(ns));
+    return () => {
+      unsubAudio();
+      unsubNaad();
+    };
   }, []);
+
+  useEffect(() => {
+    if (currentPad?.rag) {
+      naadAcoustics.updateTuning(currentPad.rag);
+    }
+  }, [currentPad?.rag]);
 
   useEffect(() => {
     if (currentPad?.id) {
@@ -165,7 +192,21 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
   const currentTime = isScrubbing ? scrubOverrideTime : liveTime;
   const isBuffering = isCurrentSnap ? engineSnap.isBuffering : false;
   const audioError = isCurrentSnap ? engineSnap.error : false;
+  const isNaadMode = isCurrentSnap && engineSnap.mode === 'naad';
   const isSpeechMode = isCurrentSnap ? engineSnap.mode === 'speech' : !audioSrc;
+  const activePlayMode: 'vocal' | 'naad' = isNaadMode ? 'naad' : 'vocal';
+
+  const {
+    containerRef: modeTabRef,
+    setItemRef: setModeTabRef,
+    pillStyle: modePillStyle,
+  } = useSlidingIndicator<'vocal' | 'naad'>(isQueueOpen ? activePlayMode : null, [isQueueOpen]);
+
+  const {
+    containerRef: pitchTabRef,
+    setItemRef: setPitchTabRef,
+    pillStyle: pitchPillStyle,
+  } = useSlidingIndicator<NaadPitchKey>(isQueueOpen ? naadSnap.pitchKey : null, [isQueueOpen]);
 
   const handleClose = () => {
     if (isClosing) return;
@@ -216,13 +257,17 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
     subtitleParts.push(
       `पद ${toDevanagariDigits(currentPadNumber)}/${totalQueued > 0 ? toDevanagariDigits(totalQueued) : '८४'}`
     );
+  } else if (isNaadMode) {
+    subtitleParts.push('वेणु नाद व तानपूरा');
   } else if (isSpeechMode) {
     subtitleParts.push('पावन वाणी वाचन');
   }
   if (currentPad.rag) subtitleParts.push(currentPad.rag);
-  const subtitleText = subtitleParts.join(' • ') || currentPad.author || 'श्री हित चौरासी';
+  const subtitleText = subtitleParts.join(' • ') || currentPad.author || 'वृन्दोपनिषद् नाद वाणी';
+  const queueHeaderLabel =
+    currentPadNumber !== null ? 'श्री हित चौरासी वाणी' : currentPad.chapterName || 'वृन्दोपनिषद् नाद वाणी';
   const hasPlayableVerses = Boolean(currentPad.verses && currentPad.verses.length > 0);
-  const canPlay = Boolean(audioSrc || hasPlayableVerses);
+  const canPlay = Boolean(audioSrc || hasPlayableVerses || isNaadMode);
 
   const hideCollapsedForKeyboard = isKeyboardOpen && !isQueueOpen;
   const effectiveDockOffsetClass = hideCollapsedForKeyboard
@@ -251,8 +296,8 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
             <div className="flex items-center justify-between gap-2 px-1 shrink-0">
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-xs font-serif font-bold text-[#78350F]">
-                    श्री हित चौरासी वाणी
+                  <span className="text-xs font-serif font-bold text-[#78350F] truncate max-w-[165px]">
+                    {queueHeaderLabel}
                   </span>
                   <span className="px-2 py-0.5 rounded-full bg-[#FEF08A] text-[#78350F] text-[10px] font-bold tabular-nums">
                     {totalQueued > 0 ? `${toDevanagariDigits(totalQueued)} पद` : '८४ पद'}
@@ -371,8 +416,110 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
               </div>
 
               <span className="text-[10px] font-mono text-neutral-500 tabular-nums w-8 text-right shrink-0">
-                {isSpeechMode ? 'वाचन' : formatAudioTime(duration)}
+                {isNaadMode ? 'नाद' : isSpeechMode ? 'वाचन' : formatAudioTime(duration)}
               </span>
+            </div>
+
+            {/* Classical Naad Sanctuary Controls: Tanpura Drone, Vocal/Venu Mode & Swar Tonic Scale */}
+            <div className="rounded-[18px] bg-white border border-amber-900/[0.06] p-2 space-y-2 shrink-0">
+              <div className="flex items-center justify-between gap-1.5 flex-wrap">
+                <button
+                  type="button"
+                  onClick={() => naadAcoustics.toggleTanpura(currentPad.rag)}
+                  aria-pressed={naadSnap.tanpuraActive}
+                  className={`h-7 px-2.5 rounded-full text-[10.5px] font-serif font-semibold flex items-center gap-1.5 transition-colors cursor-pointer active:scale-95 ${
+                    naadSnap.tanpuraActive
+                      ? 'bg-[#1C140D] text-[#FEF08A]'
+                      : 'bg-[#FAF6EE] text-[#78350F] hover:bg-[#F5EFE3]'
+                  }`}
+                >
+                  <Radio className="w-3 h-3 shrink-0" />
+                  <span className="truncate max-w-[125px]">
+                    {naadSnap.tanpuraActive ? `तानपूरा · ${naadSnap.ragaDisplay}` : 'तानपूरा शुरू करें'}
+                  </span>
+                </button>
+
+                <div
+                  ref={modeTabRef}
+                  role="tablist"
+                  aria-label="Audio accompaniment mode"
+                  className="relative flex items-center p-0.5 rounded-full bg-[#FAF6EE] border border-amber-900/[0.06]"
+                >
+                  {modePillStyle.ready && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute top-0.5 bottom-0.5 left-0 rounded-full bg-[#1C140D] pointer-events-none transition-[transform,width] duration-[300ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+                      style={{
+                        width: `${modePillStyle.width}px`,
+                        transform: `translate3d(${modePillStyle.left}px, 0, 0)`,
+                      }}
+                    />
+                  )}
+                  <button
+                    ref={setModeTabRef('vocal')}
+                    type="button"
+                    role="tab"
+                    aria-selected={activePlayMode === 'vocal'}
+                    onClick={() => playPadNow(currentPad)}
+                    className={`relative z-10 px-2.5 py-1 rounded-full text-[10px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                      activePlayMode === 'vocal' ? 'text-[#FEF08A]' : 'text-[#5C4B3B] hover:text-[#1C140D]'
+                    }`}
+                  >
+                    स्वर पाठ
+                  </button>
+                  <button
+                    ref={setModeTabRef('naad')}
+                    type="button"
+                    role="tab"
+                    aria-selected={activePlayMode === 'naad'}
+                    onClick={() => startNaadMeditation(currentPad)}
+                    className={`relative z-10 px-2.5 py-1 rounded-full text-[10px] font-semibold flex items-center gap-1 transition-colors cursor-pointer whitespace-nowrap ${
+                      activePlayMode === 'naad' ? 'text-[#FEF08A]' : 'text-[#5C4B3B] hover:text-[#1C140D]'
+                    }`}
+                  >
+                    <Music2 className="w-2.5 h-2.5" />
+                    <span>वेणु नाद</span>
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[10px] font-serif text-neutral-500 whitespace-nowrap pl-1">
+                  मन्द्र स्वर ({NAAD_PITCH_CONFIG[naadSnap.pitchKey].label})
+                </span>
+                <div
+                  ref={pitchTabRef}
+                  role="tablist"
+                  aria-label="Tanpura root pitch"
+                  className="relative flex items-center p-0.5 rounded-full bg-[#FAF6EE] border border-amber-900/[0.06]"
+                >
+                  {pitchPillStyle.ready && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute top-0.5 bottom-0.5 left-0 rounded-full bg-[#FEF08A] pointer-events-none transition-[transform,width] duration-[280ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+                      style={{
+                        width: `${pitchPillStyle.width}px`,
+                        transform: `translate3d(${pitchPillStyle.left}px, 0, 0)`,
+                      }}
+                    />
+                  )}
+                  {(['C#', 'D', 'E', 'G#'] as const).map((pk) => (
+                    <button
+                      key={pk}
+                      ref={setPitchTabRef(pk)}
+                      type="button"
+                      role="tab"
+                      aria-selected={naadSnap.pitchKey === pk}
+                      onClick={() => naadAcoustics.setPitchKey(pk)}
+                      className={`relative z-10 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold transition-colors cursor-pointer ${
+                        naadSnap.pitchKey === pk ? 'text-[#78350F]' : 'text-neutral-500 hover:text-[#18181B]'
+                      }`}
+                    >
+                      {pk}
+                    </button>
+                  ))}
+                </div>
+              </div>
             </div>
 
             {/* Pill Search Capsule */}

@@ -1,8 +1,9 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Music } from 'lucide-react';
+import { Music, Radio } from 'lucide-react';
 import { computeAshtayamaPhase } from '../../services/cacheService';
 import { getInitialSsrNow } from '../../services/panchangService';
 import { SacredDatabase, AshtayamaPeriod } from '../../services/sacredDatabase';
+import { naadAcoustics } from '../../utils/naadAcoustics';
 
 const ASHTAYAMA_ARTWORKS: Record<string, string> = {
   mangala: '/assets/darshan/radharaman-panch-aarti.webp',
@@ -29,15 +30,25 @@ export const AshtayamaTimelineDeck: React.FC<AshtayamaTimelineDeckProps> = ({ on
     periods[3];
 
   const [selectedPeriod, setSelectedPeriod] = useState<AshtayamaPeriod>(defaultPeriod);
+  const [tanpuraOn, setTanpuraOn] = useState(false);
 
   useEffect(() => {
+    setTanpuraOn(naadAcoustics.getSnapshot().tanpuraActive);
+    const unsub = naadAcoustics.subscribe((ns) => setTanpuraOn(ns.tanpuraActive));
     const live = computeAshtayamaPhase();
     setCurrentActive(live);
     const liveMatch = periods.find(
       (p) => p.nameDevanagari.includes(live.nameDevanagari) || live.nameDevanagari.includes(p.nameDevanagari)
     );
     if (liveMatch) setSelectedPeriod(liveMatch);
+    return unsub;
   }, []);
+
+  useEffect(() => {
+    if (selectedPeriod?.raga) {
+      naadAcoustics.updateTuning(selectedPeriod.raga);
+    }
+  }, [selectedPeriod?.raga]);
 
   const periodRefs = useRef<{ [key: string]: HTMLButtonElement | null }>({});
   const [pillStyle, setPillStyle] = useState<{ left: number; width: number; ready: boolean }>({
@@ -173,15 +184,32 @@ export const AshtayamaTimelineDeck: React.FC<AshtayamaTimelineDeckProps> = ({ on
                 <span>{selectedPeriod.raga}</span>
               </div>
             </div>
-            {onExplorePrahar && (
+            <div className="flex items-center gap-2 flex-wrap">
               <button
                 type="button"
-                onClick={onExplorePrahar}
-                className="px-4 py-1.5 rounded-full bg-[#FEF08A] hover:bg-[#FDE047] text-[#78350F] text-xs font-laila font-bold transition-colors cursor-pointer whitespace-nowrap"
+                aria-pressed={tanpuraOn}
+                onClick={() => naadAcoustics.toggleTanpura(selectedPeriod.raga)}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-serif font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                  tanpuraOn
+                    ? 'bg-[#1C140D] text-[#FEF08A]'
+                    : 'bg-[#FAF6EE] hover:bg-[#F5EFE3] text-[#78350F] border border-amber-900/10'
+                }`}
+                title="इस प्रहर के राग में तानपूरा गुंजन सुनें"
               >
-                प्रहर की वाणी पढ़ें →
+                <Radio className="w-3.5 h-3.5 shrink-0" />
+                <span>{tanpuraOn ? 'तानपूरा सक्रिय' : 'प्रहर राग सुनें'}</span>
               </button>
-            )}
+
+              {onExplorePrahar && (
+                <button
+                  type="button"
+                  onClick={onExplorePrahar}
+                  className="px-4 py-1.5 rounded-full bg-[#FEF08A] hover:bg-[#FDE047] text-[#78350F] text-xs font-laila font-bold transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  प्रहर की वाणी पढ़ें →
+                </button>
+              )}
+            </div>
           </div>
         </div>
       </div>

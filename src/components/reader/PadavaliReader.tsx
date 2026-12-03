@@ -61,7 +61,13 @@ import { useScrollDirection } from '../../hooks/useScrollDirection';
 import { SacredDiscoveryShelf } from '../common/SacredDiscoveryShelf';
 import { transliterateDevanagari } from '../../utils/transliterate';
 import { useSoftPresence } from '../../hooks/useSoftPresence';
-import { getAudioEngineSnapshot, subscribeAudioEngine } from '../../utils/sacredAudioEngine';
+import {
+  getAudioEngineSnapshot,
+  resolveActiveStanzaIndex,
+  seekPadToStanza,
+  subscribeAudioEngine,
+} from '../../utils/sacredAudioEngine';
+import { naadAcoustics } from '../../utils/naadAcoustics';
 
 const LazyBrajWordStudyPanel = lazy(() =>
   import('./BrajWordStudyPanel').then((m) => ({ default: m.BrajWordStudyPanel }))
@@ -3656,39 +3662,63 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                         </div>
 
                         {/* Inherently Distributed Devotional Verses & Inherent Meaning */}
-                        {pad.verses && pad.verses.length > 0 && pad.verses[0]?.linesDevanagari?.length > 0 ? (
-                          pad.verses.map((v, vIdx) => (
-                            <div key={vIdx} className={vIdx > 0 ? 'mt-4 pt-3 border-t border-amber-900/10' : ''}>
-                              <DevotionalVersePresenter
-                                lines={v.linesDevanagari}
-                                fontClass={fontClass}
-                                fontSize={fontSize}
-                                textAlignClass={textAlignClass}
-                                currentTheme={currentTheme}
-                                hideToolbar={true}
-                              />
-                              {showTransliteration && (v.linesDevanagari?.length ?? 0) > 0 && (
-                                <div className={`space-y-1 pt-2 mt-2 ${textAlignClass}`}>
-                                  {((v.linesTransliteration?.length ?? 0) > 0
-                                    ? v.linesTransliteration!
-                                    : v.linesDevanagari.map((l) => transliterateDevanagari(l))
-                                  ).map((tl, tlIdx) => (
-                                    <p key={tlIdx} className={`${fontClass} italic text-xs sm:text-sm ${currentTheme.translitColor} leading-relaxed`}>
-                                      {sanitizeSacredText(tl)}
-                                    </p>
-                                  ))}
-                                </div>
-                              )}
-                              {pad.verses.length > 1 && (
-                                <div className="flex items-center justify-center my-3 select-none">
-                                  <span className={`${fontClass} font-bold text-xs tracking-widest ${currentTheme.metaColor}`}>
-                                    ॥ {formatDevanagariNumerals(v.stanzaNumber || vIdx + 1)} ॥
-                                  </span>
-                                </div>
-                              )}
-                            </div>
-                          ))
-                        ) : (
+                        {pad.verses && pad.verses.length > 0 && pad.verses[0]?.linesDevanagari?.length > 0 ? (() => {
+                          const totalStanzas = pad.verses.length;
+                          const liveStanzaIdx = resolveActiveStanzaIndex(audioSnap, pad.id, totalStanzas);
+
+                          return pad.verses.map((v, vIdx) => {
+                            const isLiveStanza = liveStanzaIdx === vIdx;
+                            return (
+                              <div
+                                key={vIdx}
+                                onClick={() => {
+                                  if (typeof window !== 'undefined' && window.getSelection()?.toString()) return;
+                                  naadAcoustics.playSwaraForLine(pad.rag, vIdx);
+                                  if (audioSnap.padId === pad.id && audioSnap.isPlaying) {
+                                    seekPadToStanza(pad, vIdx, totalStanzas);
+                                  }
+                                }}
+                                title="चरण स्पर्श कर राग स्वर सुनें"
+                                className={`${vIdx > 0 ? 'mt-4 pt-3 border-t border-amber-900/10' : ''} cursor-pointer rounded-[12px] transition-colors ${
+                                  isLiveStanza ? 'bg-[#FAF6EE] border-l-[3px] border-l-[#D97706] px-3 py-2' : ''
+                                }`}
+                              >
+                                <DevotionalVersePresenter
+                                  lines={v.linesDevanagari}
+                                  fontClass={fontClass}
+                                  fontSize={fontSize}
+                                  textAlignClass={textAlignClass}
+                                  currentTheme={currentTheme}
+                                  hideToolbar={true}
+                                />
+                                {showTransliteration && (v.linesDevanagari?.length ?? 0) > 0 && (
+                                  <div className={`space-y-1 pt-2 mt-2 ${textAlignClass}`}>
+                                    {((v.linesTransliteration?.length ?? 0) > 0
+                                      ? v.linesTransliteration!
+                                      : v.linesDevanagari.map((l) => transliterateDevanagari(l))
+                                    ).map((tl, tlIdx) => (
+                                      <p key={tlIdx} className={`${fontClass} italic text-xs sm:text-sm ${currentTheme.translitColor} leading-relaxed`}>
+                                        {sanitizeSacredText(tl)}
+                                      </p>
+                                    ))}
+                                  </div>
+                                )}
+                                {pad.verses.length > 1 && (
+                                  <div className="flex items-center justify-center gap-2 my-3 select-none">
+                                    <span className={`${fontClass} font-bold text-xs tracking-widest ${currentTheme.metaColor}`}>
+                                      ॥ {formatDevanagariNumerals(v.stanzaNumber || vIdx + 1)} ॥
+                                    </span>
+                                    {isLiveStanza && (
+                                      <span className="text-[10px] font-serif font-semibold text-[#B45309]">
+                                        सक्रिय स्वर
+                                      </span>
+                                    )}
+                                  </div>
+                                )}
+                              </div>
+                            );
+                          });
+                        })() : (
                           <div
                             ref={() => {
                               if (pad.collectionId && (!loadingGranthaId || loadingGranthaId === pad.collectionId)) {
@@ -4032,14 +4062,34 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                         </div>
 
                         {/* Inherently Distributed Devanagari Verses Typography */}
-                        <DevotionalVersePresenter
-                          lines={verse.linesDevanagari || []}
-                          fontClass={fontClass}
-                          fontSize={fontSize}
-                          textAlignClass={textAlignClass}
-                          currentTheme={currentTheme}
-                          hideToolbar={true}
-                        />
+                        {(() => {
+                          const totalStanzas = selectedPad.verses?.length || 0;
+                          const isLiveStanza = resolveActiveStanzaIndex(audioSnap, selectedPad.id, totalStanzas) === vIdx;
+                          return (
+                            <div
+                              onClick={() => {
+                                if (typeof window !== 'undefined' && window.getSelection()?.toString()) return;
+                                naadAcoustics.playSwaraForLine(selectedPad.rag, vIdx);
+                                if (audioSnap.padId === selectedPad.id && audioSnap.isPlaying) {
+                                  seekPadToStanza(selectedPad, vIdx, totalStanzas);
+                                }
+                              }}
+                              title="चरण स्पर्श कर राग स्वर सुनें"
+                              className={`cursor-pointer rounded-[12px] transition-colors ${
+                                isLiveStanza ? 'bg-[#FAF6EE] border-l-[3px] border-l-[#D97706] px-3.5 py-2.5' : ''
+                              }`}
+                            >
+                              <DevotionalVersePresenter
+                                lines={verse.linesDevanagari || []}
+                                fontClass={fontClass}
+                                fontSize={fontSize}
+                                textAlignClass={textAlignClass}
+                                currentTheme={currentTheme}
+                                hideToolbar={true}
+                              />
+                            </div>
+                          );
+                        })()}
 
                         {/* Simple Dignified Delimiter */}
                         <div className="flex items-center justify-center my-4 select-none">

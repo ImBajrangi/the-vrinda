@@ -15,6 +15,7 @@ import {
   Music,
   Pause,
   Play,
+  Radio,
   Share2,
   Sparkles,
   User,
@@ -38,7 +39,13 @@ import type { SacredSharePayload } from '../../utils/sacredShareRenderer';
 const LazySacredShareStudioModal = lazy(() =>
   import('../common/SacredShareStudioModal').then((m) => ({ default: m.SacredShareStudioModal }))
 );
-import { getAudioEngineSnapshot, subscribeAudioEngine } from '../../utils/sacredAudioEngine';
+import {
+  getAudioEngineSnapshot,
+  resolveActiveStanzaIndex,
+  seekPadToStanza,
+  subscribeAudioEngine,
+} from '../../utils/sacredAudioEngine';
+import { naadAcoustics, type NaadAcousticsSnapshot } from '../../utils/naadAcoustics';
 import { seo, getCanonicalOrigin } from '../../services/seoService';
 import ragaIndexData from '../../data/ragaIndex.json';
 
@@ -99,14 +106,24 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
   const [aiReflection, setAiReflection] = useState<string | null>(null);
   const [isLoadingReflection, setIsLoadingReflection] = useState(false);
   const [audioSnap, setAudioSnap] = useState(() => getAudioEngineSnapshot());
+  const [naadSnap, setNaadSnap] = useState<NaadAcousticsSnapshot>({
+    tanpuraActive: false,
+    pitchKey: 'D',
+    ragaRaw: 'कल्याण',
+    ragaDisplay: 'राग कल्याण',
+    volume: 0.22,
+  });
   const zenContainerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
+    setNaadSnap(naadAcoustics.getSnapshot());
     const unsubAudio = subscribeAudioEngine(setAudioSnap);
+    const unsubNaad = naadAcoustics.subscribe(setNaadSnap);
     const unsub = SacredDatabase.subscribe(() => setDbVersion((v) => v + 1));
     SacredDatabase.initialize().catch(() => {});
     return () => {
       unsubAudio();
+      unsubNaad();
       unsub();
     };
   }, []);
@@ -587,6 +604,21 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
                   <BookOpen className="w-3.5 h-3.5" />
                   <span>शब्दार्थ</span>
                 </button>
+
+                <button
+                  type="button"
+                  aria-pressed={naadSnap.tanpuraActive}
+                  onClick={() => naadAcoustics.toggleTanpura(pad.rag)}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] text-xs font-serif font-semibold cursor-pointer transition-colors ${
+                    naadSnap.tanpuraActive
+                      ? 'bg-[#1C140D] text-[#FEF08A]'
+                      : 'bg-white text-amber-900 hover:bg-[#F5EFE3] shadow-[0_1px_2px_rgba(24,24,27,0.03)]'
+                  }`}
+                  title="शास्त्रीय राग तानपूरा गुंजन"
+                >
+                  <Radio className="w-3.5 h-3.5" />
+                  <span>{naadSnap.tanpuraActive ? 'तानपूरा सक्रिय' : 'तानपूरा नाद'}</span>
+                </button>
               </div>
 
               <div className="flex items-center gap-1">
@@ -639,22 +671,45 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
               <span className="h-px w-8 bg-amber-800/20" />
             </div>
 
-            {pad.verses && pad.verses.length > 0 ? (
-              pad.verses.map((stanza, idx) => {
+            {pad.verses && pad.verses.length > 0 ? (() => {
+              const totalStanzas = pad.verses.length;
+              const activeStanzaIdx = resolveActiveStanzaIndex(audioSnap, pad.id, totalStanzas);
+
+              return pad.verses.map((stanza, idx) => {
                 const romanLines =
                   stanza.linesTransliteration && stanza.linesTransliteration.length > 0
                     ? stanza.linesTransliteration
                     : stanza.linesDevanagari.map((l) => transliterateDevanagari(l));
+                const isLiveStanza = activeStanzaIdx === idx;
 
                 return (
                   <div
                     key={`${stanza.stanzaNumber}-${idx}`}
-                    className="max-w-xl mx-auto text-center space-y-2.5 pb-5 last:pb-0 border-b last:border-b-0 border-amber-900/10"
+                    onClick={() => {
+                      if (typeof window !== 'undefined' && window.getSelection()?.toString()) return;
+                      naadAcoustics.playSwaraForLine(pad.rag, idx);
+                      if (audioSnap.padId === pad.id && audioSnap.isPlaying) {
+                        seekPadToStanza(pad, idx, totalStanzas);
+                      }
+                    }}
+                    title="चरण स्पर्श कर राग स्वर सुनें"
+                    className={`max-w-xl mx-auto text-center space-y-2.5 pb-5 last:pb-0 border-b last:border-b-0 border-amber-900/10 cursor-pointer transition-colors ${
+                      isLiveStanza
+                        ? 'bg-[#FFFDF9] border-l-[3px] border-l-[#D97706] rounded-[12px] px-4 py-3'
+                        : 'rounded-[12px] px-2 py-1 hover:bg-[#FAF6EE]/60'
+                    }`}
                   >
                     {pad.verses.length > 1 && (
-                      <span className="inline-block text-[11px] font-mono font-bold text-amber-800 bg-[#FEF08A]/70 px-2.5 py-0.5 rounded-full">
-                        चरण {formatDevanagariNumerals(stanza.stanzaNumber || idx + 1)}
-                      </span>
+                      <div className="flex items-center justify-center gap-2">
+                        <span className="inline-block text-[11px] font-mono font-bold text-amber-800 bg-[#FEF08A]/70 px-2.5 py-0.5 rounded-full">
+                          चरण {formatDevanagariNumerals(stanza.stanzaNumber || idx + 1)}
+                        </span>
+                        {isLiveStanza && (
+                          <span className="inline-block text-[10px] font-serif font-semibold text-[#B45309]">
+                            सक्रिय पाठ
+                          </span>
+                        )}
+                      </div>
                     )}
 
                     <div className={`font-rozha text-[#18181B] space-y-1.5 ${verseSizeClass}`}>
@@ -687,7 +742,7 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
                   </div>
                 );
               })
-            ) : (
+            })() : (
               <p className={`text-center font-rozha text-[#18181B] ${verseSizeClass}`}>
                 {parsedTitle.title}
               </p>

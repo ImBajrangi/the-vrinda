@@ -27,11 +27,14 @@ import {
   resolvePadAudioSrc,
 } from './utils/chaurasiAudio';
 import {
+  getAudioEngineSnapshot,
   playPadNow,
   pauseAudioNow,
+  startNaadMeditation,
   subscribeAudioEngine,
   setAudioEndedHandler,
 } from './utils/sacredAudioEngine';
+import { naadAcoustics } from './utils/naadAcoustics';
 import { seo } from './services/seoService';
 import { toFullAssetUrl, toThumbAssetUrl } from './utils/thumbUrl';
 import { useScrollDirection } from './hooks/useScrollDirection';
@@ -1332,7 +1335,11 @@ export function App({
     if (playable) {
       if (playable.id !== currentPad?.id) setCurrentPad(playable);
       setIsPlayingAudio(true);
-      playPadNow(playable);
+      if (getAudioEngineSnapshot().mode === 'naad') {
+        startNaadMeditation(playable);
+      } else {
+        playPadNow(playable);
+      }
     }
     if (hitChaurasiQueue.length < 84) {
       ensureHitChaurasiQueueLoaded().then((loaded) => {
@@ -1403,7 +1410,11 @@ export function App({
       const nextPad = queue[nextIdx];
       setCurrentPad(nextPad);
       setIsPlayingAudio(true);
-      playPadNow(nextPad);
+      if (getAudioEngineSnapshot().mode === 'naad') {
+        startNaadMeditation(nextPad);
+      } else {
+        playPadNow(nextPad);
+      }
     },
     [hitChaurasiQueue, currentPad, ensureHitChaurasiQueueLoaded]
   );
@@ -2838,6 +2849,7 @@ export function App({
               onTogglePlay={handleTogglePlay}
               onClose={() => {
                 pauseAudioNow();
+                naadAcoustics.stopTanpura();
                 setIsPlayingAudio(false);
                 setShowPlayer(false);
               }}

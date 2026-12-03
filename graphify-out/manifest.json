@@ -2310,8 +2310,8 @@
     "semantic_hash": ""
   },
   "src/components/reader/MahagranthReader.tsx": {
-    "mtime": 1796210405.6116683,
-    "ast_hash": "bfef36bc1bac3252a3e54eb1c252eb10",
+    "mtime": 1796211368.5883012,
+    "ast_hash": "2ae5979802425533ce57551735ab7bc5",
     "semantic_hash": ""
   },
   "src/components/reader/MobileReaderHeader.tsx": {
@@ -2325,8 +2325,8 @@
     "semantic_hash": ""
   },
   "src/components/reader/PadavaliReader.tsx": {
-    "mtime": 1796210408.8081048,
-    "ast_hash": "5225523f0fd9ad396fb8cf915149a4fc",
+    "mtime": 1796211395.9595819,
+    "ast_hash": "77fa1583bfe4df1e1f3e2eb00418afd8",
     "semantic_hash": ""
   },
   "src/components/smaran/AshtayamaTimelineDeck.tsx": {
@@ -2510,8 +2510,8 @@
     "semantic_hash": ""
   },
   "src/services/devotionalVisuals.ts": {
-    "mtime": 1795926129.413811,
-    "ast_hash": "8c8501ceadc7ec8d66722686d9def21d",
+    "mtime": 1796211390.8917236,
+    "ast_hash": "67c4e52f1bc6ff4e6df4021d2ea7728b",
     "semantic_hash": ""
   },
   "src/services/sacredDatabase.ts": {
@@ -6610,8 +6610,8 @@
     "semantic_hash": ""
   },
   "src/components/reader/DedicatedPadReadingView.tsx": {
-    "mtime": 1796210438.4767761,
-    "ast_hash": "689e7f2f95c53b6b2bc0b7888c67afd1",
+    "mtime": 1796211397.8723855,
+    "ast_hash": "77447a244341640e364a16bfd58ea190",
     "semantic_hash": ""
   },
   "src/components/reader/EntityOverviewBanner.tsx": {
@@ -10480,13 +10480,18 @@
     "semantic_hash": ""
   },
   "src/components/common/SacredShareStudioModal.tsx": {
-    "mtime": 1796211090.4105477,
-    "ast_hash": "24e43f1a4bce84e3d2f193c0d5cd389e",
+    "mtime": 1796211434.6998076,
+    "ast_hash": "2cb1fa1b2484d1af33240cb83bcfdb33",
     "semantic_hash": ""
   },
   "src/utils/sacredShareRenderer.ts": {
-    "mtime": 1796211058.542725,
-    "ast_hash": "d8af8ac5c51b521736904c93b74681b1",
+    "mtime": 1796211363.562069,
+    "ast_hash": "2a43aa4d75282faaa74c3e5768ffddfc",
+    "semantic_hash": ""
+  },
+  "src/config/darshanVisualRules.ts": {
+    "mtime": 1796211324.697921,
+    "ast_hash": "d2ca080d7dcca0a2fa000bd35e4603fa",
     "semantic_hash": ""
   }
 }

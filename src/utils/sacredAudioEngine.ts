@@ -6,9 +6,10 @@ import {
   extractMainSpeakableVerseLines,
   extractMainSpeakableVerseText,
 } from './gnaniTtsHelper';
+import { naadAcoustics } from './naadAcoustics';
 
 export interface AudioEngineSnapshot {
-  mode: 'idle' | 'audio' | 'speech';
+  mode: 'idle' | 'audio' | 'speech' | 'naad';
   padId: string | null;
   src: string | null;
   isPlaying: boolean;
@@ -37,6 +38,22 @@ let speechLineIdx = 0;
 let speechRunToken = 0;
 let asyncAudioRequestToken = 0;
 let isPrimingGesture = false;
+let naadClockTimer: number | null = null;
+let naadBansuriTimer: number | null = null;
+let naadStepIdx = 0;
+const NAAD_RAGA_MOTIF = [0, 2, 4, 2, 5, 4, 3, 1, 0, 4, 6, 7, 5, 4, 2, 0];
+
+function stopNaadLoopOnly() {
+  if (typeof window === 'undefined') return;
+  if (naadClockTimer !== null) {
+    window.clearInterval(naadClockTimer);
+    naadClockTimer = null;
+  }
+  if (naadBansuriTimer !== null) {
+    window.clearInterval(naadBansuriTimer);
+    naadBansuriTimer = null;
+  }
+}
 
 let state: AudioEngineSnapshot = {
   mode: 'idle',
@@ -356,6 +373,8 @@ function playResolvedUrlOnAudioElement(audio: HTMLAudioElement, padId: string, s
 export function playPadNow(pad: SacredPad): void {
   if (!pad) return;
   if (pad.id) saveStoredLastAudioPadId(pad.id);
+  naadAcoustics.updateTuning(pad.rag);
+  stopNaadLoopOnly();
 
   asyncAudioRequestToken += 1;
   const reqToken = asyncAudioRequestToken;
@@ -442,6 +461,70 @@ export function playPadNow(pad: SacredPad): void {
   })();
 }
 
+export function startNaadMeditation(pad: SacredPad): void {
+  if (!pad || typeof window === 'undefined') return;
+  if (pad.id) saveStoredLastAudioPadId(pad.id);
+
+  asyncAudioRequestToken += 1;
+  cancelSpeechOnly();
+  stopNaadLoopOnly();
+
+  if (singletonAudio && !singletonAudio.paused) {
+    try {
+      singletonAudio.pause();
+    } catch {}
+  }
+
+  naadAcoustics.startTanpura(pad.rag);
+
+  const stanzaCount = Math.max(1, pad.verses?.length || 4);
+  const targetDuration = Math.max(32, stanzaCount * 8);
+  const resumingSame = state.mode === 'naad' && state.padId === pad.id && state.currentTime < targetDuration - 1;
+  const startSec = resumingSame ? state.currentTime : 0;
+  naadStepIdx = 0;
+
+  setState({
+    mode: 'naad',
+    padId: pad.id,
+    src: null,
+    isPlaying: true,
+    isBuffering: false,
+    currentTime: startSec,
+    duration: targetDuration,
+    error: false,
+  });
+
+  naadAcoustics.playBansuriNote(pad.rag, NAAD_RAGA_MOTIF[0]);
+
+  naadBansuriTimer = window.setInterval(() => {
+    if (state.mode !== 'naad' || !state.isPlaying) {
+      stopNaadLoopOnly();
+      return;
+    }
+    naadStepIdx = (naadStepIdx + 1) % NAAD_RAGA_MOTIF.length;
+    naadAcoustics.playBansuriNote(pad.rag, NAAD_RAGA_MOTIF[naadStepIdx]);
+  }, 2500);
+
+  naadClockTimer = window.setInterval(() => {
+    if (state.mode !== 'naad' || !state.isPlaying) {
+      stopNaadLoopOnly();
+      return;
+    }
+    const next = state.currentTime + 0.5;
+    if (next >= targetDuration) {
+      if (loadStoredRepeatMode() === 'one') {
+        setState({ currentTime: 0 });
+      } else {
+        stopNaadLoopOnly();
+        setState({ isPlaying: false, currentTime: 0 });
+        if (onTrackEndedCallback) onTrackEndedCallback();
+      }
+      return;
+    }
+    setState({ currentTime: next });
+  }, 500);
+}
+
 export function pauseAudioNow(): void {
   asyncAudioRequestToken += 1;
   if (singletonAudio && !singletonAudio.paused) {
@@ -450,6 +533,7 @@ export function pauseAudioNow(): void {
     } catch {}
   }
   cancelSpeechOnly();
+  stopNaadLoopOnly();
   setState({ isPlaying: false, isBuffering: false });
 }
 
@@ -458,6 +542,9 @@ export function seekAudioNow(seconds: number): void {
   if (state.mode === 'audio' && singletonAudio) {
     singletonAudio.currentTime = seconds;
     setState({ currentTime: seconds });
+  } else if (state.mode === 'naad') {
+    const dur = Math.max(1, state.duration || 32);
+    setState({ currentTime: Math.min(dur, seconds) });
   } else if (state.mode === 'speech' && speechLines.length > 0 && state.padId) {
     const nextIdx = Math.min(speechLines.length - 1, Math.max(0, Math.floor(seconds)));
     const wasPlaying = state.isPlaying;
@@ -468,6 +555,39 @@ export function seekAudioNow(seconds: number): void {
       speakNextLine(speechRunToken, state.padId);
     }
   }
+}
+
+export function resolveActiveStanzaIndex(
+  snap: AudioEngineSnapshot,
+  padId: string | undefined | null,
+  totalStanzas: number
+): number {
+  if (!padId || snap.padId !== padId || !snap.isPlaying || totalStanzas <= 0 || snap.duration <= 0) {
+    return -1;
+  }
+  if (snap.mode === 'speech') {
+    const ratio = Math.max(0, Math.min(0.999, snap.currentTime / snap.duration));
+    return Math.min(totalStanzas - 1, Math.floor(ratio * totalStanzas));
+  }
+  if (snap.mode === 'naad') {
+    const ratio = Math.max(0, Math.min(0.999, snap.currentTime / snap.duration));
+    return Math.min(totalStanzas - 1, Math.floor(ratio * totalStanzas));
+  }
+  // Gentle 4% opening allowance for sung Padavali instrumental intro
+  const intro = snap.duration > 30 ? Math.min(8, snap.duration * 0.04) : 0;
+  const effective = Math.max(1, snap.duration - intro);
+  const ratio = Math.max(0, Math.min(0.999, (snap.currentTime - intro) / effective));
+  return Math.min(totalStanzas - 1, Math.floor(ratio * totalStanzas));
+}
+
+export function seekPadToStanza(pad: SacredPad, stanzaIdx: number, totalStanzas: number): void {
+  if (!pad?.id || totalStanzas <= 0 || state.padId !== pad.id) return;
+  const safeIdx = Math.max(0, Math.min(totalStanzas - 1, stanzaIdx));
+  const dur = state.duration > 0 ? state.duration : totalStanzas * 8;
+  const intro = state.mode === 'audio' && dur > 30 ? Math.min(8, dur * 0.04) : 0;
+  const effective = Math.max(1, dur - intro);
+  const target = intro + (safeIdx / totalStanzas) * effective + 0.05;
+  seekAudioNow(target);
 }
 
 export function getAudioEngineSnapshot(): AudioEngineSnapshot {
