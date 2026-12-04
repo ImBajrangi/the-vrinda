@@ -37,3 +37,9 @@ description: Enforce technical SEO invariants for Vite SPA + Cloudflare Pages Fu
 8. **Worker `caches.default` Safety & `_routes.json`**:
    - Always keep `public/_routes.json` excluding static assets (`/assets/*`, `/data/*`, `/audio/*`, icons, manifests) so they bypass `functions/[[path]].ts` and serve from Cloudflare Pages CDN Cache cleanly (`0` Worker subrequests).
    - When caching HTML/redirect responses in `caches.default` inside `functions/[[path]].ts`, **only write (`edgeCache.put`) on `request.method === 'GET'`** (`HEAD` responses from `await next()` carry empty `null` bodies and would poison the `GET` cache entry with `0` bytes!). Include a build-version parameter in the synthetic `cacheKey` so every deploy invalidates stale HTML automatically.
+
+9. **Corpus Provenance Cleanup (Canonical Editions Over Scraped Records)**:
+   - When expanding curated editorial pages around high-demand topics (`radha kripa kataksh`, Braj stotras/dhams), author enriched commentary, transliteration (`linesTransliteration`), and complete sequential verses (`1..N`) from canonical editions instead of exposing raw scraped `brajrasik-articles.json` records.
+
+10. **Mandatory Multi-Engine Visual Deploy Gate**:
+   - After every Cloudflare Pages deploy affecting CSS or Edge routing, automatically verify both raw non-JS HTML per subdomain (`bhav.vrindopnishad.in` and `path.vrindopnishad.in`) and headless **WebKit + Chromium** dark/light screenshots with `errors === 0` before closing the task.

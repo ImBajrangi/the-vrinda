@@ -59,15 +59,15 @@ export async function runComprehensiveSeoMonitor() {
   // 1. Robots.txt Directives
   console.log('📌 1. Robots.txt Directives');
   try {
-    const resBhav = await fetch('https://path.vrindopnishad.in/robots.txt');
+    const resBhav = await fetch('https://bhav.vrindopnishad.in/robots.txt');
     const txtBhav = await resBhav.text();
     recordCheck('bhav robots.txt status 200', resBhav.status === 200);
-    recordCheck('bhav robots.txt specifies sitemap', txtBhav.includes('https://path.vrindopnishad.in/sitemap.xml'));
+    recordCheck('bhav robots.txt specifies sitemap', txtBhav.includes('https://bhav.vrindopnishad.in/sitemap.xml'));
 
     const resPath = await fetch('https://path.vrindopnishad.in/robots.txt');
     const txtPath = await resPath.text();
     recordCheck('path robots.txt status 200', resPath.status === 200);
-    recordCheck('path robots.txt specifies sitemap', txtPath.includes('https://path.vrindopnishad.in/sitemap.xml'));
+    recordCheck('path robots.txt specifies sitemap.xml', txtPath.includes('https://path.vrindopnishad.in/sitemap.xml'));
   } catch (e) {
     recordCheck('Robots.txt network fetch', false, { error: e.message });
   }
@@ -75,13 +75,12 @@ export async function runComprehensiveSeoMonitor() {
   // 2. Complete Sitemap Suite Accessibility
   console.log('\n📌 2. Sitemaps Suite Accessibility');
   const sitemaps = [
-    { url: 'https://path.vrindopnishad.in/sitemap.xml', expectXml: true },
-    { url: 'https://path.vrindopnishad.in/sitemap-main.xml', expectXml: true },
-    { url: 'https://path.vrindopnishad.in/sitemap-granthas.xml', expectXml: true },
-    { url: 'https://path.vrindopnishad.in/sitemap-saints.xml', expectXml: true },
-    { url: 'https://path.vrindopnishad.in/sitemap-padas.xml', expectXml: true },
-    { url: 'https://path.vrindopnishad.in/sitemap-padas.xml.gz', expectXml: true },
-    { url: 'https://path.vrindopnishad.in/sitemap.xml', expectXml: true },
+    { url: 'https://bhav.vrindopnishad.in/sitemap.xml', expectXml: true },
+    { url: 'https://bhav.vrindopnishad.in/sitemap-main.xml', expectXml: true },
+    { url: 'https://bhav.vrindopnishad.in/sitemap-granthas.xml', expectXml: true },
+    { url: 'https://bhav.vrindopnishad.in/sitemap-saints.xml', expectXml: true },
+    { url: 'https://bhav.vrindopnishad.in/sitemap-padas-1.xml', expectXml: true },
+    { url: 'https://path.vrindopnishad.in/sitemap-path.xml', expectXml: true },
     { url: 'https://path.vrindopnishad.in/sitemap-path-main.xml', expectXml: true },
     { url: 'https://path.vrindopnishad.in/sitemap-path-granthas.xml', expectXml: true },
   ];
@@ -90,38 +89,26 @@ export async function runComprehensiveSeoMonitor() {
     try {
       const res = await fetch(s.url);
       const isOk = res.status === 200;
-      if (s.isGzip) {
-        const buf = await res.arrayBuffer();
-        recordCheck(`Sitemap ${path.basename(s.url)} accessible (HTTP 200, ${Math.round(buf.byteLength / 1024)} KB)`, isOk && buf.byteLength > 50000, {
-          byteLength: buf.byteLength,
-        });
-      } else {
-        const txt = await res.text();
-        const hasXmlTag = txt.includes('<?xml') && (txt.includes('<sitemapindex') || txt.includes('<urlset'));
-        recordCheck(`Sitemap ${path.basename(s.url)} valid XML (HTTP 200)`, isOk && hasXmlTag);
-      }
+      const txt = await res.text();
+      const hasXmlTag = txt.includes('<?xml') && (txt.includes('<sitemapindex') || txt.includes('<urlset'));
+      recordCheck(`Sitemap ${path.basename(s.url)} valid XML (HTTP 200)`, isOk && hasXmlTag);
     } catch (e) {
       recordCheck(`Sitemap ${path.basename(s.url)} fetch`, false, { error: e.message });
     }
   }
 
   // 3. 301 Permanent Redirect Matrix
-  console.log('\n📌 3. Cross-Domain 301 Permanent Redirects & Trailing Slash');
+  console.log('\n📌 3. Trailing Slash Normalization & Subdomain Root');
   const redirects = [
-    {
-      name: 'bhav /granthas -> path',
-      url: 'https://path.vrindopnishad.in/granthas',
-      expectedTarget: 'https://path.vrindopnishad.in/?tab=granthas',
-    },
-    {
-      name: 'path /padavali -> bhav',
-      url: 'https://path.vrindopnishad.in/padavali',
-      expectedTarget: 'https://path.vrindopnishad.in/padavali',
-    },
     {
       name: 'Trailing slash normalization /granthas/ -> /granthas',
       url: 'https://path.vrindopnishad.in/granthas/',
       expectedTarget: 'https://path.vrindopnishad.in/granthas',
+    },
+    {
+      name: 'Trailing slash normalization /padavali/ -> /padavali',
+      url: 'https://bhav.vrindopnishad.in/padavali/',
+      expectedTarget: 'https://bhav.vrindopnishad.in/padavali',
     },
   ];
 
@@ -142,24 +129,31 @@ export async function runComprehensiveSeoMonitor() {
   console.log('\n📌 4. Representative Live Content & Canonical Verification');
   const contentEndpoints = [
     {
+      name: 'Path Root CollectionPage: सनातन महाग्रंथ पारायण पीठ',
+      url: 'https://path.vrindopnishad.in/',
+      assertText: 'सनातन महाग्रंथ पारायण पीठ',
+      expectedCanonical: 'https://path.vrindopnishad.in/',
+      assertSchema: 'CollectionPage',
+    },
+    {
       name: 'Saint Profile: किशोरी अलि',
-      url: 'https://path.vrindopnishad.in/?tab=padavali&author=kishori-ali',
+      url: 'https://bhav.vrindopnishad.in/sant/kishori-ali',
       assertText: 'किशोरी अलि',
-      expectedCanonical: 'https://path.vrindopnishad.in/?tab=padavali&author=kishori-ali',
+      expectedCanonical: 'https://bhav.vrindopnishad.in/sant/kishori-ali',
       assertSchema: 'ProfilePage',
     },
     {
       name: 'Epic Chapter: श्रीमद् भागवत प्रथम स्कन्ध',
-      url: 'https://path.vrindopnishad.in/?tab=granthas&grantha=shrimad-bhagavatam&chapter=skandh-1-adhyay-1',
+      url: 'https://path.vrindopnishad.in/grantha/shrimad-bhagavatam/skandh-1-adhyay-1',
       assertText: 'प्रथम स्कन्ध',
-      expectedCanonical: 'https://path.vrindopnishad.in/?tab=granthas&grantha=shrimad-bhagavatam&chapter=skandh-1-adhyay-1',
+      expectedCanonical: 'https://path.vrindopnishad.in/grantha/shrimad-bhagavatam/skandh-1-adhyay-1',
       assertSchema: 'Chapter',
     },
     {
-      name: 'Canonical Pada: राधेजू मेरौ जनम सुधारौ',
-      url: 'https://path.vrindopnishad.in/?tab=padavali&pad=radheju-merau-janam-sudharau',
-      assertText: 'राधेजू मेरौ जनम सुधारौ',
-      expectedCanonical: 'https://path.vrindopnishad.in/?tab=padavali&pad=radheju-merau-janam-sudharau',
+      name: 'Stotram: श्री राधा कृपा कटाक्ष स्तोत्रम्',
+      url: 'https://bhav.vrindopnishad.in/pad/shri-radha-kripa-kataksha-stotram',
+      assertText: 'मुनीन्द्रवृन्दवन्दिते',
+      expectedCanonical: 'https://bhav.vrindopnishad.in/pad/shri-radha-kripa-kataksha-stotram',
       assertSchema: 'CreativeWork',
     },
   ];

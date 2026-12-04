@@ -100,6 +100,24 @@ export function validateSerialScriptures() {
   const gg = sbg.filter((x) => String(x.chapterName || '').includes('दशम') && String(x.chapterName || '').includes('अध्याय 31'));
   if (gg.length !== 19) failures.push(`Gopi Geet (Bhagavatam 10.31) expected 19 shlokas, found ${gg.length}`);
 
+  // 5b. Validate Shri Radha Kripa Kataksha Stotram 1..19 in stotras.json + ritual JSON
+  const stotras = loadGrantha('stotras');
+  const rkkPad = stotras.find((x) => x.id === 'shri-radha-kripa-kataksha-stotram');
+  if (!rkkPad || (rkkPad.verses || []).length !== 19) {
+    failures.push(`Radha Kripa Kataksha Stotram (stotras.json) expected 19 shlokas, found ${rkkPad?.verses?.length ?? 0}`);
+  } else {
+    rkkPad.verses.forEach((v, idx) => {
+      if (v.stanzaNumber !== idx + 1 || !(v.linesTransliteration || []).length) {
+        failures.push(`Radha Kripa Kataksha Stotram (stotras.json) stanza #${idx + 1} missing sequence or transliteration`);
+      }
+    });
+  }
+  const rkkRitualPath = path.resolve(projectRoot, 'public/data/rituals/ritual-shri-radha-kripa-kataksha-stotram.json');
+  const rkkRitual = fs.existsSync(rkkRitualPath) ? JSON.parse(fs.readFileSync(rkkRitualPath, 'utf-8')) : null;
+  if (!rkkRitual || (rkkRitual.stanzas || []).length !== 19 || rkkRitual.totalVerses !== 19) {
+    failures.push(`ritual-shri-radha-kripa-kataksha-stotram.json expected 19 stanzas, found ${rkkRitual?.stanzas?.length ?? 0}`);
+  }
+
   // 6. Universal Slug Hygiene & Legacy Redirect Collision Check across validated granthas
   for (const gid of ['hit-chaurasi', 'kelimal', 'bayalees-leela', 'raskhan-padavali']) {
     const items = loadGrantha(gid);

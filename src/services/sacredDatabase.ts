@@ -1255,8 +1255,14 @@ export const SacredDatabase = {
             this.appendPadas(batch, { skipDeduplicate: true });
             const resolved = this.getPadById(data.pad.slug || data.pad.id) || this.getPadById(slug);
             if (resolved?.collectionId && !this.isEpicGrantha(resolved.collectionId)) {
-              // Warm siblings in background without blocking initial verse paint
-              this.fetchGranthaPadas(resolved.collectionId, resolved.slug || resolved.id).catch(() => {});
+              if (resolved.collectionId === 'stotras') {
+                await this.fetchGranthaPadas(resolved.collectionId, resolved.slug || resolved.id).catch(() => {});
+                const enriched = this.getPadById(resolved.slug || resolved.id) || this.getPadById(slug);
+                if (enriched && !enriched.isStub) return enriched;
+              } else {
+                // Warm siblings in background without blocking initial verse paint
+                this.fetchGranthaPadas(resolved.collectionId, resolved.slug || resolved.id).catch(() => {});
+              }
             }
             if (resolved) return resolved;
           }

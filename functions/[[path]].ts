@@ -3491,8 +3491,8 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
       ],
     });
   } else if (pathname === '/places') {
-    title = 'श्री वृन्दावन, बरसाना व पावन तीर्थ धाम दर्शन (३३+ लीला स्थल) | वृन्दोपनिषद् 2.0';
-    description = 'श्री निधिवन राज, सेवा कुंज, राधावल्लभ मंदिर, गोवर्धन, राधा कुण्ड, बरसाना, अयोध्या, काशी, केदारनाथ सहित पावन तीर्थ दर्शन, आरती समय व इतिहास।';
+    title = 'श्री वृन्दावन, बरसाना व पावन तीर्थ धाम दर्शन (३५+ लीला स्थल) | वृन्दोपनिषद् 2.0';
+    description = 'श्री निधिवन राज, सेवा कुंज, भाण्डीरवन-वंशीवट, सुदामा कुटी, राधावल्लभ मंदिर, गोवर्धन, राधा कुण्ड, बरसाना सहित पावन तीर्थ दर्शन, आरती समय व इतिहास।';
     canonicalUrl = `${canonicalBaseDomain}/places`;
     customOgImage = `${canonicalBaseDomain}/assets/temples/barsana-radharani.webp`;
     customOgImageAlt = 'श्री वृन्दावन, बरसाना एवं भारत के पावन तीर्थ धाम दर्शन — वृन्दोपनिषद्';
@@ -3504,6 +3504,9 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     hasPrerenderedStaticRoot = true;
     const pMeta = placeMetaObj[pl.slug] || {};
     const timings = pMeta.darshanTimings;
+    const coords = pMeta.coordinates as { lat?: number; lng?: number; latitude?: number; longitude?: number } | undefined;
+    const coordLat = coords?.lat ?? coords?.latitude;
+    const coordLng = coords?.lng ?? coords?.longitude;
     const dhamArtRel = getDhamArtwork(pl);
     customOgImage = toBhavAssetUrl(dhamArtRel, canonicalBaseDomain);
     customOgImageAlt = `${pl.nameDevanagari} (${pl.regionNameHindi || 'तीर्थ धाम'}) — दिव्य मंदिर एवं तीर्थ दर्शन चित्र`;
@@ -3539,11 +3542,11 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
         'addressRegion': pl.regionNameHindi || 'Vrindavan',
         'addressCountry': 'IN',
       },
-      ...(pMeta.coordinates?.lat && pMeta.coordinates?.lng ? {
+      ...(coordLat && coordLng ? {
         'geo': {
           '@type': 'GeoCoordinates',
-          'latitude': pMeta.coordinates.lat,
-          'longitude': pMeta.coordinates.lng,
+          'latitude': coordLat,
+          'longitude': coordLng,
         },
       } : {}),
       ...(openingHours.length > 0 ? { 'openingHoursSpecification': openingHours } : {}),

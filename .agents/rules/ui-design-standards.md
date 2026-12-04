@@ -26,3 +26,7 @@ description: Enforce Warm Sanctuary UI craft standards including mandatory slidi
    - Never clutter audio players or reader drawers by exposing rarely used customization switches (`C#/D/E/G#` pitch keys, sound-bed pickers, speed sliders, or stacked micro-bars). Engineer optimal defaults seamlessly inside the engine and keep only essential primary actions upfront (`स्वर पाठ | वेणु नाद`, `तानपूरा`, queue, playback transport) so the workspace feels like a calm, settled room where everything sits in one obvious, discoverable place.
    - Always render main verse & reading content on [DedicatedPadReadingView.tsx](file:///Users/sakhi/code/vrindopnisad/src/components/reader/DedicatedPadReadingView.tsx) in `Laila` (`font-laila`) rather than heavy display serifs (`font-rozha`) for effortless long-form readability.
 
+6. **Zero Inline-Style Theme Rule for SSR/Prerender**:
+   - **Never** evaluate `prefers-color-scheme` or emit inline `style={{ background: ... }}` / hardcoded cream sticky-header gradients (`bg-[#FDFBF7]/92`) onto `#root > div` or sticky/scrim overlays inside React SSR components (`App.tsx`, `MobileReaderHeader.tsx`, `PadavaliReader.tsx`).
+   - Always drive light and dark surfaces exclusively via CSS classes and CSS variables bound to `html` / `html.dark` (e.g., `.vrind-app-canvas`, `.vrind-sticky-veil`, `.vrind-bottom-scrim` with `color-scheme: dark` on `html.dark`) so WebKit, Chromium, and Firefox stay visually unified in both dark and light OS modes.
+

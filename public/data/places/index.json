@@ -1,8 +1,8 @@
 {
   "category": "places",
   "categoryHindi": "श्री धाम, पवित्र तीर्थ एवं लीला स्थल",
-  "count": 33,
-  "updatedAt": "2026-11-18T08:00:00Z",
+  "count": 35,
+  "updatedAt": "2026-12-04T13:20:00Z",
   "items": [
     {
       "id": "gokul-raman-reti",
@@ -531,6 +531,42 @@
         "मन्दाकिनी"
       ],
       "chunkFile": "place-kedarnath-jyotirlinga.json"
+    },
+    {
+      "id": "vanshivat-bhandirvan",
+      "slug": "vanshivat-bhandirvan",
+      "name": "Shri Vanshivat & Bhandirvan (Radha Krishna Vivah Sthali)",
+      "nameDevanagari": "श्री भाण्डीरवन एवं वंशीवट (राधा-कृष्ण विवाह स्थली)",
+      "dhamRegion": "braj",
+      "regionNameHindi": "भाण्डीरवन, मांट क्षेत्र, मथुरा, उत्तर प्रदेश",
+      "briefSignificance": "ब्रज द्वादश वनों में प्रमुख श्री भाण्डीरवन व वंशीवट, जहाँ गर्ग संहिता व ब्रह्मवैवर्त पुराण के अनुसार ब्रह्मा जी ने पुरोहित बनकर श्री राधा-कृष्ण का दिव्य गान्धर्व विवाह सम्पन्न कराया तथा श्रीकृष्ण ने वंशीवट पर वेणुनाद से गोपियों को आमंत्रित किया।",
+      "deity": "श्री राधा भाण्डीर बिहारी एवं वंशीवट बिहारी जी",
+      "tags": [
+        "भाण्डीरवन",
+        "वंशीवट",
+        "राधा-कृष्ण विवाह स्थली",
+        "गर्ग संहिता",
+        "ब्रज चौरासी कोस"
+      ],
+      "chunkFile": "place-vanshivat-bhandirvan.json"
+    },
+    {
+      "id": "sudama-kuti-vrindavan",
+      "slug": "sudama-kuti-vrindavan",
+      "name": "Shri Sudama Kuti Ashram Vrindavan",
+      "nameDevanagari": "श्री सुदामा कुटी आश्रम (वृन्दावन)",
+      "dhamRegion": "vrindavan",
+      "regionNameHindi": "वंशीवट व गोपेश्वर महादेव मार्ग, पुराना वृन्दावन, मथुरा, उत्तर प्रदेश",
+      "briefSignificance": "सन् १९२६ ई. में पूज्य श्री सुदामादास जी महाराज (सुदामा बाबा) द्वारा वंशीवट के समीप स्थापित विश्वप्रसिद्ध संत-सेवा, माधुकरी एवं अखंड हरिनामामृत आश्रम।",
+      "deity": "श्री राम दरबार, ठाकुर श्री राधा-कृष्ण एवं संत श्री सुदामादास जी महाराज",
+      "tags": [
+        "सुदामा कुटी",
+        "सुदामा बाबा",
+        "संत सेवा",
+        "माधुकरी",
+        "वृन्दावन आश्रम"
+      ],
+      "chunkFile": "place-sudama-kuti-vrindavan.json"
     }
   ]
 }

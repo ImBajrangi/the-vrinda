@@ -19,7 +19,7 @@ const projectRoot = path.resolve(__dirname, '..');
 
 const HUB_URL = 'https://pubsubhubbub.appspot.com/';
 const BHAV_FEED_URL = 'https://bhav.vrindopnishad.in/feed.xml';
-const PATH_FEED_URL = 'https://path.vrindopnishad.in/feed.xml';
+const PATH_FEED_URL = 'https://path.vrindopnishad.in/feed-path.xml';
 
 /**
  * 1. Ping Google's PubSubHubbub / WebSub Live Hub for both domains
@@ -179,13 +179,16 @@ async function main() {
     const targetSet = new Set([
       'https://bhav.vrindopnishad.in/',
       'https://bhav.vrindopnishad.in/padavali',
+      'https://bhav.vrindopnishad.in/pad/shri-radha-kripa-kataksha-stotram',
+      'https://bhav.vrindopnishad.in/ritual/shri-radha-kripa-kataksha-stotram',
+      'https://bhav.vrindopnishad.in/place/vanshivat-bhandirvan',
+      'https://bhav.vrindopnishad.in/place/sudama-kuti-vrindavan',
+      'https://bhav.vrindopnishad.in/place/bansi-vat-vrindavan',
       'https://bhav.vrindopnishad.in/rasik-saints-of-vrindavan',
       'https://bhav.vrindopnishad.in/vrindavan-ashtayama-seva-darshan-timings',
       'https://bhav.vrindopnishad.in/rasik-vani-granthas-list',
       'https://path.vrindopnishad.in/',
-      'https://path.vrindopnishad.in/padavali',
       'https://path.vrindopnishad.in/granthas',
-      'https://path.vrindopnishad.in/rasik-saints-of-vrindavan',
       'https://path.vrindopnishad.in/grantha/bhagavad-gita',
       'https://path.vrindopnishad.in/grantha/ramcharitmanas',
       'https://path.vrindopnishad.in/grantha/valmiki-ramayana',

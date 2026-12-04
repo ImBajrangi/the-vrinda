@@ -49,43 +49,44 @@ export const SACRED_PADS: SacredPad[] = [
     ]
   },
   {
-    id: 'radha-kripa-kataksha',
+    id: 'shri-radha-kripa-kataksha-stotram',
     slug: 'shri-radha-kripa-kataksha-stotram',
     collectionId: 'stotras',
     index: 2,
-    titleDevanagari: 'श्री राधा कृपा कटाक्ष स्तोत्र',
-    titleEnglish: 'Shri Radha Kripa Kataksha Stotra',
-    author: 'उर्ध्वाम्नाय तंत्र (महादेव प्रोक्त)',
-    rag: 'स्तोत्र पाठ',
+    titleDevanagari: 'श्री राधा कृपा कटाक्ष स्तोत्रम् (संपूर्ण १९ श्लोक एवं अर्थ सहित)',
+    titleEnglish: 'Shri Radha Kripa Kataksha Stotram (Complete 19 Verses with Meaning)',
+    author: 'भगवान श्री शिव (श्रीमदूर्ध्वाम्नाय तंत्र)',
+    rag: 'ऊर्ध्वाम्नाय स्तवराज',
+    isStub: true,
     verses: [
       {
         stanzaNumber: 1,
         linesDevanagari: [
-          'मुनीन्द्र-वृन्द-वन्दिते त्रिलोक-शोक-हारिणी,',
-          'प्रसन्न-वक्त्र-पङ्कजे निकुञ्ज-भू-विलासिनि।',
-          'व्रजेन्द्र-भानु-नन्दिनि प्रफुल्ल-घोर-तापिनि,',
-          'कदा करिष्यसीह मां कृपा-कटाक्ष-भाजनम्॥'
+          'मुनीन्द्रवृन्दवन्दिते त्रिलोकशोकहारिणि',
+          'प्रसन्नवक्त्रपङ्कजे निकुञ्जभूविलासिनि ।',
+          'व्रजेन्द्रभानुनन्दिनि व्रजेन्द्रसूनुसङ्गते',
+          'कदा करिष्यसीह मां कृपाकटाक्षभाजनम् ॥१॥'
         ],
         linesTransliteration: [
-          'Munīndra-vṛnda-vanditē trilōka-śōka-hāriṇī,',
-          'Prasanna-vaktra-paṅkajē nikuñja-bhū-vilāsini.',
-          'Vrajēndra-bhānu-nandini praphulla-ghōra-tāpini,',
-          'Kadā kariṣyasīha māṁ kṛpā-kaṭākṣa-bhājanam.'
+          'Munīndra-vṛnda-vandite triloka-śoka-hāriṇi',
+          'Prasanna-vaktra-paṅkaje nikuñja-bhū-vilāsini |',
+          'Vrajendra-bhānu-nandini vrajendra-sūnu-saṅgate',
+          'Kadā kariṣyasīha māṁ kṛpā-kaṭākṣa-bhājanam ||1||'
         ]
       },
       {
         stanzaNumber: 2,
         linesDevanagari: [
-          'अशोक-वृक्ष-वल्लरी-वितान-मण्डप-स्थिते,',
-          'प्रवाल-हेम-मालिनी-सुवर्ण-रत्न-भासुरे।',
-          'सदा कनीनिका-विहङ्ग-हारि-लोचनाञ्चले,',
-          'कदा करिष्यसीह मां कृपा-कटाक्ष-भाजनम्॥'
+          'अशोकवृक्षवल्लरीवितानमण्डपस्थिते',
+          'प्रवालबालपल्लवप्रभारुणाङ्घ्रिकोमले ।',
+          'वराभयस्फुरत्करे प्रभूतसम्पदालये',
+          'कदा करिष्यसीह मां कृपाकटाक्षभाजनम् ॥२॥'
         ],
         linesTransliteration: [
-          'Aśōka-vṛkṣa-vallarī-vitāna-maṇḍapa-sthitē,',
-          'Pravāla-hēma-mālinī-suvarṇa-ratna-bhāsurē.',
-          'Sadā kanīnikā-vihaṅga-hāri-lōcanāñcalē,',
-          'Kadā kariṣyasīha māṁ kṛpā-kaṭākṣa-bhājanam.'
+          'Aśoka-vṛkṣa-vallarī-vitāna-maṇḍapa-sthite',
+          'Pravāla-bāla-pallava-prabhāruṇāṅghri-komale |',
+          'Varābhaya-sphurat-kare prabhūta-sampad-ālaye',
+          'Kadā kariṣyasīha māṁ kṛpā-kaṭākṣa-bhājanam ||2||'
         ]
       }
     ]

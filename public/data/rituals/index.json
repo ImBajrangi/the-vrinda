@@ -2,7 +2,7 @@
   "category": "rituals",
   "categoryHindi": "नित्य उपासना, आरती एवं चालीसा",
   "count": 31,
-  "updatedAt": "2026-11-18T08:00:00Z",
+  "updatedAt": "2026-12-04T13:20:00Z",
   "items": [
     {
       "id": "aarti-kunj-bihari-ki",
@@ -486,18 +486,19 @@
     {
       "id": "shri-radha-kripa-kataksha-stotram",
       "slug": "shri-radha-kripa-kataksha-stotram",
-      "title": "Shri Radha Kripa Kataksha Stotram",
-      "titleDevanagari": "श्री राधा कृपा कटाक्ष स्तोत्रम्: मुनीन्द्रवृन्दवन्दिते",
+      "title": "Shri Radha Kripa Kataksha Stotram (Complete 19 Verses)",
+      "titleDevanagari": "श्री राधा कृपा कटाक्ष स्तोत्रम् (संपूर्ण १९ श्लोक एवं अर्थ सहित)",
       "category": "stotra",
       "categoryHindi": "स्तोत्र व अष्टक संग्रह",
       "deity": "Shri Radha Rani",
       "deityDevanagari": "श्री राधिका रानी",
-      "totalVerses": 12,
-      "durationMinutes": 8,
+      "totalVerses": 19,
+      "durationMinutes": 9,
       "tags": [
         "राधा कृपा कटाक्ष",
+        "ऊर्ध्वाम्नाय तंत्र",
+        "श्री राधारानी",
         "बरसाना",
-        "स्तोत्र",
         "नित्य पाठ"
       ],
       "chunkFile": "ritual-shri-radha-kripa-kataksha-stotram.json"
