@@ -124,7 +124,7 @@ export const AshtayamaTimelineDeck: React.FC<AshtayamaTimelineDeckProps> = ({ on
               onClick={() => setSelectedPeriod(period)}
               className={`relative z-10 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors duration-200 flex items-center gap-1.5 shrink-0 cursor-pointer select-none ${
                 isSelected
-                  ? 'text-[#18181B] font-bold'
+                  ? 'text-[#18181B] font-bold vrind-on-gold'
                   : 'text-[#71717A] hover:text-[#18181B]'
               }`}
             >

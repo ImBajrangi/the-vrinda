@@ -48,6 +48,7 @@ export const MobileReaderHeader: React.FC<MobileReaderHeaderProps> = ({
 
   return (
     <div
+      data-nosnippet="true"
       style={
         sticky
           ? {

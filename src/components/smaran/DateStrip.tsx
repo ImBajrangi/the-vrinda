@@ -214,8 +214,8 @@ export const DateStrip: React.FC<DateStripProps> = ({
                   isSelected
                     ? 'text-[#FDE047]'
                     : item.isToday
-                      ? 'text-[#B45309] font-bold'
-                      : 'text-[#78685A]'
+                      ? 'text-[#92400E] font-bold'
+                      : 'text-[#4A3C2E]'
                 }`}
               >
                 {item.dayName}
@@ -236,8 +236,8 @@ export const DateStrip: React.FC<DateStripProps> = ({
                   isSelected
                     ? 'text-[#F5EFE6]/90 font-medium'
                     : hasFestival
-                      ? 'text-[#92400E] font-bold'
-                      : 'text-[#8B7B6B]'
+                      ? 'text-[#78350F] font-bold'
+                      : 'text-[#5C4B3B]'
                 }`}
               >
                 {compactTithi}

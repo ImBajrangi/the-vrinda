@@ -189,7 +189,7 @@ export const BotFleetSection: React.FC = () => {
               onClick={() => setActiveCategory(cat.id)}
               className={`relative z-10 px-3.5 py-1.5 rounded-full text-[11.5px] font-semibold whitespace-nowrap transition-colors duration-200 active:scale-95 cursor-pointer shrink-0 ${
                 isCurrent
-                  ? 'text-[#FFFDF9]'
+                  ? 'text-[#FFFDF9] vrind-on-obsidian'
                   : 'text-[#5C4B3B] hover:text-[#1C140D]'
               }`}
             >

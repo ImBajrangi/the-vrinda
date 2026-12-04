@@ -16,6 +16,8 @@ export interface SacredPad {
     linesTransliteration?: string[];
     linesEnglish?: string[];
   }>;
+  purport?: string;
+  hindiMeaning?: string;
   audioUrl?: string;
   isStub?: boolean;
 }

@@ -270,7 +270,7 @@ export const DevotionalVersePresenter: React.FC<DevotionalVersePresenterProps> =
                 type="button"
                 onClick={() => setAlignment('center')}
                 className={`relative z-10 h-6 px-2.5 rounded-full text-[10px] font-semibold flex items-center gap-1 transition-colors duration-150 cursor-pointer select-none ${alignment === 'center'
-                    ? 'text-[#18181B] font-bold'
+                    ? 'text-[#18181B] font-bold vrind-on-gold'
                     : 'text-neutral-500 hover:text-neutral-900'
                   }`}
                 title="संकीर्तन / मध्यस्थ लय (Centered)"
@@ -285,7 +285,7 @@ export const DevotionalVersePresenter: React.FC<DevotionalVersePresenterProps> =
                 type="button"
                 onClick={() => setAlignment('left')}
                 className={`relative z-10 h-6 px-2.5 rounded-full text-[10px] font-semibold flex items-center gap-1 transition-colors duration-150 cursor-pointer select-none ${alignment === 'left'
-                    ? 'text-[#18181B] font-bold'
+                    ? 'text-[#18181B] font-bold vrind-on-gold'
                     : 'text-neutral-500 hover:text-neutral-900'
                   }`}
                 title="शास्त्रीय / वामस्थ पाठ (Left-aligned)"
@@ -338,7 +338,7 @@ export const DevotionalVersePresenter: React.FC<DevotionalVersePresenterProps> =
           if (unit.type === 'meter_badge') {
             return (
               <div key={idx} className="flex items-center justify-center pt-2 pb-1 select-none">
-                <span className="px-3.5 py-0.5 rounded-full text-xs font-serif font-bold bg-[#FEF08A] text-[#78350F] shadow-2xs border border-amber-300/60">
+                <span className="px-3.5 py-0.5 rounded-full text-xs font-serif font-bold bg-[#FEF08A] text-[#78350F] vrind-on-gold shadow-2xs border border-amber-300/60">
                   ॥ {unit.name} ॥
                 </span>
               </div>
@@ -380,9 +380,9 @@ export const DevotionalVersePresenter: React.FC<DevotionalVersePresenterProps> =
               <div
                 key={idx}
                 onClick={() => setFocusedStanzaIndex(isFocused ? null : idx)}
-                className={`group/stanza relative py-3 px-3.5 sm:px-4 rounded-xl transition-colors duration-200 cursor-pointer ${isFocused
-                    ? 'bg-amber-50/70 shadow-2xs'
-                    : 'hover:bg-amber-50/30'
+                className={`group/stanza relative py-2.5 px-2.5 sm:px-3.5 rounded-xl transition-colors duration-200 cursor-pointer ${isFocused
+                    ? 'bg-amber-50/70'
+                    : ''
                   }`}
                 title="टैप करके इस चरण पर एकाग्रता पाठ करें"
               >
@@ -390,7 +390,7 @@ export const DevotionalVersePresenter: React.FC<DevotionalVersePresenterProps> =
                 {unit.stanzaNumber && !hideToolbar && (parsed.units.filter((u) => u.type === 'stanza').length > 1 || !hideToolbar) && (
                   <span
                     className={`inline-block mb-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold transition-colors select-none ${isFocused
-                        ? 'bg-[#FEF08A] text-[#78350F]'
+                        ? 'bg-[#FEF08A] text-[#78350F] vrind-on-gold'
                         : 'bg-amber-100/70 text-amber-800 border border-amber-900/10'
                       }`}
                   >
@@ -432,7 +432,7 @@ export const DevotionalVersePresenter: React.FC<DevotionalVersePresenterProps> =
 
                 {/* Inherent Line-by-Line Meaning / Commentary (अन्वय / भावार्थ) */}
                 {unit.meaning && showMeanings && (
-                  <div className="flex items-start gap-2.5 pl-3.5 pr-3 py-2 rounded-xl bg-amber-50/75 border-l-2 border-amber-400 text-neutral-800 transition-colors text-left">
+                  <div className="flex items-start gap-2.5 px-3.5 py-2.5 rounded-xl bg-amber-50/80 dark:bg-amber-950/25 ring-1 ring-amber-400/25 dark:ring-amber-400/20 text-neutral-800 dark:text-amber-100/90 transition-colors text-left">
                     <span className="text-[10px] font-mono font-bold text-amber-900 bg-amber-200/80 px-1.5 py-0.5 rounded shrink-0 mt-0.5 select-none uppercase tracking-wider">
                       भावार्थ
                     </span>

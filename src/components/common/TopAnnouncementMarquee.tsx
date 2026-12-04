@@ -110,6 +110,7 @@ export const TopAnnouncementMarquee: React.FC<TopAnnouncementMarqueeProps> = ({
   return (
     <aside
       aria-label="Vrindavan Live Announcements Ticker"
+      data-nosnippet="true"
       className={`relative z-40 w-full h-7 sm:h-8 bg-[#F6EFE2] text-stone-800 select-none overflow-hidden pointer-events-none cursor-default ${
         isVisibleOnMobile ? 'block' : 'hidden md:block'
       }`}

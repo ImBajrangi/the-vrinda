@@ -27,6 +27,8 @@ interface SadhanaRingProgressProps {
   onOpenGuide: () => void;
   onOpenFocus: () => void;
   currentStreakDays?: number;
+  lastReadPad?: { slug: string; title: string } | null;
+  onResumeLastPad?: () => void;
 }
 
 export const SadhanaRingProgress: React.FC<SadhanaRingProgressProps> = ({
@@ -48,6 +50,8 @@ export const SadhanaRingProgress: React.FC<SadhanaRingProgressProps> = ({
   onOpenGuide: _onOpenGuide,
   onOpenFocus,
   currentStreakDays: _currentStreakDays = 1,
+  lastReadPad,
+  onResumeLastPad,
 }) => {
   const [plateIndex, setPlateIndex] = useState(0);
   const [isOpeningReader, setIsOpeningReader] = useState(false);
@@ -137,6 +141,17 @@ export const SadhanaRingProgress: React.FC<SadhanaRingProgressProps> = ({
                 </div>
 
                 <div className="flex items-center gap-2">
+                  {lastReadPad && onResumeLastPad && (
+                    <button
+                      type="button"
+                      onClick={onResumeLastPad}
+                      className="h-8 inline-flex items-center gap-1.5 px-3 rounded-full bg-amber-50 hover:bg-[#FEF08A] border border-amber-200/80 text-[#78350F] text-[11.5px] font-laila font-bold transition-colors cursor-pointer max-w-[190px]"
+                      title={`जहाँ छोड़ा था वहीं से पढ़ें: ${lastReadPad.title}`}
+                    >
+                      <BookOpen className="w-3.5 h-3.5 shrink-0" />
+                      <span className="truncate">जारी रखें: {lastReadPad.title}</span>
+                    </button>
+                  )}
                   <button
                     type="button"
                     onClick={onOpenFocus}
@@ -227,7 +242,7 @@ export const SadhanaRingProgress: React.FC<SadhanaRingProgressProps> = ({
                   type="button"
                   onClick={handleTapBead}
                   aria-label="Count 1 bead on Tulsi Mala"
-                  className="relative w-[72px] h-[72px] sm:w-[104px] sm:h-[104px] rounded-full bg-gradient-to-b from-white via-[#FCFAF5] to-[#F5EEDB] border border-amber-300/90 shadow-[0_8px_20px_rgba(217,119,6,0.12),inset_0_1px_3px_rgba(255,255,255,1)] flex flex-col items-center justify-center cursor-pointer active:scale-95 transition-transform z-20"
+                  className="vrind-tulsi-medallion relative w-[72px] h-[72px] sm:w-[104px] sm:h-[104px] rounded-full bg-gradient-to-b from-white via-[#FCFAF5] to-[#F5EEDB] border border-amber-300/90 shadow-[0_8px_20px_rgba(217,119,6,0.12),inset_0_1px_3px_rgba(255,255,255,1)] flex flex-col items-center justify-center cursor-pointer active:scale-95 transition-transform z-20"
                 >
                   <div className="hidden sm:block absolute inset-1.5 rounded-full border border-amber-200/60 pointer-events-none" />
                   <span className="text-[8px] sm:text-[9px] font-laila font-semibold text-amber-800/80 leading-none mb-0.5">

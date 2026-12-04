@@ -343,10 +343,7 @@ export const FeedCard: React.FC<FeedCardProps> = ({ post, onExpandImage }) => {
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               aria-label="More options"
               aria-expanded={isMenuOpen}
-              className="w-[34px] h-[34px] rounded-full flex items-center justify-center text-[#111111] pressable shrink-0 hover:bg-[#FAF6EE] transition-colors"
-              style={{
-                background: 'rgba(255, 255, 255, 0.92)',
-              }}
+              className="w-[34px] h-[34px] rounded-full flex items-center justify-center text-[#111111] bg-white/95 pressable shrink-0 hover:bg-[#FAF6EE] transition-colors"
             >
               <MoreVertical className="w-3.5 h-3.5" />
             </button>

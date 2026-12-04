@@ -38,7 +38,16 @@ export const SacredShareStudioModal: React.FC<SacredShareStudioModalProps> = ({
   payload,
 }) => {
   const [mode, setMode] = useState<ShareFormatMode>('jpg');
-  const [theme, setTheme] = useState<ShareCardThemeId>('porcelain');
+  const [theme, setTheme] = useState<ShareCardThemeId>(() => {
+    if (
+      typeof document !== 'undefined' &&
+      (document.documentElement.classList.contains('dark') ||
+        window.matchMedia?.('(prefers-color-scheme: dark)').matches)
+    ) {
+      return 'sandhya';
+    }
+    return 'porcelain';
+  });
   const [includeMeaning, setIncludeMeaning] = useState<boolean>(true);
   const [includeRoman, setIncludeRoman] = useState<boolean>(true);
   const [selectedDarshanUrl, setSelectedDarshanUrl] = useState<string | null>(null);
@@ -85,10 +94,6 @@ export const SacredShareStudioModal: React.FC<SacredShareStudioModalProps> = ({
     return matched?.focusY ?? 0.35;
   }, [selectedDarshanUrl, darshanResolution.choices]);
 
-  const hasFullPdfContent = Boolean(
-    payload?.fullDocumentVerses && payload.fullDocumentVerses.length > 0
-  );
-
   // Clean up local object URLs on unmount/swap
   useEffect(() => {
     return () => {
@@ -106,6 +111,16 @@ export const SacredShareStudioModal: React.FC<SacredShareStudioModalProps> = ({
     setCoverFocusMode('auto');
     setSelectedDarshanUrl(darshanResolution.recommended?.src || null);
   }, [isOpen, payload?.title, darshanResolution.recommended?.src]);
+
+  // Lock body scrolling cleanly when modal overlay is active
+  useEffect(() => {
+    if (!isOpen || typeof document === 'undefined') return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [isOpen]);
 
   // Escape closes cleanly
   useEffect(() => {
@@ -125,7 +140,7 @@ export const SacredShareStudioModal: React.FC<SacredShareStudioModalProps> = ({
 
     renderSingleShareCardJpegBlob(payload, {
       theme,
-      includeMeaning: includeMeaning && Boolean(payload.meaning?.trim()),
+      includeMeaning,
       includeRoman,
       backgroundImageUrl: selectedDarshanUrl,
       coverFocusY: selectedPlateFocusY,
@@ -200,7 +215,7 @@ export const SacredShareStudioModal: React.FC<SacredShareStudioModalProps> = ({
         (
           await renderSingleShareCardJpegBlob(payload, {
             theme,
-            includeMeaning: includeMeaning && Boolean(payload.meaning?.trim()),
+            includeMeaning,
             includeRoman,
             backgroundImageUrl: selectedDarshanUrl,
             coverFocusY: selectedPlateFocusY,
@@ -245,9 +260,11 @@ export const SacredShareStudioModal: React.FC<SacredShareStudioModalProps> = ({
           (
             await renderSingleShareCardJpegBlob(payload, {
               theme,
-              includeMeaning: includeMeaning && Boolean(payload.meaning?.trim()),
+              includeMeaning,
               includeRoman,
               backgroundImageUrl: selectedDarshanUrl,
+              coverFocusY: selectedPlateFocusY,
+              coverFocusMode,
             })
           ).blob;
         const fileName = `${sanitizeFilename(payload.title)}.jpg`;
@@ -385,7 +402,7 @@ export const SacredShareStudioModal: React.FC<SacredShareStudioModalProps> = ({
               aria-selected={mode === 'jpg'}
               onClick={() => setMode('jpg')}
               className={`relative z-10 flex-1 h-9 rounded-full font-laila text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
-                mode === 'jpg' ? 'text-[#78350F] font-bold' : 'text-stone-600 font-medium'
+                mode === 'jpg' ? 'text-[#78350F] font-bold vrind-on-gold' : 'text-stone-600 font-medium'
               }`}
             >
               <ImageIcon className="w-3.5 h-3.5 shrink-0" />
@@ -398,7 +415,7 @@ export const SacredShareStudioModal: React.FC<SacredShareStudioModalProps> = ({
               aria-selected={mode === 'pdf'}
               onClick={() => setMode('pdf')}
               className={`relative z-10 flex-1 h-9 rounded-full font-laila text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
-                mode === 'pdf' ? 'text-[#78350F] font-bold' : 'text-stone-600 font-medium'
+                mode === 'pdf' ? 'text-[#78350F] font-bold vrind-on-gold' : 'text-stone-600 font-medium'
               }`}
             >
               <FileText className="w-3.5 h-3.5 shrink-0" />
@@ -433,7 +450,7 @@ export const SacredShareStudioModal: React.FC<SacredShareStudioModalProps> = ({
                   aria-selected={theme === tid}
                   onClick={() => setTheme(tid)}
                   className={`relative z-10 flex-1 h-8 px-2 rounded-full font-laila text-[11px] truncate cursor-pointer transition-colors ${
-                    theme === tid ? 'text-[#78350F] font-bold' : 'text-stone-600 font-medium'
+                    theme === tid ? 'text-[#78350F] font-bold vrind-on-gold' : 'text-stone-600 font-medium'
                   }`}
                 >
                   {SHARE_THEMES[tid].label}
@@ -455,21 +472,18 @@ export const SacredShareStudioModal: React.FC<SacredShareStudioModalProps> = ({
                 <span>{includeRoman ? 'रोमन लिपि चालू' : 'रोमन लिपि जोड़ें'}</span>
               </button>
 
-              {((mode === 'jpg' && Boolean(payload.meaning?.trim())) ||
-                (mode === 'pdf' && hasFullPdfContent)) && (
-                <button
-                  type="button"
-                  onClick={() => setIncludeMeaning((v) => !v)}
-                  className={`h-8 px-3 rounded-full text-[11px] font-laila font-semibold border flex items-center gap-1.5 cursor-pointer transition-colors shrink-0 ${
-                    includeMeaning
-                      ? 'bg-[#1C140D] text-[#FEF08A] border-[#1C140D]'
-                      : 'bg-[#FAF6EE] text-stone-700 border-amber-900/[0.08]'
-                  }`}
-                >
-                  <Sparkles className="w-3.5 h-3.5 shrink-0" />
-                  <span>भावार्थ सहित</span>
-                </button>
-              )}
+              <button
+                type="button"
+                onClick={() => setIncludeMeaning((v) => !v)}
+                className={`h-8 px-3 rounded-full text-[11px] font-laila font-semibold border flex items-center gap-1.5 cursor-pointer transition-colors shrink-0 ${
+                  includeMeaning
+                    ? 'bg-[#1C140D] text-[#FEF08A] border-[#1C140D]'
+                    : 'bg-[#FAF6EE] text-stone-700 border-amber-900/[0.08]'
+                }`}
+              >
+                <Sparkles className="w-3.5 h-3.5 shrink-0" />
+                <span>भावार्थ व शब्दार्थ</span>
+              </button>
             </div>
           </div>
 
@@ -591,7 +605,7 @@ export const SacredShareStudioModal: React.FC<SacredShareStudioModalProps> = ({
                       aria-selected={coverFocusMode === fId}
                       onClick={() => setCoverFocusMode(fId)}
                       className={`relative z-10 flex-1 h-7 px-1.5 rounded-full font-laila text-[10.5px] truncate cursor-pointer transition-colors ${
-                        coverFocusMode === fId ? 'text-[#78350F] font-bold' : 'text-stone-600 font-medium'
+                        coverFocusMode === fId ? 'text-[#78350F] font-bold vrind-on-gold' : 'text-stone-600 font-medium'
                       }`}
                     >
                       {fLabel}
@@ -635,7 +649,7 @@ export const SacredShareStudioModal: React.FC<SacredShareStudioModalProps> = ({
                     {payload.fullDocumentTitle || payload.scriptureName}
                   </h4>
                   <p className="font-laila text-xs text-stone-600 leading-relaxed">
-                    कुल संकलित {Math.min(totalPdfVerses, 120)} श्लोक/पद A4 आकार में • Laila हिंदी {includeRoman ? '+ रोमन लिपि' : ''}, आधिकारिक लोगो एवं पावन जलचिह्न सहित।
+                    कुल संकलित {Math.min(totalPdfVerses, 120)} श्लोक/पद A4 पोथी आकार में • Laila हिंदी {includeRoman ? '+ रोमन उच्चारण' : ''}, {includeMeaning ? 'सरल भावार्थ व शब्दार्थ' : 'मूल पाठ'}, पृष्ठ क्रम एवं पावन जलचिह्न सहित।
                   </p>
                 </div>
               </div>

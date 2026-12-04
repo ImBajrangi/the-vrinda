@@ -7,6 +7,11 @@
 
 import { SacredPad } from '../types/devotional';
 import { NavTab } from '../components/common/FloatingNavbar';
+import {
+  formatPadSeoTitle,
+  formatPadSeoDescription,
+  buildPadSeoKeywords,
+} from '../utils/seoTitleFormatter';
 
 export interface SEOConfig {
   title?: string;
@@ -111,21 +116,24 @@ export interface SEOMetadataResult {
   htmlHead: string;
 }
 
-export function getCanonicalOrigin(): string {
+export function getCanonicalOrigin(tabOrEpic?: NavTab | string): string {
+  if (tabOrEpic === 'granthas') {
+    return 'https://path.vrindopnishad.in';
+  }
   if (typeof window !== 'undefined') {
     const h = window.location.hostname;
-    if (h === 'bhav.vrindopnishad.in' || h.startsWith('bhav.')) {
-      return 'https://bhav.vrindopnishad.in';
+    if (h === 'path.vrindopnishad.in' || h.startsWith('path.')) {
+      return 'https://path.vrindopnishad.in';
     }
   }
-  return 'https://path.vrindopnishad.in';
+  return 'https://bhav.vrindopnishad.in';
 }
 
 export const DEFAULT_SEO = {
   siteName: 'वृन्दोपनिषद् 2.0 (Vrindopnishad)',
-  title: 'वृन्दोपनिषद् 2.0 • Sacred Vrindavan Braj Ras Sanctuary & Sant Padavali',
+  title: 'वृन्दोपनिषद् 2.0 • Home Sanctuary, ब्रज रस पदावली व नित्य सेवा',
   description:
-    'Digital sanctuary for Vrindavan Braj Rasik Vani & Sant Literature. Explore 11,959 authentic padas across 24 Ras collections, 131 Saints, Sanskrit stotras, Ashtayama daily seva, and Vrindavan Panchang.',
+    'श्री धाम वृन्दावन रसिक वाणी (हित चौरासी, केलिमाल, राधा सुधा निधि), ११,९५९ ब्रज रस पद, २४ ग्रंथ, १३१ संत व नित्य अष्टयाम सेवा का प्रामाणिक डिजिटल आश्रम।',
   keywords: [
     'Vrindavan',
     'Vrindopnishad',
@@ -138,10 +146,10 @@ export const DEFAULT_SEO = {
     'Hit Harivansh',
     'Ashtayama',
     'Vrindavan Panchang',
-    'Braj Bhasha',
+    'Braj Bhasha Lyrics Meaning',
   ],
-  baseUrl: 'https://path.vrindopnishad.in',
-  defaultImage: 'https://path.vrindopnishad.in/assets/temples/banke-bihari-v2.webp',
+  baseUrl: 'https://bhav.vrindopnishad.in',
+  defaultImage: 'https://bhav.vrindopnishad.in/assets/temples/banke-bihari-v2.webp',
 };
 
 function escapeHtml(str: string): string {
@@ -164,11 +172,15 @@ export function generateSEOMetadata(config: SEOConfig = {}): SEOMetadataResult {
 
   if (config.pad && !title) {
     const pad = config.pad;
-    const titleClean = pad.titleDevanagari.split(' - ')[0].trim();
-    const granthaLabel = (config.grantha?.name) || pad.collectionId || 'रसिक वाणी संग्रह';
-    title = `${titleClean} — ${pad.author || 'रसिक संत'} | मूल पाठ व भावार्थ (${granthaLabel}) • वृन्दोपनिषद्`;
+    const granthaLabel = (config.grantha?.name) || pad.collectionId || 'रसिक वाणी';
+    title = formatPadSeoTitle(pad.titleDevanagari, pad.author || 'रसिक संत', granthaLabel);
   } else if (title) {
-    title = /वृन्दोपनिषद्|vrindopnishad/i.test(title) ? title : `${title} | ${DEFAULT_SEO.siteName}`;
+    title =
+      config.pad || /वृन्दोपनिषद्|vrindopnishad/i.test(title)
+        ? title
+        : title.length <= 48
+        ? `${title} | वृन्दोपनिषद् 2.0`
+        : `${title} • वृन्दोपनिषद्`;
   } else {
     title = DEFAULT_SEO.title;
   }
@@ -177,13 +189,25 @@ export function generateSEOMetadata(config: SEOConfig = {}): SEOMetadataResult {
     const pad = config.pad;
     const titleClean = pad.titleDevanagari.split(' - ')[0].trim();
     const firstLine = pad.verses?.[0]?.linesDevanagari?.[0] || titleClean;
+    const romanHook =
+      pad.verses?.[0]?.linesTransliteration?.[0] ||
+      (pad.slug || pad.id || '').replace(/-/g, ' ');
     const granthaLabel = (config.grantha?.name) || pad.collectionId || 'रसिक वाणी संग्रह';
-    description = `«${firstLine.slice(0, 85)}» — पढ़िए ${titleClean} का प्रामाणिक मूल पाठ, शब्दार्थ व सरल भावार्थ। रचयिता: ${pad.author || 'रसिक संत'} (${granthaLabel}${pad.rag ? `, राग ${pad.rag}` : ''})।`;
+    description = formatPadSeoDescription({
+      firstLine,
+      titleClean,
+      romanTitle: romanHook,
+      author: pad.author || 'रसिक संत',
+      granthaLabel,
+      ragaName: pad.rag,
+    });
   } else if (!description) {
     description = DEFAULT_SEO.description;
   }
 
-  const runtimeBaseUrl = getCanonicalOrigin();
+  const runtimeBaseUrl = config.pad
+    ? 'https://bhav.vrindopnishad.in'
+    : getCanonicalOrigin(config.tab);
   const canonicalUrl =
     config.canonicalUrl ||
     (padSlug
@@ -210,7 +234,17 @@ export function generateSEOMetadata(config: SEOConfig = {}): SEOMetadataResult {
       ? `${config.festival.name} — ब्रज महोत्सव दिव्य दर्शन`
       : 'श्री बांके बिहारी जी एवं वृन्दावन धाम दिव्य दर्शन — वृन्दोपनिषद् 2.0');
   const ogType = config.ogType || (config.pad ? 'article' : 'website');
-  const keywords = config.keywords || DEFAULT_SEO.keywords;
+  const keywords =
+    config.keywords ||
+    (config.pad
+      ? buildPadSeoKeywords({
+          padTitle: config.pad.titleDevanagari.split(' - ')[0].trim(),
+          romanTitle: (config.pad.slug || config.pad.id || '').replace(/-/g, ' '),
+          author: config.pad.author || 'रसिक संत',
+          granthaLabel: (config.grantha?.name) || config.pad.collectionId || 'रसिक वाणी',
+          ragaName: config.pad.rag,
+        })
+      : DEFAULT_SEO.keywords);
 
   const schemas: any[] = [
     // 1. Website Schema with Sitelinks Searchbox

@@ -34,11 +34,14 @@ export const InlinePurportCard: React.FC<InlinePurportCardProps> = ({
   const [loading, setLoading] = useState(false);
 
   const isEpic = EPIC_COLLECTION_IDS.has(pad.collectionId || '');
-  const embeddedTranslation = (pad.verses || [])
-    .flatMap((v) => v.linesEnglish || [])
-    .filter(Boolean)
-    .join(' ')
-    .trim();
+  const embeddedTranslation =
+    pad.purport?.trim() ||
+    pad.hindiMeaning?.trim() ||
+    (pad.verses || [])
+      .flatMap((v) => v.linesEnglish || [])
+      .filter(Boolean)
+      .join(' ')
+      .trim();
 
   useEffect(() => {
     if (isOpen) setHasOpenedOnce(true);

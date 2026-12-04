@@ -1,4 +1,5 @@
 import { transliterateDevanagari } from './transliterate';
+import { extractVerseDictionaryWords } from '../data/brajDictionary';
 
 export type ShareCardThemeId = 'porcelain' | 'swarna' | 'sandhya';
 
@@ -516,6 +517,201 @@ function getDomainDisplay(payload: SacredSharePayload): string {
   }
 }
 
+interface VerseStudyData {
+  meaningLines: string[];
+  glossaryLines: string[];
+}
+
+interface StudyBoxTones {
+  boxBg: string;
+  boxBorder: string;
+  barColor: string;
+  kickerColor: string;
+  versePanelBg: string;
+}
+
+function getStudyBoxTones(palette: CardPalette): StudyBoxTones {
+  if (palette.id === 'sandhya') {
+    return {
+      boxBg: 'rgba(254, 240, 138, 0.055)',
+      boxBorder: 'rgba(254, 240, 138, 0.18)',
+      barColor: '#FDE047',
+      kickerColor: '#FEF08A',
+      versePanelBg: 'rgba(255, 253, 249, 0.03)',
+    };
+  }
+  if (palette.id === 'swarna') {
+    return {
+      boxBg: 'rgba(146, 64, 14, 0.05)',
+      boxBorder: 'rgba(146, 64, 14, 0.16)',
+      barColor: '#B45309',
+      kickerColor: '#78350F',
+      versePanelBg: 'rgba(146, 64, 14, 0.03)',
+    };
+  }
+  return {
+    boxBg: 'rgba(250, 246, 238, 0.92)',
+    boxBorder: 'rgba(180, 83, 9, 0.14)',
+    barColor: '#D97706',
+    kickerColor: '#92400E',
+    versePanelBg: 'rgba(250, 246, 238, 0.65)',
+  };
+}
+
+/**
+ * Extracts wrapped Bhavarth (meaning) and Braj/Sanskrit Key Vocabulary (शब्दार्थ)
+ * so both Share JPG posters and A4 Study PDFs prioritize reading clarity & comprehension.
+ */
+function buildVerseStudyData(
+  ctx: CanvasRenderingContext2D,
+  lines: string[],
+  meaning: string | undefined,
+  maxTextWidth: number,
+  meaningFont: string,
+  glossaryFont: string,
+  enabled: boolean
+): VerseStudyData {
+  if (!enabled) return { meaningLines: [], glossaryLines: [] };
+
+  let meaningLines: string[] = [];
+  if (meaning && meaning.trim()) {
+    ctx.font = meaningFont;
+    meaningLines = wrapTextLines(ctx, [meaning.trim()], maxTextWidth);
+  }
+
+  let glossaryLines: string[] = [];
+  const terms = extractVerseDictionaryWords(lines.join(' ')).slice(0, 3);
+  if (terms.length > 0) {
+    ctx.font = glossaryFont;
+    const rawEntries = terms.map(
+      (t) => `• ${t.word} (${t.translit}): ${t.meaning}`
+    );
+    glossaryLines = wrapTextLines(ctx, rawEntries, maxTextWidth);
+  }
+
+  return { meaningLines, glossaryLines };
+}
+
+/**
+ * Measures height needed for a left-aligned study comprehension card (Bhavarth + Glossary).
+ */
+function measureStudyCardHeight(
+  data: VerseStudyData,
+  meaningLineH: number,
+  glossaryLineH: number
+): number {
+  if (data.meaningLines.length === 0 && data.glossaryLines.length === 0) return 0;
+  let h = 24; // top & bottom inner padding baseline
+  if (data.meaningLines.length > 0) {
+    h += 28 + data.meaningLines.length * meaningLineH;
+  }
+  if (data.glossaryLines.length > 0) {
+    if (data.meaningLines.length > 0) h += 18;
+    h += 26 + data.glossaryLines.length * glossaryLineH;
+  }
+  return h + 20;
+}
+
+/**
+ * Renders a left-aligned comprehension card (accent vertical stripe, clear kicker,
+ * readable prose Bhavarth, and key Braj/Sanskrit lexicon glossary).
+ */
+function drawStudyComprehensionCard(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  palette: CardPalette,
+  data: VerseStudyData,
+  options: {
+    meaningFont: string;
+    meaningLineH: number;
+    glossaryFont: string;
+    glossaryLineH: number;
+    kickerSize?: number;
+  }
+): void {
+  if (h <= 0) return;
+  const tones = getStudyBoxTones(palette);
+  const radius = 18;
+
+  ctx.save();
+  drawRoundedRect(ctx, x, y, w, h, radius);
+  ctx.fillStyle = tones.boxBg;
+  ctx.fill();
+  ctx.strokeStyle = tones.boxBorder;
+  ctx.lineWidth = 1.4;
+  ctx.stroke();
+
+  // Concentric-inset left editorial vertical gold/amber stripe
+  drawRoundedRect(ctx, x + 12, y + 14, 4.5, Math.max(20, h - 28), 3);
+  ctx.fillStyle = tones.barColor;
+  ctx.fill();
+
+  const textX = x + 30;
+  let curY = y + 24;
+  const kickerFontSize = options.kickerSize || 19;
+
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
+
+  if (data.meaningLines.length > 0) {
+    ctx.font = `700 ${kickerFontSize}px ${LAILA_FAMILY}`;
+    ctx.fillStyle = tones.kickerColor;
+    ctx.fillText('सरल भावार्थ एवं तात्पर्य', textX, curY);
+    curY += 28;
+
+    ctx.font = options.meaningFont;
+    ctx.fillStyle = palette.meaningColor;
+    for (const mLine of data.meaningLines) {
+      ctx.fillText(mLine, textX, curY);
+      curY += options.meaningLineH;
+    }
+  }
+
+  if (data.glossaryLines.length > 0) {
+    if (data.meaningLines.length > 0) {
+      curY += 6;
+      ctx.strokeStyle = palette.dividerColor;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(textX, curY);
+      ctx.lineTo(x + w - 24, curY);
+      ctx.stroke();
+      curY += 16;
+    }
+
+    ctx.font = `700 ${Math.max(16, kickerFontSize - 2)}px ${LAILA_FAMILY}`;
+    ctx.fillStyle = tones.kickerColor;
+    ctx.fillText('प्रमुख ब्रज-संस्कृत शब्दार्थ', textX, curY);
+    curY += 26;
+
+    ctx.font = options.glossaryFont;
+    ctx.fillStyle = palette.subtitleColor;
+    for (const gLine of data.glossaryLines) {
+      ctx.fillText(gLine, textX, curY);
+      curY += options.glossaryLineH;
+    }
+  }
+  ctx.restore();
+}
+
+/**
+ * Counts extra couplet breathing pixels so rhyming verses read with natural cadence.
+ */
+function measureCoupletVerseHeight(wrappedLines: string[], lineHeight: number): number {
+  if (wrappedLines.length === 0) return 0;
+  let total = 0;
+  for (let i = 0; i < wrappedLines.length; i++) {
+    total += lineHeight;
+    if (wrappedLines.length >= 4 && i % 2 === 1 && i < wrappedLines.length - 1) {
+      total += 10;
+    }
+  }
+  return total;
+}
+
 /**
  * Renders a single high-resolution branded JPEG card (`1080px` wide, auto-sized
  * height >= `1280px`) with zero cutoffs, exact concentric framing (`R_inner = R_outer - p`),
@@ -527,7 +723,7 @@ export async function renderSingleShareCardCanvas(
 ): Promise<HTMLCanvasElement> {
   await ensureLailaFontsLoaded();
   const palette = SHARE_THEMES[options.theme || 'porcelain'];
-  const includeMeaning = Boolean(options.includeMeaning && payload.meaning?.trim());
+  const includeInsights = options.includeMeaning !== false;
   const includeRoman = Boolean(options.includeRoman);
   const [logoImg, coverImg] = await Promise.all([
     loadOfficialLogo(palette.logoVariant),
@@ -542,10 +738,10 @@ export async function renderSingleShareCardCanvas(
   const cardRadius = 40;
   const innerInset = 18;
   const innerRadius = cardRadius - innerInset; // Concentric R_inner = R_outer - padding = 22
-  const contentPadX = 88;
-  const textMaxW = W - contentPadX * 2; // 904
+  const contentPadX = 84;
+  const textMaxW = W - contentPadX * 2; // 912
 
-  // Probe canvas for exact typographic line measurements before creating target height
+  // Probe canvas for exact typographic measurements before creating final bitmap
   const probeCanvas = document.createElement('canvas');
   probeCanvas.width = W;
   probeCanvas.height = 100;
@@ -553,30 +749,42 @@ export async function renderSingleShareCardCanvas(
 
   const lineCount = payload.lines.length;
   const verseFontSize = lineCount > 10 ? 34 : lineCount > 6 ? 38 : 42;
-  const verseLineHeight = Math.round(verseFontSize * 1.62);
+  const verseLineHeight = Math.round(verseFontSize * 1.66);
   pCtx.font = `600 ${verseFontSize}px ${LAILA_FAMILY}`;
-  const wrappedVerseLines = wrapTextLines(pCtx, payload.lines, textMaxW);
+  const wrappedVerseLines = wrapTextLines(pCtx, payload.lines, textMaxW - 28);
 
-  const romanFontSize = lineCount > 10 ? 22 : 24;
+  const romanFontSize = lineCount > 10 ? 21 : 23;
   const romanLineHeight = Math.round(romanFontSize * 1.5);
   pCtx.font = `italic 500 ${romanFontSize}px ${LAILA_FAMILY}`;
   const rawRomanLines = includeRoman
     ? payload.lines.map((l) => transliterateDevanagari(l)).filter(Boolean)
     : [];
-  const wrappedRomanLines = rawRomanLines.length > 0 ? wrapTextLines(pCtx, rawRomanLines, textMaxW - 24) : [];
+  const wrappedRomanLines = rawRomanLines.length > 0 ? wrapTextLines(pCtx, rawRomanLines, textMaxW - 36) : [];
 
-  const meaningFontSize = 27;
+  const studyBoxPadTextW = textMaxW - 44;
+  const meaningFontSize = 25;
   const meaningLineHeight = Math.round(meaningFontSize * 1.62);
-  pCtx.font = `400 ${meaningFontSize}px ${LAILA_FAMILY}`;
-  const wrappedMeaningLines = includeMeaning
-    ? wrapTextLines(pCtx, [payload.meaning!.trim()], textMaxW - 32)
-    : [];
+  const glossaryFontSize = 20;
+  const glossaryLineHeight = Math.round(glossaryFontSize * 1.5);
+
+  const studyData = buildVerseStudyData(
+    pCtx,
+    payload.lines,
+    payload.meaning,
+    studyBoxPadTextW,
+    `400 ${meaningFontSize}px ${LAILA_FAMILY}`,
+    `500 ${glossaryFontSize}px ${LAILA_FAMILY}`,
+    includeInsights
+  );
+  const studyBoxH = measureStudyCardHeight(studyData, meaningLineHeight, glossaryLineHeight);
 
   pCtx.font = `700 32px ${LAILA_FAMILY}`;
   const scriptureLines = wrapTextLines(pCtx, [payload.scriptureName || 'वृन्दोपनिषद्'], textMaxW - 80);
 
-  const subtitleParts = [payload.subtitle, payload.author].filter(Boolean).join(' • ');
-  pCtx.font = `500 24px ${LAILA_FAMILY}`;
+  const subtitleParts = [payload.subtitle, payload.author, payload.raga ? `राग ${payload.raga}` : undefined]
+    .filter(Boolean)
+    .join(' • ');
+  pCtx.font = `500 23px ${LAILA_FAMILY}`;
   const subtitleLines = subtitleParts ? wrapTextLines(pCtx, [subtitleParts], textMaxW - 60) : [];
 
   // Calculate adaptive natural portrait/landscape frame geometry so Deity crowns & faces stay unclipped
@@ -595,13 +803,13 @@ export async function renderSingleShareCardCanvas(
     ? Math.min(maxPlateH, Math.max(420, Math.round(adaptivePlateW / Math.max(0.45, coverImgRatio))))
     : 0;
 
-  // Calculate exact vertical layout heights (zero overflow / clipping possible)
-  const headerTopPad = coverImg ? 42 : 56;
-  const logoBadgeSize = coverImg ? 60 : 72;
-  const brandLabelH = 38;
+  // Vertical layout measurements (zero clipping possible)
+  const headerTopPad = coverImg ? 42 : 54;
+  const logoBadgeSize = coverImg ? 58 : 70;
+  const brandLabelH = 36;
   const scriptureH = scriptureLines.length * 42;
   const subtitleH = subtitleLines.length > 0 ? subtitleLines.length * 32 + 6 : 0;
-  const darshanGapH = coverImg ? 30 : 0;
+  const darshanGapH = coverImg ? 28 : 0;
   const pillH = payload.verseLabel ? 56 : 0;
   const topSectionH =
     headerTopPad +
@@ -613,18 +821,18 @@ export async function renderSingleShareCardCanvas(
     subtitleH +
     darshanGapH +
     darshanFrameH +
-    24 +
+    22 +
     pillH +
-    26;
+    22;
 
-  const verseSectionH = wrappedVerseLines.length * verseLineHeight + 24;
-  const romanSectionH =
-    wrappedRomanLines.length > 0 ? 18 + wrappedRomanLines.length * romanLineHeight + 16 : 0;
-  const meaningSectionH =
-    wrappedMeaningLines.length > 0 ? 32 + wrappedMeaningLines.length * meaningLineHeight + 48 : 0;
-  const footerH = 128;
+  const verseBodyH = measureCoupletVerseHeight(wrappedVerseLines, verseLineHeight);
+  const romanBodyH =
+    wrappedRomanLines.length > 0 ? 34 + wrappedRomanLines.length * romanLineHeight : 0;
+  const sanctuaryEnclosureH = verseBodyH + romanBodyH + 46;
+  const studyGapAndBoxH = studyBoxH > 0 ? 28 + studyBoxH + 14 : 18;
+  const footerH = 124;
 
-  const naturalCardH = topSectionH + verseSectionH + romanSectionH + meaningSectionH + footerH;
+  const naturalCardH = topSectionH + sanctuaryEnclosureH + studyGapAndBoxH + footerH;
   const minH = coverImg ? 1320 : 1120;
   const cardH = Math.max(minH - outerPad * 2, naturalCardH);
   const H = cardH + outerPad * 2;
@@ -696,7 +904,7 @@ export async function renderSingleShareCardCanvas(
 
   if (subtitleLines.length > 0) {
     y += 4;
-    ctx.font = `500 24px ${LAILA_FAMILY}`;
+    ctx.font = `500 23px ${LAILA_FAMILY}`;
     ctx.fillStyle = palette.subtitleColor;
     for (const subLine of subtitleLines) {
       ctx.fillText(subLine, cx, y);
@@ -739,23 +947,46 @@ export async function renderSingleShareCardCanvas(
     y += 18;
   }
 
-  // 5. Vertically balance verse body smoothly between header and footer
+  // 5. Vertically balance Mool Path Sanctuary Box & Left-Aligned Comprehension Card
   const contentAreaBottom = cardY + cardH - footerH;
-  const remainingContentH = verseSectionH + romanSectionH + meaningSectionH;
-  const extraSpace = Math.max(0, contentAreaBottom - y - remainingContentH);
-  y += Math.round(extraSpace * 0.42) + 22;
+  const totalBodyBlockH = sanctuaryEnclosureH + (studyBoxH > 0 ? 28 + studyBoxH : 0);
+  const extraSpace = Math.max(0, contentAreaBottom - y - totalBodyBlockH);
+  y += Math.round(extraSpace * 0.36) + 12;
 
-  // Render Verse in Hindi Laila font
+  const studyTones = getStudyBoxTones(palette);
+  const versePanelX = contentPadX - 12;
+  const versePanelW = textMaxW + 24;
+
+  // Soft Sanctuary Frame surrounding Mool Path + Roman Guide
+  ctx.save();
+  drawRoundedRect(ctx, versePanelX, y, versePanelW, sanctuaryEnclosureH, 22);
+  ctx.fillStyle = studyTones.versePanelBg;
+  ctx.fill();
+  ctx.strokeStyle = palette.innerRule;
+  ctx.lineWidth = 1.2;
+  ctx.stroke();
+  ctx.restore();
+
+  y += 30;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
   ctx.font = `600 ${verseFontSize}px ${LAILA_FAMILY}`;
   ctx.fillStyle = palette.verseColor;
-  for (const line of wrappedVerseLines) {
-    ctx.fillText(line, cx, y);
+  for (let i = 0; i < wrappedVerseLines.length; i++) {
+    ctx.fillText(wrappedVerseLines[i], cx, y);
     y += verseLineHeight;
+    if (wrappedVerseLines.length >= 4 && i % 2 === 1 && i < wrappedVerseLines.length - 1) {
+      y += 10;
+    }
   }
 
-  // Render Roman Transliteration cleanly below Devanagari when enabled
+  // Render Roman Pronunciation with explicit cue below Devanagari
   if (wrappedRomanLines.length > 0) {
-    y += 12;
+    y += 6;
+    ctx.font = `700 15px ${LAILA_FAMILY}`;
+    ctx.fillStyle = palette.footerText;
+    ctx.fillText('— सरल उच्चारण —', cx, y);
+    y += 24;
     ctx.font = `italic 500 ${romanFontSize}px ${LAILA_FAMILY}`;
     ctx.fillStyle = palette.subtitleColor;
     for (const rLine of wrappedRomanLines) {
@@ -764,25 +995,17 @@ export async function renderSingleShareCardCanvas(
     }
   }
 
-  // Optional Bhavarth / Meaning block
-  if (wrappedMeaningLines.length > 0) {
-    y += 16;
-    drawOrnamentalRule(ctx, cx, y, 110, palette.dividerColor);
-    y += 34;
+  y += 24;
 
-    const meaningBoxH = wrappedMeaningLines.length * meaningLineHeight + 38;
-    drawRoundedRect(ctx, contentPadX - 12, y - 20, textMaxW + 24, meaningBoxH, 20);
-    ctx.fillStyle =
-      palette.id === 'sandhya' ? 'rgba(254, 240, 138, 0.06)' : 'rgba(180, 83, 9, 0.045)';
-    ctx.fill();
-
-    ctx.font = `400 ${meaningFontSize}px ${LAILA_FAMILY}`;
-    ctx.fillStyle = palette.meaningColor;
-    y += 12;
-    for (const mLine of wrappedMeaningLines) {
-      ctx.fillText(mLine, cx, y);
-      y += meaningLineHeight;
-    }
+  // Left-aligned Comprehension Box (Bhavarth + Key Braj/Sanskrit Lexicon)
+  if (studyBoxH > 0) {
+    drawStudyComprehensionCard(ctx, versePanelX, y, versePanelW, studyBoxH, palette, studyData, {
+      meaningFont: `400 ${meaningFontSize}px ${LAILA_FAMILY}`,
+      meaningLineH: meaningLineHeight,
+      glossaryFont: `500 ${glossaryFontSize}px ${LAILA_FAMILY}`,
+      glossaryLineH: glossaryLineHeight,
+      kickerSize: 20,
+    });
   }
 
   // 6. Editorial Marketing Footer Colophon (never intrusive, clean brand recall)
@@ -927,10 +1150,10 @@ function createA4PageCanvas(
   logoImg: HTMLImageElement | null,
   docTitle: string,
   subtitle: string | undefined,
-  pageNumber: number,
   domainLabel: string,
-  isFirstPage: boolean
-): { canvas: HTMLCanvasElement; ctx: CanvasRenderingContext2D; startY: number; maxY: number; contentW: number; leftX: number } {
+  isFirstPage: boolean,
+  studyLegend?: string
+): { canvas: HTMLCanvasElement; ctx: CanvasRenderingContext2D; startY: number; maxY: number; contentW: number; leftX: number; footerY: number; rightEdgeX: number } {
   // 150 DPI A4 Portrait (1240 x 1754)
   const W = 1240;
   const H = 1754;
@@ -967,11 +1190,12 @@ function createA4PageCanvas(
   drawLailaWatermarkLayer(ctx, cardX, cardY, cardW, cardH, cardRadius, palette, logoImg);
 
   const leftX = cardX + 68;
+  const rightEdgeX = cardX + cardW - 68;
   const contentW = cardW - 136;
   let y = cardY + 56;
 
   if (isFirstPage) {
-    const sealSize = 64;
+    const sealSize = 62;
     drawLogoSeal(ctx, logoImg, W / 2 - sealSize / 2, y, sealSize, palette);
     y += sealSize + 18;
 
@@ -979,7 +1203,7 @@ function createA4PageCanvas(
     ctx.textBaseline = 'middle';
     ctx.font = `700 22px ${LAILA_FAMILY}`;
     ctx.fillStyle = palette.subtitleColor;
-    ctx.fillText('वृन्दोपनिषद्', W / 2, y);
+    ctx.fillText('वृन्दोपनिषद् • अध्ययन संस्करण', W / 2, y);
     y += 32;
 
     ctx.font = `700 34px ${LAILA_FAMILY}`;
@@ -997,8 +1221,20 @@ function createA4PageCanvas(
       y += 30;
     }
 
-    drawOrnamentalRule(ctx, W / 2, y + 12, 220, palette.dividerColor);
-    y += 44;
+    if (studyLegend) {
+      y += 8;
+      ctx.font = `600 17px ${LAILA_FAMILY}`;
+      const legW = Math.min(contentW - 40, ctx.measureText(studyLegend).width + 44);
+      drawRoundedRect(ctx, W / 2 - legW / 2, y - 16, legW, 32, 16);
+      ctx.fillStyle = palette.accentBg;
+      ctx.fill();
+      ctx.fillStyle = palette.accentText;
+      ctx.fillText(studyLegend, W / 2, y + 1);
+      y += 28;
+    }
+
+    drawOrnamentalRule(ctx, W / 2, y + 10, 220, palette.dividerColor);
+    y += 42;
   } else {
     // Compact continuation header
     drawLogoSeal(ctx, logoImg, leftX, y - 6, 36, palette);
@@ -1011,25 +1247,25 @@ function createA4PageCanvas(
     ctx.textAlign = 'right';
     ctx.font = `600 18px ${LAILA_FAMILY}`;
     ctx.fillStyle = palette.subtitleColor;
-    ctx.fillText('वृन्दोपनिषद्', cardX + cardW - 68, y + 12);
+    ctx.fillText('वृन्दोपनिषद्', rightEdgeX, y + 12);
 
     y += 42;
     ctx.strokeStyle = palette.dividerColor;
     ctx.lineWidth = 1.2;
     ctx.beginPath();
     ctx.moveTo(leftX, y);
-    ctx.lineTo(cardX + cardW - 68, y);
+    ctx.lineTo(rightEdgeX, y);
     ctx.stroke();
-    y += 36;
+    y += 34;
   }
 
-  // Footer colophon on every page
+  // Footer colophon baseline on every page (page X / Y stamped cleanly after layout completion)
   const footerY = cardY + cardH - 54;
   ctx.strokeStyle = palette.dividerColor;
   ctx.lineWidth = 1.2;
   ctx.beginPath();
   ctx.moveTo(leftX, footerY - 28);
-  ctx.lineTo(cardX + cardW - 68, footerY - 28);
+  ctx.lineTo(rightEdgeX, footerY - 28);
   ctx.stroke();
 
   ctx.textAlign = 'left';
@@ -1038,18 +1274,12 @@ function createA4PageCanvas(
   ctx.fillStyle = palette.footerText;
   ctx.fillText(`वृन्दोपनिषद् • ${domainLabel}`, leftX, footerY);
 
-  ctx.textAlign = 'right';
-  ctx.font = `600 18px ${LAILA_FAMILY}`;
-  ctx.fillStyle = palette.subtitleColor;
-  ctx.fillText(`पृष्ठ ${pageNumber}`, cardX + cardW - 68, footerY);
-
-  return { canvas, ctx, startY: y, maxY: footerY - 56, contentW, leftX };
+  return { canvas, ctx, startY: y, maxY: footerY - 56, contentW, leftX, footerY, rightEdgeX };
 }
 
 /**
- * Generates a multi-page A4 PDF containing the full chapter / collection / pada
- * with `"Laila"` Devanagari font, non-disturbing Hindi watermark, and brand logo.
- * Never splits mid-verse so alignments stay crisp across every page boundary.
+ * Generates a study-grade multi-page A4 Pothi PDF containing structured verse headers,
+ * Hindi Laila script, phonetic pronunciation, left-aligned Bhavarth callouts, and Braj/Sanskrit glossary notes.
  */
 export async function renderWholeContentPdfBlob(
   payload: SacredSharePayload,
@@ -1057,10 +1287,11 @@ export async function renderWholeContentPdfBlob(
 ): Promise<{ blob: Blob; pageCount: number; includedVerses: number }> {
   await ensureLailaFontsLoaded();
   const palette = SHARE_THEMES[options.theme || 'porcelain'];
-  const includeMeaning = Boolean(options.includeMeaning);
+  const includeInsights = options.includeMeaning !== false;
   const includeRoman = Boolean(options.includeRoman);
   const logoImg = await loadOfficialLogo(palette.logoVariant);
   const domainLabel = getDomainDisplay(payload);
+  const studyTones = getStudyBoxTones(palette);
 
   const sourceVerses: ShareVerseEntry[] =
     payload.fullDocumentVerses && payload.fullDocumentVerses.length > 0
@@ -1077,86 +1308,113 @@ export async function renderWholeContentPdfBlob(
   const verses = sourceVerses.slice(0, maxVerses);
   const docTitle = payload.fullDocumentTitle || payload.scriptureName || payload.title;
   const subtitle = [payload.subtitle, payload.author].filter(Boolean).join(' • ') || undefined;
+  const studyLegend = [
+    `कुल ${verses.length} पद/श्लोक`,
+    includeRoman ? 'सरल उच्चारण' : null,
+    includeInsights ? 'भावार्थ व शब्दार्थ सहित' : 'मूल पाठ',
+  ]
+    .filter(Boolean)
+    .join('  •  ');
 
-  const pageCanvases: HTMLCanvasElement[] = [];
-  let pageNum = 1;
-  let page = createA4PageCanvas(palette, logoImg, docTitle, subtitle, pageNum, domainLabel, true);
+  const builtPages: Array<ReturnType<typeof createA4PageCanvas>> = [];
+  let page = createA4PageCanvas(palette, logoImg, docTitle, subtitle, domainLabel, true, studyLegend);
   let y = page.startY;
   const cx = page.canvas.width / 2;
 
-  for (const entry of verses) {
-    const { ctx, contentW } = page;
+  const pdfMeaningFontSize = 21;
+  const pdfMeaningLineH = 32;
+  const pdfGlossaryFontSize = 18;
+  const pdfGlossaryLineH = 27;
+
+  for (let idx = 0; idx < verses.length; idx++) {
+    const entry = verses[idx];
+    const { ctx, contentW, leftX } = page;
     ctx.font = `600 28px ${LAILA_FAMILY}`;
-    const wrappedLines = wrapTextLines(ctx, entry.lines, contentW - 48);
+    const wrappedLines = wrapTextLines(ctx, entry.lines, contentW - 56);
 
     ctx.font = `italic 500 18px ${LAILA_FAMILY}`;
     const rawRoman = includeRoman
       ? entry.lines.map((l) => transliterateDevanagari(l)).filter(Boolean)
       : [];
-    const wrappedRoman = rawRoman.length > 0 ? wrapTextLines(ctx, rawRoman, contentW - 56) : [];
+    const wrappedRoman = rawRoman.length > 0 ? wrapTextLines(ctx, rawRoman, contentW - 64) : [];
 
-    ctx.font = `400 22px ${LAILA_FAMILY}`;
-    const wrappedMeaning =
-      includeMeaning && entry.meaning?.trim()
-        ? wrapTextLines(ctx, [entry.meaning.trim()], contentW - 64)
-        : [];
+    const studyData = buildVerseStudyData(
+      ctx,
+      entry.lines,
+      entry.meaning,
+      contentW - 60,
+      `400 ${pdfMeaningFontSize}px ${LAILA_FAMILY}`,
+      `500 ${pdfGlossaryFontSize}px ${LAILA_FAMILY}`,
+      includeInsights
+    );
+    const studyBoxH = measureStudyCardHeight(studyData, pdfMeaningLineH, pdfGlossaryLineH);
 
-    const blockHeight =
-      (entry.verseLabel ? 40 : 0) +
-      wrappedLines.length * 44 +
-      (wrappedRoman.length > 0 ? wrappedRoman.length * 28 + 14 : 0) +
-      (wrappedMeaning.length > 0 ? wrappedMeaning.length * 34 + 26 : 0) +
-      36;
+    const verseBodyH = measureCoupletVerseHeight(wrappedLines, 44);
+    const headerBarH = 44;
+    const romanH = wrappedRoman.length > 0 ? wrappedRoman.length * 28 + 18 : 0;
+    const studyTotalH = studyBoxH > 0 ? 18 + studyBoxH : 0;
+    const blockHeight = headerBarH + verseBodyH + romanH + studyTotalH + 34;
 
-    // Move entire verse block to next A4 page if it wouldn't fit comfortably without clipping
+    // Move entire verse study block to next A4 page unless it alone exceeds a fresh sheet
     if (y > page.startY && y + blockHeight > page.maxY) {
-      pageCanvases.push(page.canvas);
-      pageNum++;
-      page = createA4PageCanvas(palette, logoImg, docTitle, subtitle, pageNum, domainLabel, false);
+      builtPages.push(page);
+      page = createA4PageCanvas(palette, logoImg, docTitle, subtitle, domainLabel, false);
       y = page.startY;
     }
 
-    const activeCtx = page.ctx;
+    // 1. Anchored Verse Header Strip
+    const badgeLabel = entry.verseLabel || `॥ क्रम ${idx + 1} ॥`;
+    drawRoundedRect(page.ctx, leftX, y - 16, contentW, 34, 10);
+    page.ctx.fillStyle = studyTones.versePanelBg;
+    page.ctx.fill();
 
-    if (entry.verseLabel) {
-      activeCtx.textAlign = 'center';
-      activeCtx.textBaseline = 'middle';
-      activeCtx.font = `700 20px ${LAILA_FAMILY}`;
-      activeCtx.fillStyle = palette.subtitleColor;
-      activeCtx.fillText(entry.verseLabel, cx, y);
-      y += 38;
+    page.ctx.textAlign = 'left';
+    page.ctx.textBaseline = 'middle';
+    page.ctx.font = `700 19px ${LAILA_FAMILY}`;
+    page.ctx.fillStyle = palette.titleColor;
+    page.ctx.fillText(badgeLabel, leftX + 16, y + 1);
+
+    if (payload.raga) {
+      page.ctx.textAlign = 'right';
+      page.ctx.font = `500 17px ${LAILA_FAMILY}`;
+      page.ctx.fillStyle = palette.footerText;
+      page.ctx.fillText(`राग ${payload.raga}`, leftX + contentW - 16, y + 1);
     }
+    y += 46;
 
-    activeCtx.textAlign = 'center';
-    activeCtx.textBaseline = 'middle';
-    activeCtx.font = `600 28px ${LAILA_FAMILY}`;
-    activeCtx.fillStyle = palette.verseColor;
-    for (const vLine of wrappedLines) {
+    // 2. Centered Mool Path
+    page.ctx.textAlign = 'center';
+    page.ctx.textBaseline = 'middle';
+    page.ctx.font = `600 28px ${LAILA_FAMILY}`;
+    page.ctx.fillStyle = palette.verseColor;
+    for (let i = 0; i < wrappedLines.length; i++) {
       if (y > page.maxY) {
-        pageCanvases.push(page.canvas);
-        pageNum++;
-        page = createA4PageCanvas(palette, logoImg, docTitle, subtitle, pageNum, domainLabel, false);
+        builtPages.push(page);
+        page = createA4PageCanvas(palette, logoImg, docTitle, subtitle, domainLabel, false);
         y = page.startY;
         page.ctx.textAlign = 'center';
         page.ctx.textBaseline = 'middle';
         page.ctx.font = `600 28px ${LAILA_FAMILY}`;
         page.ctx.fillStyle = palette.verseColor;
       }
-      page.ctx.fillText(vLine, cx, y);
+      page.ctx.fillText(wrappedLines[i], cx, y);
       y += 44;
+      if (wrappedLines.length >= 4 && i % 2 === 1 && i < wrappedLines.length - 1) {
+        y += 10;
+      }
     }
 
+    // 3. Phonetic Pronunciation
     if (wrappedRoman.length > 0) {
-      y += 6;
+      y += 4;
       page.ctx.textAlign = 'center';
       page.ctx.textBaseline = 'middle';
       page.ctx.font = `italic 500 18px ${LAILA_FAMILY}`;
       page.ctx.fillStyle = palette.subtitleColor;
       for (const rLine of wrappedRoman) {
         if (y > page.maxY) {
-          pageCanvases.push(page.canvas);
-          pageNum++;
-          page = createA4PageCanvas(palette, logoImg, docTitle, subtitle, pageNum, domainLabel, false);
+          builtPages.push(page);
+          page = createA4PageCanvas(palette, logoImg, docTitle, subtitle, domainLabel, false);
           y = page.startY;
           page.ctx.textAlign = 'center';
           page.ctx.textBaseline = 'middle';
@@ -1168,34 +1426,61 @@ export async function renderWholeContentPdfBlob(
       }
     }
 
-    if (wrappedMeaning.length > 0) {
-      y += 8;
-      page.ctx.textAlign = 'center';
-      page.ctx.textBaseline = 'middle';
-      page.ctx.font = `400 22px ${LAILA_FAMILY}`;
-      page.ctx.fillStyle = palette.meaningColor;
-      for (const mLine of wrappedMeaning) {
-        if (y > page.maxY) {
-          pageCanvases.push(page.canvas);
-          pageNum++;
-          page = createA4PageCanvas(palette, logoImg, docTitle, subtitle, pageNum, domainLabel, false);
-          y = page.startY;
-          page.ctx.textAlign = 'center';
-          page.ctx.textBaseline = 'middle';
-          page.ctx.font = `400 22px ${LAILA_FAMILY}`;
-          page.ctx.fillStyle = palette.meaningColor;
+    // 4. Left-Aligned Comprehension & Word-Meaning Study Box
+    if (studyBoxH > 0) {
+      y += 10;
+      if (y + studyBoxH > page.maxY && y > page.startY) {
+        builtPages.push(page);
+        page = createA4PageCanvas(palette, logoImg, docTitle, subtitle, domainLabel, false);
+        y = page.startY;
+      }
+      if (y + studyBoxH <= page.maxY + 24) {
+        drawStudyComprehensionCard(page.ctx, leftX, y, contentW, studyBoxH, palette, studyData, {
+          meaningFont: `400 ${pdfMeaningFontSize}px ${LAILA_FAMILY}`,
+          meaningLineH: pdfMeaningLineH,
+          glossaryFont: `500 ${pdfGlossaryFontSize}px ${LAILA_FAMILY}`,
+          glossaryLineH: pdfGlossaryLineH,
+          kickerSize: 18,
+        });
+        y += studyBoxH + 14;
+      } else {
+        // Ultra-long purport split cleanly line-by-line across page breaks
+        page.ctx.textAlign = 'left';
+        page.ctx.font = `400 ${pdfMeaningFontSize}px ${LAILA_FAMILY}`;
+        page.ctx.fillStyle = palette.meaningColor;
+        for (const mLine of studyData.meaningLines) {
+          if (y > page.maxY) {
+            builtPages.push(page);
+            page = createA4PageCanvas(palette, logoImg, docTitle, subtitle, domainLabel, false);
+            y = page.startY;
+            page.ctx.textAlign = 'left';
+            page.ctx.font = `400 ${pdfMeaningFontSize}px ${LAILA_FAMILY}`;
+            page.ctx.fillStyle = palette.meaningColor;
+          }
+          page.ctx.fillText(mLine, leftX + 20, y);
+          y += pdfMeaningLineH;
         }
-        page.ctx.fillText(mLine, cx, y);
-        y += 34;
       }
     }
 
-    y += 18;
-    drawOrnamentalRule(page.ctx, cx, y, 90, palette.dividerColor);
-    y += 28;
+    y += 16;
+    drawOrnamentalRule(page.ctx, cx, y, 110, palette.dividerColor);
+    y += 30;
   }
 
-  pageCanvases.push(page.canvas);
+  builtPages.push(page);
+
+  // Final stamp: crisp "पृष्ठ X / Y" page numbering across all A4 sheets
+  const totalPages = builtPages.length;
+  builtPages.forEach((p, idx) => {
+    p.ctx.textAlign = 'right';
+    p.ctx.textBaseline = 'middle';
+    p.ctx.font = `600 18px ${LAILA_FAMILY}`;
+    p.ctx.fillStyle = palette.subtitleColor;
+    p.ctx.fillText(`पृष्ठ ${idx + 1} / ${totalPages}`, p.rightEdgeX, p.footerY);
+  });
+
+  const pageCanvases = builtPages.map((p) => p.canvas);
 
   const jpegPages = await Promise.all(
     pageCanvases.map(async (c) => {

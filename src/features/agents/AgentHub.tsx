@@ -125,7 +125,33 @@ export const AgentHub: React.FC<AgentHubProps> = ({
     const found = SANCTUARY_BOTS.find((a) => a.id === initialAgentId);
     return found ? found.id : SANCTUARY_BOTS[0].id;
   });
-  const [theme, setTheme] = useState<'light' | 'dark'>('light');
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    if (typeof document !== 'undefined' && document.documentElement.classList.contains('dark')) {
+      return 'dark';
+    }
+    if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-color-scheme: dark)').matches) {
+      return 'dark';
+    }
+    return 'light';
+  });
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const syncOsTheme = () => {
+      const dark =
+        document.documentElement.classList.contains('dark') ||
+        window.matchMedia?.('(prefers-color-scheme: dark)').matches;
+      setTheme(dark ? 'dark' : 'light');
+    };
+    const mq = window.matchMedia?.('(prefers-color-scheme: dark)');
+    mq?.addEventListener?.('change', syncOsTheme);
+    const mo = new MutationObserver(syncOsTheme);
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    return () => {
+      mq?.removeEventListener?.('change', syncOsTheme);
+      mo.disconnect();
+    };
+  }, []);
   const [searchQuery, setSearchQuery] = useState('');
   const [sheetOpen, setSheetOpen] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);

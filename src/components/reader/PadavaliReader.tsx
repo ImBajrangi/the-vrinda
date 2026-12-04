@@ -60,6 +60,11 @@ import { MobileScriptureDrawer } from './MobileScriptureDrawer';
 import { useScrollDirection } from '../../hooks/useScrollDirection';
 import { SacredDiscoveryShelf } from '../common/SacredDiscoveryShelf';
 import { transliterateDevanagari } from '../../utils/transliterate';
+import {
+  formatPadSeoTitle,
+  formatPadSeoDescription,
+  buildPadSeoKeywords,
+} from '../../utils/seoTitleFormatter';
 import { useSoftPresence } from '../../hooks/useSoftPresence';
 import {
   getAudioEngineSnapshot,
@@ -309,11 +314,29 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
   });
 
   const handleSetReadingMode = (mode: ReadingMode) => {
+    const activeIdx = filteredPads.findIndex((p) => p.id === selectedPad.id);
+    if (mode === 'continuous' && activeIdx >= streamLimit) {
+      setStreamLimit((prev) => Math.max(prev, activeIdx + 24));
+    }
     setReadingMode(mode);
     if (typeof window !== 'undefined') {
       localStorage.setItem('vrind_reading_mode', mode);
     }
     pendingScrollPadIdRef.current = selectedPad.id;
+    if (mode === 'continuous' && typeof window !== 'undefined') {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          const el = document.getElementById(`verse-stream-${selectedPad.id}`);
+          if (el) {
+            const topSafe = window.innerWidth >= 768 ? 128 : 112;
+            const rect = el.getBoundingClientRect();
+            window.scrollTo({ top: Math.max(0, rect.top + window.scrollY - topSafe), behavior: 'smooth' });
+          } else {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        });
+      });
+    }
   };
 
   const [expandedPurportPadIds, setExpandedPurportPadIds] = useState<Set<string>>(new Set());
@@ -837,9 +860,10 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
     );
 
     if (isExplicitPadRequested && selectedPad) {
-      const firstLines = selectedPad.verses?.[0]?.linesDevanagari?.slice(0, 2).map((l) => sanitizeSacredText(l)).join(' • ') || '';
-      const snippet = firstLines ? `«${firstLines}» ` : '';
-      const ragaText = selectedPad.rag ? `राग ${selectedPad.rag} में निबद्ध पावन पद। ` : '';
+      const firstLine = selectedPad.verses?.[0]?.linesDevanagari?.[0] ? sanitizeSacredText(selectedPad.verses[0].linesDevanagari[0]) : '';
+      const romanHook =
+        selectedPad.verses?.[0]?.linesTransliteration?.[0] ||
+        (selectedPad.slug || selectedPad.id || '').replace(/-/g, ' ');
       const titleClean = selectedPad.titleDevanagari.split(' - ')[0].trim();
       const granthaMeta = selectedPad.collectionId ? SacredDatabase.getGranthaById(selectedPad.collectionId) : null;
       const granthaLabel = granthaMeta ? granthaMeta.name : (selectedPad.collectionId || 'रसिक वाणी');
@@ -847,8 +871,23 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
       seo.updateSEO({
         tab: 'padavali',
         pad: selectedPad,
-        title: `${titleClean} - ${selectedPad.author} | लिरिक्स व भावार्थ सहित • ${granthaLabel} - वृन्दोपनिषद्`,
-        description: `${snippet}पढ़िए ${titleClean} का प्रामाणिक मूल पाठ, भावार्थ व अर्थ। ${ragaText}रचयिता: ${selectedPad.author} (${granthaLabel})। नित्य निकुंज रस।`,
+        title: formatPadSeoTitle(titleClean, selectedPad.author || 'रसिक संत', granthaLabel),
+        description: formatPadSeoDescription({
+          firstLine,
+          titleClean,
+          romanTitle: romanHook,
+          author: selectedPad.author || 'रसिक संत',
+          granthaLabel,
+          ragaName: selectedPad.rag,
+        }),
+        keywords: buildPadSeoKeywords({
+          padTitle: titleClean,
+          romanTitle: romanHook,
+          author: selectedPad.author || 'रसिक संत',
+          granthaLabel,
+          ragaName: selectedPad.rag,
+        }),
+        canonicalUrl: `https://bhav.vrindopnishad.in/pad/${encodeURIComponent(selectedPad.slug || selectedPad.id)}`,
       });
     } else if (selectedGrantha && selectedGrantha !== 'all') {
       const g = SacredDatabase.getGranthaById(selectedGrantha);
@@ -856,8 +895,9 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
         const authorText = g.author ? ` (${g.author})` : '';
         seo.updateSEO({
           tab: 'padavali',
-          title: `${g.name}${authorText} • संपूर्ण मूल पाठ, पद संग्रह व भावार्थ | वृन्दोपनिषद् 2.0`,
+          title: `${g.name}${authorText} • मूल पाठ व पद संग्रह | वृन्दोपनिषद्`,
           description: `${g.description || g.name} के समस्त पावन पदों व श्लोकों का प्रामाणिक संग्रह। रचयिता: ${g.author || 'रसिक संत'}। वृन्दोपनिषद् 2.0`,
+          canonicalUrl: `https://bhav.vrindopnishad.in/grantha/${encodeURIComponent(g.id)}`,
         });
       }
     }
@@ -1204,6 +1244,13 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
   }, [selectedPad]);
 
   useEffect(() => {
+    const directPurport = selectedPad.purport?.trim() || selectedPad.hindiMeaning?.trim();
+    if (directPurport) {
+      setSummaryText(directPurport);
+      setIsSummaryLoading(false);
+      return;
+    }
+
     // Synchronous 0ms peek check against L1 cache and localStorage buffer
     const peek = getCachedDevotionalSummarySync(summaryReq);
     if (peek) {
@@ -1414,6 +1461,20 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
     if (onExternalSelectPad) onExternalSelectPad(pad);
     setActiveStanzaIndex(0);
     saveReaderState({ lastPadId: pad.id });
+    try {
+      const cleanTitle = extractPurePadaTitle(pad.titleDevanagari).title || pad.titleDevanagari;
+      const payload = {
+        slug: (pad.slug || pad.id || '').trim(),
+        title: cleanTitle,
+        saint: pad.author || '',
+      };
+      if (payload.slug) {
+        window.localStorage.setItem('vrindopnishad_last_pad', JSON.stringify(payload));
+        window.dispatchEvent(new CustomEvent('vrind-last-pad-change', { detail: payload }));
+      }
+    } catch {
+      // Ignore storage quota errors
+    }
 
     if (!pad.verses || pad.verses.length === 0) {
       try {
@@ -1786,6 +1847,12 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
           ? `॥ पद ${formatDevanagariNumerals(targetPad.verseNumber)} ॥`
           : '॥ पावन पद ॥',
         lines: lines.length > 0 ? lines : [cleanPadTitle],
+        meaning:
+          targetPad.purport?.trim() ||
+          targetPad.hindiMeaning?.trim() ||
+          targetPad.verses?.flatMap((v) => v.linesEnglish || []).filter(Boolean).join(' ').trim() ||
+          summaryText?.trim() ||
+          undefined,
         shareUrl: `${origin}/pad/${encodeURIComponent(slug)}`,
         domainLabel,
         granthaId: targetPad.collectionId || selectedGrantha,
@@ -1800,6 +1867,11 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
             entry.verses?.flatMap((v) => v.linesDevanagari || []).filter(Boolean) || [
               entry.titleDevanagari,
             ],
+          meaning:
+            entry.purport?.trim() ||
+            entry.hindiMeaning?.trim() ||
+            entry.verses?.flatMap((v) => v.linesEnglish || []).filter(Boolean).join(' ').trim() ||
+            undefined,
         })),
       });
     };
@@ -2153,10 +2225,10 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
         <div>
           <div className="font-serif text-xl sm:text-2xl text-[#0F172A] font-bold flex items-center gap-2 leading-tight">
             <BookOpen className="w-5 h-5 text-[#FACC15] shrink-0" />
-            <span>Sacred Padavali & Stotras</span>
+            <span>श्री वृन्दावन रसिक पद्यावली व स्तोत्र</span>
           </div>
           <p className="text-xs text-[#64748B] font-medium mt-0.5">
-            Rasik Vani & Sacred Scriptures ({filteredPads.length} verses available)
+            प्रामाणिक रसिक वाणी व स्तोत्र संग्रह ({filteredPads.length} पद उपलब्ध)
           </p>
         </div>
 
@@ -2169,13 +2241,13 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
               placeholder="Search pad, stotra, saint, raga..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-2 pr-6 bg-transparent text-[16px] sm:text-xs text-[#18181B] placeholder:text-neutral-400 outline-none border-none focus:outline-none focus:ring-0 focus:border-none ring-0 select-text"
+              className="w-full pl-2 pr-6 bg-transparent text-[16px] sm:text-xs text-[#18181B] placeholder:text-neutral-500 outline-none border-none focus:outline-none focus:ring-0 focus:border-none ring-0 select-text"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-0.5 text-neutral-400 hover:text-neutral-800 rounded-full hover:bg-neutral-100 transition-colors cursor-pointer"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-0.5 text-neutral-600 hover:text-neutral-900 rounded-full hover:bg-neutral-100 transition-colors cursor-pointer"
                 title="Clear search"
                 aria-label="Clear search"
               >
@@ -2568,14 +2640,14 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                   }}
                   className={`relative z-10 flex-1 min-w-max justify-center px-3.5 sm:px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors duration-150 cursor-pointer select-none inline-flex items-center gap-1 ${isActive
                       ? categoryPillStyle.ready
-                        ? 'text-[#18181B] font-bold'
-                        : 'bg-[#FEF08A] text-[#18181B] font-bold shadow-2xs'
+                        ? 'text-[#18181B] font-bold vrind-on-gold'
+                        : 'bg-[#FEF08A] text-[#18181B] font-bold shadow-2xs vrind-on-gold'
                       : 'text-[#64748B] hover:text-[#0F172A] hover:bg-neutral-100/50'
                     }`}
                 >
                   <span>{cat.label}</span>
                   <span
-                    className={`ml-0.5 text-[10px] font-mono font-bold ${isActive ? 'text-[#B45309]' : 'text-[#94A3B8]'
+                    className={`ml-0.5 text-[10px] font-mono font-bold ${isActive ? 'text-[#78350F]' : 'text-[#475569]'
                       }`}
                   >
                     ({count})
@@ -2610,13 +2682,13 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                   onClick={() => handleSelectAuthor(null)}
                   className={`relative z-10 flex-1 min-w-max justify-center px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors duration-150 cursor-pointer select-none inline-flex items-center gap-1.5 ${!selectedAuthor
                       ? granthaPillStyle.ready
-                        ? 'text-[#18181B] font-bold'
-                        : 'bg-[#FEF08A] text-[#18181B] font-bold shadow-2xs'
+                        ? 'text-[#18181B] font-bold vrind-on-gold'
+                        : 'bg-[#FEF08A] text-[#18181B] font-bold shadow-2xs vrind-on-gold'
                       : 'text-[#64748B] hover:text-[#0F172A] hover:bg-neutral-100/50'
                     }`}
                 >
                   <span>समस्त संत / रचयिता</span>
-                  <span className={`text-[10px] font-mono ml-0.5 ${!selectedAuthor ? 'text-[#B45309] font-bold' : 'text-[#94A3B8]'}`}>
+                  <span className={`text-[10px] font-mono ml-0.5 ${!selectedAuthor ? 'text-[#78350F] font-bold' : 'text-[#475569]'}`}>
                     ({hierarchyAuthors.length || SacredDatabase.getAllSaints().length})
                   </span>
                 </button>
@@ -2632,13 +2704,13 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                       onClick={() => handleSelectAuthor(a.name)}
                       className={`relative z-10 flex-1 min-w-max justify-center px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors duration-150 cursor-pointer select-none inline-flex items-center gap-1.5 ${isActive
                           ? granthaPillStyle.ready
-                            ? 'text-[#18181B] font-bold'
-                            : 'bg-[#FEF08A] text-[#18181B] font-bold shadow-2xs'
+                            ? 'text-[#18181B] font-bold vrind-on-gold'
+                            : 'bg-[#FEF08A] text-[#18181B] font-bold shadow-2xs vrind-on-gold'
                           : 'text-[#64748B] hover:text-[#0F172A] hover:bg-neutral-100/50'
                         }`}
                     >
                       <span>{a.name}</span>
-                      <span className={`ml-1 text-[10px] font-mono font-bold ${isActive ? 'text-[#B45309]' : 'text-[#94A3B8]'}`}>
+                      <span className={`ml-1 text-[10px] font-mono font-bold ${isActive ? 'text-[#78350F]' : 'text-[#475569]'}`}>
                         ({a.verseCount})
                       </span>
                     </button>
@@ -2655,14 +2727,14 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                   onClick={() => handleSelectGrantha('all')}
                   className={`relative z-10 flex-1 min-w-max justify-center px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors duration-150 cursor-pointer select-none inline-flex items-center gap-1.5 ${selectedGrantha === 'all'
                       ? granthaPillStyle.ready
-                        ? 'text-[#18181B] font-bold'
-                        : 'bg-[#FEF08A] text-[#18181B] font-bold shadow-2xs'
+                        ? 'text-[#18181B] font-bold vrind-on-gold'
+                        : 'bg-[#FEF08A] text-[#18181B] font-bold shadow-2xs vrind-on-gold'
                       : 'text-[#64748B] hover:text-[#0F172A] hover:bg-neutral-100/50'
                     }`}
                 >
                   {loadingGranthaId === 'all' && <IOSSpinner size="xs" theme="amber" />}
                   <span>समस्त ग्रंथ</span>
-                  <span className={`text-[10px] font-mono ml-0.5 ${selectedGrantha === 'all' ? 'text-[#B45309] font-bold' : 'text-[#94A3B8]'}`}>
+                  <span className={`text-[10px] font-mono ml-0.5 ${selectedGrantha === 'all' ? 'text-[#78350F] font-bold' : 'text-[#475569]'}`}>
                     ({displayedGranthas.reduce((acc, g) => acc + g.count, 0) || allPadas.length})
                   </span>
                 </button>
@@ -2679,14 +2751,14 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                       onClick={() => handleSelectGrantha(g.id)}
                       className={`relative z-10 flex-1 min-w-max justify-center px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors duration-150 cursor-pointer select-none inline-flex items-center gap-1.5 ${isActive
                           ? granthaPillStyle.ready
-                            ? 'text-[#18181B] font-bold'
-                            : 'bg-[#FEF08A] text-[#18181B] font-bold shadow-2xs'
+                            ? 'text-[#18181B] font-bold vrind-on-gold'
+                            : 'bg-[#FEF08A] text-[#18181B] font-bold shadow-2xs vrind-on-gold'
                           : 'text-[#64748B] hover:text-[#0F172A] hover:bg-neutral-100/50'
                         }`}
                     >
                       {isLoadingThis && <IOSSpinner size="xs" theme="amber" />}
                       <span>{g.name}</span>
-                      <span className={`ml-1 text-[10px] font-mono font-bold ${isActive ? 'text-[#B45309]' : 'text-[#94A3B8]'}`}>
+                      <span className={`ml-1 text-[10px] font-mono font-bold ${isActive ? 'text-[#78350F]' : 'text-[#475569]'}`}>
                         ({g.count})
                       </span>
                     </button>
@@ -2706,8 +2778,8 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
           >
             <div className="min-h-0 overflow-hidden">
               <div className="relative flex items-center gap-1 overflow-x-auto no-scrollbar text-xs px-2 py-0.5">
-                <span className="text-[10px] font-mono font-bold text-[#CA8A04] uppercase tracking-wider shrink-0 mr-1 flex items-center gap-1">
-                  <Music className="w-3 h-3 text-[#CA8A04]" />
+                <span className="text-[10px] font-mono font-bold text-[#92400E] uppercase tracking-wider shrink-0 mr-1 flex items-center gap-1">
+                  <Music className="w-3 h-3 text-[#92400E]" />
                   राग:
                 </span>
 
@@ -2733,8 +2805,8 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                   onClick={() => handleSelectRaga('all')}
                   className={`relative z-10 px-3 py-1 rounded-full text-[11px] font-semibold whitespace-nowrap transition-colors duration-150 cursor-pointer select-none ${selectedRaga === 'all'
                       ? ragaPillStyle.ready
-                        ? 'text-[#18181B] font-bold'
-                        : 'bg-[#FEF08A] text-[#18181B] font-bold shadow-2xs'
+                        ? 'text-[#18181B] font-bold vrind-on-gold'
+                        : 'bg-[#FEF08A] text-[#18181B] font-bold shadow-2xs vrind-on-gold'
                       : 'text-[#64748B] hover:text-[#0F172A] hover:bg-neutral-100/50'
                     }`}
                 >
@@ -2758,13 +2830,13 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                       onClick={() => handleSelectRaga(r)}
                       className={`relative z-10 px-3 py-1 rounded-full text-[11px] font-semibold whitespace-nowrap transition-colors duration-150 cursor-pointer select-none inline-flex items-center gap-1 ${isActive
                           ? ragaPillStyle.ready
-                            ? 'text-[#18181B] font-bold'
-                            : 'bg-[#FEF08A] text-[#18181B] font-bold shadow-2xs'
+                            ? 'text-[#18181B] font-bold vrind-on-gold'
+                            : 'bg-[#FEF08A] text-[#18181B] font-bold shadow-2xs vrind-on-gold'
                           : 'text-[#64748B] hover:text-[#0F172A] hover:bg-neutral-100/50'
                         }`}
                     >
                       <span>{r}</span>
-                      <span className={`ml-1 text-[9.5px] font-mono font-bold ${isActive ? 'text-[#B45309]' : 'text-[#94A3B8]'}`}>
+                      <span className={`ml-1 text-[9.5px] font-mono font-bold ${isActive ? 'text-[#78350F]' : 'text-[#475569]'}`}>
                         ({count})
                       </span>
                     </button>
@@ -2868,7 +2940,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                 >
                   <Search className="w-3.5 h-3.5" />
                 </button>
-                <span className="text-[10px] font-mono font-bold text-[#CA8A04] bg-[#FAF7F0] px-1.5 py-0.5 rounded-full">
+                <span className="text-[10px] font-mono font-bold text-[#92400E] bg-[#FAF7F0] px-1.5 py-0.5 rounded-full">
                   {displayedSidebarPads.length}
                 </span>
                 <span
@@ -2894,7 +2966,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                       </span>
                     </div>
                     <div className="flex items-center gap-1 shrink-0">
-                      <span className="text-[11px] font-mono font-semibold px-2 py-0.5 rounded-full bg-[#FAF7F0] text-[#CA8A04]">
+                      <span className="text-[11px] font-mono font-semibold px-2 py-0.5 rounded-full bg-[#FAF7F0] text-[#92400E]">
                         {displayedSidebarPads.length} पद
                       </span>
                       <button
@@ -2919,13 +2991,13 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                         value={sidebarQuery}
                         onChange={(e) => setSidebarQuery(e.target.value)}
                         placeholder="पद, टेक या संत खोजें..."
-                      className="w-full pl-2 pr-6 bg-transparent text-[16px] sm:text-xs text-[#18181B] font-laila placeholder:text-neutral-400 placeholder:font-laila outline-none border-none focus:outline-none focus:ring-0 focus:border-none ring-0 select-text"
+                      className="w-full pl-2 pr-6 bg-transparent text-[16px] sm:text-xs text-[#18181B] font-laila placeholder:text-neutral-500 placeholder:font-laila outline-none border-none focus:outline-none focus:ring-0 focus:border-none ring-0 select-text"
                     />
                     {sidebarQuery && (
                       <button
                         type="button"
                         onClick={() => setSidebarQuery('')}
-                        className="absolute right-2.5 top-1/2 -translate-y-1/2 p-0.5 text-neutral-400 hover:text-neutral-800 rounded-full hover:bg-neutral-100 transition-colors cursor-pointer"
+                        className="absolute right-2.5 top-1/2 -translate-y-1/2 p-0.5 text-neutral-600 hover:text-neutral-900 rounded-full hover:bg-neutral-100 transition-colors cursor-pointer"
                         title="साफ़ करें"
                         aria-label="Clear search"
                       >
@@ -2950,7 +3022,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                   )}
 
                   {displayedSidebarPads.length === 0 ? (
-                    <div className="p-6 text-center text-xs text-[#94A3B8] font-serif space-y-2.5">
+                    <div className="p-6 text-center text-xs text-[#475569] font-serif space-y-2.5">
                       <p>
                         {sidebarQuery || searchQuery
                           ? `कोई पद नहीं मिला ("${sidebarQuery || searchQuery}")`
@@ -2991,7 +3063,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                             }
                           }}
                           className={`group relative z-10 px-3 py-2.5 rounded-2xl flex items-start gap-2.5 cursor-pointer select-none transition-colors duration-200 no-underline ${isSelected
-                              ? 'text-[#0F172A]'
+                              ? 'text-[#0F172A] vrind-on-gold'
                               : 'hover:bg-black/5 text-[#0F172A]'
                             }`}
                         >
@@ -3006,7 +3078,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                                 <span className="w-0.5 rounded-full animate-apple-eq-3 bg-[#CA8A04]" />
                               </div>
                             ) : (
-                              <span className={`px-1.5 py-0.5 rounded-md text-[10.5px] font-mono transition-colors ${isSelected ? 'bg-white/90 text-[#854D0E] font-bold' : 'text-[#94A3B8]'
+                              <span className={`px-1.5 py-0.5 rounded-md text-[10.5px] font-mono transition-colors ${isSelected ? 'bg-white/90 text-[#78350F] font-bold' : 'text-[#475569]'
                                 }`}>
                                 #{idx + 1}
                               </span>
@@ -3022,8 +3094,8 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                               <span className="truncate font-normal">{pad.author}</span>
                               {pad.rag && (
                                 <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
-                                  <span className={isSelected ? 'text-[#CA8A04]' : 'text-[#CBD5E1]'}>•</span>
-                                  <span className={`font-mono text-[11px] font-normal ${isSelected ? 'text-[#CA8A04]' : 'text-[#94A3B8]'}`}>
+                                  <span className={isSelected ? 'text-[#92400E]' : 'text-[#64748B]'}>•</span>
+                                  <span className={`font-mono text-[11px] font-normal ${isSelected ? 'text-[#92400E]' : 'text-[#475569]'}`}>
                                     {pad.rag}
                                   </span>
                                 </span>
@@ -3183,7 +3255,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                 type="button"
                 onClick={() => handleSetReadingMode('continuous')}
                 className={`relative z-10 px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 transition-colors duration-150 cursor-pointer select-none ${readingMode === 'continuous'
-                    ? 'text-[#18181B] font-bold'
+                    ? 'text-[#18181B] font-bold vrind-on-gold'
                     : 'text-[#64748B] hover:text-[#0F172A] hover:bg-neutral-100/40'
                   }`}
               >
@@ -3197,7 +3269,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                 type="button"
                 onClick={() => handleSetReadingMode('single')}
                 className={`relative z-10 px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 transition-colors duration-150 cursor-pointer select-none ${readingMode === 'single'
-                    ? 'text-[#18181B] font-bold'
+                    ? 'text-[#18181B] font-bold vrind-on-gold'
                     : 'text-[#64748B] hover:text-[#0F172A] hover:bg-neutral-100/40'
                   }`}
               >
@@ -3333,7 +3405,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                           type="button"
                           onClick={() => handleSelectPad(pad)}
                           className={`relative z-10 h-7 min-w-[36px] px-2.5 rounded-full text-[11px] font-mono font-bold flex items-center justify-center shrink-0 cursor-pointer transition-colors duration-200 active:scale-95 ${
-                            isActive ? 'text-[#78350F]' : 'text-neutral-600'
+                            isActive ? 'text-[#78350F] vrind-on-gold' : 'text-neutral-600'
                           }`}
                         >
                           <span className="tabular-nums">{idx + 1}</span>
@@ -3449,7 +3521,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                         }}
                         className={`relative z-10 h-7 min-w-[38px] px-2.5 rounded-full text-xs font-mono font-bold flex items-center justify-center transition-colors duration-200 cursor-pointer shrink-0 active:scale-95 ${
                           isActive
-                            ? 'text-[#78350F] font-bold'
+                            ? 'text-[#78350F] font-bold vrind-on-gold'
                             : 'text-[#6E675F] hover:text-[#1C140D] hover:bg-white/70'
                         }`}
                         title={pad.verseNumber ? `पद ${pad.verseNumber}: ${pad.titleDevanagari}` : pad.titleDevanagari}
@@ -3570,6 +3642,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                       <div
                         key={pad.id}
                         id={`verse-stream-${pad.id}`}
+                        data-active={selectedPad.id === pad.id ? 'true' : undefined}
                         onClick={(e) => {
                           if ((e.target as HTMLElement).closest('button, a')) return;
                           if (selectedPad.id !== pad.id || activeScrollerVerseId !== pad.id) {
@@ -3583,10 +3656,10 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                             window.scrollTo({ top: Math.max(0, rect.top + window.scrollY - topSafe), behavior: 'smooth' });
                           }
                         }}
-                        className={`pad-stream-card scroll-mt-24 sm:scroll-mt-28 p-3.5 sm:p-7 rounded-[18px] sm:rounded-2xl border-0 sm:border transition-colors duration-200 cursor-pointer ${
+                        className={`pad-stream-card scroll-mt-24 sm:scroll-mt-28 p-3.5 sm:p-7 rounded-[18px] sm:rounded-2xl border-0 sm:border transition-colors duration-200 cursor-pointer focus:outline-none ${
                           selectedPad.id === pad.id
-                            ? 'bg-[#FFFDF9] sm:border-amber-300/70 shadow-[0_2px_12px_rgba(251,191,36,0.07)]'
-                            : `${currentTheme.cardHoverBg} sm:${currentTheme.borderColor}`
+                            ? 'bg-[#FFFDF9] sm:border-amber-900/[0.12] shadow-[0_2px_12px_rgba(251,191,36,0.06)]'
+                            : `${currentTheme.cardHoverBg} sm:border-transparent hover:sm:border-amber-900/[0.08]`
                         }`}
                       >
                         {/* Verse Header Line */}
@@ -3679,8 +3752,8 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                                   }
                                 }}
                                 title="चरण स्पर्श कर राग स्वर सुनें"
-                                className={`${vIdx > 0 ? 'mt-4 pt-3 border-t border-amber-900/10' : ''} cursor-pointer rounded-[12px] transition-colors ${
-                                  isLiveStanza ? 'bg-[#FAF6EE] border-l-[3px] border-l-[#D97706] px-3 py-2' : ''
+                                className={`${vIdx > 0 ? 'mt-3' : ''} cursor-pointer rounded-[14px] transition-colors px-3 py-2.5 ${
+                                  isLiveStanza ? 'bg-amber-500/[0.08] ring-1 ring-amber-500/25' : ''
                                 }`}
                               >
                                 <DevotionalVersePresenter
@@ -3704,15 +3777,16 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                                   </div>
                                 )}
                                 {pad.verses.length > 1 && (
-                                  <div className="flex items-center justify-center gap-2 my-3 select-none">
-                                    <span className={`${fontClass} font-bold text-xs tracking-widest ${currentTheme.metaColor}`}>
+                                  <div className="flex items-center justify-center my-3 select-none">
+                                    <span
+                                      className={`${fontClass} font-bold text-xs tracking-widest transition-colors ${
+                                        isLiveStanza
+                                          ? 'px-2.5 py-0.5 rounded-full bg-amber-500/15 text-[#B45309] ring-1 ring-amber-500/25'
+                                          : currentTheme.metaColor
+                                      }`}
+                                    >
                                       ॥ {formatDevanagariNumerals(v.stanzaNumber || vIdx + 1)} ॥
                                     </span>
-                                    {isLiveStanza && (
-                                      <span className="text-[10px] font-serif font-semibold text-[#B45309]">
-                                        सक्रिय स्वर
-                                      </span>
-                                    )}
                                   </div>
                                 )}
                               </div>
@@ -3797,6 +3871,16 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                   </div>
 
                   <div className="flex items-center gap-2 shrink-0">
+                    {/* Continuous Reading Mode Quick Switch (Always visible on mobile & desktop inside Single Card view) */}
+                    <button
+                      type="button"
+                      onClick={() => handleSetReadingMode('continuous')}
+                      title="सभी पदों को एक साथ अखंड पाठ में निरंतर पढ़ें"
+                      className="h-7 px-3 rounded-full flex items-center gap-1.5 text-[11px] font-serif font-bold bg-[#FEF08A] hover:bg-[#FDE047] text-[#78350F] transition-colors cursor-pointer select-none"
+                    >
+                      <BookOpen className="w-3.5 h-3.5 shrink-0" />
+                      <span>अखंड पाठ</span>
+                    </button>
                     {/* Bookmark Button */}
                     <button
                       type="button"
@@ -4075,8 +4159,8 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                                 }
                               }}
                               title="चरण स्पर्श कर राग स्वर सुनें"
-                              className={`cursor-pointer rounded-[12px] transition-colors ${
-                                isLiveStanza ? 'bg-[#FAF6EE] border-l-[3px] border-l-[#D97706] px-3.5 py-2.5' : ''
+                              className={`cursor-pointer rounded-[14px] transition-colors px-3.5 py-2.5 ${
+                                isLiveStanza ? 'bg-amber-500/[0.08] ring-1 ring-amber-500/25' : ''
                               }`}
                             >
                               <DevotionalVersePresenter
@@ -4147,9 +4231,20 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                   </span>
                 )}
 
-                <span className={`text-xs ${currentTheme.translitColor} font-mono font-medium`}>
-                  पद {currentIdx + 1} / {filteredPads.length}
-                </span>
+                <div className="flex flex-col items-center gap-1.5">
+                  <span className={`text-xs ${currentTheme.translitColor} font-mono font-medium`}>
+                    पद {currentIdx + 1} / {filteredPads.length}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => handleSetReadingMode('continuous')}
+                    className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#FAF6EE] hover:bg-[#EFE7D8] text-[#78350F] text-[11px] font-serif font-bold transition-colors cursor-pointer"
+                    title="सभी पदों को एक साथ अखंड पाठ (Continuous Stream) में पढ़ें"
+                  >
+                    <BookOpen className="w-3 h-3 shrink-0" />
+                    <span>अखंड पाठ में पढ़ें</span>
+                  </button>
+                </div>
 
                 {hasNext ? (
                   <a

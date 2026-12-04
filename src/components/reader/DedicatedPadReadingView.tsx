@@ -19,7 +19,6 @@ import {
   Share2,
   Sparkles,
   User,
-  Video,
 } from 'lucide-react';
 import { SacredPad } from '../../types/devotional';
 import { SacredDatabase } from '../../services/sacredDatabase';
@@ -42,15 +41,19 @@ const LazySacredShareStudioModal = lazy(() =>
 );
 import {
   getAudioEngineSnapshot,
-  pauseAudioNow,
   resolveActiveStanzaIndex,
   seekPadToStanza,
   subscribeAudioEngine,
 } from '../../utils/sacredAudioEngine';
 import { naadAcoustics, type NaadAcousticsSnapshot } from '../../utils/naadAcoustics';
-import { findSyncVideoForPad } from '../../utils/naadVideoCatalog';
-import { VerifiedKirtanStage } from '../player/VerifiedKirtanStage';
 import { seo, getCanonicalOrigin } from '../../services/seoService';
+import {
+  formatPadSeoTitle,
+  formatPadSeoDescription,
+  buildPadSeoKeywords,
+  buildPadSeoFaqs,
+  derivePadSemanticProfile,
+} from '../../utils/seoTitleFormatter';
 import ragaIndexData from '../../data/ragaIndex.json';
 
 const RAW_RAGA_INDEX = (
@@ -100,9 +103,36 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
   onNavigateHome,
 }) => {
   const [, setDbVersion] = useState(0);
-  const [paperTone, setPaperTone] = useState<'porcelain' | 'chandan'>('porcelain');
-  const [textScale, setTextScale] = useState<'sm' | 'md' | 'lg'>('md');
-  const [showRoman, setShowRoman] = useState(true);
+  const [paperTone, setPaperTone] = useState<'porcelain' | 'chandan'>(() => {
+    try {
+      const saved = window.localStorage.getItem('vrindopnishad_reader_prefs');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed?.paperTone === 'chandan' || parsed?.paperTone === 'porcelain') return parsed.paperTone;
+      }
+    } catch {}
+    return 'porcelain';
+  });
+  const [textScale, setTextScale] = useState<'sm' | 'md' | 'lg'>(() => {
+    try {
+      const saved = window.localStorage.getItem('vrindopnishad_reader_prefs');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed?.textScale === 'sm' || parsed?.textScale === 'md' || parsed?.textScale === 'lg') return parsed.textScale;
+      }
+    } catch {}
+    return 'md';
+  });
+  const [showRoman, setShowRoman] = useState<boolean>(() => {
+    try {
+      const saved = window.localStorage.getItem('vrindopnishad_reader_prefs');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (typeof parsed?.showRoman === 'boolean') return parsed.showRoman;
+      }
+    } catch {}
+    return true;
+  });
   const [isWordStudyOpen, setIsWordStudyOpen] = useState(false);
   const [isZenMode, setIsZenMode] = useState(false);
   const [copiedCitation, setCopiedCitation] = useState(false);
@@ -110,10 +140,6 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
   const [aiReflection, setAiReflection] = useState<string | null>(null);
   const [isLoadingReflection, setIsLoadingReflection] = useState(false);
   const [audioSnap, setAudioSnap] = useState(() => getAudioEngineSnapshot());
-  const [showKirtanVideo, setShowKirtanVideo] = useState(false);
-  const [videoTimeSec, setVideoTimeSec] = useState(0);
-  const [videoDurSec, setVideoDurSec] = useState(0);
-  const [videoPlaying, setVideoPlaying] = useState(false);
   const [naadSnap, setNaadSnap] = useState<NaadAcousticsSnapshot>({
     tanpuraActive: false,
     ttsBedActive: false,
@@ -147,9 +173,15 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
   }, [padSlug, initialPad]);
 
   useEffect(() => {
-    setShowKirtanVideo(false);
-    setVideoTimeSec(0);
-    setVideoPlaying(false);
+    try {
+      window.localStorage.setItem(
+        'vrindopnishad_reader_prefs',
+        JSON.stringify({ paperTone, textScale, showRoman })
+      );
+    } catch {}
+  }, [paperTone, textScale, showRoman]);
+
+  useEffect(() => {
     if (!padSlug) return;
     if (pad?.collectionId && !SacredDatabase.isEpicGrantha(pad.collectionId)) {
       SacredDatabase.fetchGranthaPadas(pad.collectionId).catch(() => {});
@@ -159,12 +191,17 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
 
   useEffect(() => {
     if (!isZenMode) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     if (zenContainerRef.current) zenContainerRef.current.scrollTop = 0;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setIsZenMode(false);
     };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKey);
+    };
   }, [isZenMode]);
 
   const granthaMeta = useMemo(
@@ -195,6 +232,30 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
     return pad.verses.map((v) => v.linesDevanagari.join('\n')).join('\n\n');
   }, [pad, parsedTitle.title]);
 
+  const semanticProfile = useMemo(
+    () =>
+      derivePadSemanticProfile({
+        padTitle: parsedTitle.title,
+        openingVerse: fullVerseText,
+        author: pad?.author || 'रसिक संत',
+        saintTradition: saintMeta?.tradition,
+        granthaLabel,
+        granthaDescription: granthaMeta?.description,
+        ragaName: pad?.rag,
+      }),
+    [parsedTitle.title, fullVerseText, pad?.author, saintMeta?.tradition, granthaLabel, granthaMeta?.description, pad?.rag]
+  );
+
+  useEffect(() => {
+    if (!pad?.slug && !padSlug) return;
+    try {
+      window.localStorage.setItem(
+        'vrindopnishad_last_pad',
+        JSON.stringify({ slug: pad?.slug || padSlug, title: parsedTitle.title })
+      );
+    } catch {}
+  }, [pad?.slug, padSlug, parsedTitle.title]);
+
   // Sibling padas for Previous / Next bidirectional links
   const { prevPad, nextPad } = useMemo(() => {
     if (!pad?.collectionId) return { prevPad: null, nextPad: null };
@@ -210,9 +271,14 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
     };
   }, [pad]);
 
-  // Synchronize cached reflection without firing network request automatically
+  // Synchronize authentic embedded purport or cached reflection without unnecessary network latency
   useEffect(() => {
     if (!pad) return;
+    const directPurport = pad.purport?.trim() || pad.hindiMeaning?.trim();
+    if (directPurport) {
+      setAiReflection(directPurport);
+      return;
+    }
     const cached = getCachedDevotionalSummarySync({
       id: pad.id,
       text: fullVerseText,
@@ -225,16 +291,34 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
     setAiReflection(cached || null);
   }, [pad, fullVerseText, granthaLabel]);
 
-  // Sync page title / meta / canonical / JSON-LD
+  // Sync page title / meta / canonical / JSON-LD cleanly with Edge SSR
   useEffect(() => {
     if (!pad) return;
+    const firstLine = pad.verses?.[0]?.linesDevanagari?.[0] || parsedTitle.title;
+    const romanHook =
+      pad.verses?.[0]?.linesTransliteration?.[0] ||
+      transliterateDevanagari(firstLine);
     seo.updateSEO({
       tab: 'padavali',
       ogType: 'article',
       pad,
-      title: `${parsedTitle.title} - ${pad.author} | लिरिक्स व भावार्थ सहित • ${granthaLabel} - वृन्दोपनिषद्`,
-      description: `पढ़िए "${parsedTitle.title}" का प्रामाणिक मूल पाठ, शब्दार्थ व भावार्थ। रचयिता: ${pad.author} (${granthaLabel})${pad.rag ? ` • राग ${pad.rag}` : ''}।`,
-      canonicalUrl: `${getCanonicalOrigin()}/pad/${encodeURIComponent(pad.slug || pad.id)}`,
+      title: formatPadSeoTitle(parsedTitle.title, pad.author || 'रसिक संत', granthaLabel),
+      description: formatPadSeoDescription({
+        firstLine,
+        titleClean: parsedTitle.title,
+        romanTitle: romanHook,
+        author: pad.author || 'रसिक संत',
+        granthaLabel,
+        ragaName: pad.rag,
+      }),
+      keywords: buildPadSeoKeywords({
+        padTitle: parsedTitle.title,
+        romanTitle: romanHook,
+        author: pad.author || 'रसिक संत',
+        granthaLabel,
+        ragaName: pad.rag,
+      }),
+      canonicalUrl: `https://bhav.vrindopnishad.in/pad/${encodeURIComponent(pad.slug || pad.id)}`,
     });
   }, [pad, parsedTitle.title, granthaLabel]);
 
@@ -279,7 +363,12 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
       domainLabel = new URL(origin).hostname;
     } catch {}
     const primaryLines = pad.verses?.[0]?.linesDevanagari || fullVerseText.split('\n').slice(0, 6);
-    const meaning = aiReflection || '';
+    const meaning =
+      pad.purport?.trim() ||
+      pad.hindiMeaning?.trim() ||
+      pad.verses?.flatMap((v) => v.linesEnglish || []).filter(Boolean).join(' ').trim() ||
+      aiReflection ||
+      '';
     const stanzas = (pad.verses || []).map((v, idx) => ({
       verseLabel: pad.verses && pad.verses.length > 1
         ? `॥ छन्द ${formatDevanagariNumerals(v.stanzaNumber || idx + 1)} ॥`
@@ -317,23 +406,20 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
       ? 'text-2xl sm:text-[28px] leading-[2]'
       : 'text-xl sm:text-2xl leading-[1.9]';
 
-  const faqs = useMemo(
-    () => [
-      {
-        q: `${parsedTitle.title} के रचयिता कौन हैं और यह किस परंपरा का अंग है?`,
-        a: `इस पावन पद के रचयिता परम पूज्य ${pad?.author || 'ब्रज रसिक संत'} हैं। यह रचना श्री धाम वृन्दावन की नित्य निकुंज रस उपासना परंपरा का पावन अंग है।`,
-      },
-      {
-        q: `यह पद किस ग्रंथ एवं शास्त्रीय राग में संकलित है?`,
-        a: `यह पद '${granthaLabel}' में संकलित है${pad?.rag ? ` और शास्त्रीय राग ${pad.rag} में गाया जाता है` : ''}।`,
-      },
-      {
-        q: `क्या इस पद का शब्दार्थ, रोमन पाठ और भावार्थ भी उपलब्ध है?`,
-        a: `हाँ, ऊपर दिए गए अध्ययन बार से आप ब्रज शब्दार्थ (Word Study), Hinglish/IAST उच्चारण, तथा दिव्य भावार्थ यहीं पढ़ सकते हैं।`,
-      },
-    ],
-    [parsedTitle.title, pad?.author, pad?.rag, granthaLabel]
-  );
+  const faqs = useMemo(() => {
+    const firstLine = pad?.verses?.[0]?.linesDevanagari?.[0] || parsedTitle.title;
+    const romanHook =
+      pad?.verses?.[0]?.linesTransliteration?.[0] ||
+      transliterateDevanagari(firstLine);
+    return buildPadSeoFaqs({
+      padTitle: parsedTitle.title,
+      romanTitle: romanHook,
+      author: pad?.author || 'रसिक संत',
+      granthaLabel,
+      ragaName: pad?.rag,
+      firstLine,
+    });
+  }, [parsedTitle.title, pad?.author, pad?.rag, pad?.verses, granthaLabel]);
 
   if (!pad) {
     return (
@@ -366,17 +452,15 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
     );
   }
 
-  const matchedVideo = findSyncVideoForPad(pad.id, pad.slug, padSlug);
-
   return (
     <div
       ref={zenContainerRef}
       className={
         isZenMode
-          ? `fixed inset-0 z-[920] overflow-y-auto px-3 sm:px-6 pt-3 sm:pt-6 pb-20 ${
+          ? `fixed inset-0 z-[920] overflow-y-auto px-3 sm:px-6 pt-3 sm:pt-6 pb-28 ${
               paperTone === 'chandan' ? 'bg-[#F4EBD6]' : 'bg-[#F3EDE2]'
             }`
-          : 'w-full px-3 sm:px-6 pt-3 sm:pt-5 pb-20'
+          : 'w-full px-3 sm:px-6 pt-3 sm:pt-5 pb-32 md:pb-16'
       }
     >
       <div
@@ -445,10 +529,11 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
                 <button
                   type="button"
                   onClick={() => onOpenInReader(pad)}
+                  title="संपूर्ण ग्रंथ को अखंड पाठ (Continuous Reading) में पढ़ें"
                   className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FEF08A] hover:bg-[#FDE047] text-[#78350F] text-xs font-serif font-bold cursor-pointer transition-colors"
                 >
                   <BookOpen className="w-3.5 h-3.5" />
-                  <span>पूर्ण अध्ययन कक्ष खोलें</span>
+                  <span>अखंड पाठ में पढ़ें</span>
                   <ChevronRight className="w-3.5 h-3.5" />
                 </button>
               )
@@ -529,7 +614,7 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
                     {pad.author}
                   </span>
                   <span className="text-[11px] font-laila text-amber-800 block truncate">
-                    {saintMeta?.tradition || 'श्री वृन्दावन रसिक संत परंपरा'}
+                    {semanticProfile.traditionLabel}
                   </span>
                 </div>
               </a>
@@ -568,26 +653,6 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
                   </button>
                 );
               })()}
-
-              {matchedVideo && (
-                <button
-                  type="button"
-                  aria-pressed={showKirtanVideo}
-                  onClick={() => {
-                    const next = !showKirtanVideo;
-                    if (next) pauseAudioNow();
-                    setShowKirtanVideo(next);
-                  }}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[10px] text-xs font-serif font-bold transition-colors shrink-0 cursor-pointer ${
-                    showKirtanVideo
-                      ? 'bg-[#1C140D] text-[#FEF08A]'
-                      : 'bg-white border border-amber-900/10 text-[#78350F] hover:bg-[#F5EFE3]'
-                  }`}
-                >
-                  <Video className="w-3.5 h-3.5" />
-                  <span>{showKirtanVideo ? 'वीडियो बंद करें' : 'कीर्तन वीडियो'}</span>
-                </button>
-              )}
             </div>
 
             {/* Unified Concentric Comfort & Action Toolbar */}
@@ -596,9 +661,11 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
                 <button
                   type="button"
                   onClick={() => setPaperTone((t) => (t === 'porcelain' ? 'chandan' : 'porcelain'))}
-                  className="px-3 py-1.5 rounded-[8px] bg-white hover:bg-[#F5EFE3] text-xs font-serif font-semibold text-neutral-800 cursor-pointer shadow-[0_1px_2px_rgba(24,24,27,0.03)] transition-colors"
+                  className="px-2.5 sm:px-3 py-1.5 rounded-[8px] bg-white hover:bg-[#F5EFE3] text-xs font-serif font-semibold text-neutral-800 cursor-pointer shadow-[0_1px_2px_rgba(24,24,27,0.03)] transition-colors"
+                  title="पृष्ठ रंग बदलें"
                 >
-                  {paperTone === 'chandan' ? 'पृष्ठ: चन्दन' : 'पृष्ठ: श्वेत'}
+                  <span className="sm:hidden">{paperTone === 'chandan' ? 'चन्दन' : 'श्वेत'}</span>
+                  <span className="hidden sm:inline">{paperTone === 'chandan' ? 'पृष्ठ: चन्दन' : 'पृष्ठ: श्वेत'}</span>
                 </button>
 
                 <div className="inline-flex items-center rounded-[8px] bg-white p-0.5 shadow-[0_1px_2px_rgba(24,24,27,0.03)]">
@@ -607,7 +674,7 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
                       key={sz}
                       type="button"
                       onClick={() => setTextScale(sz)}
-                      className={`px-2.5 py-1 rounded-[6px] text-xs font-bold cursor-pointer transition-colors ${
+                      className={`px-2 sm:px-2.5 py-1 rounded-[6px] text-xs font-bold cursor-pointer transition-colors ${
                         textScale === sz ? 'bg-[#FEF08A] text-[#78350F]' : 'text-neutral-600 hover:text-neutral-900'
                       }`}
                     >
@@ -619,20 +686,21 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
                 <button
                   type="button"
                   onClick={() => setShowRoman((r) => !r)}
-                  className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-[8px] text-xs font-serif font-semibold cursor-pointer transition-colors ${
+                  className={`inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-[8px] text-xs font-serif font-semibold cursor-pointer transition-colors ${
                     showRoman
                       ? 'bg-[#FEF08A] text-[#78350F]'
                       : 'bg-white text-neutral-700 hover:bg-[#F5EFE3] shadow-[0_1px_2px_rgba(24,24,27,0.03)]'
                   }`}
                 >
                   <Globe className="w-3.5 h-3.5" />
-                  <span>रोमन उच्चारण</span>
+                  <span className="sm:hidden">रोमन</span>
+                  <span className="hidden sm:inline">रोमन उच्चारण</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => setIsWordStudyOpen((v) => !v)}
-                  className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-[8px] text-xs font-serif font-semibold cursor-pointer transition-colors ${
+                  className={`inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-[8px] text-xs font-serif font-semibold cursor-pointer transition-colors ${
                     isWordStudyOpen
                       ? 'bg-[#1C140D] text-[#FEF08A]'
                       : 'bg-white text-amber-900 hover:bg-[#F5EFE3] shadow-[0_1px_2px_rgba(24,24,27,0.03)]'
@@ -646,7 +714,7 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
                   type="button"
                   aria-pressed={naadSnap.tanpuraActive}
                   onClick={() => naadAcoustics.toggleTanpura(pad.rag)}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] text-xs font-serif font-semibold cursor-pointer transition-colors ${
+                  className={`inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-[8px] text-xs font-serif font-semibold cursor-pointer transition-colors ${
                     naadSnap.tanpuraActive
                       ? 'bg-[#1C140D] text-[#FEF08A]'
                       : 'bg-white text-amber-900 hover:bg-[#F5EFE3] shadow-[0_1px_2px_rgba(24,24,27,0.03)]'
@@ -654,7 +722,8 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
                   title="शास्त्रीय राग तानपूरा गुंजन"
                 >
                   <Radio className="w-3.5 h-3.5" />
-                  <span>{naadSnap.tanpuraActive ? 'तानपूरा सक्रिय' : 'तानपूरा नाद'}</span>
+                  <span className="sm:hidden">{naadSnap.tanpuraActive ? 'तानपूरा •' : 'तानपूरा'}</span>
+                  <span className="hidden sm:inline">{naadSnap.tanpuraActive ? 'तानपूरा सक्रिय' : 'तानपूरा नाद'}</span>
                 </button>
               </div>
 
@@ -662,19 +731,23 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
                 <button
                   type="button"
                   onClick={handleCopyLinkOrQuote}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] bg-white hover:bg-[#F5EFE3] text-xs font-serif font-semibold text-neutral-700 cursor-pointer shadow-[0_1px_2px_rgba(24,24,27,0.03)] transition-colors"
+                  title="उद्धरण कॉपी करें"
+                  aria-label="उद्धरण कॉपी करें"
+                  className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 rounded-[8px] bg-white hover:bg-[#F5EFE3] text-xs font-serif font-semibold text-neutral-700 cursor-pointer shadow-[0_1px_2px_rgba(24,24,27,0.03)] transition-colors"
                 >
                   {copiedCitation ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
-                  <span>{copiedCitation ? 'कॉपी हुआ' : 'उद्धरण कॉपी'}</span>
+                  <span className="hidden sm:inline">{copiedCitation ? 'कॉपी हुआ' : 'उद्धरण कॉपी'}</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={handleWhatsAppShare}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] bg-emerald-50 hover:bg-emerald-100 text-xs font-serif font-bold text-emerald-800 cursor-pointer transition-colors"
+                  title="व्हाट्सएप पर साझा करें"
+                  aria-label="साझा करें"
+                  className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 rounded-[8px] bg-emerald-50 hover:bg-emerald-100 text-xs font-serif font-bold text-emerald-800 cursor-pointer transition-colors"
                 >
                   <Share2 className="w-3.5 h-3.5" />
-                  <span>साझा करें</span>
+                  <span className="hidden sm:inline">साझा करें</span>
                 </button>
 
                 <button
@@ -694,20 +767,6 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
             </div>
           </header>
 
-          {/* Optional Matched Playable Kirtan Stage (verified public playable embed) */}
-          {matchedVideo && showKirtanVideo && (
-            <VerifiedKirtanStage
-              videoId={matchedVideo.id}
-              title={matchedVideo.title}
-              subtitle={matchedVideo.raga}
-              onTimeUpdate={(t, d, pl) => {
-                setVideoTimeSec(t);
-                if (d > 0) setVideoDurSec(d);
-                setVideoPlaying(pl);
-              }}
-            />
-          )}
-
           {/* 3. Authentic Devanagari Verse Body */}
           <section
             aria-label="मूल पाठ"
@@ -724,13 +783,7 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
 
             {pad.verses && pad.verses.length > 0 ? (() => {
               const totalStanzas = pad.verses.length;
-              let activeStanzaIdx = resolveActiveStanzaIndex(audioSnap, pad.id, totalStanzas);
-              if (activeStanzaIdx < 0 && showKirtanVideo && videoPlaying && totalStanzas > 0) {
-                const dur = videoDurSec > 0 ? videoDurSec : matchedVideo?.durationSec || 240;
-                const intro = dur > 30 ? Math.min(14, dur * 0.05) : 0;
-                const ratio = Math.max(0, Math.min(0.999, (videoTimeSec - intro) / Math.max(10, dur - intro)));
-                activeStanzaIdx = Math.min(totalStanzas - 1, Math.floor(ratio * totalStanzas));
-              }
+              const activeStanzaIdx = resolveActiveStanzaIndex(audioSnap, pad.id, totalStanzas);
 
               return pad.verses.map((stanza, idx) => {
                 const romanLines =
@@ -750,26 +803,27 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
                       }
                     }}
                     title="चरण स्पर्श कर राग स्वर सुनें"
-                    className={`max-w-xl mx-auto text-center space-y-2.5 pb-5 last:pb-0 border-b last:border-b-0 border-amber-900/10 cursor-pointer transition-colors ${
+                    className={`max-w-xl mx-auto text-center space-y-2.5 rounded-[14px] px-4 py-3.5 cursor-pointer transition-colors ${
                       isLiveStanza
-                        ? 'bg-[#FFFDF9] border-l-[3px] border-l-[#D97706] rounded-[12px] px-4 py-3'
-                        : 'rounded-[12px] px-2 py-1 hover:bg-[#FAF6EE]/60'
+                        ? 'bg-amber-500/[0.07] dark:bg-amber-400/[0.08] ring-1 ring-amber-500/25'
+                        : 'hover:bg-[#FAF6EE]/60 dark:hover:bg-amber-950/20'
                     }`}
                   >
                     {pad.verses.length > 1 && (
-                      <div className="flex items-center justify-center gap-2">
-                        <span className="inline-block text-[11px] font-mono font-bold text-amber-800 bg-[#FEF08A]/70 px-2.5 py-0.5 rounded-full">
+                      <div className="flex items-center justify-center">
+                        <span
+                          className={`inline-block text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full transition-colors ${
+                            isLiveStanza
+                              ? 'bg-amber-500/20 text-[#9A3412] dark:text-amber-200 ring-1 ring-amber-500/35'
+                              : 'text-amber-800 bg-[#FEF08A]/70'
+                          }`}
+                        >
                           चरण {formatDevanagariNumerals(stanza.stanzaNumber || idx + 1)}
                         </span>
-                        {isLiveStanza && (
-                          <span className="inline-block text-[10px] font-serif font-semibold text-[#B45309]">
-                            सक्रिय पाठ
-                          </span>
-                        )}
                       </div>
                     )}
 
-                    <div className={`font-rozha text-[#18181B] space-y-1.5 ${verseSizeClass}`}>
+                    <div className={`font-laila font-medium text-[#18181B] space-y-1.5 leading-[1.95] ${verseSizeClass}`}>
                       {stanza.linesDevanagari.map((line, lIdx) => (
                         <p key={lIdx} className="m-0">
                           {line}
@@ -800,7 +854,7 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
                 );
               })
             })() : (
-              <p className={`text-center font-rozha text-[#18181B] ${verseSizeClass}`}>
+              <p className={`text-center font-laila font-medium text-[#18181B] leading-[1.95] ${verseSizeClass}`}>
                 {parsedTitle.title}
               </p>
             )}
@@ -922,53 +976,71 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
             </section>
           )}
 
-          {/* 6. Previous / Next Pad Navigation */}
-          {(prevPad || nextPad) && (
-            <nav aria-label="क्रमिक पद नेविगेशन" className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {prevPad ? (
-                <a
-                  href={`/pad/${encodeURIComponent(prevPad.slug || prevPad.id)}`}
-                  onClick={(e) => {
-                    if (onSelectPad && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
-                      e.preventDefault();
-                      onSelectPad(prevPad.slug || prevPad.id, prevPad);
-                    }
-                  }}
-                  className="rounded-[16px] bg-[#FAF8F4] hover:bg-[#FEFCE8] p-4 flex items-center gap-3 no-underline transition-colors"
-                >
-                  <ArrowLeft className="w-4 h-4 text-amber-800 shrink-0" />
-                  <div className="min-w-0">
-                    <span className="text-[10px] font-mono uppercase text-neutral-500 block">पिछला पद</span>
-                    <span className="font-serif font-bold text-sm text-[#18181B] truncate block">
-                      {extractPurePadaTitle(prevPad.titleDevanagari).title}
-                    </span>
-                  </div>
-                </a>
-              ) : (
-                <div className="hidden sm:block" />
+          {/* 6. Previous / Next Pad Navigation + Direct Continuous Stream Entry */}
+          {(prevPad || nextPad || onOpenInReader) && (
+            <div className="space-y-2.5">
+              {(prevPad || nextPad) && (
+                <nav aria-label="क्रमिक पद नेविगेशन" className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {prevPad ? (
+                    <a
+                      href={`/pad/${encodeURIComponent(prevPad.slug || prevPad.id)}`}
+                      onClick={(e) => {
+                        if (onSelectPad && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
+                          e.preventDefault();
+                          onSelectPad(prevPad.slug || prevPad.id, prevPad);
+                        }
+                      }}
+                      className="rounded-[16px] bg-[#FAF8F4] hover:bg-[#FEFCE8] p-4 flex items-center gap-3 no-underline transition-colors"
+                    >
+                      <ArrowLeft className="w-4 h-4 text-amber-800 shrink-0" />
+                      <div className="min-w-0">
+                        <span className="text-[10px] font-mono uppercase text-neutral-500 block">पिछला पद</span>
+                        <span className="font-serif font-bold text-sm text-[#18181B] truncate block">
+                          {extractPurePadaTitle(prevPad.titleDevanagari).title}
+                        </span>
+                      </div>
+                    </a>
+                  ) : (
+                    <div className="hidden sm:block" />
+                  )}
+
+                  {nextPad && (
+                    <a
+                      href={`/pad/${encodeURIComponent(nextPad.slug || nextPad.id)}`}
+                      onClick={(e) => {
+                        if (onSelectPad && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
+                          e.preventDefault();
+                          onSelectPad(nextPad.slug || nextPad.id, nextPad);
+                        }
+                      }}
+                      className="rounded-[16px] bg-[#FAF8F4] hover:bg-[#FEFCE8] p-4 flex items-center justify-between gap-3 text-right no-underline transition-colors"
+                    >
+                      <div className="min-w-0 flex-1">
+                        <span className="text-[10px] font-mono uppercase text-neutral-500 block">अगला पद</span>
+                        <span className="font-serif font-bold text-sm text-[#18181B] truncate block">
+                          {extractPurePadaTitle(nextPad.titleDevanagari).title}
+                        </span>
+                      </div>
+                      <ArrowRight className="w-4 h-4 text-amber-800 shrink-0" />
+                    </a>
+                  )}
+                </nav>
               )}
 
-              {nextPad && (
-                <a
-                  href={`/pad/${encodeURIComponent(nextPad.slug || nextPad.id)}`}
-                  onClick={(e) => {
-                    if (onSelectPad && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
-                      e.preventDefault();
-                      onSelectPad(nextPad.slug || nextPad.id, nextPad);
-                    }
-                  }}
-                  className="rounded-[16px] bg-[#FAF8F4] hover:bg-[#FEFCE8] p-4 flex items-center justify-between gap-3 text-right no-underline transition-colors"
-                >
-                  <div className="min-w-0 flex-1">
-                    <span className="text-[10px] font-mono uppercase text-neutral-500 block">अगला पद</span>
-                    <span className="font-serif font-bold text-sm text-[#18181B] truncate block">
-                      {extractPurePadaTitle(nextPad.titleDevanagari).title}
-                    </span>
-                  </div>
-                  <ArrowRight className="w-4 h-4 text-amber-800 shrink-0" />
-                </a>
+              {onOpenInReader && (
+                <div className="flex justify-center pt-1">
+                  <button
+                    type="button"
+                    onClick={() => onOpenInReader(pad)}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1C140D] hover:bg-[#2F2217] text-[#FEF08A] text-xs font-serif font-bold cursor-pointer transition-colors"
+                  >
+                    <BookOpen className="w-4 h-4 shrink-0" />
+                    <span>संपूर्ण ग्रंथ अखंड पाठ (Continuous Reading) में पढ़ें</span>
+                    <ChevronRight className="w-4 h-4 shrink-0" />
+                  </button>
+                </div>
               )}
-            </nav>
+            </div>
           )}
 
           {/* 7. FAQ Section matching Rich Snippets Schema (hidden during Zen focus contemplation) */}

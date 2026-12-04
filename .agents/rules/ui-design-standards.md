@@ -21,3 +21,8 @@ description: Enforce Warm Sanctuary UI craft standards including mandatory slidi
 
 4. **Anti-Hover Discipline**:
    - Never add generic AI hover lift effects (`hover:-translate-y-*`, `hover:scale-*`) on cards or buttons unless explicitly requested. Use quiet background/color shifts and subtle tactile active feedback (`active:scale-95`).
+
+5. **The "Settled Room" Discipline, Smart-Default Restraint & Dedicated Reader Typography**:
+   - Never clutter audio players or reader drawers by exposing rarely used customization switches (`C#/D/E/G#` pitch keys, sound-bed pickers, speed sliders, or stacked micro-bars). Engineer optimal defaults seamlessly inside the engine and keep only essential primary actions upfront (`स्वर पाठ | वेणु नाद`, `तानपूरा`, queue, playback transport) so the workspace feels like a calm, settled room where everything sits in one obvious, discoverable place.
+   - Always render main verse & reading content on [DedicatedPadReadingView.tsx](file:///Users/sakhi/code/vrindopnisad/src/components/reader/DedicatedPadReadingView.tsx) in `Laila` (`font-laila`) rather than heavy display serifs (`font-rozha`) for effortless long-form readability.
+

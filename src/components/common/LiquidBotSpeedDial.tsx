@@ -1,11 +1,8 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import {
-  BookOpen,
-  Sparkles,
   X,
   Send,
   Square,
-  Users,
   Trash2,
   ArrowUpRight,
   Copy,
@@ -51,12 +48,7 @@ const SOURCE_SHORT_MAP: Record<BotResponseSource, string> = {
   local: 'Offline Grounded',
 };
 
-export const LiquidBotSpeedDial: React.FC<LiquidBotSpeedDialProps> = ({
-  onOpenSearch,
-  onNavigatePadavali,
-  hasFloatingAudio = false,
-}) => {
-  const [open, setOpen] = useState(false);
+export const LiquidBotSpeedDial: React.FC<LiquidBotSpeedDialProps> = () => {
   const [modalOpen, setModalOpen] = useState(false);
   const [currentAgent, setCurrentAgent] = useState<SanctuaryBotAgent>(SANCTUARY_BOTS[0]);
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -84,7 +76,6 @@ export const LiquidBotSpeedDial: React.FC<LiquidBotSpeedDialProps> = ({
   const [isNightRest, setIsNightRest] = useState(false);
   const [isTabHidden, setIsTabHidden] = useState(false);
 
-  const dialRef = useRef<HTMLDivElement>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const abortRef = useRef<AbortController | null>(null);
   const idleTimerRef = useRef<number | null>(null);
@@ -117,17 +108,6 @@ export const LiquidBotSpeedDial: React.FC<LiquidBotSpeedDialProps> = ({
   }, [wakeFromIdle]);
 
   useEffect(() => {
-    if (!open) return;
-    const handlePointerDown = (e: PointerEvent) => {
-      if (dialRef.current && !dialRef.current.contains(e.target as Node)) {
-        setOpen(false);
-      }
-    };
-    window.addEventListener('pointerdown', handlePointerDown);
-    return () => window.removeEventListener('pointerdown', handlePointerDown);
-  }, [open]);
-
-  useEffect(() => {
     const handleOpen = (e: Event) => {
       const detail = (e as CustomEvent<{ agentId?: string }>)?.detail;
       if (detail?.agentId) {
@@ -135,7 +115,6 @@ export const LiquidBotSpeedDial: React.FC<LiquidBotSpeedDialProps> = ({
         if (matched) setCurrentAgent(matched);
       }
       setModalOpen(true);
-      setOpen(false);
     };
     window.addEventListener('open-sanctuary-assistant', handleOpen);
     return () => window.removeEventListener('open-sanctuary-assistant', handleOpen);
@@ -157,17 +136,6 @@ export const LiquidBotSpeedDial: React.FC<LiquidBotSpeedDialProps> = ({
     abortRef.current?.abort();
     abortRef.current = null;
   }, []);
-
-  const handleAction = (type: 'assistant' | 'search' | 'padavali') => {
-    setOpen(false);
-    if (type === 'assistant') {
-      setModalOpen(true);
-    } else if (type === 'search') {
-      onOpenSearch?.();
-    } else if (type === 'padavali') {
-      onNavigatePadavali?.();
-    }
-  };
 
   const handleSend = async (textToSend?: string) => {
     const q = (textToSend ?? inputQuery).trim();
@@ -315,73 +283,10 @@ export const LiquidBotSpeedDial: React.FC<LiquidBotSpeedDialProps> = ({
     });
   };
 
+  if (!modalOpen) return null;
+
   return (
     <>
-      <div
-        data-nosnippet
-        ref={dialRef}
-        className={`liquid-speed-dial-anchor ${hasFloatingAudio ? 'has-audio-bar' : ''}`}
-      >
-        <div className={`fast-dial-stack ${open ? 'is-open' : ''}`}>
-          <button
-            type="button"
-            className="round-btn fast-dial-item"
-            style={{ '--dx': '-64px', '--dy': '0px' } as React.CSSProperties}
-            onClick={() => handleAction('padavali')}
-            title="Open Padavali"
-            aria-label="Open Padavali Scriptures"
-            tabIndex={open ? 0 : -1}
-          >
-            <BookOpen className="w-4 h-4 text-[#FEF08A]" />
-          </button>
-
-          <button
-            type="button"
-            className="round-btn fast-dial-item"
-            style={{ '--dx': '-48px', '--dy': '-48px' } as React.CSSProperties}
-            onClick={() => handleAction('search')}
-            title="Spotlight Search"
-            aria-label="Search Sacred Corpus"
-            tabIndex={open ? 0 : -1}
-          >
-            <Sparkles className="w-4 h-4 text-[#FEF08A]" />
-          </button>
-
-          <button
-            type="button"
-            className="round-btn fast-dial-item"
-            style={{ '--dx': '0px', '--dy': '-64px' } as React.CSSProperties}
-            onClick={() => handleAction('assistant')}
-            title={`Quick Chat (${currentAgent.name})`}
-            aria-label="Open Quick Bot Chat"
-            tabIndex={open ? 0 : -1}
-          >
-            <Users className="w-4 h-4 text-[#FEF08A]" />
-          </button>
-
-          <button
-            type="button"
-            className="round-btn round-btn-main"
-            onClick={() => setOpen((o) => !o)}
-            aria-expanded={open}
-            aria-label={open ? 'Close bot launcher' : 'Open interactive bots'}
-            title="14 Sanctuary Sahayak Bots"
-          >
-            {open ? (
-              <X className="w-5 h-5 text-[#FEF08A]" />
-            ) : (
-              <SanctuaryBotAvatar
-                agent={currentAgent}
-                size={34}
-                animated={true}
-                working={isTyping}
-                state={activeBotState}
-              />
-            )}
-          </button>
-        </div>
-      </div>
-
       {modalOpen && (
         <div
           data-nosnippet

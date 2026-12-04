@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, lazy, Suspense } from 'react';
 import {
   Compass,
   Sparkles,
@@ -8,9 +8,6 @@ import {
   Search,
   Menu,
   X,
-  Sun,
-  Moon,
-  ChevronRight,
   ChevronDown,
   ScrollText,
   Feather,
@@ -32,6 +29,13 @@ import { SadhanaState } from '../../types/devotional';
 import { useSoftPresence } from '../../hooks/useSoftPresence';
 import { extractPurePadaTitle } from '../../utils/padaTitle';
 import { queueAgentEvent } from '../../utils/agentQueue';
+
+const LazySangrahaDesktopPopover = lazy(() =>
+  import('./NavbarMenus').then((m) => ({ default: m.SangrahaDesktopPopover }))
+);
+const LazyMobileExploreDrawer = lazy(() =>
+  import('./NavbarMenus').then((m) => ({ default: m.MobileExploreDrawer }))
+);
 
 interface DynamicNotchNavbarProps {
   activeTab: NavTab;
@@ -166,6 +170,7 @@ export const DynamicNotchNavbar: React.FC<DynamicNotchNavbarProps> = ({
   const [isSangrahaOpen, setIsSangrahaOpen] = useState(false);
   const { isRendered: isSangrahaRendered, isClosing: isSangrahaClosing } = useSoftPresence(isSangrahaOpen, 220);
   const sangrahaRef = useRef<HTMLDivElement>(null);
+  const sangrahaDropdownRef = useRef<HTMLDivElement>(null);
 
   const isSangrahaActive =
     isKnowledgeActive ||
@@ -191,7 +196,11 @@ export const DynamicNotchNavbar: React.FC<DynamicNotchNavbarProps> = ({
         }
       }
       if (isSangrahaOpen) {
-        if (sangrahaRef.current && !sangrahaRef.current.contains(target)) {
+        if (
+          sangrahaRef.current &&
+          !sangrahaRef.current.contains(target) &&
+          (!sangrahaDropdownRef.current || !sangrahaDropdownRef.current.contains(target))
+        ) {
           setIsSangrahaOpen(false);
         }
       }
@@ -317,6 +326,7 @@ export const DynamicNotchNavbar: React.FC<DynamicNotchNavbarProps> = ({
         />
       )}
       <header
+        data-nosnippet="true"
         style={{
           transform: hideOnScroll && !isMenuRendered ? 'translate3d(0, -100%, 0)' : 'translate3d(0, 0, 0)',
           transition: 'transform 340ms cubic-bezier(0.22, 1, 0.36, 1), opacity 280ms cubic-bezier(0.22, 1, 0.36, 1)',
@@ -356,11 +366,12 @@ export const DynamicNotchNavbar: React.FC<DynamicNotchNavbarProps> = ({
             </div>
 
             {/* 2. Center: Open Borderless Navigation Rail (Desktop & Tablet >= md) */}
+            <div className="relative hidden md:flex items-center min-w-0 max-w-full">
             <nav
               ref={navRef}
               dir="ltr"
               aria-label="Main Navigation Menu"
-              className="relative hidden md:flex items-center gap-0.5 xl:gap-1 min-w-0 max-w-full overflow-x-auto no-scrollbar"
+              className="relative flex items-center gap-0.5 xl:gap-1 min-w-0 max-w-full overflow-x-auto no-scrollbar"
             >
               {/* Dynamic Elastic Sliding Indicator Bar */}
               {indicatorStyle.ready && (
@@ -388,7 +399,7 @@ export const DynamicNotchNavbar: React.FC<DynamicNotchNavbarProps> = ({
                     onClick={() => handleSelectNav(item.id)}
                     className={`relative z-10 flex items-center gap-1.5 px-3 lg:px-3.5 xl:px-4 py-2 rounded-full text-xs font-semibold transition-colors duration-150 cursor-pointer whitespace-nowrap ${
                       isActive
-                        ? 'text-[#1C140D] font-bold'
+                        ? 'text-[#1C140D] font-bold vrind-on-gold'
                         : 'text-[#6E675F] hover:text-[#1C140D] hover:bg-[#FAF6EE]'
                     }`}
                   >
@@ -399,7 +410,7 @@ export const DynamicNotchNavbar: React.FC<DynamicNotchNavbarProps> = ({
                 );
               })}
 
-              {/* Sangraha Dropdown Menu for Desktop */}
+              {/* Sangraha Dropdown Trigger inside scrollable nav */}
               <div ref={sangrahaRef} className="relative z-10">
                 <button
                   type="button"
@@ -412,8 +423,8 @@ export const DynamicNotchNavbar: React.FC<DynamicNotchNavbarProps> = ({
                   onClick={() => setIsSangrahaOpen((prev) => !prev)}
                   className={`flex items-center gap-1 px-2.5 lg:px-3 py-1.5 rounded-full text-xs font-semibold transition-colors duration-200 cursor-pointer ${
                     isSangrahaActive
-                      ? 'text-[#18181B] font-bold'
-                      : 'text-[#71717A] hover:text-[#18181B]'
+                      ? 'text-[#18181B] font-bold vrind-on-gold'
+                      : 'text-[#71717A] hover:text-[#18181B] hover:bg-[#FAF6EE]'
                   }`}
                   aria-expanded={isSangrahaOpen}
                   aria-haspopup="true"
@@ -422,86 +433,26 @@ export const DynamicNotchNavbar: React.FC<DynamicNotchNavbarProps> = ({
                   <span>संग्रह</span>
                   <ChevronDown className={`w-3 h-3 text-neutral-500 transition-transform duration-200 ${isSangrahaOpen ? 'rotate-180' : ''}`} />
                 </button>
-
-                {isSangrahaRendered && (
-                  <div
-                    className={`absolute top-full right-0 mt-2 w-[390px] lg:w-[420px] bg-white rounded-[22px] p-3 shadow-[0_14px_40px_rgba(24,24,27,0.14)] grid grid-cols-2 gap-2.5 origin-top-right z-50 text-[#18181B] ${
-                      isSangrahaClosing ? 'popover-exit' : 'popover-enter'
-                    }`}
-                    onClick={(e) => e.stopPropagation()}
-                  >
-                    <div className="space-y-1">
-                      <div className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-neutral-400 font-mono">
-                        पावन संकलन
-                      </div>
-                      {COLLECTION_ITEMS.map((item) => {
-                        const ItemIcon = item.icon;
-                        const isItemActive = !isKnowledgeActive && activeTab === item.id;
-                        return (
-                          <button
-                            key={item.id}
-                            type="button"
-                            onClick={() => {
-                              handleSelectNav(item.id);
-                              setIsSangrahaOpen(false);
-                            }}
-                            className={`w-full text-left flex items-center gap-2 p-2 rounded-[12px] transition-colors cursor-pointer ${
-                              isItemActive
-                                ? 'bg-[#FEF08A] text-[#78350F] font-bold'
-                                : 'hover:bg-[#FAF8F4] text-neutral-800'
-                            }`}
-                          >
-                            <div className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 ${isItemActive ? 'bg-white text-amber-900' : 'bg-[#FAF8F4] text-neutral-600'}`}>
-                              <ItemIcon className="w-3.5 h-3.5" />
-                            </div>
-                            <div className="min-w-0 flex-1">
-                              <div className="text-xs leading-tight font-serif truncate">{item.label}</div>
-                              <div className="text-[10px] text-neutral-500 truncate">{item.sublabel}</div>
-                            </div>
-                          </button>
-                        );
-                      })}
-                    </div>
-
-                    <div className="space-y-1 pl-2 border-l border-amber-900/[0.08]">
-                      <div className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-neutral-400 font-mono">
-                        राग व ज्ञानकोश
-                      </div>
-                      {STUDY_HUB_ITEMS.map((linkItem) => {
-                        const HubIcon = linkItem.icon;
-                        const isHubActive = activeSpecialView === linkItem.viewType;
-                        return (
-                          <a
-                            key={linkItem.path}
-                            href={linkItem.path}
-                            aria-current={isHubActive ? 'page' : undefined}
-                            onClick={(e) => {
-                              if (onNavigatePath && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
-                                e.preventDefault();
-                                onNavigatePath(linkItem.path);
-                                setIsSangrahaOpen(false);
-                              }
-                            }}
-                            className={`w-full text-left flex items-center gap-2 px-2 py-1.5 rounded-[10px] transition-colors no-underline ${
-                              isHubActive
-                                ? 'bg-[#FEF08A] text-[#78350F] font-bold'
-                                : 'hover:bg-[#FAF8F4] text-neutral-800'
-                            }`}
-                          >
-                            <HubIcon className={`w-3.5 h-3.5 shrink-0 ${isHubActive ? 'text-amber-900' : 'text-amber-700/80'}`} />
-                            <div className="min-w-0 flex-1">
-                              <div className="text-xs font-serif font-semibold truncate">{linkItem.label}</div>
-                              <div className="text-[10px] text-neutral-500 truncate">{linkItem.sub}</div>
-                            </div>
-                            <ChevronRight className="w-3 h-3 text-neutral-400 shrink-0" />
-                          </a>
-                        );
-                      })}
-                    </div>
-                  </div>
-                )}
               </div>
             </nav>
+
+            {isSangrahaRendered && (
+              <Suspense fallback={null}>
+                <LazySangrahaDesktopPopover
+                  dropdownRef={sangrahaDropdownRef}
+                  isClosing={isSangrahaClosing}
+                  isKnowledgeActive={isKnowledgeActive}
+                  activeTab={activeTab}
+                  activeSpecialView={activeSpecialView}
+                  collectionItems={COLLECTION_ITEMS}
+                  studyHubItems={STUDY_HUB_ITEMS}
+                  onSelectNav={handleSelectNav}
+                  onNavigatePath={onNavigatePath}
+                  onClose={() => setIsSangrahaOpen(false)}
+                />
+              </Suspense>
+            )}
+            </div>
 
             {/* 3. Right: Borderless Tonal Actions Deck */}
             <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
@@ -515,7 +466,7 @@ export const DynamicNotchNavbar: React.FC<DynamicNotchNavbarProps> = ({
                 }}
                 aria-label="Open 14 Interactive Bots Hub"
                 title="AI Sakha • 14 Interactive Bots"
-                className="flex items-center justify-center gap-1.5 w-8 h-8 sm:w-auto sm:px-3 sm:h-9 rounded-full bg-[#FEF08A] hover:bg-[#FDE047] text-[#78350F] text-xs font-bold transition-colors cursor-pointer shrink-0"
+                className="flex items-center justify-center gap-1.5 w-8 h-8 sm:w-auto sm:px-3 sm:h-9 rounded-full bg-[#FEF08A] hover:bg-[#FDE047] text-[#78350F] vrind-on-gold text-xs font-bold transition-colors cursor-pointer shrink-0"
               >
                 <Bot className="w-3.5 h-3.5 stroke-[2.3]" />
                 <span className="hidden lg:inline text-xs">14 Bots</span>
@@ -551,8 +502,8 @@ export const DynamicNotchNavbar: React.FC<DynamicNotchNavbarProps> = ({
                   title={isPlayingAudio ? 'Pause Sacred Audio' : 'Play Sacred Audio'}
                   className={`w-5 h-5 rounded-full flex items-center justify-center transition-colors cursor-pointer font-bold ${
                     isPlayingAudio
-                      ? 'bg-[#B45309] text-white'
-                      : 'bg-[#FEF08A] text-[#1C140D]'
+                      ? 'bg-[#B45309] text-white vrind-on-brand'
+                      : 'bg-[#FEF08A] text-[#1C140D] vrind-on-gold'
                   }`}
                 >
                   {isPlayingAudio ? (
@@ -611,185 +562,24 @@ export const DynamicNotchNavbar: React.FC<DynamicNotchNavbarProps> = ({
 
         {/* Mobile Structured 3-Shelf Explore Drawer (Floats cleanly as true overlay with 0px background layout shift) */}
         {isMenuRendered && (
-          <div
-            ref={mobileMenuRef}
-            onClick={(e) => e.stopPropagation()}
-            className={`md:hidden absolute top-full left-3 right-3 sm:left-6 sm:right-6 z-50 pointer-events-auto mt-2 p-3 sm:p-4 rounded-[24px] bg-white border border-amber-900/10 shadow-[0_14px_40px_rgba(24,24,27,0.16)] space-y-3.5 max-h-[calc(100dvh-76px)] overflow-y-auto no-scrollbar text-[#18181B] origin-top ${
-              isMenuClosing ? 'apple-view-exit' : 'apple-view-enter'
-            }`}
-          >
-            {/* Current Location Breadcrumb & Quick Home Return (User always knows where they are) */}
-            <div className="flex items-center justify-between gap-2 px-3 py-2 rounded-[14px] bg-[#FAF6EE] border border-amber-900/10">
-              <div className="min-w-0 flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-amber-600 shrink-0" aria-hidden="true" />
-                <div className="min-w-0">
-                  <div className="text-[9.5px] font-mono uppercase tracking-wider text-amber-900/65 font-bold">
-                    वर्तमान पृष्ठ · Location
-                  </div>
-                  <div className="text-xs font-serif font-bold text-[#1C140D] truncate">
-                    {activeMobileContext ? activeMobileContext.label : 'गृह आश्रम · Home Sanctuary'}
-                  </div>
-                </div>
-              </div>
-              {activeMobileContext && (
-                <button
-                  type="button"
-                  onClick={() => handleSelectNav('smaran')}
-                  className="shrink-0 h-7 px-2.5 rounded-full bg-white hover:bg-[#FEF08A] text-[#78350F] border border-amber-900/10 text-[10.5px] font-sans font-bold cursor-pointer transition-colors"
-                >
-                  ← Home
-                </button>
-              )}
-            </div>
-
-            {/* Global Search Trigger */}
-            {onOpenSearch && (
-              <button
-                type="button"
-                onClick={() => {
-                  onOpenSearch();
-                  setIsMobileMenuOpen(false);
-                }}
-                className="w-full h-10 px-3.5 rounded-[14px] bg-[#FAF8F4] hover:bg-[#F5EFE3] text-neutral-700 flex items-center justify-between text-xs font-medium cursor-pointer transition-colors"
-              >
-                <div className="flex items-center gap-2 min-w-0">
-                  <Search className="w-4 h-4 text-amber-800 shrink-0" />
-                  <span className="text-neutral-600 truncate">पद, संत, राग या ग्रंथ खोजें...</span>
-                </div>
-                <kbd className="text-[10px] font-mono text-amber-900/70 bg-white px-1.5 py-0.5 rounded-[6px] shrink-0">
-                  ⌘K
-                </kbd>
-              </button>
-            )}
-
-            {/* Shelf 1: पावन संग्रह · Explore Collections (Symmetric 2x2) */}
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between px-1">
-                <span className="text-[10.5px] font-bold uppercase tracking-wider text-amber-900/70 font-mono">
-                  पावन संग्रह · Collections
-                </span>
-                <span className="text-[10px] text-neutral-400 font-serif">उपासना · कथा · तीर्थ</span>
-              </div>
-              <div className="grid grid-cols-2 gap-2">
-                {COLLECTION_ITEMS.map((item) => {
-                  const Icon = item.icon;
-                  const isItemActive = !isKnowledgeActive && activeTab === item.id;
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => handleSelectNav(item.id)}
-                      className={`flex items-center gap-2.5 p-2.5 rounded-[16px] text-left transition-colors cursor-pointer ${
-                        isItemActive
-                          ? 'bg-[#FEF08A] text-[#78350F] font-bold shadow-2xs'
-                          : 'bg-[#FAF8F4] hover:bg-[#F5EFE3] text-[#18181B]'
-                      }`}
-                    >
-                      <div className={`w-8 h-8 rounded-[11px] flex items-center justify-center shrink-0 ${isItemActive ? 'bg-white text-amber-900' : item.tone}`}>
-                        <Icon className="w-4 h-4 stroke-[2.1]" />
-                      </div>
-                      <div className="min-w-0">
-                        <div className="font-devanagari font-bold text-xs leading-tight truncate">
-                          {item.shortMobile}
-                        </div>
-                        <div className="text-[10px] text-neutral-500 font-medium truncate mt-0.5">
-                          {item.enCue}
-                        </div>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Shelf 2: अध्ययन व कोष · Study & Reference Hubs (Symmetric 2x3 with Shared Icons) */}
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between px-1">
-                <span className="text-[10.5px] font-bold uppercase tracking-wider text-amber-900/70 font-mono">
-                  अध्ययन कोष · Study Hubs
-                </span>
-                <span className="text-[10px] text-neutral-400 font-serif">राग · शब्दकोश · पर्व</span>
-              </div>
-              <div className="grid grid-cols-2 gap-1.5">
-                {STUDY_HUB_ITEMS.map((linkItem) => {
-                  const HubIcon = linkItem.icon;
-                  const isHubActive = activeSpecialView === linkItem.viewType;
-                  return (
-                    <a
-                      key={linkItem.path}
-                      href={linkItem.path}
-                      aria-current={isHubActive ? 'page' : undefined}
-                      onClick={(e) => {
-                        if (onNavigatePath && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
-                          e.preventDefault();
-                          onNavigatePath(linkItem.path);
-                          setIsMobileMenuOpen(false);
-                        }
-                      }}
-                      className={`flex items-center gap-2 p-2 rounded-[14px] no-underline transition-colors ${
-                        isHubActive
-                          ? 'bg-[#FEF08A] text-[#78350F] font-bold'
-                          : 'bg-[#FAF8F4] hover:bg-[#F5EFE3] text-[#18181B]'
-                      }`}
-                    >
-                      <div className={`w-7 h-7 rounded-[9px] flex items-center justify-center shrink-0 ${isHubActive ? 'bg-white text-amber-900' : 'bg-white text-amber-800'}`}>
-                        <HubIcon className="w-3.5 h-3.5" />
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <div className="text-xs font-serif font-bold truncate leading-tight">
-                          {linkItem.shortMobile}
-                        </div>
-                        <div className="text-[9.5px] text-neutral-500 truncate">
-                          {linkItem.sub}
-                        </div>
-                      </div>
-                    </a>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Shelf 3: त्वरित साधन · Quick Sanctuary Tools */}
-            <div className="pt-2.5 border-t border-amber-900/[0.08]">
-              <div className="grid grid-cols-2 gap-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    queueAgentEvent('open-agent-hub', {});
-                    window.dispatchEvent(new CustomEvent('open-agent-hub', { detail: {} }));
-                    setIsMobileMenuOpen(false);
-                  }}
-                  className="px-3 py-2 rounded-[14px] bg-[#FEF08A] hover:bg-[#FDE047] text-xs font-serif font-bold text-[#78350F] flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
-                >
-                  <Bot className="w-3.5 h-3.5 shrink-0" />
-                  <span className="truncate">Sakhi · Sakha (14)</span>
-                </button>
-
-                {onOpenFocus ? (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onOpenFocus();
-                      setIsMobileMenuOpen(false);
-                    }}
-                    className="px-3 py-2 rounded-[14px] bg-[#1C140D] text-[#FEF08A] text-xs font-serif font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
-                  >
-                    {['शयन', 'मंगला'].includes(ashtayama.nameDevanagari) ? (
-                      <Moon className="w-3.5 h-3.5 shrink-0" />
-                    ) : (
-                      <Sun className="w-3.5 h-3.5 shrink-0" />
-                    )}
-                    <span className="truncate">ध्यान कक्ष</span>
-                  </button>
-                ) : (
-                  <div className="px-3 py-2 rounded-[14px] bg-[#FAF8F4] text-xs font-serif font-bold text-amber-900 flex items-center justify-center gap-1.5">
-                    <Sparkles className="w-3.5 h-3.5 shrink-0" />
-                    <span className="truncate">{ashtayama.nameDevanagari} वेला</span>
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
+          <Suspense fallback={null}>
+            <LazyMobileExploreDrawer
+              mobileMenuRef={mobileMenuRef}
+              isClosing={isMenuClosing}
+              activeTab={activeTab}
+              activeSpecialView={activeSpecialView}
+              isKnowledgeActive={isKnowledgeActive}
+              activeMobileContextLabel={activeMobileContext?.label}
+              ashtayamaNameDevanagari={ashtayama.nameDevanagari}
+              collectionItems={COLLECTION_ITEMS}
+              studyHubItems={STUDY_HUB_ITEMS}
+              onSelectNav={handleSelectNav}
+              onNavigatePath={onNavigatePath}
+              onOpenSearch={onOpenSearch}
+              onOpenFocus={onOpenFocus}
+              onCloseMobileMenu={() => setIsMobileMenuOpen(false)}
+            />
+          </Suspense>
         )}
       </div>
     </header>

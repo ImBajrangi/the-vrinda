@@ -107,27 +107,6 @@
     "verseNumber": 36
   },
   {
-    "id": "uchisthamrit-bhuktvaiv-charitam-shravanamstvaiv-smran-shri-hita-harivansh-mahaprabhu-shri-radha-sudha-nidhi-240",
-    "collectionId": "rasik-charitra-katha",
-    "index": 6,
-    "titleDevanagari": "उच्छिष्टामृत भुक्तवैव चरितं श्रृण्वंस्तवैव स्मरन् - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (240)",
-    "author": "श्री हित हरिवंश महाप्रभु",
-    "slug": "uchisthamrit-bhuktvaiv-charitam-shravanamstvaiv-smran-shri-hita-harivansh-mahaprabhu-shri-radha-sudha-nidhi-240",
-    "verses": [
-      {
-        "stanzaNumber": 1,
-        "linesDevanagari": [
-          "उच्छिष्टामृत भुक्तवैव चरितं श्रृण्वंस्तवैव स्मरन्, पादाम्भोज रजस्तवैव विचरन्कुञ्जास्तवैवालयान्।",
-          "गायन्दिव्य गुणांस्त्तवैव रसदे पश्यंस्तवैवकृतिं, श्रीराधे तनुवाङ्गनोमनोभिरमलै: सोहं तवैवाश्रित:॥",
-          "- श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (240)"
-        ]
-      }
-    ],
-    "chapterId": "ch-श्री राधा सुधा निधि",
-    "chapterName": "श्री राधा सुधा निधि",
-    "verseNumber": 240
-  },
-  {
     "id": "gyan-katha-seekhi-ghani-prashan-karat-ati-goodh-shri-narayan-swami-anurag-ras-43",
     "collectionId": "rasik-charitra-katha",
     "index": 7,
@@ -3068,28 +3047,5 @@
     "chapterId": "ch-सामान्य पद",
     "chapterName": "सामान्य पद",
     "verseNumber": 113
-  },
-  {
-    "id": "yad-govindakathasudharasahrade-shri-hita-harivansh-mahaprabhu-shri-radha-sudha-nidhi-114",
-    "collectionId": "rasik-charitra-katha",
-    "index": 114,
-    "titleDevanagari": "यद्गोविन्द-कथा-सुधा-रस-हृदे - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (114)",
-    "author": "श्री रसिक चरित",
-    "slug": "yad-govindakathasudharasahrade-shri-hita-harivansh-mahaprabhu-shri-radha-sudha-nidhi-114",
-    "verses": [
-      {
-        "stanzaNumber": 1,
-        "linesDevanagari": [
-          "यद्गोविन्द-कथा-सुधा-रस-हृदे चेतो मया जृम्भितम्,",
-          "यद्वा तद्गुण कीर्त्तनार्चन विभूषाद्यैर्दिनं प्रापितम्।",
-          "यद्यत्प्रीतिरकारि तत्प्रिय-जनेष्वात्यन्तिकी तेन मे,",
-          "गोपेन्द्रात्मज जीवन-प्रणयिनी श्रीराधिका तुष्यतु॥",
-          "- श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (114)"
-        ]
-      }
-    ],
-    "chapterId": "ch-सामान्य पद",
-    "chapterName": "सामान्य पद",
-    "verseNumber": 114
   }
 ]

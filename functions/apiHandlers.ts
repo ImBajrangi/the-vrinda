@@ -23,6 +23,22 @@ export interface EdgeExecutionContext {
   waitUntil: (promise: Promise<any>) => void;
 }
 
+export interface R2ObjectBodyLike {
+  body: ReadableStream<Uint8Array>;
+  arrayBuffer: () => Promise<ArrayBuffer>;
+  httpMetadata?: { contentType?: string; cacheControl?: string };
+  httpEtag?: string;
+}
+
+export interface R2BucketLike {
+  get: (key: string) => Promise<R2ObjectBodyLike | null>;
+  put: (
+    key: string,
+    value: ReadableStream<Uint8Array> | ArrayBuffer | ArrayBufferView | string,
+    options?: { httpMetadata?: { contentType?: string; cacheControl?: string }; customMetadata?: Record<string, string> }
+  ) => Promise<unknown>;
+}
+
 export interface EdgeEnv {
   GROQ_API_KEY?: string;
   VITE_GROQ_API_KEY?: string;
@@ -31,6 +47,8 @@ export interface EdgeEnv {
     get: (key: string, options?: { type: 'arrayBuffer' | 'text' }) => Promise<any>;
     put: (key: string, value: ArrayBuffer | string, options?: { metadata?: Record<string, any> }) => Promise<void>;
   };
+  VRIND_R2?: R2BucketLike;
+  vrindopnishad_media?: R2BucketLike;
   AI?: {
     run: (model: string, input: any) => Promise<any>;
   };
@@ -238,7 +256,31 @@ export async function handleTtsApi(
     } catch {}
   }
 
-  // 2. Global Cloudflare KV Hit ($0 Gnani tokens across every edge location)
+  // 2. Global Cloudflare R2 Bucket Hit (Unlimited audio cache, $0 egress)
+  const r2Bucket = env.VRIND_R2 || env.vrindopnishad_media;
+  const r2TtsKey = `tts/${hash}.mp3`;
+  if (r2Bucket) {
+    try {
+      const r2Obj = await r2Bucket.get(r2TtsKey);
+      if (r2Obj) {
+        const respHeaders: Record<string, string> = {
+          ...cors,
+          'Content-Type': r2Obj.httpMetadata?.contentType || 'audio/mpeg',
+          'Cache-Control': r2Obj.httpMetadata?.cacheControl || 'public, max-age=31536000, immutable',
+          'X-TTS-Cache': 'R2-HIT',
+          'X-TTS-Hash': hash,
+        };
+        if (r2Obj.httpEtag) respHeaders.ETag = r2Obj.httpEtag;
+        const response = new Response(r2Obj.body, { status: 200, headers: respHeaders });
+        if (cacheStorage) {
+          ctx.waitUntil(cacheStorage.put(edgeCacheReq, response.clone()).catch(() => {}));
+        }
+        return response;
+      }
+    } catch {}
+  }
+
+  // 3. Global Cloudflare KV Hit ($0 Gnani tokens across every edge location)
   if (env.TTS_CACHE) {
     try {
       const kvBuf = (await env.TTS_CACHE.get(kvKey, { type: 'arrayBuffer' })) as ArrayBuffer | null;
@@ -305,6 +347,17 @@ export async function handleTtsApi(
   };
   const finalResp = new Response(synth.audio, { status: 200, headers: outHeaders });
 
+  if (r2Bucket) {
+    ctx.waitUntil(
+      r2Bucket.put(r2TtsKey, synth.audio, {
+        httpMetadata: {
+          contentType: synth.contentType,
+          cacheControl: 'public, max-age=31536000, immutable',
+        },
+        customMetadata: { padId: body?.padId || '', model, voice },
+      }).catch(() => {})
+    );
+  }
   if (env.TTS_CACHE) {
     ctx.waitUntil(
       env.TTS_CACHE.put(kvKey, synth.audio, {
@@ -317,6 +370,37 @@ export async function handleTtsApi(
   }
 
   return finalResp;
+}
+
+/**
+ * Optional Cloudflare R2 Edge Media Proxy (/media/* or static asset miss fallback).
+ * Zero-cost global egress when VRIND_R2 is bound; gracefully returns null when unbound or missing.
+ */
+export async function tryServeFromR2(env: EdgeEnv, objectKey: string): Promise<Response | null> {
+  const r2Bucket = env?.VRIND_R2 || env?.vrindopnishad_media;
+  if (!r2Bucket || !objectKey) return null;
+  try {
+    const cleanKey = objectKey.replace(/^\/+/, '');
+    const obj = await r2Bucket.get(cleanKey);
+    if (!obj) return null;
+    const ext = cleanKey.split('.').pop()?.toLowerCase() || '';
+    const inferredType =
+      ext === 'mp3' ? 'audio/mpeg' :
+      ext === 'webp' ? 'image/webp' :
+      ext === 'json' ? 'application/json; charset=UTF-8' :
+      ext === 'xml' ? 'application/xml; charset=UTF-8' :
+      'application/octet-stream';
+    const headers: Record<string, string> = {
+      'Content-Type': obj.httpMetadata?.contentType || inferredType,
+      'Cache-Control': obj.httpMetadata?.cacheControl || 'public, max-age=31536000, immutable',
+      'CDN-Cache-Control': 'public, max-age=31536000',
+      'X-Vrind-Storage': 'R2',
+    };
+    if (obj.httpEtag) headers.ETag = obj.httpEtag;
+    return new Response(obj.body, { status: 200, headers });
+  } catch {
+    return null;
+  }
 }
 
 // ---------------------------------------------------------------------------

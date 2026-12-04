@@ -168,6 +168,7 @@ export const FloatingNavbar: React.FC<FloatingNavbarProps> = ({
   return (
     // Crisp labeled mobile dock (< md): uniform 5 labeled tabs + labeled flute audio trigger with smooth #FEF08A sliding capsule
     <div
+      data-nosnippet="true"
       style={{
         transform: effectiveVisible ? 'translate3d(0, 0, 0)' : 'translate3d(0, calc(100% + 28px), 0)',
         transition: 'transform 340ms cubic-bezier(0.22, 1, 0.36, 1), opacity 280ms cubic-bezier(0.22, 1, 0.36, 1)',
@@ -218,7 +219,7 @@ export const FloatingNavbar: React.FC<FloatingNavbarProps> = ({
                     onSelectTab(tab.id);
                   }
                 }}
-                className="relative flex-1 min-w-0 border-0 h-[48px] rounded-full flex flex-col items-center justify-center gap-[2px] px-1 cursor-pointer touch-manipulation select-none active:scale-95"
+                className={`relative flex-1 min-w-0 border-0 h-[48px] rounded-full flex flex-col items-center justify-center gap-[2px] px-1 cursor-pointer touch-manipulation select-none active:scale-95 ${isActive ? 'vrind-on-gold' : ''}`}
               >
                 {/* Layer 0 (z-0): Soft warm capsule seat distinguishes every item at rest */}
                 <span

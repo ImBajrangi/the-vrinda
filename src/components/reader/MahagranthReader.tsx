@@ -183,12 +183,13 @@ const EpicShlokaCard = memo<EpicShlokaCardProps>(({
   return (
     <div
       id={`shloka-${pad.id}`}
+      data-active={isActive ? 'true' : undefined}
       onClick={() => onFocusVerse(pad.id)}
       style={STREAM_CARD_CONTAIN_STYLE}
-      className={`pad-stream-card scroll-mt-28 p-3.5 sm:p-6 rounded-[18px] sm:rounded-[20px] border-0 sm:border transition-colors duration-200 space-y-4 cursor-pointer select-text ${
+      className={`pad-stream-card scroll-mt-28 p-3.5 sm:p-6 rounded-[18px] sm:rounded-[20px] border-0 sm:border transition-colors duration-200 space-y-4 cursor-pointer select-text focus:outline-none ${
         isActive
-          ? 'bg-[#FFFDF9] sm:border-amber-300/70 shadow-[0_2px_12px_rgba(251,191,36,0.07)]'
-          : 'bg-white sm:bg-[#FAF8F5]/60 hover:bg-[#FAF8F5] sm:border-amber-900/10 shadow-2xs sm:shadow-none'
+          ? 'bg-[#FFFDF9] sm:border-amber-900/[0.12] shadow-[0_2px_12px_rgba(251,191,36,0.06)]'
+          : 'bg-white sm:bg-[#FAF8F5]/60 hover:bg-[#FAF8F5] sm:border-transparent hover:sm:border-amber-900/[0.08] shadow-2xs sm:shadow-none'
       }`}
     >
       {/* Verse Meta Header */}
@@ -1470,8 +1471,8 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
                   className={`relative z-10 shrink-0 md:shrink flex items-center gap-2.5 p-2 sm:p-2.5 rounded-[14px] cursor-pointer select-none transition-colors duration-150 text-left border-0 no-underline ${
                     isSelected
                       ? epicPillStyle.ready
-                        ? 'text-[#18181B]'
-                        : 'bg-[#FEF08A] text-[#18181B] shadow-2xs'
+                        ? 'text-[#18181B] vrind-on-gold'
+                        : 'bg-[#FEF08A] text-[#18181B] shadow-2xs vrind-on-gold'
                       : 'text-neutral-600 hover:text-neutral-900 hover:bg-black/[0.03]'
                   }`}
                 >
@@ -1496,7 +1497,7 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
                     <div className="flex items-center gap-1.5">
                       <span
                         className={`text-[10px] font-serif font-bold uppercase tracking-wider block truncate ${
-                          isSelected ? 'text-[#B45309]' : 'text-neutral-400'
+                          isSelected ? 'text-[#78350F] vrind-on-gold' : 'text-neutral-600'
                         }`}
                       >
                         {epic.tag}
@@ -1569,7 +1570,7 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
               >
                 <Search className="w-3.5 h-3.5" />
               </button>
-              <span className="text-[10px] font-mono font-bold text-[#CA8A04] bg-white border border-amber-900/10 px-1.5 py-0.5 rounded-full">
+              <span className="text-[10px] font-mono font-bold text-[#92400E] bg-white border border-amber-900/10 px-1.5 py-0.5 rounded-full">
                 {epicIndex?.totalChapters || 0}
               </span>
               <span
@@ -1591,7 +1592,7 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
                     </span>
                   </div>
                   <div className="flex items-center gap-1 shrink-0">
-                    <span className="text-[11px] font-mono font-semibold px-2 py-0.5 rounded-full bg-white text-[#CA8A04] border border-amber-900/10">
+                    <span className="text-[11px] font-mono font-semibold px-2 py-0.5 rounded-full bg-white text-[#92400E] border border-amber-900/10">
                       {epicIndex?.totalChapters || 0} {currentEpicConfig.chapterTerm}
                     </span>
                     <button

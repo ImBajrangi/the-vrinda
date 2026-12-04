@@ -12,3 +12,8 @@ binding = "AI"
 [[vectorize]]
 binding = "VECTORIZE"
 index_name = "vrindopnisad-semantic"
+
+# Cloudflare R2 Bucket for unlimited TTS audio, MP3s, WebP darshan media & epic JSON offloading:
+[[r2_buckets]]
+binding = "VRIND_R2"
+bucket_name = "vrindopnishad-media"

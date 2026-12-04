@@ -756,41 +756,15 @@ function createSitemapSuite(baseUrl, prefix = '') {
 }
 
 export function generateAllSitemaps(outputDirs = ['public', 'dist']) {
-  console.log('🌸 Generating Dual-Active Sitemaps (bhav.vrindopnishad.in + full data on path.vrindopnishad.in)...');
-  const today = getTodayIsoDate();
+  console.log('🌸 Generating Authoritative Partitioned Sitemaps (bhav.vrindopnishad.in -> Ras/Saints/Padas; path.vrindopnishad.in -> Epics/Chapters)...');
 
-  // 1. bhav.vrindopnishad.in: keeps all Ras Collections, 11,959 Padas, 131 Saints, Guides, Temples active
+  // 1. bhav.vrindopnishad.in: Sole authoritative canonical host for Home, 24 Ras Collections, 11,959 Padas, 131 Saints, Ragas, Themes, Guides, Temples
   const bhavSitemaps = createSitemapSuite('https://bhav.vrindopnishad.in', '');
 
-  // 2. path.vrindopnishad.in: Epics + 35,955 Shlokas + FULL platform Ras/Saints/Padas/Guides mirror
+  // 2. path.vrindopnishad.in: Sole authoritative canonical host for 5 Sanatan Epics, 781 Chapters & 35,955 Shlokas
   const pathEpicSitemaps = createSitemapSuite('https://path.vrindopnishad.in', 'path');
-  const pathFullRasSuite = createSitemapSuite('https://path.vrindopnishad.in', 'path-ras');
 
-  // Map Ras suite onto clean sitemap-path-* names so sitemap-path.xml indexes EVERYTHING on path.vrindopnishad.in
-  const pathRasMerged = {
-    'sitemap-path-home.xml': pathFullRasSuite['sitemap-path-ras-main.xml'],
-    'sitemap-path-ras-granthas.xml': pathFullRasSuite['sitemap-path-ras-granthas.xml'],
-    'sitemap-path-saints.xml': pathFullRasSuite['sitemap-path-ras-saints.xml'],
-    'sitemap-path-ragas.xml': pathFullRasSuite['sitemap-path-ras-ragas.xml'],
-    'sitemap-path-themes.xml': pathFullRasSuite['sitemap-path-ras-themes.xml'],
-    'sitemap-path-images.xml': pathFullRasSuite['sitemap-path-ras-images.xml'],
-    'sitemap-path-padas.xml': pathFullRasSuite['sitemap-path-ras-padas.xml'],
-    'sitemap-path-padas-1.xml': pathFullRasSuite['sitemap-path-ras-padas-1.xml'],
-    'sitemap-path-padas-2.xml': pathFullRasSuite['sitemap-path-ras-padas-2.xml'],
-    'sitemap-path-padas-3.xml': pathFullRasSuite['sitemap-path-ras-padas-3.xml'],
-  };
-
-  // Update sitemap-path.xml index to reference BOTH Epics/Shlokas AND all Ras collections/Padas/Saints on path.vrindopnishad.in
-  const pathRasEntries = Object.keys(pathRasMerged)
-    .filter((f) => f !== 'sitemap-path-padas.xml')
-    .map((f) => `  <sitemap><loc>https://path.vrindopnishad.in/${f}</loc><lastmod>${today}</lastmod></sitemap>`)
-    .join('\n');
-  pathEpicSitemaps['sitemap-path.xml'].content = pathEpicSitemaps['sitemap-path.xml'].content.replace(
-    '</sitemapindex>',
-    `${pathRasEntries}\n</sitemapindex>`
-  );
-
-  const allFiles = { ...bhavSitemaps, ...pathEpicSitemaps, ...pathRasMerged };
+  const allFiles = { ...bhavSitemaps, ...pathEpicSitemaps };
 
   for (const dirName of outputDirs) {
     const dir = path.resolve(projectRoot, dirName);
@@ -798,12 +772,21 @@ export function generateAllSitemaps(outputDirs = ['public', 'dist']) {
       fs.mkdirSync(dir, { recursive: true });
     }
 
-    // Clean up old obsolete sitemap files
+    // Clean up obsolete / duplicate cannibalizing sitemap files on path domain
     const staleFiles = [
       'sitemap-all.xml',
       'sitemap-path-all.xml',
       'sitemap-path-padas.xml.gz',
       'sitemap-padas.xml.gz',
+      'sitemap-path-home.xml',
+      'sitemap-path-ras-granthas.xml',
+      'sitemap-path-saints.xml',
+      'sitemap-path-ragas.xml',
+      'sitemap-path-themes.xml',
+      'sitemap-path-padas.xml',
+      'sitemap-path-padas-1.xml',
+      'sitemap-path-padas-2.xml',
+      'sitemap-path-padas-3.xml',
     ];
     for (const stale of staleFiles) {
       const p = path.resolve(dir, stale);

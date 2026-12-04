@@ -24,7 +24,14 @@ import placeMetaData from '../src/data/placeMeta.json';
 import edgeCacheVersionData from '../src/data/edgeCacheVersion.json';
 import { FESTIVALS_BY_SLUG, FESTIVALS_LIST } from '../src/data/festivalsData';
 import { KNOWLEDGE_CATALOG } from '../src/data/knowledgeCatalog';
-import { stripSaintHonorifics, compactSaintKey, toAsciiSlug } from '../src/utils/transliterate';
+import { stripSaintHonorifics, compactSaintKey, toAsciiSlug, transliterateDevanagari } from '../src/utils/transliterate';
+import {
+  formatPadSeoTitle,
+  formatPadSeoDescription,
+  buildPadSeoKeywords,
+  buildPadSeoFaqs,
+  derivePadSemanticProfile,
+} from '../src/utils/seoTitleFormatter';
 import {
   getSaintPortrait,
   getDhamArtwork,
@@ -34,6 +41,7 @@ import {
 import {
   handleTtsApi,
   handleHybridSearchApi,
+  tryServeFromR2,
   type EdgeEnv,
 } from './apiHandlers';
 import { computePanchangForDate } from '../src/services/panchangService';
@@ -121,7 +129,14 @@ async function resolveCanonicalShlokaUrl(
     if (!matched) {
       matched = verses.find((row, idx) => {
         const vStr = String(row.verseNumber || idx + 1);
-        return vStr === qClean || qLower.endsWith(`-shlok-${vStr}`) || qLower.endsWith(`-doha-${vStr}`);
+        return (
+          vStr === qClean ||
+          qLower === `shlok-${vStr}` ||
+          qLower === `doha-${vStr}` ||
+          qLower === `chaupai-${vStr}` ||
+          qLower.endsWith(`-shlok-${vStr}`) ||
+          qLower.endsWith(`-doha-${vStr}`)
+        );
       });
     }
     if (matched) {
@@ -162,30 +177,40 @@ function buildCachedRedirect(targetUrl: string, status = 301): Response {
 function normPadKey(s: string): string {
   return s
     .toLowerCase()
-    .replace(/^-+/, '')
+    .replace(/^[-_]+/, '')
     .replace(/\.+$/, '')
     .replace(/-[0-9a-f]{4,8}$/i, '')
-    .replace(/shri-/g, 'sri-')
-    .replace(/hita-/g, 'hit-')
-    .replace(/bayal(?:is|ees)/g, 'byl')
+    .replace(/(?:his-holiness|murali-?av[ai]?tar|lalita-?av[ai]?tar|vishakya-?av[ai]?tar|pad-?written-?by|kirtan-?written-?by|quote-?by|from)-/g, '')
+    .replace(/shri-?/g, 'sri')
+    .replace(/sri-?/g, 'sri')
+    .replace(/hita-?/g, 'hit')
+    .replace(/hariv[ai]?nsh/g, 'hrbns')
+    .replace(/ch[ae]tur(?:asi)?|chaurasi/g, 'chrs')
+    .replace(/bayal(?:is|ees)|byal(?:is|ees)/g, 'byl')
     .replace(/l(?:ee|i)la/g, 'll')
     .replace(/dhruv[ai]?das/g, 'dhrvds')
     .replace(/anand[ai]?ghan/g, 'nndgn')
     .replace(/par[ai]?man[an]+d[a]?/g, 'prmnnd')
-    .replace(/kripalu-?ji(?:-maharaj)?/g, 'krplj')
-    .replace(/v/g, 'b')
+    .replace(/kripalu-?ji(?:-?maharaj[a]?)?/g, 'krplj')
+    .replace(/vrish[ai]?bhanu?/g, 'brsbhn')
+    .replace(/v|w/g, 'b')
     .replace(/ph/g, 'f')
-    .replace(/[aeiouyw-]+/g, '')
+    .replace(/sh/g, 's')
+    .replace(/ae|ai|ay|ey|ei/g, 'e')
+    .replace(/au|ou|ao/g, 'o')
+    .replace(/[aeiouyw,-]+/g, '')
     .replace(/(.)\1+/g, '$1');
 }
 
 function recoverMissingPadSlug(rawId: string): string | null {
   const clean = rawId.trim().replace(/^-+/, '').replace(/\.+$/, '');
   const noHash = clean.replace(/-[0-9a-f]{4,8}$/i, '');
+  const legRedirects = legacySlugRedirectsData as Record<string, string>;
   const candidates = [clean, noHash, clean.toLowerCase(), noHash.toLowerCase()];
   for (const c of candidates) {
     if (!c) continue;
-    const hit = padaAliasesObj[c] || (padaSnippetsObj[c] ? c : null);
+    const rawMapped = legRedirects[c] || padaAliasesObj[c] || (padaSnippetsObj[c] ? c : null);
+    const hit = rawMapped ? (padaAliasesObj[rawMapped] || rawMapped) : null;
     if (hit && padaSnippetsObj[hit]) return hit;
   }
 
@@ -224,25 +249,69 @@ const GRANTHA_ALIASES: Record<string, string> = {
   'hita-chaurasi': 'hit-chaurasi',
   'sri-hit-chaurasi': 'hit-chaurasi',
   'shri-kelimal': 'kelimal',
-  'shri-radha-sudha-nidhi': 'stotras',
-  'radha-sudha-nidhi': 'stotras',
+  'shri-radha-sudha-nidhi': 'hit-chaurasi',
+  'radha-sudha-nidhi': 'hit-chaurasi',
+  'radha-sudha-shataka': 'hit-chaurasi',
+  'shri-radha-upasudha-nidhi-10': 'hit-chaurasi',
+  'shri-sfut-vani': 'hit-chaurasi',
+  'shri-hit-sfut-vani': 'hit-chaurasi',
   'radha-govind-git': 'bhakti-shatak',
   'shyama-shyam-gita': 'bhakti-shatak',
+  'prem-ras-madira': 'bhakti-shatak',
   'prata-smaran-stotra': 'stotras',
   'ras-man-ke-pada': 'rasik-vani-sangrah',
   'bayalis-leela': 'bayalees-leela',
+  'shrringar-shata': 'bayalees-leela',
+  'shrringar-ras-ke-dohe': 'bayalees-leela',
+  'ashtadash-pada': 'kelimal',
+  'shri-haridasa': 'kelimal',
+  'svami-shri-haridas-ji': 'kelimal',
+  'nikunj-ras-vallari': 'braj-dham-mahatmya',
+  'braj-dham-lila': 'braj-dham-mahatmya',
+  'shri-radha-shataka': 'braj-binod',
+  'vrindavan-shataka': 'braj-binod',
+  'sri-radhika-maharas': 'braj-dohe',
+  'braj-ke-sevaiya': 'braj-savaiya',
+  'anurag-ras': 'narayan-swami-vani',
+  'braj-vilasa': 'rasik-vani-sangrah',
+  'ras-ke-pada': 'rasik-vani-sangrah',
+  'sri-radhika-tapani-upnishad': 'rasik-vani-sangrah',
+  'shri-radha-chatushloki': 'rasik-vani-sangrah',
+  'shodash-gita': 'rasik-vani-sangrah',
+  'vrindavan-rahasy-vinoda': 'rasik-vani-sangrah',
+  'krishn-janm-khnda': 'rasik-vani-sangrah',
+  'vallabh-sakhi': 'rasik-vani-sangrah',
+  'pad-ratnakara': 'rasik-vani-sangrah',
+  'prem-bhakti-chndrika': 'rasik-vani-sangrah',
+  'sanat-kumar-snhita': 'rasik-vani-sangrah',
 };
 
-const SAINT_ALIASES: Record<string, { kind: 'sant' | 'pad' | 'grantha' | 'guide'; target: string }> = {
+const SAINT_ALIASES: Record<string, { kind: 'sant' | 'pad' | 'grantha' | 'guide' | 'bio'; target: string }> = {
   'shri-hathi-radha-sudha-shatak': { kind: 'sant', target: 'hathi-ji' },
   'shri-hathi': { kind: 'sant', target: 'hathi-ji' },
   'shri-biharin-dev-biharin-dev-siddhant-ki-sakhi': { kind: 'sant', target: 'biharin-dev-ji' },
   'shri-biharin-dev': { kind: 'sant', target: 'biharin-dev-ji' },
+  'shri-biharin-deva': { kind: 'sant', target: 'biharin-dev-ji' },
+  'shri-agradasa': { kind: 'sant', target: 'agra-ali' },
+  'shri-vnshi-ali': { kind: 'sant', target: 'vanshi-ali-ji' },
+  'shri-nagaridasa': { kind: 'sant', target: 'nagaridas' },
+  'shri-nagaridas-maharaj-savnt-sinha': { kind: 'sant', target: 'nagaridas' },
+  'priyasharana': { kind: 'sant', target: 'priyasharan-ji' },
+  'shri-vitthal-vipul-deva': { kind: 'sant', target: 'vitthal-vipul-bihari' },
+  'shri-viththal-vipul-dev-ju-ki-vani': { kind: 'sant', target: 'vitthal-vipul-bihari' },
+  'shri-kumbhanadas-ji-ki-vani': { kind: 'sant', target: 'kumbhandas' },
+  'shri-ramasakhi-maharaja': { kind: 'sant', target: 'ramsakhi-ji' },
+  'shri-rasik-deva': { kind: 'sant', target: 'rooprasik' },
+  'shri-lalit-kishori-dev-ju-ki-vani': { kind: 'grantha', target: 'lalit-kishori-vani' },
   'shri-ladaili-lala': { kind: 'sant', target: 'lalit-ladaiti' },
   'shri-radhacharan-dasa': { kind: 'sant', target: 'krishnachandra-radhacharan-das' },
   'shri-keli-sakhi': { kind: 'pad', target: 'jagat-mein-jaagai-jaako-bhaag-shri-keli-sakhi-ji' },
   'krishnayamal-tntra': { kind: 'pad', target: 'radhapriyamayurasya-yatra-radhekshanaprabham-krishnayamal-tantra-167' },
   'braj-dham-lila': { kind: 'grantha', target: 'braj-dham-mahatmya' },
+  'braj-ke-sevaiya': { kind: 'grantha', target: 'braj-savaiya' },
+  'sanat-kumar-snhita': { kind: 'grantha', target: 'rasik-vani-sangrah' },
+  'jagadguru-shri-nimbarkacharya': { kind: 'bio', target: 'jagadguru-nimbarkacharya' },
+  'shri-hit-chndr-lal-gosvami': { kind: 'guide', target: 'rasik-saints-of-vrindavan' },
   'shri-kashthajihv-svami': { kind: 'guide', target: 'rasik-saints-of-vrindavan' },
   'shri-chndr-lal-gosvami-ji': { kind: 'guide', target: 'rasik-saints-of-vrindavan' },
 };
@@ -484,6 +553,30 @@ const PRERENDERED_RAGA_SLUGS = new Set(
     .map(([slug]) => slug)
 );
 const PRERENDERED_THEME_SLUGS = new Set(Object.keys(themeHubsObj));
+const RAGA_NAME_TO_SLUG_MAP = new Map<string, string>();
+for (const [rSlug, rData] of Object.entries(ragaIndexObj)) {
+  if (rData?.name) {
+    RAGA_NAME_TO_SLUG_MAP.set(rData.name.trim().toLowerCase(), rSlug);
+  }
+}
+const PAD_TO_THEMES_MAP = new Map<string, { slug: string; nameDevanagari: string; nameEnglish: string }[]>();
+for (const theme of Object.values(themeHubsObj)) {
+  if (!theme?.slug || !Array.isArray(theme.padas)) continue;
+  for (const pSlug of theme.padas) {
+    let arr = PAD_TO_THEMES_MAP.get(pSlug);
+    if (!arr) {
+      arr = [];
+      PAD_TO_THEMES_MAP.set(pSlug, arr);
+    }
+    if (arr.length < 4) {
+      arr.push({
+        slug: theme.slug,
+        nameDevanagari: theme.nameDevanagari,
+        nameEnglish: theme.nameEnglish,
+      });
+    }
+  }
+}
 const CELEBRATED_PAD_SLUGS = Object.entries(padaSnippetsObj)
   .filter(([, tuple]) => tuple[2] === 'hit-chaurasi' || tuple[2] === 'kelimal')
   .slice(0, 100)
@@ -571,6 +664,88 @@ function ensureCrawlIndex() {
     }
   }
   isCrawlIndexed = true;
+}
+
+interface BackchainItem {
+  slug: string;
+  title: string;
+  reason: string;
+}
+
+function hashSlug32(s: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+function buildPadBackchainLinks(
+  currentSlug: string,
+  granthaId: string,
+  granthaLabel: string,
+  padAuthor: string,
+  ragName: string
+): BackchainItem[] {
+  ensureCrawlIndex();
+  const seen = new Set<string>([currentSlug]);
+  const results: BackchainItem[] = [];
+  const pushItem = (slug: string, title: string, reason: string) => {
+    const eff = padaAliasesObj[slug] || slug;
+    if (!eff || seen.has(eff) || !padaSnippetsObj[eff]) return;
+    seen.add(eff);
+    results.push({ slug: eff, title: title || padaSnippetsObj[eff][0], reason });
+  };
+
+  // 1. Bidirectional small-world expander window within Grantha (-2,-1,+1,+2,+7,+29,+97,+313)
+  const gList = (granthaId && granthaCrawlMap[granthaId]) || [];
+  if (gList.length > 1) {
+    const pos = gList.findIndex(([s]) => s === currentSlug);
+    const anchor = pos >= 0 ? pos : hashSlug32(currentSlug) % gList.length;
+    const strides = [-2, -1, 1, 2, 7, 29, 97, 313];
+    for (const st of strides) {
+      if (results.length >= 6) break;
+      const idx = ((anchor + st) % gList.length + gList.length) % gList.length;
+      const [s, t] = gList[idx];
+      pushItem(s, t, `${granthaLabel} • क्रमबद्ध शृंखला`);
+    }
+  }
+
+  // 2. Same-saint cross-Grantha backchain
+  const sList = (padAuthor && saintCrawlMap[padAuthor]) || [];
+  if (sList.length > 1) {
+    const h = hashSlug32(currentSlug);
+    for (let i = 0; i < Math.min(sList.length, 4) && results.length < 9; i++) {
+      const idx = (h + i * 7 + 1) % sList.length;
+      const [s, t] = sList[idx];
+      pushItem(s, t, `${padAuthor} • वाणी शृंखला`);
+    }
+  }
+
+  // 3. Same-Raga acoustic backchain across poets
+  const ragaSlug = ragName ? RAGA_NAME_TO_SLUG_MAP.get(ragName.trim().toLowerCase()) : undefined;
+  const ragaPadas = ragaSlug ? ragaIndexObj[ragaSlug]?.padas : undefined;
+  if (ragaPadas && ragaPadas.length > 1) {
+    const h = hashSlug32(currentSlug);
+    for (let i = 0; i < Math.min(ragaPadas.length, 4) && results.length < 11; i++) {
+      const rSlug = ragaPadas[(h + i * 5 + 3) % ragaPadas.length];
+      pushItem(rSlug, '', `राग ${ragName} • रागानुबंध`);
+    }
+  }
+
+  // 4. Same-Theme spiritual backchain across corpus
+  const themes = PAD_TO_THEMES_MAP.get(currentSlug) || [];
+  if (themes.length > 0 && results.length < 12) {
+    const tPadas = themeHubsObj[themes[0].slug]?.padas;
+    if (tPadas && tPadas.length > 1) {
+      const h = hashSlug32(currentSlug);
+      const tSlug = tPadas[(h + 11) % tPadas.length];
+      pushItem(tSlug, '', `${themes[0].nameDevanagari} • विषय शृंखला`);
+    }
+  }
+
+  return results;
 }
 
 const SAINT_KNOWLEDGE_GRAPH: Record<string, string[]> = {
@@ -763,7 +938,15 @@ function mapPadToEpicChapter(padId: string): { grantha: string; chapter: string;
     };
   }
 
-  // 3. Shrimad Bhagavatam (e.g. shrimad-bhagwat-skandh-1-adhyay-1-shlok-1)
+  // 3. Shrimad Bhagavatam (e.g. shrimad-bhagwat-skandh-1-adhyay-1-shlok-1 or ...-shrimad-bhagwatam-111424)
+  const sbCompactMatch = clean.match(/shrimad-bhag(?:a)?watam[-_](\d{1,2})(\d{2})(\d{2})$/i);
+  if (sbCompactMatch) {
+    return {
+      grantha: 'shrimad-bhagavatam',
+      chapter: `skandh-${parseInt(sbCompactMatch[1], 10)}-adhyay-${parseInt(sbCompactMatch[2], 10)}`,
+      verseId: String(parseInt(sbCompactMatch[3], 10)),
+    };
+  }
   const sbMatch = clean.match(/^shrimad-bhagwat[-_]skandh[-_](\d+)[-_]adhyay[-_](\d+)/i) ||
     clean.match(/^shrimad-bhagavatam[-_]skandh[-_](\d+)[-_]adhyay[-_](\d+)/i);
   if (sbMatch) {
@@ -1053,6 +1236,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
   const isBhavHost = host === 'bhav.vrindopnishad.in' || host.startsWith('bhav.');
   const isPathDomain = host === 'path.vrindopnishad.in' || host.startsWith('path.');
   const canonicalBaseDomain = isBhavHost ? 'https://bhav.vrindopnishad.in' : 'https://path.vrindopnishad.in';
+  const bhavCanonicalDomain = 'https://bhav.vrindopnishad.in';
   const pathname = url.pathname.replace(/\/+$/, '') || '/';
 
   // Edge API routes (bypass 301 apex redirects & static caching)
@@ -1069,13 +1253,6 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
   // 0. Apex & WWW Canonical 301 Redirection to path.vrindopnishad.in
   if ((host === 'vrindopnishad.in' || host === 'www.vrindopnishad.in') && !isStaging) {
     const cleanUrl = new URL(`https://path.vrindopnishad.in${pathname === '/' ? '' : pathname}${url.search}`);
-    return Response.redirect(cleanUrl.toString(), 301);
-  }
-
-  // 1. Trailing slash normalization: 301 redirect /path/ to /path
-  if (url.pathname.length > 1 && url.pathname.endsWith('/')) {
-    const cleanUrl = new URL(request.url);
-    cleanUrl.pathname = url.pathname.replace(/\/+$/, '');
     return Response.redirect(cleanUrl.toString(), 301);
   }
 
@@ -1217,20 +1394,60 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     return Response.redirect(`${baseDomain}/sitemap.xml`, 301);
   }
 
-  // 3.0b Plural & Legacy Sant-Vaani Route 301 Redirects
+  const resolveSaintUrlSingleHop = (rawSlug: string): string => {
+    const lower = rawSlug.trim().toLowerCase();
+    const alias = SAINT_ALIASES[lower];
+    if (alias) {
+      if (alias.kind === 'pad') return `https://bhav.vrindopnishad.in/pad/${encodeURIComponent(alias.target)}`;
+      if (alias.kind === 'grantha') return `${canonicalBaseDomain}/grantha/${encodeURIComponent(alias.target)}`;
+      if (alias.kind === 'guide') return `${canonicalBaseDomain}/${encodeURIComponent(alias.target)}`;
+      if (alias.kind === 'bio') return `${canonicalBaseDomain}/bio/${encodeURIComponent(alias.target)}`;
+      return `${canonicalBaseDomain}/sant/${encodeURIComponent(alias.target)}`;
+    }
+    const matchedSaint =
+      resolveEdgeSaint(rawSlug) ||
+      (lower.endsWith('a') ? resolveEdgeSaint(lower.slice(0, -1)) : undefined);
+    if (matchedSaint?.slug) {
+      return `${canonicalBaseDomain}/sant/${encodeURIComponent(matchedSaint.slug)}`;
+    }
+    return `${canonicalBaseDomain}/sant/${encodeURIComponent(rawSlug)}`;
+  };
+
+  const resolveGranthaUrlSingleHop = (rawSlug: string): string => {
+    const lower = rawSlug.trim().toLowerCase();
+    const base = lower.replace(/-\d+$/, '');
+    if (EPICS_META[lower]) {
+      return `https://path.vrindopnishad.in/grantha/${encodeURIComponent(lower)}`;
+    }
+    const gAlias = GRANTHA_ALIASES[lower] || GRANTHA_ALIASES[base];
+    if (gAlias) {
+      return `https://bhav.vrindopnishad.in/grantha/${encodeURIComponent(gAlias)}`;
+    }
+    const sAlias = SAINT_ALIASES[lower];
+    if (sAlias) {
+      return resolveSaintUrlSingleHop(lower);
+    }
+    if (GRANTHAS_MAP.has(lower) || GRANTHAS_MAP.has(base)) {
+      const gTarget = GRANTHAS_MAP.has(lower) ? lower : base;
+      const targetHost = EPICS_META[gTarget] ? 'https://path.vrindopnishad.in' : 'https://bhav.vrindopnishad.in';
+      return `${targetHost}/grantha/${encodeURIComponent(gTarget)}`;
+    }
+    return `${canonicalBaseDomain}/grantha/${encodeURIComponent(rawSlug)}`;
+  };
+
+  // 3.0b Plural & Legacy Sant-Vaani Route Single-Hop 301 Redirects
   const legacySaintMatch = pathname.match(/^(?:\/(?:hi|en))?\/(?:saints|saint|sants)\/([^/?#]+)/i) ||
     pathname.match(/^\/(?:hi|en)\/sant\/([^/?#]+)/i);
   if (legacySaintMatch) {
     const slug = safeDecodeURIComponent(legacySaintMatch[1]).trim();
-    return Response.redirect(`${canonicalBaseDomain}/sant/${encodeURIComponent(slug)}`, 301);
+    return Response.redirect(resolveSaintUrlSingleHop(slug), 301);
   }
 
-  const legacyGranthaMatch = pathname.match(/^(?:\/(?:hi|en))?\/granthas\/([^/?#]+)/i) ||
+  const legacyGranthaMatch = pathname.match(/^(?:\/(?:hi|en))?\/(?:granthas|books?)\/([^/?#]+)/i) ||
     pathname.match(/^\/(?:hi|en)\/grantha\/([^/?#]+)/i);
   if (legacyGranthaMatch) {
     const slug = safeDecodeURIComponent(legacyGranthaMatch[1]).trim();
-    const targetHost = EPICS_META[slug] ? 'https://path.vrindopnishad.in' : canonicalBaseDomain;
-    return Response.redirect(`${targetHost}/grantha/${encodeURIComponent(slug)}`, 301);
+    return Response.redirect(resolveGranthaUrlSingleHop(slug), 301);
   }
 
   const legacyRagaMatch = pathname.match(/^(?:\/(?:hi|en))?\/ragas\/([^/?#]+)/i);
@@ -1262,10 +1479,14 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     const rawPad = safeDecodeURIComponent(legacyMatch[1]).trim();
     const mappedEpic = mapPadToEpicChapter(rawPad);
     if (mappedEpic) {
-      return Response.redirect(
-        `https://path.vrindopnishad.in/grantha/${encodeURIComponent(mappedEpic.grantha)}/${encodeURIComponent(mappedEpic.chapter)}/${encodeURIComponent(mappedEpic.verseId)}`,
-        301
+      const targetEpicUrl = await resolveCanonicalShlokaUrl(
+        context.env,
+        'https://path.vrindopnishad.in',
+        mappedEpic.grantha,
+        mappedEpic.chapter,
+        mappedEpic.verseId
       );
+      return buildCachedRedirect(targetEpicUrl, 301);
     } else {
       const canonicalSingleHop =
         (padaSnippetsObj[rawPad] ? rawPad : null) ||
@@ -1286,18 +1507,29 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
           }
         }
         return buildCachedRedirect(
-          `${canonicalBaseDomain}/pad/${encodeURIComponent(canonicalSingleHop)}`,
+          `${bhavCanonicalDomain}/pad/${encodeURIComponent(canonicalSingleHop)}`,
           301
         );
       }
-      const isCleanOnBhav = canonicalSingleHop === rawPad && (pathname === `/pad/${encodeURIComponent(rawPad)}` || pathname === `/pad/${rawPad}`);
+      const isCleanOnBhav =
+        (isBhavHost || isStaging) &&
+        !url.pathname.endsWith('/') &&
+        canonicalSingleHop === rawPad &&
+        (pathname === `/pad/${encodeURIComponent(rawPad)}` || pathname === `/pad/${rawPad}`);
       if (!isCleanOnBhav) {
         return buildCachedRedirect(
-          `${canonicalBaseDomain}/pad/${encodeURIComponent(canonicalSingleHop)}`,
+          `${bhavCanonicalDomain}/pad/${encodeURIComponent(canonicalSingleHop)}`,
           301
         );
       }
     }
+  }
+
+  // 3.2 Trailing slash normalization (run AFTER legacy rewrites so /lyrics/slug/ resolves in 1 hop)
+  if (url.pathname.length > 1 && url.pathname.endsWith('/')) {
+    const cleanUrl = new URL(request.url);
+    cleanUrl.pathname = url.pathname.replace(/\/+$/, '');
+    return Response.redirect(cleanUrl.toString(), 301);
   }
 
   if (isPathDomain) {
@@ -1327,6 +1559,11 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     }
   }
 
+  if (pathname.startsWith('/r2/')) {
+    const r2Res = await tryServeFromR2(context.env, pathname.slice(4));
+    if (r2Res) return r2Res;
+  }
+
   // Fast-path for non-HTML static assets
   const staticExtensions = [
     '.js', '.css', '.png', '.webp', '.jpg', '.jpeg', '.gif', '.svg',
@@ -1338,6 +1575,12 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     staticExtensions.some((ext) => pathname.endsWith(ext))
   ) {
     const res = await next();
+
+    // Try optional R2 bucket offload before returning 404 for static audio/images/data chunks
+    if ((context.env.VRIND_R2 || context.env.vrindopnishad_media) && (res.status === 404 || (res.headers.get('content-type') || '').includes('text/html'))) {
+      const r2Fallback = await tryServeFromR2(context.env, pathname);
+      if (r2Fallback) return r2Fallback;
+    }
 
     // Guard: Prevent Cloudflare Pages SPA fallback from returning index.html with 200 OK for missing XML/sitemap files
     // Guard: Prevent Cloudflare Pages SPA fallback from returning index.html with 200 OK for missing /assets/ or XML files
@@ -1438,7 +1681,13 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
       pathAuthor = safeDecodeURIComponent(sub).trim();
     }
     if (!isStaging && pathAuthor) {
-      const matchedPathSaint = resolveEdgeSaint(pathAuthor);
+      const lowerAuth = pathAuthor.trim().toLowerCase();
+      if (SAINT_ALIASES[lowerAuth]) {
+        const targetUrl = resolveSaintUrlSingleHop(pathAuthor);
+        const suffix = isPaginatedSaint && targetUrl.includes('/sant/') ? `/page/${saintPageNum}` : '';
+        return buildCachedRedirect(`${targetUrl}${suffix}`, 301);
+      }
+      const matchedPathSaint = resolveEdgeSaint(pathAuthor) || (lowerAuth.endsWith('a') ? resolveEdgeSaint(lowerAuth.slice(0, -1)) : undefined);
       const rawSeg = sub.split('/').filter(Boolean)[0] || '';
       if (matchedPathSaint?.slug && (rawSeg !== matchedPathSaint.slug || pathname.startsWith('/author/'))) {
         return buildCachedRedirect(
@@ -1482,6 +1731,13 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
       }
     } else if (parts.length === 1) {
       pathGrantha = parts[0];
+      if (!isStaging && pathGrantha) {
+        const lowerGr = pathGrantha.trim().toLowerCase();
+        const baseGr = lowerGr.replace(/-\d+$/, '');
+        if (GRANTHA_ALIASES[lowerGr] || GRANTHA_ALIASES[baseGr] || SAINT_ALIASES[lowerGr]) {
+          return buildCachedRedirect(resolveGranthaUrlSingleHop(pathGrantha), 301);
+        }
+      }
     }
   }
 
@@ -1659,7 +1915,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     const granthaId = snippet?.[2] || '';
     const granthaMeta = granthaId ? GRANTHAS_MAP.get(granthaId) : null;
     const granthaLabel = granthaMeta?.name || 'रसिक वाणी संग्रह';
-    const granthaCategory = 'रसिक वाणी संग्रह';
+    const granthaCategory = granthaMeta?.category === 'mahagranth' ? 'सनातन महाग्रंथ' : 'पावन वाणी संग्रह';
     const openingVerse = known?.sampleVerse || snippet?.[3] || '';
     const prevSlug = snippet?.[4] || '';
     const nextSlug = snippet?.[5] || '';
@@ -1669,43 +1925,57 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     const prevTitle = prevSlug && padaSnippetsObj[prevEffective] ? padaSnippetsObj[prevEffective][0] : '';
     const nextTitle = nextSlug && padaSnippetsObj[nextEffective] ? padaSnippetsObj[nextEffective][0] : '';
     const romanTitle = formatSlug(canonicalPadSlug);
+    const authorSaint = resolveEdgeSaint(padAuthor);
+    const saintLink = authorSaint?.slug ? `/sant/${encodeURIComponent(authorSaint.slug)}` : '/rasik-saints-of-vrindavan';
+    const granthaLink = granthaId ? `/grantha/${encodeURIComponent(granthaId)}` : '/rasik-vani-granthas-list';
+    const resolvedRagaSlug = ragName ? (RAGA_NAME_TO_SLUG_MAP.get(ragName.trim().toLowerCase()) || toAsciiSlug(ragName)) : '';
+    const padThemes = PAD_TO_THEMES_MAP.get(canonicalPadSlug) || PAD_TO_THEMES_MAP.get(cleanPadId) || [];
+    const padProfile = derivePadSemanticProfile({
+      padTitle: cleanPadAnchorTitle(padTitle),
+      openingVerse,
+      author: padAuthor,
+      saintTradition: authorSaint?.tradition,
+      granthaLabel,
+      granthaCategory: granthaMeta?.category,
+      granthaDescription: granthaMeta?.description,
+      themeLabel: padThemes[0]?.nameDevanagari,
+      ragaName: ragName,
+    });
 
     ensureCrawlIndex();
-    const granthaPadasForRelated = (granthaId && granthaCrawlMap[granthaId]) ? granthaCrawlMap[granthaId] : [];
-    const relatedPadas = granthaPadasForRelated.filter(([s]) => s !== cleanPadId && s !== padId && s !== effectiveSlug).slice(0, 6);
+    const backchainLinks = buildPadBackchainLinks(canonicalPadSlug, granthaId, granthaLabel, padAuthor, ragName);
+    const relatedPadas = backchainLinks.map((b) => [b.slug, b.title, b.reason] as [string, string, string]);
 
     const titleClean = cleanPadAnchorTitle(padTitle);
     const padPortraitRel = getSaintPortrait({ name: padAuthor });
-    customOgImage = toBhavAssetUrl(padPortraitRel, canonicalBaseDomain);
+    customOgImage = toBhavAssetUrl(padPortraitRel, bhavCanonicalDomain);
     customOgImageAlt = `${padAuthor} — ${titleClean} (${granthaLabel}) रचयिता संत दर्शन चित्र`;
-    title = `${titleClean} — ${padAuthor} | मूल पाठ व भावार्थ (${granthaLabel}) • वृन्दोपनिषद्`;
     const firstLinePreview = openingVerse ? openingVerse.split('\n')[0].trim() : titleClean;
-    description = openingVerse
-      ? `«${firstLinePreview.slice(0, 90)}» — पढ़िए ${titleClean} का प्रामाणिक मूल पाठ, शब्दार्थ व सरल हिंदी भावार्थ (${granthaLabel}${ragName ? `, राग ${ragName}` : ''})। रचयिता: ${padAuthor}।`
-      : `पढ़िए ${titleClean} (${granthaLabel}) का प्रामाणिक मूल पाठ, शब्दार्थ व भावार्थ। रचयिता: ${padAuthor}। वृन्दोपनिषद् 2.0`;
-    canonicalUrl = `${canonicalBaseDomain}/pad/${encodeURIComponent(canonicalPadSlug)}`;
-
-    customKeywords = [
-      padTitle,
-      padAuthor,
+    const romanOpeningPreview = firstLinePreview ? transliterateDevanagari(firstLinePreview) : romanTitle;
+    const romanVerseFull = openingVerse ? transliterateDevanagari(openingVerse) : romanTitle;
+    title = formatPadSeoTitle(titleClean, padAuthor, granthaLabel);
+    description = formatPadSeoDescription({
+      firstLine: firstLinePreview,
+      titleClean,
+      romanTitle: romanOpeningPreview,
+      author: padAuthor,
       granthaLabel,
-      `${romanTitle} lyrics`,
-      `${romanTitle} in hindi`,
-      `${romanTitle} meaning`,
-      `${padTitle} lyrics`,
-      `${padTitle} अर्थ`,
-      `${padTitle} भावार्थ`,
-      'vrindavan ras vani',
-      'radha rasik vani',
-      'hit chaurasi padas',
-      'braj ras padavali',
-      'vrindopnisad',
-    ].join(', ');
+      ragaName: ragName,
+    });
+    canonicalUrl = `${bhavCanonicalDomain}/pad/${encodeURIComponent(canonicalPadSlug)}`;
+
+    customKeywords = buildPadSeoKeywords({
+      padTitle: titleClean,
+      romanTitle: romanOpeningPreview || romanTitle,
+      author: padAuthor,
+      granthaLabel,
+      ragaName: ragName,
+    }).join(', ');
 
     const authorSameAs = getSaintSameAs(padAuthor);
     const padAudioPath = snippet?.[7] || undefined;
     const padAudioUrl = padAudioPath
-      ? (padAudioPath.startsWith('http') ? padAudioPath : `${canonicalBaseDomain}${padAudioPath}`)
+      ? (padAudioPath.startsWith('http') ? padAudioPath : `${bhavCanonicalDomain}${padAudioPath}`)
       : undefined;
     if (PRERENDERED_PAD_SLUGS.has(cleanPadId) || PRERENDERED_PAD_SLUGS.has(effectiveSlug)) {
       hasPrerenderedStaticRoot = true;
@@ -1723,7 +1993,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
         'name': padAuthor,
         ...(authorSameAs ? { 'sameAs': authorSameAs } : {}),
       },
-      'genre': 'Sacred Braj Ras Literature',
+      'genre': padProfile.genreEnglish,
       'inLanguage': ['hi', 'sa', 'en'],
       'text': openingVerse || padTitle,
       'speakable': {
@@ -1769,9 +2039,18 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
       });
     }
 
-    const authorSaint = resolveEdgeSaint(padAuthor);
-    const saintLink = authorSaint?.slug ? `/sant/${encodeURIComponent(authorSaint.slug)}` : '/rasik-saints-of-vrindavan';
-    const granthaLink = granthaId ? `/grantha/${encodeURIComponent(granthaId)}` : '/rasik-vani-granthas-list';
+    const padFaqs = buildPadSeoFaqs({
+      padTitle: titleClean,
+      romanTitle: romanOpeningPreview || romanTitle,
+      author: padAuthor,
+      granthaLabel,
+      ragaName: ragName,
+      firstLine: firstLinePreview,
+      saintTradition: authorSaint?.tradition,
+      themeLabel: padThemes[0]?.nameDevanagari,
+      granthaDescription: granthaMeta?.description,
+      openingVerse,
+    });
 
     extraSchemas.push({
       '@type': 'BreadcrumbList',
@@ -1781,13 +2060,13 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
           '@type': 'ListItem',
           'position': 1,
           'name': 'वृन्दोपनिषद्',
-          'item': `${canonicalBaseDomain}/`,
+          'item': `${bhavCanonicalDomain}/`,
         },
         {
           '@type': 'ListItem',
           'position': 2,
           'name': granthaLabel,
-          'item': granthaId ? `${canonicalBaseDomain}/grantha/${encodeURIComponent(granthaId)}` : `${canonicalBaseDomain}/rasik-vani-granthas-list`,
+          'item': granthaId ? `${bhavCanonicalDomain}/grantha/${encodeURIComponent(granthaId)}` : `${bhavCanonicalDomain}/rasik-vani-granthas-list`,
         },
         {
           '@type': 'ListItem',
@@ -1801,40 +2080,14 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     extraSchemas.push({
       '@type': 'FAQPage',
       '@id': `${canonicalUrl}#faq`,
-      'mainEntity': [
-        {
-          '@type': 'Question',
-          'name': `${titleClean} के रचयिता कौन हैं और यह किस परंपरा का अंग है?`,
-          'acceptedAnswer': {
-            '@type': 'Answer',
-            'text': `इस पावन पद के रचयिता परम पूज्य ${padAuthor} जी हैं। यह पद श्री धाम वृन्दावन की नित्य निकुंज रस उपासना परंपरा का पावन अंग है।`,
-          },
+      'mainEntity': padFaqs.map((fq) => ({
+        '@type': 'Question',
+        'name': fq.q,
+        'acceptedAnswer': {
+          '@type': 'Answer',
+          'text': fq.a,
         },
-        {
-          '@type': 'Question',
-          'name': `यह पद किस राग व पावन संग्रह में संकलित है?`,
-          'acceptedAnswer': {
-            '@type': 'Answer',
-            'text': `यह पद '${granthaLabel}' संग्रह में संकलित है${ragName ? ` और शास्त्रीय राग ${ragName} में निबद्ध है` : ''}। रसिक संतों द्वारा इसका गायन अत्यंत प्रेम व भावपूर्ण रीति से किया जाता है।`,
-          },
-        },
-        {
-          '@type': 'Question',
-          'name': `${titleClean} का आध्यात्मिक भावार्थ क्या है?`,
-          'acceptedAnswer': {
-            '@type': 'Answer',
-            'text': `${titleClean} में श्री प्रिया-प्रियतम (श्रीराधा-कृष्ण) के नित्य निकुंज विलास, अनन्य प्रेम, रूप-माधुरी एवं युगल चरण शरणागति का अनुपम निरूपण है।`,
-          },
-        },
-        {
-          '@type': 'Question',
-          'name': `क्या वृन्दोपनिषद् पर इस पद का शुद्ध मूल पाठ उपलब्ध है?`,
-          'acceptedAnswer': {
-            '@type': 'Answer',
-            'text': `हाँ, वृन्दोपनिषद् पर ${titleClean} का संपूर्ण प्रामाणिक पाठ, शुद्ध देवनागरी लिपि, रचयिता परिचय, संबंधित पद व भावार्थ नित्य स्वाध्याय हेतु उपलब्ध है।`,
-          },
-        },
-      ],
+      })),
     });
 
     dynamicRootHtml = `
@@ -1888,6 +2141,19 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
           ${openingVerse || `${padTitle} के पावन पद का अखंड स्वाध्याय व चिंतन।`}
         </section>
 
+        <!-- Roman / Hinglish Lyrics Block for Bilingual Search Discoverability -->
+        <section id="pad-roman-lyrics" style="margin-top: 1.25rem; background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 0.75rem; padding: 1.25rem;">
+          <h2 style="font-size: 1.05rem; font-weight: 700; color: #78350f; margin: 0 0 0.5rem 0;">${romanOpeningPreview} — Roman Lyrics &amp; Hinglish Transliteration</h2>
+          <p style="font-size: 0.95rem; line-height: 1.75; color: #44403c; white-space: pre-line; margin: 0;">${romanVerseFull}</p>
+        </section>
+
+        ${(resolvedRagaSlug || padThemes.length > 0) ? `
+        <div style="margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center;">
+          ${resolvedRagaSlug ? `<a href="/raga/${encodeURIComponent(resolvedRagaSlug)}" style="display: inline-block; padding: 0.35rem 0.85rem; background: #fef3c7; border: 1px solid #fde68a; border-radius: 9999px; color: #78350f; font-size: 0.8rem; font-weight: 600; text-decoration: none;">राग ${ragName} के समस्त पद</a>` : ''}
+          ${padThemes.map((th) => `<a href="/theme/${encodeURIComponent(th.slug)}" style="display: inline-block; padding: 0.35rem 0.85rem; background: #fff; border: 1px solid #e7e5e4; border-radius: 9999px; color: #78350f; font-size: 0.8rem; font-weight: 600; text-decoration: none;">${th.nameDevanagari}</a>`).join('')}
+        </div>
+        ` : ''}
+
         <!-- Devotional Engagement Action Bar (WhatsApp Share, Jap, Bhavarth) -->
         <div class="devotional-action-bar" style="margin-top: 1rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem;">
           <a href="https://api.whatsapp.com/send?text=${encodeURIComponent(`🌸 ${padTitle} (${padAuthor})\n«${openingVerse.split('\n')[0] || ''}»\n📖 पूरा पद, भावार्थ व व्याख्या यहाँ पढ़ें:\n${canonicalBaseDomain}/pad/${encodeURIComponent(cleanPadId)}`)}" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; background: #25d366; color: #ffffff; border-radius: 9999px; text-decoration: none; font-size: 0.85rem; font-weight: 600;">
@@ -1901,17 +2167,17 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
           </a>
         </div>
 
-        <!-- Spiritual Essence Card (Core Devotional Takeaway) -->
+        <!-- Spiritual Essence Card (Dynamically Derived from Verse, Saint Tradition, Theme & Grantha) -->
         <section style="margin-top: 1.5rem; background: #fffdf5; border: 1px solid #fed7aa; border-radius: 0.75rem; padding: 1.25rem;">
           <h2 style="font-size: 1.15rem; font-weight: 700; color: #9a3412; margin: 0 0 0.5rem 0; display: flex; align-items: center; gap: 0.5rem;">
             <span>पद का मुख्य आध्यात्मिक भाव (Spiritual Essence)</span>
           </h2>
           <div style="font-size: 0.95rem; line-height: 1.8; color: #431407;">
             <p style="margin: 0 0 0.5rem 0;">
-              <strong>रस निष्पत्ति:</strong> श्री वृन्दावन नित्य निकुंज रस • <strong>भाव धारा:</strong> अनन्य शरणागति एवं युगल चरणानुराग
+              <strong>रस निष्पत्ति:</strong> ${escapeHtml(padProfile.rasaLabel)} • <strong>भाव धारा:</strong> ${escapeHtml(padProfile.bhavaLabel)}
             </p>
             <p style="margin: 0; color: #7c2d12;">
-              ${padAuthor} जी कृत यह वाणी साधक के चित्त से लौकिक वासनाओं का शमन कर श्रीराधा-माधव के अलौकिक प्रेम-राज्य में प्रवेश कराती है। नित्य पाठ व मनन से अंतःकरण में वृन्दावन रज व नाम-स्मरण के प्रति अनन्य निष्ठा जाग्रत होती है।
+              ${escapeHtml(padProfile.essenceSummary)}
             </p>
           </div>
         </section>
@@ -1920,11 +2186,11 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
         <section id="pad-bhavarth" style="margin-top: 1.5rem; background-color: #fafaf9; border-radius: 0.75rem; border: 1px solid #f5f5f4; padding: 1.5rem;">
           <h2 style="font-size: 1.25rem; font-weight: 600; color: #78350f; margin: 0 0 0.75rem 0;">पावन भाव व अनुशीलन</h2>
           <p style="font-size: 1rem; line-height: 1.8; color: #44403c; margin: 0;">
-            <strong>«${padTitle}»</strong> श्री धाम वृन्दावन की पावन <em>${granthaLabel}</em> परंपरा का अनुपम दिव्य पद है। इस पावन पद की रचना परम रसिक संत <strong>${padAuthor}</strong> जी द्वारा ${ragName ? `राग <strong>${ragName}</strong> में निबद्ध कर ` : ''}की गई है। इसमें श्री प्रिया-प्रियतम (श्रीराधा-कृष्ण) के नित्य निकुंज रस, परम विलास, अहैतुकी प्रीति एवं युगल चरण शरणागति का पावन गान है। नित्य अनुशीलन व चिंतन से यह वाणी चित्त को निर्मल कर भगवद्भाव में लीन करती है।
+            <strong>«${titleClean}»</strong> ${escapeHtml(padProfile.traditionLabel)} अंतर्गत <em>${granthaLabel}</em> संग्रह की प्रामाणिक रचना है${ragName ? ` (शास्त्रीय राग <strong>${ragName}</strong>)` : ''}।${authorSaint?.biography ? ` रचयिता <strong>${padAuthor}</strong> (${escapeHtml(authorSaint.biography)})` : ` <strong>${padAuthor}</strong> जी`} की इस वाणी में «${escapeHtml(firstLinePreview)}» के माध्यम से ${escapeHtml(padProfile.focusDevanagari)} का अनुशीलन किया गया है।
           </p>
         </section>
 
-        <!-- Structured Metadata Table (GeeksforGeeks-Style Schema Table) -->
+        <!-- Structured Metadata Table -->
         <section style="margin-top: 2rem;">
           <h2 style="font-size: 1.25rem; font-weight: 600; color: #78350f; margin: 0 0 0.75rem 0;">ग्रंथ एवं संत विवरण</h2>
           <table style="width: 100%; border-collapse: collapse; font-size: 0.95rem; border: 1px solid #e7e5e4;">
@@ -1932,19 +2198,19 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
             <tr><td style="padding: 0.75rem; border: 1px solid #e7e5e4; font-weight: 600;">रचयिता (Author)</td><td style="padding: 0.75rem; border: 1px solid #e7e5e4;"><a href="${saintLink}" style="color: #b45309; text-decoration: underline;">${padAuthor}</a></td></tr>
             <tr style="background-color: #f5f5f4;"><td style="padding: 0.75rem; border: 1px solid #e7e5e4; font-weight: 600;">संग्रह (Grantha)</td><td style="padding: 0.75rem; border: 1px solid #e7e5e4;"><a href="${granthaLink}" style="color: #b45309; text-decoration: underline;">${granthaLabel}</a></td></tr>
             ${ragName ? `<tr><td style="padding: 0.75rem; border: 1px solid #e7e5e4; font-weight: 600;">राग (Raga)</td><td style="padding: 0.75rem; border: 1px solid #e7e5e4;">राग ${ragName}</td></tr>` : ''}
-            <tr style="background-color: #f5f5f4;"><td style="padding: 0.75rem; border: 1px solid #e7e5e4; font-weight: 600;">साधना धारा (Tradition)</td><td style="padding: 0.75rem; border: 1px solid #e7e5e4;">श्री वृन्दावन नित्य निकुंज रस उपासना</td></tr>
+            <tr style="background-color: #f5f5f4;"><td style="padding: 0.75rem; border: 1px solid #e7e5e4; font-weight: 600;">साधना धारा (Tradition)</td><td style="padding: 0.75rem; border: 1px solid #e7e5e4;">${escapeHtml(padProfile.traditionLabel)}</td></tr>
           </table>
         </section>
 
-        <!-- Related Padas in Same Grantha (Exponential Spidering Mesh) -->
+        <!-- Related Padas Backchain Mesh (Multi-Axis Expander Graph) -->
         ${relatedPadas.length > 0 ? `
         <section style="margin-top: 2rem; background: #ffffff; padding: 1.5rem; border: 1px solid #fde68a; border-radius: 0.75rem; box-shadow: 0 2px 8px rgba(217, 119, 6, 0.05);">
-          <h2 style="font-size: 1.25rem; font-weight: 600; color: #78350f; margin: 0 0 1rem 0;">📖 ${granthaLabel} के अन्य पावन पद</h2>
+          <h2 style="font-size: 1.25rem; font-weight: 600; color: #78350f; margin: 0 0 1rem 0;">📖 ${granthaLabel} व संबंधित पावन पद शृंखला</h2>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.75rem;">
-            ${relatedPadas.map(([rSlug, rTitle]) => `
+            ${relatedPadas.map(([rSlug, rTitle, rReason]) => `
               <a href="/pad/${encodeURIComponent(rSlug)}" style="display: block; padding: 0.75rem 1rem; background: #fffbeb; border: 1px solid #fef3c7; border-radius: 0.5rem; color: #1c1917; text-decoration: none; font-size: 0.95rem; font-weight: 500;">
                 <strong style="color: #78350f; display: block;">${cleanPadAnchorTitle(rTitle)} &rarr;</strong>
-                <span style="font-size: 0.78rem; color: #78716c;">${granthaLabel} • मूल पाठ व भावार्थ</span>
+                <span style="font-size: 0.78rem; color: #78716c;">${escapeHtml(rReason || `${granthaLabel} • मूल पाठ व भावार्थ`)}</span>
               </a>
             `).join('')}
           </div>
@@ -1954,22 +2220,11 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
         <!-- Google FAQ Rich Snippets Section -->
         <section style="margin-top: 2rem; background-color: #fffbeb; border: 1px solid #fef3c7; border-radius: 0.75rem; padding: 1.5rem;">
           <h2 style="font-size: 1.25rem; font-weight: 600; color: #92400e; margin: 0 0 1rem 0;">अक्सर पूछे जाने वाले प्रश्न (FAQ)</h2>
+          ${padFaqs.map((fq) => `
           <details open style="margin-bottom: 0.75rem; padding: 0.75rem; background-color: #ffffff; border-radius: 0.5rem; border: 1px solid #fef3c7;">
-            <summary style="font-weight: 600; color: #78350f; cursor: pointer;">${padTitle} के रचयिता कौन हैं और यह किस परंपरा का अंग है?</summary>
-            <p style="margin: 0.5rem 0 0 0; color: #44403c; font-size: 0.95rem;">इस पावन पद के रचयिता <strong>${padAuthor}</strong> जी हैं। यह पद श्री धाम वृन्दावन की नित्य निकुंज रस उपासना परंपरा का पावन अंग है।</p>
-          </details>
-          <details open style="margin-bottom: 0.75rem; padding: 0.75rem; background-color: #ffffff; border-radius: 0.5rem; border: 1px solid #fef3c7;">
-            <summary style="font-weight: 600; color: #78350f; cursor: pointer;">यह पद किस राग व पावन संग्रह में संकलित है?</summary>
-            <p style="margin: 0.5rem 0 0 0; color: #44403c; font-size: 0.95rem;">यह पद <strong>${granthaLabel}</strong> संग्रह का पावन अंग है${ragName ? ` और शास्त्रीय राग <strong>${ragName}</strong> में निबद्ध है` : ''}।</p>
-          </details>
-          <details open style="margin-bottom: 0.75rem; padding: 0.75rem; background-color: #ffffff; border-radius: 0.5rem; border: 1px solid #fef3c7;">
-            <summary style="font-weight: 600; color: #78350f; cursor: pointer;">इस पद का मुख्य आध्यात्मिक भाव क्या है?</summary>
-            <p style="margin: 0.5rem 0 0 0; color: #44403c; font-size: 0.95rem;">इस पद में श्री प्रिया-प्रियतम (श्रीराधा-कृष्ण) के नित्य निकुंज विलास, अनन्य प्रेम, रूप-माधुरी एवं युगल चरण शरणागति का अनुपम निरूपण है।</p>
-          </details>
-          <details open style="padding: 0.75rem; background-color: #ffffff; border-radius: 0.5rem; border: 1px solid #fef3c7;">
-            <summary style="font-weight: 600; color: #78350f; cursor: pointer;">क्या वृन्दोपनिषद् पर इस पद का शुद्ध मूल पाठ उपलब्ध है?</summary>
-            <p style="margin: 0.5rem 0 0 0; color: #44403c; font-size: 0.95rem;">हाँ, वृन्दोपनिषद् 2.0 पर <strong>${padTitle}</strong> का संपूर्ण प्रामाणिक पाठ, शुद्ध देवनागरी लिपि, रचयिता परिचय, संबंधित पद व भावार्थ नित्य स्वाध्याय हेतु उपलब्ध है।</p>
-          </details>
+            <summary style="font-weight: 600; color: #78350f; cursor: pointer;">${fq.q}</summary>
+            <p style="margin: 0.5rem 0 0 0; color: #44403c; font-size: 0.95rem;">${fq.a}</p>
+          </details>`).join('')}
         </section>
 
         <!-- Internal Cross-Linking Grid (Zero Dead Ends for Crawlers) -->
@@ -2056,7 +2311,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     }
     const currentSaintPage = isPaginatedSaint ? saintPageNum : 1;
     const pagedSaintPadas = saintPadas.slice((currentSaintPage - 1) * PAGE_SIZE, currentSaintPage * PAGE_SIZE);
-    const saintBaseUrl = `${canonicalBaseDomain}/sant/${encodeURIComponent(saintCanonicalSlug)}`;
+    const saintBaseUrl = `${bhavCanonicalDomain}/sant/${encodeURIComponent(saintCanonicalSlug)}`;
     if (currentSaintPage > 1) {
       prevLinkUrl = currentSaintPage === 2 ? saintBaseUrl : `${saintBaseUrl}/page/${currentSaintPage - 1}`;
     }
@@ -2068,7 +2323,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     }
 
     const saintPortraitRel = getSaintPortrait({ slug: saintCanonicalSlug, name: saintName, tradition: saint?.tradition });
-    customOgImage = toBhavAssetUrl(saintPortraitRel, canonicalBaseDomain);
+    customOgImage = toBhavAssetUrl(saintPortraitRel, bhavCanonicalDomain);
     customOgImageAlt = `${saintName} — श्री वृन्दावन रसिक संत जीवन चरित्र व वाणी चित्र`;
     title = `${saintName}${currentSaintPage > 1 ? ` (पृष्ठ ${currentSaintPage})` : ''} — जीवन चरित्र व ${totalSaintPadas} पावन पद${saint?.tradition ? ` (${saint.tradition})` : ''} | वृन्दोपनिषद्`;
     description = `परम पूज्य ${saintName} जी का प्रामाणिक जीवन चरित्र, निकुंज उपासना, संप्रदाय${saint?.tradition ? ` (${saint.tradition})` : ''} एवं समस्त ${totalSaintPadas} पावन पदों का मूल पाठ व भावार्थ संग्रह।`;
@@ -2280,7 +2535,14 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
           if (shlokaIdx === -1) {
             shlokaIdx = chapterVerses.findIndex((row, idx) => {
               const vStr = String(row.verseNumber || idx + 1);
-              return vStr === qShloka || qLower.endsWith(`-shlok-${vStr}`) || qLower.endsWith(`-doha-${vStr}`);
+              return (
+                vStr === qShloka ||
+                qLower === `shlok-${vStr}` ||
+                qLower === `doha-${vStr}` ||
+                qLower === `chaupai-${vStr}` ||
+                qLower.endsWith(`-shlok-${vStr}`) ||
+                qLower.endsWith(`-doha-${vStr}`)
+              );
             });
           }
 
@@ -2482,6 +2744,52 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
               <a href="${chapterCanonicalUrl}" style="color: #78350f; font-weight: 700; text-decoration: underline;">संपूर्ण ${escapeHtml(chName)} पढ़ें</a>
               ${nextShlokaSlug ? `<a href="${chapterCanonicalUrl}/${encodeURIComponent(nextShlokaSlug)}" style="color: #b45309; font-weight: 600; text-decoration: none;">अगला श्लोक (${escapeHtml(String(nextShlokaRow?.verseNumber || shlokaIdx + 2))}) &rarr;</a>` : '<span></span>'}
             </nav>
+
+            ${(() => {
+              const peerLinks: Array<{ href: string; label: string; sub: string }> = [];
+              const seenPeer = new Set<string>([shlokaSlug]);
+              if (chapterVerses.length > 2) {
+                for (const st of [-5, -2, 2, 5, 17, 43]) {
+                  if (peerLinks.length >= 6) break;
+                  const pIdx = ((shlokaIdx + st) % chapterVerses.length + chapterVerses.length) % chapterVerses.length;
+                  const row = chapterVerses[pIdx];
+                  const rSlug = (row?.slug || row?.id || `${targetChapter}-shlok-${row?.verseNumber || pIdx + 1}`).trim();
+                  if (!rSlug || seenPeer.has(rSlug)) continue;
+                  seenPeer.add(rSlug);
+                  const rLine = (row?.verses?.[0]?.linesDevanagari?.[0] || row?.titleDevanagari || '').replace(/\s+/g, ' ').trim();
+                  const rTitle = rLine.length > 48 ? `${rLine.slice(0, 46)}…` : (rLine || `श्लोक ${row?.verseNumber || pIdx + 1}`);
+                  peerLinks.push({
+                    href: `${chapterCanonicalUrl}/${encodeURIComponent(rSlug)}`,
+                    label: `${rTitle}`,
+                    sub: `${chName} • श्लोक ${row?.verseNumber || pIdx + 1}`,
+                  });
+                }
+              }
+              const chList = getEpicChapterList(qGrantha);
+              if (chList.length > 1) {
+                const cPos = chList.findIndex((c) => c.id === targetChapter);
+                const anchorCh = cPos >= 0 ? cPos : 0;
+                for (const cOff of [-1, 1, 7]) {
+                  const cIdx = ((anchorCh + cOff) % chList.length + chList.length) % chList.length;
+                  const chItem = chList[cIdx];
+                  if (chItem && chItem.id !== targetChapter) {
+                    peerLinks.push({
+                      href: `${epicBookUrl}/${encodeURIComponent(chItem.id)}`,
+                      label: chItem.chapterName || chItem.id,
+                      sub: `${epic.name} • ${chItem.verseCount || ''} श्लोक`,
+                    });
+                  }
+                }
+              }
+              if (peerLinks.length === 0) return '';
+              return `
+              <section style="margin-top: 1.5rem; padding: 1.25rem; background: #ffffff; border: 1px solid #fde68a; border-radius: 0.75rem;">
+                <h2 style="font-size: 1.1rem; font-weight: 700; color: #78350f; margin: 0 0 0.85rem 0;">🔗 ${epic.name} अंतर्संबंधित श्लोक एवं अध्याय शृंखला</h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.65rem;">
+                  ${peerLinks.map((p) => `<a href="${p.href}" style="display:block;padding:0.65rem 0.85rem;background:#fffbeb;border:1px solid #fef3c7;border-radius:0.5rem;color:#1c1917;text-decoration:none;font-size:0.9rem;"><strong style="color:#78350f;display:block;">${escapeHtml(p.label)} &rarr;</strong><span style="font-size:0.76rem;color:#78716c;">${escapeHtml(p.sub)}</span></a>`).join('')}
+                </div>
+              </section>`;
+            })()}
           </article>
           `;
         } else {
@@ -2764,7 +3072,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     }
     const currentGranthaPage = isPaginatedGrantha ? granthaPageNum : 1;
     const pagedGranthaPadas = granthaPadas.slice((currentGranthaPage - 1) * PAGE_SIZE, currentGranthaPage * PAGE_SIZE);
-    const granthaBaseUrl = `${canonicalBaseDomain}/grantha/${encodeURIComponent(granthaId)}`;
+    const granthaBaseUrl = `${bhavCanonicalDomain}/grantha/${encodeURIComponent(granthaId)}`;
     if (currentGranthaPage > 1) {
       prevLinkUrl = currentGranthaPage === 2 ? granthaBaseUrl : `${granthaBaseUrl}/page/${currentGranthaPage - 1}`;
     }
@@ -2777,7 +3085,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
 
     const firstGranthaSample = granthaPadas[0] ? cleanPadAnchorTitle(granthaPadas[0][1]) : '';
     const granthaPortraitRel = g.author ? getSaintPortrait({ name: g.author }) : '/assets/temples/radha-vallabh.webp';
-    customOgImage = toBhavAssetUrl(granthaPortraitRel, canonicalBaseDomain);
+    customOgImage = toBhavAssetUrl(granthaPortraitRel, bhavCanonicalDomain);
     customOgImageAlt = `${g.name}${g.author ? ` (${g.author})` : ''} — श्री वृन्दावन पावन ग्रंथ दर्शन चित्र`;
     title = `${g.name}${currentGranthaPage > 1 ? ` (पृष्ठ ${currentGranthaPage})` : ''}${g.author ? ` — ${g.author}` : ''} | ${totalGranthaPadas} पद मूल पाठ व भावार्थ • वृन्दोपनिषद्`;
     description = `पावन वाणी ग्रंथ ${g.name} का संपूर्ण मूल पाठ व ${totalGranthaPadas} पद संग्रह${firstGranthaSample ? ` (प्रथम पद: «${firstGranthaSample}»)` : ''}। रचयिता: ${g.author || 'रसिक संत'}। सरल हिंदी भावार्थ सहित।`;
@@ -3293,7 +3601,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     const ragaEntries = Object.entries(ragaIndexObj);
     title = `शास्त्रीय राग कोष (${ragaEntries.length} राग) • ब्रज रस पदावली | वृन्दोपनिषद् 2.0`;
     description = `श्री वृन्दावन रसिक वाणी में निबद्ध ${ragaEntries.length} शास्त्रीय एवं ब्रज लोक रागों (विभास, कल्याण, केदार, बिलावल, सारंग, मलार) के समस्त पावन पदों का संग्रह।`;
-    canonicalUrl = `${canonicalBaseDomain}/ragas`;
+    canonicalUrl = `${bhavCanonicalDomain}/ragas`;
     entitySchema = {
       '@type': 'CollectionPage',
       '@id': `${canonicalUrl}#collection`,
@@ -3335,7 +3643,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     }
     title = `राग ${rInfo.name} के पावन पद (${rInfo.padas.length} पद) • ब्रज रसिक संगीत | वृन्दोपनिषद् 2.0`;
     description = `शास्त्रीय राग ${rInfo.name} में निबद्ध ${rInfo.padas.length} प्रामाणिक ब्रज रसिक पदों का मूल पाठ, रचयिता एवं भावार्थ संग्रह।`;
-    canonicalUrl = `${canonicalBaseDomain}/raga/${encodeURIComponent(rSlug)}`;
+    canonicalUrl = `${bhavCanonicalDomain}/raga/${encodeURIComponent(rSlug)}`;
     entitySchema = {
       '@type': 'CollectionPage',
       '@id': `${canonicalUrl}#collection`,
@@ -3382,7 +3690,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     const themes = Object.values(themeHubsObj);
     title = 'ब्रज उत्सव एवं लीला प्रसंग संग्रह (Themes & Festivals) | वृन्दोपनिषद् 2.0';
     description = 'होली-फाग, श्री राधाष्टमी, झूलन महोत्सव, शरद पूर्णिमा महारास, अष्टयाम सेवा एवं एकादशी व्रत के पावन पदों का विषयवार संग्रह।';
-    canonicalUrl = `${canonicalBaseDomain}/themes`;
+    canonicalUrl = `${bhavCanonicalDomain}/themes`;
     entitySchema = {
       '@type': 'CollectionPage',
       '@id': `${canonicalUrl}#collection`,
@@ -3413,7 +3721,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     }
     title = `${tInfo.nameDevanagari} (${tInfo.padas.length} पावन पद) • ${tInfo.nameEnglish} | वृन्दोपनिषद् 2.0`;
     description = tInfo.description;
-    canonicalUrl = `${canonicalBaseDomain}/theme/${encodeURIComponent(tInfo.slug)}`;
+    canonicalUrl = `${bhavCanonicalDomain}/theme/${encodeURIComponent(tInfo.slug)}`;
     entitySchema = {
       '@type': 'CollectionPage',
       '@id': `${canonicalUrl}#collection`,
@@ -3452,7 +3760,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     hasPrerenderedStaticRoot = true;
     title = `सनातन ज्ञानकोश एवं रसिक विकी (${KNOWLEDGE_CATALOG.length} मार्गदर्शिकाएँ) • Vrindopnishad Knowledge Base`;
     description = 'वृन्दावन भक्ति दर्शन, अचिन्त्य भेदाभेद, नित्य विहार, रसिक सन्त इतिहास, परिक्रमा मार्ग, उत्सव एवं आध्यात्मिक शब्दावली का सम्पूर्ण अध्ययन केन्द्र।';
-    canonicalUrl = `${canonicalBaseDomain}/knowledge-base`;
+    canonicalUrl = `${bhavCanonicalDomain}/knowledge-base`;
     entitySchema = {
       '@type': 'CollectionPage',
       '@id': `${canonicalUrl}#collection`,
@@ -3472,7 +3780,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     hasPrerenderedStaticRoot = true;
     title = `श्री वृन्दावन एवं ब्रज महोत्सव धरोहर (${FESTIVALS_LIST.length} प्रमुख उत्सव) | वृन्दोपनिषद् 2.0`;
     description = 'झूलन यात्रा, श्री राधाष्टमी, शरद पूर्णिमा महारास, ब्रज होरी, श्री कृष्ण जन्माष्टमी एवं गोपाष्टमी का इतिहास, राग व दर्शन विधि।';
-    canonicalUrl = `${canonicalBaseDomain}/festivals`;
+    canonicalUrl = `${bhavCanonicalDomain}/festivals`;
     entitySchema = {
       '@type': 'CollectionPage',
       '@id': `${canonicalUrl}#collection`,
@@ -3495,9 +3803,9 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     hasPrerenderedStaticRoot = true;
     title = `${f.hindiName} • इतिहास, दर्शन व राग | वृन्दोपनिषद् 2.0`;
     description = f.descriptionHi;
-    canonicalUrl = `${canonicalBaseDomain}/festivals/${encodeURIComponent(f.slug)}`;
+    canonicalUrl = `${bhavCanonicalDomain}/festivals/${encodeURIComponent(f.slug)}`;
     customOgImage = f.plateImage
-      ? (f.plateImage.startsWith('http') ? f.plateImage : `${canonicalBaseDomain}${f.plateImage}`)
+      ? (f.plateImage.startsWith('http') ? f.plateImage : `${bhavCanonicalDomain}${f.plateImage}`)
       : null;
     entitySchema = {
       '@type': 'Article',
@@ -3547,7 +3855,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
   } else if (pathname === '/glossary') {
     title = `ब्रज रस शब्दकोश (${brajGlossaryList.length} पारिभाषिक शब्द) • Braj Glossary | वृन्दोपनिषद् 2.0`;
     description = 'नित्य निकुंज, केलि विलास, सहज जोरी, अनन्य धर्म, सखी भाव, रस उपासना सहित ब्रज भक्ति साहित्य के प्रामाणिक पारिभाषिक शब्दों का अर्थ व संदर्भ।';
-    canonicalUrl = `${canonicalBaseDomain}/glossary`;
+    canonicalUrl = `${bhavCanonicalDomain}/glossary`;
     entitySchema = {
       '@type': 'DefinedTermSet',
       '@id': `${canonicalUrl}#termset`,
@@ -3582,7 +3890,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     if (!g) return notFoundResponse('यह शब्दकोश प्रविष्टि उपलब्ध नहीं है (Glossary Term Not Found)');
     title = `${g.term} (${g.transliteration}) — अर्थ एवं ब्रज रस संदर्भ | वृन्दोपनिषद् 2.0`;
     description = `${g.meaningDevanagari}${g.context ? ` संदर्भ: ${g.context}` : ''}`;
-    canonicalUrl = `${canonicalBaseDomain}/glossary/${encodeURIComponent(g.id)}`;
+    canonicalUrl = `${bhavCanonicalDomain}/glossary/${encodeURIComponent(g.id)}`;
     entitySchema = {
       '@type': 'DefinedTerm',
       '@id': `${canonicalUrl}#term`,
@@ -3622,7 +3930,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     const gMeta = TOPICAL_GUIDES_META[guideSlug];
     title = gMeta.title;
     description = gMeta.description;
-    canonicalUrl = `${canonicalBaseDomain}/${guideSlug}`;
+    canonicalUrl = `${bhavCanonicalDomain}/${guideSlug}`;
     entitySchema = {
       '@type': 'Article',
       '@id': `${canonicalUrl}#article`,

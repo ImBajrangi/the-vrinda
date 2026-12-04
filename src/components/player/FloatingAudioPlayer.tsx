@@ -15,7 +15,6 @@ import {
   Loader2,
   Radio,
   Music2,
-  Video,
 } from 'lucide-react';
 import { SacredPad } from '../../types/devotional';
 import { extractPurePadaTitle } from '../../utils/padaTitle';
@@ -30,7 +29,6 @@ import {
 } from '../../utils/chaurasiAudio';
 import {
   getAudioEngineSnapshot,
-  pauseAudioNow,
   playPadNow,
   seekAudioNow,
   startNaadMeditation,
@@ -38,19 +36,8 @@ import {
   type AudioEngineSnapshot,
 } from '../../utils/sacredAudioEngine';
 import {
-  FALLBACK_PLAYABLE_VIDEOS,
-  loadVerifiedKirtanVideos,
-  resolveBestVideoForPad,
-  type NaadKirtanVideo,
-} from '../../utils/naadVideoCatalog';
-import { VerifiedKirtanStage } from './VerifiedKirtanStage';
-import {
-  NAAD_PITCH_CONFIG,
   naadAcoustics,
   type NaadAcousticsSnapshot,
-  type NaadPitchKey,
-  type NaadSpeechSpeed,
-  type NaadVoiceStyle,
 } from '../../utils/naadAcoustics';
 import { useSlidingIndicator } from '../../hooks/useSlidingIndicator';
 import { useKeyboardOpen } from '../../hooks/useKeyboardOpen';
@@ -103,10 +90,6 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
   const [isScrubbing, setIsScrubbing] = useState(false);
   const [scrubOverrideTime, setScrubOverrideTime] = useState(0);
   const [engineSnap, setEngineSnap] = useState<AudioEngineSnapshot>(() => getAudioEngineSnapshot());
-  const [videoModeActive, setVideoModeActive] = useState(false);
-  const [kirtanVideos, setKirtanVideos] = useState<NaadKirtanVideo[]>(FALLBACK_PLAYABLE_VIDEOS);
-  const [selectedVideoId, setSelectedVideoId] = useState<string | null>(null);
-  const [videosLoading, setVideosLoading] = useState(false);
   const [naadSnap, setNaadSnap] = useState<NaadAcousticsSnapshot>({
     tanpuraActive: false,
     ttsBedActive: false,
@@ -213,67 +196,16 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
   const audioError = isCurrentSnap ? engineSnap.error : false;
   const isNaadMode = isCurrentSnap && engineSnap.mode === 'naad';
   const isSpeechMode = isCurrentSnap ? engineSnap.mode === 'speech' : !audioSrc;
-  const activePlayMode: 'vocal' | 'naad' | 'video' = videoModeActive ? 'video' : isNaadMode ? 'naad' : 'vocal';
-
-  const activeKirtanVideo = useMemo(() => {
-    if (selectedVideoId) {
-      const picked = kirtanVideos.find((v) => v.id === selectedVideoId);
-      if (picked) return picked;
-    }
-    return resolveBestVideoForPad(currentPad, kirtanVideos);
-  }, [selectedVideoId, kirtanVideos, currentPad]);
-
-  const filteredKirtanVideos = useMemo(() => {
-    const q = queueFilter.trim().toLowerCase();
-    if (!q) return kirtanVideos;
-    return kirtanVideos.filter(
-      (v) =>
-        v.title.toLowerCase().includes(q) ||
-        v.raga.toLowerCase().includes(q) ||
-        v.author.toLowerCase().includes(q) ||
-        v.grantha.toLowerCase().includes(q)
-    );
-  }, [kirtanVideos, queueFilter]);
-
-  const handleOpenVideoMode = async () => {
-    pauseAudioNow();
-    setVideoModeActive(true);
-    setVideosLoading(true);
-    try {
-      const full = await loadVerifiedKirtanVideos();
-      setKirtanVideos(full);
-    } finally {
-      setVideosLoading(false);
-    }
-  };
+  const activePlayMode: 'vocal' | 'naad' = isNaadMode ? 'naad' : 'vocal';
 
   const {
     containerRef: modeTabRef,
     setItemRef: setModeTabRef,
     pillStyle: modePillStyle,
-  } = useSlidingIndicator<'vocal' | 'naad' | 'video'>(isQueueOpen ? activePlayMode : null, [isQueueOpen]);
-
-  const {
-    containerRef: pitchTabRef,
-    setItemRef: setPitchTabRef,
-    pillStyle: pitchPillStyle,
-  } = useSlidingIndicator<NaadPitchKey>(isQueueOpen ? naadSnap.pitchKey : null, [isQueueOpen]);
-
-  const {
-    containerRef: styleTabRef,
-    setItemRef: setStyleTabRef,
-    pillStyle: stylePillStyle,
-  } = useSlidingIndicator<NaadVoiceStyle>(isQueueOpen ? naadSnap.voiceStyle : null, [isQueueOpen]);
-
-  const {
-    containerRef: speedTabRef,
-    setItemRef: setSpeedTabRef,
-    pillStyle: speedPillStyle,
-  } = useSlidingIndicator<string>(isQueueOpen ? String(naadSnap.speechSpeed) : null, [isQueueOpen]);
+  } = useSlidingIndicator<'vocal' | 'naad'>(isQueueOpen ? activePlayMode : null, [isQueueOpen]);
 
   const handleClose = () => {
     if (isClosing) return;
-    setVideoModeActive(false);
     setIsClosing(true);
     window.setTimeout(() => {
       onClose();
@@ -337,20 +269,21 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
   const effectiveDockOffsetClass = hideCollapsedForKeyboard
     ? 'translate-y-[calc(100%+28px)] opacity-0 md:translate-y-0 md:opacity-100 duration-[220ms] ease-[cubic-bezier(0.4,0,0.2,1)]'
     : isNavVisible && !isKeyboardOpen
-      ? '-translate-y-[64px] md:translate-y-0 opacity-100 duration-[320ms] ease-[cubic-bezier(0.22,1,0.36,1)]'
+      ? '-translate-y-[72px] md:translate-y-0 opacity-100 duration-[320ms] ease-[cubic-bezier(0.22,1,0.36,1)]'
       : 'translate-y-0 opacity-100 duration-[260ms] ease-[cubic-bezier(0.22,1,0.36,1)]';
 
   return (
-    // Relative GPU anchor: 8px gap above FloatingNavbar when visible, hides or drops flush when mobile keyboard opens
+    // Relative GPU anchor: 10px gap above FloatingNavbar when visible, hides or drops flush when mobile keyboard opens
     <aside
       aria-label="Floating Audio Player"
+      data-nosnippet="true"
       data-nav-visible={isNavVisible && !isKeyboardOpen ? 'true' : 'false'}
       data-audio-src={audioSrc || (isSpeechMode ? 'speech:hi-IN' : '')}
-      className={`fixed bottom-2.5 min-[380px]:bottom-3.5 md:bottom-5 left-3 right-3 sm:left-4 sm:right-4 md:left-auto md:right-[88px] max-w-[366px] md:max-w-[396px] md:w-[396px] mx-auto md:mx-0 z-40 pointer-events-none transform-gpu will-change-transform ${effectiveDockOffsetClass} transition-[transform,opacity]`}
+      className={`fixed bottom-2.5 min-[380px]:bottom-3.5 md:bottom-5 left-3 right-3 sm:left-4 sm:right-4 md:left-auto md:right-5 max-w-[366px] md:max-w-[396px] md:w-[396px] mx-auto md:mx-0 z-[45] pointer-events-none transform-gpu will-change-transform ${effectiveDockOffsetClass} transition-[transform,opacity]`}
     >
       <div
         className={`${hideCollapsedForKeyboard ? 'pointer-events-none md:pointer-events-auto' : 'pointer-events-auto'} relative bg-white border border-neutral-900/[0.06] shadow-[0_8px_28px_rgba(24,24,27,0.10),0_2px_6px_rgba(0,0,0,0.03)] text-[#18181B] overflow-hidden p-[6px] ${
-          isQueueOpen ? 'rounded-[28px] max-h-[calc(100dvh-76px)] md:max-h-none flex flex-col' : 'rounded-full'
+          isQueueOpen ? 'rounded-[28px] max-h-[calc(100dvh-148px)] md:max-h-[min(72dvh,540px)] flex flex-col' : 'rounded-full'
         } ${isClosing ? 'apple-view-exit' : 'apple-view-enter'}`}
       >
         {/* Soft Cylindrical / Circular Warm Sanctuary Queue & Controls Sheet */}
@@ -484,224 +417,69 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
               </span>
             </div>
 
-            {/* Classical Naad Sanctuary Controls: Tanpura Drone, Vocal/Venu Mode & Swar Tonic Scale */}
-            <div className="rounded-[18px] bg-white border border-amber-900/[0.06] p-2 space-y-2 shrink-0">
-              <div className="flex items-center justify-between gap-1.5 flex-wrap">
+            {/* Minimal Settled Audio Companion Row (Best Curated Tuning Active Automatically) */}
+            <div className="flex items-center justify-between gap-2 px-0.5 shrink-0">
+              <div
+                ref={modeTabRef}
+                role="tablist"
+                aria-label="Audio accompaniment mode"
+                className="relative flex items-center p-0.5 rounded-full bg-white border border-amber-900/[0.06]"
+              >
+                {modePillStyle.ready && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-0.5 bottom-0.5 left-0 rounded-full bg-[#1C140D] pointer-events-none transition-[transform,width] duration-[300ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+                    style={{
+                      width: `${modePillStyle.width}px`,
+                      transform: `translate3d(${modePillStyle.left}px, 0, 0)`,
+                    }}
+                  />
+                )}
                 <button
+                  ref={setModeTabRef('vocal')}
                   type="button"
-                  onClick={() => naadAcoustics.toggleTanpura(currentPad.rag)}
-                  aria-pressed={naadSnap.tanpuraActive}
-                  className={`h-7 px-2.5 rounded-full text-[10.5px] font-serif font-semibold flex items-center gap-1.5 transition-colors cursor-pointer active:scale-95 ${
-                    naadSnap.tanpuraActive
-                      ? 'bg-[#1C140D] text-[#FEF08A]'
-                      : 'bg-[#FAF6EE] text-[#78350F] hover:bg-[#F5EFE3]'
+                  role="tab"
+                  aria-selected={activePlayMode === 'vocal'}
+                  onClick={() => {
+                    playPadNow(currentPad);
+                  }}
+                  className={`relative z-10 px-3 py-1 rounded-full text-[11px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                    activePlayMode === 'vocal' ? 'text-[#FEF08A]' : 'text-[#5C4B3B] hover:text-[#1C140D]'
                   }`}
                 >
-                  <Radio className="w-3 h-3 shrink-0" />
-                  <span className="truncate max-w-[125px]">
-                    {naadSnap.tanpuraActive ? `तानपूरा · ${naadSnap.ragaDisplay}` : 'तानपूरा शुरू करें'}
-                  </span>
+                  स्वर पाठ
                 </button>
-
-                <div
-                  ref={modeTabRef}
-                  role="tablist"
-                  aria-label="Audio accompaniment mode"
-                  className="relative flex items-center p-0.5 rounded-full bg-[#FAF6EE] border border-amber-900/[0.06]"
+                <button
+                  ref={setModeTabRef('naad')}
+                  type="button"
+                  role="tab"
+                  aria-selected={activePlayMode === 'naad'}
+                  onClick={() => {
+                    startNaadMeditation(currentPad);
+                  }}
+                  className={`relative z-10 px-3 py-1 rounded-full text-[11px] font-semibold flex items-center gap-1 transition-colors cursor-pointer whitespace-nowrap ${
+                    activePlayMode === 'naad' ? 'text-[#FEF08A]' : 'text-[#5C4B3B] hover:text-[#1C140D]'
+                  }`}
                 >
-                  {modePillStyle.ready && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute top-0.5 bottom-0.5 left-0 rounded-full bg-[#1C140D] pointer-events-none transition-[transform,width] duration-[300ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
-                      style={{
-                        width: `${modePillStyle.width}px`,
-                        transform: `translate3d(${modePillStyle.left}px, 0, 0)`,
-                      }}
-                    />
-                  )}
-                  <button
-                    ref={setModeTabRef('vocal')}
-                    type="button"
-                    role="tab"
-                    aria-selected={activePlayMode === 'vocal'}
-                    onClick={() => {
-                      setVideoModeActive(false);
-                      playPadNow(currentPad);
-                    }}
-                    className={`relative z-10 px-2.5 py-1 rounded-full text-[10px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
-                      activePlayMode === 'vocal' ? 'text-[#FEF08A]' : 'text-[#5C4B3B] hover:text-[#1C140D]'
-                    }`}
-                  >
-                    स्वर पाठ
-                  </button>
-                  <button
-                    ref={setModeTabRef('naad')}
-                    type="button"
-                    role="tab"
-                    aria-selected={activePlayMode === 'naad'}
-                    onClick={() => {
-                      setVideoModeActive(false);
-                      startNaadMeditation(currentPad);
-                    }}
-                    className={`relative z-10 px-2.5 py-1 rounded-full text-[10px] font-semibold flex items-center gap-1 transition-colors cursor-pointer whitespace-nowrap ${
-                      activePlayMode === 'naad' ? 'text-[#FEF08A]' : 'text-[#5C4B3B] hover:text-[#1C140D]'
-                    }`}
-                  >
-                    <Music2 className="w-2.5 h-2.5" />
-                    <span>वेणु नाद</span>
-                  </button>
-                  <button
-                    ref={setModeTabRef('video')}
-                    type="button"
-                    role="tab"
-                    aria-selected={activePlayMode === 'video'}
-                    disabled={videosLoading}
-                    aria-busy={videosLoading}
-                    onClick={() => void handleOpenVideoMode()}
-                    className={`relative z-10 px-2.5 py-1 rounded-full text-[10px] font-semibold flex items-center gap-1 transition-colors cursor-pointer whitespace-nowrap ${
-                      activePlayMode === 'video' ? 'text-[#FEF08A]' : 'text-[#5C4B3B] hover:text-[#1C140D]'
-                    }`}
-                  >
-                    {videosLoading ? (
-                      <Loader2 className="w-2.5 h-2.5 animate-spin" />
-                    ) : (
-                      <Video className="w-2.5 h-2.5" />
-                    )}
-                    <span>कीर्तन</span>
-                  </button>
-                </div>
+                  <Music2 className="w-3 h-3" />
+                  <span>वेणु नाद</span>
+                </button>
               </div>
 
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-[10px] font-serif text-neutral-500 whitespace-nowrap pl-1">
-                  मन्द्र स्वर ({NAAD_PITCH_CONFIG[naadSnap.pitchKey].label})
-                </span>
-                <div
-                  ref={pitchTabRef}
-                  role="tablist"
-                  aria-label="Tanpura root pitch"
-                  className="relative flex items-center p-0.5 rounded-full bg-[#FAF6EE] border border-amber-900/[0.06]"
-                >
-                  {pitchPillStyle.ready && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute top-0.5 bottom-0.5 left-0 rounded-full bg-[#FEF08A] pointer-events-none transition-[transform,width] duration-[280ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
-                      style={{
-                        width: `${pitchPillStyle.width}px`,
-                        transform: `translate3d(${pitchPillStyle.left}px, 0, 0)`,
-                      }}
-                    />
-                  )}
-                  {(['C#', 'D', 'E', 'G#'] as const).map((pk) => (
-                    <button
-                      key={pk}
-                      ref={setPitchTabRef(pk)}
-                      type="button"
-                      role="tab"
-                      aria-selected={naadSnap.pitchKey === pk}
-                      onClick={() => naadAcoustics.setPitchKey(pk)}
-                      className={`relative z-10 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold transition-colors cursor-pointer ${
-                        naadSnap.pitchKey === pk ? 'text-[#78350F]' : 'text-neutral-500 hover:text-[#18181B]'
-                      }`}
-                    >
-                      {pk}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Studio Voice Background Sound & Reading Speed Row */}
-              <div className="flex items-center justify-between gap-1.5 flex-wrap pt-1 border-t border-amber-900/[0.06]">
-                <div
-                  ref={styleTabRef}
-                  role="tablist"
-                  aria-label="Voice background ambience style"
-                  className="relative flex items-center p-0.5 rounded-full bg-[#FAF6EE] border border-amber-900/[0.06]"
-                >
-                  {stylePillStyle.ready && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute top-0.5 bottom-0.5 left-0 rounded-full bg-[#1C140D] pointer-events-none transition-[transform,width] duration-[280ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
-                      style={{
-                        width: `${stylePillStyle.width}px`,
-                        transform: `translate3d(${stylePillStyle.left}px, 0, 0)`,
-                      }}
-                    />
-                  )}
-                  {(
-                    [
-                      ['mandir', 'मंदिर ध्वनि'],
-                      ['tanpura', 'केवल तानपूरा'],
-                      ['dry', 'शुद्ध वाचन'],
-                    ] as const
-                  ).map(([id, label]) => (
-                    <button
-                      key={id}
-                      ref={setStyleTabRef(id)}
-                      type="button"
-                      role="tab"
-                      aria-selected={naadSnap.voiceStyle === id}
-                      onClick={() => naadAcoustics.setVoiceStyle(id)}
-                      className={`relative z-10 px-2 py-0.5 rounded-full text-[9.5px] font-serif font-semibold whitespace-nowrap transition-colors cursor-pointer ${
-                        naadSnap.voiceStyle === id ? 'text-[#FEF08A]' : 'text-[#5C4B3B] hover:text-[#1C140D]'
-                      }`}
-                    >
-                      {label}
-                    </button>
-                  ))}
-                </div>
-
-                <div
-                  ref={speedTabRef}
-                  role="tablist"
-                  aria-label="Voice recitation cadence"
-                  className="relative flex items-center p-0.5 rounded-full bg-[#FAF6EE] border border-amber-900/[0.06]"
-                >
-                  {speedPillStyle.ready && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute top-0.5 bottom-0.5 left-0 rounded-full bg-[#FEF08A] pointer-events-none transition-[transform,width] duration-[280ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
-                      style={{
-                        width: `${speedPillStyle.width}px`,
-                        transform: `translate3d(${speedPillStyle.left}px, 0, 0)`,
-                      }}
-                    />
-                  )}
-                  {(
-                    [
-                      [0.8, '०.८×'],
-                      [0.9, '०.९×'],
-                      [1.05, '१×'],
-                    ] as [NaadSpeechSpeed, string][]
-                  ).map(([spd, lbl]) => (
-                    <button
-                      key={spd}
-                      ref={setSpeedTabRef(String(spd))}
-                      type="button"
-                      role="tab"
-                      aria-selected={naadSnap.speechSpeed === spd}
-                      onClick={() => naadAcoustics.setSpeechSpeed(spd)}
-                      className={`relative z-10 px-1.5 py-0.5 rounded-full text-[9.5px] font-mono font-bold whitespace-nowrap transition-colors cursor-pointer ${
-                        naadSnap.speechSpeed === spd ? 'text-[#78350F]' : 'text-neutral-500 hover:text-[#18181B]'
-                      }`}
-                    >
-                      {lbl}
-                    </button>
-                  ))}
-                </div>
-              </div>
+              <button
+                type="button"
+                onClick={() => naadAcoustics.toggleTanpura(currentPad.rag)}
+                aria-pressed={naadSnap.tanpuraActive}
+                className={`h-7 px-3 rounded-full text-[11px] font-serif font-semibold flex items-center gap-1.5 transition-colors cursor-pointer active:scale-95 shrink-0 border ${
+                  naadSnap.tanpuraActive
+                    ? 'bg-[#1C140D] border-[#1C140D] text-[#FEF08A]'
+                    : 'bg-white border-amber-900/[0.06] text-[#78350F] hover:bg-[#F5EFE3]'
+                }`}
+              >
+                <Radio className="w-3 h-3 shrink-0" />
+                <span>{naadSnap.tanpuraActive ? 'तानपूरा सक्रिय' : 'तानपूरा'}</span>
+              </button>
             </div>
-
-            {/* Verified Streaming Kirtan Stage when Video Tab is Selected */}
-            {videoModeActive && (
-              <div className="shrink-0">
-                <VerifiedKirtanStage
-                  videoId={activeKirtanVideo.id}
-                  title={activeKirtanVideo.title}
-                  subtitle={activeKirtanVideo.raga}
-                />
-              </div>
-            )}
 
             {/* Pill Search Capsule */}
             <div className="relative shrink-0">
@@ -711,8 +489,8 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
                 type="text"
                 value={queueFilter}
                 onChange={(e) => setQueueFilter(e.target.value)}
-                placeholder={videoModeActive ? '७४ कीर्तन, राग या संत खोजें...' : 'पद नं. (1–84) या राग खोजें...'}
-                aria-label="Filter audio or kirtan queue"
+                placeholder="पद नं. (1–84), शीर्षक या राग खोजें..."
+                aria-label="Filter audio queue"
                 className="w-full h-9 sm:h-8 pl-8 pr-7 rounded-full bg-white border border-amber-900/[0.08] text-base sm:text-xs text-[#18181B] placeholder:text-neutral-400 focus:outline-none focus:border-amber-600"
               />
               {queueFilter && (
@@ -731,7 +509,7 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
             </div>
 
             {/* Sliding Matte Raga & Favorites Filter Strip */}
-            {!videoModeActive && ragaOptions.length > 0 && (
+            {ragaOptions.length > 0 && (
               <div
                 ref={ragaTabListRef}
                 role="tablist"
@@ -796,48 +574,13 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
               </div>
             )}
 
-            {/* Concentric Pill Queue Rows (Show Verified 74 Playable Kirtans in Video mode, else Hit Chaurasi Pad Queue) */}
+            {/* Concentric Pill Queue Rows (Hit Chaurasi / Pad Audio Queue) */}
             <div
               role="list"
-              aria-label={videoModeActive ? 'Verified Playable Kirtans' : 'Shri Hit Chaurasi Ji Audio Queue'}
-              className={`${isKeyboardOpen ? 'max-h-[min(22dvh,136px)]' : videoModeActive ? 'max-h-[min(22dvh,148px)]' : 'max-h-[min(34dvh,225px)]'} flex-1 min-h-0 overflow-y-auto overscroll-contain space-y-1.5 pr-0.5`}
+              aria-label="Pad Audio Queue"
+              className={`${isKeyboardOpen ? 'max-h-[min(22dvh,136px)]' : 'max-h-[min(34dvh,240px)]'} flex-1 min-h-0 overflow-y-auto overscroll-contain space-y-1.5 pr-0.5`}
             >
-              {videoModeActive ? (
-                filteredKirtanVideos.length === 0 ? (
-                  <div className="py-4 text-center text-xs text-neutral-500">कोई कीर्तन नहीं मिला।</div>
-                ) : (
-                  filteredKirtanVideos.map((kv, idx) => {
-                    const isActive = kv.id === activeKirtanVideo.id;
-                    return (
-                      <button
-                        key={kv.id}
-                        type="button"
-                        role="listitem"
-                        onClick={() => setSelectedVideoId(kv.id)}
-                        className={`w-full flex items-center gap-2.5 p-1.5 pr-3 rounded-full text-left transition-colors cursor-pointer ${
-                          isActive ? 'bg-[#FEF08A] text-[#18181B]' : 'bg-white hover:bg-amber-50/70 text-[#18181B]'
-                        }`}
-                      >
-                        <span
-                          className={`w-8 h-8 rounded-full shrink-0 flex items-center justify-center text-[10px] font-bold tabular-nums ${
-                            isActive ? 'bg-[#1C140D] text-[#FEF08A]' : 'bg-[#FAF6EE] text-[#78350F]'
-                          }`}
-                        >
-                          {toDevanagariDigits(idx + 1)}
-                        </span>
-                        <div className="flex-1 min-w-0">
-                          <div className="font-serif font-semibold text-xs truncate text-[#18181B]">
-                            {kv.title}
-                          </div>
-                          <div className="text-[10px] text-neutral-500 truncate">
-                            {kv.raga} {kv.lines.length > 0 ? '• पद्यावली सहित' : ''}
-                          </div>
-                        </div>
-                      </button>
-                    );
-                  })
-                )
-              ) : queueLoading && queue.length === 0 ? (
+              {queueLoading && queue.length === 0 ? (
                 <div className="py-5 flex items-center justify-center gap-2 text-xs text-neutral-500">
                   <Loader2 className="w-3.5 h-3.5 animate-spin text-amber-700" />
                   <span>चौरासी जी क्रम लोड हो रहा है...</span>
@@ -958,7 +701,7 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
                 {subtitleText}
               </span>
               {duration > 0 && !isSpeechMode && (
-                <span className="hidden sm:inline text-[10px] font-mono text-neutral-400 tabular-nums shrink-0">
+                <span className="hidden sm:inline text-[10px] font-mono text-neutral-600 dark:text-neutral-300 tabular-nums shrink-0">
                   {formatAudioTime(currentTime)}
                 </span>
               )}
@@ -1027,7 +770,7 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
               type="button"
               onClick={handleClose}
               aria-label="Close audio player"
-              className="w-8 h-8 rounded-full flex items-center justify-center text-neutral-400 hover:text-[#18181B] hover:bg-[#FAF8F4] active:scale-95 transition-colors cursor-pointer"
+              className="w-8 h-8 rounded-full flex items-center justify-center text-neutral-500 hover:text-[#18181B] hover:bg-[#FAF8F4] active:scale-95 transition-colors cursor-pointer"
             >
               <X className="w-3.5 h-3.5" />
             </button>

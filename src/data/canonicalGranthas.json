@@ -50,8 +50,8 @@
     "author": "श्री हित हरिवंश महाप्रभु",
     "slug": "hit-chaurasi",
     "category": "rasik-vani",
-    "description": "निकुंज नित्य विहार एवं अनन्य प्रेम रस का परम पावन ग्रन्थ (८४ पद, स्फुट वाणी व राधा सुधा निधि)।",
-    "count": 234
+    "description": "निकुंज नित्य विहार एवं अनन्य प्रेम रस का परम पावन ग्रन्थ (८४ पद, २९ स्फुट वाणी, रसिक अनुबन्ध एवं सम्पूर्ण २७० श्लोकी श्री राधा सुधा निधि)।",
+    "count": 405
   },
   {
     "id": "kelimal",
@@ -249,7 +249,7 @@
     "slug": "braj-dham-mahatmya",
     "category": "dham-leela",
     "description": "चौरासी कोस ब्रज मंडल के प्रमुख तीर्थ, कुण्ड, वन व लीला स्थल।",
-    "count": 511
+    "count": 507
   },
   {
     "id": "rasik-charitra-katha",
@@ -258,6 +258,6 @@
     "slug": "rasik-charitra-katha",
     "category": "dham-leela",
     "description": "परम रसिक आचार्यों के पावन जीवन प्रसंग एवं प्रेमामृत लीलाएं।",
-    "count": 114
+    "count": 112
   }
 ]

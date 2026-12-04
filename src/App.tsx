@@ -427,8 +427,25 @@ function resolveCurrentRoute(): AppRouteState {
     let storySlug: string | undefined = params.get('story') || undefined;
     let bioSlug: string | undefined = params.get('bio') || params.get('saint') || undefined;
 
+    const normalizedQueryTab: NavTab | null =
+      qTab === ('epics' as any)
+        ? 'granthas'
+        : qTab === ('darshan' as any)
+          ? 'feed'
+          : qTab === ('devotion' as any) || qTab === ('sadhana' as any)
+            ? 'milestones'
+            : qTab;
+
     if (pillarTab) {
       determinedTab = pillarTab;
+    } else if (rawPath === '/padavali' || rawPath === '/pad') {
+      determinedTab = 'padavali';
+    } else if (rawPath === '/epics' || rawPath === '/granthas') {
+      determinedTab = 'granthas';
+    } else if (rawPath === '/feed' || rawPath === '/darshan') {
+      determinedTab = 'feed';
+    } else if (rawPath === '/milestones' || rawPath === '/sadhana' || rawPath === '/devotion') {
+      determinedTab = 'milestones';
     } else if (rawPath === '/ragas' || rawPath.startsWith('/raga/') || rawPath === '/themes' || rawPath.startsWith('/theme/')) {
       determinedTab = 'padavali';
     } else if (rawPath === '/katha' || rawPath.startsWith('/stories') || rawPath.startsWith('/story/') || rawPath.startsWith('/katha/')) {
@@ -447,11 +464,11 @@ function resolveCurrentRoute(): AppRouteState {
       determinedTab = 'rituals';
       const sub = rawPath.replace(/^\/(?:rituals|ritual|aarti|chalisa|stotra)\/?/, '').trim();
       if (sub) ritualSlug = decodeURIComponent(sub);
-    } else if (qTab && validTabs.includes(qTab)) {
-      determinedTab = qTab;
+    } else if (normalizedQueryTab && validTabs.includes(normalizedQueryTab)) {
+      determinedTab = normalizedQueryTab;
     } else if (targetPad || resolvedAuthor || (resolvedGrantha !== 'all' && !SacredDatabase.isEpicGrantha(resolvedGrantha))) {
       determinedTab = 'padavali';
-    } else if (isEpic || rawPath === '/granthas') {
+    } else if (isEpic) {
       determinedTab = 'granthas';
     }
 
@@ -554,6 +571,49 @@ export function App({
   const [liveNow, setLiveNow] = useState<Date>(() => getInitialSsrNow());
   const [manualSelectedDate, setManualSelectedDate] = useState<number | null>(null);
   const [isClientMounted, setIsClientMounted] = useState(false);
+  const [isSystemDark, setIsSystemDark] = useState<boolean>(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return false;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches;
+  });
+  const [lastReadPad, setLastReadPad] = useState<{ slug: string; title: string } | null>(null);
+
+  // Automatic real-time OS dark/light theme synchronization
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    const applyTheme = (dark: boolean) => {
+      setIsSystemDark(dark);
+      document.documentElement.classList.toggle('dark', dark);
+      document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+    };
+    applyTheme(mq.matches);
+    const onChange = (e: MediaQueryListEvent) => applyTheme(e.matches);
+    if (typeof mq.addEventListener === 'function') {
+      mq.addEventListener('change', onChange);
+      return () => mq.removeEventListener('change', onChange);
+    }
+    mq.addListener(onChange);
+    return () => mq.removeListener(onChange);
+  }, []);
+
+  useEffect(() => {
+    const syncLastPad = () => {
+      try {
+        const raw = window.localStorage.getItem('vrindopnishad_last_pad');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed?.slug && parsed?.title) setLastReadPad({ slug: parsed.slug, title: parsed.title });
+        }
+      } catch {}
+    };
+    syncLastPad();
+    window.addEventListener('vrind-last-pad-change', syncLastPad);
+    window.addEventListener('storage', syncLastPad);
+    return () => {
+      window.removeEventListener('vrind-last-pad-change', syncLastPad);
+      window.removeEventListener('storage', syncLastPad);
+    };
+  }, [activeTab, specialView]);
 
   // Pre-warm lazy reader JS chunks during browser idle time without mounting hidden DOM subtrees
   useEffect(() => {
@@ -884,10 +944,22 @@ export function App({
 
   // Real-time Dynamic SEO & URL Permalinks Synchronization
   useEffect(() => {
-    // If URL contains a specific deep link (pad, grantha, author, chapter), do not overwrite with generic tab SEO
+    // Do NOT overwrite entity/hub/article metadata with generic tab SEO on deep query links or clean canonical paths
     if (typeof window !== 'undefined') {
       const searchParams = new URLSearchParams(window.location.search);
-      if (searchParams.get('pad') || searchParams.get('grantha') || searchParams.get('author') || searchParams.get('chapter')) {
+      const p = window.location.pathname.replace(/\/+$/, '') || '/';
+      const isCleanDeepPath =
+        /^\/(?:pad|pada|lyrics|content|verse|sant|saints|grantha|raga|theme|ritual|place|story|bio|festivals|glossary)\//i.test(p) ||
+        /^\/(?:ragas|themes|glossary|festivals|knowledge-base|guides|rasik-saints-of-vrindavan|vrindavan-ashtayama-seva-darshan-timings|rasik-vani-granthas-list|online-tulsi-mala-naam-jap)$/i.test(p);
+      if (
+        isCleanDeepPath ||
+        activeGuideSlug ||
+        specialView ||
+        searchParams.get('pad') ||
+        searchParams.get('grantha') ||
+        searchParams.get('author') ||
+        searchParams.get('chapter')
+      ) {
         return;
       }
     }
@@ -896,40 +968,40 @@ export function App({
       case 'smaran':
         seo.updateSEO({
           tab: 'smaran',
-          title: 'Home Sanctuary • दैनिक स्मरण व नित्य सेवा | वृन्दोपनिषद् 2.0',
-          description: 'दैनिक अष्टयाम लीला, नाम जप, वाणी श्रवण और स्वाध्याय का पावन साधना स्थल।',
+          title: 'वृन्दोपनिषद् 2.0 • Home Sanctuary, दैनिक स्मरण व रसिक वाणी',
+          description: 'श्री धाम वृन्दावन रसिक वाणी (हित चौरासी, केलिमाल, राधा सुधा निधि), ११,९५९ ब्रज रस पद, १३१ संत, अष्टयाम सेवा एवं नित्य नाम जप आश्रम।',
         });
         break;
       case 'granthas':
         seo.updateSEO({
           tab: 'granthas',
-          title: 'Sanatan Mahagranth Parayana • ५ अमर महाकाव्य एवं अखंड शास्त्र स्वाध्याय | वृन्दोपनिषद् 2.0',
-          description: 'श्रीमद् वाल्मीकि रामायण, श्रीमद्भागवत महापुराण, श्री रामचरितमानस, श्रीमद्भगवद्गीता व श्री दुर्गा सप्तशती का संपूर्ण मूल पाठ व ऑन-डिमांड त्वरित पारायण।',
+          title: 'सनातन महाग्रंथ पारायण • रामायण, भागवत, गीता | वृन्दोपनिषद् 2.0',
+          description: 'श्रीमद् वाल्मीकि रामायण, श्रीमद्भागवत महापुराण, श्री रामचरितमानस, श्रीमद्भगवद्गीता व श्री दुर्गा सप्तशती का संपूर्ण मूल पाठ व पारायण।',
         });
         break;
       case 'padavali':
         seo.updateSEO({
           tab: 'padavali',
-          title: 'Scriptures Repository • ४४,०००+ पावन महाग्रंथ व रसिक वाणी संग्रह | वृन्दोपनिषद् 2.0',
-          description: 'वाल्मीकि रामायण, श्रीमद् भागवत, रामचरितमानस, भगवद्गीता, हित चौरासी, केलिमाल, सूरसागर सहित सनातन महाग्रंथ व समस्त रसिक वाणी का अगाध संग्रह।',
+          title: 'ब्रज रस पद्यावली संग्रह • ११,९५९ रसिक वाणी पद | वृन्दोपनिषद् 2.0',
+          description: 'श्री हित चौरासी, केलिमाल, राधा सुधा निधि, सूरसागर, मीरा पदावली व २४ रसिक ग्रंथों के मूल पाठ, रोमन उच्चारण और सरल हिंदी भावार्थ।',
         });
         break;
       case 'feed':
         seo.updateSEO({
           tab: 'feed',
-          title: 'Darshan Feed • नित्य वृन्दावन धाम दर्शन | वृन्दोपनिषद् 2.0',
-          description: 'श्री वृन्दावन धाम के प्रमुख मंदिरों के प्रत्यक्ष दर्शन, उत्सव, आरती व नित्य विलास।',
+          title: 'नित्य वृन्दावन धाम दर्शन • Darshan Feed | वृन्दोपनिषद् 2.0',
+          description: 'श्री धाम वृन्दावन के प्रमुख मंदिरों के नित्य दर्शन, उत्सव, आरती समय व दिव्य झांकी।',
         });
         break;
       case 'milestones':
         seo.updateSEO({
           tab: 'milestones',
-          title: 'Devotion Milestones • अखंड निष्ठा व साधना सोपान | वृन्दोपनिषद् 2.0',
-          description: 'अखंड साधना स्ट्रीक, अंतरंग ध्यान सिद्धि एवं श्रीजी कृपा के पावन सोपान।',
+          title: 'दैनिक नाम साधना व तुलसी माला जप • वृन्दोपनिषद् 2.0',
+          description: '१०८ मनकों की तुलसी माला, नित्य नाम जप स्ट्रीक एवं अंतरंग साधना सिद्धि।',
         });
         break;
     }
-  }, [activeTab]);
+  }, [activeTab, activeGuideSlug, specialView]);
 
   useEffect(() => {
     if (initialRoute.grantha && initialRoute.grantha !== 'all' && !SacredDatabase.isEpicGrantha(initialRoute.grantha)) {
@@ -1521,6 +1593,9 @@ export function App({
   };
 
   const getScreenBackground = () => {
+    if (isSystemDark) {
+      return 'radial-gradient(circle at 50% 0%, #15120E 0%, #0E0C0A 45%, #09090B 100%)';
+    }
     switch (activeTab) {
       case 'smaran':
       case 'granthas':
@@ -1535,6 +1610,9 @@ export function App({
   };
 
   const getScrimGradient = () => {
+    if (isSystemDark) {
+      return 'from-[#09090B]/85 via-[#09090B]/35 to-transparent';
+    }
     switch (activeTab) {
       case 'smaran':
       case 'granthas':
@@ -1758,6 +1836,11 @@ export function App({
                     setCurrentPad(p);
                     setSpecialView(null);
                     setEntityLanding(undefined);
+                    if (typeof window !== 'undefined') {
+                      try {
+                        window.localStorage.setItem('vrind_reading_mode', 'continuous');
+                      } catch {}
+                    }
                     if (!SacredDatabase.isEpicGrantha(p.collectionId)) {
                       setSelectedPadavaliGranthaId(p.collectionId || 'all');
                     }
@@ -1807,10 +1890,19 @@ export function App({
               style={{ display: activeTab === 'smaran' ? 'block' : 'none' }}
               aria-hidden={activeTab !== 'smaran'}
             >
-              {/* Mobile Sanctuary Quick-Jump Rail (< md): Instant 1-tap clarity on first arrival */}
-              <div className="md:hidden -mx-1 px-1 mb-3 overflow-x-auto no-scrollbar">
-                <div className="flex items-center gap-1.5 w-max pb-0.5">
+              {/* Mobile Sanctuary Quick-Jump Rail (< md): Soft right-edge fade + optional Resume Last Read */}
+              <div className="md:hidden -mx-1 px-1 mb-3 overflow-x-auto no-scrollbar [mask-image:linear-gradient(to_right,black_0,black_calc(100%-24px),transparent_100%)]">
+                <div className="flex items-center gap-1.5 w-max pr-6 pb-0.5">
                   {[
+                    ...(lastReadPad
+                      ? [
+                          {
+                            label: `📖 जारी रखें: ${lastReadPad.title.slice(0, 14)}${lastReadPad.title.length > 14 ? '…' : ''}`,
+                            onClick: () => handleNavigatePath(`/pad/${encodeURIComponent(lastReadPad.slug)}`),
+                            tone: 'bg-[#1C140D] text-[#FEF08A] font-bold',
+                          },
+                        ]
+                      : []),
                     { label: 'महाग्रंथ · Epics', onClick: () => handleTabSwitch('granthas'), tone: 'bg-[#FEF08A] text-[#78350F] font-bold' },
                     { label: 'रसिक वाणी · Vani', onClick: () => handleTabSwitch('padavali'), tone: 'bg-white text-[#1C140D] border border-amber-900/10 font-semibold' },
                     { label: 'आरती व स्तोत्र', onClick: () => handleTabSwitch('rituals'), tone: 'bg-white text-[#1C140D] border border-amber-900/10 font-semibold' },
@@ -1852,6 +1944,12 @@ export function App({
                   onOpenGuide={() => setIsGuideModalOpen(true)}
                   onOpenFocus={() => setIsFocusModalOpen(true)}
                   currentStreakDays={sadhana.currentStreakDays ?? 1}
+                  lastReadPad={lastReadPad}
+                  onResumeLastPad={
+                    lastReadPad
+                      ? () => handleNavigatePath(`/pad/${encodeURIComponent(lastReadPad.slug)}`)
+                      : undefined
+                  }
                 />
               </div>
 
@@ -1976,7 +2074,7 @@ export function App({
                     onClick={() => setTempleFilter('all')}
                     className={`relative z-10 px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors duration-200 cursor-pointer select-none active:scale-95 ${
                       templeFilter === 'all'
-                        ? 'text-[#FFFDF9] font-bold'
+                        ? 'text-[#FFFDF9] font-bold vrind-on-obsidian'
                         : 'text-[#5C4B3B] hover:text-[#1C140D]'
                     }`}
                   >
@@ -1991,7 +2089,7 @@ export function App({
                     onClick={() => setTempleFilter('open')}
                     className={`relative z-10 px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors duration-200 cursor-pointer select-none active:scale-95 ${
                       templeFilter === 'open'
-                        ? 'text-[#FFFDF9] font-bold'
+                        ? 'text-[#FFFDF9] font-bold vrind-on-obsidian'
                         : 'text-[#5C4B3B] hover:text-[#1C140D]'
                     }`}
                   >
@@ -2006,7 +2104,7 @@ export function App({
                     onClick={() => setTempleFilter('rajbhog')}
                     className={`relative z-10 px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors duration-200 cursor-pointer select-none active:scale-95 ${
                       templeFilter === 'rajbhog'
-                        ? 'text-[#FFFDF9] font-bold'
+                        ? 'text-[#FFFDF9] font-bold vrind-on-obsidian'
                         : 'text-[#5C4B3B] hover:text-[#1C140D]'
                     }`}
                   >
@@ -2021,7 +2119,7 @@ export function App({
                     onClick={() => setTempleFilter('evening')}
                     className={`relative z-10 px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors duration-200 cursor-pointer select-none active:scale-95 ${
                       templeFilter === 'evening'
-                        ? 'text-[#FFFDF9] font-bold'
+                        ? 'text-[#FFFDF9] font-bold vrind-on-obsidian'
                         : 'text-[#5C4B3B] hover:text-[#1C140D]'
                     }`}
                   >
@@ -2245,7 +2343,7 @@ export function App({
                       onClick={() => setActiveSanctuaryStream('ashtayama')}
                       className={`relative z-10 py-2 px-3 rounded-full text-xs font-semibold transition-colors duration-200 cursor-pointer select-none flex items-center justify-center gap-1.5 ${
                         activeSanctuaryStream === 'ashtayama'
-                          ? 'text-[#18181B] font-bold'
+                          ? 'text-[#18181B] font-bold vrind-on-gold'
                           : 'text-[#71717A] hover:text-[#18181B]'
                       }`}
                     >
@@ -2258,7 +2356,7 @@ export function App({
                       onClick={() => setActiveSanctuaryStream('audio')}
                       className={`relative z-10 py-2 px-3 rounded-full text-xs font-semibold transition-colors duration-200 cursor-pointer select-none flex items-center justify-center gap-1.5 ${
                         activeSanctuaryStream === 'audio'
-                          ? 'text-[#18181B] font-bold'
+                          ? 'text-[#18181B] font-bold vrind-on-gold'
                           : 'text-[#71717A] hover:text-[#18181B]'
                       }`}
                     >
@@ -2271,7 +2369,7 @@ export function App({
                       onClick={() => setActiveSanctuaryStream('dhyana')}
                       className={`relative z-10 py-2 px-3 rounded-full text-xs font-semibold transition-colors duration-200 cursor-pointer select-none flex items-center justify-center gap-1.5 ${
                         activeSanctuaryStream === 'dhyana'
-                          ? 'text-[#18181B] font-bold'
+                          ? 'text-[#18181B] font-bold vrind-on-gold'
                           : 'text-[#71717A] hover:text-[#18181B]'
                       }`}
                     >
@@ -2584,7 +2682,7 @@ export function App({
                           onClick={() => setActiveFeedTab(tab.id)}
                           className={`relative z-10 px-3 sm:px-3.5 py-1.5 rounded-full whitespace-nowrap transition-colors duration-200 cursor-pointer shrink-0 text-xs sm:text-[13px] ${
                             isActive
-                              ? 'text-[#18181B] font-bold'
+                              ? 'text-[#18181B] font-bold vrind-on-gold'
                               : 'text-[#71717A] hover:text-[#18181B]'
                           }`}
                         >

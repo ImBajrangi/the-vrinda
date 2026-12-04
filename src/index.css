@@ -1146,3 +1146,427 @@ html.translated-rtl .pad-action-btn {
     row-gap: 0.375rem;
   }
 }
+
+/* ============================================================================
+ * Automatic OS Sanctuary Dark Mode Layer (Obsidian Sandstone & Warm Sunlit Gold)
+ * Syncs live with system prefers-color-scheme: dark while honoring high-contrast
+ * dark ink inside sunlit gold badges (#FEF08A / #FACC15) and active triggers.
+ * ========================================================================== */
+html.dark {
+  color-scheme: dark;
+}
+
+html.dark body {
+  background: radial-gradient(circle at 50% 0%, #15120E 0%, #0E0C0A 45%, #09090B 100%);
+  color: #F4EFE6;
+}
+
+html.dark .luxury-card,
+html.dark .glass-panel,
+html.dark .glass-pill {
+  background: #171411;
+  border-color: rgba(254, 240, 138, 0.11);
+  color: #F4EFE6;
+  box-shadow: 0 10px 28px -6px rgba(0, 0, 0, 0.48);
+}
+
+/* Core Light Surfaces -> Obsidian Warm Dark Surfaces */
+html.dark .bg-white:not([data-preserve-light="true"]) {
+  background-color: #171411 !important;
+  border-color: rgba(254, 240, 138, 0.1) !important;
+}
+
+html.dark .bg-\[\#FFFDF9\],
+html.dark .bg-\[\#FAF8F5\],
+html.dark .bg-\[\#FAF8F4\],
+html.dark .bg-\[\#F8F7F3\],
+html.dark .bg-\[\#FAF6EE\] {
+  background-color: #1D1914 !important;
+}
+
+html.dark .bg-\[\#F4EBD7\],
+html.dark .bg-\[\#F4EBD6\],
+html.dark .bg-\[\#F3EDE2\],
+html.dark .bg-\[\#EFE7D8\] {
+  background-color: #211C15 !important;
+}
+
+html.dark .bg-\[\#1C140D\] {
+  background-color: #2A2218 !important;
+  border: 1px solid rgba(254, 240, 138, 0.18);
+}
+
+/* Preserve readable dark ink inside sunlit amber/gold pills */
+html.dark .bg-\[\#FEF08A\],
+html.dark .bg-\[\#FEF08A\]\/90,
+html.dark .bg-\[\#FEF08A\]\/70,
+html.dark .bg-\[\#FACC15\] {
+  color: #422006 !important;
+}
+html.dark .bg-\[\#FEF08A\] *,
+html.dark .bg-\[\#FACC15\] * {
+  color: inherit;
+}
+
+/* Ink & Typography Contrast Harmonization */
+html.dark .text-\[\#18181B\],
+html.dark .text-\[\#1C140D\],
+html.dark .text-neutral-950,
+html.dark .text-neutral-900,
+html.dark .text-neutral-800 {
+  color: #F4EFE6 !important;
+}
+
+html.dark .text-neutral-700,
+html.dark .text-neutral-600,
+html.dark .text-\[\#52525B\] {
+  color: #D6CCBA !important;
+}
+
+html.dark .text-neutral-500,
+html.dark .text-\[\#71717A\],
+html.dark .text-\[\#78716C\] {
+  color: #B4A894 !important;
+}
+
+/* Comprehensive Sanctuary Surface, Typography & Sunlit Pill Dark-Mode Harmony */
+html.dark .sm\:bg-white:not([data-preserve-light="true"]),
+html.dark .md\:bg-white:not([data-preserve-light="true"]),
+html.dark [class^="bg-white/"]:not([data-preserve-light="true"]),
+html.dark [class*=" bg-white/"]:not([data-preserve-light="true"]),
+html.dark .bg-white:not([data-preserve-light="true"]) {
+  background-color: #171411 !important;
+  border-color: rgba(254, 240, 138, 0.12) !important;
+}
+
+html.dark .bg-\[\#FFFDF9\]:not([data-preserve-light="true"]),
+html.dark .bg-\[\#FAF8F5\]:not([data-preserve-light="true"]),
+html.dark [class^="bg-[#FAF8F5]"]:not([data-preserve-light="true"]),
+html.dark [class*=" bg-[#FAF8F5]"]:not([data-preserve-light="true"]),
+html.dark .bg-\[\#FAF8F4\]:not([data-preserve-light="true"]),
+html.dark .bg-\[\#FAF8F3\]:not([data-preserve-light="true"]),
+html.dark .bg-\[\#FAF7F2\]:not([data-preserve-light="true"]),
+html.dark [class^="bg-[#FAF7F2]"]:not([data-preserve-light="true"]),
+html.dark [class*=" bg-[#FAF7F2]"]:not([data-preserve-light="true"]),
+html.dark .bg-\[\#FAF6EE\]:not([data-preserve-light="true"]),
+html.dark .sm\:bg-\[\#FAF6EE\]:not([data-preserve-light="true"]),
+html.dark .bg-\[\#FAF7F0\]:not([data-preserve-light="true"]),
+html.dark .bg-\[\#FAF9F5\]:not([data-preserve-light="true"]),
+html.dark .bg-\[\#FAFAFA\]:not([data-preserve-light="true"]),
+html.dark .bg-\[\#F6EFE2\]:not([data-preserve-light="true"]),
+html.dark .bg-\[\#F5F1E8\]:not([data-preserve-light="true"]),
+html.dark .bg-\[\#F3EDE2\]:not([data-preserve-light="true"]),
+html.dark .bg-\[\#EDE6D6\]:not([data-preserve-light="true"]),
+html.dark .bg-\[\#EFE7D8\]:not([data-preserve-light="true"]),
+html.dark .bg-\[\#F5EFE6\]\/85:not([data-preserve-light="true"]),
+html.dark .bg-\[\#F1F5F9\]:not([data-preserve-light="true"]),
+html.dark .bg-\[\#F8FAFC\]:not([data-preserve-light="true"]),
+html.dark .bg-\[\#F0FDF4\]:not([data-preserve-light="true"]),
+html.dark .bg-\[\#FAF7EE\]:not([data-preserve-light="true"]),
+html.dark [class^="bg-[#FFFBEB]"]:not([data-preserve-light="true"]),
+html.dark [class*=" bg-[#FFFBEB]"]:not([data-preserve-light="true"]),
+html.dark [class^="bg-[#DCFCE7]"]:not([data-preserve-light="true"]),
+html.dark [class*=" bg-[#DCFCE7]"]:not([data-preserve-light="true"]),
+html.dark .bg-neutral-50:not([data-preserve-light="true"]),
+html.dark .bg-neutral-100:not([data-preserve-light="true"]),
+html.dark .bg-neutral-200:not([data-preserve-light="true"]),
+html.dark [class^="bg-neutral-200/"]:not([data-preserve-light="true"]),
+html.dark [class*=" bg-neutral-200/"]:not([data-preserve-light="true"]),
+html.dark .bg-\[\#F4F4F5\]:not([data-preserve-light="true"]),
+html.dark [class^="bg-stone-50"]:not([data-preserve-light="true"]),
+html.dark [class*=" bg-stone-50"]:not([data-preserve-light="true"]),
+html.dark .bg-stone-100:not([data-preserve-light="true"]),
+html.dark .bg-amber-50:not([data-preserve-light="true"]),
+html.dark .bg-orange-50:not([data-preserve-light="true"]),
+html.dark [class^="bg-orange-50/"]:not([data-preserve-light="true"]),
+html.dark [class*=" bg-orange-50/"]:not([data-preserve-light="true"]),
+html.dark [class^="bg-amber-100"]:not([data-preserve-light="true"]),
+html.dark [class*=" bg-amber-100"]:not([data-preserve-light="true"]),
+html.dark [class^="bg-[#FEF9C3]"]:not([data-preserve-light="true"]),
+html.dark [class*=" bg-[#FEF9C3]"]:not([data-preserve-light="true"]),
+html.dark .bg-\[\#FEFCE8\]:not([data-preserve-light="true"]) {
+  background-color: #211C17 !important;
+  border-color: rgba(254, 240, 138, 0.14) !important;
+}
+
+html.dark [class^="bg-amber-50/"]:not([data-preserve-light="true"]),
+html.dark [class*=" bg-amber-50/"]:not([data-preserve-light="true"]) {
+  background-color: rgba(254, 240, 138, 0.05) !important;
+  border-color: rgba(254, 240, 138, 0.12) !important;
+}
+
+html.dark .vrind-tulsi-medallion {
+  background: linear-gradient(180deg, #2B2219 0%, #1B1510 100%) !important;
+  border-color: rgba(250, 204, 21, 0.35) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), inset 0 1px 2px rgba(254, 240, 138, 0.14) !important;
+}
+
+html.dark .bg-\[\#F4EBD7\]:not([data-preserve-light="true"]) {
+  background-color: #241D15 !important;
+  border-color: rgba(250, 204, 21, 0.2) !important;
+}
+
+html.dark .bg-emerald-50:not([data-preserve-light="true"]) {
+  background-color: #132921 !important;
+  border-color: rgba(16, 185, 129, 0.28) !important;
+}
+
+html.dark .text-emerald-900,
+html.dark .text-emerald-800,
+html.dark .text-emerald-700,
+html.dark .text-emerald-600 {
+  color: #6EE7B7 !important;
+}
+
+html.dark .hover\:bg-white:hover,
+html.dark [class*="hover:bg-white/"]:hover,
+html.dark .hover\:bg-\[\#FAF6EE\]:hover,
+html.dark .hover\:bg-\[\#FAF7F2\]:hover,
+html.dark .hover\:bg-\[\#FAF8F3\]:hover,
+html.dark .hover\:bg-\[\#FAF8F4\]:hover,
+html.dark .hover\:bg-\[\#FAF8F5\]:hover,
+html.dark .hover\:bg-\[\#FAF9F5\]:hover,
+html.dark .hover\:bg-\[\#F5EFE3\]:hover,
+html.dark .hover\:bg-\[\#F3EDE2\]:hover,
+html.dark .hover\:bg-\[\#EDE6D6\]:hover,
+html.dark .hover\:bg-\[\#EFE7D8\]:hover,
+html.dark .hover\:bg-\[\#E2E8F0\]:hover,
+html.dark .hover\:bg-\[\#FEFCE8\]:hover,
+html.dark .hover\:bg-\[\#FEFCE8\]\/75:hover,
+html.dark .hover\:bg-\[\#DCFCE7\]\/50:hover,
+html.dark .hover\:bg-neutral-100:hover,
+html.dark .hover\:bg-neutral-200:hover,
+html.dark .hover\:bg-amber-50:hover,
+html.dark [class*="hover:bg-amber-100"]:hover,
+html.dark [class*="hover:bg-neutral-100"]:hover,
+html.dark .hover\:bg-black\/5:hover,
+html.dark .hover\:bg-black\/\[0\.03\]:hover {
+  background-color: #2A231C !important;
+}
+
+html.dark [class*="hover:bg-amber-50/"]:hover {
+  background-color: rgba(254, 240, 138, 0.03) !important;
+}
+
+html.dark .hover\:bg-\[\#FEF08A\]:hover,
+html.dark .hover\:bg-\[\#FDE047\]:hover {
+  background-color: #FEF08A !important;
+  color: #422006 !important;
+}
+
+html.dark .hover\:bg-\[\#FEF08A\]:hover *,
+html.dark .hover\:bg-\[\#FDE047\]:hover * {
+  color: #422006 !important;
+}
+
+html.dark .text-\[\#18181B\],
+html.dark .text-\[\#1C140D\],
+html.dark .text-\[\#1C1611\],
+html.dark .text-\[\#1A120B\],
+html.dark .text-\[\#111111\],
+html.dark .text-\[\#111\],
+html.dark .text-\[\#222222\],
+html.dark .text-\[\#222\],
+html.dark .text-\[\#2E261E\],
+html.dark .text-\[\#14213D\],
+html.dark .text-\[\#0F172A\],
+html.dark .text-\[\#1E293B\],
+html.dark .text-\[\#064E3B\],
+html.dark .text-\[\#14532D\],
+html.dark .text-\[\#3D260F\],
+html.dark .text-\[\#291807\],
+html.dark .text-\[\#443528\],
+html.dark .text-slate-900,
+html.dark .text-slate-800,
+html.dark .text-stone-900,
+html.dark .text-stone-800,
+html.dark .text-zinc-900,
+html.dark .text-neutral-900,
+html.dark .text-neutral-800 {
+  color: #F4EFE6 !important;
+}
+
+html.dark .text-neutral-700,
+html.dark .text-neutral-600,
+html.dark .text-neutral-500,
+html.dark .text-neutral-400,
+html.dark .text-stone-700,
+html.dark .text-stone-600,
+html.dark .text-stone-500,
+html.dark .text-slate-600,
+html.dark .text-slate-500,
+html.dark .text-\[\#64748B\],
+html.dark .text-\[\#94A3B8\],
+html.dark .text-\[\#475569\],
+html.dark .text-\[\#334155\],
+html.dark .text-\[\#166534\],
+html.dark .text-\[\#15803D\],
+html.dark .text-\[\#6E675F\],
+html.dark .text-\[\#78716C\],
+html.dark .text-\[\#6B6F6B\],
+html.dark .text-\[\#6B5B4D\],
+html.dark .text-\[\#5C4B3B\],
+html.dark .text-\[\#4A3C2E\],
+html.dark .text-\[\#52525B\],
+html.dark .text-\[\#555555\],
+html.dark .text-\[\#444444\],
+html.dark .text-\[\#78685A\],
+html.dark .text-\[\#8B7B6B\],
+html.dark .text-\[\#451A03\],
+html.dark .text-\[\#71717A\] {
+  color: #C7BBAE !important;
+}
+
+html.dark .text-\[\#B84A28\] {
+  color: #FDBA74 !important;
+}
+
+html.dark .text-\[\#3B82F6\] {
+  color: #93C5FD !important;
+}
+
+html.dark .placeholder\:text-neutral-400::placeholder,
+html.dark .placeholder-neutral-400::placeholder,
+html.dark .placeholder\:text-neutral-500::placeholder {
+  color: #9A8F80 !important;
+}
+
+html.dark .text-amber-950,
+html.dark [class*="text-amber-950/"],
+html.dark .text-amber-900,
+html.dark .text-amber-800,
+html.dark [class*="text-amber-900/"],
+html.dark [class*="text-amber-800/"],
+html.dark .text-orange-900,
+html.dark .text-orange-800,
+html.dark .text-\[\#78350F\],
+html.dark .text-\[\#B45309\],
+html.dark .text-\[\#92400E\],
+html.dark .text-\[\#854D0E\],
+html.dark .text-\[\#CA8A04\],
+html.dark .text-amber-700 {
+  color: #FCD34D !important;
+}
+
+html.dark .border-neutral-100,
+html.dark .sm\:border-neutral-100,
+html.dark [class*="border-neutral-"],
+html.dark [class*="border-stone-"],
+html.dark [class*="border-slate-"],
+html.dark .border-\[\#E6DEC8\],
+html.dark [class*="border-emerald-"],
+html.dark [class*="border-amber-"] {
+  border-color: rgba(254, 240, 138, 0.11) !important;
+}
+
+/* Harmonized Dark Focus & Stream Reading Surfaces (Calm Book Aesthetic, Zero Harsh Cages) */
+html.dark .dhyana-reader-canvas {
+  background-color: #171411 !important;
+  border-color: rgba(254, 240, 138, 0.1) !important;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45) !important;
+}
+
+html.dark .dhyana-stanza-active {
+  background: rgba(254, 240, 138, 0.06) !important;
+  border-left: none !important;
+  box-shadow: inset 0 0 0 1px rgba(254, 240, 138, 0.14) !important;
+}
+
+html.dark .pad-stream-card {
+  border-color: rgba(254, 240, 138, 0.06) !important;
+}
+
+html.dark .pad-stream-card[data-active="true"] {
+  background-color: #1E1A15 !important;
+  border-color: rgba(254, 240, 138, 0.13) !important;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.28) !important;
+}
+
+/* Obsidian & Espresso Pill Ink Rules (Placed BEFORE .vrind-on-gold so nested gold badges win cleanly) */
+html.dark .bg-\[\#1C140D\],
+html.dark .bg-\[\#241910\] {
+  border: 1px solid rgba(254, 240, 138, 0.26) !important;
+}
+
+.vrind-on-obsidian,
+.vrind-on-obsidian * {
+  color: #FFFDF9 !important;
+}
+
+html.dark .bg-\[\#1C140D\] *,
+html.dark .bg-\[\#241910\] * {
+  color: #FEF08A !important;
+}
+
+/* Highest-precedence Sunlit Yellow Pills: exact classes only (never substring-match hover:bg-[#FEF08A]) */
+.vrind-on-gold,
+.vrind-on-gold *,
+html.dark .bg-\[\#FEF08A\],
+html.dark .bg-\[\#FEF08A\] *,
+html.dark .bg-\[\#FEF08A\]\/90,
+html.dark .bg-\[\#FEF08A\]\/90 *,
+html.dark .bg-\[\#FEF08A\]\/70,
+html.dark .bg-\[\#FEF08A\]\/70 *,
+html.dark .bg-\[\#FACC15\],
+html.dark .bg-\[\#FACC15\] *,
+html.dark .bg-\[\#FDE047\],
+html.dark .bg-\[\#FDE047\] *,
+html.dark .bg-amber-200,
+html.dark .bg-amber-200 *,
+html.dark .vrind-on-gold,
+html.dark .vrind-on-gold * {
+  color: #422006 !important;
+}
+
+html.dark .bg-\[\#FEF08A\] [class*="bg-white/"],
+html.dark .bg-\[\#FACC15\] [class*="bg-white/"],
+html.dark .vrind-on-gold [class*="bg-white/"] {
+  background-color: rgba(66, 32, 6, 0.14) !important;
+  color: #422006 !important;
+}
+
+.vrind-on-brand,
+.vrind-on-brand *,
+html.dark .vrind-on-brand,
+html.dark .vrind-on-brand * {
+  color: #FFFDF9 !important;
+}
+
+/* Interactive Borders & Dividers */
+html.dark .border-amber-900\/10,
+html.dark .border-amber-900\/15,
+html.dark .border-neutral-200\/80,
+html.dark .border-neutral-900\/\[0\.06\] {
+  border-color: rgba(254, 240, 138, 0.12) !important;
+}
+
+html.dark .bg-emerald-50 {
+  background-color: rgba(6, 78, 59, 0.45) !important;
+  color: #A7F3D0 !important;
+}
+html.dark .text-emerald-800 {
+  color: #A7F3D0 !important;
+}
+
+/* Agent Hub Modal & Bot Bubbles Dark Surface Support */
+html.dark .bot-hub-shell,
+html.dark .bot-hub-main,
+html.dark .bot-hub-sidebar,
+html.dark .bot-hub-inspector,
+html.dark .bot-assistant-card {
+  background: #171411 !important;
+  color: #F4EFE6 !important;
+  border-color: rgba(254, 240, 138, 0.12) !important;
+}
+
+html.dark .bot-msg-bubble {
+  background: #231E18 !important;
+  color: #F4EFE6 !important;
+}
+
+html.dark .bot-prompt-chip,
+html.dark .bot-route-pill {
+  background: #211C15 !important;
+  color: #FDE68A !important;
+  border-color: rgba(254, 240, 138, 0.16) !important;
+}

@@ -62,25 +62,29 @@ export async function runIndexNowSubmission() {
     return urls;
   };
 
+  const safeUrls = (rel) => {
+    const p = path.resolve(projectRoot, rel);
+    return fs.existsSync(p) ? extractUrls(p) : [];
+  };
+
   const bhavUrls = [
-    ...extractUrls(path.resolve(projectRoot, 'public/sitemap-main.xml')),
-    ...extractUrls(path.resolve(projectRoot, 'public/sitemap-granthas.xml')),
-    ...extractUrls(path.resolve(projectRoot, 'public/sitemap-saints.xml')),
-    ...extractUrls(path.resolve(projectRoot, 'public/sitemap-padas-1.xml')),
-    ...extractUrls(path.resolve(projectRoot, 'public/sitemap-padas-2.xml')),
-    ...extractUrls(path.resolve(projectRoot, 'public/sitemap-padas-3.xml')),
+    ...safeUrls('public/sitemap-main.xml'),
+    ...safeUrls('public/sitemap-granthas.xml'),
+    ...safeUrls('public/sitemap-saints.xml'),
+    ...safeUrls('public/sitemap-ragas.xml'),
+    ...safeUrls('public/sitemap-themes.xml'),
+    ...safeUrls('public/sitemap-padas-1.xml'),
+    ...safeUrls('public/sitemap-padas-2.xml'),
+    ...safeUrls('public/sitemap-padas-3.xml'),
   ];
 
   // 2. Gather URLs for path domain (epics, chapters, sections, and all 35,955 dedicated shloka pages)
   const pathUrls = [
-    ...extractUrls(path.resolve(projectRoot, 'public/sitemap-path-main.xml')),
-    ...extractUrls(path.resolve(projectRoot, 'public/sitemap-path-granthas.xml')),
+    ...safeUrls('public/sitemap-path-main.xml'),
+    ...safeUrls('public/sitemap-path-granthas.xml'),
   ];
   for (let i = 1; i <= 10; i++) {
-    const shlokaFile = path.resolve(projectRoot, `public/sitemap-path-shlokas-${i}.xml`);
-    if (fs.existsSync(shlokaFile)) {
-      pathUrls.push(...extractUrls(shlokaFile));
-    }
+    pathUrls.push(...safeUrls(`public/sitemap-path-shlokas-${i}.xml`));
   }
 
   const MAX_BATCH = 10000;
@@ -91,18 +95,8 @@ export async function runIndexNowSubmission() {
     }
   };
 
-  const pathFullUrls = [
-    ...pathUrls,
-    ...extractUrls(path.resolve(projectRoot, 'public/sitemap-path-home.xml')),
-    ...extractUrls(path.resolve(projectRoot, 'public/sitemap-path-ras-granthas.xml')),
-    ...extractUrls(path.resolve(projectRoot, 'public/sitemap-path-saints.xml')),
-    ...extractUrls(path.resolve(projectRoot, 'public/sitemap-path-padas-1.xml')),
-    ...extractUrls(path.resolve(projectRoot, 'public/sitemap-path-padas-2.xml')),
-    ...extractUrls(path.resolve(projectRoot, 'public/sitemap-path-padas-3.xml')),
-  ];
-
   await submitInChunks('bhav.vrindopnishad.in', bhavUrls);
-  await submitInChunks('path.vrindopnishad.in', pathFullUrls);
+  await submitInChunks('path.vrindopnishad.in', pathUrls);
 
   console.log('✨ IndexNow submission routine complete!');
 }

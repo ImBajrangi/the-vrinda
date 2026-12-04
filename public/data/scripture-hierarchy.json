@@ -2102,7 +2102,7 @@
     },
     "hit-chaurasi": {
       "id": "hit-chaurasi",
-      "verseCount": 234,
+      "verseCount": 405,
       "chaptersCount": 4,
       "chapters": [
         {
@@ -2121,15 +2121,15 @@
         },
         {
           "id": "radha-sudha-nidhi",
-          "name": "श्री राधा सुधा निधि",
-          "verseCount": 100,
-          "firstPadId": "hit-harivansh-mahaprabhu-radha-sudha-nidhi",
-          "firstPadSlug": "hit-harivansh-mahaprabhu-radha-sudha-nidhi"
+          "name": "श्री राधा सुधा निधि (२७० श्लोक)",
+          "verseCount": 270,
+          "firstPadId": "radha-sudha-nidhi-shloka-1",
+          "firstPadSlug": "radha-sudha-nidhi-shloka-1"
         },
         {
           "id": "rasik-anubandh",
           "name": "रसिक वाणी अनुबन्ध व टीका",
-          "verseCount": 21,
+          "verseCount": 22,
           "firstPadId": "jo-kahau-shreeharivansh-ras-biralo-samajhan-haar-ek-doe-jo-paiye-khojiye-sab-sansaar-dhruvdas-quote",
           "firstPadSlug": "jo-kahau-shreeharivansh-ras-biralo-samajhan-haar-ek-doe-jo-paiye-khojiye-sab-sansaar-dhruvdas-quote"
         }

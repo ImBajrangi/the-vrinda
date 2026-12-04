@@ -54,8 +54,9 @@ User-agent: cohere-ai
 Allow: /
 
 # Sitemaps & High-Frequency RSS Stream
-Sitemap: https://path.vrindopnishad.in/sitemap.xml
-Sitemap: https://path.vrindopnishad.in/sitemap-images.xml
-Sitemap: https://path.vrindopnishad.in/feed.xml
+Sitemap: https://bhav.vrindopnishad.in/sitemap.xml
+Sitemap: https://bhav.vrindopnishad.in/sitemap-images.xml
+Sitemap: https://bhav.vrindopnishad.in/feed.xml
+Sitemap: https://path.vrindopnishad.in/sitemap-path.xml
 
-Host: https://path.vrindopnishad.in
+Host: https://bhav.vrindopnishad.in

@@ -1,7 +1,7 @@
 {
   "version": "2026.11.08.1",
   "generatedAt": "2026-11-29T03:50:41.804Z",
-  "totalPadas": 47923,
+  "totalPadas": 48088,
   "totalGranthas": 29,
   "catalog": {
     "file": "catalog.json",
@@ -53,11 +53,11 @@
       "gzBytes": 23320
     },
     "braj-dham-mahatmya": {
-      "count": 511,
-      "hash": "525e4819eca0",
+      "count": 507,
+      "hash": "5f2a1542d906",
       "file": "braj-dham-mahatmya.json",
-      "rawBytes": 1015757,
-      "gzBytes": 163595
+      "rawBytes": 1009017,
+      "gzBytes": 155997
     },
     "braj-dohe": {
       "count": 285,
@@ -102,11 +102,11 @@
       "gzBytes": 49686
     },
     "hit-chaurasi": {
-      "count": 234,
-      "hash": "b934db375677",
+      "count": 405,
+      "hash": "77c47d550be6",
       "file": "hit-chaurasi.json",
-      "rawBytes": 475570,
-      "gzBytes": 76918
+      "rawBytes": 1022157,
+      "gzBytes": 176759
     },
     "kelimal": {
       "count": 164,
@@ -158,11 +158,11 @@
       "gzBytes": 922858
     },
     "rasik-charitra-katha": {
-      "count": 114,
-      "hash": "fc14c11c70f7",
+      "count": 112,
+      "hash": "ac94555a3870",
       "file": "rasik-charitra-katha.json",
-      "rawBytes": 202546,
-      "gzBytes": 36847
+      "rawBytes": 192029,
+      "gzBytes": 34602
     },
     "rasik-vani-sangrah": {
       "count": 6998,
