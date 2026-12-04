@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, lazy, Suspense } from 'react';
 import { Flame, Music2, BookOpen, Wind, Disc3, Maximize2, ChevronLeft, ChevronRight } from 'lucide-react';
 import { SadhanaState, SacredPad } from '../../types/devotional';
 import { computeAshtayamaPhase, formatDevanagariNumerals } from '../../services/cacheService';
@@ -6,7 +6,10 @@ import { computePanchangForDate, getInitialSsrNow } from '../../services/panchan
 import { toFullAssetUrl, toThumbAssetUrl } from '../../utils/thumbUrl';
 import { NITYA_DARSHAN_PLATES } from '../../utils/darshanPlates';
 import { IOSSpinner, navigationProgress } from '../common/IOSActivityIndicator';
-import { DarshanLightboxModal } from '../common/DarshanLightboxModal';
+
+const LazyDarshanLightboxModal = lazy(() =>
+  import('../common/DarshanLightboxModal').then((m) => ({ default: m.DarshanLightboxModal }))
+);
 
 interface SadhanaRingProgressProps {
   sadhana: SadhanaState;
@@ -201,6 +204,7 @@ export const SadhanaRingProgress: React.FC<SadhanaRingProgressProps> = ({
                     stroke="#E6DCCA"
                     strokeWidth="0.85"
                     strokeDasharray="1.5 1.5"
+                    className="vrind-mala-track"
                   />
                 </svg>
 
@@ -301,7 +305,7 @@ export const SadhanaRingProgress: React.FC<SadhanaRingProgressProps> = ({
                       {formatDevanagariNumerals(Math.round((beadInCurrentMala / 108) * 100))}%
                     </span>
                   </div>
-                  <div className="w-full bg-neutral-100 h-1.5 rounded-full overflow-hidden">
+                  <div className="w-full bg-neutral-100 vrind-progress-track h-1.5 rounded-full overflow-hidden">
                     <div
                       className="bg-gradient-to-r from-amber-400 to-amber-600 h-full rounded-full transition-all duration-300"
                       style={{
@@ -328,7 +332,7 @@ export const SadhanaRingProgress: React.FC<SadhanaRingProgressProps> = ({
                     className="py-2.5 px-2 sm:px-3 rounded-full bg-[#FEF08A] hover:bg-[#FDE047] text-[#78350F] flex items-center justify-center gap-1 sm:gap-1.5 text-[11px] sm:text-xs font-bold whitespace-nowrap cursor-pointer active:scale-95 transition-colors"
                   >
                     <span>+१ माला</span>
-                    <span className="font-mono text-[10px] sm:text-[10.5px] bg-white/75 px-1.5 py-0.5 rounded-full">
+                    <span className="font-mono text-[10px] sm:text-[10.5px] bg-amber-900/10 text-[#422006] px-1.5 py-0.5 rounded-full font-bold">
                       १०८
                     </span>
                   </button>
@@ -467,15 +471,19 @@ export const SadhanaRingProgress: React.FC<SadhanaRingProgressProps> = ({
       </section>
 
       {/* Fullscreen High-Resolution Nitya Darshan Lightbox Portal */}
-      <DarshanLightboxModal
-        slides={NITYA_DARSHAN_PLATES}
-        activeIndex={lightboxIndex}
-        onChangeIndex={(nextIdx) => {
-          selectPlate(nextIdx);
-          setLightboxIndex(nextIdx);
-        }}
-        onClose={() => setLightboxIndex(null)}
-      />
+      {lightboxIndex !== null && (
+        <Suspense fallback={null}>
+          <LazyDarshanLightboxModal
+            slides={NITYA_DARSHAN_PLATES}
+            activeIndex={lightboxIndex}
+            onChangeIndex={(nextIdx) => {
+              selectPlate(nextIdx);
+              setLightboxIndex(nextIdx);
+            }}
+            onClose={() => setLightboxIndex(null)}
+          />
+        </Suspense>
+      )}
 
       {/* 2. Lightweight 3-Pillar Interactive Row (Compact 3-col tiles on < md, horizontal row on md+) */}
       <div className="grid grid-cols-3 gap-2 md:gap-3">
@@ -549,7 +557,7 @@ export const SadhanaRingProgress: React.FC<SadhanaRingProgressProps> = ({
               </div>
 
               <div className="flex items-center gap-2 pt-0.5">
-                <div className="flex-1 h-1 bg-neutral-100 rounded-full overflow-hidden">
+                <div className="flex-1 h-1 bg-neutral-100 vrind-progress-track rounded-full overflow-hidden">
                   <div
                     className="h-full bg-amber-500 rounded-full transition-all duration-300"
                     style={{ width: `${item.pct}%` }}

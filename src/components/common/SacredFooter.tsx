@@ -2,7 +2,6 @@ import React from 'react';
 import { BookOpen, Sparkles, Compass, ShieldCheck } from 'lucide-react';
 import { NavTab } from './FloatingNavbar';
 import { resetScrollToTop } from '../../utils/scrollTop';
-import { openAnalyticsPreferences } from '../../services/analytics';
 
 interface SacredFooterProps {
   onSelectTab?: (tab: NavTab) => void;
@@ -83,7 +82,7 @@ export const SacredFooter: React.FC<SacredFooterProps> = ({
                 onClick={(e) => handleInternalLink(e, '/padavali', 'padavali')}
                 className="hover:text-amber-800 no-underline transition-colors"
               >
-                रसिक वाणी व पदावली (४,२००+ पद)
+                रसिक वाणी व पदावली (१५,२१३ पद)
               </a>
             </li>
             <li>
@@ -321,7 +320,11 @@ export const SacredFooter: React.FC<SacredFooterProps> = ({
           </a>
           <button
             type="button"
-            onClick={openAnalyticsPreferences}
+            onClick={() => {
+              import('../../services/analytics')
+                .then((m) => m.openAnalyticsPreferences())
+                .catch(() => {});
+            }}
             className="text-neutral-600 hover:text-amber-800 no-underline whitespace-nowrap transition-colors"
           >
             Privacy settings · गोपनीयता विकल्प

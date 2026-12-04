@@ -59,7 +59,7 @@ export const MobileReaderHeader: React.FC<MobileReaderHeaderProps> = ({
       }
       className={`md:hidden ${
         sticky
-          ? 'sticky top-[56px] z-30 bg-gradient-to-b from-[#FDFBF7]/92 via-[#FDFBF7]/68 to-transparent pt-1.5 pb-2.5 -mx-3 px-3 mb-2 pointer-events-none will-change-transform'
+          ? 'sticky top-[56px] z-30 vrind-sticky-veil pt-1.5 pb-2.5 -mx-3 px-3 mb-2 pointer-events-none will-change-transform'
           : 'relative z-20 mb-3'
       } w-auto select-none`}
     >

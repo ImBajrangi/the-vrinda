@@ -1,12 +1,10 @@
 import { useState, useEffect, useRef, useMemo, useCallback, lazy, Suspense } from 'react';
 import { Radio, Sun, Heart, Check, Sparkles, ExternalLink, PanelRightClose, PanelRightOpen, Maximize2 } from 'lucide-react';
-import { DarshanLightboxModal } from './components/common/DarshanLightboxModal';
 import { FloatingNavbar, NavTab } from './components/common/FloatingNavbar';
 import { useSidebarState } from './hooks/useSidebarState';
 import { DynamicNotchNavbar } from './components/common/DynamicNotchNavbar';
 import { TopAnnouncementMarquee } from './components/common/TopAnnouncementMarquee';
 import { SacredFooter } from './components/common/SacredFooter';
-import { AnalyticsConsentManager } from './components/common/AnalyticsConsentManager';
 import { DateStrip, DayItem } from './components/smaran/DateStrip';
 import { CategoriesRow } from './components/smaran/CategoriesRow';
 import { NityaSevaCard } from './components/smaran/NityaSevaCard';
@@ -27,16 +25,21 @@ import {
   loadStoredLastAudioPadId,
   resolvePadAudioSrc,
 } from './utils/chaurasiAudio';
-import {
-  getAudioEngineSnapshot,
-  playPadNow,
-  pauseAudioNow,
-  startNaadMeditation,
-  subscribeAudioEngine,
-  setAudioEndedHandler,
-} from './utils/sacredAudioEngine';
-import { naadAcoustics } from './utils/naadAcoustics';
 import { seo } from './services/seoService';
+
+type AudioEngineMod = typeof import('./utils/sacredAudioEngine');
+let cachedAudioEngineMod: AudioEngineMod | null = null;
+let audioEngineModPromise: Promise<AudioEngineMod> | null = null;
+function loadAudioEngine(): Promise<AudioEngineMod> {
+  if (cachedAudioEngineMod) return Promise.resolve(cachedAudioEngineMod);
+  if (!audioEngineModPromise) {
+    audioEngineModPromise = import('./utils/sacredAudioEngine').then((m) => {
+      cachedAudioEngineMod = m;
+      return m;
+    });
+  }
+  return audioEngineModPromise;
+}
 import { toFullAssetUrl, toThumbAssetUrl } from './utils/thumbUrl';
 import { useScrollDirection } from './hooks/useScrollDirection';
 import {
@@ -160,6 +163,12 @@ const LazyAgentHubModal = lazy(() =>
 );
 const LazySectionBotCompanion = lazy(() =>
   import('./components/common/SectionBotCompanion').then((m) => ({ default: m.SectionBotCompanion }))
+);
+const LazyDarshanLightboxModal = lazy(() =>
+  import('./components/common/DarshanLightboxModal').then((m) => ({ default: m.DarshanLightboxModal }))
+);
+const LazyAnalyticsConsentManager = lazy(() =>
+  import('./components/common/AnalyticsConsentManager').then((m) => ({ default: m.AnalyticsConsentManager }))
 );
 
 const TOPICAL_GUIDE_SLUGS = new Set([
@@ -471,6 +480,13 @@ function resolveCurrentRoute(): AppRouteState {
       determinedTab = 'padavali';
     } else if (isEpic) {
       determinedTab = 'granthas';
+    } else if (
+      (rawPath === '' || rawPath === '/') &&
+      !specialView &&
+      !guideSlug &&
+      (window.location.hostname === 'path.vrindopnishad.in' || window.location.hostname.startsWith('path.'))
+    ) {
+      determinedTab = 'granthas';
     }
 
     const canonicalSaint = resolvedAuthor ? SacredDatabase.getSaintBySlugOrName(resolvedAuthor) : undefined;
@@ -572,10 +588,6 @@ export function App({
   const [liveNow, setLiveNow] = useState<Date>(() => getInitialSsrNow());
   const [manualSelectedDate, setManualSelectedDate] = useState<number | null>(null);
   const [isClientMounted, setIsClientMounted] = useState(false);
-  const [isSystemDark, setIsSystemDark] = useState<boolean>(() => {
-    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return false;
-    return window.matchMedia('(prefers-color-scheme: dark)').matches;
-  });
   const [lastReadPad, setLastReadPad] = useState<{ slug: string; title: string } | null>(null);
 
   // Automatic real-time OS dark/light theme synchronization
@@ -583,7 +595,6 @@ export function App({
     if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
     const mq = window.matchMedia('(prefers-color-scheme: dark)');
     const applyTheme = (dark: boolean) => {
-      setIsSystemDark(dark);
       document.documentElement.classList.toggle('dark', dark);
       document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
     };
@@ -1152,13 +1163,13 @@ export function App({
     navigationProgress.start();
     const isSamePad = currentPad?.id === pad.id;
     if (isSamePad && showPlayer && isPlayingAudio) {
-      pauseAudioNow();
+      loadAudioEngine().then((m) => m.pauseAudioNow()).catch(() => {});
       setIsPlayingAudio(false);
     } else {
       setCurrentPad(pad);
       setShowPlayer(true);
       setIsPlayingAudio(true);
-      playPadNow(pad);
+      loadAudioEngine().then((m) => m.playPadNow(pad)).catch(() => {});
       if (!resolvePadAudioSrc(pad) && (!pad.verses || pad.verses.length === 0)) {
         const slug = pad.slug || pad.id;
         if (slug) {
@@ -1166,14 +1177,14 @@ export function App({
             .then((full) => {
               if (full && full.verses && full.verses.length > 0) {
                 setCurrentPad(full);
-                playPadNow(full);
+                loadAudioEngine().then((m) => m.playPadNow(full)).catch(() => {});
               } else {
                 // Hydrate fallback failed — allow fallback recitation of title cleanly
-                playPadNow({ ...pad, isStub: false });
+                loadAudioEngine().then((m) => m.playPadNow({ ...pad, isStub: false })).catch(() => {});
               }
             })
             .catch(() => {
-              playPadNow({ ...pad, isStub: false });
+              loadAudioEngine().then((m) => m.playPadNow({ ...pad, isStub: false })).catch(() => {});
             });
         }
       }
@@ -1406,7 +1417,7 @@ export function App({
       setShowPlayer(true);
     }
     if (isPlayingAudio) {
-      pauseAudioNow();
+      loadAudioEngine().then((m) => m.pauseAudioNow()).catch(() => {});
       setIsPlayingAudio(false);
       return;
     }
@@ -1416,11 +1427,15 @@ export function App({
     if (playable) {
       if (playable.id !== currentPad?.id) setCurrentPad(playable);
       setIsPlayingAudio(true);
-      if (getAudioEngineSnapshot().mode === 'naad') {
-        startNaadMeditation(playable);
-      } else {
-        playPadNow(playable);
-      }
+      loadAudioEngine()
+        .then((m) => {
+          if (m.getAudioEngineSnapshot().mode === 'naad') {
+            m.startNaadMeditation(playable);
+          } else {
+            m.playPadNow(playable);
+          }
+        })
+        .catch(() => {});
     }
     if (hitChaurasiQueue.length < 84) {
       ensureHitChaurasiQueueLoaded().then((loaded) => {
@@ -1428,7 +1443,7 @@ export function App({
           const fallback = resolveDefaultPlayablePad(loaded);
           if (fallback) {
             setCurrentPad(fallback);
-            playPadNow(fallback);
+            loadAudioEngine().then((m) => m.playPadNow(fallback)).catch(() => {});
           }
         }
       }).catch(() => {});
@@ -1446,7 +1461,7 @@ export function App({
         }
         if (!isPlayingAudio) {
           setIsPlayingAudio(true);
-          playPadNow(targetPad);
+          loadAudioEngine().then((m) => m.playPadNow(targetPad)).catch(() => {});
         }
       }
       if (hitChaurasiQueue.length < 84) {
@@ -1455,7 +1470,7 @@ export function App({
             const loadedDefault = resolveDefaultPlayablePad(loaded);
             if (loadedDefault) {
               setCurrentPad(loadedDefault);
-              playPadNow(loadedDefault);
+              loadAudioEngine().then((m) => m.playPadNow(loadedDefault)).catch(() => {});
             }
           }
         }).catch(() => {});
@@ -1472,7 +1487,7 @@ export function App({
             const picked = loaded[delta === 1 ? 0 : loaded.length - 1];
             setCurrentPad(picked);
             setIsPlayingAudio(true);
-            playPadNow(picked);
+            loadAudioEngine().then((m) => m.playPadNow(picked)).catch(() => {});
           }
         }).catch(() => {});
         return;
@@ -1491,11 +1506,15 @@ export function App({
       const nextPad = queue[nextIdx];
       setCurrentPad(nextPad);
       setIsPlayingAudio(true);
-      if (getAudioEngineSnapshot().mode === 'naad') {
-        startNaadMeditation(nextPad);
-      } else {
-        playPadNow(nextPad);
-      }
+      loadAudioEngine()
+        .then((m) => {
+          if (m.getAudioEngineSnapshot().mode === 'naad') {
+            m.startNaadMeditation(nextPad);
+          } else {
+            m.playPadNow(nextPad);
+          }
+        })
+        .catch(() => {});
     },
     [hitChaurasiQueue, currentPad, ensureHitChaurasiQueueLoaded]
   );
@@ -1504,21 +1523,33 @@ export function App({
   stepAudioTrackRef.current = handleStepAudioTrack;
 
   useEffect(() => {
-    setAudioEndedHandler(() => stepAudioTrackRef.current(1));
-    const unsub = subscribeAudioEngine((snap) => {
-      setIsPlayingAudio(snap.isPlaying);
-    });
+    if (!showPlayer && !isPlayingAudio && !cachedAudioEngineMod) return;
+    let active = true;
+    let cleanup: (() => void) | null = null;
+    loadAudioEngine()
+      .then((m) => {
+        if (!active) return;
+        m.setAudioEndedHandler(() => stepAudioTrackRef.current(1));
+        const unsub = m.subscribeAudioEngine((snap) => {
+          setIsPlayingAudio(snap.isPlaying);
+        });
+        cleanup = () => {
+          m.setAudioEndedHandler(null);
+          unsub();
+        };
+      })
+      .catch(() => {});
     return () => {
-      setAudioEndedHandler(null);
-      unsub();
+      active = false;
+      cleanup?.();
     };
-  }, []);
+  }, [showPlayer, isPlayingAudio]);
 
   const handleSelectAudioPad = useCallback((pad: SacredPad) => {
     setCurrentPad(pad);
     setShowPlayer(true);
     setIsPlayingAudio(true);
-    playPadNow(pad);
+    loadAudioEngine().then((m) => m.playPadNow(pad)).catch(() => {});
   }, []);
 
   const handleToggleAudioBookmark = useCallback(async (pad: SacredPad) => {
@@ -1601,40 +1632,6 @@ export function App({
     }
   };
 
-  const getScreenBackground = () => {
-    if (isSystemDark) {
-      return 'radial-gradient(circle at 50% 0%, #15120E 0%, #0E0C0A 45%, #09090B 100%)';
-    }
-    switch (activeTab) {
-      case 'smaran':
-      case 'granthas':
-      case 'padavali':
-        // Warm sacred Chandan & Ivory sanctuary canvas with subtle golden aura
-        return 'radial-gradient(circle at 50% 0%, #FFFFFF 0%, #FDFBF7 35%, #F7F2E7 100%)';
-      case 'feed':
-        return 'radial-gradient(circle at 50% 0%, #FFFFFF 0%, #FAF6EE 40%, #F4ECE0 100%)';
-      case 'milestones':
-        return 'radial-gradient(circle at 50% 0%, #FFFFFF 0%, #FDFBF7 40%, #F5EFE4 100%)';
-    }
-  };
-
-  const getScrimGradient = () => {
-    if (isSystemDark) {
-      return 'from-[#09090B]/85 via-[#09090B]/35 to-transparent';
-    }
-    switch (activeTab) {
-      case 'smaran':
-      case 'granthas':
-      case 'padavali':
-        // Soft, feather-light Chandan ivory fade matching the page background
-        return 'from-[#F7F2E7]/70 via-[#F7F2E7]/25 to-transparent';
-      case 'feed':
-        return 'from-[#FAF6EE]/70 via-[#FAF6EE]/25 to-transparent';
-      case 'milestones':
-        return 'from-[#F5EFE4]/70 via-[#F5EFE4]/25 to-transparent';
-    }
-  };
-
   // Dynamic Sadhana & Hero Pillar metrics (computes live numbers with zero hardcoding)
   const mantraCount = computeMantraCount(sadhana);
   const mantraCountFormatted = mantraCount.toLocaleString('en-IN');
@@ -1703,8 +1700,7 @@ export function App({
 
   return (
     <div
-      className={`min-h-screen w-full transition-colors duration-500 flex flex-col items-center ${isLowSpecMode ? 'low-spec' : ''}`}
-      style={{ background: getScreenBackground() }}
+      className={`vrind-app-canvas min-h-screen w-full transition-colors duration-300 flex flex-col items-center ${isLowSpecMode ? 'low-spec' : ''}`}
     >
       {/* Authentic Apple Safari / iOS Top Loading Bar (0ms tactile feedback) */}
       <IOSTopProgressBar />
@@ -2887,12 +2883,16 @@ export function App({
                   />
                 </Suspense>
               </div>
-              <DarshanLightboxModal
-                slides={feedDarshanSlides}
-                activeIndex={feedLightboxIndex}
-                onChangeIndex={setFeedLightboxIndex}
-                onClose={() => setFeedLightboxIndex(null)}
-              />
+              {feedLightboxIndex !== null && (
+                <Suspense fallback={null}>
+                  <LazyDarshanLightboxModal
+                    slides={feedDarshanSlides}
+                    activeIndex={feedLightboxIndex}
+                    onChangeIndex={setFeedLightboxIndex}
+                    onClose={() => setFeedLightboxIndex(null)}
+                  />
+                </Suspense>
+              )}
             </div>
           )}
 
@@ -2991,8 +2991,8 @@ export function App({
               bookmarkedIds={bookmarkedPadIds}
               onTogglePlay={handleTogglePlay}
               onClose={() => {
-                pauseAudioNow();
-                naadAcoustics.stopTanpura();
+                loadAudioEngine().then((m) => m.pauseAudioNow()).catch(() => {});
+                import('./utils/naadAcoustics').then((m) => m.naadAcoustics.stopTanpura()).catch(() => {});
                 setIsPlayingAudio(false);
                 setShowPlayer(false);
               }}
@@ -3005,9 +3005,9 @@ export function App({
           </Suspense>
         )}
 
-        {/* Mobile Floating Bottom Ambient Scrim: Whisper-light parchment fade (Zero GPU blur overhead) */}
+        {/* Mobile Floating Bottom Ambient Scrim: Whisper-light theme-synced fade (Zero GPU blur overhead) */}
         <div
-          className={`md:hidden fixed bottom-0 left-0 right-0 ${showPlayer ? 'h-24' : 'h-14'} bg-gradient-to-t ${getScrimGradient()} pointer-events-none z-30 transition-opacity duration-300 ${
+          className={`md:hidden fixed bottom-0 left-0 right-0 ${showPlayer ? 'h-24' : 'h-14'} vrind-bottom-scrim pointer-events-none z-30 transition-opacity duration-300 ${
             showChrome || showPlayer ? 'opacity-100' : 'opacity-0'
           }`}
           aria-hidden="true"
@@ -3123,10 +3123,9 @@ export function App({
               hasFloatingAudio={showPlayer}
             />
             <LazyAgentHubModal />
+            <LazyAnalyticsConsentManager />
           </Suspense>
         )}
-
-        <AnalyticsConsentManager />
       </div>
     </div>
   );

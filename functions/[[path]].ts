@@ -1884,7 +1884,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     }
   }
 
-  let activeTab = 'smaran';
+  let activeTab = isPathDomain ? 'granthas' : 'smaran';
   if (qTab && ['smaran', 'padavali', 'granthas', 'feed', 'milestones'].includes(qTab)) {
     activeTab = qTab;
   } else if (qPad || qAuthor) {
@@ -1913,8 +1913,12 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
   }
 
   // Build entity SEO metadata and Schema.org graph
-  let title = 'वृन्दोपनिषद् • Sacred Vrindavan Braj Ras Sanctuary, Sant Padavali & Daily Seva';
-  let description = 'Dedicated sanctuary for Vrindavan Braj Rasik Vani & Sant Sahitya. Explore 11,959 authentic Rasik padas across 24 collections (Hit Chaurasi, Radha Sudha Nidhi, Kelimal), 131 Saints, Sanskrit stotras & Ashtayama seva.';
+  let title = isPathDomain
+    ? 'सनातन महाग्रंथ पारायण पीठ • संपूर्ण वाल्मीकि रामायण, भागवत, रामचरितमानस, भगवद्गीता | वृन्दोपनिषद्'
+    : 'वृन्दोपनिषद् • Sacred Vrindavan Braj Ras Sanctuary, Sant Padavali & Daily Seva';
+  let description = isPathDomain
+    ? 'सनातन महाग्रंथ पारायण पीठ (path.vrindopnishad.in) — श्रीमद् वाल्मीकि रामायण (६४८ सर्ग), श्रीमद्भागवत महापुराण (३३४ अध्याय), श्री रामचरितमानस (७ काण्ड), श्रीमद्भगवद्गीता एवं श्री दुर्गा सप्तशती के ३५,९५५ प्रामाणिक श्लोकों का संपूर्ण मूल पाठ व अर्थ।'
+    : 'Dedicated sanctuary for Vrindavan Braj Rasik Vani & Sant Sahitya. Explore 15,213 authentic Rasik padas across 24 collections (Hit Chaurasi, Radha Sudha Nidhi, Kelimal), 131 Saints, Sanskrit stotras & Ashtayama seva.';
   const cleanSearchParams = new URLSearchParams(url.searchParams);
   for (const key of Array.from(cleanSearchParams.keys())) {
     if (/^(?:utm_|fbclid$|gclid$|_gl$|mc_)/i.test(key)) {
@@ -4036,17 +4040,30 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     }
   } else {
     switch (activeTab) {
-      case 'granthas':
-        title = 'Sanatan Mahagranth Parayana • संपूर्ण वाल्मीकि रामायण (७ काण्ड), भागवत, गीता | वृन्दोपनिषद् 2.0';
+      case 'granthas': {
+        const isPathRoot = isPathDomain && pathname === '/' && !qTab;
+        title = isPathRoot
+          ? 'सनातन महाग्रंथ पारायण पीठ • संपूर्ण वाल्मीकि रामायण, भागवत, रामचरितमानस, भगवद्गीता | वृन्दोपनिषद्'
+          : 'Sanatan Mahagranth Parayana • संपूर्ण वाल्मीकि रामायण (७ काण्ड), भागवत, गीता | वृन्दोपनिषद् 2.0';
         description = 'सनातन महाग्रंथ पारायण पीठ (path.vrindopnishad.in)। महर्षि वाल्मीकि रामायण (६४८ सर्ग), श्रीमद्भागवत महापुराण (३३४ अध्याय), श्री रामचरितमानस (७ काण्ड), श्रीमद्भगवद्गीता एवं श्री दुर्गा सप्तशती के ३५,९५५ प्रामाणिक श्लोकों का संपूर्ण मूल पाठ व अर्थ।';
-        canonicalUrl = 'https://path.vrindopnishad.in/granthas';
+        canonicalUrl = isPathRoot ? 'https://path.vrindopnishad.in/' : 'https://path.vrindopnishad.in/granthas';
+        hasPrerenderedStaticRoot = false;
         customKeywords = 'Valmiki Ramayana, Shrimad Bhagavatam, Ramcharitmanas, Bhagavad Gita, Durga Saptashati, Sanatan Mahagranth Parayana, Sanskrit Shlokas Hindi Meaning';
+        entitySchema = {
+          '@type': 'CollectionPage',
+          '@id': `${canonicalUrl}#collection`,
+          'name': 'सनातन महाग्रंथ पारायण पीठ • ५ अमर महाकाव्य एवं ३५,९५५ प्रामाणिक श्लोक',
+          'url': canonicalUrl,
+          'description': description,
+          'inLanguage': ['sa', 'hi'],
+          'isPartOf': { '@id': `${canonicalBaseDomain}/#website` },
+        };
         dynamicRootHtml = `
-          <article class="sanctuary-ssr-content" style="max-width: 860px; margin: 0 auto; padding: 2.5rem 1.25rem; font-family: 'Noto Serif Devanagari', serif; line-height: 1.8;">
+          <article class="sanctuary-ssr-content" style="max-width: 860px; margin: 0 auto; padding: 2.5rem 1.25rem; font-family: 'Laila', 'Noto Serif Devanagari', serif; line-height: 1.8;">
             <header style="margin-bottom: 2rem; border-bottom: 2px solid #fef3c7; padding-bottom: 1.5rem;">
               <span style="display: inline-block; padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 600; background-color: #fef3c7; color: #92400e; margin-bottom: 0.75rem;">सनातन महाग्रंथ पारायण पीठ • ३५,९५५ श्लोक व १,०२१ अध्याय</span>
-              <h1 style="font-size: 2.25rem; font-weight: 700; color: #1c1917; margin: 0 0 0.5rem 0;">५ अमर सनातन महाकाव्य एवं अखंड शास्त्र स्वाध्याय</h1>
-              <p style="font-size: 1.05rem; color: #78716c; margin: 0;">श्रीमद् वाल्मीकि रामायण (७ काण्ड), श्रीमद्भागवत महापुराण (१२ स्कन्ध), श्री रामचरितमानस, श्रीमद्भगवद्गीता एवं श्री दुर्गा सप्तशती</p>
+              <h1 style="font-size: 2.25rem; font-weight: 700; color: #1c1917; margin: 0 0 0.5rem 0;">५ अमर सनातन महाकाव्य एवं अखंड शास्त्र पारायण पीठ</h1>
+              <p style="font-size: 1.05rem; color: #78716c; margin: 0;">श्रीमद् वाल्मीकि रामायण (७ काण्ड), श्रीमद्भागवत महापुराण (१२ स्कन्ध), श्री रामचरितमानस, श्रीमद्भगवद्गीता एवं श्री दुर्गा सप्तशती • प्रामाणिक मूल पाठ व अनुक्रमणिका</p>
             </header>
             <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem;">
               ${Object.entries(EPICS_META).map(([id, meta]) => `
@@ -4070,13 +4087,15 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
                 <a href="/grantha/bhagavad-gita/adhyay-18" style="display: block; padding: 0.45rem 0.75rem; background: #fff; border: 1px solid #e7e5e4; border-radius: 0.45rem; color: #78350f; text-decoration: none; font-size: 0.9rem;">भगवद्गीता — अध्याय १८ (मोक्षसंन्यासयोग)</a>
                 <a href="/grantha/durga-saptashati/adhyay-1" style="display: block; padding: 0.45rem 0.75rem; background: #fff; border: 1px solid #e7e5e4; border-radius: 0.45rem; color: #78350f; text-decoration: none; font-size: 0.9rem;">दुर्गा सप्तशती — प्रथम अध्याय</a>
               </div>
+              <p style="margin: 1.25rem 0 0 0; font-size: 0.9rem; color: #78716c;">ब्रज रसिक वाणी, १५,२१३ पद व १३१ संत चरित्र हेतु: <a href="https://bhav.vrindopnishad.in/" style="color: #b45309; font-weight: 600;">bhav.vrindopnishad.in</a></p>
             </section>
           </article>
         `;
         break;
+      }
       case 'padavali':
-        title = 'Braj Ras Padavali Repository • ११,९५९ पावन रसिक वाणी पद व २४ संकलन | वृन्दोपनिषद् 2.0';
-        description = 'श्री हित चौरासी, केलिमाल, राधा सुधा निधि, सूरसागर, मीरा पदावली, बयालीस लीला सहित २४ प्रामाणिक ब्रज रसिक वाणी ग्रंथ व १३१ रसिक संतों के ११,९५९ पदों का अखंड संग्रह।';
+        title = 'Braj Ras Padavali Repository • १५,२१३ पावन रसिक वाणी पद व २४ संकलन | वृन्दोपनिषद् 2.0';
+        description = 'श्री हित चौरासी, केलिमाल, राधा सुधा निधि, सूरसागर, मीरा पदावली, बयालीस लीला सहित २४ प्रामाणिक ब्रज रसिक वाणी ग्रंथ व १३१ रसिक संतों के १५,२१३ पदों का अखंड संग्रह।';
         canonicalUrl = `${canonicalBaseDomain}/padavali`;
         break;
       case 'feed':
@@ -4091,7 +4110,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
         break;
       default:
         title = 'वृन्दोपनिषद् 2.0 • Sacred Vrindavan Braj Ras Sanctuary, Sant Padavali & Daily Seva';
-        description = 'श्री धाम वृन्दावन रसिक वाणी (हित चौरासी, केलिमाल, राधा सुधा निधि), २४ रसिक ग्रंथों के ११,९५९ ब्रज पद, १३१ संत चरित्र, नित्य पंचांग एवं अष्टयाम सेवा का प्रामाणिक डिजिटल आश्रम।';
+        description = 'श्री धाम वृन्दावन रसिक वाणी (हित चौरासी, केलिमाल, राधा सुधा निधि), २४ रसिक ग्रंथों के १५,२१३ ब्रज पद, १३१ संत चरित्र, नित्य पंचांग एवं अष्टयाम सेवा का प्रामाणिक डिजिटल आश्रम।';
         canonicalUrl = `${canonicalBaseDomain}/`;
         break;
     }
@@ -4101,11 +4120,12 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
   const schemaGraph: Record<string, unknown>[] = [
     {
       '@type': 'WebSite',
-      'name': 'वृन्दोपनिषद् 2.0 (Vrindopnishad)',
+      '@id': `${canonicalBaseDomain}/#website`,
+      'name': isPathDomain ? 'वृन्दोपनिषद् पारायण पीठ (path.vrindopnishad.in)' : 'वृन्दोपनिषद् 2.0 (Vrindopnishad)',
       'url': `${canonicalBaseDomain}/`,
       'description': isPathDomain
         ? 'Digital sanctuary for Sanatan Mahagranth Parayana: Valmiki Ramayana (7 Kandas), Shrimad Bhagavatam (12 Skandhas), Ramcharitmanas, Bhagavad Gita & Durga Saptashati.'
-        : 'Digital sanctuary for Vrindavan Braj Rasik Vani (11,959 padas across 24 collections), 131 Saints, Sanskrit Stotras & Live Ashtayama Seva.',
+        : 'Digital sanctuary for Vrindavan Braj Rasik Vani (15,213 padas across 24 collections), 131 Saints, Sanskrit Stotras & Live Ashtayama Seva.',
       'inLanguage': ['hi', 'sa', 'en'],
       'potentialAction': {
         '@type': 'SearchAction',
@@ -4145,9 +4165,17 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     .on('meta[property="og:title"]', new ElementAttributeModifier('content', title))
     .on('meta[property="og:description"]', new ElementAttributeModifier('content', description))
     .on('meta[property="og:url"]', new ElementAttributeModifier('content', canonicalUrl))
+    .on('meta[name="twitter:url"]', new ElementAttributeModifier('content', canonicalUrl))
     .on('meta[name="twitter:title"]', new ElementAttributeModifier('content', title))
     .on('meta[name="twitter:description"]', new ElementAttributeModifier('content', description))
     .on('link[rel="canonical"]', new ElementAttributeModifier('href', canonicalUrl))
+    .on(
+      'link[rel="alternate"][type="application/rss+xml"]',
+      new ElementAttributeModifier(
+        'href',
+        isPathDomain ? 'https://path.vrindopnishad.in/feed-path.xml' : 'https://bhav.vrindopnishad.in/feed.xml'
+      )
+    )
     .on('script#vrindopnisad-schema', new ElementTextModifier(jsonLdString))
     .on(
       '[data-ssr-date-label]',

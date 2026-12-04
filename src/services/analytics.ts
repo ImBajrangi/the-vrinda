@@ -278,11 +278,11 @@ export function startAnalytics(): () => void {
 
   const originalPushState = window.history.pushState;
   const originalReplaceState = window.history.replaceState;
-  const wrappedPushState: History['pushState'] = function (data, unused, url) {
+  const wrappedPushState: History['pushState'] = function (this: History, data, unused, url) {
     originalPushState.call(this, data, unused, url);
     schedulePageView();
   };
-  const wrappedReplaceState: History['replaceState'] = function (data, unused, url) {
+  const wrappedReplaceState: History['replaceState'] = function (this: History, data, unused, url) {
     originalReplaceState.call(this, data, unused, url);
     schedulePageView();
   };

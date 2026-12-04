@@ -26,7 +26,7 @@ const projectRoot = path.resolve(__dirname, '..');
 async function runPhase23QualityGates() {
   console.log('🛡️ Vrindopnisad 2.0 — Phase 2.3 Production Integrity & SEO Observability Suite\n');
   let passed = 0;
-  const total = 11;
+  const total = 12;
 
   const serverEntryPath = fs.existsSync(path.resolve(projectRoot, 'dist-server', 'entry-server.js'))
     ? path.resolve(projectRoot, 'dist-server', 'entry-server.js')
@@ -425,6 +425,27 @@ async function runPhase23QualityGates() {
   const { validateSerialScriptures } = await import('./validate-serial-scriptures.mjs');
   const serialStats = validateSerialScriptures();
   console.log(`  ✓ Verified complete 1..N serialized collections: Hit Chaurasi (${serialStats.hitChaurasi}), Sphut Vani (${serialStats.sphutVani}), Radha Sudha Nidhi (${serialStats.radhaSudhaNidhi}), Kelimal (${serialStats.kelimal}), Ashtadash (${serialStats.ashtadashSiddhant}), Bayalis Leela (${serialStats.bayaleesLeelaSections} sections / ${serialStats.bayaleesLeelaVerses} verses), Prem Vatika (${serialStats.premVatika}), Gopi Geet (${serialStats.gopiGeet}).`);
+  passed++;
+
+  // =========================================================================
+  // GATE 12: Multi-Host Root Alignment, Vercel Guard & Canvas Integrity
+  // =========================================================================
+  console.log('\n📌 Gate 12: Multi-Host Root Alignment, Vercel Staging Guard & Theme Canvas');
+  const edgeCode = fs.readFileSync(path.resolve(projectRoot, 'functions/[[path]].ts'), 'utf-8');
+  if (!edgeCode.includes("const isPathRoot = isPathDomain && pathname === '/' && !qTab;")) {
+    throw new Error('Gate 12 Failed: functions/[[path]].ts missing explicit isPathRoot handler for path.vrindopnishad.in/');
+  }
+  const vercelCfg = JSON.parse(fs.readFileSync(path.resolve(projectRoot, 'vercel.json'), 'utf-8'));
+  const unguardedNoindex = (vercelCfg.headers || []).some((rule) =>
+    !rule.has && (rule.headers || []).some((h) => String(h.key).toLowerCase() === 'x-robots-tag' && String(h.value).includes('noindex'))
+  );
+  if (unguardedNoindex) {
+    throw new Error('Gate 12 Failed: vercel.json must scope X-Robots-Tag: noindex strictly to *.vercel.app hosts');
+  }
+  if (indexHtml.includes('style="background:radial-gradient') || indexHtml.includes('style="background: radial-gradient')) {
+    throw new Error('Gate 12 Failed: Pre-rendered root #root > div must not hardcode inline light background over CSS theme canvas');
+  }
+  console.log('  ✓ Verified Path root distinct canonical/H1 rewrite, scoped vercel.json noindex, and pure CSS theme canvas.');
   passed++;
 
   console.log(`\n🎉 All ${passed}/${total} Phase 2.3 Quality Gates Passed with 100% Precision!\n`);

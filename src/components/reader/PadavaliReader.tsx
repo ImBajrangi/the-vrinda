@@ -3546,7 +3546,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
               {/* Sticky Mobile Minimal Cylindrical Floating Bar */}
               <div
                 data-testid="mobile-verse-scrubber-bar"
-                className="md:hidden sticky top-[62px] z-30 pt-1.5 pb-2 -mx-1 px-1 bg-gradient-to-b from-[#FDFBF7]/92 via-[#FDFBF7]/68 to-transparent pointer-events-none will-change-transform"
+                className="md:hidden sticky top-[62px] z-30 pt-1.5 pb-2 -mx-1 px-1 vrind-sticky-veil pointer-events-none will-change-transform"
                 style={{
                   transform: effectiveChromeVisible ? 'translate3d(0, 0, 0)' : 'translate3d(0, -54px, 0)',
                   transition: 'transform 340ms cubic-bezier(0.22, 1, 0.36, 1)',

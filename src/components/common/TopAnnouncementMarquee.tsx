@@ -55,7 +55,7 @@ export const TopAnnouncementMarquee: React.FC<TopAnnouncementMarqueeProps> = ({
     {
       id: 'literature',
       lead: 'पावन ग्रंथ संग्रह',
-      text: '११,९५९ निकुंज रस पद • २४ रसिक वाणी ग्रंथ एवं ५ सनातन महाग्रंथ (path.vrindopnishad.in)',
+      text: '१५,२१३ निकुंज रस पद • २४ रसिक वाणी ग्रंथ (bhav.vrindopnishad.in) एवं ५ सनातन महाग्रंथ (path.vrindopnishad.in)',
     },
     {
       id: 'saints',

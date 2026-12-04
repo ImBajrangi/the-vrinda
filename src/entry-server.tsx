@@ -275,8 +275,8 @@ export function render(url: string = '/'): RenderResult {
   }
 
   // Domain Canonical Ownership:
-  // path.vrindopnishad.in owns Sanatan Mahagranth Parayana (5 epics & 781 chapters)
-  // bhav.vrindopnishad.in owns Sacred Ras Padavali (11,959 padas), 131 Saints, Sanctuary, Ragas, Themes & Collections
+  // path.vrindopnishad.in owns Sanatan Mahagranth Parayana (5 epics & 1,021 chapters)
+  // bhav.vrindopnishad.in owns Sacred Ras Padavali (15,213 padas), 131 Saints, Sanctuary, Ragas, Themes & Collections
   const isGranthasView = tab === 'granthas' || (granthaQuery && ['valmiki-ramayana', 'shrimad-bhagavatam', 'ramcharitmanas', 'bhagavad-gita', 'durga-saptashati'].includes(granthaQuery));
   const canonicalDomain = isGranthasView ? 'https://path.vrindopnishad.in' : 'https://bhav.vrindopnishad.in';
 

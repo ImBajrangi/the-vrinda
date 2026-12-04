@@ -758,10 +758,10 @@ function createSitemapSuite(baseUrl, prefix = '') {
 export function generateAllSitemaps(outputDirs = ['public', 'dist']) {
   console.log('🌸 Generating Authoritative Partitioned Sitemaps (bhav.vrindopnishad.in -> Ras/Saints/Padas; path.vrindopnishad.in -> Epics/Chapters)...');
 
-  // 1. bhav.vrindopnishad.in: Sole authoritative canonical host for Home, 24 Ras Collections, 11,959 Padas, 131 Saints, Ragas, Themes, Guides, Temples
+  // 1. bhav.vrindopnishad.in: Sole authoritative canonical host for Home, 24 Ras Collections, 15,213 Padas, 131 Saints, Ragas, Themes, Guides, Temples
   const bhavSitemaps = createSitemapSuite('https://bhav.vrindopnishad.in', '');
 
-  // 2. path.vrindopnishad.in: Sole authoritative canonical host for 5 Sanatan Epics, 781 Chapters & 35,955 Shlokas
+  // 2. path.vrindopnishad.in: Sole authoritative canonical host for 5 Sanatan Epics, 1,021 Chapters & 35,955 Shlokas
   const pathEpicSitemaps = createSitemapSuite('https://path.vrindopnishad.in', 'path');
 
   const allFiles = { ...bhavSitemaps, ...pathEpicSitemaps };
