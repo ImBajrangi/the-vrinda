@@ -3391,7 +3391,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                           setIsChapterDropdownOpen(false);
                         }}
                         className={`w-full text-left px-3 py-2 rounded-[10px] text-xs font-semibold flex items-center justify-between transition-colors cursor-pointer ${selectedChapter === 'all'
-                            ? 'bg-[#FEF08A] text-[#18181B] font-bold'
+                            ? 'bg-[#FEF08A] text-[#422006] font-bold vrind-on-gold'
                             : 'hover:bg-neutral-100 text-neutral-700'
                           }`}
                       >
@@ -3409,7 +3409,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                             setIsChapterDropdownOpen(false);
                           }}
                           className={`w-full text-left px-3 py-2 rounded-[10px] text-xs font-semibold flex items-center justify-between transition-colors cursor-pointer ${selectedChapter === ch.id
-                              ? 'bg-[#FEF08A] text-[#18181B] font-bold'
+                              ? 'bg-[#FEF08A] text-[#422006] font-bold vrind-on-gold'
                               : 'hover:bg-neutral-100 text-neutral-700'
                             }`}
                         >

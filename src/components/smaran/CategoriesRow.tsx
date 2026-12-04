@@ -291,12 +291,12 @@ export const CategoriesRow: React.FC<CategoriesRowProps> = ({
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
                 className={`relative z-10 py-2 px-1 sm:px-3 rounded-full text-[11.5px] sm:text-xs font-semibold transition-colors duration-200 cursor-pointer select-none flex items-center justify-center gap-1 sm:gap-1.5 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none ${
-                  isActive ? 'text-[#18181B] font-bold' : 'text-neutral-700 hover:text-neutral-950'
+                  isActive ? 'text-[#422006] font-bold vrind-on-gold' : 'text-neutral-700 hover:text-neutral-950'
                 }`}
               >
                 <Icon
                   className={`hidden min-[400px]:block w-3.5 h-3.5 shrink-0 transition-colors ${
-                    isActive ? 'text-[#B45309]' : tab.iconColor
+                    isActive ? 'text-[#422006]' : tab.iconColor
                   }`}
                 />
                 <span className="whitespace-nowrap">
@@ -304,8 +304,8 @@ export const CategoriesRow: React.FC<CategoriesRowProps> = ({
                   <span className="hidden sm:inline">{tab.label}</span>
                 </span>
                 <span
-                  className={`text-[10px] font-mono font-bold px-1 sm:px-1.5 py-0.5 rounded-full leading-none shrink-0 transition-colors ${
-                    isActive ? 'bg-[#FACC15] text-[#78350F]' : 'bg-neutral-200/90 text-neutral-700'
+                  className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded-full leading-none shrink-0 transition-colors ${
+                    isActive ? 'bg-[#FACC15] text-[#422006]' : 'bg-neutral-200/90 text-neutral-700'
                   }`}
                 >
                   {tab.count}
@@ -469,7 +469,7 @@ export const CategoriesRow: React.FC<CategoriesRowProps> = ({
 
       {/* 4. SECTION B: Master Authors & Rasik Saints (Merged Rows, Soft Outer Area) */}
       {activeTab === 'authors' && (
-        <div className="rounded-[24px] sm:rounded-[28px] overflow-hidden bg-[#FAF8F4]/70 divide-y divide-neutral-100/70">
+        <div className="rounded-[24px] overflow-hidden bg-[#FAF8F4]/70 divide-y divide-neutral-100/70">
           {authors.map((author) => (
             <div
               key={author.id}
@@ -532,7 +532,7 @@ export const CategoriesRow: React.FC<CategoriesRowProps> = ({
 
       {/* 5. SECTION C: Sacred Leelas & Dham Relations (Merged Rows, Soft Outer Area) */}
       {activeTab === 'relations' && (
-        <div className="rounded-[24px] sm:rounded-[28px] overflow-hidden bg-[#FAF8F4]/70 divide-y divide-neutral-100/70">
+        <div className="rounded-[24px] overflow-hidden bg-[#FAF8F4]/70 divide-y divide-neutral-100/70">
           {relations.map((rel) => {
             const isAshtayama = rel.id === 'ashtayama';
             const isParikrama = rel.id === 'parikrama';

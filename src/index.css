@@ -1596,7 +1596,9 @@ html.dark .bg-amber-200,
 html.dark .bg-amber-200 *,
 html.dark .vrind-on-gold,
 html.dark .vrind-on-gold *,
-html.dark .vrind-on-gold [class*="text-"] {
+html.dark .vrind-on-gold [class*="text-"],
+html.dark [role="tab"][aria-selected="true"].vrind-on-gold,
+html.dark [role="tab"][aria-selected="true"].vrind-on-gold * {
   color: #422006 !important;
 }
 

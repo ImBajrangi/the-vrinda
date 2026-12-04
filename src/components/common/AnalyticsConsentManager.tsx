@@ -43,35 +43,39 @@ export function AnalyticsConsentManager() {
   return (
     <aside
       aria-label="Analytics privacy choices"
-      className="fixed inset-x-0 bottom-0 z-[100] px-3 pb-3 sm:px-5"
-      style={{ paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}
+      className="fixed inset-x-3 bottom-3 sm:inset-x-auto sm:right-5 sm:bottom-5 z-[100] pointer-events-none sm:max-w-[390px]"
+      style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
     >
-      <div className="mx-auto flex max-w-4xl flex-col gap-4 rounded-[20px] border border-amber-200 bg-[#FFFDF9] p-4 shadow-[0_12px_48px_rgba(0,0,0,0.22)] dark:border-amber-700/70 dark:bg-[#171310] sm:flex-row sm:items-center sm:justify-between sm:p-5">
-        <div className="max-w-2xl">
-          <h2 className="font-serif text-sm font-bold text-[#18181B] dark:text-[#FFF8EE]">
-            गोपनीयता विकल्प · Privacy choices
+      {/* Concentric geometry: outer rounded-[24px], padding p-3.5 (14px) -> inner pill actions rounded-full */}
+      <div className="pointer-events-auto rounded-[24px] border border-amber-900/12 bg-[#FFFDF9] p-3.5 shadow-[0_12px_36px_rgba(24,24,27,0.14)] dark:border-amber-700/35 dark:bg-[#171310] dark:shadow-[0_14px_40px_rgba(0,0,0,0.55)]">
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="font-serif text-[13px] font-bold text-[#18181B] dark:text-[#FFF8EE]">
+            गोपनीयता विकल्प · Privacy
           </h2>
-          <p className="mt-1 text-xs leading-relaxed text-neutral-700 dark:text-neutral-300">
-            अनुमति के बाद Google Analytics सामान्य पृष्ठ-खंडों की visits समझने में मदद करता है। हमारा tracking code खोज-पाठ या साधना गतिविधियां नहीं भेजता। Google Analytics helps us understand broad page sections after you allow it.{' '}
-            <a href="/privacy" className="font-semibold text-amber-800 underline dark:text-amber-300">
-              गोपनीयता नीति · Privacy policy
-            </a>
-          </p>
+          <a
+            href="/privacy"
+            className="text-[11px] font-semibold text-amber-800 hover:underline dark:text-amber-300 shrink-0"
+          >
+            नीति · Policy
+          </a>
         </div>
-        <div className="flex shrink-0 flex-col-reverse gap-2 sm:flex-row">
+        <p className="mt-1 text-[11.5px] leading-relaxed text-neutral-600 dark:text-neutral-300 font-laila">
+          अनुमति पर ही सामान्य पृष्ठ-दर्शन हेतु Analytics सक्रिय होगा; आपका पाठ व जप पूर्णतः निजी रहता है।
+        </p>
+        <div className="mt-3 flex items-center justify-end gap-2">
           <button
             type="button"
             onClick={() => chooseConsent('denied')}
-            className="min-h-10 rounded-full border border-neutral-300 px-4 py-2 text-xs font-semibold text-neutral-800 transition-colors hover:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 dark:border-neutral-600 dark:text-neutral-100 dark:hover:bg-neutral-800"
+            className="h-9 rounded-full border border-neutral-300/90 px-3.5 text-[11.5px] font-semibold text-neutral-700 transition-colors hover:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 dark:border-neutral-700 dark:text-neutral-200 dark:hover:bg-neutral-800 cursor-pointer"
           >
-            इंकार करें · Reject analytics
+            इंकार · Decline
           </button>
           <button
             type="button"
             onClick={() => chooseConsent('granted')}
-            className="min-h-10 rounded-full bg-[#FEF08A] px-4 py-2 text-xs font-bold text-[#78350F] transition-colors hover:bg-[#FDE047] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700"
+            className="h-9 rounded-full bg-[#FEF08A] px-4 text-[11.5px] font-bold text-[#422006] vrind-on-gold transition-colors hover:bg-[#FDE047] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 cursor-pointer"
           >
-            अनुमति दें · Allow analytics
+            अनुमति दें · Allow
           </button>
         </div>
       </div>
