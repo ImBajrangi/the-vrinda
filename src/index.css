@@ -1581,8 +1581,9 @@ html.dark .border-neutral-900\/\[0\.06\] {
   border-color: rgba(254, 240, 138, 0.12) !important;
 }
 
-html.dark [class*="divide-neutral-100"] > :not(:last-child),
-html.dark [class*="divide-stone-100"] > :not(:last-child) {
+html.dark [class*="divide-neutral-"] > *,
+html.dark [class*="divide-stone-"] > *,
+html.dark [class*="divide-amber-"] > * {
   border-color: rgba(254, 240, 138, 0.08) !important;
 }
 
