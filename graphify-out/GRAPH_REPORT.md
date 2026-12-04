@@ -1,16 +1,16 @@
 # Graph Report - vrindopnisad  (2026-12-04)
 
 ## Corpus Check
-- 1823 files · ~11,445,314 words
+- 1824 files · ~11,870,318 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 3237 nodes · 5204 edges · 265 communities (198 shown, 67 thin omitted)
+- 3237 nodes · 5204 edges · 264 communities (197 shown, 67 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 17 edges (avg confidence: 0.76)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `35ae266d`
+- Built from commit: `52c4cda5`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -263,7 +263,6 @@
 - api-token-conservation.md
 - entry-server.tsx
 - CFHTMLRewriter
-- FeedCard.tsx
 - [[path]].ts
 - SEOService
 - DevotionalFeedPost
@@ -297,7 +296,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (265 total, 67 thin omitted)
+## Communities (264 total, 67 thin omitted)
 
 ### Community 0 - "handleEdgeRequest"
 Cohesion: 0.09
@@ -992,8 +991,8 @@ Cohesion: 0.07
 Nodes (62): ALLOWED_V25_VOICES, ALLOWED_V30_VOICES, CompactDocTuple, decodeBase64ToBytes(), DOC_CHUNK_LRU, EdgeExecutionContext, fetchStaticJson(), getAllowedOriginHeaders() (+54 more)
 
 ### Community 244 - "MilestonesView.tsx"
-Cohesion: 0.21
-Nodes (15): ScallopedBadge(), ScallopedBadgeProps, BadgeItem, getDevotionalStage(), MilestonesView(), MilestonesViewProps, initMultiTabSync(), loadCachedSadhana() (+7 more)
+Cohesion: 0.19
+Nodes (17): ScallopedBadge(), ScallopedBadgeProps, BadgeItem, getDevotionalStage(), MilestonesView(), MilestonesViewProps, getFeedInteractions(), getFeedInteractionsSync() (+9 more)
 
 ### Community 245 - "fetchFullEpicChapterVerses"
 Cohesion: 0.40
@@ -1004,8 +1003,8 @@ Cohesion: 0.19
 Nodes (14): ASHTAYAMA_ARTWORKS, AshtayamaTimelineDeck(), AshtayamaTimelineDeckProps, FestivalFaq, FestivalGuideEntry, FESTIVALS_LIST, resolveBotReply(), buildGroundedContext() (+6 more)
 
 ### Community 248 - "IOSActivityIndicator.tsx"
-Cohesion: 0.20
-Nodes (8): IOSPillLoaderProps, IOSSpinnerProps, IOSTopProgressBar(), ProgressListener, progressListeners, SIZE_MAP, SPOKE_COLORS, SPOKES
+Cohesion: 0.14
+Nodes (12): IOSPillLoaderProps, IOSSpinnerProps, IOSTopProgressBar(), ProgressListener, progressListeners, SIZE_MAP, SPOKE_COLORS, SPOKES (+4 more)
 
 ### Community 249 - "index-semantic-vectorize.mjs"
 Cohesion: 0.27
@@ -1026,10 +1025,6 @@ Nodes (5): countBaseAksharas(), DateStrip(), DateStripProps, formatCompactTithiL
 ### Community 255 - "entry-server.tsx"
 Cohesion: 0.13
 Nodes (39): App(), resolveCurrentRoute(), DedicatedPadReadingView(), LazySacredShareStudioModal, RAW_RAGA_INDEX, resolveRagaSlug(), PadavaliReader(), ThemeHubView() (+31 more)
-
-### Community 257 - "FeedCard.tsx"
-Cohesion: 0.39
-Nodes (6): EmojiTray(), EmojiTrayProps, FeedCard(), getFeedInteractions(), getFeedInteractionsSync(), saveFeedInteraction()
 
 ### Community 258 - "[[path]].ts"
 Cohesion: 0.09

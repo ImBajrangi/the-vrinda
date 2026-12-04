@@ -15570,8 +15570,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_feed_emojitray",
-      "community": 257,
-      "community_name": "FeedCard.tsx",
+      "community": 248,
+      "community_name": "IOSActivityIndicator.tsx",
       "norm_label": "emojitray.tsx"
     },
     {
@@ -15583,8 +15583,8 @@
       "_callable_class": true,
       "_origin": "ast",
       "id": "src_components_feed_emojitray_emojitrayprops",
-      "community": 257,
-      "community_name": "FeedCard.tsx",
+      "community": 248,
+      "community_name": "IOSActivityIndicator.tsx",
       "norm_label": "emojitrayprops"
     },
     {
@@ -15595,8 +15595,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_components_feed_emojitray_emojitray",
-      "community": 257,
-      "community_name": "FeedCard.tsx",
+      "community": 248,
+      "community_name": "IOSActivityIndicator.tsx",
       "norm_label": "emojitray()"
     },
     {
@@ -15606,8 +15606,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_feed_feedcard",
-      "community": 257,
-      "community_name": "FeedCard.tsx",
+      "community": 248,
+      "community_name": "IOSActivityIndicator.tsx",
       "norm_label": "feedcard.tsx"
     },
     {
@@ -15631,8 +15631,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_components_feed_feedcard_feedcard",
-      "community": 257,
-      "community_name": "FeedCard.tsx",
+      "community": 248,
+      "community_name": "IOSActivityIndicator.tsx",
       "norm_label": "feedcard()"
     },
     {
@@ -19494,8 +19494,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_services_cacheservice_getfeedinteractionssync",
-      "community": 257,
-      "community_name": "FeedCard.tsx",
+      "community": 244,
+      "community_name": "MilestonesView.tsx",
       "norm_label": "getfeedinteractionssync()"
     },
     {
@@ -19506,8 +19506,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_services_cacheservice_getfeedinteractions",
-      "community": 257,
-      "community_name": "FeedCard.tsx",
+      "community": 244,
+      "community_name": "MilestonesView.tsx",
       "norm_label": "getfeedinteractions()"
     },
     {
@@ -19518,8 +19518,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "src_services_cacheservice_savefeedinteraction",
-      "community": 257,
-      "community_name": "FeedCard.tsx",
+      "community": 248,
+      "community_name": "IOSActivityIndicator.tsx",
       "norm_label": "savefeedinteraction()"
     },
     {
@@ -50274,7 +50274,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "scripts/generate-pada-snippets.mjs",
-      "source_location": "L505",
+      "source_location": "L525",
       "weight": 1.0,
       "_origin": "ast",
       "source": "scripts_generate_pada_snippets_generatepadasnippets",
@@ -50286,7 +50286,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "scripts/generate-pada-snippets.mjs",
-      "source_location": "L337",
+      "source_location": "L356",
       "weight": 1.0,
       "_origin": "ast",
       "source": "scripts_generate_pada_snippets_generatepadasnippets",
@@ -50298,7 +50298,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "scripts/generate-pada-snippets.mjs",
-      "source_location": "L338",
+      "source_location": "L357",
       "weight": 1.0,
       "_origin": "ast",
       "source": "scripts_generate_pada_snippets_generatepadasnippets",
@@ -96545,5 +96545,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "35ae266d6d88e9b60312e9e24dbd4d27750c6c4d"
+  "built_at_commit": "52c4cda5f139f4289dea84498fc62af257bb6100"
 }
