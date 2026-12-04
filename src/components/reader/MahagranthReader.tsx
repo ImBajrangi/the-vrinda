@@ -1180,11 +1180,11 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
     const el = document.getElementById(`shloka-${padId}`);
     if (!el) return;
     const rect = el.getBoundingClientRect();
-    const topSafe = window.innerWidth >= 768 ? 100 : 72;
-    const bottomSafe = window.innerHeight - 68;
-    const partiallyObscuredTop = rect.top < topSafe;
-    const partiallyClippedBottom = rect.bottom > bottomSafe && rect.height < window.innerHeight * 0.78;
-    if (partiallyObscuredTop || partiallyClippedBottom) {
+    const topSafe = window.innerWidth >= 768 ? 116 : 84;
+    // Never yank viewport back to top while user is reading further down a tall shloka;
+    // only scroll if the verse is mostly above/below the viewport.
+    const mostlyOffscreen = rect.bottom < topSafe + 40 || rect.top > window.innerHeight - 68;
+    if (mostlyOffscreen) {
       isProgrammaticEpicScrollRef.current = true;
       if (epicScrollTimeoutRef.current) clearTimeout(epicScrollTimeoutRef.current);
       epicScrollTimeoutRef.current = setTimeout(() => {

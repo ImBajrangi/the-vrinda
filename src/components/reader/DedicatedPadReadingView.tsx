@@ -26,6 +26,7 @@ import { extractPurePadaTitle } from '../../utils/padaTitle';
 import { transliterateDevanagari, toAsciiSlug } from '../../utils/transliterate';
 import { BrajWordStudyPanel } from './BrajWordStudyPanel';
 import { SacredDiscoveryShelf } from '../common/SacredDiscoveryShelf';
+import { FloatingEkalPaathBar } from './FloatingEkalPaathBar';
 import {
   getCachedDevotionalSummarySync,
   getDevotionalSummary,
@@ -87,6 +88,8 @@ export interface DedicatedPadReadingViewProps {
   onNavigateSaint?: (saintSlugOrName: string) => void;
   onNavigateRaga?: (ragaName: string) => void;
   onNavigateHome?: () => void;
+  isChromeVisible?: boolean;
+  isAudioDockOpen?: boolean;
 }
 
 export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = ({
@@ -101,8 +104,10 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
   onNavigateSaint,
   onNavigateRaga,
   onNavigateHome,
+  isChromeVisible = true,
+  isAudioDockOpen = false,
 }) => {
-  const [, setDbVersion] = useState(0);
+  const [dbVersion, setDbVersion] = useState(0);
   const [paperTone, setPaperTone] = useState<'porcelain' | 'chandan'>(() => {
     try {
       const saved = window.localStorage.getItem('vrindopnishad_reader_prefs');
@@ -170,7 +175,7 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
     const direct = SacredDatabase.getPadById(padSlug);
     if (direct && (!direct.isStub || !initialPad || initialPad.isStub)) return direct;
     return initialPad || direct || null;
-  }, [padSlug, initialPad]);
+  }, [padSlug, initialPad, dbVersion]);
 
   useEffect(() => {
     try {
@@ -269,7 +274,7 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
       prevPad: idx > 0 ? siblingList[idx - 1] : null,
       nextPad: idx < siblingList.length - 1 ? siblingList[idx + 1] : null,
     };
-  }, [pad]);
+  }, [pad, dbVersion]);
 
   // Synchronize authentic embedded purport or cached reflection without unnecessary network latency
   useEffect(() => {
@@ -1027,20 +1032,30 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
                 </nav>
               )}
 
-              {onOpenInReader && (
-                <div className="flex justify-center pt-1">
-                  <button
-                    type="button"
-                    onClick={() => onOpenInReader(pad)}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1C140D] hover:bg-[#2F2217] text-[#FEF08A] text-xs font-serif font-bold cursor-pointer transition-colors"
-                  >
-                    <BookOpen className="w-4 h-4 shrink-0" />
-                    <span>संपूर्ण ग्रंथ अखंड पाठ (Continuous Reading) में पढ़ें</span>
-                    <ChevronRight className="w-4 h-4 shrink-0" />
-                  </button>
-                </div>
-              )}
             </div>
+          )}
+
+          {/* Floating Bottom Continue Reading Dock during Single-Pad Reading (Ekal Paath) */}
+          {onOpenInReader && !isZenMode && (
+            <FloatingEkalPaathBar
+              onSwitchToContinuous={() => onOpenInReader(pad)}
+              hasPrev={Boolean(prevPad)}
+              hasNext={Boolean(nextPad)}
+              prevHref={prevPad ? `/pad/${encodeURIComponent(prevPad.slug || prevPad.id)}` : undefined}
+              nextHref={nextPad ? `/pad/${encodeURIComponent(nextPad.slug || nextPad.id)}` : undefined}
+              onPrev={
+                prevPad && onSelectPad
+                  ? () => onSelectPad(prevPad.slug || prevPad.id, prevPad)
+                  : undefined
+              }
+              onNext={
+                nextPad && onSelectPad
+                  ? () => onSelectPad(nextPad.slug || nextPad.id, nextPad)
+                  : undefined
+              }
+              isChromeVisible={isChromeVisible}
+              isAudioDockOpen={isAudioDockOpen}
+            />
           )}
 
           {/* 7. FAQ Section matching Rich Snippets Schema (hidden during Zen focus contemplation) */}

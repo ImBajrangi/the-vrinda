@@ -78,6 +78,7 @@ const LazyBrajWordStudyPanel = lazy(() =>
   import('./BrajWordStudyPanel').then((m) => ({ default: m.BrajWordStudyPanel }))
 );
 import { EntityOverviewBanner } from './EntityOverviewBanner';
+import { FloatingEkalPaathBar } from './FloatingEkalPaathBar';
 import type { SacredSharePayload } from '../../utils/sacredShareRenderer';
 
 const LazySacredShareStudioModal = lazy(() =>
@@ -87,6 +88,7 @@ const LazySacredShareStudioModal = lazy(() =>
 interface PadavaliReaderProps {
   isActiveTab?: boolean;
   isChromeVisible?: boolean;
+  isAudioDockOpen?: boolean;
   onPlayPad: (pad: SacredPad) => void;
   activePlayingPadId?: string;
   isPlaying?: boolean;
@@ -211,6 +213,7 @@ const themeStyles: Record<
 export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
   isActiveTab = true,
   isChromeVisible,
+  isAudioDockOpen = false,
   onPlayPad,
   activePlayingPadId,
   isPlaying,
@@ -328,7 +331,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
         requestAnimationFrame(() => {
           const el = document.getElementById(`verse-stream-${selectedPad.id}`);
           if (el) {
-            const topSafe = window.innerWidth >= 768 ? 128 : 112;
+            const topSafe = window.innerWidth >= 1024 ? 152 : window.innerWidth >= 768 ? 144 : 128;
             const rect = el.getBoundingClientRect();
             window.scrollTo({ top: Math.max(0, rect.top + window.scrollY - topSafe), behavior: 'smooth' });
           } else {
@@ -1373,7 +1376,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
     if (readingMode === 'continuous') {
       const el = document.getElementById(`verse-stream-${padId}`);
       if (!el) return false;
-      const clearance = window.innerWidth >= 768 ? 132 : 118;
+      const clearance = window.innerWidth >= 1024 ? 152 : window.innerWidth >= 768 ? 144 : 128;
       const rect = el.getBoundingClientRect();
       const targetY = Math.max(0, rect.top + window.scrollY - clearance);
       const dist = Math.abs(targetY - window.scrollY);
@@ -3648,15 +3651,8 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                           if (selectedPad.id !== pad.id || activeScrollerVerseId !== pad.id) {
                             handleSelectPad(pad, { scroll: false });
                           }
-                          const cardEl = e.currentTarget;
-                          const rect = cardEl.getBoundingClientRect();
-                          const topSafe = window.innerWidth >= 768 ? 128 : 112;
-                          const bottomSafe = window.innerHeight - 68;
-                          if (rect.top < topSafe || (rect.bottom > bottomSafe && rect.height < window.innerHeight * 0.78)) {
-                            window.scrollTo({ top: Math.max(0, rect.top + window.scrollY - topSafe), behavior: 'smooth' });
-                          }
                         }}
-                        className={`pad-stream-card scroll-mt-24 sm:scroll-mt-28 p-3.5 sm:p-7 rounded-[18px] sm:rounded-2xl border-0 sm:border transition-colors duration-200 cursor-pointer focus:outline-none ${
+                        className={`pad-stream-card scroll-mt-32 lg:scroll-mt-40 p-3.5 sm:p-7 rounded-[18px] sm:rounded-2xl border-0 sm:border transition-colors duration-200 cursor-pointer focus:outline-none ${
                           selectedPad.id === pad.id
                             ? 'bg-[#FFFDF9] sm:border-amber-900/[0.12] shadow-[0_2px_12px_rgba(251,191,36,0.06)]'
                             : `${currentTheme.cardHoverBg} sm:border-transparent hover:sm:border-amber-900/[0.08]`
@@ -4231,20 +4227,9 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                   </span>
                 )}
 
-                <div className="flex flex-col items-center gap-1.5">
-                  <span className={`text-xs ${currentTheme.translitColor} font-mono font-medium`}>
-                    पद {currentIdx + 1} / {filteredPads.length}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => handleSetReadingMode('continuous')}
-                    className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#FAF6EE] hover:bg-[#EFE7D8] text-[#78350F] text-[11px] font-serif font-bold transition-colors cursor-pointer"
-                    title="सभी पदों को एक साथ अखंड पाठ (Continuous Stream) में पढ़ें"
-                  >
-                    <BookOpen className="w-3 h-3 shrink-0" />
-                    <span>अखंड पाठ में पढ़ें</span>
-                  </button>
-                </div>
+                <span className={`text-xs ${currentTheme.translitColor} font-mono font-medium`}>
+                  पद {currentIdx + 1} / {filteredPads.length}
+                </span>
 
                 {hasNext ? (
                   <a
@@ -4267,6 +4252,27 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                   </span>
                 )}
               </div>
+
+              {/* Sticky Floating Continue Reading Pill for Ekal Paath (Single-Card Mode) */}
+              <FloatingEkalPaathBar
+                onSwitchToContinuous={() => handleSetReadingMode('continuous')}
+                hasPrev={hasPrev}
+                hasNext={hasNext}
+                prevHref={
+                  hasPrev && filteredPads[currentIdx - 1]
+                    ? `/pad/${encodeURIComponent(filteredPads[currentIdx - 1].slug || filteredPads[currentIdx - 1].id)}`
+                    : undefined
+                }
+                nextHref={
+                  hasNext && filteredPads[currentIdx + 1]
+                    ? `/pad/${encodeURIComponent(filteredPads[currentIdx + 1].slug || filteredPads[currentIdx + 1].id)}`
+                    : undefined
+                }
+                onPrev={handlePrevPad}
+                onNext={handleNextPad}
+                isChromeVisible={effectiveChromeVisible}
+                isAudioDockOpen={isAudioDockOpen}
+              />
             </div>
           )}
 

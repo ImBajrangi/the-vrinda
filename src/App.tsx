@@ -1827,6 +1827,8 @@ export function App({
                   }
                   activePlayingPadId={currentPad?.id}
                   isPlayingAudio={isPlayingAudio}
+                  isChromeVisible={showChrome}
+                  isAudioDockOpen={showPlayer}
                   onSelectPad={(slug: string, p?: SacredPad) => {
                     if (p) setCurrentPad(p);
                     handleNavigatePath(`/pad/${encodeURIComponent(slug)}`);
@@ -2579,6 +2581,7 @@ export function App({
                 <PadavaliReaderComp
                   isActiveTab={activeTab === 'padavali'}
                   isChromeVisible={showChrome}
+                  isAudioDockOpen={showPlayer}
                   onPlayPad={handlePlayPad}
                   activePlayingPadId={currentPad?.id}
                   isPlaying={isPlayingAudio}
