@@ -6,6 +6,7 @@ import { useSidebarState } from './hooks/useSidebarState';
 import { DynamicNotchNavbar } from './components/common/DynamicNotchNavbar';
 import { TopAnnouncementMarquee } from './components/common/TopAnnouncementMarquee';
 import { SacredFooter } from './components/common/SacredFooter';
+import { AnalyticsConsentManager } from './components/common/AnalyticsConsentManager';
 import { DateStrip, DayItem } from './components/smaran/DateStrip';
 import { CategoriesRow } from './components/smaran/CategoriesRow';
 import { NityaSevaCard } from './components/smaran/NityaSevaCard';
@@ -3124,6 +3125,8 @@ export function App({
             <LazyAgentHubModal />
           </Suspense>
         )}
+
+        <AnalyticsConsentManager />
       </div>
     </div>
   );

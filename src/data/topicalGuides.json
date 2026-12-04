@@ -407,12 +407,12 @@
     "hi": {
       "title": "गोपनीयता नीति | वृंदोपनिषद्",
       "description": "वृंदोपनिषद् की गोपनीयता नीति। जानें कि हम कुकीज़, प्राथमिकताओं और स्थानीय डेटा सेटिंग्स को कैसे संभालते हैं।",
-      "body": "<h1>गोपनीयता नीति</h1><p>आपकी गोपनीयता हमारे लिए अत्यंत महत्वपूर्ण है। समझें कि हम आपकी स्थानीय सेटिंग्स और प्राथमिकताओं को कैसे सहेजते हैं।</p>"
+      "body": "<h1>गोपनीयता नीति</h1><p>आपकी गोपनीयता हमारे लिए अत्यंत महत्वपूर्ण है। इस साइट की analytics वैकल्पिक है और Google Analytics केवल आपकी अनुमति के बाद चलता है।</p><h2>Google Analytics</h2><p>अनुमति देने पर हम पृष्ठ-दर्शन की कुल प्रवृत्तियां समझने के लिए GA4 का उपयोग करते हैं। हमारे tracking code में पृष्ठ का सामान्य भाग और सीमित तकनीकी जानकारी भेजी जाती है; URL के query मान, खोज-पाठ, खाता पहचान और व्यक्तिगत साधना गतिविधियां नहीं भेजी जातीं। GA4 stream में अतिरिक्त Enhanced Measurement विकल्प चालू हों तो Google अन्य interactions भी माप सकता है; हम इन्हें बंद रखने की सलाह देते हैं। विज्ञापन संकेत और विज्ञापन-संबंधी consent बंद रहते हैं।</p><p>आप footer के Privacy settings से कभी भी अपनी पसंद बदल सकते हैं। आपकी पसंद लगभग 180 दिनों तक सहेजी जाती है और bhav तथा path उपडोमेन पर साझा रहती है। Google अपनी नीतियों के अनुसार analytics data संसाधित करता है।</p>"
     },
     "en": {
       "title": "Privacy Policy | Vrindopnishad",
       "description": "Read the privacy policy of Vrindopnishad. Learn how we handle cookies, preferences, and local data settings.",
-      "body": "<h1>Privacy Policy</h1><p>Your privacy is highly valued. Learn how Vrindopnishad manages local preference caching and anonymous analytical reports.</p>"
+      "body": "<h1>Privacy Policy</h1><p>Your privacy is highly valued. Analytics on this site is optional and Google Analytics runs only after you allow it.</p><h2>Google Analytics</h2><p>With your permission, we use GA4 to understand broad page-view trends. Our tracking code sends only a broad page section and limited technical information; URL query values, search text, account identifiers, and individual devotional actions are not sent. If additional Enhanced Measurement options are enabled in the GA4 stream, Google may measure other interactions; we recommend turning these off. Advertising signals and advertising-related consent remain disabled.</p><p>You can change your choice at any time from Privacy settings in the footer. Your preference is stored for about 180 days and shared across the bhav and path subdomains. Google processes analytics data under its own policies.</p>"
     }
   },
   "terms": {
