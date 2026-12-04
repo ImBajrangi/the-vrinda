@@ -845,7 +845,7 @@ export async function renderSingleShareCardCanvas(
   const footerH = 98;
 
   const naturalCardH = topSectionH + sanctuaryEnclosureH + studyGapAndBoxH + footerH;
-  const minH = coverImg ? 1240 : 1020;
+  const minH = coverImg ? 1060 : 860;
   const cardH = Math.max(minH - outerPad * 2, naturalCardH);
   const H = cardH + outerPad * 2;
 

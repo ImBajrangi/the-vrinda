@@ -11,6 +11,8 @@ import {
   Sparkles,
   Languages,
   Upload,
+  ChevronDown,
+  Focus,
 } from 'lucide-react';
 import { IOSSpinner } from './IOSActivityIndicator';
 import { useSlidingIndicator } from '../../hooks/useSlidingIndicator';
@@ -20,7 +22,6 @@ import {
   ShareCardThemeId,
   CoverFocusMode,
   RenderedPdfResult,
-  SHARE_THEMES,
   renderSingleShareCardJpegBlob,
   renderWholeContentPdfBlob,
 } from '../../utils/sacredShareRenderer';
@@ -32,6 +33,19 @@ interface SacredShareStudioModalProps {
 }
 
 type ShareFormatMode = 'jpg' | 'pdf';
+
+const FOCUS_CYCLE: Array<{ id: CoverFocusMode; label: string }> = [
+  { id: 'auto', label: 'सटीक' },
+  { id: 'top', label: 'मुख' },
+  { id: 'center', label: 'मध्य' },
+  { id: 'contain', label: 'पूरा' },
+];
+
+const THEME_SWATCHES: Array<{ id: ShareCardThemeId; fill: string; ring: string; label: string }> = [
+  { id: 'porcelain', fill: '#FFFDF9', ring: '#D6C7B2', label: 'स्फटिक श्वेत' },
+  { id: 'swarna', fill: '#EFE0BE', ring: '#C29B48', label: 'स्वर्ण पत्र' },
+  { id: 'sandhya', fill: '#1C140D', ring: '#786246', label: 'सान्ध्य चन्दन' },
+];
 
 export const SacredShareStudioModal: React.FC<SacredShareStudioModalProps> = ({
   isOpen,
@@ -45,8 +59,10 @@ export const SacredShareStudioModal: React.FC<SacredShareStudioModalProps> = ({
     }
     return 'porcelain';
   });
-  const [includeMeaning, setIncludeMeaning] = useState<boolean>(true);
-  const [includeRoman, setIncludeRoman] = useState<boolean>(true);
+  // Clean pure script by default; user opts in to Roman pronunciation or Bhavarth cleanly
+  const [includeMeaning, setIncludeMeaning] = useState<boolean>(false);
+  const [includeRoman, setIncludeRoman] = useState<boolean>(false);
+  const [showPhotoPicker, setShowPhotoPicker] = useState<boolean>(false);
   const [selectedDarshanUrl, setSelectedDarshanUrl] = useState<string | null>(null);
   const [coverFocusMode, setCoverFocusMode] = useState<CoverFocusMode>('auto');
   const [customPhotoUrl, setCustomPhotoUrl] = useState<string | null>(null);
@@ -66,8 +82,6 @@ export const SacredShareStudioModal: React.FC<SacredShareStudioModalProps> = ({
   payloadRef.current = payload;
   const completedPdfKeyRef = useRef<string>('');
   const modeIndicator = useSlidingIndicator<ShareFormatMode>(mode, [isOpen]);
-  const themeIndicator = useSlidingIndicator<ShareCardThemeId>(theme, [isOpen]);
-  const focusIndicator = useSlidingIndicator<CoverFocusMode>(coverFocusMode, [isOpen, selectedDarshanUrl]);
 
   const darshanResolution = useMemo(
     () =>
@@ -98,7 +112,6 @@ export const SacredShareStudioModal: React.FC<SacredShareStudioModalProps> = ({
     return matched?.focusY ?? 0.35;
   }, [selectedDarshanUrl, darshanResolution.choices]);
 
-  // Clean up local object URLs on unmount/swap
   useEffect(() => {
     return () => {
       if (customPhotoUrl) {
@@ -107,16 +120,15 @@ export const SacredShareStudioModal: React.FC<SacredShareStudioModalProps> = ({
     };
   }, [customPhotoUrl]);
 
-  // Dynamically bind contextual Darshan plate & reset transient notice per opened verse/filter
   useEffect(() => {
     if (!isOpen) return;
     setStatusNotice(null);
     setCopiedLink(false);
+    setShowPhotoPicker(false);
     setCoverFocusMode('auto');
     setSelectedDarshanUrl(darshanResolution.recommended?.src || null);
   }, [isOpen, payload?.title, darshanResolution.recommended?.src]);
 
-  // Lock body scrolling cleanly when modal overlay is active
   useEffect(() => {
     if (!isOpen || typeof document === 'undefined') return;
     const prevOverflow = document.body.style.overflow;
@@ -126,7 +138,6 @@ export const SacredShareStudioModal: React.FC<SacredShareStudioModalProps> = ({
     };
   }, [isOpen]);
 
-  // Escape closes cleanly
   useEffect(() => {
     if (!isOpen) return;
     const onKey = (e: KeyboardEvent) => {
@@ -136,13 +147,12 @@ export const SacredShareStudioModal: React.FC<SacredShareStudioModalProps> = ({
     return () => window.removeEventListener('keydown', onKey);
   }, [isOpen, onClose]);
 
-  // Live render JPEG preview whenever theme / options / darshan picture changes
   useEffect(() => {
-    if (!isOpen || !payload) return;
+    if (!isOpen || !payloadRef.current) return;
     let cancelled = false;
     setIsRenderingPreview(true);
 
-    renderSingleShareCardJpegBlob(payload, {
+    renderSingleShareCardJpegBlob(payloadRef.current, {
       theme,
       includeMeaning,
       includeRoman,
@@ -167,7 +177,8 @@ export const SacredShareStudioModal: React.FC<SacredShareStudioModalProps> = ({
     };
   }, [
     isOpen,
-    payload,
+    payload?.title,
+    payload?.shareUrl,
     theme,
     includeMeaning,
     includeRoman,
@@ -180,7 +191,6 @@ export const SacredShareStudioModal: React.FC<SacredShareStudioModalProps> = ({
     ? `${payload.title}|${payload.shareUrl}|${theme}|${includeMeaning}|${includeRoman}|${selectedDarshanUrl || ''}`
     : '';
 
-  // Pre-warm PDF cleanly whenever config changes or PDF tab is opened (survives tab toggles cleanly)
   useEffect(() => {
     if (!isOpen || !payloadRef.current || !pdfConfigKey) {
       setCachedPdfResult(null);
@@ -336,6 +346,12 @@ export const SacredShareStudioModal: React.FC<SacredShareStudioModalProps> = ({
     e.target.value = '';
   };
 
+  const handleCycleFocus = () => {
+    const idx = FOCUS_CYCLE.findIndex((f) => f.id === coverFocusMode);
+    const next = FOCUS_CYCLE[(idx + 1) % FOCUS_CYCLE.length];
+    setCoverFocusMode(next.id);
+  };
+
   const handleDownloadJpg = async () => {
     if (activeAction) return;
     setActiveAction('download-jpg');
@@ -408,7 +424,6 @@ export const SacredShareStudioModal: React.FC<SacredShareStudioModalProps> = ({
         triggerDownload(jpgBlob, fileName);
         setStatusNotice('डिवाइस डायरेक्ट फाइल शेयर अनुपलब्ध — JPG डाउनलोड हो गया।');
       } else {
-        // Use synchronous pre-warmed Blob when ready so Safari/Chrome preserves user activation for navigator.share
         const { blob } = cachedPdfResult ? cachedPdfResult : await getOrBuildPdf();
         const fileName = `${sanitizeFilename(
           payload.fullDocumentTitle || payload.scriptureName
@@ -460,54 +475,53 @@ export const SacredShareStudioModal: React.FC<SacredShareStudioModalProps> = ({
     }
   };
 
-  const totalPdfVerses = payload.fullDocumentVerses?.length || 1;
   const curatedPlates = darshanResolution.choices;
+  const activeFocusLabel = FOCUS_CYCLE.find((f) => f.id === coverFocusMode)?.label || 'सटीक';
 
   return (
     <div
       className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/50"
       onClick={onClose}
     >
-        <div
+      <div
         role="dialog"
         aria-modal="true"
         aria-label="साझा व PDF निर्माण कक्ष"
         onClick={(e) => e.stopPropagation()}
         className="w-full sm:max-w-lg max-h-[92dvh] flex flex-col rounded-t-[28px] sm:rounded-[28px] bg-[#FFFDF9] dark:bg-[#1A140E] border border-[#E6DEC8] dark:border-[#342B22] shadow-[0_20px_50px_-10px_rgba(28,20,13,0.3)] overflow-hidden select-none"
       >
-        {/* Header Bar */}
-        <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-amber-900/10 dark:border-[#342B22] bg-[#FAF6EE] dark:bg-[#221B14]">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-8 h-8 rounded-full bg-[#FFFDF9] dark:bg-[#2C231A] border border-amber-900/10 dark:border-[#3A3024] flex items-center justify-center shrink-0">
-              <img src="/official-logo.svg" alt="" className="w-4 h-4 object-contain" />
+        {/* Calm Header with Compact Mode Switch */}
+        <div className="px-4 py-3 border-b border-amber-900/10 dark:border-[#342B22] bg-[#FAF6EE] dark:bg-[#221B14] space-y-2.5">
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="w-8 h-8 rounded-full bg-[#FFFDF9] dark:bg-[#2C231A] border border-amber-900/10 dark:border-[#3A3024] flex items-center justify-center shrink-0">
+                <img src="/official-logo.svg" alt="" className="w-4 h-4 object-contain" />
+              </div>
+              <div className="min-w-0">
+                <h3 className="font-laila font-bold text-sm text-[#1C140D] dark:text-[#FFFDF9] truncate">
+                  साझा एवं PDF कक्ष
+                </h3>
+                <p className="font-laila text-[11px] text-amber-900/80 dark:text-[#FCD34D] truncate">
+                  {payload.scriptureName}
+                </p>
+              </div>
             </div>
-            <div className="min-w-0">
-              <h3 className="font-laila font-bold text-sm text-[#1C140D] dark:text-[#FFFDF9] truncate">
-                चित्र एवं संपूर्ण PDF साझा कक्ष
-              </h3>
-              <p className="font-laila text-[11px] text-amber-900/80 dark:text-[#FCD34D] truncate">
-                {payload.scriptureName}
-              </p>
-            </div>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="बंद करें"
+              className="w-8 h-8 rounded-full bg-[#FFFDF9] dark:bg-[#2C231A] border border-amber-900/10 dark:border-[#3A3024] text-stone-700 dark:text-[#EAE3D2] hover:text-stone-900 flex items-center justify-center cursor-pointer active:scale-95 shrink-0"
+            >
+              <X className="w-4 h-4" />
+            </button>
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="बंद करें"
-            className="w-8 h-8 rounded-full bg-[#FFFDF9] dark:bg-[#2C231A] border border-amber-900/10 dark:border-[#3A3024] text-stone-700 dark:text-[#EAE3D2] hover:text-stone-900 flex items-center justify-center cursor-pointer active:scale-95 shrink-0"
-          >
-            <X className="w-4 h-4" />
-          </button>
-        </div>
 
-        {/* Scrollable Studio Body */}
-        <div className="flex-1 overflow-y-auto p-3.5 space-y-3">
-          {/* Format Mode Segmented Switcher (Sliding Pill) */}
+          {/* Single Primary Mode Switcher */}
           <div
             ref={modeIndicator.containerRef}
             role="tablist"
             aria-label="साझा प्रारूप चुनें"
-            className="relative flex items-center bg-[#FAF6EE] dark:bg-[#241D15] border border-amber-900/[0.08] dark:border-[#3A3024] rounded-full p-1"
+            className="relative flex items-center bg-[#F3ECE0] dark:bg-[#17120D] border border-amber-900/[0.08] dark:border-[#3A3024] rounded-full p-1"
           >
             {modeIndicator.pillStyle.ready && (
               <span
@@ -516,7 +530,7 @@ export const SacredShareStudioModal: React.FC<SacredShareStudioModalProps> = ({
                   transform: `translate3d(${modeIndicator.pillStyle.left}px, 0, 0)`,
                   width: `${modeIndicator.pillStyle.width}px`,
                 }}
-                className="absolute left-0 top-1 bottom-1 rounded-full bg-[#FEF08A] transition-[transform,width] duration-[300ms] ease-[cubic-bezier(0.22,1,0.36,1)] pointer-events-none"
+                className="absolute left-0 top-1 bottom-1 rounded-full bg-[#FEF08A] transition-[transform,width] duration-[280ms] ease-[cubic-bezier(0.22,1,0.36,1)] pointer-events-none"
               />
             )}
             <button
@@ -525,8 +539,10 @@ export const SacredShareStudioModal: React.FC<SacredShareStudioModalProps> = ({
               role="tab"
               aria-selected={mode === 'jpg'}
               onClick={() => setMode('jpg')}
-              className={`relative z-10 flex-1 h-9 rounded-full font-laila text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
-                mode === 'jpg' ? 'text-[#422006] font-bold vrind-on-gold' : 'text-stone-600 dark:text-[#C4BCAE] font-medium'
+              className={`relative z-10 flex-1 h-8 rounded-full font-laila text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
+                mode === 'jpg'
+                  ? 'text-[#422006] font-bold vrind-on-gold'
+                  : 'text-stone-600 dark:text-[#C4BCAE] font-medium'
               }`}
             >
               <ImageIcon className="w-3.5 h-3.5 shrink-0" />
@@ -538,98 +554,178 @@ export const SacredShareStudioModal: React.FC<SacredShareStudioModalProps> = ({
               role="tab"
               aria-selected={mode === 'pdf'}
               onClick={() => setMode('pdf')}
-              className={`relative z-10 flex-1 h-9 rounded-full font-laila text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
-                mode === 'pdf' ? 'text-[#422006] font-bold vrind-on-gold' : 'text-stone-600 dark:text-[#C4BCAE] font-medium'
+              className={`relative z-10 flex-1 h-8 rounded-full font-laila text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
+                mode === 'pdf'
+                  ? 'text-[#422006] font-bold vrind-on-gold'
+                  : 'text-stone-600 dark:text-[#C4BCAE] font-medium'
               }`}
             >
               <FileText className="w-3.5 h-3.5 shrink-0" />
               <span>संपूर्ण पाठ (PDF)</span>
             </button>
           </div>
+        </div>
 
-          {/* Theme Palette Selector (Sliding Pill) + Roman & Meaning Toggles */}
-          <div className="space-y-2">
-            <div
-              ref={themeIndicator.containerRef}
-              role="tablist"
-              aria-label="पत्र रंग"
-              className="relative flex items-center bg-[#FAF6EE] dark:bg-[#241D15] border border-amber-900/[0.08] dark:border-[#3A3024] rounded-full p-1"
-            >
-              {themeIndicator.pillStyle.ready && (
-                <span
-                  aria-hidden="true"
-                  style={{
-                    transform: `translate3d(${themeIndicator.pillStyle.left}px, 0, 0)`,
-                    width: `${themeIndicator.pillStyle.width}px`,
-                  }}
-                  className="absolute left-0 top-1 bottom-1 rounded-full bg-[#FEF08A] transition-[transform,width] duration-[300ms] ease-[cubic-bezier(0.22,1,0.36,1)] pointer-events-none"
+        {/* Clean Gallery-First Body: Hero Preview First -> Single Calm Utility Row */}
+        <div className="flex-1 overflow-y-auto p-3.5 space-y-3">
+          {/* Concentric Preview Frame (p-3.5 -> rounded-[14px], internal p-2 -> rounded-[6px]) */}
+          {mode === 'jpg' ? (
+            <div className="relative rounded-[14px] bg-[#FAF6EE] dark:bg-[#221B14] border border-amber-900/10 dark:border-[#342B22] p-2 flex items-center justify-center min-h-[260px]">
+              {previewUrl ? (
+                <img
+                  src={previewUrl}
+                  alt={payload.title}
+                  className="w-auto max-w-full max-h-[370px] object-contain rounded-[6px] shadow-[0_6px_18px_rgba(28,20,13,0.12)]"
                 />
+              ) : (
+                <div className="py-12 flex flex-col items-center gap-2 text-stone-500 dark:text-[#C4BCAE]">
+                  <IOSSpinner size="sm" theme="amber" />
+                  <span className="font-laila text-xs">Laila हिंदी चित्र तैयार हो रहा है...</span>
+                </div>
               )}
-              {(['porcelain', 'swarna', 'sandhya'] as ShareCardThemeId[]).map((tid) => (
-                <button
-                  key={tid}
-                  ref={themeIndicator.setItemRef(tid)}
-                  type="button"
-                  role="tab"
-                  aria-selected={theme === tid}
-                  onClick={() => setTheme(tid)}
-                  className={`relative z-10 flex-1 h-8 px-2 rounded-full font-laila text-[11px] truncate cursor-pointer transition-colors ${
-                    theme === tid ? 'text-[#422006] font-bold vrind-on-gold' : 'text-stone-600 dark:text-[#C4BCAE] font-medium'
-                  }`}
-                >
-                  {SHARE_THEMES[tid].label}
-                </button>
-              ))}
+              {isRenderingPreview && previewUrl && (
+                <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-[#FFFDF9] dark:bg-[#2C231A] border border-amber-900/10 dark:border-[#3A3024] flex items-center gap-1.5 text-[11px] font-laila text-amber-900 dark:text-[#FEF08A] shadow-xs">
+                  <IOSSpinner size="xs" theme="amber" />
+                  <span>अपडेट</span>
+                </div>
+              )}
+            </div>
+          ) : (
+            <div className="relative rounded-[14px] bg-[#EFE9DD] dark:bg-[#140F0B] border border-amber-900/10 dark:border-[#2E251C] p-2 flex items-center justify-center min-h-[260px]">
+              {cachedPdfResult ? (
+                <span className="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-200 font-laila font-bold text-[10.5px] shadow-xs">
+                  {cachedPdfResult.pageCount} पृष्ठ तैयार ✓
+                </span>
+              ) : (
+                <span className="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-full bg-[#FEF08A] text-[#422006] vrind-on-gold font-laila font-bold text-[10.5px] flex items-center gap-1.5 shadow-xs">
+                  <IOSSpinner size="xs" theme="amber" />
+                  <span>
+                    {pdfProgress && pdfProgress.total > 0
+                      ? `पृष्ठ ${pdfProgress.done}/${pdfProgress.total}`
+                      : 'तैयार हो रहा है'}
+                  </span>
+                </span>
+              )}
+
+              {cachedPdfResult?.firstPageDataUrl ? (
+                <img
+                  src={cachedPdfResult.firstPageDataUrl}
+                  alt={`${payload.fullDocumentTitle || payload.scriptureName} — A4 Page 1`}
+                  className="w-auto max-w-full max-h-[370px] object-contain rounded-[6px] shadow-[0_6px_18px_rgba(28,20,13,0.14)]"
+                />
+              ) : (
+                <div className="py-12 flex flex-col items-center gap-2 text-stone-600 dark:text-[#C4BCAE]">
+                  <IOSSpinner size="sm" theme="amber" />
+                  <span className="font-laila text-xs">
+                    {isPreparingPdf && pdfProgress
+                      ? `A4 पुस्तिका तैयार हो रही है (${pdfProgress.done}/${pdfProgress.total})...`
+                      : 'A4 पुस्तिका तैयार हो रही है...'}
+                  </span>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Single Calm Control Row: Color Dots + Opt-In Roman/Bhavarth + Expandable Photo Button */}
+          <div className="flex flex-wrap items-center justify-between gap-2 px-0.5">
+            {/* Tactile Paper Theme Swatch Dots (Replaces loud sliding bar!) */}
+            <div className="flex items-center gap-1.5" role="group" aria-label="पत्र रंग चुनें">
+              {THEME_SWATCHES.map((sw) => {
+                const isActive = theme === sw.id;
+                return (
+                  <button
+                    key={sw.id}
+                    type="button"
+                    aria-pressed={isActive}
+                    aria-label={sw.label}
+                    title={sw.label}
+                    onClick={() => setTheme(sw.id)}
+                    style={{
+                      backgroundColor: sw.fill,
+                      borderColor: isActive ? '#CA8A04' : sw.ring,
+                    }}
+                    className={`w-7 h-7 rounded-full border-2 cursor-pointer transition-colors ${
+                      isActive ? 'ring-2 ring-[#FEF08A] ring-offset-1 dark:ring-offset-[#1A140E]' : 'opacity-85 hover:opacity-100'
+                    }`}
+                  />
+                );
+              })}
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
+            {/* Quiet Utility Chips (Roman & Meaning OFF by default) */}
+            <div className="flex flex-wrap items-center gap-1.5">
               <button
                 type="button"
+                aria-pressed={includeRoman}
                 onClick={() => setIncludeRoman((v) => !v)}
-                className={`h-8 px-3 rounded-full text-[11px] font-laila font-semibold border flex items-center gap-1.5 cursor-pointer transition-colors shrink-0 ${
+                className={`h-8 px-2.5 rounded-full text-[11px] font-laila font-semibold border flex items-center gap-1 cursor-pointer transition-colors shrink-0 ${
                   includeRoman
-                    ? 'bg-[#1C140D] dark:bg-[#FEF08A] text-[#FEF08A] dark:text-[#422006] border-[#1C140D] dark:border-[#FEF08A]'
-                    : 'bg-[#FAF6EE] dark:bg-[#241D15] text-stone-700 dark:text-[#EAE3D2] border-amber-900/[0.08] dark:border-[#3A3024]'
+                    ? 'bg-[#FEF08A] text-[#422006] vrind-on-gold border-[#EAB308]'
+                    : 'bg-[#FAF6EE] dark:bg-[#241D15] text-stone-700 dark:text-[#D5CEBE] border-amber-900/10 dark:border-[#3A3024]'
                 }`}
               >
                 <Languages className="w-3.5 h-3.5 shrink-0" />
-                <span>{includeRoman ? 'रोमन लिपि चालू' : 'रोमन लिपि जोड़ें'}</span>
+                <span>रोमन</span>
               </button>
 
               <button
                 type="button"
+                aria-pressed={includeMeaning}
                 onClick={() => setIncludeMeaning((v) => !v)}
-                className={`h-8 px-3 rounded-full text-[11px] font-laila font-semibold border flex items-center gap-1.5 cursor-pointer transition-colors shrink-0 ${
+                className={`h-8 px-2.5 rounded-full text-[11px] font-laila font-semibold border flex items-center gap-1 cursor-pointer transition-colors shrink-0 ${
                   includeMeaning
-                    ? 'bg-[#1C140D] dark:bg-[#FEF08A] text-[#FEF08A] dark:text-[#422006] border-[#1C140D] dark:border-[#FEF08A]'
-                    : 'bg-[#FAF6EE] dark:bg-[#241D15] text-stone-700 dark:text-[#EAE3D2] border-amber-900/[0.08] dark:border-[#3A3024]'
+                    ? 'bg-[#FEF08A] text-[#422006] vrind-on-gold border-[#EAB308]'
+                    : 'bg-[#FAF6EE] dark:bg-[#241D15] text-stone-700 dark:text-[#D5CEBE] border-amber-900/10 dark:border-[#3A3024]'
                 }`}
               >
                 <Sparkles className="w-3.5 h-3.5 shrink-0" />
-                <span>भावार्थ व शब्दार्थ</span>
+                <span>भावार्थ</span>
               </button>
+
+              {mode === 'jpg' && (
+                <button
+                  type="button"
+                  aria-expanded={showPhotoPicker}
+                  onClick={() => setShowPhotoPicker((v) => !v)}
+                  className={`h-8 px-2.5 rounded-full text-[11px] font-laila font-semibold border flex items-center gap-1.5 cursor-pointer transition-colors shrink-0 ${
+                    showPhotoPicker
+                      ? 'bg-[#1C140D] dark:bg-[#FEF08A] text-[#FEF08A] dark:text-[#422006] border-transparent'
+                      : 'bg-[#FAF6EE] dark:bg-[#241D15] text-stone-700 dark:text-[#D5CEBE] border-amber-900/10 dark:border-[#3A3024]'
+                  }`}
+                >
+                  {selectedDarshanUrl ? (
+                    <img
+                      src={selectedDarshanUrl}
+                      alt=""
+                      className="w-4 h-4 rounded-full object-cover shrink-0"
+                    />
+                  ) : (
+                    <ImageIcon className="w-3.5 h-3.5 shrink-0" />
+                  )}
+                  <span>छवि</span>
+                  <ChevronDown
+                    className={`w-3 h-3 transition-transform ${showPhotoPicker ? 'rotate-180' : ''}`}
+                  />
+                </button>
+              )}
             </div>
           </div>
 
-          {/* Darshan Picture & WhatsApp Gallery Strip (JPG mode) */}
-          {mode === 'jpg' && (
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between gap-2 px-0.5">
-                <div className="flex items-center gap-1.5 min-w-0">
-                  <span className="font-laila text-[11px] font-bold text-stone-600 dark:text-[#C4BCAE] truncate">
-                    दर्शन छवि / WhatsApp फोटो
-                  </span>
-                  <span className="px-2 py-0.5 rounded-full bg-[#FEF08A] text-[#422006] vrind-on-gold text-[9.5px] font-laila font-bold shrink-0">
-                    {darshanResolution.matchedRuleLabel}
-                  </span>
-                </div>
+          {/* Expandable Darshan / WhatsApp Gallery Tray (Hidden by default so modal stays calm) */}
+          {mode === 'jpg' && showPhotoPicker && (
+            <div className="rounded-[14px] bg-[#FAF6EE] dark:bg-[#221B14] border border-amber-900/10 dark:border-[#342B22] p-2.5 space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-laila text-[11px] font-bold text-stone-700 dark:text-[#EAE3D2] truncate">
+                  {darshanResolution.matchedRuleLabel}
+                </span>
                 {selectedDarshanUrl && (
                   <button
                     type="button"
-                    onClick={() => setSelectedDarshanUrl(null)}
-                    className="font-laila text-[11px] font-semibold text-amber-800 dark:text-[#FCD34D] hover:underline cursor-pointer"
+                    onClick={handleCycleFocus}
+                    className="h-6 px-2.5 rounded-full bg-[#FFFDF9] dark:bg-[#2C231A] border border-amber-900/10 dark:border-[#3A3024] font-laila text-[10.5px] font-semibold text-amber-900 dark:text-[#FEF08A] flex items-center gap-1 cursor-pointer"
                   >
-                    छवि हटाएँ
+                    <Focus className="w-3 h-3" />
+                    <span>फ़ोकस: {activeFocusLabel}</span>
                   </button>
                 )}
               </div>
@@ -642,36 +738,33 @@ export const SacredShareStudioModal: React.FC<SacredShareStudioModalProps> = ({
                 className="hidden"
               />
 
-              <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
-                {/* Plain no-image card */}
+              <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
                 <button
                   type="button"
                   onClick={() => setSelectedDarshanUrl(null)}
-                  className={`w-12 h-12 rounded-[12px] border shrink-0 flex flex-col items-center justify-center gap-0.5 text-[9.5px] font-laila font-bold cursor-pointer transition-colors ${
+                  className={`w-11 h-11 rounded-[10px] border shrink-0 flex flex-col items-center justify-center gap-0.5 text-[9.5px] font-laila font-bold cursor-pointer transition-colors ${
                     !selectedDarshanUrl
                       ? 'bg-[#FEF08A] text-[#422006] vrind-on-gold border-amber-400'
-                      : 'bg-[#FAF6EE] dark:bg-[#241D15] text-stone-600 dark:text-[#C4BCAE] border-amber-900/10 dark:border-[#3A3024]'
+                      : 'bg-[#FFFDF9] dark:bg-[#2C231A] text-stone-600 dark:text-[#C4BCAE] border-amber-900/10 dark:border-[#3A3024]'
                   }`}
                 >
                   <ImageIcon className="w-3.5 h-3.5" />
                   <span>सादा</span>
                 </button>
 
-                {/* Upload WhatsApp / Phone Photo */}
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className={`w-14 h-12 rounded-[12px] border shrink-0 flex flex-col items-center justify-center gap-0.5 text-[9.5px] font-laila font-bold cursor-pointer transition-colors ${
+                  className={`w-12 h-11 rounded-[10px] border shrink-0 flex flex-col items-center justify-center gap-0.5 text-[9.5px] font-laila font-bold cursor-pointer transition-colors ${
                     selectedDarshanUrl && selectedDarshanUrl === customPhotoUrl
                       ? 'bg-[#1C140D] text-[#FEF08A] border-[#1C140D]'
                       : 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-200 border-emerald-200 dark:border-emerald-800/60 hover:bg-emerald-100'
                   }`}
                 >
                   <Upload className="w-3.5 h-3.5" />
-                  <span>गैलरी से</span>
+                  <span>गैलरी</span>
                 </button>
 
-                {/* Built-in Nitya Darshan WebP Plates */}
                 {curatedPlates.map((plate) => {
                   const active = selectedDarshanUrl === plate.src;
                   return (
@@ -680,7 +773,7 @@ export const SacredShareStudioModal: React.FC<SacredShareStudioModalProps> = ({
                       type="button"
                       onClick={() => setSelectedDarshanUrl(active ? null : plate.src)}
                       title={plate.label}
-                      className={`relative w-12 h-12 rounded-[12px] overflow-hidden shrink-0 border-2 cursor-pointer transition-colors ${
+                      className={`relative w-11 h-11 rounded-[10px] overflow-hidden shrink-0 border-2 cursor-pointer transition-colors ${
                         active ? 'border-[#CA8A04]' : 'border-transparent hover:border-amber-300'
                       }`}
                     >
@@ -694,133 +787,17 @@ export const SacredShareStudioModal: React.FC<SacredShareStudioModalProps> = ({
                   );
                 })}
               </div>
-
-              {/* Clean Sliding Focus Control when a Darshan or WhatsApp photo is active */}
-              {selectedDarshanUrl && (
-                <div
-                  ref={focusIndicator.containerRef}
-                  role="tablist"
-                  aria-label="चित्र फोकस"
-                  className="relative flex items-center bg-[#FAF6EE] dark:bg-[#241D15] border border-amber-900/[0.08] dark:border-[#3A3024] rounded-full p-1 mt-1"
-                >
-                  {focusIndicator.pillStyle.ready && (
-                    <span
-                      aria-hidden="true"
-                      style={{
-                        transform: `translate3d(${focusIndicator.pillStyle.left}px, 0, 0)`,
-                        width: `${focusIndicator.pillStyle.width}px`,
-                      }}
-                      className="absolute left-0 top-1 bottom-1 rounded-full bg-[#FEF08A] transition-[transform,width] duration-[300ms] ease-[cubic-bezier(0.22,1,0.36,1)] pointer-events-none"
-                    />
-                  )}
-                  {(
-                    [
-                      ['auto', 'सटीक फोकस'],
-                      ['top', 'ऊपर (मुख)'],
-                      ['center', 'मध्य'],
-                      ['contain', 'पूरा चित्र'],
-                    ] as Array<[CoverFocusMode, string]>
-                  ).map(([fId, fLabel]) => (
-                    <button
-                      key={fId}
-                      ref={focusIndicator.setItemRef(fId)}
-                      type="button"
-                      role="tab"
-                      aria-selected={coverFocusMode === fId}
-                      onClick={() => setCoverFocusMode(fId)}
-                      className={`relative z-10 flex-1 h-7 px-1.5 rounded-full font-laila text-[10.5px] truncate cursor-pointer transition-colors ${
-                        coverFocusMode === fId ? 'text-[#422006] font-bold vrind-on-gold' : 'text-stone-600 dark:text-[#C4BCAE] font-medium'
-                      }`}
-                    >
-                      {fLabel}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-          )}
-
-          {/* Concentric Preview Area (Modal padding 14px -> preview box rounded-[14px] padding 6px -> img rounded-[8px]) */}
-          {mode === 'jpg' ? (
-            <div className="relative rounded-[14px] bg-[#FAF6EE] dark:bg-[#221B14] border border-amber-900/10 dark:border-[#342B22] p-1.5 flex items-center justify-center min-h-[240px]">
-              {previewUrl ? (
-                <img
-                  src={previewUrl}
-                  alt={payload.title}
-                  className="w-auto max-w-full max-h-[340px] object-contain rounded-[8px] shadow-[0_6px_18px_rgba(28,20,13,0.12)]"
-                />
-              ) : (
-                <div className="py-12 flex flex-col items-center gap-2 text-stone-500 dark:text-[#C4BCAE]">
-                  <IOSSpinner size="sm" theme="amber" />
-                  <span className="font-laila text-xs">Laila हिंदी चित्र तैयार हो रहा है...</span>
-                </div>
-              )}
-              {isRenderingPreview && previewUrl && (
-                <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-[#FFFDF9] dark:bg-[#2C231A] border border-amber-900/10 dark:border-[#3A3024] flex items-center gap-1.5 text-[11px] font-laila text-amber-900 dark:text-[#FEF08A] shadow-xs">
-                  <IOSSpinner size="xs" theme="amber" />
-                  <span>अपडेट हो रहा है</span>
-                </div>
-              )}
-            </div>
-          ) : (
-            <div className="rounded-[14px] bg-[#FAF6EE] dark:bg-[#221B14] border border-amber-900/10 dark:border-[#342B22] p-2.5 space-y-2.5">
-              {/* Compact A4 Metadata Pill Strip */}
-              <div className="flex items-center justify-between gap-2 px-1">
-                <div className="min-w-0">
-                  <h4 className="font-laila font-bold text-xs sm:text-sm text-[#1C140D] dark:text-[#FFFDF9] truncate">
-                    {payload.fullDocumentTitle || payload.scriptureName}
-                  </h4>
-                  <p className="font-laila text-[11px] text-stone-600 dark:text-[#C4BCAE] truncate">
-                    {Math.min(totalPdfVerses, 120)} पद/श्लोक • Laila पोथी संस्करण
-                    {includeRoman ? ' + रोमन' : ''}
-                  </p>
-                </div>
-                {cachedPdfResult ? (
-                  <span className="px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-200 font-laila font-bold text-[10.5px] shrink-0">
-                    {cachedPdfResult.pageCount} पृष्ठ तैयार ✓
-                  </span>
-                ) : (
-                  <span className="px-2.5 py-1 rounded-full bg-[#FEF08A] text-[#422006] vrind-on-gold font-laila font-bold text-[10.5px] flex items-center gap-1.5 shrink-0">
-                    <IOSSpinner size="xs" theme="amber" />
-                    <span>
-                      {pdfProgress && pdfProgress.total > 0
-                        ? `पृष्ठ ${pdfProgress.done}/${pdfProgress.total}`
-                        : 'पृष्ठ बन रहे हैं'}
-                    </span>
-                  </span>
-                )}
-              </div>
-
-              {/* Live Page-1 A4 Visual Preview */}
-              <div className="relative rounded-[10px] bg-[#EFE9DD] dark:bg-[#140F0B] border border-amber-900/10 dark:border-[#2E251C] p-1.5 flex items-center justify-center min-h-[220px]">
-                {cachedPdfResult?.firstPageDataUrl ? (
-                  <img
-                    src={cachedPdfResult.firstPageDataUrl}
-                    alt={`${payload.fullDocumentTitle || payload.scriptureName} — A4 Page 1`}
-                    className="w-auto max-w-full max-h-[310px] object-contain rounded-[6px] shadow-[0_6px_18px_rgba(28,20,13,0.14)]"
-                  />
-                ) : (
-                  <div className="py-10 flex flex-col items-center gap-2 text-stone-600 dark:text-[#C4BCAE]">
-                    <IOSSpinner size="sm" theme="amber" />
-                    <span className="font-laila text-xs">
-                      {isPreparingPdf && pdfProgress
-                        ? `A4 पारायण पुस्तिका तैयार हो रही है (${pdfProgress.done}/${pdfProgress.total})...`
-                        : 'A4 पारायण पुस्तिका तैयार हो रही है...'}
-                    </span>
-                  </div>
-                )}
-              </div>
             </div>
           )}
 
           {statusNotice && (
-            <div className="px-3 py-2 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/60 text-emerald-900 dark:text-emerald-200 text-xs font-laila text-center">
+            <div className="px-3 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/60 text-emerald-900 dark:text-emerald-200 text-xs font-laila text-center">
               {statusNotice}
             </div>
           )}
         </div>
 
-        {/* Bottom Primary Export & Share Actions */}
+        {/* Bottom Export & Share Actions */}
         <div className="p-3.5 border-t border-amber-900/10 dark:border-[#342B22] bg-[#FAF6EE] dark:bg-[#221B14] space-y-2">
           <div className="grid grid-cols-2 gap-2">
             <button
