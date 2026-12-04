@@ -1,15 +1,15 @@
 {
   "version": "2.5.0",
-  "generatedAt": "2026-12-03T23:57:58.059Z",
+  "generatedAt": "2026-12-04T00:48:15.115Z",
   "purpose": "Reconciles searchable pad catalog with full chapter invocations & opening shlokas",
   "count": 1021,
   "setDisjointnessProof": {
-    "searchableCatalogCount": 48080,
+    "searchableCatalogCount": 51168,
     "preamblesCount": 1021,
     "intersectionCount": 0,
     "isDisjoint": true,
-    "totalUnifiedVerses": 49101,
-    "formula": "48080 searchable padas + 1021 chapter preambles = 49101 total sacred verses"
+    "totalUnifiedVerses": 52189,
+    "formula": "51168 searchable padas + 1021 chapter preambles = 52189 total sacred verses"
   },
   "preambles": [
     {

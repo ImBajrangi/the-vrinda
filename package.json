@@ -14,6 +14,7 @@
     "seo:google:queue": "node scripts/batch-google-index-all.mjs",
     "build:ssg": "node scripts/generate-pada-snippets.mjs && node scripts/split-epic-chunks.mjs && node scripts/generate-chapter-snippets.mjs && node scripts/generate-sitemap.js && node scripts/generate-preambles-manifest.mjs && node scripts/generate-static-granthas.js && tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-server && node scripts/prerender.js",
     "build:search": "node scripts/build-search-index.mjs",
+    "validate:serial": "node scripts/validate-serial-scriptures.mjs",
     "seo:vectorize": "node scripts/index-semantic-vectorize.mjs",
     "test": "node scripts/test-seo-ssr.js && node tests/benchmark-traffic.mjs",
     "test:smoke": "playwright test tests/e2e/smoke.spec.ts",

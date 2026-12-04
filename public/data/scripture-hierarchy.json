@@ -9,106 +9,344 @@
   "granthas": {
     "bayalees-leela": {
       "id": "bayalees-leela",
-      "verseCount": 309,
-      "chaptersCount": 14,
+      "verseCount": 3389,
+      "chaptersCount": 48,
       "chapters": [
         {
-          "id": "leela-आनंदाष्टक",
-          "name": "आनंदाष्टक",
+          "id": "jeev-dsha-leela",
+          "name": "१. जीव-दशा लीला",
+          "verseCount": 38,
+          "firstPadId": "bayalees-1-1",
+          "firstPadSlug": "jeev-dsha-kchhu-ik-suni-bl-01-1"
+        },
+        {
+          "id": "vaidyk-jnyan-leela",
+          "name": "२. वैद्यक ज्ञान लीला",
+          "verseCount": 60,
+          "firstPadId": "bayalees-2-1",
+          "firstPadSlug": "vaidy-ek-pndit-ati-bharee-bl-02-1"
+        },
+        {
+          "id": "mn-shiksha-leela",
+          "name": "३. मन शिक्षा लीला",
+          "verseCount": 66,
+          "firstPadId": "bayalees-3-1",
+          "firstPadSlug": "re-mn-shree-hit-hrivnsh-bl-03-1"
+        },
+        {
+          "id": "shree-vrindavn-sht-leela",
+          "name": "४. श्री वृंदावन शत लीला",
+          "verseCount": 116,
+          "firstPadId": "bayalees-4-1",
+          "firstPadSlug": "shri-vrindavan-mangalacharan"
+        },
+        {
+          "id": "khyal-hullas-leela",
+          "name": "५. ख्याल हुल्लास लीला",
+          "verseCount": 60,
+          "firstPadId": "bayalees-5-1",
+          "firstPadSlug": "doha-khyal-hulas-mn-kchhu-bl-05-1"
+        },
+        {
+          "id": "bhkt-namavlee",
+          "name": "६. भक्त नामावली",
+          "verseCount": 115,
+          "firstPadId": "bayalees-6-1",
+          "firstPadSlug": "prem-rng-ur-jgmgai-yugl-nvl-bl-06-1"
+        },
+        {
+          "id": "vrihd-vamn-puran-kee-bhasha",
+          "name": "७. वृहद् वामन पुराण की भाषा",
+          "verseCount": 77,
+          "firstPadId": "bayalees-7-1",
+          "firstPadSlug": "bamn-brihd-puran-kee-kchhu-bl-07-1"
+        },
+        {
+          "id": "siddhant-vichar",
+          "name": "८. सिद्धान्त-विचार",
+          "verseCount": 15,
+          "firstPadId": "bayalees-8-1",
+          "firstPadSlug": "prem-kee-bat-kuchh-ik-bl-08-1"
+        },
+        {
+          "id": "preeti-chauvnee-leela",
+          "name": "९. प्रीति चौवनी लीला",
+          "verseCount": 55,
+          "firstPadId": "bayalees-9-1",
+          "firstPadSlug": "nvl-rngeele-lal-binu-ko-bl-09-1"
+        },
+        {
+          "id": "aanndashtk",
+          "name": "१०. आनन्दाष्टक",
+          "verseCount": 9,
+          "firstPadId": "bayalees-10-1",
+          "firstPadSlug": "sakhi-sabai-udagan-manaun-shridhruvdas-ji-bayaalees-leela-anandashtak-leela"
+        },
+        {
+          "id": "bhjnashtk",
+          "name": "११. भजनाष्टक",
+          "verseCount": 9,
+          "firstPadId": "bayalees-11-1",
+          "firstPadSlug": "gyan-shant-rs-te-adhik-bl-11-1"
+        },
+        {
+          "id": "bhjn-kundliya",
+          "name": "१२. भजन कुंडलिया",
+          "verseCount": 22,
+          "firstPadId": "bayalees-12-1",
+          "firstPadSlug": "hns-suta-tt-bihribau-kri-bl-12-1"
+        },
+        {
+          "id": "bhjnsht",
+          "name": "१३. भजनशत",
+          "verseCount": 114,
+          "firstPadId": "bayalees-13-1",
+          "firstPadSlug": "shree-hrivnsh-sroj-pd-jo-pai-bl-13-1"
+        },
+        {
+          "id": "shringar-sht-leela-prthm-shrinkhla",
+          "name": "१४. शृंगार शत लीला (प्रथम शृंखला)",
+          "verseCount": 54,
+          "firstPadId": "bayalees-14-1",
+          "firstPadSlug": "jo-rs-durlbh-sbni-te-bl-14-1"
+        },
+        {
+          "id": "shringgar-sht-leela-dviteey-shrinkhla",
+          "name": "१५. शृङ्गार शत लीला (द्वितीय शृंखला)",
+          "verseCount": 45,
+          "firstPadId": "bayalees-15-1",
+          "firstPadSlug": "dutiy-shrinkhla-sunt-hee-shrvnnin-bl-15-1"
+        },
+        {
+          "id": "shringar-sht-leela-triteey-shrinkhla",
+          "name": "१६. शृंगार शत लीला (तृतीय शृंखला)",
+          "verseCount": 54,
+          "firstPadId": "bayalees-16-1",
+          "firstPadSlug": "ab-suni-teejee-shrrinkhla-rti-bl-16-1"
+        },
+        {
+          "id": "mn-shringar-leela",
+          "name": "१७. मन शृंगार लीला",
+          "verseCount": 102,
+          "firstPadId": "bayalees-17-1",
+          "firstPadSlug": "adbhut-aannd-prem-kau-phoolai-bl-17-1"
+        },
+        {
+          "id": "hit-shringar-leela",
+          "name": "१८. हित शृंगार लीला",
+          "verseCount": 82,
+          "firstPadId": "bayalees-18-1",
+          "firstPadSlug": "shj-subhg-vrindavipin-mithun-prem-rs-bl-18-1"
+        },
+        {
+          "id": "shringar-sbha-mndl-leela",
+          "name": "१९. शृंगार सभा मण्डल लीला",
+          "verseCount": 223,
+          "firstPadId": "bayalees-19-1",
+          "firstPadSlug": "prthm-chrn-hrivnshjee-ur-dhri-bl-19-1"
+        },
+        {
+          "id": "rs-muktavlee-leela",
+          "name": "२०. रस मुक्तावली लीला",
+          "verseCount": 191,
+          "firstPadId": "bayalees-20-1",
+          "firstPadSlug": "prthmhi-shreeguru-ke-chrn-ur-bl-20-1"
+        },
+        {
+          "id": "rs-heeravlee-leela",
+          "name": "२१. रस हीरावली लीला",
+          "verseCount": 164,
+          "firstPadId": "bayalees-21-1",
+          "firstPadSlug": "prthmhin-shree-guru-kripa-ten-bl-21-1"
+        },
+        {
+          "id": "rs-rtnavlee-leela",
+          "name": "२२. रस रत्नावली लीला",
+          "verseCount": 50,
+          "firstPadId": "bayalees-22-1",
+          "firstPadSlug": "prthm-smagm-srs-rs-vr-bl-22-1"
+        },
+        {
+          "id": "premavlee-leela",
+          "name": "२३. प्रेमावली लीला",
+          "verseCount": 131,
+          "firstPadId": "bayalees-23-1",
+          "firstPadSlug": "prgt-prem-kau-roop-dhri-bl-23-1"
+        },
+        {
+          "id": "shree-priya-jee-kee-namavlee-leela",
+          "name": "२४. श्री प्रिया जी की नामावली लीला",
           "verseCount": 2,
-          "firstPadId": "vrindavan-ras-ati-saras-hai-kaise-karun-bakhan-dhruv-das",
-          "firstPadSlug": "vrindavan-ras-ati-saras-hai-kaise-karun-bakhan-dhruv-das"
+          "firstPadId": "bayalees-24-1",
+          "firstPadSlug": "shree-radhe-bl-24-1"
         },
         {
-          "id": "leela-मन शिक्षा लीला लीला",
-          "name": "मन शिक्षा लीला लीला",
-          "verseCount": 12,
-          "firstPadId": "ab-lagi-man-kinhao-soi-jo-jo-kahyo-tain-mohi-shri-dhruvdas-ji-bayalees-leela-man-shiksha-leela-5",
-          "firstPadSlug": "ab-lagi-man-kinhao-soi-jo-jo-kahyo-tain-mohi-shri-dhruvdas-ji-bayalees-leela-man-shiksha-leela-5"
+          "id": "rhsy-mnjree-leela",
+          "name": "२५. रहस्य मंजरी लीला",
+          "verseCount": 105,
+          "firstPadId": "bayalees-25-1",
+          "firstPadSlug": "krunanidhi-aru-kripanidhi-shree-hrivnsh-bl-25-1"
         },
         {
-          "id": "leela-रहस्य लता",
-          "name": "रहस्य लता",
-          "verseCount": 1,
-          "firstPadId": "baar-baar-to-banat-nahin-yah-sanjog-anoop-shri-dhruvdas-bayaalees-leela-rahasya-lata-60",
-          "firstPadSlug": "baar-baar-to-banat-nahin-yah-sanjog-anoop-shri-dhruvdas-bayaalees-leela-rahasya-lata-60"
+          "id": "sukh-mnjree-leela",
+          "name": "२६. सुख मंजरी लीला",
+          "verseCount": 25,
+          "firstPadId": "bayalees-26-1",
+          "firstPadSlug": "skhee-ek-hitkee-adhik-aannd-bl-26-1"
         },
         {
-          "id": "leela-भजन शत",
-          "name": "भजन शत",
-          "verseCount": 12,
-          "firstPadId": "bhayau-na-rasikan-sang-jau-rangyau-na-man-rang-prem-shri-dhruvdas-bhajan-shat-26",
-          "firstPadSlug": "bhayau-na-rasikan-sang-jau-rangyau-na-man-rang-prem-shri-dhruvdas-bhajan-shat-26"
+          "id": "rti-mnjree-leela",
+          "name": "२७. रति मंजरी लीला",
+          "verseCount": 82,
+          "firstPadId": "bayalees-27-1",
+          "firstPadSlug": "hrivnsh-nam-dhruv-kht-hee-bl-27-1"
         },
         {
-          "id": "leela-श्रृंगार शत",
-          "name": "श्रृंगार शत",
-          "verseCount": 42,
-          "firstPadId": "bhaanti-rangili-chhabili-ke-sang-shri-dhruvdas-byalees-leela-shringar-shat-3-4",
-          "firstPadSlug": "bhaanti-rangili-chhabili-ke-sang-shri-dhruvdas-byalees-leela-shringar-shat-3-4"
+          "id": "neh-mnjree-leela",
+          "name": "२८. नेह मंजरी लीला",
+          "verseCount": 170,
+          "firstPadId": "bayalees-28-1",
+          "firstPadSlug": "vrindavn-sobha-kee-seenvan-bl-28-1"
         },
         {
-          "id": "leela-जीव दशा",
-          "name": "जीव दशा",
-          "verseCount": 7,
-          "firstPadId": "jeev-dasha-kachu-eik-suni-bhai-hari-jas-amrit-taji-vish-khaai-shri-dhruvdas",
-          "firstPadSlug": "jeev-dasha-kachu-eik-suni-bhai-hari-jas-amrit-taji-vish-khaai-shri-dhruvdas"
+          "id": "vn-vihar-leela",
+          "name": "२९. वन विहार लीला",
+          "verseCount": 56,
+          "firstPadId": "bayalees-29-1",
+          "firstPadSlug": "rsik-nripti-hrivnsh-joo-prm-bl-29-1"
         },
         {
-          "id": "leela-अनुराग लता",
-          "name": "अनुराग लता",
-          "verseCount": 4,
-          "firstPadId": "teen-lok-kau-raaj-sukh-shri-hita-dhruvdas-bayalees-leela-anurag-lata-7",
-          "firstPadSlug": "teen-lok-kau-raaj-sukh-shri-hita-dhruvdas-bayalees-leela-anurag-lata-7"
+          "id": "rnggvihar-leela",
+          "name": "३०. रङ्गविहार लीला",
+          "verseCount": 56,
+          "firstPadId": "bayalees-30-1",
+          "firstPadSlug": "rajt-chhbi-saun-rngmge-rngmgyau-bl-30-1"
         },
         {
-          "id": "leela-ख्याल हुल्लास",
-          "name": "ख्याल हुल्लास",
-          "verseCount": 12,
-          "firstPadId": "yah-ras-nityavihar-binu-shri-dhruvdas-bayalees-leela-khyal-hullas-7",
-          "firstPadSlug": "yah-ras-nityavihar-binu-shri-dhruvdas-bayalees-leela-khyal-hullas-7"
+          "id": "rs-vihar-leela",
+          "name": "३१. रस विहार लीला",
+          "verseCount": 22,
+          "firstPadId": "bayalees-31-1",
+          "firstPadSlug": "roop-ndee-kriya-mdn-nvl-bl-31-1"
         },
         {
-          "id": "leela-वृन्दावन शत लीला",
-          "name": "वृन्दावन शत लीला",
-          "verseCount": 108,
-          "firstPadId": "vrindavan-sat-karan-kon-kinho-mana-utsaah-shri-dhruvdas-vrindavan-shat-leela-03",
-          "firstPadSlug": "vrindavan-sat-karan-kon-kinho-mana-utsaah-shri-dhruvdas-vrindavan-shat-leela-03"
+          "id": "rng-hulas-leela",
+          "name": "३२. रंग हुलास लीला",
+          "verseCount": 52,
+          "firstPadId": "bayalees-32-1",
+          "firstPadSlug": "skhee-sbai-seva-krain-jinke-bl-32-1"
         },
         {
-          "id": "leela-मन शिक्षा लीला",
-          "name": "मन शिक्षा लीला",
-          "verseCount": 8,
-          "firstPadId": "parninda-ke-kiye-tein-aawat-nahin-kachu-hath-shri-dhruvdas-bayalees-leela",
-          "firstPadSlug": "parninda-ke-kiye-tein-aawat-nahin-kachu-hath-shri-dhruvdas-bayalees-leela"
+          "id": "rngg-vinod-leela",
+          "name": "३३. रङ्ग विनोद लीला",
+          "verseCount": 40,
+          "firstPadId": "bayalees-33-1",
+          "firstPadSlug": "prthmhi-chitvn-laj-kee-dutiy-bl-33-1"
         },
         {
-          "id": "leela-पद्यावली",
+          "id": "aannd-dsha-vinod-leela",
+          "name": "३४. आनंद दशा विनोद लीला",
+          "verseCount": 57,
+          "firstPadId": "bayalees-34-1",
+          "firstPadSlug": "prthmhin-shreeguru-kripa-ten-nity-vihar-bl-34-1"
+        },
+        {
+          "id": "rhsylta-leela",
+          "name": "३५. रहस्यलता लीला",
+          "verseCount": 60,
+          "firstPadId": "bayalees-35-1",
+          "firstPadSlug": "jo-khyau-shree-hrivnsh-rs-bl-35-1"
+        },
+        {
+          "id": "aannd-lta-leela",
+          "name": "३६. आनन्द लता लीला",
+          "verseCount": 49,
+          "firstPadId": "bayalees-36-1",
+          "firstPadSlug": "aannd-kau-rng-nit-jhan-bl-36-1"
+        },
+        {
+          "id": "anurag-lta-leela",
+          "name": "३७. अनुराग लता लीला",
+          "verseCount": 74,
+          "firstPadId": "bayalees-37-1",
+          "firstPadSlug": "prem-beej-upjai-mn-manheen-bl-37-1"
+        },
+        {
+          "id": "premlta-leela",
+          "name": "३८. प्रेमलता लीला",
+          "verseCount": 68,
+          "firstPadId": "bayalees-38-1",
+          "firstPadSlug": "prthmhi-shubh-guru-pd-ur-aanaun-bl-38-1"
+        },
+        {
+          "id": "rsannd-leela",
+          "name": "३९. रसानन्द लीला",
+          "verseCount": 185,
+          "firstPadId": "bayalees-39-1",
+          "firstPadSlug": "hrivnsh-hns-uddit-dinhin-prm-bl-39-1"
+        },
+        {
+          "id": "brjleela",
+          "name": "४०. ब्रजलीला",
+          "verseCount": 193,
+          "firstPadId": "bayalees-40-1",
+          "firstPadSlug": "ek-smai-vihrt-bn-manhee-bl-40-1"
+        },
+        {
+          "id": "yugl-dhyan-leela",
+          "name": "४१. युगल ध्यान लीला",
+          "verseCount": 20,
+          "firstPadId": "bayalees-41-1",
+          "firstPadSlug": "prem-sudha-rs-madhuree-pan-krt-nisi-bhor-bl-41-1"
+        },
+        {
+          "id": "nrity-vilas-leela",
+          "name": "४२. नृत्य विलास लीला",
+          "verseCount": 47,
+          "firstPadId": "bayalees-42-1",
+          "firstPadSlug": "ek-smai-nagri-nv-nagr-bl-42-1"
+        },
+        {
+          "id": "man-leela",
+          "name": "४३. मान लीला",
+          "verseCount": 38,
+          "firstPadId": "bayalees-43-1",
+          "firstPadSlug": "rchee-kunj-mnimy-mukur-jhlkt-bl-43-1"
+        },
+        {
+          "id": "dan-leela",
+          "name": "४४. दान लीला",
+          "verseCount": 22,
+          "firstPadId": "bayalees-44-1",
+          "firstPadSlug": "ek-smai-ur-skhin-kain-bl-44-1"
+        },
+        {
+          "id": "leelanukrmnika",
+          "name": "लीलानुक्रमणिका",
+          "verseCount": 6,
+          "firstPadId": "bayalees-45-1",
+          "firstPadSlug": "jeevdsa-gay-sb-jeevn-kee-bl-45-1"
+        },
+        {
+          "id": "pdyavlee",
           "name": "पद्यावली",
-          "verseCount": 28,
-          "firstPadId": "rajati-kunvari-param-sukunvari-shri-hita-dhruvdas-bayalees-leela-padyavali-7",
-          "firstPadSlug": "rajati-kunvari-param-sukunvari-shri-hita-dhruvdas-bayalees-leela-padyavali-7"
+          "verseCount": 102,
+          "firstPadId": "bayalees-46-1",
+          "firstPadSlug": "prgtit-shree-hrivnsh-sudhakr-bl-46-1"
         },
         {
-          "id": "leela-प्रेमावली",
-          "name": "प्रेमावली",
-          "verseCount": 8,
-          "firstPadId": "roopbeli-pyari-bani-preetam-premtamal-shri-dhruvdas-bayalees-leela-premavali-3",
-          "firstPadSlug": "roopbeli-pyari-bani-preetam-premtamal-shri-dhruvdas-bayalees-leela-premavali-3"
+          "id": "vanee-prsnsha",
+          "name": "वाणी प्रसंशा",
+          "verseCount": 3,
+          "firstPadId": "bayalees-47-1",
+          "firstPadSlug": "dhny-dhny-dhruvdas-dhny-te-yh-bl-47-1"
         },
         {
-          "id": "leela-युगल ध्यान",
-          "name": "युगल ध्यान",
-          "verseCount": 2,
-          "firstPadId": "shri-priya-vadan-chabi-shri-raskhan",
-          "firstPadSlug": "shri-priya-vadan-chabi-shri-raskhan"
-        },
-        {
-          "id": "leela-बयालीस लीला",
-          "name": "बयालीस लीला",
-          "verseCount": 63,
-          "firstPadId": "sarvopari-hai-madhur-ras-jugalkisor-vilas-shri-dhruvdas-bhajanashtak-3",
-          "firstPadSlug": "sarvopari-hai-madhur-ras-jugalkisor-vilas-shri-dhruvdas-bhajanashtak-3"
+          "id": "rsik-namavlee",
+          "name": "रसिक नामावली",
+          "verseCount": 3,
+          "firstPadId": "bayalees-48-1",
+          "firstPadSlug": "premanndotpulkit-gatrau-vidyuddharadhr-sm-kantee-bl-48-1"
         }
       ]
     },
@@ -2102,32 +2340,32 @@
     },
     "hit-chaurasi": {
       "id": "hit-chaurasi",
-      "verseCount": 405,
+      "verseCount": 400,
       "chaptersCount": 4,
       "chapters": [
         {
-          "id": "hit-chaurasi",
+          "id": "shree-hit-chaurasee",
           "name": "श्री हित चौरासी",
           "verseCount": 84,
           "firstPadId": "joi-joi-pyaro-kare-soi-mohi-bhaave-pada-written-by-shri-hita-harivansh-mahaprabhu",
           "firstPadSlug": "joi-joi-pyaro-kare-soi-mohi-bhaave-pada-written-by-shri-hita-harivansh-mahaprabhu"
         },
         {
-          "id": "sphut-vani",
+          "id": "shree-hit-sphut-vanee",
           "name": "श्री हित स्फुट वाणी",
-          "verseCount": 29,
-          "firstPadId": "dvaadash-chandr-kritasthal-mangal-hit-harivansh-mahaprabhu-hita-sphut-vani-1",
+          "verseCount": 24,
+          "firstPadId": "shri-hit-sphut-vani-1",
           "firstPadSlug": "dvaadash-chandr-kritasthal-mangal-hit-harivansh-mahaprabhu-hita-sphut-vani-1"
         },
         {
-          "id": "radha-sudha-nidhi",
+          "id": "shree-radha-sudha-nidhi-shlok",
           "name": "श्री राधा सुधा निधि (२७० श्लोक)",
           "verseCount": 270,
           "firstPadId": "radha-sudha-nidhi-shloka-1",
           "firstPadSlug": "radha-sudha-nidhi-shloka-1"
         },
         {
-          "id": "rasik-anubandh",
+          "id": "rsik-vanee-anubndh-v-teeka",
           "name": "रसिक वाणी अनुबन्ध व टीका",
           "verseCount": 22,
           "firstPadId": "jo-kahau-shreeharivansh-ras-biralo-samajhan-haar-ek-doe-jo-paiye-khojiye-sab-sansaar-dhruvdas-quote",
@@ -7813,43 +8051,43 @@
     },
     "raskhan-padavali": {
       "id": "raskhan-padavali",
-      "verseCount": 239,
+      "verseCount": 251,
       "chaptersCount": 5,
       "chapters": [
         {
-          "id": "ch-ब्रज विलास",
+          "id": "prem-vatika",
+          "name": "प्रेम वाटिका",
+          "verseCount": 53,
+          "firstPadId": "raskhan-prem-vatika-1",
+          "firstPadSlug": "prem-ayani-shri-radhika-prembaran-nandnand-shri-raskhan-prem-vatika-1"
+        },
+        {
+          "id": "brj-vilas",
           "name": "ब्रज विलास",
           "verseCount": 1,
           "firstPadId": "yugal-kishor-svaroop-var-vrindavan-raskhan-shri-brajwasidas-braj-vilas",
           "firstPadSlug": "yugal-kishor-svaroop-var-vrindavan-raskhan-shri-brajwasidas-braj-vilas"
         },
         {
-          "id": "ch-रसखान रत्नावली",
+          "id": "rskhan-rtnavlee",
           "name": "रसखान रत्नावली",
           "verseCount": 37,
           "firstPadId": "phagun-laagyau-sakhi-jab-shri-raskhan-raskhan-ratnavali",
           "firstPadSlug": "phagun-laagyau-sakhi-jab-shri-raskhan-raskhan-ratnavali"
         },
         {
-          "id": "ch-ब्रज के कवित्त",
+          "id": "brj-ke-kvitt",
           "name": "ब्रज के कवित्त",
           "verseCount": 1,
           "firstPadId": "daya-ki-nidhan-gunavan-rasakhan-radhe-braj-ke-kavitt",
           "firstPadSlug": "daya-ki-nidhan-gunavan-rasakhan-radhe-braj-ke-kavitt"
         },
         {
-          "id": "ch-प्रेम वाटिका",
-          "name": "प्रेम वाटिका",
-          "verseCount": 41,
-          "firstPadId": "prem-ayani-shri-radhika-prembaran-nandnand-shri-raskhan-prem-vatika-1",
-          "firstPadSlug": "prem-ayani-shri-radhika-prembaran-nandnand-shri-raskhan-prem-vatika-1"
-        },
-        {
-          "id": "ch-सामान्य पद",
+          "id": "samany-pd",
           "name": "सामान्य पद",
           "verseCount": 159,
-          "firstPadId": "खलत-फग-लखय-पय-पयर-क-त-मख-क-उपम-कह-दज",
-          "firstPadSlug": "खलत-फग-लखय-पय-पयर-क-त-मख-क-उपम-कह-दज"
+          "firstPadId": "khelt-phag-lkhyau-piy-pyari-ko-ta-mukh-ki-upma-kihin-dijai",
+          "firstPadSlug": "khelt-phag-lkhyau-piy-pyari-ko-ta-mukh-ki-upma-kihin-dijai"
         }
       ]
     },

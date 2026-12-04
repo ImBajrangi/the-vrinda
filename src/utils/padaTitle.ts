@@ -179,6 +179,18 @@ export function deduplicatePadas(pads: SacredPad[]): SacredPad[] {
     const firstVerseLine = pad.verses?.[0]?.linesDevanagari?.[0] || '';
     const verseKey = canonicalPadaTextKey(firstVerseLine).slice(0, 28);
 
+    // Canonical pre-serialized granthas (Bayalis Leela, Radha Sudha Nidhi, Sphut Vani, Prem Vatika)
+    // share legitimate verses or refrains across Leelas/chapters; never collapse them semantically.
+    const isSerializedCanonical = /^(?:bayalees|radha-sudha-nidhi|shri-hit-sphut-vani|raskhan-prem-vatika)-/.test(pad.id);
+    if (isSerializedCanonical) {
+      if (!seenIds.has(pad.id) && (!slugKey || !seenSlugs.has(slugKey))) {
+        seenIds.set(pad.id, result.length);
+        if (slugKey) seenSlugs.set(slugKey, result.length);
+        result.push(pad);
+      }
+      continue;
+    }
+
     // Semantic key inside the same grantha when either titles match with sufficient length or first lines match
     const semanticKey =
       titleKey.length >= 10

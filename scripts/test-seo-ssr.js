@@ -26,7 +26,7 @@ const projectRoot = path.resolve(__dirname, '..');
 async function runPhase23QualityGates() {
   console.log('🛡️ Vrindopnisad 2.0 — Phase 2.3 Production Integrity & SEO Observability Suite\n');
   let passed = 0;
-  const total = 10;
+  const total = 11;
 
   const serverEntryPath = fs.existsSync(path.resolve(projectRoot, 'dist-server', 'entry-server.js'))
     ? path.resolve(projectRoot, 'dist-server', 'entry-server.js')
@@ -416,6 +416,15 @@ async function runPhase23QualityGates() {
     throw new Error(`Gate 10 Failed: Worker Heap (${workerMemResult.totalHeapMb} MB) exceeded 40 MB threshold!`);
   }
   console.log('  ✓ Memory Safety Verified: Full catalog in-memory lookup runs safely within isolate limits.');
+  passed++;
+
+  // =========================================================================
+  // GATE 11: Canonical Scriptural Serialization & Completeness Integrity
+  // =========================================================================
+  console.log('\n📌 Gate 11: Canonical Scriptural Serialization & Completeness Integrity');
+  const { validateSerialScriptures } = await import('./validate-serial-scriptures.mjs');
+  const serialStats = validateSerialScriptures();
+  console.log(`  ✓ Verified complete 1..N serialized collections: Hit Chaurasi (${serialStats.hitChaurasi}), Sphut Vani (${serialStats.sphutVani}), Radha Sudha Nidhi (${serialStats.radhaSudhaNidhi}), Kelimal (${serialStats.kelimal}), Ashtadash (${serialStats.ashtadashSiddhant}), Bayalis Leela (${serialStats.bayaleesLeelaSections} sections / ${serialStats.bayaleesLeelaVerses} verses), Prem Vatika (${serialStats.premVatika}), Gopi Geet (${serialStats.gopiGeet}).`);
   passed++;
 
   console.log(`\n🎉 All ${passed}/${total} Phase 2.3 Quality Gates Passed with 100% Precision!\n`);

@@ -1,7 +1,7 @@
 {
   "version": "2026.11.08.1",
   "generatedAt": "2026-11-29T03:50:41.804Z",
-  "totalPadas": 48088,
+  "totalPadas": 51175,
   "totalGranthas": 29,
   "catalog": {
     "file": "catalog.json",
@@ -11,11 +11,11 @@
   },
   "granthas": {
     "bayalees-leela": {
-      "count": 309,
-      "hash": "5b855728b7b0",
+      "count": 3389,
+      "hash": "fdbf4c293db6",
       "file": "bayalees-leela.json",
-      "rawBytes": 430011,
-      "gzBytes": 59760
+      "rawBytes": 5930123,
+      "gzBytes": 459026
     },
     "bhagavad-gita": {
       "count": 658,
@@ -102,11 +102,11 @@
       "gzBytes": 49686
     },
     "hit-chaurasi": {
-      "count": 405,
-      "hash": "77c47d550be6",
+      "count": 400,
+      "hash": "d71878ae7304",
       "file": "hit-chaurasi.json",
-      "rawBytes": 1022157,
-      "gzBytes": 176759
+      "rawBytes": 1031183,
+      "gzBytes": 176349
     },
     "kelimal": {
       "count": 164,
@@ -172,11 +172,11 @@
       "gzBytes": 1990083
     },
     "raskhan-padavali": {
-      "count": 239,
-      "hash": "2b32656b7599",
+      "count": 251,
+      "hash": "f9ac09eee837",
       "file": "raskhan-padavali.json",
-      "rawBytes": 282846,
-      "gzBytes": 44033
+      "rawBytes": 322082,
+      "gzBytes": 44957
     },
     "shrimad-bhagavatam": {
       "count": 12262,

@@ -1626,8 +1626,8 @@ export const SacredDatabase = {
       const padas = padasByGrantha.get(granthaId) || [];
       const chapterMap = new Map<string, { id: string; name: string; count: number; firstPadId?: string; firstPadSlug?: string }>();
       padas.forEach((p) => {
-        const cId = p.chapterId || 'general';
         const cName = p.chapterName || 'सामान्य पद';
+        const cId = p.chapterId || (p.chapterName ? cName : 'general');
         if (!chapterMap.has(cId)) {
           chapterMap.set(cId, { id: cId, name: cName, count: 0, firstPadId: p.id, firstPadSlug: p.slug });
         }
