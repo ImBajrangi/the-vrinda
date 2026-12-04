@@ -32,6 +32,7 @@ import {
   getDevotionalSummary,
 } from '../../services/devotionalSummaryService';
 import { getSaintPortrait } from '../../services/devotionalVisuals';
+import { resolveDarshanChoicesForContent } from '../../config/darshanVisualRules';
 import { formatDevanagariNumerals } from '../../services/cacheService';
 import { IOSSpinner } from '../common/IOSActivityIndicator';
 import { resetScrollToTop } from '../../utils/scrollTop';
@@ -684,6 +685,43 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
                 );
               })()}
             </div>
+
+            {!isZenMode && (() => {
+              const padDarshan = resolveDarshanChoicesForContent({
+                granthaId,
+                category: granthaMeta?.category,
+                author: pad.author,
+                raga: pad.rag,
+                subtitle: pad.chapterName,
+                verseSeed: pad.slug || pad.id || padSlug,
+              }).recommended;
+              return (
+                <figure className="w-full relative rounded-[14px] overflow-hidden bg-[#EFE7D8] dark:bg-[#231E18] border border-amber-900/10 dark:border-[#332B22] aspect-[16/7] sm:aspect-[21/8] max-h-[270px]">
+                  <img
+                    src={padDarshan.src}
+                    alt={`${parsedTitle.title} — ${padDarshan.label}, ${padDarshan.mandir} | ${pad.author || 'वृन्दोपनिषद्'}`}
+                    loading="eager"
+                    decoding="async"
+                    className="w-full h-full object-cover"
+                    style={{ objectPosition: `center ${Math.round(padDarshan.focusY * 100)}%` }}
+                  />
+                  <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent px-3.5 sm:px-4 py-2.5 flex items-center justify-between gap-2 text-[#FFFDF9] text-xs font-laila">
+                    <div className="min-w-0 truncate">
+                      <span className="font-bold text-[#FEF08A]">{padDarshan.label}</span>
+                      <span className="mx-1.5 text-white/60">•</span>
+                      <span className="text-white/90">{padDarshan.mandir}</span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={handleWhatsAppShare}
+                      className="shrink-0 px-2.5 py-1 rounded-full bg-[#FEF08A] hover:bg-[#FDE047] text-[#422006] vrind-on-gold text-[10.5px] font-bold cursor-pointer transition-colors"
+                    >
+                      दर्शन कार्ड साझा करें
+                    </button>
+                  </figcaption>
+                </figure>
+              );
+            })()}
 
             {/* Unified Concentric Comfort & Action Toolbar */}
             <div className="rounded-[14px] bg-[#FAF8F4] p-1.5 flex flex-wrap items-center justify-between gap-1.5">

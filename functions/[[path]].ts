@@ -8,7 +8,7 @@
 import chapterSnippetsData from '../src/data/chapterSnippets.json';
 import canonicalGranthasData from '../src/data/canonicalGranthas.json';
 import canonicalSaintsData from '../src/data/canonicalSaints.json';
-import padaSnippetsData from '../src/data/padaSnippets.json';
+import padaSnippetsData from '../src/data/padaSnippetsEdge.json';
 import padaAliasesData from '../src/data/padaAliases.json';
 import legacySlugRedirectsData from '../src/data/legacySlugRedirects.json';
 import topicalGuidesMetaData from '../src/data/topicalGuidesMeta.json';
@@ -38,6 +38,7 @@ import {
   getRitualArtwork,
   getKathaArtwork,
 } from '../src/services/devotionalVisuals';
+import { resolveDarshanChoicesForContent } from '../src/config/darshanVisualRules';
 import {
   handleTtsApi,
   handleHybridSearchApi,
@@ -2016,8 +2017,16 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
 
     const titleClean = cleanPadAnchorTitle(padTitle);
     const padPortraitRel = getSaintPortrait({ name: padAuthor });
-    customOgImage = toBhavAssetUrl(padPortraitRel, bhavCanonicalDomain);
-    customOgImageAlt = `${padAuthor} — ${titleClean} (${granthaLabel}) रचयिता संत दर्शन चित्र`;
+    const padDarshanPlate = resolveDarshanChoicesForContent({
+      granthaId,
+      category: granthaCategory,
+      author: padAuthor,
+      raga: ragName,
+      verseSeed: canonicalPadSlug,
+    }).recommended;
+    const padFeaturedImgRel = padDarshanPlate?.src || padPortraitRel;
+    customOgImage = toBhavAssetUrl(padFeaturedImgRel, bhavCanonicalDomain);
+    customOgImageAlt = `${padDarshanPlate?.label || titleClean} — ${padAuthor} (${granthaLabel}) श्री वृन्दावन दर्शन चित्र`;
     const firstLinePreview = openingVerse ? openingVerse.split('\n')[0].trim() : titleClean;
     const romanOpeningPreview = firstLinePreview ? transliterateDevanagari(firstLinePreview) : romanTitle;
     const romanVerseFull = openingVerse ? transliterateDevanagari(openingVerse) : romanTitle;
@@ -2055,7 +2064,11 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
       'headline': titleClean,
       'name': padTitle,
       'alternativeHeadline': `${romanTitle} Lyrics in Hindi & Braj Bhasha`,
-      'image': customOgImage,
+      'image': {
+        '@type': 'ImageObject',
+        'url': customOgImage,
+        'caption': customOgImageAlt,
+      },
       'author': {
         '@type': 'Person',
         'name': padAuthor,
@@ -2195,6 +2208,12 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
           </div>
           <p style="font-size: 0.85rem; color: #a8a29e; margin-top: 0.4rem;">Hinglish / Roman: <em>${romanTitle}</em> • भाषा: ब्रजभाषा / संस्कृत</p>
         </header>
+
+        ${padFeaturedImgRel ? `
+        <figure style="margin: 0 0 1.5rem 0; overflow: hidden; border-radius: 1rem; border: 1px solid #fde68a; background: #fffdf9;">
+          <img src="${padFeaturedImgRel}" alt="${escapeHtml(customOgImageAlt)}" width="1200" height="520" style="width: 100%; max-height: 280px; object-fit: cover; display: block;" />
+          <figcaption style="padding: 0.55rem 0.95rem; font-size: 0.8rem; color: #78350f; border-top: 1px solid #fef3c7;">${escapeHtml(padDarshanPlate?.label || titleClean)}${padDarshanPlate?.mandir ? ` • ${escapeHtml(padDarshanPlate.mandir)}` : ''} • श्री वृन्दावन दर्शन</figcaption>
+        </figure>` : ''}
 
         <!-- Sequential Crawl Navigation (Bidirectional Mesh) -->
         ${(prevSlug || nextSlug) ? `
@@ -3962,12 +3981,25 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     title = `${g.term} (${g.transliteration}) — अर्थ एवं ब्रज रस संदर्भ | वृन्दोपनिषद् 2.0`;
     description = `${g.meaningDevanagari}${g.context ? ` संदर्भ: ${g.context}` : ''}`;
     canonicalUrl = `${bhavCanonicalDomain}/glossary/${encodeURIComponent(g.id)}`;
+    const termDarshan = resolveDarshanChoicesForContent({
+      granthaId: g.id,
+      category: g.transliteration || 'ब्रज रस सिद्धांत',
+      verseSeed: g.id,
+    }).recommended;
+    const termImgRel = termDarshan?.src || '/assets/darshan/nikunj-darshan.webp';
+    customOgImage = toBhavAssetUrl(termImgRel, bhavCanonicalDomain);
+    customOgImageAlt = `${g.term} (${g.transliteration}) — ${termDarshan?.label || 'ब्रज रस शब्दकोश दर्शन'} | वृन्दोपनिषद्`;
     entitySchema = {
       '@type': 'DefinedTerm',
       '@id': `${canonicalUrl}#term`,
       'name': g.term,
       'alternateName': g.transliteration,
       'description': g.meaningDevanagari,
+      'image': {
+        '@type': 'ImageObject',
+        'url': customOgImage,
+        'caption': customOgImageAlt,
+      },
       'inDefinedTermSet': {
         '@type': 'DefinedTermSet',
         'name': 'ब्रज रस एवं निकुंज उपासना शब्दकोश',
@@ -3991,6 +4023,10 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
         </nav>
         <h1 style="font-size: 2rem; font-weight: 700; color: #1c1917; margin-bottom: 0.5rem;">${g.term}</h1>
         <p style="font-size: 1rem; color: #b45309; margin-bottom: 1.25rem;">${g.transliteration}</p>
+        <figure style="margin: 0 0 1.25rem 0; overflow: hidden; border-radius: 0.85rem; border: 1px solid #fde68a; background: #fffdf9;">
+          <img src="${termImgRel}" alt="${escapeHtml(customOgImageAlt)}" width="1200" height="520" style="width: 100%; max-height: 240px; object-fit: cover; display: block;" />
+          <figcaption style="padding: 0.5rem 0.85rem; font-size: 0.8rem; color: #78350f; border-top: 1px solid #fef3c7;">${escapeHtml(termDarshan?.label || g.term)}</figcaption>
+        </figure>
         <p style="font-size: 1.15rem; line-height: 1.8; color: #1c1917; margin-bottom: 1rem;">${g.meaningDevanagari}</p>
         ${g.context ? `<blockquote style="padding: 1rem; background: #fffbeb; border-left: 4px solid #d97706; border-radius: 0.5rem; color: #78350f;">${g.context}</blockquote>` : ''}
       </article>
@@ -4002,6 +4038,19 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     title = gMeta.title;
     description = gMeta.description;
     canonicalUrl = `${bhavCanonicalDomain}/${guideSlug}`;
+    const isAdminGuide = ['privacy', 'terms', 'contact'].includes(guideSlug);
+    const guideDarshan = !isAdminGuide
+      ? resolveDarshanChoicesForContent({
+          granthaId: guideSlug,
+          category: gMeta.title,
+          verseSeed: guideSlug,
+        }).recommended
+      : null;
+    const guideImgRel = guideDarshan?.src || '/assets/temples/banke-bihari-v2.webp';
+    customOgImage = toBhavAssetUrl(guideImgRel, bhavCanonicalDomain);
+    customOgImageAlt = isAdminGuide
+      ? `${gMeta.title} — वृन्दोपनिषद् 2.0`
+      : `${gMeta.title} — ${guideDarshan?.label || 'श्री वृन्दावन दर्शन चित्र'} | वृन्दोपनिषद् 2.0`;
     entitySchema = {
       '@type': 'Article',
       '@id': `${canonicalUrl}#article`,
@@ -4020,7 +4069,11 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
       },
       'datePublished': '2026-01-15T00:00:00+05:30',
       'dateModified': '2026-11-27T00:00:00+05:30',
-      'image': `${canonicalBaseDomain}/assets/temples/banke-bihari-v2.webp`,
+      'image': {
+        '@type': 'ImageObject',
+        'url': customOgImage,
+        'caption': customOgImageAlt,
+      },
       'mainEntityOfPage': {
         '@type': 'WebPage',
         '@id': canonicalUrl,

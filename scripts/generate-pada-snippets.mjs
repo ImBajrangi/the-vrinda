@@ -240,6 +240,8 @@ export function generatePadaSnippets() {
   );
 
   const snippets = {};
+  const edgeSnippets = {};
+  const EDGE_RICH_GRANTHAS = new Set(['hit-chaurasi', 'kelimal', 'stotras', 'gopi-geet', 'raskhan-padavali', 'ashtadash-siddhant-pad']);
   const granthaCrawl = {};
   const ragaMap = new Map(); // rawRaga -> { name, padas: [] }
   const themeBuckets = Object.fromEntries(
@@ -280,8 +282,14 @@ export function generatePadaSnippets() {
           }
         }
 
-        // Store up to 5 authentic verse lines (perfect rich snippet depth, strictly within worker size budget)
+        // Store up to 5 authentic verse lines in full snippets; compact 2-line couplet preview for bulk Worker SEO (<25 MiB CF limit)
         const verseText = lines.slice(0, 5).join('\n');
+        let edgeVerseText = EDGE_RICH_GRANTHAS.has(granthaId)
+          ? lines.slice(0, 4).join('\n')
+          : lines.slice(0, 2).join('\n');
+        if (!EDGE_RICH_GRANTHAS.has(granthaId) && edgeVerseText.length > 180) {
+          edgeVerseText = edgeVerseText.slice(0, 178).replace(/\s+\S*$/, '').trim() + '…';
+        }
         const title = p.titleDevanagari || slug;
         const author = p.author || 'रसिक संत';
         const rag = (p.rag || '').trim();
@@ -309,10 +317,21 @@ export function generatePadaSnippets() {
           nextSlug,
           rag,
         ];
+        const edgeTuple = [
+          title,
+          author,
+          granthaId,
+          edgeVerseText,
+          prevSlug,
+          nextSlug,
+          rag,
+        ];
         if (audioUrl) {
           tuple.push(audioUrl);
+          edgeTuple.push(audioUrl);
         }
         snippets[slug] = tuple;
+        edgeSnippets[slug] = edgeTuple;
         padaCount++;
 
         // Raga Hub indexing
@@ -496,6 +515,7 @@ export function generatePadaSnippets() {
   }
 
   const jsonStr = JSON.stringify(snippets);
+  const edgeJsonStr = JSON.stringify(edgeSnippets);
   const aliasStr = JSON.stringify(aliasMap);
 
   // Build compact ragaIndex.json (normalized ASCII slugs + Devanagari names + pada slug lists)
@@ -571,9 +591,12 @@ export function generatePadaSnippets() {
   }
   fs.writeFileSync(path.resolve(projectRoot, 'src/data/placeMeta.json'), JSON.stringify(placeMeta), 'utf-8');
 
-  // Write to src/data/padaSnippets.json and padaAliases.json for Cloudflare Functions & SSR
+  // Write to src/data/padaSnippets.json (full SSR/search), src/data/padaSnippetsEdge.json (lean Worker <25 MiB), and padaAliases.json
   const srcDest = path.resolve(projectRoot, 'src/data/padaSnippets.json');
   fs.writeFileSync(srcDest, jsonStr, 'utf-8');
+
+  const edgeDest = path.resolve(projectRoot, 'src/data/padaSnippetsEdge.json');
+  fs.writeFileSync(edgeDest, edgeJsonStr, 'utf-8');
 
   const srcAliasDest = path.resolve(projectRoot, 'src/data/padaAliases.json');
   fs.writeFileSync(srcAliasDest, aliasStr, 'utf-8');

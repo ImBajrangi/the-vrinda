@@ -33,47 +33,15 @@ export interface DeveloperDarshanOverrides {
   byTag?: Record<string, string[]>;
 }
 
-/** Master catalog of curated high-resolution WebP plates in `/assets/darshan/` */
+/** Master catalog of curated high-resolution WebP plates in `/assets/darshan/` (Vrindavan Nikunj plates lead default fallback) */
 export const MASTER_DARSHAN_PLATES: Record<string, DarshanVisualChoice> = {
-  'ram-darbar': {
-    id: 'ram-darbar',
-    src: '/assets/darshan/katha-ram-darbar.webp',
-    label: 'श्री राम दरबार',
-    mandir: 'अवध धाम पावन झांकी',
-    focusY: 0.2,
-    tag: 'रामायण',
-  },
-  'raghunath-ji': {
-    id: 'raghunath-ji',
-    src: '/assets/darshan/katha-raghunath-ji.webp',
-    label: 'श्री रघुनाथ जू',
-    mandir: 'श्री रघुनाथ मंदिर दर्शन',
-    focusY: 0.2,
-    tag: 'रामायण',
-  },
-  'janaki-ju': {
-    id: 'janaki-ju',
-    src: '/assets/darshan/katha-janaki-ju.webp',
-    label: 'श्री जानकी-राघव',
-    mandir: 'पावन सीताराम दर्शन',
-    focusY: 0.2,
-    tag: 'रामायण',
-  },
-  'mahotsav-dwar': {
-    id: 'mahotsav-dwar',
-    src: '/assets/darshan/katha-mahotsav-dwar.webp',
-    label: 'महोत्सव द्वार',
-    mandir: 'पावन मन्दिर प्रवेश दर्शन',
-    focusY: 0.35,
-    tag: 'महाग्रंथ',
-  },
-  'mandapa-aarti': {
-    id: 'mandapa-aarti',
-    src: '/assets/darshan/mandapa-aarti-seva.webp',
-    label: 'मण्डप आरती',
-    mandir: 'पावन आरती पारायण सेवा',
-    focusY: 0.28,
-    tag: 'आरती',
+  'radhavallabh-peacock': {
+    id: 'radhavallabh-peacock',
+    src: '/assets/darshan/radhavallabh-peacock.webp',
+    label: 'राधावल्लभ',
+    mandir: 'श्री राधावल्लभ मंदिर, वृन्दावन',
+    focusY: 0.22,
+    tag: 'रसिक वाणी',
   },
   'radharaman-yugal': {
     id: 'radharaman-yugal',
@@ -82,6 +50,38 @@ export const MASTER_DARSHAN_PLATES: Record<string, DarshanVisualChoice> = {
     mandir: 'श्री राधारमण मंदिर, वृन्दावन',
     focusY: 0.45,
     tag: 'निकुञ्ज',
+  },
+  'barsana-ladili': {
+    id: 'barsana-ladili',
+    src: '/assets/darshan/barsana-ladili-lal.webp',
+    label: 'लाड़िली लाल',
+    mandir: 'श्रीजी मंदिर, बरसाना धाम',
+    focusY: 0.25,
+    tag: 'बरसाना',
+  },
+  'barsana-nikunj': {
+    id: 'barsana-nikunj',
+    src: '/assets/darshan/barsana-nikunj-lata.webp',
+    label: 'निकुञ्ज लता',
+    mandir: 'श्री वृन्दावन निकुञ्ज',
+    focusY: 0.25,
+    tag: 'निकुञ्ज',
+  },
+  'barsana-kishori': {
+    id: 'barsana-kishori',
+    src: '/assets/darshan/barsana-kishori-ju.webp',
+    label: 'श्री किशोरी जू',
+    mandir: 'बरसाना महल झांकी',
+    focusY: 0.22,
+    tag: 'बरसाना',
+  },
+  'phoolbangla': {
+    id: 'phoolbangla',
+    src: '/assets/darshan/radharaman-phoolbangla.webp',
+    label: 'फूल बंगला',
+    mandir: 'निकुञ्ज महोत्सव दर्शन',
+    focusY: 0.56,
+    tag: 'फूल बंगला',
   },
   'radharaman-mukharavind': {
     id: 'radharaman-mukharavind',
@@ -131,14 +131,6 @@ export const MASTER_DARSHAN_PLATES: Record<string, DarshanVisualChoice> = {
     focusY: 0.3,
     tag: 'सिंहासन',
   },
-  'radhavallabh-peacock': {
-    id: 'radhavallabh-peacock',
-    src: '/assets/darshan/radhavallabh-peacock.webp',
-    label: 'राधावल्लभ',
-    mandir: 'श्री राधावल्लभ मंदिर, वृन्दावन',
-    focusY: 0.22,
-    tag: 'रसिक वाणी',
-  },
   'barsana-radhavallabh': {
     id: 'barsana-radhavallabh',
     src: '/assets/darshan/barsana-radhavallabh-jhanki.webp',
@@ -146,30 +138,6 @@ export const MASTER_DARSHAN_PLATES: Record<string, DarshanVisualChoice> = {
     mandir: 'श्री राधावल्लभ लाल',
     focusY: 0.28,
     tag: 'रसिक वाणी',
-  },
-  'barsana-ladili': {
-    id: 'barsana-ladili',
-    src: '/assets/darshan/barsana-ladili-lal.webp',
-    label: 'लाड़िली लाल',
-    mandir: 'श्रीजी मंदिर, बरसाना धाम',
-    focusY: 0.25,
-    tag: 'बरसाना',
-  },
-  'barsana-kishori': {
-    id: 'barsana-kishori',
-    src: '/assets/darshan/barsana-kishori-ju.webp',
-    label: 'श्री किशोरी जू',
-    mandir: 'बरसाना महल झांकी',
-    focusY: 0.22,
-    tag: 'बरसाना',
-  },
-  'barsana-nikunj': {
-    id: 'barsana-nikunj',
-    src: '/assets/darshan/barsana-nikunj-lata.webp',
-    label: 'निकुञ्ज लता',
-    mandir: 'श्री वृन्दावन निकुञ्ज',
-    focusY: 0.25,
-    tag: 'निकुञ्ज',
   },
   'barsana-mandap': {
     id: 'barsana-mandap',
@@ -187,14 +155,6 @@ export const MASTER_DARSHAN_PLATES: Record<string, DarshanVisualChoice> = {
     focusY: 0.35,
     tag: 'आरती',
   },
-  'phoolbangla': {
-    id: 'phoolbangla',
-    src: '/assets/darshan/radharaman-phoolbangla.webp',
-    label: 'फूल बंगला',
-    mandir: 'निकुञ्ज महोत्सव दर्शन',
-    focusY: 0.56,
-    tag: 'फूल बंगला',
-  },
   'sant-darbar': {
     id: 'sant-darbar',
     src: '/assets/darshan/sant-sewa-darbar.webp',
@@ -210,6 +170,46 @@ export const MASTER_DARSHAN_PLATES: Record<string, DarshanVisualChoice> = {
     mandir: 'रसिक सत्संग दर्शन',
     focusY: 0.2,
     tag: 'संत',
+  },
+  'ram-darbar': {
+    id: 'ram-darbar',
+    src: '/assets/darshan/katha-ram-darbar.webp',
+    label: 'श्री राम दरबार',
+    mandir: 'अवध धाम पावन झांकी',
+    focusY: 0.2,
+    tag: 'रामायण',
+  },
+  'raghunath-ji': {
+    id: 'raghunath-ji',
+    src: '/assets/darshan/katha-raghunath-ji.webp',
+    label: 'श्री रघुनाथ जू',
+    mandir: 'श्री रघुनाथ मंदिर दर्शन',
+    focusY: 0.2,
+    tag: 'रामायण',
+  },
+  'janaki-ju': {
+    id: 'janaki-ju',
+    src: '/assets/darshan/katha-janaki-ju.webp',
+    label: 'श्री जानकी-राघव',
+    mandir: 'पावन सीताराम दर्शन',
+    focusY: 0.2,
+    tag: 'रामायण',
+  },
+  'mahotsav-dwar': {
+    id: 'mahotsav-dwar',
+    src: '/assets/darshan/katha-mahotsav-dwar.webp',
+    label: 'महोत्सव द्वार',
+    mandir: 'पावन मन्दिर प्रवेश दर्शन',
+    focusY: 0.35,
+    tag: 'महाग्रंथ',
+  },
+  'mandapa-aarti': {
+    id: 'mandapa-aarti',
+    src: '/assets/darshan/mandapa-aarti-seva.webp',
+    label: 'मण्डप आरती',
+    mandir: 'पावन आरती पारायण सेवा',
+    focusY: 0.28,
+    tag: 'आरती',
   },
 };
 
@@ -228,6 +228,13 @@ export const DARSHAN_RULES_BY_GRANTHA: Record<string, string[]> = {
   'bayalis-lila': ['barsana-nikunj', 'barsana-ladili', 'radharaman-yugal', 'phoolbangla'],
   'kelimal': ['radharaman-yugal', 'radharaman-murali', 'barsana-nikunj', 'radhavallabh-peacock'],
   'seva-sukh-vani': ['barsana-kishori', 'barsana-ladili', 'barsana-mandap', 'panch-aarti'],
+  stotras: ['barsana-ladili', 'barsana-kishori', 'radhavallabh-peacock', 'radharaman-yugal', 'panch-aarti'],
+  'radha-sudha-nidhi': ['barsana-kishori', 'radharaman-yugal', 'barsana-ladili', 'radhavallabh-peacock'],
+  'prem-vatika': ['radharaman-tribhangi', 'radharaman-mayur', 'barsana-nikunj', 'radharaman-murali'],
+  'gopi-geet': ['radharaman-murali', 'radharaman-mayur', 'barsana-nikunj', 'radharaman-yugal'],
+  ashtadash: ['radharaman-murali', 'radharaman-yugal', 'barsana-nikunj', 'sant-darbar'],
+  vrindavan: ['barsana-nikunj', 'radhavallabh-peacock', 'radharaman-yugal', 'phoolbangla'],
+  'what-is-vrindopnishad': ['radharaman-yugal', 'radhavallabh-peacock', 'sant-darbar', 'barsana-nikunj'],
 };
 
 /**
@@ -250,6 +257,17 @@ export const DARSHAN_RULES_BY_TAG: Record<string, string[]> = {
   हरिवंश: ['radhavallabh-peacock', 'barsana-radhavallabh', 'barsana-nikunj'],
   हरिदास: ['radharaman-murali', 'radharaman-yugal', 'barsana-nikunj'],
   सूरदास: ['radharaman-mayur', 'radharaman-tribhangi', 'radharaman-pitambar'],
+  राधा: ['barsana-ladili', 'barsana-kishori', 'radhavallabh-peacock', 'radharaman-yugal'],
+  radha: ['barsana-ladili', 'barsana-kishori', 'radhavallabh-peacock', 'radharaman-yugal'],
+  कृपा: ['barsana-kishori', 'barsana-ladili', 'radharaman-yugal', 'panch-aarti'],
+  वृन्दावन: ['barsana-nikunj', 'radhavallabh-peacock', 'radharaman-yugal', 'phoolbangla'],
+  वृंदावन: ['barsana-nikunj', 'radhavallabh-peacock', 'radharaman-yugal', 'phoolbangla'],
+  vrindavan: ['barsana-nikunj', 'radhavallabh-peacock', 'radharaman-yugal', 'phoolbangla'],
+  निकुंज: ['barsana-nikunj', 'radhavallabh-peacock', 'phoolbangla', 'radharaman-yugal'],
+  nikunj: ['barsana-nikunj', 'radhavallabh-peacock', 'phoolbangla', 'radharaman-yugal'],
+  कृष्ण: ['radharaman-mayur', 'radharaman-murali', 'radharaman-tribhangi'],
+  krishna: ['radharaman-mayur', 'radharaman-murali', 'radharaman-tribhangi'],
+  स्तोत्र: ['barsana-ladili', 'panch-aarti', 'radharaman-yugal', 'barsana-kishori'],
   आरती: ['panch-aarti', 'mandapa-aarti', 'radharaman-rajat'],
   संध्या: ['panch-aarti', 'mandapa-aarti'],
   मंगला: ['radharaman-mukharavind', 'barsana-kishori'],
@@ -314,6 +332,7 @@ export function resolveDarshanChoicesForContent(context: DarshanContextQuery): {
   const granthaKey = (context.granthaId || '').toLowerCase().trim();
   const categoryKey = (context.category || '').toLowerCase().trim();
   const searchSpace = [
+    context.category,
     context.author,
     context.raga,
     context.subtitle,

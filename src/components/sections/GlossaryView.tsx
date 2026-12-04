@@ -16,6 +16,7 @@ import { SectionBotCompanion } from '../common/SectionBotCompanion';
 import { SanctuaryHubNav } from '../common/SanctuaryHubNav';
 import brajGlossaryRaw from '../../data/brajGlossary.json';
 import { BRAJ_DICTIONARY } from '../../data/brajDictionary';
+import { resolveDarshanChoicesForContent } from '../../config/darshanVisualRules';
 import { formatDevanagariNumerals } from '../../services/cacheService';
 import { resetScrollToTop } from '../../utils/scrollTop';
 
@@ -136,6 +137,12 @@ export const GlossaryView: React.FC<GlossaryViewProps> = ({
   // Detail View: Specific Glossary Concept Encyclopedia Page
   // ---------------------------------------------------------------------------
   if (activeTerm) {
+    const termPlate = resolveDarshanChoicesForContent({
+      category: activeTerm.category,
+      searchQuery: `${activeTerm.term} ${activeTerm.termEn || ''} ${activeTerm.transliteration}`,
+      verseSeed: activeTerm.id,
+    }).recommended;
+
     return (
       <div className="w-full max-w-5xl mx-auto px-3 sm:px-6 pt-3 sm:pt-5 pb-20 space-y-6">
         {/* Top Bar & Breadcrumbs */}
@@ -182,6 +189,21 @@ export const GlossaryView: React.FC<GlossaryViewProps> = ({
               </span>
             )}
           </h1>
+
+          <figure className="relative rounded-[14px] overflow-hidden bg-[#FAF8F4] border border-amber-900/10 aspect-[21/9] max-h-[250px]">
+            <img
+              src={termPlate.src}
+              alt={`${activeTerm.term} (${activeTerm.transliteration}) — ${termPlate.label}, ${termPlate.mandir} | वृन्दोपनिषद् ब्रज शब्दकोश`}
+              loading="eager"
+              decoding="async"
+              className="w-full h-full object-cover"
+              style={{ objectPosition: `center ${Math.round(termPlate.focusY * 100)}%` }}
+            />
+            <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent px-4 py-2.5 flex items-center justify-between gap-2 text-[#FFFDF9] text-xs font-laila">
+              <span className="font-semibold truncate">{termPlate.label}</span>
+              <span className="text-[#FEF08A] text-[11px] truncate">{termPlate.mandir}</span>
+            </figcaption>
+          </figure>
 
           <div className="rounded-[14px] bg-[#FAF8F4] p-4 sm:p-5 text-neutral-800 font-serif text-sm sm:text-base leading-relaxed">
             {lang === 'hi' || !activeTerm.definitionEn

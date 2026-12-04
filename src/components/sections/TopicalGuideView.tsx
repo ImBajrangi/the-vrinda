@@ -19,6 +19,7 @@ import {
 import topicalGuidesData from '../../data/topicalGuides.json';
 import { BILINGUAL_FAQS } from '../../data/faqData';
 import { KNOWLEDGE_CATALOG } from '../../data/knowledgeCatalog';
+import { resolveDarshanChoicesForContent } from '../../config/darshanVisualRules';
 import { formatDevanagariNumerals } from '../../services/cacheService';
 import { resetScrollToTop } from '../../utils/scrollTop';
 
@@ -181,6 +182,18 @@ export const TopicalGuideView: React.FC<TopicalGuideViewProps> = ({
     }
   };
 
+  const showEditorialPlate = !['privacy', 'terms', 'contact'].includes(guide.slug);
+
+  const guideDarshan = useMemo(
+    () =>
+      resolveDarshanChoicesForContent({
+        granthaId: guide.slug,
+        category: content.title,
+        verseSeed: guide.slug,
+      }).recommended,
+    [guide.slug, content.title]
+  );
+
   const fontSizeProseClass =
     fontScale === 'sm'
       ? 'text-[15px] sm:text-[16px]'
@@ -269,7 +282,31 @@ export const TopicalGuideView: React.FC<TopicalGuideViewProps> = ({
           </div>
         </div>
 
-        <p className="text-sm sm:text-base text-neutral-600 font-serif mb-5 leading-relaxed rounded-[14px] bg-[#FAF8F4] p-4">
+        {!isZenMode && showEditorialPlate && guideDarshan?.src && (
+          <figure className="mb-5 overflow-hidden rounded-[14px] border border-[#E8DFD1] dark:border-[#332B22] bg-[#FAF8F4] dark:bg-[#231E18]">
+            <div className="relative aspect-[16/7] sm:aspect-[21/8] max-h-[260px] w-full overflow-hidden">
+              <img
+                src={guideDarshan.src}
+                alt={`${content.title} — ${guideDarshan.label}, ${guideDarshan.mandir} | वृन्दोपनिषद्`}
+                className="w-full h-full object-cover"
+                style={{ objectPosition: `center ${Math.round((guideDarshan.focusY ?? 0.35) * 100)}%` }}
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
+              />
+            </div>
+            <figcaption className="px-3.5 py-2 flex items-center justify-between gap-2 text-[11px] sm:text-xs font-serif text-[#78716C] dark:text-[#C4BCAE] border-t border-[#EEE6D9] dark:border-[#2E2720]">
+              <span className="truncate font-medium text-[#57534E] dark:text-[#EAE3D2]">
+                {guideDarshan.label} • {guideDarshan.mandir}
+              </span>
+              <span className="shrink-0 text-[10px] uppercase tracking-wider text-amber-800 dark:text-[#FEF08A]">
+                श्री वृन्दावन दर्शन
+              </span>
+            </figcaption>
+          </figure>
+        )}
+
+        <p className="text-sm sm:text-base text-neutral-600 dark:text-[#D5CEBE] font-serif mb-5 leading-relaxed rounded-[14px] bg-[#FAF8F4] dark:bg-[#241E18] p-4 border border-[#EEE6D9]/70 dark:border-[#30281F]">
           {content.description}
         </p>
 

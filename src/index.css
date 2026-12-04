@@ -1081,6 +1081,40 @@ button:focus-visible {
   margin-bottom: 0;
 }
 
+html.dark .vrind-guide-prose h1,
+html.dark .vrind-guide-prose h3,
+html.dark .vrind-guide-prose strong {
+  color: #FFFDF9 !important;
+}
+
+html.dark .vrind-guide-prose h2 {
+  color: #FEF08A !important;
+}
+
+html.dark .vrind-guide-prose p,
+html.dark .vrind-guide-prose ul,
+html.dark .vrind-guide-prose ol,
+html.dark .vrind-guide-prose li {
+  color: #DED5C6 !important;
+}
+
+html.dark .vrind-guide-prose a {
+  color: #FCD34D !important;
+}
+
+html.dark .vrind-guide-prose .verse-card {
+  background-color: #211C17 !important;
+  border-left-color: #FACC15 !important;
+}
+
+html.dark .vrind-guide-prose .verse-card .devanagari {
+  color: #FEF08A !important;
+}
+
+html.dark .vrind-guide-prose .verse-card .translation {
+  color: #D6CCBA !important;
+}
+
 /* Space-aware reader toolbar labels (collapse text to clean icon pills when center rail < 720px) */
 .pad-action-bar {
   container-type: inline-size;
