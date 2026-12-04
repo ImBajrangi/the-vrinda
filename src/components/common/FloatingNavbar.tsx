@@ -219,7 +219,7 @@ export const FloatingNavbar: React.FC<FloatingNavbarProps> = ({
                     onSelectTab(tab.id);
                   }
                 }}
-                className={`relative flex-1 min-w-0 border-0 h-[48px] rounded-full flex flex-col items-center justify-center gap-[2px] px-1 cursor-pointer touch-manipulation select-none active:scale-95 ${isActive ? 'vrind-on-gold' : ''}`}
+                className={`relative z-10 flex-1 min-w-0 border-0 h-[48px] rounded-full flex flex-col items-center justify-center gap-[2px] px-1 cursor-pointer touch-manipulation select-none active:scale-95 ${isActive ? 'vrind-on-gold' : ''}`}
               >
                 {/* Layer 0 (z-0): Soft warm capsule seat distinguishes every item at rest */}
                 <span

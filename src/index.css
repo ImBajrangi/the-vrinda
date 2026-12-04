@@ -1263,6 +1263,10 @@ html.dark .bg-\[\#F1F5F9\]:not([data-preserve-light="true"]),
 html.dark .bg-\[\#F8FAFC\]:not([data-preserve-light="true"]),
 html.dark .bg-\[\#F0FDF4\]:not([data-preserve-light="true"]),
 html.dark .bg-\[\#FAF7EE\]:not([data-preserve-light="true"]),
+html.dark [class^="bg-[#FAF8F4]"]:not([data-preserve-light="true"]),
+html.dark [class*=" bg-[#FAF8F4]"]:not([data-preserve-light="true"]),
+html.dark [class^="bg-[#FAF8F5]"]:not([data-preserve-light="true"]),
+html.dark [class*=" bg-[#FAF8F5]"]:not([data-preserve-light="true"]),
 html.dark [class^="bg-[#FFFBEB]"]:not([data-preserve-light="true"]),
 html.dark [class*=" bg-[#FFFBEB]"]:not([data-preserve-light="true"]),
 html.dark [class^="bg-[#DCFCE7]"]:not([data-preserve-light="true"]),
@@ -1306,9 +1310,15 @@ html.dark .bg-\[\#F4EBD7\]:not([data-preserve-light="true"]) {
   border-color: rgba(250, 204, 21, 0.2) !important;
 }
 
-html.dark .bg-emerald-50:not([data-preserve-light="true"]) {
+html.dark .bg-emerald-50:not([data-preserve-light="true"]),
+html.dark [class^="bg-emerald-50/"]:not([data-preserve-light="true"]),
+html.dark [class*=" bg-emerald-50/"]:not([data-preserve-light="true"]) {
   background-color: #132921 !important;
   border-color: rgba(16, 185, 129, 0.28) !important;
+}
+
+html.dark .hover\:bg-emerald-100:hover {
+  background-color: rgba(6, 78, 59, 0.68) !important;
 }
 
 html.dark .text-emerald-900,
@@ -1320,13 +1330,19 @@ html.dark .text-emerald-600 {
 
 html.dark .hover\:bg-white:hover,
 html.dark [class*="hover:bg-white/"]:hover,
+html.dark .hover\:bg-\[\#FFFDF9\]:hover,
 html.dark .hover\:bg-\[\#FAF6EE\]:hover,
 html.dark .hover\:bg-\[\#FAF7F2\]:hover,
 html.dark .hover\:bg-\[\#FAF8F3\]:hover,
 html.dark .hover\:bg-\[\#FAF8F4\]:hover,
 html.dark .hover\:bg-\[\#FAF8F5\]:hover,
+html.dark .hover\:bg-\[\#FAF8F5\]\/80:hover,
 html.dark .hover\:bg-\[\#FAF9F5\]:hover,
 html.dark .hover\:bg-\[\#F5EFE3\]:hover,
+html.dark .hover\:bg-\[\#F4EDE0\]\/75:hover,
+html.dark .hover\:bg-\[\#F4EDE0\]\/65:hover,
+html.dark .active\:bg-\[\#EBE1CE\]:active,
+html.dark .active\:bg-\[\#EBE1CE\]\/80:active,
 html.dark .hover\:bg-\[\#F3EDE2\]:hover,
 html.dark .hover\:bg-\[\#EDE6D6\]:hover,
 html.dark .hover\:bg-\[\#EFE7D8\]:hover,
@@ -1336,6 +1352,8 @@ html.dark .hover\:bg-\[\#FEFCE8\]\/75:hover,
 html.dark .hover\:bg-\[\#DCFCE7\]\/50:hover,
 html.dark .hover\:bg-neutral-100:hover,
 html.dark .hover\:bg-neutral-200:hover,
+html.dark .hover\:bg-stone-200\/80:hover,
+html.dark .active\:bg-stone-200:active,
 html.dark .hover\:bg-amber-50:hover,
 html.dark [class*="hover:bg-amber-100"]:hover,
 html.dark [class*="hover:bg-neutral-100"]:hover,
@@ -1434,6 +1452,7 @@ html.dark .placeholder\:text-neutral-500::placeholder {
 html.dark .text-amber-950,
 html.dark [class*="text-amber-950/"],
 html.dark .text-amber-900,
+html.dark .text-amber-850,
 html.dark .text-amber-800,
 html.dark [class*="text-amber-900/"],
 html.dark [class*="text-amber-800/"],
@@ -1444,8 +1463,24 @@ html.dark .text-\[\#B45309\],
 html.dark .text-\[\#92400E\],
 html.dark .text-\[\#854D0E\],
 html.dark .text-\[\#CA8A04\],
-html.dark .text-amber-700 {
+html.dark .text-amber-700,
+html.dark .group:hover .group-hover\:text-amber-950,
+html.dark .group:hover .group-hover\:text-amber-900,
+html.dark .group:hover .group-hover\:text-amber-800,
+html.dark .group:hover .group-hover\:text-\[\#78350F\],
+html.dark .hover\:text-amber-950:hover,
+html.dark .hover\:text-amber-900:hover,
+html.dark .hover\:text-amber-800:hover,
+html.dark .hover\:text-\[\#78350F\]:hover {
   color: #FCD34D !important;
+}
+
+html.dark .text-stone-850,
+html.dark .hover\:text-neutral-950:hover,
+html.dark .hover\:text-neutral-900:hover,
+html.dark .hover\:text-stone-900:hover,
+html.dark .hover\:text-\[\#0F172A\]:hover {
+  color: #F4EFE6 !important;
 }
 
 html.dark .border-neutral-100,
@@ -1503,24 +1538,30 @@ html.dark .bg-\[\#241910\] * {
 .vrind-on-gold *,
 html.dark .bg-\[\#FEF08A\],
 html.dark .bg-\[\#FEF08A\] *,
+html.dark .bg-\[\#FEF08A\] [class*="text-"],
+html.dark .bg-\[\#FEF08A\].text-\[\#78350F\],
+html.dark .bg-\[\#FEF08A\].text-amber-900,
 html.dark .bg-\[\#FEF08A\]\/90,
 html.dark .bg-\[\#FEF08A\]\/90 *,
 html.dark .bg-\[\#FEF08A\]\/70,
 html.dark .bg-\[\#FEF08A\]\/70 *,
 html.dark .bg-\[\#FACC15\],
 html.dark .bg-\[\#FACC15\] *,
+html.dark .bg-\[\#FACC15\] [class*="text-"],
 html.dark .bg-\[\#FDE047\],
 html.dark .bg-\[\#FDE047\] *,
 html.dark .bg-amber-200,
 html.dark .bg-amber-200 *,
 html.dark .vrind-on-gold,
-html.dark .vrind-on-gold * {
+html.dark .vrind-on-gold *,
+html.dark .vrind-on-gold [class*="text-"] {
   color: #422006 !important;
 }
 
 html.dark .bg-\[\#FEF08A\] [class*="bg-white/"],
 html.dark .bg-\[\#FACC15\] [class*="bg-white/"],
-html.dark .vrind-on-gold [class*="bg-white/"] {
+html.dark .vrind-on-gold [class*="bg-white/"],
+html.dark .vrind-on-gold .bg-black\/5 {
   background-color: rgba(66, 32, 6, 0.14) !important;
   color: #422006 !important;
 }
@@ -1538,6 +1579,11 @@ html.dark .border-amber-900\/15,
 html.dark .border-neutral-200\/80,
 html.dark .border-neutral-900\/\[0\.06\] {
   border-color: rgba(254, 240, 138, 0.12) !important;
+}
+
+html.dark [class*="divide-neutral-100"] > :not(:last-child),
+html.dark [class*="divide-stone-100"] > :not(:last-child) {
+  border-color: rgba(254, 240, 138, 0.08) !important;
 }
 
 html.dark .bg-emerald-50 {

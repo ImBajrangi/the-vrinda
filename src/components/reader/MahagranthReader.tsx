@@ -1289,7 +1289,7 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
                       aria-selected={active}
                       onClick={() => setFontSize(sz)}
                       className={`relative z-10 flex-1 h-8 rounded-full font-serif text-xs transition-colors cursor-pointer touch-manipulation ${
-                        active ? 'text-[#78350F] font-bold' : 'text-stone-600 font-medium'
+                        active ? 'text-[#78350F] font-bold vrind-on-gold' : 'text-stone-600 font-medium'
                       }`}
                     >
                       {sz === 'sm' ? 'अ छोटा' : sz === 'md' ? 'आ मध्यम' : 'अ बड़ा'}
@@ -1329,7 +1329,7 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
                       aria-selected={active}
                       onClick={() => setPaperTone(tone)}
                       className={`relative z-10 flex-1 h-8 rounded-full font-serif text-xs transition-colors cursor-pointer touch-manipulation ${
-                        active ? 'text-[#78350F] font-bold' : 'text-stone-600 font-medium'
+                        active ? 'text-[#78350F] font-bold vrind-on-gold' : 'text-stone-600 font-medium'
                       }`}
                     >
                       {tone === 'porcelain' ? 'श्वेत स्फटिक' : 'चन्दन पत्र'}
@@ -1654,8 +1654,8 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
                       className={`relative z-10 px-2.5 py-0.5 rounded-[6px] text-[10px] font-semibold whitespace-nowrap cursor-pointer transition-colors duration-150 select-none ${
                         tocFilterSection === 'all'
                           ? sectionPillStyle.ready
-                            ? 'text-[#78350F] font-bold'
-                            : 'bg-[#FEF08A] text-[#78350F] font-bold'
+                            ? 'text-[#78350F] font-bold vrind-on-gold'
+                            : 'bg-[#FEF08A] text-[#78350F] font-bold vrind-on-gold'
                           : 'text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100/50'
                       }`}
                     >
@@ -1672,8 +1672,8 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
                         className={`relative z-10 px-2.5 py-0.5 rounded-[6px] text-[10px] font-semibold whitespace-nowrap cursor-pointer transition-colors duration-150 select-none ${
                           tocFilterSection === sec
                             ? sectionPillStyle.ready
-                              ? 'text-[#78350F] font-bold'
-                              : 'bg-[#FEF08A] text-[#78350F] font-bold'
+                              ? 'text-[#78350F] font-bold vrind-on-gold'
+                              : 'bg-[#FEF08A] text-[#78350F] font-bold vrind-on-gold'
                             : 'text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100/50'
                         }`}
                       >
@@ -1723,8 +1723,8 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
                         className={`relative z-10 w-full text-left p-2.5 rounded-[8px] text-xs font-semibold flex items-center justify-between transition-colors duration-150 cursor-pointer select-none no-underline ${
                           isSelected
                             ? chapterPillStyle.ready
-                              ? 'text-[#18181B] font-semibold'
-                              : 'bg-[#FEF08A] text-[#18181B] font-semibold shadow-2xs'
+                              ? 'text-[#18181B] font-semibold vrind-on-gold'
+                              : 'bg-[#FEF08A] text-[#18181B] font-semibold shadow-2xs vrind-on-gold'
                             : 'hover:bg-white/80 text-neutral-700'
                         }`}
                       >
