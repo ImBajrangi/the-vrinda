@@ -1249,6 +1249,70 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
   if (pathname === '/api/search') {
     return handleHybridSearchApi(request, context.env, context, EDGE_CACHE_VERSION);
   }
+  if (pathname === '/api/pad') {
+    const rawSlug = safeDecodeURIComponent(url.searchParams.get('slug') || '').trim();
+    if (!rawSlug) {
+      return new Response(JSON.stringify({ error: 'Missing slug parameter' }), {
+        status: 400,
+        headers: { 'Content-Type': 'application/json; charset=UTF-8' },
+      });
+    }
+    const stripped = rawSlug.replace(/\.+$/, '');
+    const lower = stripped.toLowerCase();
+    const resolvedAlias =
+      padaAliasesObj[rawSlug] ||
+      padaAliasesObj[stripped] ||
+      padaAliasesObj[lower] ||
+      stripped;
+    let snippet =
+      padaSnippetsObj[resolvedAlias] ||
+      padaSnippetsObj[stripped] ||
+      padaSnippetsObj[lower] ||
+      padaSnippetsObj[rawSlug];
+    let finalSlug = snippet && padaSnippetsObj[resolvedAlias] ? resolvedAlias : stripped;
+    if (!snippet) {
+      const recovered = recoverMissingPadSlug(stripped);
+      if (recovered && padaSnippetsObj[recovered]) {
+        snippet = padaSnippetsObj[recovered];
+        finalSlug = recovered;
+      }
+    }
+    if (!snippet) {
+      return new Response(JSON.stringify({ found: false }), {
+        status: 404,
+        headers: { 'Content-Type': 'application/json; charset=UTF-8', 'Cache-Control': 'public, max-age=300' },
+      });
+    }
+    const lines = (snippet[3] || '').split(/\n+/).map((l) => l.trim()).filter(Boolean);
+    const padPayload = {
+      id: finalSlug,
+      slug: finalSlug,
+      titleDevanagari: snippet[0] || '',
+      author: snippet[1] || 'श्री रसिक परंपरा',
+      collectionId: snippet[2] || 'rasik-vani-sangrah',
+      rag: snippet[6] || '',
+      verses: lines.length > 0 ? [{ stanzaNumber: 1, linesDevanagari: lines }] : [],
+    };
+    const prevSlug = snippet[4] ? (padaAliasesObj[snippet[4]] || snippet[4]) : '';
+    const nextSlug = snippet[5] ? (padaAliasesObj[snippet[5]] || snippet[5]) : '';
+    const prevSnip = prevSlug ? padaSnippetsObj[prevSlug] : null;
+    const nextSnip = nextSlug ? padaSnippetsObj[nextSlug] : null;
+    return new Response(
+      JSON.stringify({
+        found: true,
+        pad: padPayload,
+        prev: prevSnip ? { id: prevSlug, slug: prevSlug, titleDevanagari: prevSnip[0], author: prevSnip[1], collectionId: prevSnip[2] } : null,
+        next: nextSnip ? { id: nextSlug, slug: nextSlug, titleDevanagari: nextSnip[0], author: nextSnip[1], collectionId: nextSnip[2] } : null,
+      }),
+      {
+        status: 200,
+        headers: {
+          'Content-Type': 'application/json; charset=UTF-8',
+          'Cache-Control': 'public, max-age=3600, s-maxage=86400',
+        },
+      }
+    );
+  }
 
   // 0. Apex & WWW Canonical 301 Redirection to path.vrindopnishad.in
   if ((host === 'vrindopnishad.in' || host === 'www.vrindopnishad.in') && !isStaging) {

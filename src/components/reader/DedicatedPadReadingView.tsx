@@ -188,11 +188,36 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
 
   useEffect(() => {
     if (!padSlug) return;
-    if (pad?.collectionId && !SacredDatabase.isEpicGrantha(pad.collectionId)) {
-      SacredDatabase.fetchGranthaPadas(pad.collectionId).catch(() => {});
+    let isCancelled = false;
+    const direct = SacredDatabase.getPadById(padSlug);
+    const hasFullPad = Boolean(
+      direct &&
+      !direct.isStub &&
+      direct.verses &&
+      direct.verses.length > 0 &&
+      (direct.verses[0]?.linesDevanagari?.length || 0) > 0 &&
+      direct.verses[0]?.linesDevanagari?.[0] !== direct.titleDevanagari
+    );
+
+    if (!hasFullPad) {
+      SacredDatabase.fetchPadBySlug(padSlug)
+        .then((resolved) => {
+          if (isCancelled || !resolved) return;
+          setDbVersion((v) => v + 1);
+          if (resolved.collectionId && !SacredDatabase.isEpicGrantha(resolved.collectionId)) {
+            SacredDatabase.fetchGranthaPadas(resolved.collectionId, resolved.slug || resolved.id).catch(() => {});
+          }
+        })
+        .catch(() => {});
+    } else if (direct?.collectionId && !SacredDatabase.isEpicGrantha(direct.collectionId)) {
+      SacredDatabase.fetchGranthaPadas(direct.collectionId, direct.slug || direct.id).catch(() => {});
     }
+
     resetScrollToTop();
-  }, [padSlug, pad?.collectionId]);
+    return () => {
+      isCancelled = true;
+    };
+  }, [padSlug]);
 
   useEffect(() => {
     if (!isZenMode) return;

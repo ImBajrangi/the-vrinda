@@ -643,6 +643,8 @@ export function App({
     Boolean(specialView);
   const { showChrome } = useScrollDirection({ autoRevealOnIdle: !isReadingChromeMode });
   // Two-tier cache: synchronous initial pre-warm (0ms cold render) prevents null flash / layout shift
+  const [continuousHandoff, setContinuousHandoff] = useState<{ pad: SacredPad; nonce: number } | null>(null);
+  const skipNextTopScrollRef = useRef(false);
   const [sadhana, setSadhana] = useState<SadhanaState>(() => loadCachedSadhanaSync());
   const [feedVersion, setFeedVersion] = useState<number>(0);
   const [currentPad, setCurrentPad] = useState<SacredPad | null>(() => {
@@ -1077,6 +1079,10 @@ export function App({
       isFirstViewEffectRef.current = false;
       return;
     }
+    if (skipNextTopScrollRef.current) {
+      skipNextTopScrollRef.current = false;
+      return;
+    }
     resetScrollToTop();
   }, [activeTab, activeGuideSlug, specialView]);
 
@@ -1216,6 +1222,7 @@ export function App({
 
   const handleSelectBook = async (granthaId: string) => {
     navigationProgress.start();
+    setContinuousHandoff(null);
     setSelectedAuthor(null);
     setReaderSearchQuery('');
     resetScrollToTop();
@@ -1274,6 +1281,7 @@ export function App({
       : (await import('./utils/transliterate')).toAsciiSlug(decodedAuthor);
 
     setSelectedPadavaliGranthaId('all');
+    setContinuousHandoff(null);
     setSelectedAuthor(canonicalName);
     setEntityLanding('saint');
     setSpecialView(null);
@@ -1838,20 +1846,52 @@ export function App({
                     setCurrentPad(p);
                     setSpecialView(null);
                     setEntityLanding(undefined);
+
+                    if (SacredDatabase.isEpicGrantha(p.collectionId)) {
+                      const mapped = mapPadToEpicChapter(p.id);
+                      if (mapped) {
+                        setSelectedEpicGranthaId(mapped.grantha);
+                        setSelectedEpicChapterId(mapped.chapter);
+                        setSelectedEpicVerseId(mapped.verseId);
+                      } else if (p.collectionId) {
+                        setSelectedEpicGranthaId(p.collectionId);
+                        if (p.chapterId) setSelectedEpicChapterId(p.chapterId);
+                        setSelectedEpicVerseId(p.id);
+                      }
+                      setActiveTab('granthas');
+                      if (typeof window !== 'undefined') {
+                        try {
+                          const u = new URL(window.location.href);
+                          u.pathname = '/';
+                          u.searchParams.set('tab', 'granthas');
+                          if (p.collectionId) u.searchParams.set('grantha', p.collectionId);
+                          window.history.pushState({}, '', u.toString());
+                        } catch {}
+                      }
+                      return;
+                    }
+
+                    skipNextTopScrollRef.current = true;
                     if (typeof window !== 'undefined') {
                       try {
                         window.localStorage.setItem('vrind_reading_mode', 'continuous');
                       } catch {}
                     }
-                    if (!SacredDatabase.isEpicGrantha(p.collectionId)) {
-                      setSelectedPadavaliGranthaId(p.collectionId || 'all');
-                    }
+                    setSelectedAuthor(null);
+                    setReaderSearchQuery('');
+                    setSelectedPadavaliGranthaId(p.collectionId || 'all');
+                    setContinuousHandoff({ pad: p, nonce: Date.now() });
                     setActiveTab('padavali');
                     if (typeof window !== 'undefined') {
                       try {
                         const u = new URL(window.location.href);
                         u.pathname = '/';
                         u.searchParams.set('tab', 'padavali');
+                        if (p.collectionId && p.collectionId !== 'all') {
+                          u.searchParams.set('grantha', p.collectionId);
+                        } else {
+                          u.searchParams.delete('grantha');
+                        }
                         u.searchParams.set('pad', p.id);
                         window.history.pushState({}, '', u.toString());
                       } catch {}
@@ -2593,6 +2633,7 @@ export function App({
                   onSelectAuthor={setSelectedAuthor}
                   selectedPadId={currentPad?.id}
                   entityLanding={entityLanding}
+                  continuousHandoff={continuousHandoff}
                   onOpenPadPage={handleReaderOpenPadPage}
                   initialPadId={
                     initialPadId ||

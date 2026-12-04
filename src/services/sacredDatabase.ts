@@ -323,10 +323,96 @@ const padasByGrantha = new Map<string, SacredPad[]>();
 const padasByRaga = new Map<string, SacredPad[]>();
 
 const loadedGranthas = new Set<string>();
+const granthaLoadedPadIds = new Map<string, Set<string>>();
+const granthaLoadedRefs = new Map<string, WeakSet<SacredPad>>();
+const ragaLoadedPadIds = new Map<string, Set<string>>();
+const ragaLoadedRefs = new Map<string, WeakSet<SacredPad>>();
 const inFlightGranthaPromises = new Map<string, Promise<SacredPad[]>>();
+const inFlightPadSlugPromises = new Map<string, Promise<SacredPad | undefined>>();
 const categoryCache = new Map<string, SacredPad[]>();
 const chapterCache = new Map<string, SacredPad[]>();
 const authorCache = new Map<string, SacredPad[]>();
+
+/**
+ * Zero-network slug -> grantha chunk inference for instant deep /pad/:slug resolution
+ * without blocking behind the 8.1 MB catalog.json download.
+ */
+function inferGranthaIdFromSlug(rawSlug: string): string | null {
+  const s = (rawSlug || '').trim().toLowerCase();
+  if (!s) return null;
+  if (/(?:^|-)bl-\d+-\d+$/i.test(s) || /^bayalees-/i.test(s) || s.includes('dhruvdas')) return 'bayalees-leela';
+  if (/^shrimad-bhagavad-gita-|^bhagavad-gita-/i.test(s)) return 'bhagavad-gita';
+  if (/^durga-saptashati-/i.test(s)) return 'durga-saptashati';
+  if (/^ramcharitmanas-/i.test(s)) return 'ramcharitmanas';
+  if (/^valmiki-ramayana-/i.test(s)) return 'valmiki-ramayana';
+  if (/^shrimad-bhagwat-|^gopi-geet/i.test(s)) return 'shrimad-bhagavatam';
+  if (/(?:^|-)hc-\d+|^hit-chaurasi|shri-hita?-harivansh|sphut-vani|radha-sudha-nidhi/i.test(s)) return 'hit-chaurasi';
+  if (/kelimal|swami-haridas/i.test(s)) return 'kelimal';
+  if (/prem-vatika|sujan-raskhan|shri-raskhan/i.test(s)) return 'raskhan-padavali';
+  if (/chandrasakhi/i.test(s)) return 'chandrasakhi-padavali';
+  if (/biharin-dev|biharindev/i.test(s)) return 'biharin-dev-vani';
+  if (/lalit-kishori|lalit-mohini/i.test(s)) return 'lalit-kishori-vani';
+  if (/nagridas|nagaridas/i.test(s)) return 'nagaridas-vani';
+  if (/narayan-swami/i.test(s)) return 'narayan-swami-vani';
+  if (/parmanand-das|paramanand-sagar/i.test(s)) return 'paramanand-sagar';
+  if (/hariram-vyas|vyas-vani/i.test(s)) return 'vyas-vani';
+  if (/kripalu-ji/i.test(s)) return 'bhakti-shatak';
+  if (/soordas|surdas|sursagar/i.test(s)) return 'sur-sagar';
+  if (/^stotra-|chalisa|ashtakam|kataksha/i.test(s)) return 'stotras';
+  return null;
+}
+
+function addToIndexedBuckets(pad: SacredPad): void {
+  let gIds = granthaLoadedPadIds.get(pad.collectionId);
+  let gRefs = granthaLoadedRefs.get(pad.collectionId);
+  if (!gIds || !gRefs) {
+    gIds = new Set<string>();
+    gRefs = new WeakSet<SacredPad>();
+    const existingG = padasByGrantha.get(pad.collectionId) || [];
+    for (const item of existingG) {
+      gIds.add(item.id);
+      gRefs.add(item);
+    }
+    granthaLoadedPadIds.set(pad.collectionId, gIds);
+    granthaLoadedRefs.set(pad.collectionId, gRefs);
+  }
+  if (!gIds.has(pad.id) && !gRefs.has(pad)) {
+    gIds.add(pad.id);
+    gRefs.add(pad);
+    const gList = padasByGrantha.get(pad.collectionId) || [];
+    gList.push(pad);
+    padasByGrantha.set(pad.collectionId, gList);
+  } else {
+    gIds.add(pad.id);
+    gRefs.add(pad);
+  }
+
+  if (pad.rag) {
+    let rIds = ragaLoadedPadIds.get(pad.rag);
+    let rRefs = ragaLoadedRefs.get(pad.rag);
+    if (!rIds || !rRefs) {
+      rIds = new Set<string>();
+      rRefs = new WeakSet<SacredPad>();
+      const existingR = padasByRaga.get(pad.rag) || [];
+      for (const item of existingR) {
+        rIds.add(item.id);
+        rRefs.add(item);
+      }
+      ragaLoadedPadIds.set(pad.rag, rIds);
+      ragaLoadedRefs.set(pad.rag, rRefs);
+    }
+    if (!rIds.has(pad.id) && !rRefs.has(pad)) {
+      rIds.add(pad.id);
+      rRefs.add(pad);
+      const rList = padasByRaga.get(pad.rag) || [];
+      rList.push(pad);
+      padasByRaga.set(pad.rag, rList);
+    } else {
+      rIds.add(pad.id);
+      rRefs.add(pad);
+    }
+  }
+}
 
 export const EPIC_GRANTHA_IDS = new Set<string>([
   'valmiki-ramayana',
@@ -460,11 +546,10 @@ export const SacredDatabase = {
     });
   },
 
-  appendPadas(rawPadas: any[]): void {
+  appendPadas(rawPadas: any[], options?: { skipDeduplicate?: boolean }): void {
     if (!rawPadas || !rawPadas.length) return;
     const normalized = rawPadas.map(normalizeCanonicalPad);
-    const affectedGranthas = new Set<string>();
-    const affectedRagas = new Set<string>();
+    let insertedNew = false;
 
     normalized.forEach((pad) => {
       const slugLookup = pad.slug ? padasBySlug.get(pad.slug.toLowerCase()) : undefined;
@@ -481,6 +566,7 @@ export const SacredDatabase = {
 
       if (!existing) {
         allPadas.push(pad);
+        insertedNew = true;
         const scopedKey = isDifferentChapterCollision ? `${pad.id}__${pad.chapterId}` : pad.id;
         padasById.set(scopedKey, pad);
       } else {
@@ -505,32 +591,11 @@ export const SacredDatabase = {
         padasBySlug.set(canonicalRef.slug.toLowerCase(), canonicalRef);
       }
 
-      affectedGranthas.add(canonicalRef.collectionId);
-      const gList = padasByGrantha.get(canonicalRef.collectionId) || [];
-      gList.push(canonicalRef);
-      padasByGrantha.set(canonicalRef.collectionId, gList);
-
-      if (canonicalRef.rag) {
-        affectedRagas.add(canonicalRef.rag);
-        const rList = padasByRaga.get(canonicalRef.rag) || [];
-        rList.push(canonicalRef);
-        padasByRaga.set(canonicalRef.rag, rList);
-      }
+      addToIndexedBuckets(canonicalRef);
     });
 
-    // Deduplicate allPadas and affected collections/ragas cleanly in O(N)
-    allPadas = deduplicatePadas(allPadas);
-    for (const colId of affectedGranthas) {
-      const list = padasByGrantha.get(colId);
-      if (list && list.length > 1 && !BASE_EPIC_IDS.has(colId)) {
-        padasByGrantha.set(colId, deduplicatePadas(list));
-      }
-    }
-    for (const ragaName of affectedRagas) {
-      const list = padasByRaga.get(ragaName);
-      if (list && list.length > 1) {
-        padasByRaga.set(ragaName, deduplicatePadas(list));
-      }
+    if (insertedNew && !options?.skipDeduplicate && allPadas.length > 1 && allPadas.length <= 600) {
+      allPadas = deduplicatePadas(allPadas);
     }
 
     clearDerivedCaches();
@@ -549,23 +614,61 @@ export const SacredDatabase = {
 
     initPromise = (async () => {
       try {
+        // Parse intent synchronously before awaiting IDB/manifest so deep /pad/:slug loads immediately in parallel
+        let requestedGrantha: string | null = null;
+        let requestedPad: string | null = null;
+        let requestedAuthor: string | null = null;
+        let requestedTab: string | null = null;
+
+        try {
+          const urlParams = new URLSearchParams(window.location.search);
+          requestedGrantha = safeDecodeDeep(urlParams.get('grantha') || '');
+          requestedPad = safeDecodeDeep(urlParams.get('pad') || '');
+          requestedAuthor = safeDecodeDeep(urlParams.get('author') || '');
+          requestedTab = urlParams.get('tab');
+
+          const pathname = window.location.pathname;
+          if (!requestedGrantha && pathname.startsWith('/grantha/')) {
+            const segs = pathname.slice('/grantha/'.length).split('/').filter(Boolean);
+            if (segs.length > 0) requestedGrantha = safeDecodeDeep(segs[0]);
+          }
+          if (!requestedPad && pathname.startsWith('/pad/')) {
+            const segs = pathname.slice('/pad/'.length).split('/').filter(Boolean);
+            if (segs.length > 0) requestedPad = safeDecodeDeep(segs[0]);
+          }
+          if (!requestedAuthor && pathname.startsWith('/sant/')) {
+            const segs = pathname.slice('/sant/'.length).split('/').filter(Boolean);
+            if (segs.length > 0) requestedAuthor = safeDecodeDeep(segs[0]);
+          }
+          if (!requestedTab && pathname === '/padavali') {
+            requestedTab = 'padavali';
+          } else if (!requestedTab && pathname === '/granthas') {
+            requestedTab = 'granthas';
+          }
+        } catch {}
+
+        const earlyPadPromise = requestedPad
+          ? this.fetchPadBySlug(requestedPad).catch(() => undefined)
+          : null;
+
         // Step 1: Instant Local Hydration (0ms local retrieval, 0 bytes network bandwidth)
         del('vrind_canonical_padas_v2').catch(() => {});
         del('vrind_manifest_v2').catch(() => {});
 
-        // Purge legacy/corrupted epic cache keys from IndexedDB (v1-v6)
-        try {
-          const allKeys = await keys();
-          for (const k of allKeys) {
-            if (typeof k === 'string') {
-              if (k.startsWith('vrind_epic_ch_v') && !k.startsWith('vrind_epic_ch_v7_')) {
-                del(k).catch(() => {});
-              } else if (k.startsWith('vrind_epic_index_v') && !k.startsWith('vrind_epic_index_v7_')) {
-                del(k).catch(() => {});
+        // Purge legacy/corrupted epic cache keys from IndexedDB (v1-v6) without blocking pad render
+        keys()
+          .then((allKeys) => {
+            for (const k of allKeys) {
+              if (typeof k === 'string') {
+                if (k.startsWith('vrind_epic_ch_v') && !k.startsWith('vrind_epic_ch_v7_')) {
+                  del(k).catch(() => {});
+                } else if (k.startsWith('vrind_epic_index_v') && !k.startsWith('vrind_epic_index_v7_')) {
+                  del(k).catch(() => {});
+                }
               }
             }
-          }
-        } catch {}
+          })
+          .catch(() => {});
 
         const cachedManifest = await get<any>('vrind_manifest_v3');
         if (cachedManifest) activeManifest = cachedManifest;
@@ -584,73 +687,42 @@ export const SacredDatabase = {
         }
 
         // Step 2: Background Manifest Revalidation & Cache Invalidation Check (~0.8 KB gz)
-        try {
-          const mRes = await fetch('/data/manifest.json');
-          if (mRes.ok) {
-            const freshManifest = await mRes.json();
-
-            // Invalidate stale grantha chunks if content hash changed
-            if (activeManifest?.granthas && freshManifest?.granthas) {
-              for (const [colId, meta] of Object.entries(freshManifest.granthas) as [string, any][]) {
-                const prevMeta = activeManifest.granthas[colId];
-                if (prevMeta && prevMeta.hash && prevMeta.hash !== meta.hash) {
-                  const staleKey = `vrind_grantha_${colId}_${prevMeta.hash}`;
-                  await del(staleKey).catch(() => {});
+        // Non-blocking when deep-linking directly into a specific pad so manifest RTT never stalls verse paint
+        const revalidateManifest = async () => {
+          try {
+            const mRes = await fetch('/data/manifest.json');
+            if (mRes.ok) {
+              const freshManifest = await mRes.json();
+              if (activeManifest?.granthas && freshManifest?.granthas) {
+                for (const [colId, meta] of Object.entries(freshManifest.granthas) as [string, any][]) {
+                  const prevMeta = activeManifest.granthas[colId];
+                  if (prevMeta && prevMeta.hash && prevMeta.hash !== meta.hash) {
+                    const staleKey = `vrind_grantha_${colId}_${prevMeta.hash}`;
+                    await del(staleKey).catch(() => {});
+                  }
                 }
               }
-            }
-
-            activeManifest = freshManifest;
-            await set('vrind_manifest_v3', freshManifest);
-          }
-        } catch {}
-
-        // Step 3: Intent-Driven Initial Preload (Eliminates unsolicited preloading)
-        let requestedGrantha: string | null = null;
-        let requestedPad: string | null = null;
-        let requestedAuthor: string | null = null;
-        let requestedTab: string | null = null;
-
-        if (typeof window !== 'undefined') {
-          try {
-            const urlParams = new URLSearchParams(window.location.search);
-            requestedGrantha = safeDecodeDeep(urlParams.get('grantha') || '');
-            requestedPad = safeDecodeDeep(urlParams.get('pad') || '');
-            requestedAuthor = safeDecodeDeep(urlParams.get('author') || '');
-            requestedTab = urlParams.get('tab');
-
-            const pathname = window.location.pathname;
-            if (!requestedGrantha && pathname.startsWith('/grantha/')) {
-              const segs = pathname.slice('/grantha/'.length).split('/').filter(Boolean);
-              if (segs.length > 0) requestedGrantha = safeDecodeDeep(segs[0]);
-            }
-            if (!requestedPad && pathname.startsWith('/pad/')) {
-              const segs = pathname.slice('/pad/'.length).split('/').filter(Boolean);
-              if (segs.length > 0) requestedPad = safeDecodeDeep(segs[0]);
-            }
-            if (!requestedAuthor && pathname.startsWith('/sant/')) {
-              const segs = pathname.slice('/sant/'.length).split('/').filter(Boolean);
-              if (segs.length > 0) requestedAuthor = safeDecodeDeep(segs[0]);
-            }
-            if (!requestedTab && pathname === '/padavali') {
-              requestedTab = 'padavali';
-            } else if (!requestedTab && pathname === '/granthas') {
-              requestedTab = 'granthas';
+              activeManifest = freshManifest;
+              await set('vrind_manifest_v3', freshManifest);
             }
           } catch {}
+        };
+
+        if (earlyPadPromise) {
+          revalidateManifest();
+          await earlyPadPromise;
+        } else {
+          await revalidateManifest();
         }
 
+        // Step 3: Intent-Driven Initial Preload (Eliminates unsolicited preloading)
         if (requestedPad) {
-          // Deep link: fetch target pad fast-path
-          await this.fetchPadBySlug(requestedPad).catch(() => {});
+          await (earlyPadPromise || this.fetchPadBySlug(requestedPad).catch(() => {}));
         } else if (requestedGrantha && requestedGrantha !== 'all') {
-          // Scripture scoped link: hydrate only target scripture
           await this.fetchGranthaPadas(requestedGrantha).catch(() => {});
         } else if (requestedAuthor) {
-          // Saint scoped link: hydrate only target author
           await this.ensureAuthorPadasLoaded(requestedAuthor).catch(() => {});
         } else if (requestedTab === 'padavali') {
-          // Padavali reader route: hydrate Hit Chaurasi default reader seed on demand
           const hitPadas = padasByGrantha.get('hit-chaurasi');
           if (!hitPadas || hitPadas.length < 80 || !hitPadas[0]?.chapterId) {
             const currentHitMeta = activeManifest?.granthas?.['hit-chaurasi'];
@@ -661,9 +733,9 @@ export const SacredDatabase = {
               const chunkRes = await fetch(`/data/granthas/${targetFile}`);
               if (chunkRes.ok) {
                 const freshHitPadas = await chunkRes.json();
-                SacredDatabase.appendPadas(freshHitPadas);
+                SacredDatabase.appendPadas(freshHitPadas, { skipDeduplicate: true });
                 loadedGranthas.add('hit-chaurasi');
-                await set(cacheKey, freshHitPadas);
+                set(cacheKey, freshHitPadas).catch(() => {});
               }
             } catch {}
           } else {
@@ -981,7 +1053,7 @@ export const SacredDatabase = {
    * Level 3: Vercel CDN static immutable chunk /data/granthas/:id.:hash.json (Edge cached, 0 Supabase egress)
    * Level 4: Supabase REST API (fallback with selected columns only)
    */
-  async fetchGranthaPadas(granthaId: string): Promise<SacredPad[]> {
+  async fetchGranthaPadas(granthaId: string, prioritySlug?: string): Promise<SacredPad[]> {
     if (!granthaId || granthaId === 'all') return allPadas;
 
     // Piece-by-piece fast path for epics: load epic index and only first chapter chunk
@@ -1013,6 +1085,56 @@ export const SacredDatabase = {
       return inFlightGranthaPromises.get(granthaId)!;
     }
 
+    const ingestChunkDataFast = (chunkData: any[]): SacredPad[] => {
+      if (!Array.isArray(chunkData) || chunkData.length === 0) return [];
+      const priorityLower = prioritySlug ? prioritySlug.replace(/\.+$/, '').toLowerCase() : '';
+      if (priorityLower && chunkData.length > 150) {
+        const matchIdx = chunkData.findIndex(
+          (item) =>
+            (item.slug && String(item.slug).toLowerCase() === priorityLower) ||
+            (item.id && String(item.id).toLowerCase() === priorityLower)
+        );
+        if (matchIdx >= 0) {
+          const prioritySlice: any[] = [];
+          if (matchIdx > 0) prioritySlice.push(chunkData[matchIdx - 1]);
+          prioritySlice.push(chunkData[matchIdx]);
+          if (matchIdx < chunkData.length - 1) prioritySlice.push(chunkData[matchIdx + 1]);
+          // Immediate 0ms paint of target pad + immediate prev/next navigation siblings
+          this.appendPadas(prioritySlice, { skipDeduplicate: true });
+        }
+      }
+      // Single-pass incremental append of full collection, then restore exact canonical grantha sequence
+      this.appendPadas(chunkData, { skipDeduplicate: true });
+      const ordered: SacredPad[] = [];
+      const seenOrdered = new Set<string>();
+      for (const raw of chunkData) {
+        const ref =
+          padasById.get(raw.id) ||
+          (raw.slug ? padasBySlug.get(String(raw.slug).toLowerCase()) : undefined);
+        if (ref && !seenOrdered.has(ref.id)) {
+          seenOrdered.add(ref.id);
+          ordered.push(ref);
+        }
+      }
+      if (ordered.length > 0) {
+        padasByGrantha.set(granthaId, ordered);
+        const idsSet = new Set<string>();
+        const refsSet = new WeakSet<SacredPad>();
+        for (const item of ordered) {
+          idsSet.add(item.id);
+          refsSet.add(item);
+        }
+        granthaLoadedPadIds.set(granthaId, idsSet);
+        granthaLoadedRefs.set(granthaId, refsSet);
+        clearDerivedCaches();
+      }
+      loadedGranthas.add(granthaId);
+      dbListeners.forEach((fn) => {
+        try { fn(); } catch {}
+      });
+      return padasByGrantha.get(granthaId) || chunkData;
+    };
+
     const fetchPromise = (async () => {
       const targetFile = granthaMeta?.file || `${granthaId}.json`;
       const cacheKey = granthaMeta?.hash ? `vrind_grantha_${granthaId}_${granthaMeta.hash}` : `vrind_grantha_${granthaId}`;
@@ -1022,21 +1144,18 @@ export const SacredDatabase = {
         const cached = await get<SacredPad[]>(cacheKey);
         const minExpected = metaCount > 0 ? Math.min(metaCount, 30) : 10;
         if (cached && Array.isArray(cached) && cached.length >= minExpected) {
-          this.appendPadas(cached);
-          loadedGranthas.add(granthaId);
-          return padasByGrantha.get(granthaId) || cached;
+          return ingestChunkDataFast(cached);
         }
 
-        // Level 3: Fetch static immutable versioned JSON chunk from Vercel CDN Edge
+        // Level 3: Fetch static immutable versioned JSON chunk from Cloudflare Edge
         try {
           const cdnRes = await fetch(`/data/granthas/${targetFile}`);
           if (cdnRes.ok) {
             const chunkData = await cdnRes.json();
-            this.appendPadas(chunkData);
-            loadedGranthas.add(granthaId);
+            const result = ingestChunkDataFast(chunkData);
             // Non-blocking IndexedDB cache persistence
             set(cacheKey, chunkData).catch(() => {});
-            return padasByGrantha.get(granthaId) || chunkData;
+            return result;
           }
         } catch (cdnErr) {
           console.warn(`CDN fetch for grantha ${granthaId} (${targetFile}) missed, checking Supabase fallback:`, cdnErr);
@@ -1065,7 +1184,7 @@ export const SacredDatabase = {
             chapterName: r.chapter_name,
             verseNumber: r.verse_number,
           }));
-          this.appendPadas(mapped);
+          this.appendPadas(mapped, { skipDeduplicate: true });
           loadedGranthas.add(granthaId);
           set(cacheKey, mapped).catch(() => {});
           return mapped;
@@ -1084,11 +1203,16 @@ export const SacredDatabase = {
   },
 
   /**
-   * Single Pada On-Demand Fetcher (0.65 KB / 650 bytes per read)
-   * Level 1: Memory -> Level 2: IndexedDB -> Level 3: Supabase targeted 1-row select
+   * Single Pada On-Demand Fetcher
+   * Level 1: Memory -> Level 2: Edge /api/pad (~1.2 KB) -> Level 3: Slug-inferred Grantha -> Level 4: IDB-cached catalog -> Supabase
    */
   async fetchPadBySlug(rawSlug: string): Promise<SacredPad | undefined> {
     if (!rawSlug) return undefined;
+    const cleanKey = rawSlug.replace(/\.+$/, '').toLowerCase();
+    const inFlightExisting = inFlightPadSlugPromises.get(cleanKey);
+    if (inFlightExisting) return inFlightExisting;
+
+    const promise = (async () => {
     const cleanDecoded = (() => {
       try {
         return decodeURIComponent(rawSlug).trim().toLowerCase();
@@ -1117,38 +1241,64 @@ export const SacredDatabase = {
       return existing;
     }
 
-    // Resolve collectionId either from in-memory record or by hydrating lightweight search catalog index
-    let targetCollectionId = existing?.collectionId;
-    if (!targetCollectionId && typeof window !== 'undefined') {
-      if (searchCatalogItems.length === 0) {
-        try {
-          const manifest = await this.getManifestAsync();
-          const catalogFile = manifest?.catalog?.file || 'catalog.json';
-          const catRes = await fetch(`/data/${catalogFile}`);
-          if (catRes.ok) {
-            const catData = await catRes.json();
-            this.loadSearchCatalog(catData);
+    // Edge single-pad API fast path (~1.2 KB JSON in Cloudflare production; safely skips HTML dev fallback)
+    if (typeof window !== 'undefined') {
+      try {
+        const apiRes = await fetch(`/api/pad?slug=${encodeURIComponent(slug)}`);
+        const ctype = apiRes.headers.get('content-type') || '';
+        if (apiRes.ok && ctype.includes('application/json')) {
+          const data = await apiRes.json();
+          if (data?.found && data?.pad) {
+            const batch = [data.pad];
+            if (data.prev) batch.push({ ...data.prev, isStub: true });
+            if (data.next) batch.push({ ...data.next, isStub: true });
+            this.appendPadas(batch, { skipDeduplicate: true });
+            const resolved = this.getPadById(data.pad.slug || data.pad.id) || this.getPadById(slug);
+            if (resolved?.collectionId && !this.isEpicGrantha(resolved.collectionId)) {
+              // Warm siblings in background without blocking initial verse paint
+              this.fetchGranthaPadas(resolved.collectionId, resolved.slug || resolved.id).catch(() => {});
+            }
+            if (resolved) return resolved;
           }
-        } catch {}
-      }
-      const normKey = slug.replace(/\.+$/, '').toLowerCase();
-      const catEntry = searchCatalogItems.find(
-        (it) => it.id === slug || it.id.replace(/\.+$/, '').toLowerCase() === normKey
-      );
-      if (catEntry?.collectionId) {
-        targetCollectionId = catEntry.collectionId;
-      }
+        }
+      } catch {}
     }
 
-    // 1. Fetch grantha chunk from CDN static storage if collectionId is known (0 Supabase egress)
+    // Resolve collectionId via in-memory record, 0ms slug pattern inference, or cached O(1) catalog
+    let targetCollectionId = existing?.collectionId || inferGranthaIdFromSlug(slug) || undefined;
     if (targetCollectionId) {
       try {
-        await this.fetchGranthaPadas(targetCollectionId);
+        await this.fetchGranthaPadas(targetCollectionId, slug);
         const updated = this.getPadById(slug) || this.getPadById(slug.replace(/\.+$/, ''));
         if (updated && !updated.isStub && updated.verses && updated.verses.length > 0 && (updated.verses[0]?.linesDevanagari?.length || 0) > 0) {
           return updated;
         }
       } catch {}
+    }
+
+    if (typeof window !== 'undefined') {
+      if (catalogByIdMap.size === 0) {
+        await this.ensureSearchCatalogLoaded().catch(() => false);
+      }
+      const stripped = slug.replace(/\.+$/, '');
+      const normKey = stripped.toLowerCase();
+      const catEntry =
+        catalogByIdMap.get(slug) ||
+        catalogByIdMap.get(stripped) ||
+        catalogByIdMap.get(normKey) ||
+        searchCatalogItems.find(
+          (it) => it.id === slug || it.id.replace(/\.+$/, '').toLowerCase() === normKey
+        );
+      if (catEntry?.collectionId && catEntry.collectionId !== targetCollectionId) {
+        targetCollectionId = catEntry.collectionId;
+        try {
+          await this.fetchGranthaPadas(targetCollectionId, slug);
+          const updated = this.getPadById(slug) || this.getPadById(stripped);
+          if (updated && !updated.isStub && updated.verses && updated.verses.length > 0 && (updated.verses[0]?.linesDevanagari?.length || 0) > 0) {
+            return updated;
+          }
+        } catch {}
+      }
     }
 
     try {
@@ -1178,6 +1328,14 @@ export const SacredDatabase = {
       console.warn(`Failed to fetch pad by slug ${slug}:`, err);
     }
     return existing;
+    })();
+
+    inFlightPadSlugPromises.set(cleanKey, promise);
+    try {
+      return await promise;
+    } finally {
+      inFlightPadSlugPromises.delete(cleanKey);
+    }
   },
 
   // Synchronous Read Methods (0ms Cold Render)

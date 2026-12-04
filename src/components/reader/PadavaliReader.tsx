@@ -97,6 +97,7 @@ interface PadavaliReaderProps {
   selectedAuthor?: string | null;
   selectedPadId?: string;
   entityLanding?: 'saint' | 'grantha';
+  continuousHandoff?: { pad: SacredPad; nonce: number } | null;
   onOpenPadPage?: (slug: string, pad?: SacredPad) => void;
   initialPadId?: string;
   onSelectGranthaId?: (granthaId: string) => void;
@@ -222,6 +223,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
   selectedAuthor: selectedAuthorProp,
   selectedPadId,
   entityLanding,
+  continuousHandoff,
   onOpenPadPage,
   initialPadId,
   onSelectGranthaId,
@@ -266,7 +268,18 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
   const [selectedAuthor, setSelectedAuthor] = useState<string | null>(
     selectedAuthorProp !== undefined ? selectedAuthorProp : null
   );
-  const [selectedChapter, setSelectedChapter] = useState<string>('all');
+  const [selectedChapter, setSelectedChapter] = useState<string>(() => {
+    const targetPad =
+      continuousHandoff?.pad ||
+      (initialPadId ? SacredDatabase.getPadById(initialPadId) : undefined);
+    if (targetPad?.collectionId && targetPad.chapterId) {
+      const chapters = SacredDatabase.getGranthaChapters(targetPad.collectionId);
+      if (chapters.length > 1 && chapters.some((c) => c.id === targetPad.chapterId || c.name === targetPad.chapterId)) {
+        return targetPad.chapterId;
+      }
+    }
+    return 'all';
+  });
   const [isChapterDropdownOpen, setIsChapterDropdownOpen] = useState<boolean>(false);
   const { isRendered: isChapterDropdownRendered, isClosing: isChapterDropdownClosing } = useSoftPresence(isChapterDropdownOpen, 220);
   const chapterDropdownRef = useRef<HTMLDivElement>(null);
@@ -288,8 +301,29 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
       window.removeEventListener('keydown', handleEsc);
     };
   }, [isChapterDropdownOpen]);
-  const [activeScrollerVerseId, setActiveScrollerVerseId] = useState<string>('');
-  const [streamLimit, setStreamLimit] = useState<number>(20);
+  const [activeScrollerVerseId, setActiveScrollerVerseId] = useState<string>(() =>
+    continuousHandoff?.pad?.id || initialPadId || ''
+  );
+  const [streamLimit, setStreamLimit] = useState<number>(() => {
+    const targetPad =
+      continuousHandoff?.pad ||
+      (initialPadId ? SacredDatabase.getPadById(initialPadId) : undefined);
+    if (targetPad?.collectionId) {
+      const chapters = SacredDatabase.getGranthaChapters(targetPad.collectionId);
+      const useChapter =
+        chapters.length > 1 &&
+        targetPad.chapterId &&
+        chapters.some((c) => c.id === targetPad.chapterId || c.name === targetPad.chapterId);
+      const list = useChapter
+        ? SacredDatabase.getPadasByChapter(targetPad.collectionId, targetPad.chapterId!)
+        : SacredDatabase.getPadasByGrantha(targetPad.collectionId);
+      const idx = list.findIndex(
+        (p) => p.id === targetPad.id || (targetPad.slug && p.slug === targetPad.slug)
+      );
+      if (idx >= 0) return Math.max(20, idx + 24);
+    }
+    return 20;
+  });
   const scrubberBtnRefs = useRef<{ [key: string]: HTMLButtonElement | null }>({});
   const isProgrammaticScrollRef = useRef<boolean>(false);
   const scrollTimeoutRef = useRef<NodeJS.Timeout | null>(null);
@@ -325,20 +359,14 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
     if (typeof window !== 'undefined') {
       localStorage.setItem('vrind_reading_mode', mode);
     }
-    pendingScrollPadIdRef.current = selectedPad.id;
-    if (mode === 'continuous' && typeof window !== 'undefined') {
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          const el = document.getElementById(`verse-stream-${selectedPad.id}`);
-          if (el) {
-            const topSafe = window.innerWidth >= 1024 ? 152 : window.innerWidth >= 768 ? 144 : 128;
-            const rect = el.getBoundingClientRect();
-            window.scrollTo({ top: Math.max(0, rect.top + window.scrollY - topSafe), behavior: 'smooth' });
-          } else {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }
-        });
-      });
+    if (mode === 'continuous') {
+      isProgrammaticScrollRef.current = true;
+      if (scrollTimeoutRef.current) clearTimeout(scrollTimeoutRef.current);
+      scrollTimeoutRef.current = setTimeout(() => {
+        isProgrammaticScrollRef.current = false;
+      }, 950);
+      pendingScrollPadIdRef.current = selectedPad.id;
+      pendingScrollInstantRef.current = false;
     }
   };
 
@@ -608,6 +636,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
 
   const initialReader = getReaderStateSync();
   const initialPad =
+    continuousHandoff?.pad ||
     (initialPadId && SacredDatabase.getPadById(initialPadId)) ||
     (initialReader.lastPadId && SacredDatabase.getPadById(initialReader.lastPadId)) ||
     allPadas[0] ||
@@ -669,15 +698,18 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
   const lastExplicitGranthaIdRef = useRef<string | undefined>(undefined);
   const initialAppliedRef = useRef(false);
   const lastExplicitPadIdRef = useRef<string | undefined>(selectedPadId || initialPadId);
+  const lastHandoffNonceRef = useRef<number | null>(null);
   const userInteractedPadRef = useRef<boolean>(false);
   const onExternalSelectPadRef = useRef(onExternalSelectPad);
   onExternalSelectPadRef.current = onExternalSelectPad;
   const onSelectAuthorPropRef = useRef(onSelectAuthorProp);
   onSelectAuthorPropRef.current = onSelectAuthorProp;
-  const selectedPadIdRef = useRef(selectedPadId);
+  const selectedPadIdRef = useRef<string | undefined>(selectedPadId);
   selectedPadIdRef.current = selectedPadId;
-  const initialPadIdRef = useRef(initialPadId);
+  const initialPadIdRef = useRef<string | undefined>(initialPadId);
   initialPadIdRef.current = initialPadId;
+  const continuousHandoffRef = useRef(continuousHandoff);
+  continuousHandoffRef.current = continuousHandoff;
   const lastFetchedAuthorKeyRef = useRef<string | null>(null);
   const authorFetchSeqRef = useRef(0);
 
@@ -700,8 +732,26 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
         return;
       }
 
+      const handoff = continuousHandoffRef.current;
+      const hasFreshHandoff = Boolean(handoff && handoff.nonce !== lastHandoffNonceRef.current);
+      const targetId = hasFreshHandoff
+        ? handoff!.pad.id
+        : (!initialAppliedRef.current ? (initialPadIdRef.current || selectedPadIdRef.current) : undefined);
+      const targetPadObj =
+        hasFreshHandoff && handoff?.pad?.collectionId === selectedGranthaId
+          ? handoff.pad
+          : targetId
+            ? SacredDatabase.getPadById(targetId)
+            : undefined;
+      const preservesTargetChapter = Boolean(
+        targetPadObj &&
+        targetPadObj.collectionId === selectedGranthaId &&
+        targetPadObj.chapterId &&
+        SacredDatabase.getGranthaChapters(selectedGranthaId).length > 1
+      );
+
       setSelectedGrantha(selectedGranthaId);
-      setSelectedChapter('all');
+      setSelectedChapter(preservesTargetChapter && targetPadObj?.chapterId ? targetPadObj.chapterId : 'all');
       setSelectedRaga('all');
       setSelectedAuthor(null);
       lastFetchedAuthorKeyRef.current = null;
@@ -718,16 +768,41 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
         if (!existing || existing.length === 0) {
           setLoadingGranthaId(selectedGranthaId);
         }
-        SacredDatabase.fetchGranthaPadas(selectedGranthaId)
+        SacredDatabase.fetchGranthaPadas(selectedGranthaId, targetPadObj?.slug || targetPadObj?.id)
           .then((loaded) => {
             if (isCancelled) return;
             setAllPadas([...SacredDatabase.getAllPadas()]);
             if (loaded && loaded.length > 0) {
-              const targetId = selectedPadIdRef.current || initialPadIdRef.current;
-              const targetPad = targetId ? loaded.find((p) => p.id === targetId || p.slug === targetId) : null;
+              const curHandoff = continuousHandoffRef.current;
+              const freshHandoffActive = Boolean(curHandoff && curHandoff.nonce !== lastHandoffNonceRef.current);
+              const activeTargetId = freshHandoffActive
+                ? curHandoff!.pad.id
+                : (!initialAppliedRef.current ? (initialPadIdRef.current || selectedPadIdRef.current) : undefined);
+              const targetPad = activeTargetId
+                ? loaded.find((p) => p.id === activeTargetId || p.slug === activeTargetId)
+                : null;
               const chosenPad = targetPad || loaded[0];
               setSelectedPad(chosenPad);
               setActiveScrollerVerseId(chosenPad.id);
+              if (targetPad) {
+                const chapters = SacredDatabase.getGranthaChapters(selectedGranthaId);
+                const useChapter =
+                  chapters.length > 1 &&
+                  targetPad.chapterId &&
+                  chapters.some((c) => c.id === targetPad.chapterId || c.name === targetPad.chapterId);
+                if (useChapter && targetPad.chapterId) {
+                  setSelectedChapter(targetPad.chapterId);
+                }
+                const scoped = useChapter && targetPad.chapterId
+                  ? SacredDatabase.getPadasByChapter(selectedGranthaId, targetPad.chapterId)
+                  : loaded;
+                const idx = scoped.findIndex((p) => p.id === targetPad.id);
+                if (idx >= 0) {
+                  setStreamLimit((prev) => Math.max(prev, idx + 24));
+                }
+                pendingScrollPadIdRef.current = targetPad.id;
+                pendingScrollInstantRef.current = true;
+              }
               onExternalSelectPadRef.current?.(chosenPad);
             }
           })
@@ -802,6 +877,58 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
   }, [selectedPadId, initialPadId]);
 
   useEffect(() => {
+    if (!continuousHandoff || continuousHandoff.nonce === lastHandoffNonceRef.current) return;
+    lastHandoffNonceRef.current = continuousHandoff.nonce;
+    const p = SacredDatabase.getPadById(continuousHandoff.pad.slug || continuousHandoff.pad.id) || continuousHandoff.pad;
+    if (!p || SacredDatabase.isEpicGrantha(p.collectionId)) return;
+
+    isProgrammaticScrollRef.current = true;
+    if (scrollTimeoutRef.current) clearTimeout(scrollTimeoutRef.current);
+    scrollTimeoutRef.current = setTimeout(() => {
+      isProgrammaticScrollRef.current = false;
+    }, 1100);
+
+    setReadingMode('continuous');
+    setSelectedAuthor(null);
+    setSelectedRaga('all');
+    setSearchQuery('');
+    setSidebarQuery('');
+
+    const colId = p.collectionId || 'all';
+    setSelectedGrantha(colId);
+    const g = SacredDatabase.getGranthaById(colId);
+    if (g?.category) setGranthaCategory(g.category as GranthaCategory);
+
+    const chapters = colId !== 'all' ? SacredDatabase.getGranthaChapters(colId) : [];
+    const useChapter = Boolean(
+      chapters.length > 1 &&
+      p.chapterId &&
+      chapters.some((c) => c.id === p.chapterId || c.name === p.chapterId)
+    );
+    const nextChapter = useChapter && p.chapterId ? p.chapterId : 'all';
+    setSelectedChapter(nextChapter);
+
+    const scopedList = useChapter && p.chapterId
+      ? SacredDatabase.getPadasByChapter(colId, p.chapterId)
+      : colId !== 'all'
+        ? SacredDatabase.getPadasByGrantha(colId)
+        : allPadas;
+    const targetIdx = scopedList.findIndex((item) => item.id === p.id || (p.slug && item.slug === p.slug));
+    if (targetIdx >= 0) {
+      setStreamLimit((prev) => Math.max(prev, targetIdx + 24));
+    }
+
+    setSelectedPad(p);
+    setActiveScrollerVerseId(p.id);
+    pendingScrollPadIdRef.current = p.id;
+    pendingScrollInstantRef.current = true;
+    handoffStabilizeIdRef.current = p.id;
+    lastStabilizedCountRef.current = 0;
+    initialAppliedRef.current = true;
+    lastExplicitPadIdRef.current = p.id;
+  }, [continuousHandoff?.nonce]);
+
+  useEffect(() => {
     if ((selectedAuthorProp || entityLanding === 'saint') && !initialPadId) {
       initialAppliedRef.current = true;
       return;
@@ -828,10 +955,28 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
         }
         if (p.collectionId && p.collectionId !== selectedGrantha) {
           setSelectedGrantha(p.collectionId);
-          setSelectedChapter(p.chapterId || 'all');
           const g = SacredDatabase.getGranthaById(p.collectionId);
           if (g?.category) {
             setGranthaCategory(g.category as GranthaCategory);
+          }
+        }
+        if (p.collectionId) {
+          const chapters = SacredDatabase.getGranthaChapters(p.collectionId);
+          const useChapter =
+            chapters.length > 1 &&
+            p.chapterId &&
+            chapters.some((c) => c.id === p.chapterId || c.name === p.chapterId);
+          if (useChapter && p.chapterId) {
+            setSelectedChapter(p.chapterId);
+          } else if (p.collectionId !== selectedGrantha) {
+            setSelectedChapter('all');
+          }
+          const scopedList = useChapter && p.chapterId
+            ? SacredDatabase.getPadasByChapter(p.collectionId, p.chapterId)
+            : SacredDatabase.getPadasByGrantha(p.collectionId);
+          const targetIdx = scopedList.findIndex((item) => item.id === p.id);
+          if (targetIdx >= 0) {
+            setStreamLimit((prev) => Math.max(prev, targetIdx + 24));
           }
         }
         // Only auto-scroll if deep-linked via an explicit URL pad slug or externally changed to another pad
@@ -839,9 +984,8 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
           (isInitialMount && Boolean(initialPadId)) ||
           (isExternalChange && !alreadyActive);
         if (shouldScroll) {
-          setTimeout(() => {
-            scrollToPadView(p.id);
-          }, 300);
+          pendingScrollPadIdRef.current = p.id;
+          pendingScrollInstantRef.current = isInitialMount;
         }
       }
     }
@@ -1370,8 +1514,11 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
   };
 
   const pendingScrollPadIdRef = useRef<string | null>(null);
+  const pendingScrollInstantRef = useRef<boolean>(false);
+  const handoffStabilizeIdRef = useRef<string | null>(null);
+  const lastStabilizedCountRef = useRef<number>(0);
 
-  const performPadCanvasScroll = useCallback((padId: string): boolean => {
+  const performPadCanvasScroll = useCallback((padId: string, instant = false): boolean => {
     if (typeof window === 'undefined') return false;
     if (readingMode === 'continuous') {
       const el = document.getElementById(`verse-stream-${padId}`);
@@ -1380,7 +1527,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
       const rect = el.getBoundingClientRect();
       const targetY = Math.max(0, rect.top + window.scrollY - clearance);
       const dist = Math.abs(targetY - window.scrollY);
-      window.scrollTo({ top: targetY, behavior: dist > 1800 ? 'auto' : 'smooth' });
+      window.scrollTo({ top: targetY, behavior: instant || dist > 1800 ? 'auto' : 'smooth' });
       return true;
     } else {
       const canvasEl = document.getElementById('reading-canvas-top');
@@ -1388,17 +1535,17 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
       const rect = canvasEl.getBoundingClientRect();
       const targetY = Math.max(0, rect.top + window.scrollY - 96);
       const dist = Math.abs(targetY - window.scrollY);
-      window.scrollTo({ top: targetY, behavior: dist > 1800 ? 'auto' : 'smooth' });
+      window.scrollTo({ top: targetY, behavior: instant || dist > 1800 ? 'auto' : 'smooth' });
       return true;
     }
   }, [readingMode]);
 
-  const scrollToPadView = useCallback((padId: string) => {
+  const scrollToPadView = useCallback((padId: string, instant = false) => {
     isProgrammaticScrollRef.current = true;
     if (scrollTimeoutRef.current) clearTimeout(scrollTimeoutRef.current);
     scrollTimeoutRef.current = setTimeout(() => {
       isProgrammaticScrollRef.current = false;
-    }, 900);
+    }, 950);
 
     // Sync desktop & mobile horizontal scrubber tracks purely horizontally
     const scrubEl = scrubberBtnRefs.current[padId];
@@ -1406,7 +1553,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
       const parentTrack = scrubEl.parentElement;
       if (parentTrack) {
         const left = Math.max(0, scrubEl.offsetLeft - parentTrack.clientWidth / 2 + scrubEl.offsetWidth / 2);
-        parentTrack.scrollTo({ left, behavior: 'smooth' });
+        parentTrack.scrollTo({ left, behavior: instant ? 'auto' : 'smooth' });
       }
     }
     centerMobileScrubberBtn(padId);
@@ -1426,14 +1573,17 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
       }
     }
 
-    if (!performPadCanvasScroll(padId)) {
+    if (!performPadCanvasScroll(padId, instant)) {
       pendingScrollPadIdRef.current = padId;
+      pendingScrollInstantRef.current = instant;
     } else {
       pendingScrollPadIdRef.current = null;
+      pendingScrollInstantRef.current = false;
     }
   }, [centerMobileScrubberBtn, performPadCanvasScroll]);
 
   const handleSelectPad = async (pad: SacredPad, options: { scroll?: boolean } = { scroll: true }) => {
+    handoffStabilizeIdRef.current = null;
     // 1. Immediately sync active verse highlight for scrubber and sidebar
     setActiveScrollerVerseId(pad.id);
 
@@ -1506,6 +1656,8 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
   };
 
   const handleSelectGrantha = async (granthaId: string) => {
+    handoffStabilizeIdRef.current = null;
+    pendingScrollPadIdRef.current = null;
     if (granthaId === selectedGrantha && !loadingGranthaId) {
       const existing = SacredDatabase.getPadasByGrantha(granthaId);
       if (existing && existing.length > 0) return;
@@ -1595,6 +1747,8 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
   }, [selectedGrantha]);
 
   const handleSelectCategory = (catId: GranthaCategory) => {
+    handoffStabilizeIdRef.current = null;
+    pendingScrollPadIdRef.current = null;
     navigationProgress.start();
     setGranthaCategory(catId);
     setSelectedAuthor(null);
@@ -1659,6 +1813,8 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
   };
 
   const handleSelectChapter = async (chapterId: string) => {
+    handoffStabilizeIdRef.current = null;
+    pendingScrollPadIdRef.current = null;
     navigationProgress.start();
     setSelectedChapter(chapterId);
     setVisibleCount(30);
@@ -2010,17 +2166,61 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
     };
   }, [readingMode, filteredPads, streamLimit, centerMobileScrubberBtn]);
 
-  // Execute deferred scroll cleanly right after React commits expanded streamLimit or mode
+  // Clear continuity lock on any manual user wheel/touch scroll so reader always moves freely afterward
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const cancelStabilize = () => {
+      handoffStabilizeIdRef.current = null;
+    };
+    window.addEventListener('wheel', cancelStabilize, { passive: true });
+    window.addEventListener('touchmove', cancelStabilize, { passive: true });
+    return () => {
+      window.removeEventListener('wheel', cancelStabilize);
+      window.removeEventListener('touchmove', cancelStabilize);
+    };
+  }, []);
+
+  // Re-arm scroll landing cleanly if background grantha hydration expands the chapter list after handoff
+  useEffect(() => {
+    const targetId = handoffStabilizeIdRef.current;
+    if (!targetId || !isActiveTab || readingMode !== 'continuous') return;
+    if (filteredPads.length > lastStabilizedCountRef.current) {
+      lastStabilizedCountRef.current = filteredPads.length;
+      const idx = filteredPads.findIndex((p) => p.id === targetId || p.slug === targetId);
+      if (idx >= 0) {
+        if (idx >= streamLimit) {
+          setStreamLimit((prev) => Math.max(prev, idx + 24));
+        }
+        pendingScrollPadIdRef.current = filteredPads[idx].id || targetId;
+        pendingScrollInstantRef.current = true;
+      }
+    }
+  }, [filteredPads.length, isActiveTab, readingMode, streamLimit]);
+
+  // Execute deferred scroll cleanly right after React commits filteredPads, chapter, or expanded streamLimit
   useEffect(() => {
     const targetId = pendingScrollPadIdRef.current;
-    if (!targetId) return;
-    const raf = requestAnimationFrame(() => {
-      if (performPadCanvasScroll(targetId)) {
-        pendingScrollPadIdRef.current = null;
+    if (!targetId || !isActiveTab) return;
+    if (readingMode === 'continuous') {
+      const idx = filteredPads.findIndex((p) => p.id === targetId || p.slug === targetId);
+      if (idx === -1) return;
+      if (idx >= streamLimit) {
+        setStreamLimit((prev) => Math.max(prev, idx + 24));
+        return;
       }
+      const scrollKey = filteredPads[idx].id || targetId;
+      const raf = requestAnimationFrame(() => {
+        const instant = pendingScrollInstantRef.current;
+        scrollToPadView(scrollKey, instant);
+      });
+      return () => cancelAnimationFrame(raf);
+    }
+    const raf = requestAnimationFrame(() => {
+      const instant = pendingScrollInstantRef.current;
+      scrollToPadView(targetId, instant);
     });
     return () => cancelAnimationFrame(raf);
-  }, [streamLimit, filteredPads, readingMode, performPadCanvasScroll]);
+  }, [isActiveTab, streamLimit, filteredPads, readingMode, selectedGrantha, selectedChapter, scrollToPadView]);
 
   // Current Pada Index in Filtered List for Prev/Next
   const currentIdx = filteredPads.findIndex((p) => p.id === selectedPad.id);
