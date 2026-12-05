@@ -586,13 +586,8 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
     }
   }, [selectedGrantha, selectedChapter]);
 
-  // Desktop Sidebar Pada List Elastic Sliding Indicator
+  // Desktop sidebar list refs for scrolling selected pad into view
   const sidebarItemRefs = useRef<{ [key: string]: HTMLElement | null }>({});
-  const [sidebarPillStyle, setSidebarPillStyle] = useState<{ top: number; height: number; ready: boolean }>({
-    top: 0,
-    height: 0,
-    ready: false,
-  });
 
   // Mobile Horizontal Carousel Elastic Sliding Indicator
   const mobilePadRefs = useRef<{ [key: string]: HTMLElement | null }>({});
@@ -2057,25 +2052,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
     );
   }, [filteredPads, sidebarQuery]);
 
-  // Synchronize dynamic vertical elastic sliding pill in desktop sidebar
-  useEffect(() => {
-    const updateSidebarPill = () => {
-      const el = sidebarItemRefs.current[selectedPad.id];
-      if (el) {
-        setSidebarPillStyle({
-          top: el.offsetTop,
-          height: el.offsetHeight,
-          ready: true,
-        });
-      } else {
-        setSidebarPillStyle((prev) => ({ ...prev, ready: false }));
-      }
-    };
-
-    updateSidebarPill();
-    const timer = setTimeout(updateSidebarPill, 40);
-    return () => clearTimeout(timer);
-  }, [selectedPad.id, displayedSidebarPads, visibleCount]);
+  // (Vertical sidebar sliding pill removed cleanly so multi-line rows never overlap)
 
   // Synchronize dynamic horizontal elastic sliding pill in mobile carousel
   useEffect(() => {
@@ -3210,19 +3187,8 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                   </div>
                 </div>
 
-                {/* Unified Scannable List with Dynamic Elastic Sliding Bouncy Indicator */}
+                {/* Unified Scannable List (Zero-overlap direct active state) */}
                 <div className="relative flex-1 overflow-y-auto p-2 flex flex-col gap-1 custom-scroll">
-                  {sidebarPillStyle.ready && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute left-2 right-2 rounded-2xl bg-[#FEF08A] pointer-events-none transition-[transform,height] duration-[340ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[transform,height] z-0"
-                      style={{
-                        transform: `translate3d(0, ${sidebarPillStyle.top}px, 0)`,
-                        height: `${sidebarPillStyle.height}px`,
-                        top: 0,
-                      }}
-                    />
-                  )}
 
                   {displayedSidebarPads.length === 0 ? (
                     <div className="p-6 text-center text-xs text-[#475569] font-serif space-y-2.5">
@@ -3266,7 +3232,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                             }
                           }}
                           className={`group relative z-10 px-3 py-2.5 rounded-2xl flex items-start gap-2.5 cursor-pointer select-none transition-colors duration-200 no-underline ${isSelected
-                              ? 'text-[#0F172A] vrind-on-gold'
+                              ? 'bg-[#FEF08A] text-[#0F172A] font-semibold vrind-on-gold'
                               : 'hover:bg-black/5 text-[#0F172A]'
                             }`}
                         >

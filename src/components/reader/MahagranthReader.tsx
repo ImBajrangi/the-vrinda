@@ -784,36 +784,7 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
     return list;
   }, [epicIndex, tocFilterSection, chapterSearchQuery]);
 
-  // Chapter List Elastic Sliding Indicator
-  const chapterItemRefs = useRef<{ [key: string]: HTMLElement | null }>({});
-  const [chapterPillStyle, setChapterPillStyle] = useState<{ top: number; height: number; ready: boolean }>({
-    top: 0,
-    height: 0,
-    ready: false,
-  });
-
-  useEffect(() => {
-    const updateChapterPill = () => {
-      const el = chapterItemRefs.current[selectedChapterId];
-      if (el && el.offsetParent !== null) {
-        const nextTop = el.offsetTop;
-        const nextHeight = el.offsetHeight;
-        setChapterPillStyle((prev) =>
-          prev.ready && prev.top === nextTop && prev.height === nextHeight
-            ? prev
-            : { top: nextTop, height: nextHeight, ready: true }
-        );
-      } else {
-        setChapterPillStyle((prev) => (prev.ready ? { ...prev, ready: false } : prev));
-      }
-    };
-    const frame = requestAnimationFrame(updateChapterPill);
-    window.addEventListener('resize', updateChapterPill);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener('resize', updateChapterPill);
-    };
-  }, [selectedChapterId, filteredChapters]);
+  // Chapter list uses direct crisp row highlighting (avoids vertical sliding bar overlap on variable-height rows)
 
   // Quick Jump Shloka Grid 2D Elastic Sliding Indicator
   const shlokaGridRefs = useRef<{ [key: string]: HTMLButtonElement | null }>({});
@@ -1684,20 +1655,8 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
                 )}
               </div>
 
-              {/* Scrollable Chapters List with Elastic Sliding Active Bar */}
+              {/* Scrollable Chapters List (Clean zero-overlap active highlighting) */}
               <div className="relative flex-1 overflow-y-auto p-2 space-y-1">
-                {/* Dynamic Elastic Sliding Indicator for Active Chapter */}
-                {chapterPillStyle.ready && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute left-2 right-2 rounded-[8px] bg-[#FEF08A] pointer-events-none transition-[transform,height] duration-[340ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[transform,height] z-0 shadow-2xs"
-                    style={{
-                      transform: `translate3d(0, ${chapterPillStyle.top}px, 0)`,
-                      height: `${chapterPillStyle.height}px`,
-                      top: 0,
-                    }}
-                  />
-                )}
                 {loadingGranthaId || loadingIndex ? (
                   <div className="py-16 flex flex-col items-center justify-center text-center space-y-2">
                     <IOSSpinner size="sm" theme="amber" />
@@ -1709,9 +1668,6 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
                     return (
                       <a
                         key={ch.id}
-                        ref={(el) => {
-                          chapterItemRefs.current[ch.id] = el;
-                        }}
                         href={`/grantha/${encodeURIComponent(selectedGranthaId)}/${encodeURIComponent(ch.id)}`}
                         style={{ contentVisibility: 'auto', containIntrinsicSize: 'auto 56px' }}
                         onClick={(e) => {
@@ -1720,21 +1676,29 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
                             handleSelectChapter(ch.id);
                           }
                         }}
-                        className={`relative z-10 w-full text-left p-2.5 rounded-[8px] text-xs font-semibold flex items-center justify-between transition-colors duration-150 cursor-pointer select-none no-underline ${
+                        className={`relative z-10 w-full text-left p-2.5 rounded-[10px] text-xs font-semibold flex items-center justify-between transition-colors duration-150 cursor-pointer select-none no-underline ${
                           isSelected
-                            ? chapterPillStyle.ready
-                              ? 'text-[#18181B] font-semibold vrind-on-gold'
-                              : 'bg-[#FEF08A] text-[#18181B] font-semibold shadow-2xs vrind-on-gold'
-                            : 'hover:bg-white/80 text-neutral-700'
+                            ? 'bg-[#FEF08A] text-[#422006] font-semibold vrind-on-gold'
+                            : 'hover:bg-white/80 dark:hover:bg-white/5 text-neutral-700 dark:text-[#EAE3D2]'
                         }`}
                       >
                         <div className="min-w-0 pr-2">
                           <div className="truncate font-serif">{ch.openingLine || ch.name}</div>
-                          <div className="text-[10px] text-neutral-400 font-mono mt-0.5 truncate">
+                          <div
+                            className={`text-[10px] font-mono mt-0.5 truncate ${
+                              isSelected ? 'text-[#5C3D11]' : 'text-neutral-500 dark:text-[#9C9282]'
+                            }`}
+                          >
                             {ch.openingLine ? ch.name : ch.section}
                           </div>
                         </div>
-                        <span className="text-[10px] font-mono shrink-0 px-1.5 py-0.5 rounded-[4px] bg-black/5">
+                        <span
+                          className={`text-[10px] font-mono shrink-0 px-1.5 py-0.5 rounded-[5px] ${
+                            isSelected
+                              ? 'bg-[#422006]/10 text-[#422006]'
+                              : 'bg-black/5 dark:bg-white/10 text-neutral-600 dark:text-[#C4BCAE]'
+                          }`}
+                        >
                           {ch.verseCount} {currentEpicConfig.verseTerm}
                         </span>
                       </a>
