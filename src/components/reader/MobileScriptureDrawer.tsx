@@ -565,16 +565,23 @@ export const MobileScriptureDrawer: React.FC<MobileScriptureDrawerProps> = ({
           )}
         </div>
 
-        {/* Category Horizontal Filter Strip */}
+        {/* Category Horizontal Filter Strip (Generous spacing & 38px accessible touch targets) */}
         {categories && categories.length > 0 && (
-          <div className="px-5 pb-2.5 shrink-0 bg-white border-b border-stone-100">
-            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+          <div className="px-4 pb-2.5 shrink-0 bg-white dark:bg-[#1C1713] border-b border-stone-100 dark:border-[#2C241C]">
+            <div
+              className={
+                categories.length <= 3
+                  ? 'grid grid-cols-3 gap-2 py-0.5'
+                  : 'flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5'
+              }
+            >
               {categories.map((cat) => {
                 const isActive = activeCategory === cat.id;
                 return (
                   <button
                     key={cat.id}
                     type="button"
+                    aria-pressed={isActive}
                     onClick={() => {
                       triggerHaptic(8);
                       if (document.activeElement === searchInputRef.current) {
@@ -583,10 +590,10 @@ export const MobileScriptureDrawer: React.FC<MobileScriptureDrawerProps> = ({
                       }
                       onCategoryChange?.(cat.id);
                     }}
-                    className={`h-8 px-3.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer select-none shrink-0 ${
+                    className={`h-9 px-3 rounded-full text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer select-none flex items-center justify-center shrink-0 ${
                       isActive
-                        ? 'bg-[#FEF08A] text-[#78350F] font-bold shadow-xs border border-amber-300/60'
-                        : 'bg-stone-100 text-stone-600 active:bg-stone-200 border border-stone-200/40'
+                        ? 'bg-[#FEF08A] text-[#422006] vrind-on-gold font-bold border border-amber-300/60'
+                        : 'bg-stone-100 dark:bg-[#261F18] text-stone-700 dark:text-[#EAE3D2] active:bg-stone-200 border border-stone-200/50 dark:border-[#3A3024]'
                     }`}
                   >
                     {cat.label}
@@ -598,12 +605,13 @@ export const MobileScriptureDrawer: React.FC<MobileScriptureDrawerProps> = ({
         )}
 
         {/* Section / Kanda Two-Step Direct Dial Strip & View Mode Toggle */}
-        <div className="px-4 py-2 shrink-0 bg-[#FAF8F5] border-b border-stone-200/60 flex items-center justify-between gap-2 min-h-[44px]">
+        <div className="px-4 py-2.5 shrink-0 bg-[#FAF8F5] dark:bg-[#17130F] border-b border-stone-200/60 dark:border-[#2C241C] flex items-center justify-between gap-2 min-h-[50px]">
           {hasMultipleMultiItemSections ? (
-            /* Horizontal Scrollable Kanda/Section Pills */
-            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 min-w-0 flex-1">
+            /* Horizontal Scrollable Kanda/Section Pills with clean right gutter before view switcher */
+            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5 pr-2 min-w-0 flex-1">
               <button
                 type="button"
+                aria-pressed={selectedSection === null}
                 onClick={() => {
                   triggerHaptic(6);
                   if (document.activeElement === searchInputRef.current) {
@@ -612,10 +620,10 @@ export const MobileScriptureDrawer: React.FC<MobileScriptureDrawerProps> = ({
                   }
                   setSelectedSection(null);
                 }}
-                className={`h-7 px-3 rounded-full text-[11px] font-serif whitespace-nowrap transition-colors cursor-pointer select-none shrink-0 ${
+                className={`h-8 px-3.5 rounded-full text-[11.5px] font-serif whitespace-nowrap transition-colors cursor-pointer select-none shrink-0 ${
                   selectedSection === null
-                    ? 'bg-[#FEF08A] text-[#78350F] font-bold shadow-2xs border border-amber-300/80'
-                    : 'bg-white text-stone-600 border border-stone-200/60 hover:text-stone-900 active:bg-stone-100'
+                    ? 'bg-[#FEF08A] text-[#422006] vrind-on-gold font-bold border border-amber-300/80'
+                    : 'bg-white dark:bg-[#241D15] text-stone-700 dark:text-[#EAE3D2] border border-stone-200/70 dark:border-[#3A3024] hover:text-stone-900 active:bg-stone-100'
                 }`}
               >
                 सभी ({items.length})
@@ -627,6 +635,7 @@ export const MobileScriptureDrawer: React.FC<MobileScriptureDrawerProps> = ({
                   <button
                     key={sect}
                     type="button"
+                    aria-pressed={isSelected}
                     onClick={() => {
                       triggerHaptic(6);
                       if (document.activeElement === searchInputRef.current) {
@@ -635,13 +644,13 @@ export const MobileScriptureDrawer: React.FC<MobileScriptureDrawerProps> = ({
                       }
                       setSelectedSection(sect);
                     }}
-                    className={`h-7 px-3 rounded-full text-[11px] font-serif whitespace-nowrap transition-colors cursor-pointer select-none shrink-0 ${
+                    className={`h-8 px-3.5 rounded-full text-[11.5px] font-serif whitespace-nowrap transition-colors cursor-pointer select-none shrink-0 ${
                       isSelected
-                        ? 'bg-[#FEF08A] text-[#78350F] font-bold shadow-2xs border border-amber-300/80'
-                        : 'bg-white text-stone-600 border border-stone-200/60 hover:text-stone-900 active:bg-stone-100'
+                        ? 'bg-[#FEF08A] text-[#422006] vrind-on-gold font-bold border border-amber-300/80'
+                        : 'bg-white dark:bg-[#241D15] text-stone-700 dark:text-[#EAE3D2] border border-stone-200/70 dark:border-[#3A3024] hover:text-stone-900 active:bg-stone-100'
                     }`}
                   >
-                    {sect} {sectCount > 0 && <span className="opacity-70 text-[9.5px]">({sectCount})</span>}
+                    {sect} {sectCount > 0 && <span className="opacity-75 text-[10px]">({sectCount})</span>}
                   </button>
                 );
               })}
@@ -649,47 +658,57 @@ export const MobileScriptureDrawer: React.FC<MobileScriptureDrawerProps> = ({
           ) : (
             /* Clean single-section counter when all items are displayed together */
             <div className="flex items-center gap-2 min-w-0 flex-1 py-0.5">
-              <span className="text-[11px] font-serif font-semibold text-stone-600 truncate">
+              <span className="text-[11.5px] font-serif font-semibold text-stone-600 dark:text-[#C4BCAE] truncate">
                 कुल {items.length} {title.includes('पद') ? 'पद' : 'अध्याय / सर्ग'} उपलब्ध
               </span>
             </div>
           )}
 
-          {/* View Mode Toggle: List vs Compact Grid with Sliding Active Capsule */}
-          <div className="relative flex items-center bg-stone-200/70 p-0.5 rounded-[10px] shrink-0">
-            <span
-              aria-hidden="true"
-              className="absolute top-0.5 bottom-0.5 left-0.5 w-6 rounded-[8px] bg-white shadow-2xs pointer-events-none transition-transform duration-[260ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
-              style={{
-                transform: `translate3d(${viewMode === 'grid' ? '24px' : '0px'}, 0, 0)`,
-              }}
-            />
-            <button
-              type="button"
-              onClick={() => {
-                triggerHaptic(6);
-                setViewMode('list');
-              }}
-              className={`relative z-10 w-6 h-6 rounded-[8px] flex items-center justify-center transition-colors cursor-pointer ${
-                viewMode === 'list' ? 'text-stone-900' : 'text-stone-500 hover:text-stone-800'
-              }`}
-              title="विस्तृत सूची (List View)"
+          {/* Separated View Mode Toggle: List vs Compact Grid (High contrast in light & dark) */}
+          <div className="pl-2.5 border-l border-amber-900/15 dark:border-[#3A3024] shrink-0">
+            <div
+              role="group"
+              aria-label="सूची या ग्रिड दृश्य"
+              className="relative flex items-center bg-[#EFE9DF] dark:bg-[#261F18] border border-amber-900/10 dark:border-[#3A3024] p-1 rounded-full shrink-0"
             >
-              <List className="w-3.5 h-3.5" />
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                triggerHaptic(6);
-                setViewMode('grid');
-              }}
-              className={`relative z-10 w-6 h-6 rounded-[8px] flex items-center justify-center transition-colors cursor-pointer ${
-                viewMode === 'grid' ? 'text-stone-900' : 'text-stone-500 hover:text-stone-800'
-              }`}
-              title="त्वरित संख्या ग्रिड (Grid View)"
-            >
-              <LayoutGrid className="w-3.5 h-3.5" />
-            </button>
+              <span
+                aria-hidden="true"
+                className="absolute top-1 bottom-1 left-1 w-7 rounded-full bg-[#FEF08A] pointer-events-none transition-transform duration-[260ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+                style={{
+                  transform: `translate3d(${viewMode === 'grid' ? '28px' : '0px'}, 0, 0)`,
+                }}
+              />
+              <button
+                type="button"
+                aria-pressed={viewMode === 'list'}
+                aria-label="विस्तृत सूची (List View)"
+                onClick={() => {
+                  triggerHaptic(6);
+                  setViewMode('list');
+                }}
+                className={`relative z-10 w-7 h-7 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
+                  viewMode === 'list' ? 'text-[#422006] vrind-on-gold' : 'text-stone-600 dark:text-[#C4BCAE]'
+                }`}
+                title="विस्तृत सूची (List View)"
+              >
+                <List className="w-3.5 h-3.5" />
+              </button>
+              <button
+                type="button"
+                aria-pressed={viewMode === 'grid'}
+                aria-label="त्वरित संख्या ग्रिड (Grid View)"
+                onClick={() => {
+                  triggerHaptic(6);
+                  setViewMode('grid');
+                }}
+                className={`relative z-10 w-7 h-7 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
+                  viewMode === 'grid' ? 'text-[#422006] vrind-on-gold' : 'text-stone-600 dark:text-[#C4BCAE]'
+                }`}
+                title="त्वरित संख्या ग्रिड (Grid View)"
+              >
+                <LayoutGrid className="w-3.5 h-3.5" />
+              </button>
+            </div>
           </div>
         </div>
 

@@ -185,6 +185,19 @@ export const FloatingNavbar: React.FC<FloatingNavbarProps> = ({
         }`}
       >
         <div ref={trackRef} dir="ltr" className="relative flex-1 min-w-0 h-full flex items-center gap-[3px]">
+          {/* Layer 0 (z-[1]): Resting capsule seats ALWAYS sit below z-[5] slider so active yellow pill is never covered */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 z-[1] flex items-center gap-[3px] pointer-events-none"
+          >
+            {TABS.map((tab) => (
+              <span
+                key={`seat-${tab.id}`}
+                className="flex-1 min-w-0 h-full rounded-full bg-[#FAF6EE] dark:bg-[#241D15]"
+              />
+            ))}
+          </div>
+
           {/* Layer 1 (z-[5]): True cylindrical flat matte sliding pill */}
           <div
             data-testid="floating-nav-slider"
@@ -219,23 +232,18 @@ export const FloatingNavbar: React.FC<FloatingNavbarProps> = ({
                     onSelectTab(tab.id);
                   }
                 }}
-                className={`relative z-10 flex-1 min-w-0 border-0 h-[48px] rounded-full flex flex-col items-center justify-center gap-[2px] px-1 cursor-pointer touch-manipulation select-none active:scale-95 ${isActive ? 'vrind-on-gold' : ''}`}
+                className={`relative z-10 flex-1 min-w-0 border-0 bg-transparent h-[48px] rounded-full flex flex-col items-center justify-center gap-[2px] px-1 cursor-pointer touch-manipulation select-none active:scale-95 ${isActive ? 'vrind-on-gold' : ''}`}
               >
-                {/* Layer 0 (z-0): Soft warm capsule seat distinguishes every item at rest */}
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-0 z-0 rounded-full bg-[#FAF6EE] pointer-events-none"
-                />
                 <Icon
                   className={`relative z-10 shrink-0 transition-colors duration-200 ${
                     isActive
-                      ? 'w-[18px] h-[18px] stroke-[2.3] text-[#78350F]'
-                      : 'w-[16px] h-[16px] stroke-[2] text-[#71717A]'
+                      ? 'w-[18px] h-[18px] stroke-[2.3] text-[#422006]'
+                      : 'w-[16px] h-[16px] stroke-[2] text-[#71717A] dark:text-[#C4BCAE]'
                   }`}
                 />
                 <span
                   className={`relative z-10 text-[9.5px] leading-none font-sans tracking-tight truncate max-w-full transition-colors duration-200 ${
-                    isActive ? 'font-bold text-[#78350F]' : 'font-semibold text-[#52525B]'
+                    isActive ? 'font-bold text-[#422006]' : 'font-semibold text-[#52525B] dark:text-[#EAE3D2]'
                   }`}
                 >
                   {tab.label}
