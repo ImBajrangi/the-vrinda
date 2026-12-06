@@ -765,7 +765,8 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
 
       if (selectedGranthaId !== 'all') {
         const existing = SacredDatabase.getPadasByGrantha(selectedGranthaId);
-        if (!existing || existing.length === 0) {
+        const expectedCount = SacredDatabase.getGranthaById(selectedGranthaId)?.count || 0;
+        if (!existing || existing.length === 0 || (expectedCount > 0 && existing.length < expectedCount) || Boolean(existing[0]?.isStub)) {
           setLoadingGranthaId(selectedGranthaId);
         }
         SacredDatabase.fetchGranthaPadas(selectedGranthaId, targetPadObj?.slug || targetPadObj?.id)
@@ -1713,7 +1714,13 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
     let isCancelled = false;
     if (selectedGrantha !== 'all') {
       const existing = SacredDatabase.getPadasByGrantha(selectedGrantha);
-      if (!existing || existing.length === 0) {
+      const expectedCount = SacredDatabase.getGranthaById(selectedGrantha)?.count || 0;
+      const needsHydration =
+        !existing ||
+        existing.length === 0 ||
+        (expectedCount > 0 && existing.length < expectedCount) ||
+        Boolean(existing[0]?.isStub);
+      if (needsHydration) {
         setLoadingGranthaId(selectedGrantha);
       }
       SacredDatabase.fetchGranthaPadas(selectedGrantha)
@@ -1758,17 +1765,19 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
     setSidebarQuery('');
 
     if (catId === 'all') {
-      // Keep or reset
+      requestAnimationFrame(() => navigationProgress.done());
     } else if (catId === 'authors') {
       setSelectedGrantha('all');
+      requestAnimationFrame(() => navigationProgress.done());
     } else {
       const catGranthas = allGranthas.filter((g) => g.category === catId);
       const isCurrentInCat = catGranthas.some((g) => g.id === selectedGrantha);
       if (!isCurrentInCat && catGranthas.length > 0) {
-        handleSelectGrantha(catGranthas[0].id);
+        void handleSelectGrantha(catGranthas[0].id);
+      } else {
+        requestAnimationFrame(() => navigationProgress.done());
       }
     }
-    requestAnimationFrame(() => navigationProgress.done());
   };
 
   const handleSelectAuthor = async (authorName: string | null) => {
@@ -1785,12 +1794,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
     setSelectedRaga('all');
     setVisibleCount(30);
     if (cleanAuthor) {
-      const existing = SacredDatabase.getPadasByAuthor(cleanAuthor).filter(
-        (p) => !SacredDatabase.isEpicGrantha(p.collectionId)
-      );
-      if (existing.length === 0) {
-        setLoadingAuthor(true);
-      }
+      setLoadingAuthor(true);
       try {
         const loaded = await SacredDatabase.ensureAuthorPadasLoaded(cleanAuthor);
         if (authorFetchSeqRef.current !== seq) return;
@@ -1825,13 +1829,26 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
     }
 
     if (targetGrantha !== 'all') {
-      await SacredDatabase.fetchGranthaPadas(targetGrantha);
-      setAllPadas([...SacredDatabase.getAllPadas()]);
+      const existing = SacredDatabase.getPadasByGrantha(targetGrantha);
+      const expected = SacredDatabase.getGranthaById(targetGrantha)?.count || 0;
+      if (!existing || existing.length === 0 || (expected > 0 && existing.length < expected) || Boolean(existing[0]?.isStub)) {
+        setLoadingGranthaId(targetGrantha);
+      }
+      try {
+        await SacredDatabase.fetchGranthaPadas(targetGrantha);
+        setAllPadas([...SacredDatabase.getAllPadas()]);
+      } finally {
+        setLoadingGranthaId(null);
+      }
     }
 
     const chapterPads = chapterId === 'all'
       ? SacredDatabase.getPadasByGrantha(targetGrantha)
       : SacredDatabase.getPadasByChapter(targetGrantha, chapterId);
+
+    if (chapterId !== 'all' && selectedRaga !== 'all' && !chapterPads.some((p) => p.rag === selectedRaga)) {
+      setSelectedRaga('all');
+    }
 
     const cleanTarget = chapterId.replace(/^(ch|leela|adhyay|sarga)-/, '').trim().toLowerCase();
     const target = chapterPads[0] || allPadas.find(
@@ -1893,13 +1910,27 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
     setSelectedRaga(raga);
     setSidebarQuery('');
     setVisibleCount(30);
-    const matching = allPadas.filter((p) => {
-      const matchG = selectedGrantha === 'all' || p.collectionId === selectedGrantha;
-      const matchR = raga === 'all' || p.rag === raga;
-      return matchG && matchR;
-    });
+
+    let activeChapter = selectedChapter;
+    if (selectedChapter !== 'all' && selectedGrantha !== 'all' && raga !== 'all') {
+      const chPads = SacredDatabase.getPadasByChapter(selectedGrantha, selectedChapter);
+      if (!chPads.some((p) => p.rag === raga)) {
+        activeChapter = 'all';
+        setSelectedChapter('all');
+      }
+    }
+
+    const basePool = selectedAuthor
+      ? SacredDatabase.getPadasByAuthor(selectedAuthor).filter((p) => !SacredDatabase.isEpicGrantha(p.collectionId))
+      : selectedGrantha !== 'all'
+        ? (activeChapter !== 'all'
+            ? SacredDatabase.getPadasByChapter(selectedGrantha, activeChapter)
+            : SacredDatabase.getPadasByGrantha(selectedGrantha))
+        : allPadas;
+    const matching = basePool.filter((p) => raga === 'all' || p.rag === raga);
     if (matching.length > 0) {
       setSelectedPad(matching[0]);
+      setActiveScrollerVerseId(matching[0].id);
     }
     requestAnimationFrame(() => {
       navigationProgress.done();
@@ -2819,6 +2850,14 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                     ? (hierarchyAuthors.length || 764)
                     : (allGranthas.filter((g) => g.category === cat.id).length ||
                        (cat.id === 'rasik-vani' ? 16 : cat.id === 'kavya' ? 6 : cat.id === 'dham-leela' ? 2 : 0));
+              const isCatLoading =
+                cat.id === 'authors'
+                  ? loadingAuthor
+                  : Boolean(
+                      loadingGranthaId &&
+                        (cat.id === 'all' ||
+                          allGranthas.some((g) => g.id === loadingGranthaId && g.category === cat.id))
+                    );
               return (
                 <button
                   key={cat.id}
@@ -2826,6 +2865,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                     categoryRefs.current[cat.id] = el;
                   }}
                   type="button"
+                  aria-busy={isCatLoading}
                   onClick={() => {
                     handleSelectCategory(cat.id);
                   }}
@@ -2836,6 +2876,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                       : 'text-[#64748B] hover:text-[#0F172A] hover:bg-neutral-100/50'
                     }`}
                 >
+                  {isCatLoading && <IOSSpinner size="xs" theme="amber" />}
                   <span>{cat.label}</span>
                   <span
                     className={`ml-0.5 text-[10px] font-mono font-bold ${isActive ? 'text-[#78350F]' : 'text-[#475569]'
@@ -2885,6 +2926,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                 </button>
                 {hierarchyAuthors.slice(0, 35).map((a) => {
                   const isActive = selectedAuthor === a.name;
+                  const isAuthorLoading = loadingAuthor && isActive;
                   return (
                     <button
                       key={a.name}
@@ -2892,6 +2934,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                         granthaRefs.current[a.name] = el;
                       }}
                       type="button"
+                      aria-busy={isAuthorLoading}
                       onClick={() => handleSelectAuthor(a.name)}
                       className={`relative z-10 flex-1 min-w-max justify-center px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors duration-150 cursor-pointer select-none inline-flex items-center gap-1.5 ${isActive
                           ? granthaPillStyle.ready
@@ -2900,6 +2943,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                           : 'text-[#64748B] hover:text-[#0F172A] hover:bg-neutral-100/50'
                         }`}
                     >
+                      {isAuthorLoading && <IOSSpinner size="xs" theme="amber" />}
                       <span>{a.name}</span>
                       <span className={`ml-1 text-[10px] font-mono font-bold ${isActive ? 'text-[#78350F]' : 'text-[#475569]'}`}>
                         ({a.verseCount})
@@ -3157,8 +3201,9 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                       </span>
                     </div>
                     <div className="flex items-center gap-1 shrink-0">
-                      <span className="text-[11px] font-mono font-semibold px-2 py-0.5 rounded-full bg-[#FAF7F0] text-[#92400E]">
-                        {displayedSidebarPads.length} पद
+                      <span className="inline-flex items-center gap-1 text-[11px] font-mono font-semibold px-2 py-0.5 rounded-full bg-[#FAF7F0] text-[#92400E]">
+                        {(loadingGranthaId || loadingAuthor) && <IOSSpinner size="xs" theme="amber" />}
+                        <span>{displayedSidebarPads.length} पद</span>
                       </span>
                       <button
                         type="button"
@@ -3202,6 +3247,14 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                 <div className="relative flex-1 overflow-y-auto p-2 flex flex-col gap-1 custom-scroll">
 
                   {displayedSidebarPads.length === 0 ? (
+                    (loadingGranthaId || loadingAuthor) ? (
+                      <div role="status" aria-busy="true" className="p-8 flex flex-col items-center justify-center text-center space-y-2.5">
+                        <IOSSpinner size="sm" theme="amber" />
+                        <p className="text-xs font-serif font-semibold text-[#78350F] dark:text-[#FEF08A]">
+                          ग्रंथ के पद संकलित हो रहे हैं...
+                        </p>
+                      </div>
+                    ) : (
                     <div className="p-6 text-center text-xs text-[#475569] font-serif space-y-2.5">
                       <p>
                         {sidebarQuery || searchQuery
@@ -3225,8 +3278,10 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                         सभी पद देखें (फ़िल्टर हटाएं)
                       </button>
                     </div>
+                    )
                   ) : (
-                    displayedSidebarPads.slice(0, visibleCount).map((pad, idx) => {
+                    <>
+                    {displayedSidebarPads.slice(0, visibleCount).map((pad, idx) => {
                       const isSelected = selectedPad.id === pad.id;
                       const isCurrentlyPlaying = activePlayingPadId === pad.id && isPlaying;
                       return (
@@ -3304,7 +3359,14 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                           </button>
                         </a>
                       );
-                    })
+                    })}
+                    {(loadingGranthaId || loadingAuthor) && (
+                      <div role="status" aria-busy="true" className="px-3 py-2.5 mt-1 rounded-2xl bg-[#FAF8F4] dark:bg-[#221B14] border border-amber-900/10 flex items-center justify-center gap-2 text-xs font-serif text-[#78350F] dark:text-[#FEF08A]">
+                        <IOSSpinner size="xs" theme="amber" />
+                        <span>अवशेष पद लोड हो रहे हैं...</span>
+                      </div>
+                    )}
+                    </>
                   )}
 
                   {visibleCount < displayedSidebarPads.length && (
@@ -3411,6 +3473,12 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                     • कुल {formatDevanagariNumerals(displayedSidebarPads.length || filteredPads.length)} पद संकलित
                   </span>
                 </div>
+              )}
+              {(loadingGranthaId || loadingAuthor) && (
+                <span role="status" aria-busy="true" className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FEF08A]/85 text-[#422006] vrind-on-gold text-[11px] font-serif font-semibold shrink-0">
+                  <IOSSpinner size="xs" theme="amber" />
+                  <span>संकलन लोड हो रहा है...</span>
+                </span>
               )}
             </div>
 
@@ -3520,16 +3588,12 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                 </div>
               </div>
 
-              {/* Sticky Mobile Minimal Cylindrical Floating Bar */}
+              {/* Relative Mobile Minimal Cylindrical Pad Scrubber (Non-sticky so it never collides with MobileReaderHeader) */}
               <div
                 data-testid="mobile-verse-scrubber-bar"
-                className="md:hidden sticky top-[62px] z-30 pt-1.5 pb-2 -mx-1 px-1 vrind-sticky-veil pointer-events-none will-change-transform"
-                style={{
-                  transform: effectiveChromeVisible ? 'translate3d(0, 0, 0)' : 'translate3d(0, -54px, 0)',
-                  transition: 'transform 340ms cubic-bezier(0.22, 1, 0.36, 1)',
-                }}
+                className="md:hidden relative z-10 mb-3"
               >
-                <div className="pointer-events-auto flex items-center gap-1 rounded-full bg-[#FFFDF9] p-1.5 shadow-[0_6px_20px_rgba(24,24,27,0.06),0_1px_4px_rgba(24,24,27,0.03)] border border-amber-900/[0.08]">
+                <div className="flex items-center gap-1 rounded-full bg-[#FFFDF9] dark:bg-[#191410] p-1.5 shadow-[0_6px_20px_rgba(24,24,27,0.06),0_1px_4px_rgba(24,24,27,0.03)] dark:shadow-[0_8px_24px_rgba(0,0,0,0.45)] border border-amber-900/[0.08] dark:border-[#3A3024]">
                   <button
                     type="button"
                     onClick={handleToggleWordStudy}
@@ -3660,8 +3724,8 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                 </div>
               </div>
 
-              {/* Sticky Minimal Cylindrical Floating Bar (Desktop & Tablet >= md) */}
-              <div className="pad-action-bar hidden md:flex sticky top-[76px] lg:top-[84px] z-20 p-1.5 rounded-full bg-[#FAF8F4] border border-amber-900/[0.08] shadow-[0_6px_22px_rgba(24,24,27,0.05)] items-center gap-1.5 max-w-full">
+              {/* Sticky Minimal Cylindrical Floating Bar (Desktop & Tablet >= md — sits purely over card without dark rectangle veil) */}
+              <div className="pad-action-bar hidden md:flex sticky top-[76px] lg:top-[84px] z-20 p-1.5 rounded-full bg-[#FAF8F4] dark:bg-[#191410] border border-amber-900/[0.08] dark:border-[#3A3024] shadow-[0_6px_22px_rgba(24,24,27,0.05)] items-center gap-1.5 max-w-full">
                 <span className="pl-2.5 pr-1 text-[10.5px] font-mono font-bold text-[#92400E] shrink-0 tracking-wide">
                   पद क्रम
                 </span>
@@ -3989,6 +4053,12 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                     );
                   })
                 )}
+                {(loadingGranthaId || loadingAuthor) && filteredPads.length > 0 && (
+                  <div role="status" aria-busy="true" className="py-6 flex items-center justify-center gap-2.5 text-xs font-serif text-[#78350F] dark:text-[#FEF08A] bg-[#FAF8F4] dark:bg-[#221B14] rounded-2xl border border-amber-900/10">
+                    <IOSSpinner size="sm" theme="amber" />
+                    <span>ग्रंथ के सभी पद संकलित हो रहे हैं...</span>
+                  </div>
+                )}
                 {filteredPads.length > streamLimit && (
                   <div className="py-4 text-center">
                     <button
@@ -4003,7 +4073,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
               </div>
 
               {/* Bottom Chapter Completion / Advance Card */}
-              {nextChapter && (
+              {filteredPads.length > 0 && nextChapter && (
                 <div className="mt-8 p-5 rounded-2xl bg-[#FAF8F5] border border-amber-900/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-center sm:text-left">
                   <div>
                     <span className="text-[10px] font-mono uppercase tracking-wider text-amber-800 font-bold">
@@ -4448,7 +4518,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
         {/* ========================================================================= */}
         {/* Right Column: Dedicated Desktop Commentary Desk (Expand / Shrink)         */}
         {/* ========================================================================= */}
-        {!isFocusReadingMode && (
+        {!isFocusReadingMode && filteredPads.length > 0 && (
           <aside
             aria-label="रसिक भावार्थ साइडबार"
             className={`hidden xl:block shrink-0 sticky top-20 sm:top-24 self-start transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${

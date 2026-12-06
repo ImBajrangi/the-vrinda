@@ -42,10 +42,10 @@ const FOCUS_CYCLE: Array<{ id: CoverFocusMode; label: string }> = [
   { id: 'contain', label: 'पूरा' },
 ];
 
-const THEME_SWATCHES: Array<{ id: ShareCardThemeId; fill: string; ring: string; label: string }> = [
-  { id: 'porcelain', fill: '#FFFDF9', ring: '#D6C7B2', label: 'स्फटिक श्वेत' },
-  { id: 'swarna', fill: '#EFE0BE', ring: '#C29B48', label: 'स्वर्ण पत्र' },
-  { id: 'sandhya', fill: '#1C140D', ring: '#786246', label: 'सान्ध्य चन्दन' },
+const THEME_SWATCHES: Array<{ id: ShareCardThemeId; fill: string; ring: string; label: string; badgeEn: string }> = [
+  { id: 'parchment', fill: '#F7EFE0', ring: '#C49A2C', label: 'ब्रज सन्ध्या', badgeEn: 'Minimal Parchment' },
+  { id: 'nikunj', fill: '#0B0B0B', ring: '#D4AF37', label: 'निकुंज रात्रि', badgeEn: 'Nikunj Dark' },
+  { id: 'yamuna', fill: '#091825', ring: '#0F4C5C', label: 'यमुना कृष्ण', badgeEn: 'Yamuna Krishna' },
 ];
 
 export const SacredShareStudioModal: React.FC<SacredShareStudioModalProps> = ({
@@ -56,9 +56,9 @@ export const SacredShareStudioModal: React.FC<SacredShareStudioModalProps> = ({
   const [mode, setMode] = useState<ShareFormatMode>('jpg');
   const [theme, setTheme] = useState<ShareCardThemeId>(() => {
     if (typeof document !== 'undefined' && document.documentElement.classList.contains('dark')) {
-      return 'sandhya';
+      return 'nikunj';
     }
-    return 'porcelain';
+    return 'parchment';
   });
   // Clean pure script by default; user opts in to Roman pronunciation or Bhavarth cleanly
   const [includeMeaning, setIncludeMeaning] = useState<boolean>(false);
@@ -188,8 +188,11 @@ export const SacredShareStudioModal: React.FC<SacredShareStudioModalProps> = ({
     coverFocusMode,
   ]);
 
+  const pdfCustomCoverUrl =
+    selectedDarshanUrl && selectedDarshanUrl === customPhotoUrl ? selectedDarshanUrl : null;
+
   const pdfConfigKey = payload
-    ? `${payload.title}|${payload.shareUrl}|${theme}|${includeMeaning}|${includeRoman}|${selectedDarshanUrl || ''}`
+    ? `${payload.title}|${payload.shareUrl}|${theme}|${includeMeaning}|${includeRoman}|${pdfCustomCoverUrl || ''}`
     : '';
 
   useEffect(() => {
@@ -239,7 +242,7 @@ export const SacredShareStudioModal: React.FC<SacredShareStudioModalProps> = ({
         theme,
         includeMeaning,
         includeRoman,
-        backgroundImageUrl: selectedDarshanUrl,
+        backgroundImageUrl: pdfCustomCoverUrl,
         onProgress: (done, total) => {
           if (!cancelled) {
             setPdfProgress({ done, total });
@@ -284,7 +287,7 @@ export const SacredShareStudioModal: React.FC<SacredShareStudioModalProps> = ({
     theme,
     includeMeaning,
     includeRoman,
-    selectedDarshanUrl,
+    pdfCustomCoverUrl,
     cachedPdfResult,
   ]);
 
@@ -302,7 +305,7 @@ export const SacredShareStudioModal: React.FC<SacredShareStudioModalProps> = ({
       theme,
       includeMeaning,
       includeRoman,
-      backgroundImageUrl: selectedDarshanUrl,
+      backgroundImageUrl: pdfCustomCoverUrl,
       onProgress: (done, total) => setPdfProgress({ done, total }),
     });
     inflightPdfRef.current = { key: pdfConfigKey, promise };
@@ -632,30 +635,35 @@ export const SacredShareStudioModal: React.FC<SacredShareStudioModalProps> = ({
             </div>
           )}
 
-          {/* Single Calm Control Row: Color Dots + Opt-In Roman/Bhavarth + Expandable Photo Button */}
+          {/* Single Calm Control Row: Two Atmospheres + Yamuna Swatches & Utility Chips */}
           <div className="flex flex-wrap items-center justify-between gap-2 px-0.5">
-            {/* Tactile Paper Theme Swatch Dots (Replaces loud sliding bar!) */}
-            <div className="flex items-center gap-1.5" role="group" aria-label="पत्र रंग चुनें">
-              {THEME_SWATCHES.map((sw) => {
-                const isActive = theme === sw.id;
-                return (
-                  <button
-                    key={sw.id}
-                    type="button"
-                    aria-pressed={isActive}
-                    aria-label={sw.label}
-                    title={sw.label}
-                    onClick={() => setTheme(sw.id)}
-                    style={{
-                      backgroundColor: sw.fill,
-                      borderColor: isActive ? '#CA8A04' : sw.ring,
-                    }}
-                    className={`w-7 h-7 rounded-full border-2 cursor-pointer transition-colors ${
-                      isActive ? 'ring-2 ring-[#FEF08A] ring-offset-1 dark:ring-offset-[#1A140E]' : 'opacity-85 hover:opacity-100'
-                    }`}
-                  />
-                );
-              })}
+            {/* Tactile Atmosphere Swatch Dots */}
+            <div className="flex items-center gap-2 min-w-0" role="group" aria-label="परिवेश चुनें">
+              <div className="flex items-center gap-1.5 shrink-0">
+                {THEME_SWATCHES.map((sw) => {
+                  const isActive = theme === sw.id;
+                  return (
+                    <button
+                      key={sw.id}
+                      type="button"
+                      aria-pressed={isActive}
+                      aria-label={`${sw.label} (${sw.badgeEn})`}
+                      title={`${sw.label} • ${sw.badgeEn}`}
+                      onClick={() => setTheme(sw.id)}
+                      style={{
+                        backgroundColor: sw.fill,
+                        borderColor: isActive ? '#D4AF37' : sw.ring,
+                      }}
+                      className={`w-7 h-7 rounded-full border-2 cursor-pointer transition-colors ${
+                        isActive ? 'ring-2 ring-[#FEF08A] ring-offset-1 dark:ring-offset-[#1A140E]' : 'opacity-85 hover:opacity-100'
+                      }`}
+                    />
+                  );
+                })}
+              </div>
+              <span className="text-[10.5px] font-laila font-semibold text-stone-600 dark:text-[#D5CEBE] truncate">
+                {THEME_SWATCHES.find((s) => s.id === theme)?.badgeEn}
+              </span>
             </div>
 
             {/* Quiet Utility Chips (Roman & Meaning OFF by default) */}

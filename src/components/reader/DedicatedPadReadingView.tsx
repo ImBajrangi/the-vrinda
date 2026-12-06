@@ -489,7 +489,7 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
       className={
         isZenMode
           ? `fixed inset-0 z-[920] overflow-y-auto px-3 sm:px-6 pt-3 sm:pt-6 pb-28 ${
-              paperTone === 'chandan' ? 'bg-[#F4EBD6]' : 'bg-[#F3EDE2]'
+              paperTone === 'chandan' ? 'bg-[#F4EBD6] dark:bg-[#14100C]' : 'bg-[#F3EDE2] dark:bg-[#0E0C0A]'
             }`
           : 'w-full px-3 sm:px-6 pt-3 sm:pt-5 pb-32 md:pb-16'
       }

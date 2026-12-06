@@ -738,8 +738,8 @@ export const MobileScriptureDrawer: React.FC<MobileScriptureDrawerProps> = ({
                     onClick={() => handleSelect(item.id)}
                     className={`h-12 rounded-[16px] flex flex-col items-center justify-center p-1 transition-colors cursor-pointer select-none ${
                       isSelected
-                        ? 'bg-[#FEF08A] text-[#78350F] font-bold shadow-xs border border-amber-400'
-                        : 'bg-[#FAF8F5] hover:bg-stone-100 active:bg-amber-100 text-stone-800 border border-stone-200/60'
+                        ? 'bg-[#FEF08A] text-[#422006] vrind-on-gold font-bold shadow-xs border border-amber-400'
+                        : 'bg-[#FAF8F5] dark:bg-[#1E1914] hover:bg-[#EFE7D8] dark:hover:bg-[#2A221A] active:bg-amber-100 text-stone-800 dark:text-[#EAE3D2] border border-stone-200/60 dark:border-[#332B21]'
                     }`}
                   >
                     <span className="font-mono text-xs font-bold leading-none">#{displayNum}</span>
@@ -776,16 +776,16 @@ export const MobileScriptureDrawer: React.FC<MobileScriptureDrawerProps> = ({
                     onClick={() => handleSelect(item.id)}
                     className={`w-full text-left min-h-[48px] px-3.5 py-2.5 rounded-[16px] flex items-center justify-between gap-3 transition-colors cursor-pointer select-none ${
                       isSelected
-                        ? 'bg-[#FEF9C3] border border-amber-300/80 text-stone-900 shadow-2xs'
-                        : 'hover:bg-stone-50 active:bg-amber-100/60 border border-transparent text-stone-800'
+                        ? 'bg-[#FEF9C3] dark:bg-[#2E2517] border border-amber-300/80 dark:border-amber-400/35 text-stone-900 dark:text-[#FEF08A] shadow-2xs'
+                        : 'hover:bg-[#F5EFE3] dark:hover:bg-[#262019] active:bg-amber-100/60 border border-transparent text-stone-800 dark:text-[#F4EFE6]'
                     }`}
                   >
                     <div className="min-w-0 flex-1 flex items-center gap-2.5">
                       <div
                         className={`w-7 h-7 rounded-[6px] flex items-center justify-center shrink-0 transition-colors ${
                           isSelected
-                            ? 'bg-[#FEF08A] text-[#78350F]'
-                            : 'bg-stone-100 text-stone-500'
+                            ? 'bg-[#FEF08A] text-[#422006] vrind-on-gold'
+                            : 'bg-stone-100 dark:bg-[#2B231B] text-stone-500 dark:text-[#C4BCAE]'
                         }`}
                       >
                         {item.type === 'grantha' ? (
@@ -818,8 +818,8 @@ export const MobileScriptureDrawer: React.FC<MobileScriptureDrawerProps> = ({
                         <span
                           className={`text-[10.5px] font-mono font-bold px-2 py-0.5 rounded-full ${
                             isSelected
-                              ? 'bg-amber-200/80 text-amber-950'
-                              : 'bg-stone-100 text-stone-600'
+                              ? 'bg-[#FEF08A] text-[#422006] vrind-on-gold'
+                              : 'bg-stone-100 dark:bg-[#2B231B] text-stone-600 dark:text-[#C4BCAE]'
                           }`}
                         >
                           {item.count}

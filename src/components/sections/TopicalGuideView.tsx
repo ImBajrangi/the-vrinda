@@ -449,25 +449,27 @@ export const TopicalGuideView: React.FC<TopicalGuideViewProps> = ({
   // Distraction-Free Zen Mode Overlay
   if (isZenMode) {
     return (
-      <div className="fixed inset-0 z-[100] bg-[#FAF8F4] overflow-y-auto px-4 sm:px-8 py-6 modal-backdrop-enter">
+      <div className="fixed inset-0 z-[100] bg-[#FAF8F4] dark:bg-[#0E0C0A] overflow-y-auto px-4 sm:px-8 pt-0 pb-8 modal-backdrop-enter">
         <div className="max-w-3xl mx-auto space-y-5 apple-view-enter">
-          <div className="flex items-center justify-between gap-3 rounded-full bg-white px-4 py-2 shadow-[0_2px_12px_rgba(24,24,27,0.04)] sticky top-4 z-20">
-            <button
-              type="button"
-              onClick={() => setIsZenMode(false)}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FEF08A] text-[#78350F] text-xs font-serif font-bold cursor-pointer"
-            >
-              <Minimize2 className="w-3.5 h-3.5" />
-              <span>{lang === 'hi' ? 'सामान्य मोड' : 'Exit Zen'}</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setLang((l) => (l === 'hi' ? 'en' : 'hi'))}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAF8F4] text-xs font-serif font-bold text-amber-900 cursor-pointer"
-            >
-              <Globe className="w-3.5 h-3.5" />
-              <span>{lang === 'hi' ? 'English' : 'हिन्दी'}</span>
-            </button>
+          <div className="sticky top-0 z-30 -mx-4 sm:-mx-8 px-4 sm:px-8 pt-3 pb-2.5 vrind-sticky-veil pointer-events-none">
+            <div className="pointer-events-auto flex items-center justify-between gap-3 rounded-full bg-white dark:bg-[#191410] border border-amber-900/[0.08] dark:border-[#3A3024] px-4 py-2 shadow-[0_4px_16px_rgba(24,24,27,0.06)]">
+              <button
+                type="button"
+                onClick={() => setIsZenMode(false)}
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FEF08A] hover:bg-[#FDE047] text-[#422006] vrind-on-gold text-xs font-serif font-bold cursor-pointer transition-colors"
+              >
+                <Minimize2 className="w-3.5 h-3.5" />
+                <span>{lang === 'hi' ? 'सामान्य मोड' : 'Exit Zen'}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setLang((l) => (l === 'hi' ? 'en' : 'hi'))}
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAF8F4] dark:bg-[#262019] hover:bg-[#F3ECE0] dark:hover:bg-[#31281E] text-xs font-serif font-bold text-amber-900 dark:text-[#FDE68A] cursor-pointer transition-colors"
+              >
+                <Globe className="w-3.5 h-3.5" />
+                <span>{lang === 'hi' ? 'English' : 'हिन्दी'}</span>
+              </button>
+            </div>
           </div>
           {renderArticleContent()}
         </div>

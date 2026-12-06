@@ -1679,7 +1679,7 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
                         className={`relative z-10 w-full text-left p-2.5 rounded-[10px] text-xs font-semibold flex items-center justify-between transition-colors duration-150 cursor-pointer select-none no-underline ${
                           isSelected
                             ? 'bg-[#FEF08A] text-[#422006] font-semibold vrind-on-gold'
-                            : 'hover:bg-white/80 dark:hover:bg-white/5 text-neutral-700 dark:text-[#EAE3D2]'
+                            : 'hover:bg-[#F5EFE3] dark:hover:bg-[#262019] text-neutral-700 dark:text-[#EAE3D2]'
                         }`}
                       >
                         <div className="min-w-0 pr-2">
