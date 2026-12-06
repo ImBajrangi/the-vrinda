@@ -34,8 +34,8 @@ export const SYNC_PAD_VIDEO_MAP: Record<string, NaadKirtanVideo> = {
   'humare-mai-shyama-ju-ko-raj': {
     id: 'APkKAj-uc-o',
     title: 'हमारें माई स्यामा जू कौ राज',
-    author: 'श्री विठ्ठल विपुल देव जी महाराज',
-    grantha: 'श्री विट्ठल विपुल देव जी की वाणी',
+    author: 'श्री विट्ठल विपुल देव जी',
+    grantha: 'श्री विट्ठल विपुल देव जू की वाणी',
     raga: 'यमन कल्याण',
     prahar: 'bhog',
     durationSec: 524,

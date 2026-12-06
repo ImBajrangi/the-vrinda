@@ -186,7 +186,7 @@
     "slug": "rasik-vani-sangrah",
     "category": "rasik-vani",
     "description": "श्री वृन्दावन के अनन्य रसिक आचार्यों के दिव्य पदों का वृहद संग्रह।",
-    "count": 6998
+    "count": 6997
   },
   {
     "id": "braj-dohe",
@@ -240,7 +240,7 @@
     "slug": "stotras",
     "category": "kavya",
     "description": "श्री राधा कृपा कटाक्ष, यमुनाष्टक, मधुराष्टक व विविध स्तुति संग्रह।",
-    "count": 409
+    "count": 410
   },
   {
     "id": "braj-dham-mahatmya",
@@ -258,6 +258,6 @@
     "slug": "rasik-charitra-katha",
     "category": "dham-leela",
     "description": "परम रसिक आचार्यों के पावन जीवन प्रसंग एवं प्रेमामृत लीलाएं।",
-    "count": 112
+    "count": 20
   }
 ]

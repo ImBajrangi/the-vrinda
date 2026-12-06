@@ -4,7 +4,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 1,
     "titleDevanagari": "ललित मोहिनी कृपा तें निरखत केलि विलास - श्री ठाकुर दास जी की वाणी, साखी (5)",
-    "author": "श्री ठाकुर दास जी की वाणी",
+    "author": "श्री ठाकुर दास जी",
     "slug": "lalit-mohini-kripa-te-nirakhat-keli-vilas-sri-thakur-das-ju-ki-vani-saakhi-5",
     "verses": [
       {
@@ -25,7 +25,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 2,
     "titleDevanagari": "आन देश की इमरती - श्री ललित किशोरी, अभिलाष माधुरी, वृंदावन शतक प्रथम (16)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "aan-desh-ki-imarati-shri-lalit-kishori-abhilash-madhuri-vrindavan-shatak-pratham-16",
     "verses": [
       {
@@ -46,7 +46,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 3,
     "titleDevanagari": "पशू पखेरू होहु कछु - श्री ललित किशोरी, अभिलाष माधुरी, वृंदावन शतक प्रथम (24)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "pashu-pakheru-hohu-kachhu-shri-lalit-kishori-abhilash-madhuri-vrindavan-shatak-pratham-24",
     "verses": [
       {
@@ -67,7 +67,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 4,
     "titleDevanagari": "आनदेश के गमन को - श्री ललित किशोरी, अभिलाष माधुरी, वृंदावन शतक प्रथम (34)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "aandesh-ke-gaman-ko-shri-lalit-kishori-abhilash-madhuri-vrindavan-shatak-pratham-34",
     "verses": [
       {
@@ -88,7 +88,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 5,
     "titleDevanagari": "प्रसाद बिहारिनि रानी को - श्री ललित किशोरी देव, श्री ललित किशोरी देव जू की वाणी, सिद्धान्त के पद (६३)",
-    "author": "श्री ललित किशोरी देव",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "prasad-biharini-rani-ko-shri-lalit-kishori-abhilash-madhuri",
     "verses": [
       {
@@ -109,7 +109,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 6,
     "titleDevanagari": "जै जै श्रीबनराज हमारे - श्री ललित किशोरी देव जू की वाणी, सिद्धान्त के पद  (114)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "jai-jai-shri-banraj-humare-shri-rasik-sakhi",
     "verses": [
       {
@@ -133,7 +133,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 7,
     "titleDevanagari": "शेष ओ सुरेश त्यों गणेश ईश आदि देव - श्री ललित किशोरी, अभिलाष माधुरी, शिक्षा पत्रिका (28)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "shesha-o-suresha-tyon-ganesha-shri-lalit-kishori-abhilash-madhuri-shiksha-patrika-28",
     "verses": [
       {
@@ -161,7 +161,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 8,
     "titleDevanagari": "आन देवसों काज ना ना किहु निंदा गोय - श्री ललित किशोरी, अभिलाष माधुरी, शिक्षा पत्रिका (57)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "aan-devaso-kaaj-na-na-kihu-ninda-goy-shri-lalit-kishori-abhilash-madhuri-shiksha-patrika-57",
     "verses": [
       {
@@ -182,7 +182,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 9,
     "titleDevanagari": "श्रवण सुनें चहुँ ओर सों - श्री ललित किशोरी, अभिलाष माधुरी, युगलविहार शतक 2 (01)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "shrvan-sunein-chahu-aur-son-radha-naam-pukar-shri-lalit-kishori-yugal-vihar-01-abhilash-madhuri",
     "verses": [
       {
@@ -194,8 +194,8 @@
         ]
       }
     ],
-    "chapterId": "ch-युगलविहार शतक 2",
-    "chapterName": "युगलविहार शतक 2",
+    "chapterId": "ch-युगलविहार शतक",
+    "chapterName": "युगलविहार शतक",
     "verseNumber": 1
   },
   {
@@ -203,7 +203,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 10,
     "titleDevanagari": "श्यामा पग लवलीन हो, उन्हीं के हाथ विकाय  - श्री ललित किशोरी, अभिलाष माधुरी, विनय (२३६.२)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "shyama-pag-lavleen-ho-unhi-ke-hath-vikaay-shri-lalit-kishori-abhilash-madhuri-vinay-2362",
     "verses": [
       {
@@ -214,8 +214,8 @@
         ]
       }
     ],
-    "chapterId": "ch-विनय (२३६.२)",
-    "chapterName": "विनय (२३६.२)",
+    "chapterId": "ch-विनय",
+    "chapterName": "विनय",
     "verseNumber": 40
   },
   {
@@ -223,7 +223,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 11,
     "titleDevanagari": "जै राधे मेरी प्रान अधार - श्री ललित किशोरी देव जू की वाणी, श्रिंगार रस के पद (8)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "jai-radhe-meri-pran-adhar-shri-lalit-kishori-dev-ju-ki-vani-shringar-ras-ke-pad-8",
     "verses": [
       {
@@ -237,8 +237,8 @@
         ]
       }
     ],
-    "chapterId": "ch-श्रिंगार रस के पद",
-    "chapterName": "श्रिंगार रस के पद",
+    "chapterId": "ch-श्रृंगार रस के पद",
+    "chapterName": "श्रृंगार रस के पद",
     "verseNumber": 8
   },
   {
@@ -246,7 +246,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 12,
     "titleDevanagari": "प्रीति की रीति रंगीलीये जानें - श्री ललित किशोरी देव जू की वाणी, श्रिंगार रस के पद (37)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "priti-ki-reeti-rangiliye-janen-shri-lalit-kishori-dev-ju-ki-vani-shringar-ras-ke-pad-37",
     "verses": [
       {
@@ -260,8 +260,8 @@
         ]
       }
     ],
-    "chapterId": "ch-श्रिंगार रस के पद",
-    "chapterName": "श्रिंगार रस के पद",
+    "chapterId": "ch-श्रृंगार रस के पद",
+    "chapterName": "श्रृंगार रस के पद",
     "verseNumber": 37
   },
   {
@@ -269,7 +269,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 13,
     "titleDevanagari": "सरि कौन करै मेरी प्यारी की - श्री ललित किशोरी देव जू की वाणी, श्रिंगार रस के पद (45)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "sari-kaun-karai-meri-pyari-ki-shri-lalit-kishori-dev-ju-ki-vani-shringar-ras-ke-pad-56",
     "verses": [
       {
@@ -283,8 +283,8 @@
         ]
       }
     ],
-    "chapterId": "ch-श्रिंगार रस के पद",
-    "chapterName": "श्रिंगार रस के पद",
+    "chapterId": "ch-श्रृंगार रस के पद",
+    "chapterName": "श्रृंगार रस के पद",
     "verseNumber": 45
   },
   {
@@ -292,7 +292,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 14,
     "titleDevanagari": "आजु सखी आये मेह सुहाये -  श्री ललित किशोरी देव जू की वाणी, श्रिंगार रस के पद (45)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "aaju-sakhi-aye-meh-shri-lalit-kishori-dev-shri-lalit-kishori-dev-ju-ki-vani-shringar-ras-ke-pad-45",
     "verses": [
       {
@@ -306,8 +306,8 @@
         ]
       }
     ],
-    "chapterId": "ch-श्रिंगार रस के पद",
-    "chapterName": "श्रिंगार रस के पद",
+    "chapterId": "ch-श्रृंगार रस के पद",
+    "chapterName": "श्रृंगार रस के पद",
     "verseNumber": 45
   },
   {
@@ -315,7 +315,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 15,
     "titleDevanagari": "लाडिली अलबेली हमारी - श्री ललित किशोरी देव, श्री ललित किशोरी देव जू की वाणी, श्रिंगार रस के पद (52)",
-    "author": "श्री ललित किशोरी देव",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "ladili-alabeli-hamari-shri-lalit-kishori-dev-shri-lalit-kishori-dev-ju-ki-vani-shringar-ras-ke-pad-52",
     "verses": [
       {
@@ -329,8 +329,8 @@
         ]
       }
     ],
-    "chapterId": "ch-श्रिंगार रस के पद",
-    "chapterName": "श्रिंगार रस के पद",
+    "chapterId": "ch-श्रृंगार रस के पद",
+    "chapterName": "श्रृंगार रस के पद",
     "verseNumber": 52
   },
   {
@@ -338,7 +338,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 16,
     "titleDevanagari": "जै जै जै लड़ैती प्यारी की - श्री ललित किशोरी देव जू की वाणी, श्रिंगार रस के पद (54)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "jai-jai-jai-ladaiti-pyari-ki-shri-lalit-kishori-dev-ju-ki-vani-shringar-ras-ke-pad-54",
     "verses": [
       {
@@ -352,8 +352,8 @@
         ]
       }
     ],
-    "chapterId": "ch-श्रिंगार रस के पद",
-    "chapterName": "श्रिंगार रस के पद",
+    "chapterId": "ch-श्रृंगार रस के पद",
+    "chapterName": "श्रृंगार रस के पद",
     "verseNumber": 54
   },
   {
@@ -361,7 +361,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 17,
     "titleDevanagari": "जुगल बिहारी दीजिए श्रीवृंदावन वास - श्री ललित किशोरी, अभिलाष माधुरी, विनय श्रृंगार शतक (9)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "jugal-bihari-dijiye-srivrindavan-vaas-shri-lalit-kishori-abhilash-madhuri-vinay-shringar-shatak-9",
     "verses": [
       {
@@ -382,7 +382,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 18,
     "titleDevanagari": "पशु पक्षी पाषाण हों - श्री ललित किशोरी, अभिलाष माधुरी, विनय श्रृंगार शतक (91)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "pashu-pakshi-pashan-hon-shri-lalit-kishori-abhilash-madhuri-vinay-shringar-shatak-91",
     "verses": [
       {
@@ -403,7 +403,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 19,
     "titleDevanagari": "ललितकिशोरी यह विनै - श्री ललित किशोरी, अभिलाष माधुरी, विनय श्रृंगार शतक (92)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "lalitkishori-yah-vinai-shri-lalit-kishori-abhilash-madhuri-vinay-shringar-shatak-92",
     "verses": [
       {
@@ -424,7 +424,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 20,
     "titleDevanagari": "मोर कोर दृग देखिये, ललितकिशोरि पाँहिं - श्री ललित किशोरी, अभिलाष माधुरी, विनय श्रृंगार शतक (94)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "mor-kor-drig-dekhiye-lalitkishori-paanhim-shri-lalit-kishori-abhilash-madhuri-vinay-shringar-shatak-94",
     "verses": [
       {
@@ -445,7 +445,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 21,
     "titleDevanagari": "कीट पतंग पिपीलिका मरकट भृंग मयूर - श्री ललित किशोरी, अभिलाष माधुरी, विनय श्रृंगार शतक (97)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "keet-patang-pipilika-markat-bhring-mayur-shri-lalit-kishori-abhilash-madhuri-vinay-shringar-shatak-97",
     "verses": [
       {
@@ -466,7 +466,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 22,
     "titleDevanagari": "जुगल बिहारी विरह में - श्री ललित किशोरी, अभिलाष माधुरी, विनय श्रृंगार शतक (98)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "jugal-bihari-virah-mein-nahin-ab-avkas-shri-lalit-kishori-abhilash-madhuri-vinay-shringar-shatak-98",
     "verses": [
       {
@@ -487,7 +487,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 23,
     "titleDevanagari": "यही कर्म यही धर्म है, यही उपासन ज्ञान - श्री ललित किशोरी, अभिलाष माधुरी, विनय श्रृंगार शतक (99)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "yahi-karm-yahi-dharm-hai-yahi-upasan-gyaan-shri-lalit-kishori-abhilash-madhuri-vinay-shringar-shatak-99",
     "verses": [
       {
@@ -508,7 +508,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 24,
     "titleDevanagari": "मो मन कब अनुरागिहै - श्री ललित किशोरी, अभिलाष माधुरी, विनय श्रृंगार शतक (120)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "mo-mana-kab-anurgaihai-shri-lalit-kishori-abhilash-madhuri-vinay-shringar-shatak-120",
     "verses": [
       {
@@ -529,7 +529,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 25,
     "titleDevanagari": "एक राधा ब्रज में बसै, एक राधा रास विलास - श्री ललित किशोरी देव, विशिष्ट पद एवं साखी (714)",
-    "author": "श्री ललित किशोरी देव",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "ek-radha-braj-men-base-shri-lalit-kishori-dev-ju-ki-vani-vishistha-pada-saakhi-714716",
     "verses": [
       {
@@ -573,7 +573,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 27,
     "titleDevanagari": "श्रीवृन्दावन वास दीजिए - श्री ललित किशोरी, अभिलाष माधुरी, विनय (4)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "shri-vrindavan-vaas-dijiye-shri-lalit-kishori-abhilash-madhuri-vinay-4",
     "verses": [
       {
@@ -621,7 +621,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 29,
     "titleDevanagari": "श्री वृंदावन वास दीजिये - श्री ललित किशोरी, अभिलाष माधुरी, विनय (४)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "shri-vrindavan-vaas-dijiye-aas-yahi-vrishbhanu-dulari-vanshivat-tat-natnagar-sang-karat-keli-avlokon-pyari-shri-lalit-kishori-rasik-saint-of-vrindavan",
     "verses": [
       {
@@ -666,7 +666,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 31,
     "titleDevanagari": "श्री वृंदावनरज दरसावै सोई - श्री ललित किशोरी, अभिलाष माधुरी, विनय (२१)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "shri-vrindavanraj-darsavai-soi-shri-lalit-kishori-abhilash-madhuri",
     "verses": [
       {
@@ -690,7 +690,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 32,
     "titleDevanagari": "श्री वृन्दावन वास दीजिये अब यही हमारी आशा है - श्री ललित किशोरी, अभिलाष माधुरी, विनय (22)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "shri-vrindavan-vaas-dijiye-ab-yehi-humari-asha-hai-pad-by-shri-lalit-kishori",
     "verses": [
       {
@@ -738,7 +738,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 34,
     "titleDevanagari": "अब विलम्ब जिन करहुँ लाड़िली - श्री ललित किशोरी, अभिलाष माधुरी, विनय (२६)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "aba-vilamba-jina-karahu-ladili-shri-lalit-kishori-abhilash-madhuri",
     "verses": [
       {
@@ -762,7 +762,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 35,
     "titleDevanagari": "राधे बहुत भई अब माफ़ करो - श्री ललित किशोरी, अभिलाष माधुरी, विनय (27)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "radhe-bahut-bhai-ab-maaf-karo-shri-lalit-kishori-abhilash-madhuri-vinay-27",
     "verses": [
       {
@@ -786,7 +786,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 36,
     "titleDevanagari": "कृष्णराधिका कुंड को, ह्वैहों कबहूँ नीर - श्री ललित किशोरी, अभिलाष माधुरी, विनय (54)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "krishnradhika-kund-ko-hvai-hon-kabhun-neer-shri-lalit-kishori-abhilash-madhuri-vinay-54",
     "verses": [
       {
@@ -807,7 +807,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 37,
     "titleDevanagari": "कालीदह कव कूल की ह्वैहौं त्रिविध समीर - श्री ललित किशोरी, अभिलाष माधुरी, विनय (56)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "kalidah-kav-kool-ki-hvaihaun-trividh-sameer-lalit-kishori-abhilash-madhuri-vinay-56",
     "verses": [
       {
@@ -828,7 +828,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 38,
     "titleDevanagari": "कब ह्वैहौं हों मोरनी - श्री ललित किशोरी, अभिलाष माधुरी, विनय (57)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "kab-hvaihaun-hon-morani-shri-lalit-kishori-abhilash-madhuri-vinay-57",
     "verses": [
       {
@@ -849,7 +849,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 39,
     "titleDevanagari": "कव कालिंदी कूल की - श्री ललित किशोरी, अभिलाष माधुरी, विनय (59)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "kav-kalindi-kool-kee-shri-lalit-kishori-abhilash-madhuri-vinay-59",
     "verses": [
       {
@@ -870,7 +870,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 40,
     "titleDevanagari": "कूकर ह्वै बन-बीथिन डोलौं - श्री ललित किशोरी, अभिलाष माधुरी, विनय (65)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "kookar-hvai-banbeethin-dolaun-shri-lalit-kishori-abhilash-madhuri",
     "verses": [
       {
@@ -891,7 +891,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 41,
     "titleDevanagari": "ललित किशोरी आस रही मन, ब्रज रज तज कहीं अनत न जा - श्री ललित किशोरी, अभिलाष माधुरी, विनय (६५)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "lalit-kishori-aas-yahi-mann-braj-ras-taji-anat-na-jaa-lalit-kishori",
     "verses": [
       {
@@ -932,7 +932,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 43,
     "titleDevanagari": "प्यारीजू कौन तिहारी खोट - श्री ललित किशोरी, अभिलाष माधुरी, विनय (68)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "pyariju-kaun-tihari-khot-shri-lalit-kishori-abhilash-madhuri-vinay-68",
     "verses": [
       {
@@ -956,7 +956,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 44,
     "titleDevanagari": "प्यारी जू कौन तिहारी खोट - श्री ललित किशोरी, अभिलाष माधुरी, विनय (68)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "pyari-ju-kaun-tihari-khot-shri-lalit-kishori-abhilash-madhuri-vinay-68",
     "verses": [
       {
@@ -1025,7 +1025,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 47,
     "titleDevanagari": "मोसों नाहिं कछुक बनिआई - श्री ललित किशोरी, अभिलाष माधुरी, विनय (73)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "moson-nahin-kachhuk-baniaayi-shri-lalit-kishori-abhilash-madhuri-vinay-73",
     "verses": [
       {
@@ -1070,7 +1070,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 49,
     "titleDevanagari": "मिलिहै कब अंग छार ह्वै - श्री ललित किशोरी, अभिलाष माधुरी, विनय (74)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "milihai-kab-ang-chhaar-hvai-shri-lalit-kishori-abhilash-madhuri-vinay-74",
     "verses": [
       {
@@ -1091,7 +1091,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 50,
     "titleDevanagari": "मौकों आस स्वामिनी तेरी  - श्री ललित किशोरी, अभिलाष माधुरी, विनय (७५)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "mokon-aas-swamini-teri-kare-paan-bin-yugal-madhuri-talfat-akhiyan-meensi-meri-abhilash-madhuri-shri-lalit-kishori",
     "verses": [
       {
@@ -1135,7 +1135,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 52,
     "titleDevanagari": "सुमन वाटिकाविपिन में, ह्वैहौं कबहूं फूल - श्री ललित किशोरी, अभिलाष माधुरी, विनय (78)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "suman-vatikavipin-mein-hvaihaun-kabahoon-phool-shri-lalit-kishori-abhilash-madhuri-vinay-78",
     "verses": [
       {
@@ -1156,7 +1156,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 53,
     "titleDevanagari": "स्वामिनि हौं पतितन शिरताज - श्री ललित किशोरी, अभिलाष माधुरी, विनय (81)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "swamini-houn-patitan-shirataj-shri-lalit-kishori-abhilash-madhuri-vinay-81",
     "verses": [
       {
@@ -1180,7 +1180,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 54,
     "titleDevanagari": "अहो विहारनि ललित लड़ैती मम अपराध न मन में धारो - श्री ललित किशोरी, अभिलाष माधुरी, विनय (82)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "aho-viharini-lalit-ladaiti-mama-apradh-na-mana-mein-dhaaro-pada-written-by-shri-lalit-kishori",
     "verses": [
       {
@@ -1204,7 +1204,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 55,
     "titleDevanagari": "अहो लडैति प्राणपियारी श्रीवन - श्री ललित किशोरी, अभिलाष माधुरी, विनय (83)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "aho-ladaiti-pranpiyari-shrivan-shri-lalit-kishori-abhilash-madhuri-vinay-83",
     "verses": [
       {
@@ -1228,7 +1228,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 56,
     "titleDevanagari": "अहो लड़ैती प्राण प्यारी श्रीवन कबै बसावोगी - श्री ललित किशोरी, अभिलाष माधुरी, विनय (८३)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "aho-ladaiti-praan-piyari-shrivan-kabai-basavogi-shri-lalit-kishori-abhilash-madhuri",
     "verses": [
       {
@@ -1273,7 +1273,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 58,
     "titleDevanagari": "वृन्दावनधाम नीको व्रजको विश्राम नीको - श्री ललित किशोरी, अभिलाष माधुरी, विनय (85)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "vrindavan-dham-niko-vrajako-vishram-niko-shri-lalit-kishori-abhilash-madhuri-vinay-85",
     "verses": [
       {
@@ -1287,8 +1287,7 @@
           "गौरश्याम रंग नीको अंग जुगचंद को ॥३॥",
           "नील पीत पट नीको वंशीवट तट नीको।",
           "ललितकिशोरी नीकी नटनी को नंद को ॥४॥",
-          "- श्री ललित किशोरी, अभिलाष माधुरी, विनय (85)",
-          "वृन्दावनधाम निको व्रजको विश्राम निको। श्यामाश्याम नाम निको मंदिर अन्नदाको.. कालीदह नाहन निको रेनुकाको खान निको। यमुना का स्वाद अच्छा नहीं, मुझे नंदको प्रिय है। राधाकृष्ण कुंड मेरे बच्चों के लिए अच्छा नहीं है। गौरश्याम रंग निको अंग जुगछंद को.. निल पित पट निको वंशीवत तत् निको। ललित किशोरी से निक्की नटाणी.. - श्री ललित किशोरी, अभिलाष माधुरी, विनय (85)"
+          "- श्री ललित किशोरी, अभिलाष माधुरी, विनय (85)"
         ]
       }
     ],
@@ -1302,7 +1301,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 59,
     "titleDevanagari": "वृन्दावन धाम नीको ब्रज कौ विश्राम नीको - श्री ललित किशोरी, अभिलाष माधुरी, विनय (८५)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "vrindavan-dham-neeko-braj-ko-vishram-neeko-lalit-kishori-neeko-nat-neeko-nand-ko-shri-lalit-kishori",
     "verses": [
       {
@@ -1310,8 +1309,7 @@
         "linesDevanagari": [
           "“ वृन्दावन धाम नीको ब्रज कौ विश्राम नीको ।",
           "ललित किशोरी नीको नट नीको नन्द को । ”",
-          "- श्री ललित किशोरी, अभिलाष माधुरी, विनय (८५)",
-          "\"वृंदावन धाम, ब्रज, विश्राम, ललित किशोरी, नट, नंद।\" - श्री ललित किशोरी, अभिलाष माधुरी, विनय (85) वृन्दावन एक परम आकर्षण है, और यहां समय बिताना आनंददायक है! वह बहुत ही आकर्षक बेहतरीन अभिनेता के रूप में श्री कृष्ण की भूमिका निभाते हैं।"
+          "- श्री ललित किशोरी, अभिलाष माधुरी, विनय (८५)"
         ]
       }
     ],
@@ -1324,7 +1322,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 60,
     "titleDevanagari": "वृन्दावन धाम नीकौ - श्री ललित किशोरी, अभिलाष माधुरी, विनय (85)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "vrindavan-dham-nikau-shri-lalit-kishori-dev-ju-shri-lalit-kishori-dev-ju-ki-vani",
     "verses": [
       {
@@ -1338,8 +1336,7 @@
           "गौरश्याम रंग नीकौ अंग जुग चंद कौ।",
           "नील पीतपट नीकौ बंसीवट तट नीकौ,",
           "ललित किशोरी नीकी नट नीकौ नंद कौ॥",
-          "- श्री ललित किशोरी, अभिलाष माधुरी, विनय (85)",
-          "वृन्दावन धाम निकौ बृज कौ विश्राम निकौ, श्यामा श्याम नाम निकौ मंदिर आनंद कौ। कालीदह नहं निकौ यमुना पयपन निकौ, रेणुका कौ खान निकौ स्वाद मनौ कुंड निकौ.. राधाकृष्ण कुंड निकौ, संतान कौ संग निकौ, गौरश्याम रंग निकौ अंग जुग चंद निकौ। नील पितापत निकौ बंसीवत तत् निकौ, ललित किशोरी निकी नट निकौ नंद कौ.. - श्री ललित किशोरी, अभिलाष माधुरी, विनय (85)"
+          "- श्री ललित किशोरी, अभिलाष माधुरी, विनय (85)"
         ]
       }
     ],
@@ -1353,7 +1350,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 61,
     "titleDevanagari": "जुगल रूप रस चातक नैन - श्री ललित किशोरी, अभिलाष माधुरी, विनय (९४)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "jugal-roop-ras-chatak-nain-radha-nandkishor-mile-bin-lalit-kishori-parat-na-chain-shri-lalit-kishori-abhilash-madhuri",
     "verses": [
       {
@@ -1374,7 +1371,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 62,
     "titleDevanagari": "अष्टसिद्धि नवनिधि के सुखको वेपरवाहि लुटावेंगे - श्री ललित किशोरी, अभिलाष माधुरी, विनय (119)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "ashtasiddhi-navanidhi-ke-sukhako-shri-lalit-kishori-abhilash-madhuri-vinay-116",
     "verses": [
       {
@@ -1426,7 +1423,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 64,
     "titleDevanagari": "कवधौं कृपा लाड़िली ह्वै है - श्री ललित किशोरी, अभिलाष माधुरी, विनय (124)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "kavadhau-kripa-ladili-hvahi-hai-shri-lalit-kishori-abhilash-madhuri-vinay-124",
     "verses": [
       {
@@ -1450,7 +1447,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 65,
     "titleDevanagari": "जोत नैनन मैं युगल युगल जगदीखै - श्री ललित किशोरी, अभिलाष माधुरी, विनय (१५२)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "jota-nainan-mein-yugal-yugal-jag-dikhe-shri-lalit-kishori-abhilash-madhuri",
     "verses": [
       {
@@ -1471,7 +1468,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 66,
     "titleDevanagari": "किशोरी अब मोरी कुमति हरो - श्री ललित किशोरी, अभिलाष माधुरी, विनय (१५२)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "kishori-ab-mori-kumati-haro",
     "verses": [
       {
@@ -1492,7 +1489,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 67,
     "titleDevanagari": "मनुआं मत कर निमक हरामी - श्री ललित किशोरी, अभिलाष माधुरी, विनय (157)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "manuan-mat-kar-nimak-harami-shri-lalit-kishori-abhilash-madhuri-vinay-157",
     "verses": [
       {
@@ -1516,7 +1513,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 68,
     "titleDevanagari": "आठों याम वसे उर नैनन ललित माधुरी जोरी जू - श्री ललित किशोरी, अभिलाष माधुरी, विनय (१७५)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "aathon-yam-vase-ura-nainan-lalit-madhuri-jori-ju-ab-to-kripa-kari-dije-aho-swamini-mori-ju-shri-lalit-kishori-abhilash-madhuri",
     "verses": [
       {
@@ -1537,7 +1534,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 69,
     "titleDevanagari": "ऐसी कृपा करो स्वामिनी - श्री ललित किशोरी, अभिलाष माधुरी, विनय (१७६)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "aisi-kripa-karo-swamini-muhin-jugal-naam-ati-hi-priy-laage-shri-lalit-kishori",
     "verses": [
       {
@@ -1557,7 +1554,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 70,
     "titleDevanagari": "यह अभिलाष लडैती मोरी - श्री ललित किशोरी, अभिलाष माधुरी, विनय (179)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "ye-abhilash-ladaiti-mori-shri-lalit-kishori-abhilash-madhuri-vinay-179",
     "verses": [
       {
@@ -1581,7 +1578,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 71,
     "titleDevanagari": "ये अभिलाष लडैती मोरी - श्री ललित किशोरी, अभिलाष माधुरी, विनय (१७९)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "ye-abhilaash-ladaitee-moree-tum-laalan-sang-mudit-viraajau-mohin-karau-mukhachand-chakoree-shri-lalit-kishori",
     "verses": [
       {
@@ -1602,7 +1599,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 72,
     "titleDevanagari": "श्री वृंदावन रेनु को मरम न पावै कोय - श्री ललित किशोरी, अभिलाष माधुरी, विनय (192)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "shri-vrindavan-renu-ko-maram-na-pavai-koy-shri-lalit-kishori-abhilash-madhuri-vinay-192",
     "verses": [
       {
@@ -1623,7 +1620,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 73,
     "titleDevanagari": "श्री वृन्दावन रेनु को मरहम न जाने कोय - श्री ललित किशोरी, अभिलाष माधुरी, विनय (१९२)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "shri-vrindavan-renu-ko-maraham-na-jane-kou-abhilash-madhuri-shri-lalit-kishori",
     "verses": [
       {
@@ -1643,7 +1640,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 74,
     "titleDevanagari": "श्री वृंदावन रेणु के छापे अंगन छाप - श्री ललित किशोरी, अभिलाष माधुरी, विनय (195)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "shri-vrindavan-renu-ke-chhape-angan-chhaap-shri-lalit-kishori-abhilash-madhuri-vinay-195",
     "verses": [
       {
@@ -1664,7 +1661,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 75,
     "titleDevanagari": "राधा नामपै मैं वारी  - श्री ललित किशोरी, अभिलाष माधुरी, विनय (२००)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "radha-naam-pe-main-vaari-quote-by-shri-lalit-kishori-abhilash-madhuri",
     "verses": [
       {
@@ -1685,7 +1682,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 76,
     "titleDevanagari": "राधा नाम पे मैं वारी - श्री ललित किशोरी, अभिलाष माधुरी, विनय (२००)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "radha-naam-pe-main-vaari-jo-sumirai-anurag-hot-drig-jugul-roop-hitkari-his-holiness-shri-lalit-kishori-abhilash-madhuri",
     "verses": [
       {
@@ -1729,7 +1726,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 78,
     "titleDevanagari": "राधा नाम सों चित रांच - श्री ललित किशोरी, अभिलाष माधुरी, विनय (202)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "radha-naam-son-chit-raanch-shri-lalit-kishori-abhilash-madhuri-vinay-202",
     "verses": [
       {
@@ -1753,7 +1750,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 79,
     "titleDevanagari": "राधा नामही सों नातो - श्री ललित किशोरी, अभिलाष माधुरी, विनय (203)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "radha-namahi-son-nato-shri-lalit-kishori-abhilash-madhuri-vinay-203",
     "verses": [
       {
@@ -1801,7 +1798,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 81,
     "titleDevanagari": "राधा नाम को आधार - श्री ललित किशोरी जी, अभिलाष माधुरी, विनय (२०५)",
-    "author": "श्री ललित किशोरी जी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "radha-naam-ko-aadhar",
     "verses": [
       {
@@ -1821,7 +1818,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 82,
     "titleDevanagari": "राधा नाम की गति न्यारी - श्री ललित किशोरी, अभिलाष माधुरी, विनय (२०६)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "radha-naam-ki-gati-nyari",
     "verses": [
       {
@@ -1866,7 +1863,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 84,
     "titleDevanagari": "राधा नाम अदभुत चंद - श्री ललित किशोरी, अभिलाष माधुरी, विनय (216)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "radha-nam-adabhut-chand-shri-lalit-kishori-abhilash-madhuri-vinay-216",
     "verses": [
       {
@@ -1893,7 +1890,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 85,
     "titleDevanagari": "पद रज तज किमि - श्री ललित किशोरी, अभिलाष माधुरी, विनय (219)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "pad-raj-taj-kimi-shri-lalit-kishori-abhilash-madhuri",
     "verses": [
       {
@@ -1917,7 +1914,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 86,
     "titleDevanagari": "गैल श्रीवृन्दावनकी गहिये - श्री ललित किशोरी, अभिलाष माधुरी, विनय (228)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "gail-shrivrindavanki-gahiye-shri-lalit-kishori-abhilash-madhuri-vinay-228",
     "verses": [
       {
@@ -1941,7 +1938,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 87,
     "titleDevanagari": "जब श्रीवनवास मिलो सजनी तब तीरथ आन गए न गए  - श्री ललित किशोरी, अभिलाष माधुरी, विनय (233)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "jab-shrivan-vas-milo-sajanee-shri-lalit-kishori-abhilash-madhuri-233",
     "verses": [
       {
@@ -1965,7 +1962,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 88,
     "titleDevanagari": "जुगल लाल छवि अति कठिन - श्री ललित किशोरी, अभिलाष माधुरी, विनय (237)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "jugal-lal-chavi-ati-kathin-sapne-hu-na-dikhay-nischay-mile-su-tasu-jo-shri-vrindavan-jaaye-shri-lalit-kishori-abhilash-madhuri",
     "verses": [
       {
@@ -1986,7 +1983,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 89,
     "titleDevanagari": "कर सखि वृंदावन सों हेत - श्री ललित किशोरी, अभिलाष माधुरी, विनय (240)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "kar-sakhi-vrindavan-son-het-shri-lalit-kishori-abhilash-madhuri-vinay-240",
     "verses": [
       {
@@ -2010,7 +2007,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 90,
     "titleDevanagari": "वृन्दावनसों नेह लगैये - श्री ललित किशोरी, अभिलाष माधुरी, विनय (२४१)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "vrindavanson-neh-lagaiye-shri-lalit-kishori-shri-lalit-kishori-dev-ju-ki-vani",
     "verses": [
       {
@@ -2034,7 +2031,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 91,
     "titleDevanagari": "वृन्दावन की चाह करो - श्री ललित किशोरी, अभिलाष माधुरी, विनय (२४२)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "vrindavan-ki-chah-karo-shri-lalit-kishori-abhilash-madhuri",
     "verses": [
       {
@@ -2055,7 +2052,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 92,
     "titleDevanagari": "\" मनुवां शीख हमारी है\" - श्री ललित किशोरी, अभिलाष माधुरी, विनय (२४६)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "manuva-sheekh-hamari-hai-shri-lalit-kishori-abhilash-madhuri",
     "verses": [
       {
@@ -2079,7 +2076,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 93,
     "titleDevanagari": "सोय सोय सबकाम विगारा - श्री ललित किशोरी, अभिलाष माधुरी, विनय (250)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "soye-soye-sabkaam-bigara-shri-lalit-kishori-abhilas-madhuri",
     "verses": [
       {
@@ -2103,7 +2100,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 94,
     "titleDevanagari": "वृन्दावन चल जाइए - श्री ललित किशोरी, अभिलाष माधुरी, विनय (251)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "vrindavan-chal-jayie-chadhi-sakal-jag-vyadhi-radhey-radhey-gayie-shri-radhey-pal-aaadhi-shri-lalit-kishori-abhilash-madhuri",
     "verses": [
       {
@@ -2124,7 +2121,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 95,
     "titleDevanagari": "वृन्दावन तजि सुख नहीं भजि चल भजि चल वीर - श्री ललित किशोरी, अभिलाष माधुरी, विनय (254)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "vrindavan-taji-sukh-nahin-bhaji-chal-bhaji-chal-veer-shri-lalit-kishori-abhilash-madhuri-vinay-254",
     "verses": [
       {
@@ -2145,7 +2142,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 96,
     "titleDevanagari": "मेरे मनहिं हुलास स्वामिनी श्रीवन सुरख लहोंगी - श्री ललित किशोरी, अभिलाष माधुरी, विनय (282)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "mere-manhin-hulas-swamini-shrivan-surakh-lahonngi-shri-lalit-kishori-abhilash-madhuri-vinay-282",
     "verses": [
       {
@@ -2169,7 +2166,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 97,
     "titleDevanagari": "वृन्दावन को जाना हेली - श्री ललित किशोरी, अभिलाष माधुरी, विनय (२८८)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "vrindavan-ko-jana-hai-le-vrindavan-ko-jana-hai-lalit-kishori-ne-drid-kar-ab-yeh-hi-mann-mein-thana-hai-shri-lalit-kishori",
     "verses": [
       {
@@ -2190,7 +2187,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 98,
     "titleDevanagari": "वृदावनको जाना हेली वृदावन को जाना है - श्री ललित किशोरी, अभिलाष माधुरी, विनय (288)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "vrindavanko-jana-heli-vrindavan-ko-jana-hai-shri-lalit-kishori-abhilash-madhuri-vinay-288",
     "verses": [
       {
@@ -2214,7 +2211,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 99,
     "titleDevanagari": "एक नहीं मानेंगे अब हम वृन्दावन जावेंगे  - श्री ललित किशोरी, अभिलाष माधुरी, विनय (289)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "ek-nahin-maneinge-ab-hum-vrindavan-shri-lalit-kishori-abhilash-madhuri-vinay-289",
     "verses": [
       {
@@ -2235,7 +2232,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 100,
     "titleDevanagari": "मैं दासी अपनी राधा की - श्री ललित किशोरी, अभिलाष माधुरी, विनय (291)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "main-dasi-apani-radha-ki-shri-lalit-kishori-abhilash-madhuri-vinay-192",
     "verses": [
       {
@@ -2263,7 +2260,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 101,
     "titleDevanagari": "ऐसी को करिहै श्रीराधा - श्री ललित किशोरी, अभिलाष माधुरी, विनय (292)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "aisi-ko-karihai-shri-radha-shri-lalit-kishori-abhilash-madhuri-vinay-292",
     "verses": [
       {
@@ -2287,7 +2284,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 102,
     "titleDevanagari": "श्री निधिबन रस की खांनी हैं - श्री ललित किशोरी देव, श्री ललित किशोरी देव जू की वाणी, सिद्धान्त की साखी (47)",
-    "author": "श्री ललित किशोरी देव",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "shri-nidhiban-ras-ki-khaanni-hain-shri-lalit-kishori-dev-shri-lalit-kishori-dev-ju-ki-vani-siddhant-ki-saakhi-47",
     "verses": [
       {
@@ -2308,7 +2305,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 103,
     "titleDevanagari": "गुरु सोइ जो विपिन बसावे - श्री ललित किशोरी देव, श्री ललित किशोरी देव जू की वाणी, सिद्धान्त की साखी (137)",
-    "author": "श्री ललित किशोरी देव",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "guru-soi-jo-vipin-basaave-shri-lalit-kishori-shri-lalit-kishori-dev-ju-ki-vani",
     "verses": [
       {
@@ -2329,7 +2326,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 104,
     "titleDevanagari": "बिगरी लेहि सँवारि कै - श्री ललित किशोरी देव जू की वाणी, सिद्धान्त की साखी (149)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "bigari-lehi-sanvaari-kai-shrikunjbiharini-baal-shri-lalit-kishori-dev-shri-lalit-kishori-dev-ju-ki-vani-siddhant-ki-saakhi-149",
     "verses": [
       {
@@ -2350,7 +2347,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 105,
     "titleDevanagari": "अनंत जनम की भूलि कौं - श्री ललित किशोरी देव जू की वाणी, सिद्धान्त की साखी (150)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "anant-janam-ki-bhuli-kaun-shri-lalit-kishori-dev",
     "verses": [
       {
@@ -2371,7 +2368,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 106,
     "titleDevanagari": "भूल छुड़ावो लाड़िली, समझ देउ भर-पूरि - श्री ललित किशोरी देव जू की वाणी, सिद्धान्त की साखी (156)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "bhool-chhudawo-ladili-samajh-deu-bhar-puri-shri-lalit-kishori-dev-ju-ki-vani-siddhant-ki-saakhi-156",
     "verses": [
       {
@@ -2392,7 +2389,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 107,
     "titleDevanagari": "नित ही राधाकृष्ण हैं - श्री ललित किशोरी देव जू की वाणी, सिद्धान्त की साखी (171)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "nit-hi-radhakrishna-hain-shri-lalit-kishori-dev-shri-lalit-kishori-dev-ju-ki-vani",
     "verses": [
       {
@@ -2413,7 +2410,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 108,
     "titleDevanagari": "बिछुरन रहित सुबस्तु है - श्री ललित किशोरी देव जू की बानी, सिद्धान्त की साखी (173)",
-    "author": "श्री ललित किशोरी देव जू की बानी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "bichuran-rahit-subastu-hai-sunhi-rasik-chita-laai-shri-lalit-kishori-dev",
     "verses": [
       {
@@ -2434,7 +2431,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 109,
     "titleDevanagari": "श्रीराधे राधे जो जन कहै - श्री ललित किशोरी देव जू की वाणी, सिद्धान्त की साखी (182)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "shriradhe-radhe-jo-jan-kahai-shri-lalit-kishori-dev-ju-ki-vani-siddhant-ki-saakhi-182",
     "verses": [
       {
@@ -2455,7 +2452,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 110,
     "titleDevanagari": "तन छूटै तो परम सुख, रहै तो भजन अपार - श्री ललित किशोरी देव जू की वाणी, सिद्धान्त की साखी (193)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "tan-chhute-to-param-sukh-rahai-to-bhajan-apar-shri-lalit-kishori-dev-ju-ki-vani-siddhant-ki-saakhi-193",
     "verses": [
       {
@@ -2476,7 +2473,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 111,
     "titleDevanagari": "तनु की मनु की बचन की करी अविद्या दूरि  -  श्री ललित किशोरी देव जू की वाणी, सिद्धान्त की साखी (210)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "tanu-ki-manu-ki-bachan-ki-kari-avidya-duri-shri-lalit-kishori-dev-ju-ki-vani-siddhant-ki-saakhi-592",
     "verses": [
       {
@@ -2497,7 +2494,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 112,
     "titleDevanagari": "सोई रसिक प्रवीन - श्री ललित किशोरी देव जी की वाणी, सिद्धान्त की साखी (230)",
-    "author": "श्री ललित किशोरी देव जी की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "soi-rasik-praveen-seve-nitya-bihar-kou-shri-lalit-kishori-shri-lalit-kishori-dev-ju-ki-vani",
     "verses": [
       {
@@ -2518,7 +2515,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 113,
     "titleDevanagari": "बिछुरन मिलन जहाँ रहै - श्री ललित किशोरी देव जू की वाणी, सिद्धान्त की साखी (231)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "bichurat-milan-jahan-rahe-sudh-prem-nahin-hoi-milat-milat-mein-chah-ati-sudh-prem-hai-soi-his-holiness-shri-lalit-kishori-abhilash-madhuri",
     "verses": [
       {
@@ -2539,7 +2536,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 114,
     "titleDevanagari": "कोटि भजन एकादसी - श्री ललित किशोरी देव जू की वाणी, सिद्धान्त की साखी (237)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "koti-bhajan-ekadasi-shri-lalit-kishori-dev-shri-lalit-kishori-dev-ju-ki-vani-siddhant-ki-saakhi-237",
     "verses": [
       {
@@ -2560,7 +2557,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 115,
     "titleDevanagari": "तुम बिन नैंना ना सुखी - श्री ललित किशोरी देव जू की बानी, सिद्धान्त की साखी (265)",
-    "author": "श्री ललित किशोरी देव जू की बानी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "tum-bin-naina-na-sukhi-kunjbiharini-praaan-shri-lalit-kishori-dev",
     "verses": [
       {
@@ -2581,7 +2578,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 116,
     "titleDevanagari": "कब देखौं भरि नैन - श्री ललित किशोरी देव जू की वाणी, सिद्धान्त की साखी (266)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "kab-dekhaun-bhari-nain-gaur-shyan-dou-ladile-shri-lalit-kishori-dev-ju-ki-vani-266",
     "verses": [
       {
@@ -2602,7 +2599,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 117,
     "titleDevanagari": "नैना निरखैं रूप कों - श्री ललित किशोरी देव जू की वाणी, सिद्धान्त की साखी (267)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "naina-nirakhain-roop-kon-shri-lalit-kishori-dev-shri-lalit-kishori-dev-ju-ki-vani-siddhant-ki-saakhi-267",
     "verses": [
       {
@@ -2623,7 +2620,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 118,
     "titleDevanagari": "देखै तौ निजु केली कौं  - श्री ललित किशोरी देव जू की वाणी, सिद्धान्त की साखी (268)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "dekhai-to-nij-keli-kaun-aur-na-dekhe-aan-shri-lalit-kishori-dev",
     "verses": [
       {
@@ -2644,7 +2641,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 119,
     "titleDevanagari": "अनेक जन्म की भूल कों - श्री ललित किशोरी देव जू की वाणी, सिद्धान्त की साखी (270)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "anek-janm-ki-bhool-kon-chhin-mein-dei-mitai-shri-lalit-kishori-dev-shri-lalit-kishori-dev-ju-ki-vani-270",
     "verses": [
       {
@@ -2665,7 +2662,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 120,
     "titleDevanagari": "बूडत ही विषधार में - श्री ललित किशोरी देव जू की वाणी, सिद्धान्त की साखी (271)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "boodat-hi-vishdhaar-mein-shri-lalit-kishori-dev-shri-lalit-kishori-dev-ju-ki-vani-siddhant-ki-sakhi-271",
     "verses": [
       {
@@ -2686,7 +2683,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 121,
     "titleDevanagari": "सदा हमारे पास है - श्री ललित किशोरी देव जू की वाणी, सिद्धान्त की साखी (274)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "sada-humare-paas-hai-kunjbiharini-bal-shri-lalit-kishori-dev",
     "verses": [
       {
@@ -2707,7 +2704,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 122,
     "titleDevanagari": "हम हमरी है लाडली - श्री ललित किशोरी देव जू की वाणी, सिद्धान्त की साखी (275)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "ham-hamari-hai-ladili-shri-lalit-kishori-dev-shri-lalit-kishori-dev-ju-ki-vani-275",
     "verses": [
       {
@@ -2728,7 +2725,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 123,
     "titleDevanagari": "मेरी प्रिय है लाडिली - श्री ललित किशोरी देव जू की वाणी, सिद्धान्त की साखी (277)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "meri-priy-hai-ladili-chinn-chinn-preeti-naveen",
     "verses": [
       {
@@ -2749,7 +2746,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 124,
     "titleDevanagari": "प्रिय हमरे अंतर रहै - श्री ललित किशोरी देव जू की वाणी, सिद्धान्त की साखी (278)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "priya-hamare-antar-rahe-hum-priya-ke-antar-shri-lalit-kishori-dev-ju-ki-vani-siddhant-ki-saakhi-275",
     "verses": [
       {
@@ -2770,7 +2767,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 125,
     "titleDevanagari": "हमरी बात भली बनी भई लडैती प्रान - श्री ललित किशोरी देव जू की वाणी, सिद्धान्त की साखी (279)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "humri-baat-bhali-bani-shri-lalit-kishori-dev-ju-ki-vani-siddhant-ki-saakhi-279",
     "verses": [
       {
@@ -2791,7 +2788,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 126,
     "titleDevanagari": "अनहाये कबहूँ नहीं - श्री ललित किशोरी देव जू की वाणी, सिद्धान्त की साखी (302)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "anhaye-kabhu-nahin-shri-lalit-kishori-dev-shri-lalit-kishori-dev-ju-ki-vani-siddhant-ki-saakhi-302",
     "verses": [
       {
@@ -2812,7 +2809,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 127,
     "titleDevanagari": "सेवै नित्य बिहार कों - श्री ललित किशोरी देव जू की वाणी, सिद्धान्त की साखी (303)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "sevai-nity-bihar-kon-aur-na-jaanai-koi-shri-lalit-kishori-dev-shri-lalit-kishori-dev-ju-ki-vani-303",
     "verses": [
       {
@@ -2833,7 +2830,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 128,
     "titleDevanagari": "राग-द्वेष हमरे नहीं - श्री ललित किशोरी देव जू की वाणी, सिद्धान्त की साखी (306)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "raag-dvesh-hmare-nahin-shri-lalit-kishori-dev-shri-lalit-kishori-dev-ju-ki-vani-siddhant-ki-saakhi-306",
     "verses": [
       {
@@ -2854,7 +2851,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 129,
     "titleDevanagari": "रहनी कहनी एक सी, जयौं की त्यौं जो होइ - श्री ललित किशोरी देव जू की वाणी, सिद्धान्त की साखी (307)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "rahni-kahni-ek-si-jyaun-ki-tyaun-jo-hoi-shri-lalit-kishori-dev-ju-ki-vani-siddhant-ki-saakhi-307",
     "verses": [
       {
@@ -2875,7 +2872,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 130,
     "titleDevanagari": "नहिं चाहों बैकुंठ नहिं चहौं ब्रह्मानंद कौं -  श्री ललित किशोरी देव जू की वाणी, सिद्धान्त की साखी (347)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "nahin-chahon-baikunth-nahin-chahaun-shri-lalit-kishori-dev-ju-ki-vani-siddhant-ki-saakhi-347",
     "verses": [
       {
@@ -2898,7 +2895,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 131,
     "titleDevanagari": "व्यास रसिक निर्णय कियौ श्रीवृंदावन माँहिं - श्री ललित किशोरी देव जू की वाणी, सिद्धान्त की साखी (356)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "vyas-rasik-nirnay-kiyo-shri-lalit-kishori-dev-ju-ki-vani-siddhant-ki-saakhi-356",
     "verses": [
       {
@@ -2919,7 +2916,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 132,
     "titleDevanagari": "दूल्ह नित्य विहार है - श्री ललित किशोरी देव जू की वाणी, सिद्धान्त की साखी (370)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "dulha-nitya-vihaar-hai-aur-avtaar-baraat-shri-lalit-kishori-abhilash-madhuri",
     "verses": [
       {
@@ -2940,7 +2937,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 133,
     "titleDevanagari": "श्रीस्वामी के पद कमल - श्री ललित किशोरी देव जू की वाणी, सिद्धान्त की साखी (394)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "shriswami-ke-pad-kamal-shri-lalit-kishori-dev-ju-ki-vani-siddhant-ki-saakhi-394",
     "verses": [
       {
@@ -2961,7 +2958,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 134,
     "titleDevanagari": "आदि अंत वृन्दाविपिन, निरदोषिक करि बास - श्री ललित किशोरी देव जू की वाणी, सिद्धान्त की साखी (440)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "aadi-anta-vrindavipin-nirdoshik-kari-baas-shri-lalit-kishori-dev-ju-ki-vani-siddhant-ki-saakhi-440",
     "verses": [
       {
@@ -2982,7 +2979,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 135,
     "titleDevanagari": "श्रीवृंदाविपुन विहार निजु, श्रीस्वामी कौ रूप - श्री ललित किशोरी देव, श्री ललित किशोरी देव जू की वाणी, सिद्धान्त की साखी (443)",
-    "author": "श्री ललित किशोरी देव",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "shrivrindavipun-vihar-niju-shriswami-kau-roop-shri-lalit-kishori-dev-shri-lalit-kishori-dev-ju-ki-vani-siddhant-ki-saakhi-443",
     "verses": [
       {
@@ -3003,7 +3000,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 136,
     "titleDevanagari": "जाकौं चाहैं लाडिली - श्री ललित किशोरी देव जी की बानी, सिद्धान्त की साखी (500)",
-    "author": "श्री ललित किशोरी देव जी की बानी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "jakaun-chahain-ladili-shri-lalit-kishori-dev-ju-ki-bani-siddhant-ki-saakhi-500",
     "verses": [
       {
@@ -3024,7 +3021,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 137,
     "titleDevanagari": "नाम महाधन है आपनो - श्री ललित किशोरी देव, श्री ललित किशोरी देव जू की वाणी",
-    "author": "श्री ललित किशोरी देव",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "naam-mahadhan-hai-aapano-shri-lalit-kishori-dev-shri-lalit-kishori-dev-ju-ki-vani",
     "verses": [
       {
@@ -3048,7 +3045,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 138,
     "titleDevanagari": "श्यामा पग दृढ़ गहु सखी - श्री ललित किशोरी, अभिलाष माधुरी, विनय (236.4)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "shyama-paga-drid-gahu-sakhi-milihain-nishay-sham-na-maane-drig-dekh-le-shyama-pada-vicha-shyam-shri-lalit-kishori-abhilash-madhuri",
     "verses": [
       {
@@ -3060,8 +3057,8 @@
         ]
       }
     ],
-    "chapterId": "ch-विनय (236.4)",
-    "chapterName": "विनय (236.4)",
+    "chapterId": "ch-विनय",
+    "chapterName": "विनय",
     "verseNumber": 177
   },
   {
@@ -3069,7 +3066,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 139,
     "titleDevanagari": "यह आनंद कहौ न परे री - श्री ललित मोहिनी देव, ललित मोहिनी देव जू की वाणी, रस के पद (48)",
-    "author": "श्री ललित मोहिनी देव",
+    "author": "श्री ललित मोहिनी देव जी",
     "slug": "yeh-anand-kaho-na-pare-ri-shri-lalit-mohini-yeh-sukh-vilsat-dekhati-nain-sirain-ri-quote-by-shri-lalit-mohini-dev",
     "verses": [
       {
@@ -3090,7 +3087,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 140,
     "titleDevanagari": "मान न कीजै प्रान पियारी जू - श्री ललित मोहिनी देव जू, श्री ललित मोहिनी देव जू की वाणी, रस के पद (53)",
-    "author": "श्री ललित मोहिनी देव जू",
+    "author": "श्री ललित मोहिनी देव जी",
     "slug": "maan-na-keejai-pran-piyaari-ju-shri-lalit-mohini-dev-ju-ki-vani",
     "verses": [
       {
@@ -3113,7 +3110,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 141,
     "titleDevanagari": "जै जै कुँजबिहारिनि प्यारी - श्री ललित मोहिनी देव, श्री ललित मोहिनी देव जू की वानी, रस के पद (61)",
-    "author": "श्री ललित मोहिनी देव",
+    "author": "श्री ललित मोहिनी देव जी",
     "slug": "jai-jai-kunjbiharini-pyari-shri-lalit-mohini-dev-from-shri-lalit-mohini-dev-ji-ki-bani",
     "verses": [
       {
@@ -3134,7 +3131,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 142,
     "titleDevanagari": "आजु बधाई श्रीवृन्दावन - श्री ललित मोहिनी देव जू, श्री ललित मोहिनी देव जू की वाणी, रस के पद (63)",
-    "author": "श्री ललित मोहिनी देव जू",
+    "author": "श्री ललित मोहिनी देव जी",
     "slug": "aaju-badhai-shrivrindavan-shri-lalit-mohini-dev-ju-shri-lalit-mohini-dev-ju-ki-vani",
     "verses": [
       {
@@ -3158,7 +3155,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 143,
     "titleDevanagari": "हमारी लड़ैती साहिबिनी - श्री ललित किशोरी देव, श्री ललित किशोरी देव जू की वाणी,  रस के पद (104)",
-    "author": "श्री ललित किशोरी देव",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "humari-ladaiti-sahibini-shri-lalit-kishori-abhilash-madhuri",
     "verses": [
       {
@@ -3181,7 +3178,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 144,
     "titleDevanagari": "लडैती आनंद निधि सुखरासी - श्री ललित किशोरी देव जू की वाणी, श्रृंगार रस के पद (2)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "ladaiti-anand-nidhi-sukha-rasi-shri-lalit-kishori-dev-ju-ki-vani-shringar-ras-ke-pad-2",
     "verses": [
       {
@@ -3204,7 +3201,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 145,
     "titleDevanagari": "लडैती जू तेरी रङ्ग भरी मुसिक्यानि - श्री ललित किशोरी देव जू की वाणी, श्रृंगार रस के पद (10)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "ladaiti-ju-teri-rang-bhari-musikyani-shri-lalit-kishori-dev-ju-ki-vani-shringar-ras-ke-pad-10",
     "verses": [
       {
@@ -3227,7 +3224,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 146,
     "titleDevanagari": "सुख रासि हमारी प्यारी जू - श्री ललित किशोरी देव जू की वाणी, श्रृंगार रस के पद (15)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "sukh-raasi-hamari-pyaari-ju-shri-lalit-kishori-dev-ju-ki-vani-shringar-ras-ke-pad-15",
     "verses": [
       {
@@ -3250,7 +3247,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 147,
     "titleDevanagari": "बिहारिनि तेरेई रंग रंगी - श्री ललित किशोरी देव जू की वाणी, श्रृंगार रस के पद (20)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "biharini-terei-rang-rangi-shri-lalit-kishori-dev-ju-ki-vani-shringar-ras-ke-pad-20",
     "verses": [
       {
@@ -3273,7 +3270,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 148,
     "titleDevanagari": "मैं जानी मैं जानी लडैती जू - श्री ललित किशोरी देव जू की वाणी, श्रृंगार रस के पद (55)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "main-jani-main-jani-ladaiti-ju-shri-lalit-kishori-dev-ju-ki-vani-shringar-ras-ke-pad-55",
     "verses": [
       {
@@ -3296,7 +3293,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 149,
     "titleDevanagari": "बिहारिनि लाडिली रस माती - श्री ललित किशोरी देव जू की वाणी, श्रृंगार रस के पद (67)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "biharini-ladili-ras-maati-shri-lalit-kishori-dev-ju-ki-vani-shringar-ras-ke-pad-67",
     "verses": [
       {
@@ -3319,7 +3316,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 150,
     "titleDevanagari": "रस मत्त बिहारिनि प्यारी है - श्री ललित किशोरी देव जू की वाणी, श्रृंगार रस के पद (69)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "ras-matt-biharini-pyari-hai-shri-lalit-kishori-dev-ju-ki-vani-shringar-ras-ke-pad-69",
     "verses": [
       {
@@ -3342,7 +3339,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 151,
     "titleDevanagari": "तो सी तुही मेरी प्रान पियारी - श्री ललित किशोरी देव जू की वाणी, श्रृंगार रस के पद (71)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "to-si-tuhi-meri-praan-piyari-shri-lalit-kishori-dev-ju-ki-vani-shringar-ras-ke-pad-71",
     "verses": [
       {
@@ -3368,7 +3365,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 152,
     "titleDevanagari": "मेरी बिहारिनि मेरी मेरी - श्री ललित किशोरी देव जू की वाणी, श्रृंगार रस के पद (89)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "meri-biharini-meri-meri-shri-lalit-kishori-dev-ju-ki-vani-shringar-ras-ke-pad-89",
     "verses": [
       {
@@ -3391,7 +3388,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 153,
     "titleDevanagari": "सहज बिहार निरन्तर मेरौ - श्री ललित किशोरी देव जू की वाणी, श्रृंगार रस के पद (103)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "sahaj-bihar-nirantar-mero-shri-lalit-kishori-dev-ju-ki-vani-shringar-ras-ke-pad-103",
     "verses": [
       {
@@ -3414,7 +3411,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 154,
     "titleDevanagari": "लड़ैती जू की साहिबी अटल बनी - श्री ललित किशोरी देव जू की वाणी, श्रृंगार रस के पद (105)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "ladaiti-ju-ki-sahibhi-atal-bani-shri-lalit-kishori-dev-ju-ki-vani-shringar-ras-ke-pad-105",
     "verses": [
       {
@@ -3437,7 +3434,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 155,
     "titleDevanagari": "सब ही संत हैं रस भरे - श्री ललित मोहिनी देव जू की वाणी, सिद्धांत के पद (2)",
-    "author": "श्री ललित मोहिनी देव जू की वाणी",
+    "author": "श्री ललित मोहिनी देव जी",
     "slug": "sab-hi-sant-hain-ras-bhare-shri-lalit-mohini-dev-shri-lalit-mohini-dev-ju-ki-vani-2",
     "verses": [
       {
@@ -3449,8 +3446,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सिद्धांत के पद",
-    "chapterName": "सिद्धांत के पद",
+    "chapterId": "ch-सिद्धान्त के पद",
+    "chapterName": "सिद्धान्त के पद",
     "verseNumber": 2
   },
   {
@@ -3458,7 +3455,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 156,
     "titleDevanagari": "श्री वृंदावन में परि रहै - श्री ललित मोहिनी देव जू की वानी, सिद्धांत के पद (12)",
-    "author": "श्री ललित मोहिनी देव जू की वानी",
+    "author": "श्री ललित मोहिनी देव जी",
     "slug": "shri-vrindavan-mein-pari-rahai-shri-lalit-mohini-dev-shri-lalit-mohini-dev-ju-ki-vani-12",
     "verses": [
       {
@@ -3470,8 +3467,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सिद्धांत के पद",
-    "chapterName": "सिद्धांत के पद",
+    "chapterId": "ch-सिद्धान्त के पद",
+    "chapterName": "सिद्धान्त के पद",
     "verseNumber": 12
   },
   {
@@ -3479,7 +3476,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 157,
     "titleDevanagari": "मगन भये गुन गावैं  - श्री ललित मोहिनी देव, श्री ललित मोहिनी देव जू की वानी, सिद्धांत के पद (13)",
-    "author": "श्री ललित मोहिनी देव",
+    "author": "श्री ललित मोहिनी देव जी",
     "slug": "magan-bhaye-gun-gavain-shri-lalit-mohini-dev-shri-lalit-mohini-dev-ju-ki-vani-13",
     "verses": [
       {
@@ -3491,8 +3488,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सिद्धांत के पद",
-    "chapterName": "सिद्धांत के पद",
+    "chapterId": "ch-सिद्धान्त के पद",
+    "chapterName": "सिद्धान्त के पद",
     "verseNumber": 13
   },
   {
@@ -3500,7 +3497,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 158,
     "titleDevanagari": "हमारे यहाँ के साधु प्रसाद न चाहें -  श्री ललित मोहिनी देव जू की वाणी, सिद्धांत के पद (13)",
-    "author": "श्री ललित मोहिनी देव जू की वाणी",
+    "author": "श्री ललित मोहिनी देव जी",
     "slug": "hamare-yahan-ke-sadhu-prasad-na-chahe-shri-lalit-mohini-dev-ju-ki-vani-siddhant-ke-pad-13",
     "verses": [
       {
@@ -3516,8 +3513,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सिद्धांत के पद",
-    "chapterName": "सिद्धांत के पद",
+    "chapterId": "ch-सिद्धान्त के पद",
+    "chapterName": "सिद्धान्त के पद",
     "verseNumber": 13
   },
   {
@@ -3525,7 +3522,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 159,
     "titleDevanagari": "साधु साधु सब एक हैं - श्री ललित मोहिनी देव जू की वानी, सिद्धांत के पद (14)",
-    "author": "श्री ललित मोहिनी देव जू की वानी",
+    "author": "श्री ललित मोहिनी देव जी",
     "slug": "sadhu-sadhu-sab-ek-hain-shri-lalit-mohini-dev-shri-lalit-mohini-dev-ju-ki-vani-14",
     "verses": [
       {
@@ -3537,8 +3534,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सिद्धांत के पद",
-    "chapterName": "सिद्धांत के पद",
+    "chapterId": "ch-सिद्धान्त के पद",
+    "chapterName": "सिद्धान्त के पद",
     "verseNumber": 14
   },
   {
@@ -3546,7 +3543,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 160,
     "titleDevanagari": "जाहि वृन्दावन नहि भावे - श्री ललित मोहिनी देव, श्री ललित मोहिनी देव जू की वानी, सिद्धांत के पद (15)",
-    "author": "श्री ललित मोहिनी देव",
+    "author": "श्री ललित मोहिनी देव जी",
     "slug": "jaahi-vrindavan-nahi-bhaave-shri-lalit-mohini-dev-shri-lalit-mohini-dev-ju-ki-vani-15",
     "verses": [
       {
@@ -3557,8 +3554,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सिद्धांत के पद",
-    "chapterName": "सिद्धांत के पद",
+    "chapterId": "ch-सिद्धान्त के पद",
+    "chapterName": "सिद्धान्त के पद",
     "verseNumber": 15
   },
   {
@@ -3566,7 +3563,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 161,
     "titleDevanagari": "जिकरि फ़िकरि सब छाँड़ि कै - श्री ललित मोहिनी देव जू की वानी, सिद्धांत के पद (16)",
-    "author": "श्री ललित मोहिनी देव जू की वानी",
+    "author": "श्री ललित मोहिनी देव जी",
     "slug": "jikri-fikri-sab-chhandi-ke-shri-lalit-mohini-dev-shri-lalit-mohini-dev-ju-ki-vani-16",
     "verses": [
       {
@@ -3578,8 +3575,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सिद्धांत के पद",
-    "chapterName": "सिद्धांत के पद",
+    "chapterId": "ch-सिद्धान्त के पद",
+    "chapterName": "सिद्धान्त के पद",
     "verseNumber": 16
   },
   {
@@ -3587,7 +3584,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 162,
     "titleDevanagari": "राजा परजा बादशाह - श्री ललित मोहिनी देव जू की वानी, सिद्धांत के पद (17)",
-    "author": "श्री ललित मोहिनी देव जू की वानी",
+    "author": "श्री ललित मोहिनी देव जी",
     "slug": "raja-paraja-badshah-sab-kou-aavai-jaay-shri-lalit-mohini-dev-shri-lalit-mohini-dev-ju-ki-vani-17",
     "verses": [
       {
@@ -3599,8 +3596,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सिद्धांत के पद",
-    "chapterName": "सिद्धांत के पद",
+    "chapterId": "ch-सिद्धान्त के पद",
+    "chapterName": "सिद्धान्त के पद",
     "verseNumber": 17
   },
   {
@@ -3608,7 +3605,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 163,
     "titleDevanagari": "नैंन बिहारी रूप निरखि - श्री ललित मोहिनी देव जू की वानी, सिद्धांत के पद (29)",
-    "author": "श्री ललित मोहिनी देव जू की वानी",
+    "author": "श्री ललित मोहिनी देव जी",
     "slug": "nain-bihari-roop-nirakhi-shri-lalit-mohini-dev-shri-lalit-mohini-dev-ju-ki-vani-29",
     "verses": [
       {
@@ -3620,8 +3617,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सिद्धांत के पद",
-    "chapterName": "सिद्धांत के पद",
+    "chapterId": "ch-सिद्धान्त के पद",
+    "chapterName": "सिद्धान्त के पद",
     "verseNumber": 29
   },
   {
@@ -3629,7 +3626,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 164,
     "titleDevanagari": "श्री कुञ्ज बिहारी भजन कर, श्री कुञ्ज बिहारी देख - श्री ललित मोहिनी देव, श्री ललित मोहिनी देव जू की वानी, सिद्धांत के पद (30)",
-    "author": "श्री ललित मोहिनी देव",
+    "author": "श्री ललित मोहिनी देव जी",
     "slug": "shri-kunj-bihari-bjahan-kar-shri-kunj-bihari-dekh-shri-lalit-mohini-dev-shri-lalit-mohini-dev-ju-ki-vani-30",
     "verses": [
       {
@@ -3641,8 +3638,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सिद्धांत के पद",
-    "chapterName": "सिद्धांत के पद",
+    "chapterId": "ch-सिद्धान्त के पद",
+    "chapterName": "सिद्धान्त के पद",
     "verseNumber": 30
   },
   {
@@ -3650,7 +3647,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 165,
     "titleDevanagari": "बैठत उठत चलत - श्री ललित मोहिनी देव जू की वानी, सिद्धांत के पद (31)",
-    "author": "श्री ललित मोहिनी देव जू की वानी",
+    "author": "श्री ललित मोहिनी देव जी",
     "slug": "baithat-uthat-chalat-shrikunjbihari-ki-jikari-shri-lalit-mohini-dev-shri-lalit-mohini-dev-ju-ki-vani-31",
     "verses": [
       {
@@ -3662,8 +3659,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सिद्धांत के पद",
-    "chapterName": "सिद्धांत के पद",
+    "chapterId": "ch-सिद्धान्त के पद",
+    "chapterName": "सिद्धान्त के पद",
     "verseNumber": 31
   },
   {
@@ -3671,7 +3668,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 166,
     "titleDevanagari": "तुव कृपा ते लाडिली तेरो सुख लहियै - श्री ललित किशोरी देव, श्री ललित किशोरी देव जू की वाणी, सिद्धांत के पद (32)",
-    "author": "श्री ललित किशोरी देव",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "tuv-kripa-te-ladili-tero-sukh-lahiyai-shri-lalit-kishori-dev-shri-lalit-kishori-dev-ju-ki-vani-32",
     "verses": [
       {
@@ -3685,8 +3682,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सिद्धांत के पद",
-    "chapterName": "सिद्धांत के पद",
+    "chapterId": "ch-सिद्धान्त के पद",
+    "chapterName": "सिद्धान्त के पद",
     "verseNumber": 32
   },
   {
@@ -3694,7 +3691,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 167,
     "titleDevanagari": "दिन अथयौ संध्या भई - श्री ललित मोहिनी देव जू की वाणी, सिद्धांत के पद (33)",
-    "author": "श्री ललित मोहिनी देव जू की वाणी",
+    "author": "श्री ललित मोहिनी देव जी",
     "slug": "din-athyau-sandhya-bhai-shri-lalit-mohini-dev-shri-lalit-mohini-dev-ju-ki-vani",
     "verses": [
       {
@@ -3706,8 +3703,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सिद्धांत के पद",
-    "chapterName": "सिद्धांत के पद",
+    "chapterId": "ch-सिद्धान्त के पद",
+    "chapterName": "सिद्धान्त के पद",
     "verseNumber": 33
   },
   {
@@ -3715,7 +3712,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 168,
     "titleDevanagari": "कहा त्रिलोकी जस किये - श्री ललित मोहिनी देव जू की वानी, सिद्धांत के पद (34)",
-    "author": "श्री ललित मोहिनी देव जू की वानी",
+    "author": "श्री ललित मोहिनी देव जी",
     "slug": "kaha-triloki-has-kiye-shri-lalit-mohini-dev-shri-lalit-mohini-dev-ju-ki-vani-34",
     "verses": [
       {
@@ -3727,8 +3724,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सिद्धांत के पद",
-    "chapterName": "सिद्धांत के पद",
+    "chapterId": "ch-सिद्धान्त के पद",
+    "chapterName": "सिद्धान्त के पद",
     "verseNumber": 34
   },
   {
@@ -3736,7 +3733,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 169,
     "titleDevanagari": "हमारो महल सदा सुखदाई - श्री ललित किशोरी देव, श्री ललित किशोरी देव जू की वाणी, सिद्धांत के पद (39)",
-    "author": "श्री ललित किशोरी देव",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "hamaaro-mahal-sada-sukhdai-shri-lalit-kishori-dev-shri-lalit-kishori-dev-ju-ki-vani-39",
     "verses": [
       {
@@ -3750,8 +3747,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सिद्धांत के पद",
-    "chapterName": "सिद्धांत के पद",
+    "chapterId": "ch-सिद्धान्त के पद",
+    "chapterName": "सिद्धान्त के पद",
     "verseNumber": 39,
     "rag": "गौरी"
   },
@@ -3760,7 +3757,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 170,
     "titleDevanagari": "लडैती जू सुनिये बात हमारी - श्री ललित किशोरी देव, श्री ललित किशोरी देव जू की वाणी, सिद्धांत के पद (41)",
-    "author": "श्री ललित किशोरी देव",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "ladaiti-ju-suniye-baat-hamaari-shri-lalit-kishori-dev-shri-lalit-kishori-dev-ju-ki-vani-41",
     "verses": [
       {
@@ -3774,8 +3771,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सिद्धांत के पद",
-    "chapterName": "सिद्धांत के पद",
+    "chapterId": "ch-सिद्धान्त के पद",
+    "chapterName": "सिद्धान्त के पद",
     "verseNumber": 41
   },
   {
@@ -3783,7 +3780,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 171,
     "titleDevanagari": "प्रिया बिन सुद्ध प्रेम नहीं पावै - श्री ललित किशोरी, श्री ललित किशोरी देव जू की वाणी, सिद्धांत के पद (45)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "priya-bin-suddh-prem-nahin-paavai-shri-lalit-kishori-dev",
     "verses": [
       {
@@ -3797,8 +3794,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सिद्धांत के पद",
-    "chapterName": "सिद्धांत के पद",
+    "chapterId": "ch-सिद्धान्त के पद",
+    "chapterName": "सिद्धान्त के पद",
     "verseNumber": 45
   },
   {
@@ -3806,7 +3803,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 172,
     "titleDevanagari": "श्री वृन्दावन चन्द्र जू - श्री ललित किशोरी देव जू की वाणी, सिद्धांत के पद (46)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "shri-vrindavan-chandra-ju-shri-lalit-kishori-dev-shri-lalit-kishori-dev-ju-ki-vani",
     "verses": [
       {
@@ -3818,8 +3815,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सिद्धांत के पद",
-    "chapterName": "सिद्धांत के पद",
+    "chapterId": "ch-सिद्धान्त के पद",
+    "chapterName": "सिद्धान्त के पद",
     "verseNumber": 46
   },
   {
@@ -3827,7 +3824,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 173,
     "titleDevanagari": "जय जय श्री वृन्दावन चन्द - श्री ललित किशोरी देव, श्री ललित किशोरी देव जू की वाणी, सिद्धांत के पद (50)",
-    "author": "श्री ललित किशोरी देव",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "jay-jay-shri-vrindavan-chand-shri-lalit-kishori-dev-shri-lalit-kishori-dev-ju-ki-vani",
     "verses": [
       {
@@ -3841,8 +3838,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सिद्धांत के पद",
-    "chapterName": "सिद्धांत के पद",
+    "chapterId": "ch-सिद्धान्त के पद",
+    "chapterName": "सिद्धान्त के पद",
     "verseNumber": 50,
     "rag": "गौरी"
   },
@@ -3851,7 +3848,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 174,
     "titleDevanagari": "महल हमारे गुदी परयौ है - श्री ललित किशोरी देव, श्री ललित किशोरी देव जू की वाणी, सिद्धांत के पद (53)",
-    "author": "श्री ललित किशोरी देव",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "mahal-hamare-gudi-parayau-hai-shri-lalit-kishori-dev-ju-ki-vani-siddhant-ke-pad",
     "verses": [
       {
@@ -3865,8 +3862,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सिद्धांत के पद",
-    "chapterName": "सिद्धांत के पद",
+    "chapterId": "ch-सिद्धान्त के पद",
+    "chapterName": "सिद्धान्त के पद",
     "verseNumber": 53
   },
   {
@@ -3874,7 +3871,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 175,
     "titleDevanagari": "हमारे महल कौ नातौ साँचौ - श्री ललित किशोरी देव, श्री ललित किशोरी देव जू की बानी, सिद्धांत के पद (58)",
-    "author": "श्री ललित किशोरी देव",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "hamaare-mahal-kau-naatau-saanchau-shri-lalit-kishori-dev",
     "verses": [
       {
@@ -3888,8 +3885,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सिद्धांत के पद",
-    "chapterName": "सिद्धांत के पद",
+    "chapterId": "ch-सिद्धान्त के पद",
+    "chapterName": "सिद्धान्त के पद",
     "verseNumber": 58
   },
   {
@@ -3897,7 +3894,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 176,
     "titleDevanagari": "प्रिया कहा करें मन बस नाँही - श्री ललित किशोरी देव, श्री ललित किशोरी देव जू की वाणी, सिद्धांत के पद (59)",
-    "author": "श्री ललित किशोरी देव",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "priya-kaha-karein-man-bas-naahi-shri-lalit-kishori-dev-shri-lalit-kishori-dev-ju-ki-vani-59",
     "verses": [
       {
@@ -3911,8 +3908,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सिद्धांत के पद",
-    "chapterName": "सिद्धांत के पद",
+    "chapterId": "ch-सिद्धान्त के पद",
+    "chapterName": "सिद्धान्त के पद",
     "verseNumber": 59
   },
   {
@@ -3920,7 +3917,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 177,
     "titleDevanagari": "जै जै बिपिन बिहारी जू -  श्री ललित किशोरी देव जू की वाणी, सिद्धांत के पद (62)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "jai-jai-vipin-bihari-ju-shri-lalit-kishori-dev-ju-abhilash-madhuri",
     "verses": [
       {
@@ -3934,8 +3931,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सिद्धांत के पद",
-    "chapterName": "सिद्धांत के पद",
+    "chapterId": "ch-सिद्धान्त के पद",
+    "chapterName": "सिद्धान्त के पद",
     "verseNumber": 62
   },
   {
@@ -3943,7 +3940,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 178,
     "titleDevanagari": "परसाद विहारिनि रानी कौ - श्री ललित किशोरी देव, श्री ललित किशोरी देव जू की वाणी, सिद्धांत के पद (63)",
-    "author": "श्री ललित किशोरी देव",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "parasaad-vihaarini-rani-kau-shri-lalit-kishori-dev-shri-lalit-kishori-dev-ju-ki-vani-63",
     "verses": [
       {
@@ -3957,8 +3954,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सिद्धांत के पद",
-    "chapterName": "सिद्धांत के पद",
+    "chapterId": "ch-सिद्धान्त के पद",
+    "chapterName": "सिद्धान्त के पद",
     "verseNumber": 63,
     "rag": "गौरी"
   },
@@ -3967,7 +3964,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 179,
     "titleDevanagari": "हमारी नित्य लडैती प्यारी - श्री ललित किशोरी देव, श्री ललित किशोरी देव जू की वाणी, सिद्धांत के पद (64)",
-    "author": "श्री ललित किशोरी देव",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "humari-nitya-nadaiti-pyari-shri-lalit-kishori-dev-shri-lalit-kishori-dev-ju-ki-vani",
     "verses": [
       {
@@ -3981,8 +3978,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सिद्धांत के पद",
-    "chapterName": "सिद्धांत के पद",
+    "chapterId": "ch-सिद्धान्त के पद",
+    "chapterName": "सिद्धान्त के पद",
     "verseNumber": 64
   },
   {
@@ -3990,7 +3987,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 180,
     "titleDevanagari": "हमारी रसिक सिरोमनि प्यारी  - श्री ललित किशोरी देव, श्री ललित किशोरी देव जू की वाणी, सिद्धांत के पद (66)",
-    "author": "श्री ललित किशोरी देव",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "humari-rasik-siromani-pyari",
     "verses": [
       {
@@ -4004,8 +4001,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सिद्धांत के पद",
-    "chapterName": "सिद्धांत के पद",
+    "chapterId": "ch-सिद्धान्त के पद",
+    "chapterName": "सिद्धान्त के पद",
     "verseNumber": 66
   },
   {
@@ -4013,7 +4010,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 181,
     "titleDevanagari": "राधे रसिक सिरोमनि प्यारी है - श्री ललित किशोरी देव, श्री ललित किशोरी देव जू की वाणी, सिद्धांत के पद (67)",
-    "author": "श्री ललित किशोरी देव",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "radhe-rasik-siromani-pyari-hai-shri-lalit-kishori-dev-shri-lalit-kishori-dev-ju-ki-vani",
     "verses": [
       {
@@ -4027,8 +4024,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सिद्धांत के पद",
-    "chapterName": "सिद्धांत के पद",
+    "chapterId": "ch-सिद्धान्त के पद",
+    "chapterName": "सिद्धान्त के पद",
     "verseNumber": 67
   },
   {
@@ -4036,7 +4033,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 182,
     "titleDevanagari": "राधे रसिक सिरोमनि रानी - श्री ललित किशोरी देव, श्री ललित किशोरी देव जू की वाणी, सिद्धांत के पद (68)",
-    "author": "श्री ललित किशोरी देव",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "radhe-rasik-siromani-rani-shri-lalit-kishori-dev-ju-ki-vani-68",
     "verses": [
       {
@@ -4050,8 +4047,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सिद्धांत के पद",
-    "chapterName": "सिद्धांत के पद",
+    "chapterId": "ch-सिद्धान्त के पद",
+    "chapterName": "सिद्धान्त के पद",
     "verseNumber": 68
   },
   {
@@ -4059,7 +4056,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 183,
     "titleDevanagari": "लडैती जू को महल महा सुखरासी - श्री ललित किशोरी देव जू की वाणी, सिद्धांत के पद (69)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "ladaiti-ju-ko-mahal-maha-sukharasi-shri-lalit-kishori-dev-ju-ki-vani-69",
     "verses": [
       {
@@ -4073,8 +4070,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सिद्धांत के पद",
-    "chapterName": "सिद्धांत के पद",
+    "chapterId": "ch-सिद्धान्त के पद",
+    "chapterName": "सिद्धान्त के पद",
     "verseNumber": 69
   },
   {
@@ -4082,7 +4079,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 184,
     "titleDevanagari": "मोहि भरोसौ स्वामी जी को - श्री ललित किशोरी देव जू की वाणी, सिद्धांत के पद (91)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "mohi-bharoso-swami-ji-ko-shri-lalit-kishori-dev-ju-ki-vani-siddhant-ke-pad-127",
     "verses": [
       {
@@ -4096,8 +4093,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सिद्धांत के पद",
-    "chapterName": "सिद्धांत के पद",
+    "chapterId": "ch-सिद्धान्त के पद",
+    "chapterName": "सिद्धान्त के पद",
     "verseNumber": 91
   },
   {
@@ -4105,7 +4102,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 185,
     "titleDevanagari": "वनराज हमारे प्यारे हैं - श्री ललित किशोरी देव जू की वाणी, सिद्धांत के पद (91)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "vanraj-hamaare-pyare-hain-shri-lalit-kishori-dev-ju-ki-vani-siddhant-ke-pad-91",
     "verses": [
       {
@@ -4119,8 +4116,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सिद्धांत के पद",
-    "chapterName": "सिद्धांत के पद",
+    "chapterId": "ch-सिद्धान्त के पद",
+    "chapterName": "सिद्धान्त के पद",
     "verseNumber": 91
   },
   {
@@ -4128,7 +4125,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 186,
     "titleDevanagari": "महा सुख प्रिया नाम आधार   - श्री ललित किशोरी देव, श्री ललित किशोरी देव जू की वाणी, सिद्धांत के पद (95)",
-    "author": "श्री ललित किशोरी देव",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "maha-sukh-priya-naam-adhar-shri-lalit-kishori-dev-shri-lalit-kishori-dev-ju-ki-vani",
     "verses": [
       {
@@ -4142,8 +4139,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सिद्धांत के पद",
-    "chapterName": "सिद्धांत के पद",
+    "chapterId": "ch-सिद्धान्त के पद",
+    "chapterName": "सिद्धान्त के पद",
     "verseNumber": 95
   },
   {
@@ -4151,7 +4148,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 187,
     "titleDevanagari": "सोई रहै महा आनंद में एक लाडिली जाहि राखै - श्री ललित किशोरी देव, सिद्धांत के पद (99)",
-    "author": "श्री ललित किशोरी देव",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "soi-rahai-maha-anand-mein-ek-ladili-jahi-rakhai-shri-lalit-kishori",
     "verses": [
       {
@@ -4165,8 +4162,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सिद्धांत के पद",
-    "chapterName": "सिद्धांत के पद",
+    "chapterId": "ch-सिद्धान्त के पद",
+    "chapterName": "सिद्धान्त के पद",
     "verseNumber": 99
   },
   {
@@ -4174,7 +4171,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 188,
     "titleDevanagari": "साधौ ऐसौ महल हमारौ - श्री ललित किशोरी देव, श्री ललित किशोरी देव जू की वाणी, सिद्धांत के पद (101)",
-    "author": "श्री ललित किशोरी देव",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "sadhau-aisau-mahal-hamarau-shri-lalit-kishori-shri-lalit-kishori-dev-ju-ki-vani",
     "verses": [
       {
@@ -4186,8 +4183,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सिद्धांत के पद",
-    "chapterName": "सिद्धांत के पद",
+    "chapterId": "ch-सिद्धान्त के पद",
+    "chapterName": "सिद्धान्त के पद",
     "verseNumber": 101
   },
   {
@@ -4195,7 +4192,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 189,
     "titleDevanagari": "साधो भाई ऐसौ महल हमारौ - श्री ललित किशोरी देव, सिद्धांत के पद (101)",
-    "author": "श्री ललित किशोरी देव",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "sadhau-bhai-aisau-mahal-hamarau-shri-lalit-kishori-dev-ju-ki-vani-siddhant-ke-pad-101",
     "verses": [
       {
@@ -4209,8 +4206,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सिद्धांत के पद",
-    "chapterName": "सिद्धांत के पद",
+    "chapterId": "ch-सिद्धान्त के पद",
+    "chapterName": "सिद्धान्त के पद",
     "verseNumber": 101
   },
   {
@@ -4218,7 +4215,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 190,
     "titleDevanagari": "नित्य विहार निरंतर मेरो  - श्री ललित किशोरी देव जू की वाणी, सिद्धांत के पद (102)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "nitya-vihar-nirantar-mero-shri-lalit-kishori-dev-ju-ki-vani-siddhant-ke-pad-102",
     "verses": [
       {
@@ -4232,8 +4229,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सिद्धांत के पद",
-    "chapterName": "सिद्धांत के पद",
+    "chapterId": "ch-सिद्धान्त के पद",
+    "chapterName": "सिद्धान्त के पद",
     "verseNumber": 102
   },
   {
@@ -4241,7 +4238,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 191,
     "titleDevanagari": "बिहारिनी संग निरंतर मेरें - श्री ललित किशोरी देव जू की वाणी, सिद्धांत के पद (104)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "biharini-sang-nirantar-merein-shri-lalit-kishori-shri-lalit-kishori-dev-ju-ki-vani-siddhant-ke-pad-104",
     "verses": [
       {
@@ -4255,8 +4252,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सिद्धांत के पद",
-    "chapterName": "सिद्धांत के पद",
+    "chapterId": "ch-सिद्धान्त के पद",
+    "chapterName": "सिद्धान्त के पद",
     "verseNumber": 104
   },
   {
@@ -4264,7 +4261,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 192,
     "titleDevanagari": "धन्य धन्य लड़ैती मेरी है - श्री ललित किशोरी देव, श्री ललित किशोरी देव जू की वाणी, सिद्धांत के पद (109)",
-    "author": "श्री ललित किशोरी देव",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "dhany-dhany-ladaiti-meri-hai",
     "verses": [
       {
@@ -4278,8 +4275,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सिद्धांत के पद",
-    "chapterName": "सिद्धांत के पद",
+    "chapterId": "ch-सिद्धान्त के पद",
+    "chapterName": "सिद्धान्त के पद",
     "verseNumber": 109
   },
   {
@@ -4287,7 +4284,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 193,
     "titleDevanagari": "सखी मेरो वृन्दावन सुख धाम - श्री ललित किशोरी देव, श्री ललित किशोरी देव जू की वाणी, सिद्धांत के पद (113)",
-    "author": "श्री ललित किशोरी देव",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "sakhi-mero-vrindavan-sukh-dham-shri-lalit-kishori-shri-lalit-kishori-dev-ju-ki-vani",
     "verses": [
       {
@@ -4297,13 +4294,12 @@
           "प्रियालाल को लाड़ लड़ावत सब विधि पूरन काम॥",
           "महा प्रेम सोभा कौ सागर रोंम रोंम अभिराम।",
           "ललित रसिकवरजू की जीवनि कुंज केलि विश्राम॥",
-          "- श्री ललित किशोरी देव, श्री ललित किशोरी देव जू की वाणी, सिद्धांत के पद (113)",
-          "मेरे मित्र, वृन्दावन सुख का धाम है। प्रियालाल की लड़ाई, लड़ाई, सब पुराने तरीके... महा प्रेम सोभा कौ सागर रोनाम रोनाम अभिराम। ललित रसिकवराजू कुंज केली विश्राम की जीवनी.. - श्री ललित किशोरी देव, शब्द, श्री ललित किशोरी देव जू के सिद्धांत (113)"
+          "- श्री ललित किशोरी देव, श्री ललित किशोरी देव जू की वाणी, सिद्धांत के पद (113)"
         ]
       }
     ],
-    "chapterId": "ch-सिद्धांत के पद",
-    "chapterName": "सिद्धांत के पद",
+    "chapterId": "ch-सिद्धान्त के पद",
+    "chapterName": "सिद्धान्त के पद",
     "verseNumber": 113
   },
   {
@@ -4311,7 +4307,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 194,
     "titleDevanagari": "मेरी गति तुही है लडैती प्रानप्यारीजू  - श्री ललित किशोरी देव, श्री ललित किशोरी देव जू की वाणी, सिद्धांत के पद (120)",
-    "author": "श्री ललित किशोरी देव",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "meri-gati-tuhi-hai-ladaiti-praan-pyariju-shri-lalit-kishori",
     "verses": [
       {
@@ -4328,8 +4324,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सिद्धांत के पद",
-    "chapterName": "सिद्धांत के पद",
+    "chapterId": "ch-सिद्धान्त के पद",
+    "chapterName": "सिद्धान्त के पद",
     "verseNumber": 120,
     "rag": "जयजयवन्ती"
   },
@@ -4338,7 +4334,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 195,
     "titleDevanagari": "प्रिया जू की चितवनि प्रेम की सुधारी है - श्री ललित किशोरी देव, सिद्धांत के पद (121)",
-    "author": "श्री ललित किशोरी देव",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "priya-ju-ki-chitavani-prem-ki-sudhari-hai-shri-lalit-kishori-siddhant-ke-pad-121",
     "verses": [
       {
@@ -4352,8 +4348,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सिद्धांत के पद",
-    "chapterName": "सिद्धांत के पद",
+    "chapterId": "ch-सिद्धान्त के पद",
+    "chapterName": "सिद्धान्त के पद",
     "verseNumber": 121
   },
   {
@@ -4361,7 +4357,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 196,
     "titleDevanagari": "मेरे प्रान जीवन धन राधे - श्री ललित किशोरी देव, सिद्धांत के पद (135)",
-    "author": "श्री ललित किशोरी देव",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "mere-praan-jeevan-dhan-raadhe-shri-lalit-kishori-dev-siddhant-ke-pad-135",
     "verses": [
       {
@@ -4375,8 +4371,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सिद्धांत के पद",
-    "chapterName": "सिद्धांत के पद",
+    "chapterId": "ch-सिद्धान्त के पद",
+    "chapterName": "सिद्धान्त के पद",
     "verseNumber": 135
   },
   {
@@ -4384,7 +4380,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 197,
     "titleDevanagari": "लडैती तेरी कृपा कहिय न जाइ - श्री ललित किशोरी देव जू की वाणी, सिद्धांत के पद (139)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "ladaiti-teri-kripa-kahiy-na-jaai-shri-lalit-kishori-dev-ju-ki-vani-siddhant-ke-pad-139",
     "verses": [
       {
@@ -4398,8 +4394,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सिद्धांत के पद",
-    "chapterName": "सिद्धांत के पद",
+    "chapterId": "ch-सिद्धान्त के पद",
+    "chapterName": "सिद्धान्त के पद",
     "verseNumber": 139
   },
   {
@@ -4407,7 +4403,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 198,
     "titleDevanagari": "लड़ैती मेरी प्रानजीवन धन प्यारी - श्री ललित किशोरी देव जू की वाणी, सिद्धांत के पद (144)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "ladaiti-meri-praanjeevan-dhan-pyari-shri-lalit-kishori-dev-ju-ki-vani-siddhant-ke-pad-144",
     "verses": [
       {
@@ -4424,8 +4420,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सिद्धांत के पद",
-    "chapterName": "सिद्धांत के पद",
+    "chapterId": "ch-सिद्धान्त के पद",
+    "chapterName": "सिद्धान्त के पद",
     "verseNumber": 144
   },
   {
@@ -4433,7 +4429,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 199,
     "titleDevanagari": "लडैती तेरी रीति महा सुखदाई - श्री ललित किशोरी देव, श्री ललित किशोरी देव जू की वाणी, सिद्धांत के पद (154)",
-    "author": "श्री ललित किशोरी देव",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "ladaiti-teri-reeti-maha-sukhdayi-shri-lalit-kishori-dev-shri-lalit-kishori-dev-ju-ki-vani-154",
     "verses": [
       {
@@ -4447,8 +4443,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सिद्धांत के पद",
-    "chapterName": "सिद्धांत के पद",
+    "chapterId": "ch-सिद्धान्त के पद",
+    "chapterName": "सिद्धान्त के पद",
     "verseNumber": 154
   },
   {
@@ -4456,7 +4452,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 200,
     "titleDevanagari": "लड़ैती तेरे चरण महा सुखदाई - श्री ललित किशोरी देव जू की वाणी, सिद्धांत के पद (155)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "ladaiti-tere-charan-maha-sukhadai",
     "verses": [
       {
@@ -4470,8 +4466,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सिद्धांत के पद",
-    "chapterName": "सिद्धांत के पद",
+    "chapterId": "ch-सिद्धान्त के पद",
+    "chapterName": "सिद्धान्त के पद",
     "verseNumber": 155
   },
   {
@@ -4479,7 +4475,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 201,
     "titleDevanagari": "हमारे धन वृन्दावन प्यारी - श्री ललित किशोरी देव जू की वाणी, सिद्धांत के पद (159)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "humare-dhan-vrindavan-pyari-shri-lalit-kishori-dev-ju-ki-vani-siddhant-ke-pad-158",
     "verses": [
       {
@@ -4493,8 +4489,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सिद्धांत के पद",
-    "chapterName": "सिद्धांत के पद",
+    "chapterId": "ch-सिद्धान्त के पद",
+    "chapterName": "सिद्धान्त के पद",
     "verseNumber": 159,
     "rag": "गौरी"
   },
@@ -4503,7 +4499,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 202,
     "titleDevanagari": "हमारौ मेल मिलाप है तो सों प्यारी - श्री ललित किशोरी देव, सिद्धांत के पद (160)",
-    "author": "श्री ललित किशोरी देव",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "hamarau-mel-milaap-hai-to-son-pyari-shri-lalit-kishori-dev-ju-ki-vani-siddhant-ke-pad-160",
     "verses": [
       {
@@ -4517,8 +4513,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सिद्धांत के पद",
-    "chapterName": "सिद्धांत के पद",
+    "chapterId": "ch-सिद्धान्त के पद",
+    "chapterName": "सिद्धान्त के पद",
     "verseNumber": 160
   },
   {
@@ -4526,7 +4522,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 203,
     "titleDevanagari": "आली जुगुलविहार रस - श्री ललित किशोरी, युगल विहार शतक (14)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "aali-jugal-vihar-ras-shri-lalit-kishori-yugal-vihar-shatak-14",
     "verses": [
       {
@@ -4547,7 +4543,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 204,
     "titleDevanagari": "जिनके मुहडे सों कड़े - श्री ललित किशोरी, अभिलाष माधुरी, युगल विहार शतक (17)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "jinke-muhde-saun-kade-jugal-vihar-ki-baat-shri-lalit-kishori-yugal-vihar-shatak-17",
     "verses": [
       {
@@ -4568,7 +4564,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 205,
     "titleDevanagari": "नन्द को लाल गोपाल माल उर - श्री ललित किशोरी, अभिलाष माधुरी, फुटकर पद (49)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "nand-ko-laal-gopal-maal-ura-shri-lalit-kishori-shri-lalit-kishori-dev-ju-ki-vani",
     "verses": [
       {
@@ -4592,7 +4588,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 206,
     "titleDevanagari": "नैनन राधे बैनन राधे सैनन राधे कृतानित राधे  - श्री ललित किशोरी, अभिलाष माधुरी, फुटकर पद (६०)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "nainan-radhey-bainan-radhey-pad-written-by-shri-lalit-kishori",
     "verses": [
       {
@@ -4616,7 +4612,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 207,
     "titleDevanagari": "ललित किशोरी इत् उत् राधे - श्री ललित किशोरी, अभिलाष माधुरी, फुटकर पद (६०)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "lalit-kishori-itt-utt-radhey-jita-dekhun-main-tita-tita-radhey-abhilash-madhuri-shri-lalit-kishori",
     "verses": [
       {
@@ -4636,7 +4632,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 208,
     "titleDevanagari": "ठकुराई प्यारी लई सिवकाई पी वांट - श्री ललित किशोरी, अभिलाष माधुरी, फुटकर पद (69)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "thakurai-pyari-lai-sevkaai-pi-vant-shri-lalit-kishori-abhilash-madhuri-phutkar-pad-69",
     "verses": [
       {
@@ -4657,7 +4653,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 209,
     "titleDevanagari": "जो कोउ वृंदावन रस चाखै - श्री ललित किशोरी, अभिलाष माधुरी, फुटकर पद (71)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "jo-kou-vrindavan-ras-chaakhe-shri-lalit-kishori-abhilash-madhuri-phutkar-pad-71",
     "verses": [
       {
@@ -4681,7 +4677,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 210,
     "titleDevanagari": "युगल छवि आज अनूप बनी - श्री ललित किशोरी, अभिलाष माधुरी",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "yugal-chhavi-aaj-anoop-bani-shri-lalit-kishori-abhilash-madhuri",
     "verses": [
       {
@@ -4728,7 +4724,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 212,
     "titleDevanagari": "काहू के व्रत नेम जप, जोग जग्य के ठाठ - श्री ललित किशोरी जी, अभिलाष माधुरी",
-    "author": "श्री ललित किशोरी जी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "kaahu-ke-vrat-nem-jap-jog-jagy-ke-thath-shri-lalit-kishori-abhilash-madhuri",
     "verses": [
       {
@@ -4772,7 +4768,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 214,
     "titleDevanagari": "नीको लगे राधावर प्यारो - श्री ललित किशोरी, अभिलाष माधुरी",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "niko-lage-radha-var-pyaro-shri-lalit-kishori-abhilash-madhuri",
     "verses": [
       {
@@ -4795,7 +4791,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 215,
     "titleDevanagari": "प्यारी जू अपनी ओर चितैयै -  श्री ललित किशोरी, अभिलाष माधुरी (263)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "pyari-ju-apni-aur-chitayie-shri-lalit-kishori-from-abhilash-madhuri-263",
     "verses": [
       {
@@ -4819,7 +4815,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 216,
     "titleDevanagari": "ऐसी कृपा कछु करो किशोरी - श्री ललित किशोरी, अभिलाष माधुरी",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "aisi-kripa-kachhu-karo-kishori-shri-lalit-kishori",
     "verses": [
       {
@@ -4843,7 +4839,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 217,
     "titleDevanagari": "श्यामा जुत घनश्याम को मन में राखो ध्यान - श्री ललित किशोरी, अभिलाष माधुरी, विनय (२३६.३)",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "shyama-jut-ghanshyam-ko-mana-mein-rakho-dhyan-jugullaal-chavi-drig-dhar-yeh-rasikan-pehichan-shri-lalit-kishori-abhilash-madhuri",
     "verses": [
       {
@@ -4855,8 +4851,8 @@
         ]
       }
     ],
-    "chapterId": "ch-विनय (२३६.३)",
-    "chapterName": "विनय (२३६.३)",
+    "chapterId": "ch-विनय",
+    "chapterName": "विनय",
     "verseNumber": 35
   },
   {
@@ -4864,7 +4860,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 218,
     "titleDevanagari": "मेरी जीवनमूरि है - श्री ललित किशोरी देव, अभिलाष माधुरी, श्रिंगार शतक (11)",
-    "author": "श्री ललित किशोरी देव",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "meri-jeevanmuri-hai-raj-vrindavan-ain-shri-lalit-kishori-abhilash-madhuri-shringar-shatak-11",
     "verses": [
       {
@@ -4885,7 +4881,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 219,
     "titleDevanagari": "ललित किशोरी लालजू - श्री ललित किशोरी देव, अभिलाष माधुरी, श्रिंगार शतक (59)",
-    "author": "श्री ललित किशोरी देव",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "lalit-kishori-lalju-yahi-shri-lalit-kishori-abhilash-madhuri-shringar-shatak-59",
     "verses": [
       {
@@ -4906,7 +4902,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 220,
     "titleDevanagari": "लता पता द्रुमबेलि हौं - श्री ललित किशोरी देव, अभिलाष माधुरी, श्रिंगार शतक (60)",
-    "author": "श्री ललित किशोरी देव",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "lata-pata-drumbeli-haun-shri-lalit-kishori-abhilash-madhuri-shringar-shatak-60",
     "verses": [
       {
@@ -4927,7 +4923,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 221,
     "titleDevanagari": "हमरे सुख कौ वपु बन्यौ - श्री ललित किशोरी देव जू की वाणी, रस की साखी (105)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "humare-sukh-kau-bapu-banyau-kunjbiharini-baal-shri-lalit-kishori-dev",
     "verses": [
       {
@@ -4948,7 +4944,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 222,
     "titleDevanagari": "प्रिया आसिक मासूक हम - श्री ललित किशोरी देव जू की वाणी, रस की साखी (106)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "priya-aasik-masook-hum-shri-lalit-kishori-dev-ju-ki-vani-ras-ki-saakhi-106",
     "verses": [
       {
@@ -4969,7 +4965,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 223,
     "titleDevanagari": "खेलत आजु प्रिया नव - श्री ललित मोहिनी देव जू, श्री ललित मोहिनी देव जू की वाणी (45)",
-    "author": "श्री ललित मोहिनी देव जू",
+    "author": "श्री ललित मोहिनी देव जी",
     "slug": "khelat-aaju-priya-nav-shri-lalit-mohini-dev-ju-shri-lalit-mohini-dev-ju-ki-vani-45",
     "verses": [
       {
@@ -4993,7 +4989,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 224,
     "titleDevanagari": "लड़ैती कहै लड़ैतीय कहावै - श्री ललित किशोरी देव जू की वाणी, सिद्धांत की साखी (147)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "ladaiti-kahe-ladaiti-kahave-shri-lalit-kishori-shri-lalit-kishori-dev-ju-ki-vani-siddhant-ki-saakhi-147",
     "verses": [
       {
@@ -5005,8 +5001,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सिद्धांत की साखी",
-    "chapterName": "सिद्धांत की साखी",
+    "chapterId": "ch-सिद्धान्त की साखी",
+    "chapterName": "सिद्धान्त की साखी",
     "verseNumber": 147
   },
   {
@@ -5014,7 +5010,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 225,
     "titleDevanagari": "जब प्रिया मानैं अपनपौ - श्री ललित किशोरी देव जू की वाणी, सिद्धांत की साखी (152)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "jab-priya-manein-apanpau-shri-lalit-kishori-shri-lalit-kishori-dev-ju-ki-vani-siddhant-ki-saakhi-152",
     "verses": [
       {
@@ -5026,8 +5022,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सिद्धांत की साखी",
-    "chapterName": "सिद्धांत की साखी",
+    "chapterId": "ch-सिद्धान्त की साखी",
+    "chapterName": "सिद्धान्त की साखी",
     "verseNumber": 152
   },
   {
@@ -5035,7 +5031,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 226,
     "titleDevanagari": "प्रेम-सार सुख-सार है - श्री ललित किशोरी देव जू की वाणी, सिद्धांत की साखी (170)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "premsaar-sukhsaar-hai-shri-lalit-kishori-shri-lalit-kishori-dev-ju-ki-vani-siddhant-ki-saakhi-170",
     "verses": [
       {
@@ -5047,8 +5043,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सिद्धांत की साखी",
-    "chapterName": "सिद्धांत की साखी",
+    "chapterId": "ch-सिद्धान्त की साखी",
+    "chapterName": "सिद्धान्त की साखी",
     "verseNumber": 170
   },
   {
@@ -5056,7 +5052,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 227,
     "titleDevanagari": "श्रुति स्मृति बिचारत तत्व सब - श्री ललित किशोरी देव जू की वाणी, सिद्धांत की साखी (176)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "shruti-samriti-bicharat-tatv-sab-shri-lalit-kishori-dev-ju-ki-vani-siddhant-ki-saakhi-176",
     "verses": [
       {
@@ -5068,8 +5064,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सिद्धांत की साखी",
-    "chapterName": "सिद्धांत की साखी",
+    "chapterId": "ch-सिद्धान्त की साखी",
+    "chapterName": "सिद्धान्त की साखी",
     "verseNumber": 176
   },
   {
@@ -5077,7 +5073,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 228,
     "titleDevanagari": "बैकुंठ महा बैकुंठ तै - श्री ललित किशोरी देव जू की वाणी, सिद्धांत की साखी (177)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "baikunth-maha-baikunth-tai-shri-lalit-kishori-shri-lalit-kishori-dev-ju-ki-vani-siddhant-ki-saakhi-177",
     "verses": [
       {
@@ -5089,8 +5085,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सिद्धांत की साखी",
-    "chapterName": "सिद्धांत की साखी",
+    "chapterId": "ch-सिद्धान्त की साखी",
+    "chapterName": "सिद्धान्त की साखी",
     "verseNumber": 177
   },
   {
@@ -5098,7 +5094,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 229,
     "titleDevanagari": "रोम रोम आनंद भयो - श्री ललित किशोरी देव जू की वाणी, सिद्धांत की साखी (273)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "rom-rom-anand-bhayo-chinu-chinu-hota-hulaas-shri-lalit-kishori",
     "verses": [
       {
@@ -5110,8 +5106,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सिद्धांत की साखी",
-    "chapterName": "सिद्धांत की साखी",
+    "chapterId": "ch-सिद्धान्त की साखी",
+    "chapterName": "सिद्धान्त की साखी",
     "verseNumber": 273
   },
   {
@@ -5119,7 +5115,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 230,
     "titleDevanagari": "निजु प्रिय कीनी अपनपौ - श्री ललित किशोरी देव जू की वाणी, सिद्धांत की साखी (284)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "niju-priy-kini-apanapau-shri-lalit-kishori-shri-lalit-kishori-dev-ju-ki-vani-siddhant-ki-saakhi-284",
     "verses": [
       {
@@ -5131,8 +5127,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सिद्धांत की साखी",
-    "chapterName": "सिद्धांत की साखी",
+    "chapterId": "ch-सिद्धान्त की साखी",
+    "chapterName": "सिद्धान्त की साखी",
     "verseNumber": 284
   },
   {
@@ -5140,7 +5136,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 231,
     "titleDevanagari": "सेवैं नित्य सरुप कौं - श्री ललित किशोरी देव जू की वाणी, सिद्धांत की साखी (285)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "sevain-nitya-sarup-kaun-shri-lalit-kishori-shri-lalit-kishori-dev-ju-ki-vani-siddhant-ki-saakhi-285",
     "verses": [
       {
@@ -5152,8 +5148,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सिद्धांत की साखी",
-    "chapterName": "सिद्धांत की साखी",
+    "chapterId": "ch-सिद्धान्त की साखी",
+    "chapterName": "सिद्धान्त की साखी",
     "verseNumber": 285
   },
   {
@@ -5161,7 +5157,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 232,
     "titleDevanagari": "निहचै भजै बिहार कों  -  श्री ललित किशोरी देव जू की वाणी, सिद्धांत की साखी (290)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "nihchai-bhajai-bihar-kaun-aur-na-janein-dev-shri-lalit-kishori-dev-ju-ki-vani-siddhant-ki-saakhi-290",
     "verses": [
       {
@@ -5173,8 +5169,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सिद्धांत की साखी",
-    "chapterName": "सिद्धांत की साखी",
+    "chapterId": "ch-सिद्धान्त की साखी",
+    "chapterName": "सिद्धान्त की साखी",
     "verseNumber": 290
   },
   {
@@ -5182,7 +5178,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 233,
     "titleDevanagari": "जब जागै तब प्रिया भजे - श्री ललित किशोरी देव जू की वाणी, सिद्धांत की साखी (308)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "jab-jage-tab-priya-bhaje-kai-sove-paunv-pasari-shri-lalit-kishori-dev-ju-ki-vani-siddhant-ki-saakhi-308",
     "verses": [
       {
@@ -5194,8 +5190,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सिद्धांत की साखी",
-    "chapterName": "सिद्धांत की साखी",
+    "chapterId": "ch-सिद्धान्त की साखी",
+    "chapterName": "सिद्धान्त की साखी",
     "verseNumber": 308
   },
   {
@@ -5203,7 +5199,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 234,
     "titleDevanagari": "प्राप्ति में संसै नहीं - श्री ललित किशोरी देव जू की वाणी, सिद्धांत की साखी (329)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "prapti-mein-sanshay-nahin-tan-man-vachanani-ek-shri-lalit-kishori-dev-ju-ki-vani-siddhant-ki-saakhi-329",
     "verses": [
       {
@@ -5215,8 +5211,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सिद्धांत की साखी",
-    "chapterName": "सिद्धांत की साखी",
+    "chapterId": "ch-सिद्धान्त की साखी",
+    "chapterName": "सिद्धान्त की साखी",
     "verseNumber": 329
   },
   {
@@ -5224,7 +5220,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 235,
     "titleDevanagari": "सोई जगत में जानि - श्री ललित किशोरी देव जू की वाणी, सिद्धांत की साखी (400)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "soi-jagat-mein-jani-jakon-main-meri-lagi-shri-lalit-kishori-abhilash-madhuri-413",
     "verses": [
       {
@@ -5236,8 +5232,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सिद्धांत की साखी",
-    "chapterName": "सिद्धांत की साखी",
+    "chapterId": "ch-सिद्धान्त की साखी",
+    "chapterName": "सिद्धान्त की साखी",
     "verseNumber": 400
   },
   {
@@ -5245,7 +5241,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 236,
     "titleDevanagari": "निश्चय तन मन प्रेम सों  - श्री ललित किशोरी देव जू की वाणी, सिद्धांत की साखी (418)",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "nischay-tan-man-prem-son-sumiri-biharini-baal-shri-lalit-kishori-abhilash-madhuri",
     "verses": [
       {
@@ -5257,8 +5253,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सिद्धांत की साखी",
-    "chapterName": "सिद्धांत की साखी",
+    "chapterId": "ch-सिद्धान्त की साखी",
+    "chapterName": "सिद्धान्त की साखी",
     "verseNumber": 418
   },
   {
@@ -5266,7 +5262,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 237,
     "titleDevanagari": "श्री वृन्दाविपिन के वास की, यही रीति सो जानि - श्री ललित किशोरी देव, श्री ललित किशोरी देव जू की बानी, सिद्धांत की साखी (441)",
-    "author": "श्री ललित किशोरी देव",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "shri-vrindavan",
     "verses": [
       {
@@ -5278,8 +5274,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सिद्धांत की साखी",
-    "chapterName": "सिद्धांत की साखी",
+    "chapterId": "ch-सिद्धान्त की साखी",
+    "chapterName": "सिद्धान्त की साखी",
     "verseNumber": 441
   },
   {
@@ -5407,11 +5403,8 @@
       {
         "stanzaNumber": 1,
         "linesDevanagari": [
-          "आज अवधपुर होरी मची है।",
-          "जनकसुता अवधेश छैलवर अलिंन वृंद नवरंग जची हैं।",
-          "अबीरगुलाल धुन्ध अतिवाडी़ ढ़ोल मृदंग आवाज खची है।",
-          "कोईसखी पकर कपोलन मींजत कुमकुमकेशर धुररची हैं।",
-          "अलिवृषभानकुंवर छविनिरखतप्रियप्रियतम के प्रेमनचीहैं।"
+          "खात पियत चितवत चलत, ठालें करतें काम।",
+          "वृंदावन बस अहर्निश, भजिये राधेश्याम॥"
         ]
       }
     ],
@@ -5699,7 +5692,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 256,
     "titleDevanagari": "राधा नाम को आराध - श्री ललित किशोरी",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "radha-naam-ko-aaradh",
     "verses": [
       {
@@ -5838,7 +5831,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 262,
     "titleDevanagari": "देखो री यह नन्द का छोरा बरछी मारे जाता है - श्री ललित किशोरी",
-    "author": "श्री ललित किशोरी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "dekho-ri-yeh-nand-ka-chhora-barachi-maare-jata-hai-shri-lalit-kishori",
     "verses": [
       {
@@ -6016,7 +6009,7 @@
     "collectionId": "lalit-kishori-vani",
     "index": 270,
     "titleDevanagari": "श्रीबिहारीबिहारिन की री मोपै यह छबि बरनी न जाइ - श्री ललित किशोरी देव जू की वाणी",
-    "author": "श्री ललित किशोरी देव जू की वाणी",
+    "author": "श्री ललित किशोरी देव जी",
     "slug": "shribiharibiharin-ki-ri-mopai-shri-lalit-kishori-dev-ju-ki-vani",
     "verses": [
       {
@@ -6031,8 +6024,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सामान्य पद",
-    "chapterName": "सामान्य पद",
+    "chapterId": "ch-श्री ललित किशोरी देव जू की वाणी",
+    "chapterName": "श्री ललित किशोरी देव जू की वाणी",
     "verseNumber": 151
   },
   {
@@ -6135,10 +6128,7 @@
       {
         "stanzaNumber": 1,
         "linesDevanagari": [
-          "जिनकें यहै अनन्य उपास।",
-          "तिनकौ प्रियालाल नित हित करि राखैं अपने पास।",
-          "माया त्रिगुन प्रपंच पवन की, अंच न आवैं तास।",
-          "'श्रीहरिप्रिया' निपट अनुवर्ति ह्वै कें, निरखैं सदा सुखरास॥"
+          "श्रीवृन्दा विपुन अगाध रस, लहै न कोऊ थाहि।&nbsp;"
         ]
       }
     ],
@@ -6780,9 +6770,7 @@
       {
         "stanzaNumber": 1,
         "linesDevanagari": [
-          "जन्म :",
-          "श्री ललित किशोरी जी का जन्म लखनऊ में मिती कार्तिक कृष्णा में द्वितीय दिन सन 1825 में हुआ था। इनके पितामह शाह बिहारीलालजी उस समय लखनऊ में प्रसिद्ध धनाढ्य थे नवाबों से उनको “शाह\" उपाधि प्राप्त थी। उनके ज्येष्ठ पुत्र शाह गोविंदलालजी की द्वितीय पत्नी के गर्भ से श्री ललित किशोरी जी का जन्म हुआ। इनका नाम शाह कुंदनलाल हुआ। इनके छोटे भाई का नाम शाह फुंदनलाल था।",
-          "जन्म: श्री ललित किशोरी जी का जन्म 1825 में कार्तिक कृष्ण द्वितीया को लखनऊ में हुआ था। उनके दादा शाह बिहारीलालजी हमारे समय के प्रसिद्ध धनी व्यक्ति थे और उन्हें \"शाह\" की उपाधि नवाबों से विरासत में मिली थी। श्री ललित किशोरी जी का जन्म उनके बड़े बेटे शाह गोविंदलालजी की दूसरी पत्नी के गर्भ से हुआ था। उनका नाम शाह कुन्दनलाल था। उनके छोटे भाई का नाम शाह फुंदनलाल था।"
+          "जन्म :"
         ]
       }
     ],

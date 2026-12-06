@@ -433,7 +433,15 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
     if (granthaCategory !== 'authors' || hierarchyAuthors.length > 0) return;
     SacredDatabase.getScriptureHierarchy().then((h) => {
       if (h && h.authors) {
-        setHierarchyAuthors(Object.values(h.authors).sort((a, b) => b.verseCount - a.verseCount));
+        setHierarchyAuthors(
+          Object.values(h.authors)
+            .filter((a) => (typeof a.rasVerseCount === 'number' ? a.rasVerseCount > 0 : a.verseCount > 0))
+            .map((a) => ({
+              ...a,
+              verseCount: typeof a.rasVerseCount === 'number' ? a.rasVerseCount : a.verseCount,
+            }))
+            .sort((a, b) => b.verseCount - a.verseCount)
+        );
       }
     });
   }, [granthaCategory, hierarchyAuthors.length]);
@@ -2333,7 +2341,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
       }));
     }
     if (drawerMode === 'authors') {
-      return hierarchyAuthors.slice(0, 100).map((a) => ({
+      return hierarchyAuthors.slice(0, 250).map((a) => ({
         id: a.name,
         name: a.name,
         count: a.verseCount,
@@ -2847,7 +2855,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                 cat.id === 'all'
                   ? (allGranthas.length || 24)
                   : cat.id === 'authors'
-                    ? (hierarchyAuthors.length || 764)
+                    ? (hierarchyAuthors.length || SacredDatabase.getAllSaints().length)
                     : (allGranthas.filter((g) => g.category === cat.id).length ||
                        (cat.id === 'rasik-vani' ? 16 : cat.id === 'kavya' ? 6 : cat.id === 'dham-leela' ? 2 : 0));
               const isCatLoading =
@@ -2924,7 +2932,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                     ({hierarchyAuthors.length || SacredDatabase.getAllSaints().length})
                   </span>
                 </button>
-                {hierarchyAuthors.slice(0, 35).map((a) => {
+                {hierarchyAuthors.slice(0, 80).map((a) => {
                   const isActive = selectedAuthor === a.name;
                   const isAuthorLoading = loadingAuthor && isActive;
                   return (

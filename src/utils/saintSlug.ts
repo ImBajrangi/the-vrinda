@@ -24,10 +24,11 @@ export function stripSaintHonorifics(value: string): string {
   return value
     .trim()
     .toLowerCase()
-    .replace(/\(.*?\)/g, ' ')
-    .replace(/^(?:(?:श्री|संत|गोस्वामी|स्वामी|महाकवि|भक्त|महाप्रभु|परम\s*पूज्य|जगद्गुरु|आचार्य)\s+)+/g, '')
-    .replace(/^(?:(?:shri|sri|sant|goswami|swami|mahakavi|bhakt|mahaprabhu|acharya)[-\s]+)+/g, '')
-    .replace(/(?:\s+(?:जी|महाराज|महाप्रभु))+$/g, '')
+    .replace(/\(.*?\)|\[.*?\]/g, ' ')
+    .replace(/\s+(?:की\s+(?:वाणी|बानी|वानी)|ग्रंथावली|पदावली)$/g, '')
+    .replace(/^(?:(?:ललिता\s*अवतार|विशाखा\s*अवतार|रसिक\s*अनन्य|भक्त\s*शिरोमणि|श्री\s*जी|श्री|संत|गोस्वामी|स्वामी|महाकवि|श्रीमहाकवी|भक्त|महाप्रभु|परम\s*पूज्य|जगद्गुरु|जगदगुरु|जगद्गुरू|जगदगुरू|जगदुगुरु|आचार्य|चाचा|डंडी\s*स्वामी|दंडी\s*स्वामी)\s+)+/g, '')
+    .replace(/^(?:(?:shri|sri|sant|goswami|swami|mahakavi|bhakt|mahaprabhu|acharya|jagadguru)[-\s]+)+/g, '')
+    .replace(/(?:\s+(?:जी|जू|जु|महाराज|महराज|महाप्रभु|देवाचार्य|गोस्वामी|स्वामी|बाबा))+$/g, '')
     .replace(/(?:[-\s]+(?:ji|mahaprabhu|maharaj))+$/g, '')
     .replace(/\s+/g, ' ')
     .trim();
@@ -35,6 +36,10 @@ export function stripSaintHonorifics(value: string): string {
 
 export function compactSaintKey(value: string): string {
   return stripSaintHonorifics(safeDecodeDeep(value))
+    .replace(/ठ्ठ/g, 'ट्ठ')
+    .replace(/बानी$/g, 'वाणी')
+    .replace(/[ंँ]/g, '')
+    .replace(/श|ष/g, 'स')
     .replace(/[\s\-_.]+/g, '')
     .trim();
 }

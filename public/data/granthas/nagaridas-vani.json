@@ -4,7 +4,7 @@
     "collectionId": "nagaridas-vani",
     "index": 1,
     "titleDevanagari": "दोऊ कोक कलानि में, पंडित परम प्रवीन - श्री नागरीदास जी की वाणी, बिहार चंद्रिका (55)",
-    "author": "श्री नागरीदास जी की वाणी",
+    "author": "श्री नागरीदास जी",
     "slug": "dou-kok-kalani-mein-pandit-param-praveen-shri-nagridas-ji-ki-vani-bihar-chandrika-55",
     "verses": [
       {
@@ -25,7 +25,7 @@
     "collectionId": "nagaridas-vani",
     "index": 2,
     "titleDevanagari": "यमुना वृन्दाविपिन की, बरनी केलि अनूप - श्री नागरीदास जी की वाणी, बिहार चंद्रिका (85)",
-    "author": "श्री नागरीदास जी की वाणी",
+    "author": "श्री नागरीदास जी",
     "slug": "yamuna-vrindavipin-ki-barni-keli-anoop-shri-nagridas-ji-ki-vani-bihar-chandrika-85",
     "verses": [
       {
@@ -54,8 +54,7 @@
         "linesDevanagari": [
           "नागरीदास जी राधारानी के अनन्य भक्त थे । नागरीदास जी ने बरसाने में गहवर वन में अपनी कुटिया बनाई जो आज मोर कुटी के नाम से प्रसिद्ध है एक दिन इसी स्थान पर उन्होंने अष्टसखियों सहित श्री राधा रानी के प्रत्यक्ष दर्शन हुए । नागरीदास जी प्रेम और सौंदर्य की अंतिम सीमा श्री किशोरीजी के साक्षात् दर्शन कर मूर्छित हो गए। उस स्थिति में श्री राधा ने उनसे कहा हम नित्य प्रति यहाँ खेलने आती हैं हमें अर्द्धरात्रि में भूख लगती है इस समय यदि हमें कुछ भोजन कराओ तो शांति हो हमको । इन्होने यही बात अपने पदों में लिखी है:",
           "\"भूखे हैं हम आधी रैन, या बिरियाँ स्वबावै तब चैन”",
-          "नागरीदास जी परम हर्षित होकर उसी समय श्री राधा को भोजन कराया और उसी दिन से अर्ध रात्रि के समय खीर और पूड़ियों का भोग रखने लगे।",
-          "नागरीदास जी राधारानी के बहुत बड़े भक्त थे। नागरीदास जी ने बरसाने के गहवर वन में अपनी कुटिया बनाई जो अज मोर कुटी के नाम से प्रसिद्ध है। एक दिन इसी स्थान पर उन्हें अष्टसखियों सहित श्री राधा रानी के प्रत्यक्ष दर्शन हुए। प्रेम और सौन्दर्य की पराकाष्ठा श्री किशोरीजी को देखकर नागरीदास जी मूर्छित हो गये। हमारी स्थिति पर श्री राधा ने उनसे कहा कि हम प्रतिदिन यहां खेलते हैं, आधी रात को हमें बहुत भूख लगती है, यदि आप इस समय हमें कुछ भोजन करा देंगे तो हमें शांति मिलेगी। उन्होंने अपने मन में यही बात लिखी है, 'भूख लगी है तो आधी बारिश, या बिरयानी का स्वाद अच्छा है तो चेन।' नागरीदास जी बहुत प्रसन्न हुए और उन्होंने उसी क्षण श्रीराधा को भोजन परोसा और उसी दिन से आधी रात को खीर-हलवे का भोग लगाना प्रारंभ कर दिया।"
+          "नागरीदास जी परम हर्षित होकर उसी समय श्री राधा को भोजन कराया और उसी दिन से अर्ध रात्रि के समय खीर और पूड़ियों का भोग रखने लगे।"
         ]
       }
     ],
@@ -68,7 +67,7 @@
     "collectionId": "nagaridas-vani",
     "index": 4,
     "titleDevanagari": "श्री वृषभानु कुल की भूषन जगत अभूत - श्री नागरीदास (महाराज सावंत सिंह जी) की वाणी, उत्सव माला (14.8)",
-    "author": "श्री नागरीदास (महाराज सावंत सिंह जी) की वाणी",
+    "author": "श्री नागरीदास जी",
     "slug": "shri-vrishbhanu-kul-ki-bhushan-jagat-abhut-shri-nagridas-ji-maharaj-sawant-singh-ji-ki-vani-utsav-mala-148",
     "verses": [
       {
@@ -80,8 +79,8 @@
         ]
       }
     ],
-    "chapterId": "ch-उत्सव माला (14.8)",
-    "chapterName": "उत्सव माला (14.8)",
+    "chapterId": "ch-उत्सव माला",
+    "chapterName": "उत्सव माला",
     "verseNumber": 74
   },
   {
@@ -89,7 +88,7 @@
     "collectionId": "nagaridas-vani",
     "index": 5,
     "titleDevanagari": "जग्य दान संजम नियम - श्री नागरीदास जी की वाणी, रसिक रत्नावली (14)",
-    "author": "श्री नागरीदास जी की वाणी",
+    "author": "श्री नागरीदास जी",
     "slug": "jagya-daan-sanjam-niyam-shri-nagridas-ji-ki-vani-rasik-ratnavali-14",
     "verses": [
       {
@@ -110,7 +109,7 @@
     "collectionId": "nagaridas-vani",
     "index": 6,
     "titleDevanagari": "धेनु दुहत मोहन ठगे - श्री नागरीदास (महाराज सावंत सिंह), श्री नागरीदास जी की वाणी, दोहनानन्दाष्टक (4)",
-    "author": "श्री नागरीदास (महाराज सावंत सिंह)",
+    "author": "श्री नागरीदास जी",
     "slug": "dhenu-duhat-mohan-thage-shri-nagridas-ji-maharaj-sawant-singh-shri-nagridas-ji-ki-vani-dohananandashtak-4",
     "verses": [
       {
@@ -131,7 +130,7 @@
     "collectionId": "nagaridas-vani",
     "index": 7,
     "titleDevanagari": "सुनि व्यवहारिक नाम को ठाढे दूरि उदास - श्री नागरीदास (महाराज सावंत सिंह जी), श्री नागरीदास जी की वाणी",
-    "author": "श्री नागरीदास (महाराज सावंत सिंह जी)",
+    "author": "श्री नागरीदास जी",
     "slug": "suni-vyvharik-nam-ko-thaade-doori-udaas-shri-nagridas-ji-maharaj-sawant-singh-ji-shri-nagridas-ji-ki-vani",
     "verses": [
       {
@@ -152,7 +151,7 @@
     "collectionId": "nagaridas-vani",
     "index": 8,
     "titleDevanagari": "नागारिया नवनागरी - श्री नागरीदास (महाराज सावंत सिंह जी), श्री नागरीदास जी की वाणी",
-    "author": "श्री नागरीदास (महाराज सावंत सिंह जी)",
+    "author": "श्री नागरीदास जी",
     "slug": "nagariya-navnagri-shri-nagridas-ji-maharaj-sawant-singh-ji-shri-nagridas-ji-ki-vani",
     "verses": [
       {
@@ -173,7 +172,7 @@
     "collectionId": "nagaridas-vani",
     "index": 9,
     "titleDevanagari": "बहुत भूमि इत-उत फिरयौ - श्री नागरीदास (महाराज सावंत सिंह), श्री नागरीदास जी की वाणी",
-    "author": "श्री नागरीदास (महाराज सावंत सिंह)",
+    "author": "श्री नागरीदास जी",
     "slug": "bahut-bhoomi-it-ut-phirayo-shri-nagridas-ji-maharaj-sawant-singh-shri-nagridas-ji-ki-vani",
     "verses": [
       {
@@ -194,7 +193,7 @@
     "collectionId": "nagaridas-vani",
     "index": 10,
     "titleDevanagari": "चरचा करी कैसे जाय  - श्री नागरीदास (महाराज सावंत सिंह), श्री नागरीदास जी की वाणी",
-    "author": "श्री नागरीदास (महाराज सावंत सिंह)",
+    "author": "श्री नागरीदास जी",
     "slug": "charcha-kari-kaise-jaye-shri-nagridas-ji-maharaj-sawant-singh-ji-shri-nagridas-ji-ki-vani",
     "verses": [
       {
@@ -217,7 +216,7 @@
     "collectionId": "nagaridas-vani",
     "index": 11,
     "titleDevanagari": "कहा है परायो - श्री नागरीदास (महाराज सावंत सिंह जी), श्री नागरीदास जी की वाणी, सांझी फूल बीनन में संवाद (4)",
-    "author": "श्री नागरीदास (महाराज सावंत सिंह जी)",
+    "author": "श्री नागरीदास जी",
     "slug": "kaha-hai-paraayo-sab-deesat-so-radhe-hi-ko-shri-nagridas-ji-maharaj-savant-singh-ji-shri-nagridas-ji-ki-vani-sanjhi-phool-beenan-mein-sanwad-4",
     "verses": [
       {
@@ -272,7 +271,7 @@
     "collectionId": "nagaridas-vani",
     "index": 13,
     "titleDevanagari": "हरि राधा वृंदाविपिन - श्री नागरीदास जी की वाणी, श्री जुगल रस माधुरी (1)",
-    "author": "श्री नागरीदास जी की वाणी",
+    "author": "श्री नागरीदास जी",
     "slug": "hari-radha-vrindavipin-nitbihar-ras-ek-shri-nagridas",
     "verses": [
       {
@@ -293,7 +292,7 @@
     "collectionId": "nagaridas-vani",
     "index": 14,
     "titleDevanagari": "नित्य केली आनंद रस - श्री नागरीदास (महाराज सावंत सिंह जी), श्री जुगल रस माधुरी (12)",
-    "author": "श्री नागरीदास (महाराज सावंत सिंह जी)",
+    "author": "श्री नागरीदास जी",
     "slug": "nity-keli-anand-ras-shri-nagridas-ji-shri-yugal-ras-madhuri-12",
     "verses": [
       {
@@ -335,7 +334,7 @@
     "collectionId": "nagaridas-vani",
     "index": 16,
     "titleDevanagari": "जद्यपि न्हात न ऊर्ध्व गति - श्री नागरीदास जी की वाणी, ब्रज सार (6)",
-    "author": "श्री नागरीदास जी की वाणी",
+    "author": "श्री नागरीदास जी",
     "slug": "jadypi-nahat-na-urdhav-gati-jaati-chyari-havain-paani-shri-nagridas-braj-sar-6",
     "verses": [
       {
@@ -356,7 +355,7 @@
     "collectionId": "nagaridas-vani",
     "index": 17,
     "titleDevanagari": "जग लक्ष्मी सेवत जु वह सेवत हरि के पाय - श्री नागरीदास जी की वाणी, ब्रज सार (22)",
-    "author": "श्री नागरीदास जी की वाणी",
+    "author": "श्री नागरीदास जी",
     "slug": "jag-lakshmi-sevat-ju-vah-sevat-hari-ke-pay-braj-ke-sewaiyan",
     "verses": [
       {
@@ -377,7 +376,7 @@
     "collectionId": "nagaridas-vani",
     "index": 18,
     "titleDevanagari": "तेरे नैंन मेरे नैंन मेरे नैंन तेरे नैंन - श्री नागरीदास (महाराज सावंत सिंह) जी की वाणी, छूटक कवित्त (23)",
-    "author": "श्री नागरीदास (महाराज सावंत सिंह) जी की वाणी",
+    "author": "श्री नागरीदास जी",
     "slug": "tere-naina-mere-naina-shri-nagridas-ji-maharaj-sawant-singh-ki-vani-chootak-kavitt-23",
     "verses": [
       {
@@ -405,7 +404,7 @@
     "collectionId": "nagaridas-vani",
     "index": 19,
     "titleDevanagari": "ए विधना यह कीनौं कहा अरे - श्री नागरीदास (महाराज सावंत सिंह) जी की वाणी, छूटक कवित्त (56)",
-    "author": "श्री नागरीदास (महाराज सावंत सिंह) जी की वाणी",
+    "author": "श्री नागरीदास जी",
     "slug": "e-vidhana-yah-kenaun-kaha-are-shri-nagridas-ji-maharaj-sawant-singh-ki-vani-chootak-kavitt-56",
     "verses": [
       {
@@ -429,7 +428,7 @@
     "collectionId": "nagaridas-vani",
     "index": 20,
     "titleDevanagari": "तेरे नैन सावन की कारी अंधियारी घटा - श्री नागरीदास जी की वाणी, छूटक कवित्त",
-    "author": "श्री नागरीदास जी की वाणी",
+    "author": "श्री नागरीदास जी",
     "slug": "tere-nain-savan-ki-kari-andhiyari-ghata-shri-nagridas-ji-ki-vani-choothak-kavitt",
     "verses": [
       {
@@ -457,7 +456,7 @@
     "collectionId": "nagaridas-vani",
     "index": 21,
     "titleDevanagari": "ब्रह्मपुरी शिव जू की पुरी - श्री नागरीदास (महाराज सावंत सिंह), श्री नागरीदास जी की वाणी, छूटक कवित्त (86)",
-    "author": "श्री नागरीदास (महाराज सावंत सिंह)",
+    "author": "श्री नागरीदास जी",
     "slug": "brahmapuri-shiva-ju-ki-puri-shri-nagridas-ji-maharaj-sawant-singh-shri-nagridas-ji-ki-vani-chootak-kavitt-86",
     "verses": [
       {
@@ -481,7 +480,7 @@
     "collectionId": "nagaridas-vani",
     "index": 22,
     "titleDevanagari": "माँगौं न मोष भयोवास घोष - श्री नागरीदास (महाराज सावंत सिंह) जी की वाणी, छूटक कवित्त (87)",
-    "author": "श्री नागरीदास (महाराज सावंत सिंह) जी की वाणी",
+    "author": "श्री नागरीदास जी",
     "slug": "maango-na-mosh-bhayovash-ghosh-shri-nagridas-ji-maharaj-sawant-singh-ki-vani-chootak-kavitt-87",
     "verses": [
       {
@@ -505,7 +504,7 @@
     "collectionId": "nagaridas-vani",
     "index": 23,
     "titleDevanagari": "कब बइकुण्ठ माहिं गायन चराय आए - श्री नागरीदास (महाराज सावंत सिंह), श्री नागरीदास जी की वाणी, छूटक कवित्त (100)",
-    "author": "श्री नागरीदास (महाराज सावंत सिंह)",
+    "author": "श्री नागरीदास जी",
     "slug": "kab-baikunth-maahin-gaayan-charaay-aaye-shri-nagridas-ji-maharaj-sawant-singh-shri-nagridas-ji-ki-vani-chootak-kavitt-100",
     "verses": [
       {
@@ -533,7 +532,7 @@
     "collectionId": "nagaridas-vani",
     "index": 24,
     "titleDevanagari": "बृज ही मे मोरन के पच्छन कौ - श्री नागरीदास (महाराज सावंत सिंह), श्री नागरीदास जी की वाणी, छूटक कवित्त (101)",
-    "author": "श्री नागरीदास (महाराज सावंत सिंह)",
+    "author": "श्री नागरीदास जी",
     "slug": "braj-hi-mein-ras-keli-karan-braj-ke-kavitt-maharaj-sawant-singh-nagridas",
     "verses": [
       {
@@ -561,7 +560,7 @@
     "collectionId": "nagaridas-vani",
     "index": 25,
     "titleDevanagari": "ज्यौं ज्यौं इत देखियत - श्री नागरीदास जी की वाणी, तीर्थानंद (01)",
-    "author": "श्री नागरीदास जी की वाणी",
+    "author": "श्री नागरीदास जी",
     "slug": "jyon-jyon-it-dekhiyat-murakh-shri-nagridas-ji-ki-vani-tirthanand-01",
     "verses": [
       {
@@ -589,7 +588,7 @@
     "collectionId": "nagaridas-vani",
     "index": 26,
     "titleDevanagari": "ऐसौ बरसानों निरखि गहबर आयो प्रेम - श्री नागरीदास जी की वाणी, तीर्थानंद (28)",
-    "author": "श्री नागरीदास जी की वाणी",
+    "author": "श्री नागरीदास जी",
     "slug": "aiso-barsanao-nirkhi-gahbar-aayo-prem-shri-nagridas-ji-ki-vani-tirthanand-28",
     "verses": [
       {
@@ -610,7 +609,7 @@
     "collectionId": "nagaridas-vani",
     "index": 27,
     "titleDevanagari": "गौर-साँवरे रसिक दोऊ, यह दीजे सुखरास - श्री नागरीदास जी की वाणी, तीर्थानंद (107)",
-    "author": "श्री नागरीदास जी की वाणी",
+    "author": "श्री नागरीदास जी",
     "slug": "gaur-saanwre-rasik-dou-yah-dije-sukhras-shri-nagridas-ji-ki-vani-tirthanand-107",
     "verses": [
       {
@@ -631,7 +630,7 @@
     "collectionId": "nagaridas-vani",
     "index": 28,
     "titleDevanagari": "कब श्री वृन्दावन धरनि - श्री नागरीदास जी की वाणी, मनोरथ मञ्जरी (2)",
-    "author": "श्री नागरीदास जी की वाणी",
+    "author": "श्री नागरीदास जी",
     "slug": "kab-shri-vrindavan-dharani-braj-ke-sevaiya",
     "verses": [
       {
@@ -652,7 +651,7 @@
     "collectionId": "nagaridas-vani",
     "index": 29,
     "titleDevanagari": "कबै झुकत मो ओर कौं - श्री नागरीदास जी की वाणी, मनोरथ मञ्जरी (10)",
-    "author": "श्री नागरीदास जी की वाणी",
+    "author": "श्री नागरीदास जी",
     "slug": "kabai-jhukat-mo-or-kaun-shri-nagridas-ji-maharaj-savant-singh-ji",
     "verses": [
       {
@@ -673,7 +672,7 @@
     "collectionId": "nagaridas-vani",
     "index": 30,
     "titleDevanagari": "जो मन अरुझ्यो रूप हैं क्यों हू कहत बनैं न - श्री नागरीदास जी (महाराज सावंत सिंह जी) की वाणी, मनोरथ मञ्जरी (30)",
-    "author": "श्री नागरीदास जी (महाराज सावंत सिंह जी) की वाणी",
+    "author": "श्री नागरीदास जी",
     "slug": "jo-man-arujhyo-roop-hain-shri-nagridas-ji-maharaj-savant-singh-ji-ji-ki-vani-manorath-manjari-30",
     "verses": [
       {
@@ -694,7 +693,7 @@
     "collectionId": "nagaridas-vani",
     "index": 31,
     "titleDevanagari": "अबैं कहा कहि हौं अहो राधा रूप रसाल - श्री नागरीदास जी (महाराज सावंत सिंह जी), श्री नागरीदास जी की वाणी, मनोरथ मञ्जरी (31)",
-    "author": "श्री नागरीदास जी (महाराज सावंत सिंह जी)",
+    "author": "श्री नागरीदास जी",
     "slug": "abain-kaha-kahi-haun-ahon-shri-nagridas-ji-maharaj-savant-singh-ji-shri-nagridas-ji-ki-vani-manorath-manjari-31",
     "verses": [
       {
@@ -715,7 +714,7 @@
     "collectionId": "nagaridas-vani",
     "index": 32,
     "titleDevanagari": "जुगल रूप ऐसो चितैं - श्री नागरीदास जी (महाराज सावंत सिंह जी) की वाणी, मनोरथ मञ्जरी (32)",
-    "author": "श्री नागरीदास जी (महाराज सावंत सिंह जी) की वाणी",
+    "author": "श्री नागरीदास जी",
     "slug": "yugal-roop-aiso-chitain-shri-nagridas-ji-maharaj-savant-singh-ji-shri-nagridas-ji-ki-vani-manorath-manjari-32",
     "verses": [
       {
@@ -736,7 +735,7 @@
     "collectionId": "nagaridas-vani",
     "index": 33,
     "titleDevanagari": "नागिरि नागर भाव तैं मंगल रूप रसाल - श्री नागरीदास जी की वाणी, उत्सव माला (92.2)",
-    "author": "श्री नागरीदास जी की वाणी",
+    "author": "श्री नागरीदास जी",
     "slug": "asht-siddhi-nav-niddhi-jihin-shri-nagridas-ji-ki-vani-utsav-mala-922",
     "verses": [
       {
@@ -748,8 +747,8 @@
         ]
       }
     ],
-    "chapterId": "ch-उत्सव माला (92.2)",
-    "chapterName": "उत्सव माला (92.2)",
+    "chapterId": "ch-उत्सव माला",
+    "chapterName": "उत्सव माला",
     "verseNumber": 118
   },
   {
@@ -757,7 +756,7 @@
     "collectionId": "nagaridas-vani",
     "index": 34,
     "titleDevanagari": "मुक्ति रहति द्वारें खरी - श्री नागरीदास (महाराज सावंत सिंह जी) की वाणी, उत्सव माला (14.3)",
-    "author": "श्री नागरीदास (महाराज सावंत सिंह जी) की वाणी",
+    "author": "श्री नागरीदास जी",
     "slug": "mukti-rahein-dwarein-khadi-shri-nagridas-ji-maharaj-sawant-singh-ji-ki-vani-utsav-mala-143",
     "verses": [
       {
@@ -769,8 +768,8 @@
         ]
       }
     ],
-    "chapterId": "ch-उत्सव माला (14.3)",
-    "chapterName": "उत्सव माला (14.3)",
+    "chapterId": "ch-उत्सव माला",
+    "chapterName": "उत्सव माला",
     "verseNumber": 64
   },
   {
@@ -778,7 +777,7 @@
     "collectionId": "nagaridas-vani",
     "index": 35,
     "titleDevanagari": "मुरली की माला करी, नन्द लाला बस हेत - श्री नागरीदास जी (महाराज सावंत सिंह जी), श्री नागरीदास जी की वाणी, व्रज सार (16)",
-    "author": "श्री नागरीदास जी (महाराज सावंत सिंह जी)",
+    "author": "श्री नागरीदास जी",
     "slug": "murali-ki-mala-kari-nand-lala-bas-het-shri-nagridas-ji-maharaj-savant-singh-ji",
     "verses": [
       {
@@ -809,7 +808,7 @@
     "collectionId": "nagaridas-vani",
     "index": 36,
     "titleDevanagari": "और जाकी वंशी सुनिबे कौं तरसत - श्री नागरीदास जी की वाणी, व्रज सार (19)",
-    "author": "श्री नागरीदास जी की वाणी",
+    "author": "श्री नागरीदास जी",
     "slug": "aur-jaaki-vanshi-sunibe-kaun-tarasat-shri-nagridas-ji-ki-vani-vraj-saar-19",
     "verses": [
       {
@@ -837,7 +836,7 @@
     "collectionId": "nagaridas-vani",
     "index": 37,
     "titleDevanagari": "धन - धन श्रीगुरुदेव गुसाँईं - श्री नागरीदास (महाराज सावंत सिंह जी), श्री नागरीदास जी की वाणी, वन जन प्रशंसा (2)",
-    "author": "श्री नागरीदास (महाराज सावंत सिंह जी)",
+    "author": "श्री नागरीदास जी",
     "slug": "dhan-dhan-shrigurudev-gusaain-shri-nagridas-ji-maharaj-savant-singh-ji-ji-ki-vani",
     "verses": [
       {
@@ -883,7 +882,7 @@
     "collectionId": "nagaridas-vani",
     "index": 39,
     "titleDevanagari": "धन-धन वृन्दावन यह नाउं - श्री नागरीदास जी (महाराज सावंत सिंह जी), वन जन प्रशंसा (4)",
-    "author": "श्री नागरीदास जी (महाराज सावंत सिंह जी)",
+    "author": "श्री नागरीदास जी",
     "slug": "dhan-dhan-vrindavan-yah-naun-shri-nagridas-ji-maharaj-sawant-singh-ji",
     "verses": [
       {
@@ -906,17 +905,16 @@
     "collectionId": "nagaridas-vani",
     "index": 40,
     "titleDevanagari": "धन - धन वृन्दावन जो आवैं - श्री नागरीदास (महाराज सावंत सिंह जी), वन जन प्रशंसा (45)",
-    "author": "श्री नागरीदास (महाराज सावंत सिंह जी)",
+    "author": "श्री नागरीदास जी",
     "slug": "dhan-dhan-vrindavan-jinko-man-shri-nagridas-ji-maharaj-sawant-singh-ji-shri-nagridas-ji-ki-vani",
     "verses": [
       {
         "stanzaNumber": 1,
         "linesDevanagari": [
-          "धन - धन वृन्दावन जो आवैं।",
-          "सुन्दर करत प्रीति सन्तन सौं, नित प्रति न्यौंत जिमावैं ॥२॥",
-          "मन - वच - क्रम सौं सेवत साधन, चरननि लगि लपटावैं।",
-          "नागरीदास भाग तिनको कोउ, कहाँ लगि वरन सुनावैं ॥४॥",
-          "- श्री नागरीदास (महाराज सावंत सिंह जी), वन जन प्रशंसा (45)"
+          "धन - धन वृन्दावन जिनको मन । [1]",
+          "वृन्दावन हित तरफत व्याकुल परबस दूरि धरयौ तन ॥ [2]",
+          "वृन्दावन कौ ध्यान हिये में, वृन्दावन को गावैं । [3]",
+          "वृन्दावन वासिन सौं \"नागर\" प्रेमपुलकि लपटावैं ॥ [4]"
         ]
       }
     ],
@@ -929,7 +927,7 @@
     "collectionId": "nagaridas-vani",
     "index": 41,
     "titleDevanagari": "ब्रज के परम सनेही लोग - श्री नागरीदास जी की वाणी, छूटक पद (2)",
-    "author": "श्री नागरीदास जी की वाणी",
+    "author": "श्री नागरीदास जी",
     "slug": "braj-ke-param-sanehi-log-shri-nagridas-ji-ki-vani-chootak-pad-2",
     "verses": [
       {
@@ -952,7 +950,7 @@
     "collectionId": "nagaridas-vani",
     "index": 42,
     "titleDevanagari": "करिये ब्रज बासिन सौं नेह - श्री नागरीदास जी की वाणी, छूटक पद (3)",
-    "author": "श्री नागरीदास जी की वाणी",
+    "author": "श्री नागरीदास जी",
     "slug": "kariye-braj-baasin-saun-neh-shri-nagridas-ji-ki-vani-chootak-pad-3",
     "verses": [
       {
@@ -975,7 +973,7 @@
     "collectionId": "nagaridas-vani",
     "index": 43,
     "titleDevanagari": "जात के हैं हम तो व्रजबासी - श्री नागरीदास (महाराज सावंत सिंह जी), श्री नागरीदास जी की वाणी, छूटक पद (65)",
-    "author": "श्री नागरीदास (महाराज सावंत सिंह जी)",
+    "author": "श्री नागरीदास जी",
     "slug": "jaat-ke-hain-ham-to-vrajabaasi-shri-nagridas-ji-maharaj-sawant-singh-ji-shri-nagridas-ji-ki-vani-chootak-pad-65",
     "verses": [
       {
@@ -999,7 +997,7 @@
     "collectionId": "nagaridas-vani",
     "index": 44,
     "titleDevanagari": "अब तो यही बात मनमानी - श्री नागरीदास जी की वाणी, छूटक पद (74)",
-    "author": "श्री नागरीदास जी की वाणी",
+    "author": "श्री नागरीदास जी",
     "slug": "ab-to-yahi-baat-manamani-shri-nagridas-ji-ki-vani-chootak-pad-74",
     "verses": [
       {
@@ -1022,7 +1020,7 @@
     "collectionId": "nagaridas-vani",
     "index": 45,
     "titleDevanagari": "अब तो जोई मित्र कहावैं - श्री नागरीदास (महाराज सावंत सिंह जी), छूटक पद (75)",
-    "author": "श्री नागरीदास (महाराज सावंत सिंह जी)",
+    "author": "श्री नागरीदास जी",
     "slug": "ab-to-joi-mitra-kahavein-shri-nagridas-ji-maharaj-sawant-singh-ji",
     "verses": [
       {
@@ -1045,7 +1043,7 @@
     "collectionId": "nagaridas-vani",
     "index": 46,
     "titleDevanagari": "कृष्ण कृपा आए दिन भले  - श्री नागरीदास (महाराज सावंत सिंह जी), श्री नागरीदास जी की वाणी, छूटक पद (85)",
-    "author": "श्री नागरीदास (महाराज सावंत सिंह जी)",
+    "author": "श्री नागरीदास जी",
     "slug": "krishn-kripa-aaye-din-bhale-shri-nagridas-ji",
     "verses": [
       {
@@ -1068,7 +1066,7 @@
     "collectionId": "nagaridas-vani",
     "index": 47,
     "titleDevanagari": "हमारी अब सब बनी भली हैं - श्री नागरीदास (महाराज सावंत सिंह जी), छूटक पद (86)",
-    "author": "श्री नागरीदास (महाराज सावंत सिंह जी)",
+    "author": "श्री नागरीदास जी",
     "slug": "hamari-ab-sab-bani-bhali-hain",
     "verses": [
       {
@@ -1160,7 +1158,7 @@
     "collectionId": "nagaridas-vani",
     "index": 51,
     "titleDevanagari": "अब तो कृपा करो व्रजवासी  - श्री नागरीदास (महाराज सावंत सिंह जी), श्री नागरीदास जी की वाणी, छूटक पद (98)",
-    "author": "श्री नागरीदास (महाराज सावंत सिंह जी)",
+    "author": "श्री नागरीदास जी",
     "slug": "ab-to-kripa-karo-brajavasi-shri-nagridas-ji-maharaj-sawant-singh-ji-shri-nagridas-ji-ki-vani-chootak-pad-98",
     "verses": [
       {
@@ -1183,7 +1181,7 @@
     "collectionId": "nagaridas-vani",
     "index": 52,
     "titleDevanagari": "अब तो कृपा करो सब संत - श्री नागरीदास (महाराज सावंत सिंह जी), श्री नागरीदास जी की वाणी, छूटक पद (99)",
-    "author": "श्री नागरीदास (महाराज सावंत सिंह जी)",
+    "author": "श्री नागरीदास जी",
     "slug": "ab-to-kripa-karo-sab-sant-shri-nagridas-ji-maharaj-sawant-singh-ji-shri-nagridas-ji-ki-vani-chootak-pad-99",
     "verses": [
       {
@@ -1206,7 +1204,7 @@
     "collectionId": "nagaridas-vani",
     "index": 53,
     "titleDevanagari": "बहुरि परे वा दिश को पांव - श्री नागरीदास जी की वाणी, छूटक पद (102)",
-    "author": "श्री नागरीदास जी की वाणी",
+    "author": "श्री नागरीदास जी",
     "slug": "bahuri-pare-va-dish-ko-paanv-shri-nagridas-ji-ki-vani-chootak-pad-102",
     "verses": [
       {
@@ -1229,7 +1227,7 @@
     "collectionId": "nagaridas-vani",
     "index": 54,
     "titleDevanagari": "इतनी है सब ठौर हमारी - श्री नागरीदास (महाराज सावंत सिंह जी), श्री नागरीदास जी की वाणी, छूटक पद (106)",
-    "author": "श्री नागरीदास (महाराज सावंत सिंह जी)",
+    "author": "श्री नागरीदास जी",
     "slug": "itni-hai-sab-thaur-hamari-shri-nagridas-ji-maharaj-sawant-singh-ji-shri-nagridas-ji-ki-vani-chootak-pad-106",
     "verses": [
       {
@@ -1252,7 +1250,7 @@
     "collectionId": "nagaridas-vani",
     "index": 55,
     "titleDevanagari": "हम तो बरसाने के बासी - श्री नागरीदास जी की वाणी, छूटक पद (107)",
-    "author": "श्री नागरीदास जी की वाणी",
+    "author": "श्री नागरीदास जी",
     "slug": "hum-to-barsane-ke-baasi-shri-nagridas-ji-ki-vani-chootak-pad-107",
     "verses": [
       {
@@ -1277,7 +1275,7 @@
     "collectionId": "nagaridas-vani",
     "index": 56,
     "titleDevanagari": "साँचे हितू सु यही दृढ़ावैं - श्री नागरीदास जी की वाणी, छूटक पद (110)",
-    "author": "श्री नागरीदास जी की वाणी",
+    "author": "श्री नागरीदास जी",
     "slug": "sanche-hitu-su-yahi-dridhavain-shri-nagridas-ji-ki-vani-chootak-pad-110",
     "verses": [
       {
@@ -1300,7 +1298,7 @@
     "collectionId": "nagaridas-vani",
     "index": 57,
     "titleDevanagari": "हमारी सब ही बात सुधारी - श्री नागरीदास, श्री नागरीदास जी की वाणी, छूटक पद (115)",
-    "author": "श्री नागरीदास",
+    "author": "श्री नागरीदास जी",
     "slug": "hamari-sab-hi-bat-sudhari-shri-nagridas",
     "verses": [
       {
@@ -1325,7 +1323,7 @@
     "collectionId": "nagaridas-vani",
     "index": 58,
     "titleDevanagari": "हम तो वृन्दावन रस अटके - श्री नागरीदास (महाराज सावंत सिंह जी) की वाणी, छूटक पद (118)",
-    "author": "श्री नागरीदास (महाराज सावंत सिंह जी) की वाणी",
+    "author": "श्री नागरीदास जी",
     "slug": "ham-to-vrindavan-ras-atake-shri-nagridas-ji-maharaj-savant-singh-ji-shri-nagridas-ji-ki-vani",
     "verses": [
       {
@@ -1348,7 +1346,7 @@
     "collectionId": "nagaridas-vani",
     "index": 59,
     "titleDevanagari": "हमारी बाँह गही वृन्दावन - श्री नागरीदास जी की वाणी, छूटक पद (119)",
-    "author": "श्री नागरीदास जी की वाणी",
+    "author": "श्री नागरीदास जी",
     "slug": "hamari-baanh-gahi-vrindavan-shri-nagridas-ji-maharaj-savant-singh-ji-shri-nagridas-ji-ki-vani",
     "verses": [
       {
@@ -1371,7 +1369,7 @@
     "collectionId": "nagaridas-vani",
     "index": 60,
     "titleDevanagari": "देह धरे को अब फल पायो - श्री नागरीदास (महाराज सावंत सिंह) जी की वाणी, छूटक पद (121)",
-    "author": "श्री नागरीदास (महाराज सावंत सिंह) जी की वाणी",
+    "author": "श्री नागरीदास जी",
     "slug": "deh-dhare-ko-ab-phal-paayo-shri-nagridas-ji-maharaj-sawant-singh-ki-vani-chootak-pad-121",
     "verses": [
       {
@@ -1396,7 +1394,7 @@
     "collectionId": "nagaridas-vani",
     "index": 61,
     "titleDevanagari": "अब तो कहिबे की न रही - श्री नागरीदास (महाराज सावंत सिंह) जी की वाणी, छूटक पद (123)",
-    "author": "श्री नागरीदास (महाराज सावंत सिंह) जी की वाणी",
+    "author": "श्री नागरीदास जी",
     "slug": "ab-to-kahibe-ki-na-rahi-shri-nagridas-ji-maharaj-sawant-singh-ki-vani-chootak-pad-123",
     "verses": [
       {
@@ -1419,7 +1417,7 @@
     "collectionId": "nagaridas-vani",
     "index": 62,
     "titleDevanagari": "ये ब्रजबासी हरि के प्यारे - श्री नागरीदास जी की वाणी, छूटक पद (125)",
-    "author": "श्री नागरीदास जी की वाणी",
+    "author": "श्री नागरीदास जी",
     "slug": "ye-brajbasi-hari-ke-pyare-shri-nagridas-ji-ki-vani-chootak-pad-125",
     "verses": [
       {
@@ -1443,7 +1441,7 @@
     "collectionId": "nagaridas-vani",
     "index": 63,
     "titleDevanagari": "घर घर टहल करत है लक्ष्मी - श्री नागरीदास (महाराज सावंत सिंह जी) की वाणी, छूटक पद (133)",
-    "author": "श्री नागरीदास (महाराज सावंत सिंह जी) की वाणी",
+    "author": "श्री नागरीदास जी",
     "slug": "ghar-ghar-tahal-karat-hai-lakshmi-shri-nagridas-ji-maharaj-sawant-singh-ji-shri-nagridas-ji-ki-vani-chootak-pad-133",
     "verses": [
       {
@@ -1464,7 +1462,7 @@
     "collectionId": "nagaridas-vani",
     "index": 64,
     "titleDevanagari": "वृन्दाविपुन रसिक रजधानी - श्री नागरीदास (महाराज सावंत सिंह जी), श्री नागरीदास जी की वाणी, छूटक पद (135)",
-    "author": "श्री नागरीदास (महाराज सावंत सिंह जी)",
+    "author": "श्री नागरीदास जी",
     "slug": "vrindavipin-rasik-rajadhani",
     "verses": [
       {
@@ -1489,7 +1487,7 @@
     "collectionId": "nagaridas-vani",
     "index": 65,
     "titleDevanagari": "मोहन कृपा कटाक्ष निहारैंगे - श्री नागरीदास (महाराज सावंत सिंह जी), छूटक पद (140)",
-    "author": "श्री नागरीदास (महाराज सावंत सिंह जी)",
+    "author": "श्री नागरीदास जी",
     "slug": "mohan-kripa-kataksh-niharainge-shri-nagridas-ji-maharaj-savant-singh-ji",
     "verses": [
       {
@@ -1512,7 +1510,7 @@
     "collectionId": "nagaridas-vani",
     "index": 66,
     "titleDevanagari": "जो सुख लेत सदा व्रजवासी - श्री नागरीदास जी की वाणी, छूटक पद (144)",
-    "author": "श्री नागरीदास जी की वाणी",
+    "author": "श्री नागरीदास जी",
     "slug": "jo-sukh-let-sada-vrajwasi-shri-nagridas-ji-ki-vani-chootak-pad-144",
     "verses": [
       {
@@ -1535,7 +1533,7 @@
     "collectionId": "nagaridas-vani",
     "index": 67,
     "titleDevanagari": "व्रज को स्वाद वैकुण्ठ में नाहीं - श्री नागरीदास जी की वाणी, छूटक पद (146)",
-    "author": "श्री नागरीदास जी की वाणी",
+    "author": "श्री नागरीदास जी",
     "slug": "vraj-ko-svad-vaikunth-mein-nahin-shri-nagridas-ji-ki-vani-chhutak-pada-146",
     "verses": [
       {
@@ -1560,7 +1558,7 @@
     "collectionId": "nagaridas-vani",
     "index": 68,
     "titleDevanagari": "रहै दोऊ बदन निहार निहार - श्री नागरीदास (महाराज सावंत सिंह जी), श्री नागरीदास जी की वाणी, उत्सव माला (41)",
-    "author": "श्री नागरीदास (महाराज सावंत सिंह जी)",
+    "author": "श्री नागरीदास जी",
     "slug": "rahe-dou-vadana-nihar-nihar-shri-nagridas-ji-maharaj-sawant-singh-ji-shri-nagridas-ji-ki-vani-utsav-mala-41",
     "verses": [
       {
@@ -1584,7 +1582,7 @@
     "collectionId": "nagaridas-vani",
     "index": 69,
     "titleDevanagari": "रंगीली गलिन बिच हो हो होरी - श्री नागरीदास जी की वाणी, उत्सव माला (143)",
-    "author": "श्री नागरीदास जी की वाणी",
+    "author": "श्री नागरीदास जी",
     "slug": "rangili-galin-bich-ho-ho-hori-shri-nagridas-ji-ki-vani-utsav-mala-143",
     "verses": [
       {
@@ -1607,7 +1605,7 @@
     "collectionId": "nagaridas-vani",
     "index": 70,
     "titleDevanagari": "प्यारी के पैंन लाल जावक दैन - श्री नागरीदास, उत्सव माला (143)",
-    "author": "श्री नागरीदास",
+    "author": "श्री नागरीदास जी",
     "slug": "pyari-ke-pain-lal-javak-dain-shri-nagridas-ji-ki-vani-utsav-mala-143",
     "verses": [
       {
@@ -1629,7 +1627,7 @@
     "collectionId": "nagaridas-vani",
     "index": 71,
     "titleDevanagari": "अष्ट सिद्धि नव निद्धि जिहीं - श्री नागरीदास जी की वाणी, उत्सव माला (14.2)",
-    "author": "श्री नागरीदास जी की वाणी",
+    "author": "श्री नागरीदास जी",
     "slug": "asht-siddhi-nav-niddhi-jihin-shri-nagridas-ji-ki-vani-utsav-mala-142",
     "verses": [
       {
@@ -1641,8 +1639,8 @@
         ]
       }
     ],
-    "chapterId": "ch-उत्सव माला (14.2)",
-    "chapterName": "उत्सव माला (14.2)",
+    "chapterId": "ch-उत्सव माला",
+    "chapterName": "उत्सव माला",
     "verseNumber": 68
   },
   {
@@ -1650,7 +1648,7 @@
     "collectionId": "nagaridas-vani",
     "index": 72,
     "titleDevanagari": "जब लग सहज न बदलई, फुरै न जहाँ-तहाँ भाव - श्री नेह नागरीदास जी की वाणी, दोहावली (1)",
-    "author": "श्री नेह नागरीदास जी की वाणी",
+    "author": "श्री नेह नागरीदास जी",
     "slug": "jab-lag-sahaj-na-badalai-shri-nagridas-ji-maharaj-sawant-singh-ji-ki-vani",
     "verses": [
       {
@@ -1671,7 +1669,7 @@
     "collectionId": "nagaridas-vani",
     "index": 73,
     "titleDevanagari": "मूरत नैंनन में रमै - श्री नेह नागरीदास जी की वाणी, दोहावली (23)",
-    "author": "श्री नेह नागरीदास जी की वाणी",
+    "author": "श्री नेह नागरीदास जी",
     "slug": "murat-nainan-mein-rami-shri-neh-nagridas-ji-ki-vani-dohavali-23",
     "verses": [
       {
@@ -1692,7 +1690,7 @@
     "collectionId": "nagaridas-vani",
     "index": 74,
     "titleDevanagari": "भजन भजन सव कोऊ कहै - श्री नेह नागरीदास जी की वाणी, दोहावली (29)",
-    "author": "श्री नेह नागरीदास जी की वाणी",
+    "author": "श्री नेह नागरीदास जी",
     "slug": "bhajan-bhajan-sab-kou-kahe-shri-neh-nagridas-ji-ki-vani-dohavali-29",
     "verses": [
       {
@@ -1803,7 +1801,7 @@
     "collectionId": "nagaridas-vani",
     "index": 78,
     "titleDevanagari": "श्री नागरीदासि अनन्यनि कौ गढ़, बन बाँकौ कहा कोऊ पावै - श्री नागरिदेव जू की वाणी (8)",
-    "author": "श्री नागरिदेव जू की वाणी",
+    "author": "श्री नागरीदेव जी",
     "slug": "shri-nagridasi-ananyani-kau-gadh-ban-bankau-shri-nagridev-ju-ki-bani-8",
     "verses": [
       {
@@ -1815,8 +1813,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सामान्य पद",
-    "chapterName": "सामान्य पद",
+    "chapterId": "ch-श्री नागरीदेव जू की वाणी",
+    "chapterName": "श्री नागरीदेव जू की वाणी",
     "verseNumber": 8
   },
   {
@@ -1930,7 +1928,7 @@
     "collectionId": "nagaridas-vani",
     "index": 83,
     "titleDevanagari": "जाकों कहिये मूढ जग - श्री नागरीदास (महाराज सावंत सिंह)",
-    "author": "श्री नागरीदास (महाराज सावंत सिंह)",
+    "author": "श्री नागरीदास जी",
     "slug": "jakon-kahiye-mudh-jag-shri-nagridas-ji-maharaj-sawant-singh-ji-ki-vani",
     "verses": [
       {
@@ -1973,7 +1971,7 @@
     "collectionId": "nagaridas-vani",
     "index": 85,
     "titleDevanagari": "मैं अपने मन मूढ़ते, डरत रहत हौं हाय - श्री नागरीदास (महाराज सावंत सिंह जी)",
-    "author": "श्री नागरीदास (महाराज सावंत सिंह जी)",
+    "author": "श्री नागरीदास जी",
     "slug": "main-apne-mann-moodhte-darat-rahat-haun-jaay-shri-nagridas-shri-nagridas-ji-ki-vani",
     "verses": [
       {
@@ -2066,7 +2064,7 @@
     "collectionId": "nagaridas-vani",
     "index": 89,
     "titleDevanagari": "जाके लिये सिंधु मथ्यौ - श्री नागरीदास (महाराज सावंत सिंह)",
-    "author": "श्री नागरीदास (महाराज सावंत सिंह)",
+    "author": "श्री नागरीदास जी",
     "slug": "jaake-liye-sindhu-mathyau-shri-nagridas-ji-maharaj-sawant-singh",
     "verses": [
       {
@@ -2404,7 +2402,7 @@
     "collectionId": "nagaridas-vani",
     "index": 103,
     "titleDevanagari": "अब तो कृपा करो ललितादि अली - श्री नागरीदास (महाराज सावंत सिंह जी)",
-    "author": "श्री नागरीदास (महाराज सावंत सिंह जी)",
+    "author": "श्री नागरीदास जी",
     "slug": "ab-to-kripa-karo-lalitadi-ali-shri-nagridas-ji-maharaj-sawant-singh-ji",
     "verses": [
       {
@@ -2500,7 +2498,7 @@
     "collectionId": "nagaridas-vani",
     "index": 107,
     "titleDevanagari": "तलहटी बरसाने की रहिये - श्री नागरीदास जी की वाणी",
-    "author": "श्री नागरीदास जी की वाणी",
+    "author": "श्री नागरीदास जी",
     "slug": "talahati-barsane-ki-rahiyer-shri-nagridas-ji-ki-vani",
     "verses": [
       {
@@ -2514,8 +2512,8 @@
         ]
       }
     ],
-    "chapterId": "ch-सामान्य पद",
-    "chapterName": "सामान्य पद",
+    "chapterId": "ch-श्री नागरीदास जी की वाणी",
+    "chapterName": "श्री नागरीदास जी की वाणी",
     "verseNumber": 75
   },
   {
@@ -2827,7 +2825,7 @@
     "collectionId": "nagaridas-vani",
     "index": 119,
     "titleDevanagari": "प्यारी के पाँइ लाल जावक दैन - श्री नागरीदास",
-    "author": "श्री नागरीदास",
+    "author": "श्री नागरीदास जी",
     "slug": "pyari-ke-pay-lal-javak-dain-shri-nagridas-ji-ki-vani-utsav-mala-143",
     "verses": [
       {

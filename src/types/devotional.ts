@@ -40,6 +40,7 @@ export interface GranthaHierarchyInfo {
 export interface AuthorHierarchyInfo {
   name: string;
   verseCount: number;
+  rasVerseCount?: number;
   granthas: string[];
 }
 

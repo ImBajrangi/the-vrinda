@@ -192,33 +192,64 @@ export function parseDevotionalContent(rawLines: string[]): ParsedSacredPadaCont
     }
   }
 
-  // 4. Check if any remaining line is an un-split monolithic block containing quoted verses
+  // 4. Check if any remaining line is an un-split monolithic block containing genuine quoted verses (never split mid-sentence short terms like "श्याम-कुंड" or "राधा-कुंड")
+  const isGenuineQuotedVerse = (quotedRaw: string): boolean => {
+    const inner = quotedRaw.replace(/^[“"]|[”"]$/g, '').trim();
+    if (!inner) return false;
+    const words = inner.split(/\s+/).filter(Boolean);
+    return /[।॥]/.test(inner) ? words.length >= 3 : inner.length >= 36 && words.length >= 6;
+  };
+
   const expandedLines: string[] = [];
   for (const line of lines) {
     if (line.length > 150 && /([“"][^”"]+[”"])/.test(line)) {
-      const parts = line.split(/([“"][^”"]+[”"])/g).map((s) => s.trim()).filter(Boolean);
-      for (const p of parts) {
+      const parts = line.split(/([“"][^”"]+[”"])/g);
+      const hasVerseQuote = parts.some((p) => /^[“"][^”"]+[”"]$/.test(p.trim()) && isGenuineQuotedVerse(p.trim()));
+      if (!hasVerseQuote) {
+        expandedLines.push(line);
+        continue;
+      }
+
+      // Stitch inline short quotes back into their surrounding prose fragments, only isolating genuine verse quotations
+      let proseBuffer = '';
+      const flushProse = () => {
+        const cleaned = proseBuffer.trim();
+        if (cleaned) expandedLines.push(cleaned);
+        proseBuffer = '';
+      };
+
+      for (const rawPart of parts) {
+        const p = rawPart.trim();
+        if (!p) continue;
         if (/^\(राग\s+([^\)]+)\)$/.test(p)) {
+          flushProse();
           if (!detectedRaga) {
             detectedRaga = p.replace(/[()]/g, '').replace(/^राग\s*/, '').trim();
           }
           continue;
         }
         if (/^[-—–]\s*(.+)$/.test(p)) {
+          flushProse();
           if (!attribution) {
             attribution = p.replace(/^[-—–]\s*/, '').trim();
           }
           continue;
         }
-        expandedLines.push(p);
+        if (/^[“"][^”"]+[”"]$/.test(p) && isGenuineQuotedVerse(p)) {
+          flushProse();
+          expandedLines.push(p);
+        } else {
+          proseBuffer = proseBuffer ? `${proseBuffer} ${p}` : p;
+        }
       }
+      flushProse();
     } else {
       expandedLines.push(line);
     }
   }
 
-  // Check if content uses quoted verse + meaning format
-  const hasQuotedPairs = expandedLines.some((l) => /^([“"][^”"]+[”"])$/.test(l));
+  // Check if content genuinely uses quoted standalone verse + meaning format
+  const hasQuotedPairs = expandedLines.some((l) => /^([“"][^”"]+[”"])$/.test(l) && isGenuineQuotedVerse(l));
 
   // 5A. Handle Quoted Verse + Meaning Pairs (Interleaved Commentary)
   if (hasQuotedPairs) {
@@ -233,7 +264,7 @@ export function parseDevotionalContent(rawLines: string[]): ParsedSacredPadaCont
       }
 
       const secMatch = line.match(
-        /^(स्थान|दिव्य लीला|लीला|दर्शन|कथा|माहात्म्य|भाव|विशेष|प्रसंग|स्वरूप|परिकर)\s*[:：]\s*(.*)$/
+        /^(स्थान|दिव्य लीला|लीला|दर्शन|कथा|माहात्म्य|प्रकटन|महत्व|भाव|विशेष|प्रसंग|स्वरूप|परिकर)\s*[:：]\s*(.*)$/
       );
       if (secMatch) {
         units.push({
@@ -244,20 +275,21 @@ export function parseDevotionalContent(rawLines: string[]): ParsedSacredPadaCont
         continue;
       }
 
-      const isQuoted = /^([“"][^”"]+[”"])$/.test(line);
+      const isQuoted = /^([“"][^”"]+[”"])$/.test(line) && isGenuineQuotedVerse(line);
       if (isQuoted) {
         const verseText = line.replace(/^[“"]|[”"]$/g, '').trim();
         let meaningText: string | undefined = undefined;
 
         if (i + 1 < expandedLines.length) {
           const next = expandedLines[i + 1];
-          const nextIsQuoted = /^([“"][^”"]+[”"])$/.test(next);
+          const nextIsQuoted = /^([“"][^”"]+[”"])$/.test(next) && isGenuineQuotedVerse(next);
           const nextIsSec =
-            /^(स्थान|दिव्य लीला|लीला|दर्शन|कथा|माहात्म्य|भाव|विशेष|प्रसंग|स्वरूप|परिकर)\s*[:：]/.test(
+            /^(स्थान|दिव्य लीला|लीला|दर्शन|कथा|माहात्म्य|प्रकटन|महत्व|भाव|विशेष|प्रसंग|स्वरूप|परिकर)\s*[:：]/.test(
               next
             );
           const nextIsAttr = /^[-—–]/.test(next);
-          if (!nextIsQuoted && !nextIsSec && !nextIsAttr) {
+          const nextStartsMidClause = /^(?:के |का |की |को |में |पर |से |कहा |और |ताकि |ने )/.test(next);
+          if (!nextIsQuoted && !nextIsSec && !nextIsAttr && !nextStartsMidClause) {
             meaningText = next;
             i++; // Consume meaning line
           }

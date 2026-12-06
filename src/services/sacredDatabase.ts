@@ -1758,7 +1758,7 @@ export const SacredDatabase = {
 
     hierarchyPromise = (async () => {
       try {
-        const idb = await get<ScriptureHierarchyData>('vrind_scripture_hierarchy');
+        const idb = await get<ScriptureHierarchyData>('vrind_scripture_hierarchy_v2');
         if (idb && idb.granthas) {
           cachedHierarchy = idb;
         }
@@ -1766,7 +1766,7 @@ export const SacredDatabase = {
         if (res.ok) {
           const fresh = await res.json();
           cachedHierarchy = fresh;
-          await set('vrind_scripture_hierarchy', fresh);
+          await set('vrind_scripture_hierarchy_v2', fresh);
           return fresh;
         }
       } catch (err) {
@@ -1823,7 +1823,13 @@ export const SacredDatabase = {
    */
   getAllHierarchyAuthors(): AuthorHierarchyInfo[] {
     if (cachedHierarchy?.authors) {
-      return Object.values(cachedHierarchy.authors).sort((a, b) => b.verseCount - a.verseCount);
+      return Object.values(cachedHierarchy.authors)
+        .filter((a) => (typeof a.rasVerseCount === 'number' ? a.rasVerseCount > 0 : a.verseCount > 0))
+        .map((a) => ({
+          ...a,
+          verseCount: typeof a.rasVerseCount === 'number' ? a.rasVerseCount : a.verseCount,
+        }))
+        .sort((a, b) => b.verseCount - a.verseCount);
     }
     return allSaints.map((s) => ({
       name: s.name,

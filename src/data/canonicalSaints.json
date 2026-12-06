@@ -1,29 +1,29 @@
 [
   {
     "id": "e74c07d3-65f1-46da-85ec-7927aa8eea6e",
-    "name": "किशोरी अलि",
+    "name": "श्री किशोरी अलि जी",
     "nameEng": "kishori ali",
     "slug": "kishori-ali",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 23,
+    "articleCount": 109,
     "tradition": "राधावल्लभ"
   },
   {
     "id": "2d1a14f8-4203-46c2-b593-784c3dbc29cb",
-    "name": "विट्ठल विपुल बिहारी",
-    "nameEng": "Vitthal vipul bihari",
+    "name": "श्री विट्ठल विपुल देव जी",
+    "nameEng": "Shri Vitthal Vipul Dev Ji",
     "slug": "vitthal-vipul-bihari",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 15,
+    "articleCount": 52,
     "tradition": "हरिदासी"
   },
   {
     "id": "db23ed4a-1b29-47c0-9bd5-0938c208a12b",
-    "name": "नागरीदास",
-    "nameEng": "Nagaridas",
+    "name": "श्री नागरीदास जी",
+    "nameEng": "Shri Nagaridas Ji",
     "slug": "nagaridas",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 48,
+    "articleCount": 130,
     "tradition": "रसिक परम्परा"
   },
   {
@@ -37,11 +37,11 @@
   },
   {
     "id": "032b5026-08dc-4211-aa26-502c533846b3",
-    "name": "रसखान",
-    "nameEng": "Raskhan",
+    "name": "श्री रसखान जी",
+    "nameEng": "Shri Raskhan Ji",
     "slug": "raskhan",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 139,
+    "articleCount": 255,
     "tradition": "रसिक परम्परा"
   },
   {
@@ -55,11 +55,11 @@
   },
   {
     "id": "49effc56-c37f-4f2b-96c8-9f47ab228bf4",
-    "name": "मीरा",
-    "nameEng": "Meera",
+    "name": "श्री मीराबाई",
+    "nameEng": "Shri Meerabai",
     "slug": "meera",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 27,
+    "articleCount": 46,
     "tradition": "रसिक परम्परा"
   },
   {
@@ -73,74 +73,74 @@
   },
   {
     "id": "9039ec09-48c6-42bc-8aec-3523d4e11548",
-    "name": "वृन्दावन चाचा",
-    "nameEng": "Vrundavan Chacha",
+    "name": "श्री हित वृंदावन दास जी (चाचा जी)",
+    "nameEng": "Shri Hit Vrindavan Das Ji (Chacha Ji)",
     "slug": "vrundavan-chacha",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 76,
+    "articleCount": 117,
     "tradition": "रसिक परम्परा"
   },
   {
     "id": "ecf5be3d-502d-47cf-bf8a-a549b9b19fa8",
-    "name": "सूरदास",
-    "nameEng": "Soordas",
+    "name": "महाकवि सूरदास जी",
+    "nameEng": "Mahakavi Soordas Ji",
     "slug": "soordas",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 363,
+    "articleCount": 485,
     "tradition": "अष्टछाप"
   },
   {
     "id": "42ed7f8d-d059-4436-ad1a-a154493a56c0",
-    "name": "कुम्भनदास",
-    "nameEng": "Kumbhandas",
+    "name": "श्री कुम्भनदास जी",
+    "nameEng": "Shri Kumbhandas Ji",
     "slug": "kumbhandas",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 30,
+    "articleCount": 53,
     "tradition": "अष्टछाप"
   },
   {
     "id": "12766469-9be3-443c-8136-be6dfc1ad5fa",
-    "name": "चतुर्भुजदास",
+    "name": "श्री चतुर्भुजदास जी",
     "nameEng": "Chaturbhujdas",
     "slug": "chaturbhujdas",
+    "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
+    "articleCount": 56,
+    "tradition": "रसिक परम्परा"
+  },
+  {
+    "id": "3952fd34-b3d1-475a-8ac4-04d9c9cfd723",
+    "name": "श्री छीत स्वामी जी",
+    "nameEng": "Chheetswami",
+    "slug": "chheetswami",
+    "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
+    "articleCount": 24,
+    "tradition": "रसिक परम्परा"
+  },
+  {
+    "id": "3508f52c-2ff4-477c-92ad-63042b9adc10",
+    "name": "श्री गोविन्द स्वामी जी",
+    "nameEng": "Govindswami",
+    "slug": "govindswami",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
     "articleCount": 36,
     "tradition": "रसिक परम्परा"
   },
   {
-    "id": "3952fd34-b3d1-475a-8ac4-04d9c9cfd723",
-    "name": "छीतस्वामी",
-    "nameEng": "Chheetswami",
-    "slug": "chheetswami",
-    "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 13,
-    "tradition": "रसिक परम्परा"
-  },
-  {
-    "id": "3508f52c-2ff4-477c-92ad-63042b9adc10",
-    "name": "गोविंदस्वामी",
-    "nameEng": "Govindswami",
-    "slug": "govindswami",
-    "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 12,
-    "tradition": "रसिक परम्परा"
-  },
-  {
     "id": "d99fecf4-efe5-4496-9f9c-14159bb3bced",
-    "name": "कृष्णदास",
+    "name": "श्री कृष्णदास अधिकारी जी",
     "nameEng": "Krishnadas",
     "slug": "krishnadas",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 40,
+    "articleCount": 71,
     "tradition": "रसिक परम्परा"
   },
   {
     "id": "8084136c-145e-4ee0-8e38-497d2f2a9807",
-    "name": "नंददास",
+    "name": "श्री नंददास जी",
     "nameEng": "Nanddas",
     "slug": "nanddas",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 57,
+    "articleCount": 94,
     "tradition": "रसिक परम्परा"
   },
   {
@@ -167,25 +167,25 @@
     "nameEng": "Agra ali",
     "slug": "agra-ali",
     "biography": "‘रसिक संप्रदाय’ के प्रवर्तक स्वामी अग्रदास ‘भक्तमाल’ के प्रसिद्ध लेखक नाभादास के गुरु थे। प्रियादास ने आमेर के राजा मानसिंह का इनकी सेवा में उपस्थित होना कहा है। मानसिंह अकबर के समकालीन एवं उसके प्रिय दरबारी थे। अतः अग्रदास का समय सन् 1553 ई० तथा उसके कुछ आगे तक माना जा सकता है। नाभादास ने ‘भक्तमाल’ में इनकी प्रशंसा में एक छप्पय लिखा है, जिसमें इन्होंने बताया है कि अग्रदास सदाचारनिरत भगवत् सेवानुरागी थे, इन्होंने एक पुष्पवाटिका लगायी थी और इससे ये बड़ा अनुराग रखते थे... अपने हाथों ही उसकी देख-रे...",
-    "articleCount": 19,
+    "articleCount": 18,
     "tradition": "रसिक परम्परा"
   },
   {
     "id": "0707a8f7-fe03-41e1-a34a-db2a4c9cdbaa",
-    "name": "कृपालु महराज",
-    "nameEng": "Kripalu Mahraj",
+    "name": "जगद्गुरु श्री कृपालु जी महाराज",
+    "nameEng": "Jagadguru Shri Kripalu Ji Maharaj",
     "slug": "kripalu-mahraj",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 24,
+    "articleCount": 426,
     "tradition": "रसिक परम्परा"
   },
   {
     "id": "1045e182-bc95-4a9e-ab29-14b7ae544cba",
-    "name": "रूपलाल हित",
+    "name": "श्री हित रूपलाल जी",
     "nameEng": "Ruplal hit",
     "slug": "ruplal-hit",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 34,
+    "articleCount": 52,
     "tradition": "राधावल्लभ"
   },
   {
@@ -217,11 +217,11 @@
   },
   {
     "id": "56adeedf-3a04-4762-aeaa-acddbbc72d1a",
-    "name": "गदाधर",
+    "name": "श्री गदाधर भट्ट जी",
     "nameEng": "gadadhar",
     "slug": "gadadhar",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 13,
+    "articleCount": 29,
     "tradition": "रसिक परम्परा"
   },
   {
@@ -235,29 +235,29 @@
   },
   {
     "id": "fe131657-6265-4e61-b873-c9f11c3063db",
-    "name": "कल्याण पुजारी",
+    "name": "श्री कल्याण पुजारी जी",
     "nameEng": "kalyan pujari",
     "slug": "kalyan-pujari",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 7,
+    "articleCount": 15,
     "tradition": "रसिक परम्परा"
   },
   {
     "id": "2a642796-4aa4-45f1-a50e-45f4df650b98",
-    "name": "जुगलप्रिया",
+    "name": "श्री युगलप्रिया जी",
     "nameEng": "jugalpriya",
     "slug": "jugalpriya",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 5,
+    "articleCount": 39,
     "tradition": "रसिक परम्परा"
   },
   {
     "id": "249f2059-dd09-4c5c-91cc-b1bbd5cf1010",
-    "name": "ललितमोहिनी",
-    "nameEng": "lalitmohini",
+    "name": "श्री ललित मोहिनी देव जी",
+    "nameEng": "Shri Lalit Mohini Dev Ji",
     "slug": "lalitmohini",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 11,
+    "articleCount": 67,
     "tradition": "रसिक परम्परा"
   },
   {
@@ -302,7 +302,7 @@
     "nameEng": "purshottam",
     "slug": "purshottam",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 50,
+    "articleCount": 40,
     "tradition": "रसिक परम्परा"
   },
   {
@@ -316,47 +316,47 @@
   },
   {
     "id": "b8383590-bf9f-473e-9c92-ed88cd656e04",
-    "name": "हरिव्यास",
-    "nameEng": "harivyas",
+    "name": "श्री हरिव्यास देवाचार्य जी",
+    "nameEng": "Shri Harivyas Devacharya Ji",
     "slug": "harivyas",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 7,
+    "articleCount": 82,
     "tradition": "रसिक परम्परा"
   },
   {
     "id": "2cd1f04a-2230-4cf7-b39a-0f1af4762569",
-    "name": "रसिक बिहारी",
+    "name": "श्री रसिक बिहारी देव जी",
     "nameEng": "rasik bihari",
     "slug": "rasik-bihari",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 18,
+    "articleCount": 17,
     "tradition": "रसिक परम्परा"
   },
   {
     "id": "21fb4b0f-e170-4e76-a354-ec4c9b2b5f0e",
-    "name": "तुलसीदास",
+    "name": "गोस्वामी तुलसीदास",
     "nameEng": "Tulsidas",
     "slug": "tulsidas",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 223,
+    "articleCount": 2497,
     "tradition": "रसिक परम्परा"
   },
   {
     "id": "0962af23-483e-4640-955a-ac03e8cb207e",
-    "name": "मदनगोपालदास",
+    "name": "श्री मदनगोपालदास",
     "nameEng": "Madanlal das",
     "slug": "madanlal-das",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 6,
+    "articleCount": 5,
     "tradition": "रसिक परम्परा"
   },
   {
     "id": "bebd679f-87e3-46ea-b13b-6e19ae0181e1",
-    "name": "किशोर दास",
+    "name": "श्री किशोर दास जी",
     "nameEng": "kishor das",
     "slug": "kishor-das",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 4,
+    "articleCount": 17,
     "tradition": "रसिक परम्परा"
   },
   {
@@ -388,16 +388,16 @@
   },
   {
     "id": "46bb32cd-4385-4fcf-86c2-d43487ee56b3",
-    "name": "घासीराम",
+    "name": "श्री घासीराम जी",
     "nameEng": "Ghasiram",
     "slug": "ghasiram",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 32,
+    "articleCount": 53,
     "tradition": "रसिक परम्परा"
   },
   {
     "id": "5df6be27-3a43-491b-99e5-27959575087a",
-    "name": "हित राधालाल",
+    "name": "श्री हित राधालाल जी",
     "nameEng": "Hit radhalal",
     "slug": "hit-radhalal",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
@@ -406,83 +406,83 @@
   },
   {
     "id": "5396dd4e-46fc-4c33-ad1a-e46d4c79dc53",
-    "name": "ललित किशोरी देव",
-    "nameEng": "Lalit kishori dev",
+    "name": "श्री ललित किशोरी देव जी",
+    "nameEng": "Shri Lalit Kishori Dev Ji",
     "slug": "lalit-kishori-dev",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 75,
+    "articleCount": 334,
     "tradition": "रसिक परम्परा"
   },
   {
     "id": "ec576985-39fb-447d-bc3d-8353c1bdbd75",
-    "name": "रूपरसिक",
+    "name": "श्री रूपरसिक देवाचार्य",
     "nameEng": "rooprasik",
     "slug": "rooprasik",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 2,
+    "articleCount": 76,
     "tradition": "रसिक परम्परा"
   },
   {
     "id": "2cf18d3a-0b52-4fce-84ab-b646485d8205",
-    "name": "श्रीभट्ट",
+    "name": "श्री भट्ट देवाचार्य जी",
     "nameEng": "shribhatt",
     "slug": "shribhatt",
+    "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
+    "articleCount": 68,
+    "tradition": "रसिक परम्परा"
+  },
+  {
+    "id": "e863e0b5-f265-40ac-81cb-052be2424d7e",
+    "name": "श्री गोविन्दशरण देवाचार्य जी",
+    "nameEng": "Govindsharan",
+    "slug": "govindsharan",
+    "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
+    "articleCount": 8,
+    "tradition": "निम्बार्क"
+  },
+  {
+    "id": "64bbaac1-05f3-404b-aad0-5ec3049d8e67",
+    "name": "स्वामी श्री हरिदास जी",
+    "nameEng": "Swami Shri Haridas Ji",
+    "slug": "haridas",
+    "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
+    "articleCount": 152,
+    "tradition": "हरिदासी"
+  },
+  {
+    "id": "41334512-dccc-4e92-a4cf-a30cf230e612",
+    "name": "श्री पीताम्बर देव जी",
+    "nameEng": "peetambar dev",
+    "slug": "peetambar-dev",
+    "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
+    "articleCount": 11,
+    "tradition": "रसिक परम्परा"
+  },
+  {
+    "id": "b88f5c7b-3344-411b-ae50-7630c51955a8",
+    "name": "श्री द्वारकेश जी",
+    "nameEng": "dwarkesh",
+    "slug": "dwarkesh",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
     "articleCount": 18,
     "tradition": "रसिक परम्परा"
   },
   {
-    "id": "e863e0b5-f265-40ac-81cb-052be2424d7e",
-    "name": "गोविन्दशरण",
-    "nameEng": "Govindsharan",
-    "slug": "govindsharan",
-    "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 2,
-    "tradition": "निम्बार्क"
-  },
-  {
-    "id": "64bbaac1-05f3-404b-aad0-5ec3049d8e67",
-    "name": "स्वामी श्री हरिदास",
-    "nameEng": "haridas",
-    "slug": "haridas",
-    "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 26,
-    "tradition": "हरिदासी"
-  },
-  {
-    "id": "41334512-dccc-4e92-a4cf-a30cf230e612",
-    "name": "पीताम्बर देव",
-    "nameEng": "peetambar dev",
-    "slug": "peetambar-dev",
-    "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 2,
-    "tradition": "रसिक परम्परा"
-  },
-  {
-    "id": "b88f5c7b-3344-411b-ae50-7630c51955a8",
-    "name": "द्वारकेश",
-    "nameEng": "dwarkesh",
-    "slug": "dwarkesh",
-    "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 9,
-    "tradition": "रसिक परम्परा"
-  },
-  {
     "id": "22f9b6a0-00eb-4bda-a3db-92ead694db3a",
-    "name": "हरिराम व्यास",
-    "nameEng": "Hariram vyas",
+    "name": "श्री हरिराम व्यास जी",
+    "nameEng": "Shri Hariram Vyas Ji",
     "slug": "hariram-vyas",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 52,
+    "articleCount": 266,
     "tradition": "रसिक परम्परा"
   },
   {
     "id": "0c40661a-4c23-4e5c-ad2b-d60bb6b1d024",
-    "name": "मलूकदास",
+    "name": "श्री मलूक दास जी",
     "nameEng": "malookdas",
     "slug": "malookdas",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 3,
+    "articleCount": 23,
     "tradition": "रसिक परम्परा"
   },
   {
@@ -505,47 +505,47 @@
   },
   {
     "id": "db843d8e-66d9-4dcf-8fd5-3dd59b9468f1",
-    "name": "श्रीकमलनैंन",
-    "nameEng": "shrikamalnain",
+    "name": "श्री हित कमलनयन जी",
+    "nameEng": "Shri Hit Kamalnayan Ji",
     "slug": "shrikamalnain",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 7,
+    "articleCount": 15,
     "tradition": "रसिक परम्परा"
   },
   {
     "id": "a1b0c602-0209-4dd8-8a73-1477d3bf661e",
-    "name": "सरसमाधुरी",
+    "name": "श्री सरस माधुरी जी",
     "nameEng": "saras madhuri",
     "slug": "saras-madhuri",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 22,
+    "articleCount": 80,
     "tradition": "रसिक परम्परा"
   },
   {
     "id": "a17c1cdf-0e9f-4e68-a2cb-01373dbb85f9",
-    "name": "रुपरसिक",
+    "name": "श्री रूपरसिक देवाचार्य",
     "nameEng": "ruprasik",
     "slug": "ruprasik",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 20,
+    "articleCount": 76,
     "tradition": "रसिक परम्परा"
   },
   {
     "id": "b0da14c9-8a5c-4157-b08f-86ead7620dbc",
-    "name": "रसिक गोविन्द",
+    "name": "श्री रसिक गोविन्द जी",
     "nameEng": "rasik govind",
     "slug": "rasik-govind",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 9,
+    "articleCount": 14,
     "tradition": "निम्बार्क"
   },
   {
     "id": "de3c5ae6-c6ad-43b5-a61c-7fbb62211a54",
-    "name": "रूप माधुरी",
+    "name": "श्री रूप माधुरी जी",
     "nameEng": "rup madhuri",
     "slug": "rup-madhuri",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 11,
+    "articleCount": 50,
     "tradition": "रसिक परम्परा"
   },
   {
@@ -554,7 +554,7 @@
     "nameEng": "krishnachandra radhacharan das",
     "slug": "krishnachandra-radhacharan-das",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 53,
+    "articleCount": 51,
     "tradition": "रसिक परम्परा"
   },
   {
@@ -581,7 +581,7 @@
     "nameEng": "harichand",
     "slug": "harichand",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 23,
+    "articleCount": 21,
     "tradition": "रसिक परम्परा"
   },
   {
@@ -604,7 +604,7 @@
   },
   {
     "id": "ceed9627-a823-4ecc-8512-34cec6d17d60",
-    "name": "विट्ठल गिरिधरन लाल",
+    "name": "श्री विट्ठल गिरिधरन लाल",
     "nameEng": "vitthal giridharan lal",
     "slug": "vitthal-giridharan-lal",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
@@ -622,11 +622,11 @@
   },
   {
     "id": "9afbb8c8-a84f-4ca4-a1bf-4d08ea152216",
-    "name": "ठाकुरदास",
+    "name": "श्री ठाकुर दास जी",
     "nameEng": "thakurdas",
     "slug": "thakurdas",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 3,
+    "articleCount": 13,
     "tradition": "रसिक परम्परा"
   },
   {
@@ -649,11 +649,11 @@
   },
   {
     "id": "f4fb09e5-3bdb-4a7a-af14-0636efb41a28",
-    "name": "श्यामदास",
+    "name": "श्री श्यामदास जी",
     "nameEng": "shyamdas",
     "slug": "shyamdas",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 3,
+    "articleCount": 6,
     "tradition": "रसिक परम्परा"
   },
   {
@@ -667,56 +667,56 @@
   },
   {
     "id": "14ec136d-a5be-44e6-8732-662edd64ef98",
-    "name": "आशकरण",
+    "name": "श्री आशकरण जी",
     "nameEng": "aashkaran",
     "slug": "aashkaran",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 2,
+    "articleCount": 3,
     "tradition": "रसिक परम्परा"
   },
   {
     "id": "f19abf7e-b9a8-491b-a30a-c8e4d29e5aae",
-    "name": "किशोरीदास",
+    "name": "श्री किशोरीदास जी",
     "nameEng": "kishoridas",
     "slug": "kishoridas",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 7,
+    "articleCount": 20,
     "tradition": "रसिक परम्परा"
   },
   {
     "id": "ce60c219-4cb6-4e38-b558-bd1b7f4071f1",
-    "name": "किशोरीलाल",
+    "name": "श्री हित किशोरी लाल जी",
     "nameEng": "kishorilal",
     "slug": "kishorilal",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 4,
+    "articleCount": 19,
     "tradition": "रसिक परम्परा"
   },
   {
     "id": "14344385-e28a-44f1-b507-dacca9abb576",
-    "name": "प्रियासखी",
+    "name": "श्री प्रिया सखी जी",
     "nameEng": "priyasakhi",
     "slug": "priyasakhi",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 3,
+    "articleCount": 12,
     "tradition": "राधावल्लभ"
   },
   {
     "id": "0756777c-0597-44b3-8d2d-f990ee9b42cf",
-    "name": "बनी ठनी  जी",
+    "name": "श्री बनी ठनी जी",
     "nameEng": "bani thani ji",
     "slug": "bani-thani-ji",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 1,
+    "articleCount": 8,
     "tradition": "रसिक परम्परा"
   },
   {
     "id": "83421428-c392-438c-bc65-a33b6b05ded3",
-    "name": "लाड़िली लाल",
+    "name": "श्री लाड़िली लाल जी",
     "nameEng": "ladli lal",
     "slug": "ladli-lal",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 1,
+    "articleCount": 2,
     "tradition": "रसिक परम्परा"
   },
   {
@@ -730,173 +730,173 @@
   },
   {
     "id": "e3900f42-cfd9-4f57-b9a2-da6b19773a82",
-    "name": "हठी जी",
+    "name": "श्री हठी जी",
     "nameEng": "hathi ji",
     "slug": "hathi-ji",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 5,
+    "articleCount": 57,
     "tradition": "रसिक परम्परा"
   },
   {
     "id": "214fbbc0-3b77-438a-8601-47bb397c8cc4",
-    "name": "दयाबाई",
+    "name": "श्री दयाबाई",
     "nameEng": "dayabaai",
     "slug": "dayabaai",
-    "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 1,
-    "tradition": "रसिक परम्परा"
-  },
-  {
-    "id": "d73b189d-d22c-44ed-94d4-af6211556d13",
-    "name": "अली माधुरी जी",
-    "nameEng": "ali madhuri ji",
-    "slug": "ali-madhuri-ji",
-    "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 7,
-    "tradition": "रसिक परम्परा"
-  },
-  {
-    "id": "f9af3ed2-84eb-47e0-ad7c-c913bbb6da80",
-    "name": "अनन्य अलि",
-    "nameEng": "ananya ali",
-    "slug": "ananya-ali",
-    "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 3,
-    "tradition": "राधावल्लभ"
-  },
-  {
-    "id": "321d83aa-2fea-4109-a6e9-62fe44eb4953",
-    "name": "बिहारिन देव जी",
-    "nameEng": "biharin dev ji",
-    "slug": "biharin-dev-ji",
-    "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 16,
-    "tradition": "रसिक परम्परा"
-  },
-  {
-    "id": "d7b61ab4-22cf-4aea-ace9-411f4ca4fe36",
-    "name": "कृष्णप्रिया",
-    "nameEng": "krishnapriya",
-    "slug": "krishnapriya",
-    "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 4,
-    "tradition": "रसिक परम्परा"
-  },
-  {
-    "id": "b6e93957-925c-4016-9a79-86d1b454d79b",
-    "name": "ललित लड़ैती",
-    "nameEng": "lalit ladaiti",
-    "slug": "lalit-ladaiti",
-    "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 12,
-    "tradition": "रसिक परम्परा"
-  },
-  {
-    "id": "62ff538c-e6a6-4370-b0c3-a6968fd6070f",
-    "name": "बृजनिधि",
-    "nameEng": "brijnidhi",
-    "slug": "brijnidhi",
-    "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 8,
-    "tradition": "रसिक परम्परा"
-  },
-  {
-    "id": "d6f50d3a-cd91-4719-a48c-07a7caa2e223",
-    "name": "हित ध्रुवदास",
-    "nameEng": "hit dhruvdas",
-    "slug": "hit-dhruvdas",
-    "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 41,
-    "tradition": "राधावल्लभ"
-  },
-  {
-    "id": "bd2f42e0-6ded-47dd-af3d-a88655a44d5f",
-    "name": "वंशिअलि जी",
-    "nameEng": "vanshi ali ji",
-    "slug": "vanshi-ali-ji",
-    "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 22,
-    "tradition": "राधावल्लभ"
-  },
-  {
-    "id": "64c20a8a-d208-4025-a445-811be08db0d1",
-    "name": "राधाप्रसाद जी",
-    "nameEng": "radha prasad ji",
-    "slug": "radha-prasad-ji",
-    "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 4,
-    "tradition": "रसिक परम्परा"
-  },
-  {
-    "id": "7762f8e4-08df-4f19-9eb6-1fa7a671380f",
-    "name": "ललितमाधुरी जी",
-    "nameEng": "lalit madhuri ji",
-    "slug": "lalit-madhuri-ji",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
     "articleCount": 13,
     "tradition": "रसिक परम्परा"
   },
   {
-    "id": "77db1b3c-14f2-44bd-9931-cc34e012698b",
-    "name": "घनानंद जी",
-    "nameEng": "ghananand ji",
-    "slug": "ghananand-ji",
+    "id": "d73b189d-d22c-44ed-94d4-af6211556d13",
+    "name": "श्री अली माधुरी जी",
+    "nameEng": "ali madhuri ji",
+    "slug": "ali-madhuri-ji",
+    "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
+    "articleCount": 43,
+    "tradition": "रसिक परम्परा"
+  },
+  {
+    "id": "f9af3ed2-84eb-47e0-ad7c-c913bbb6da80",
+    "name": "श्री अनन्य अलि जी",
+    "nameEng": "ananya ali",
+    "slug": "ananya-ali",
+    "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
+    "articleCount": 15,
+    "tradition": "राधावल्लभ"
+  },
+  {
+    "id": "321d83aa-2fea-4109-a6e9-62fe44eb4953",
+    "name": "श्री बिहारिन देव जी",
+    "nameEng": "Shri Biharin Dev Ji",
+    "slug": "biharin-dev-ji",
+    "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
+    "articleCount": 166,
+    "tradition": "रसिक परम्परा"
+  },
+  {
+    "id": "d7b61ab4-22cf-4aea-ace9-411f4ca4fe36",
+    "name": "श्री कृष्णप्रिया जी",
+    "nameEng": "krishnapriya",
+    "slug": "krishnapriya",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
     "articleCount": 5,
     "tradition": "रसिक परम्परा"
   },
   {
+    "id": "b6e93957-925c-4016-9a79-86d1b454d79b",
+    "name": "श्री ललित लड़ैती जी",
+    "nameEng": "Shri Lalit Ladaiti Ji",
+    "slug": "lalit-ladaiti",
+    "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
+    "articleCount": 54,
+    "tradition": "रसिक परम्परा"
+  },
+  {
+    "id": "62ff538c-e6a6-4370-b0c3-a6968fd6070f",
+    "name": "श्री ब्रजनिधि जी",
+    "nameEng": "brijnidhi",
+    "slug": "brijnidhi",
+    "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
+    "articleCount": 39,
+    "tradition": "रसिक परम्परा"
+  },
+  {
+    "id": "d6f50d3a-cd91-4719-a48c-07a7caa2e223",
+    "name": "श्री हित ध्रुवदास जी",
+    "nameEng": "Shri Hit Dhruvdas Ji",
+    "slug": "hit-dhruvdas",
+    "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
+    "articleCount": 3412,
+    "tradition": "राधावल्लभ"
+  },
+  {
+    "id": "bd2f42e0-6ded-47dd-af3d-a88655a44d5f",
+    "name": "श्री वंशी अलि जी",
+    "nameEng": "vanshi ali ji",
+    "slug": "vanshi-ali-ji",
+    "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
+    "articleCount": 131,
+    "tradition": "राधावल्लभ"
+  },
+  {
+    "id": "64c20a8a-d208-4025-a445-811be08db0d1",
+    "name": "श्री राधा प्रसाद देव जी",
+    "nameEng": "radha prasad ji",
+    "slug": "radha-prasad-ji",
+    "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
+    "articleCount": 10,
+    "tradition": "रसिक परम्परा"
+  },
+  {
+    "id": "7762f8e4-08df-4f19-9eb6-1fa7a671380f",
+    "name": "श्री ललित माधुरी जी",
+    "nameEng": "Shri Lalit Madhuri Ji",
+    "slug": "lalit-madhuri-ji",
+    "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
+    "articleCount": 34,
+    "tradition": "रसिक परम्परा"
+  },
+  {
+    "id": "77db1b3c-14f2-44bd-9931-cc34e012698b",
+    "name": "श्री आनन्दघन जी",
+    "nameEng": "ghananand ji",
+    "slug": "ghananand-ji",
+    "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
+    "articleCount": 55,
+    "tradition": "रसिक परम्परा"
+  },
+  {
     "id": "e389300f-557d-41da-b809-9d36958ddf39",
-    "name": "कमलनैन हित जी",
-    "nameEng": "kamalnain hit ji",
+    "name": "श्री हित कमलनयन जी",
+    "nameEng": "Shri Hit Kamalnayan Ji",
     "slug": "kamalnain-hit-ji",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 1,
+    "articleCount": 15,
     "tradition": "राधावल्लभ"
   },
   {
     "id": "0b4fed7e-0667-4956-836b-1378eb51081a",
-    "name": "रामसखी जी",
+    "name": "श्री रामसखीजी महाराज",
     "nameEng": "ramsakhi ji",
     "slug": "ramsakhi-ji",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 11,
+    "articleCount": 27,
     "tradition": "राधावल्लभ"
   },
   {
     "id": "f70d4cc7-9cee-4c4f-9573-fc51693445f9",
-    "name": "अलबेली अलि",
+    "name": "श्री अलबेली अलि जी",
     "nameEng": "albeli ali",
     "slug": "albeli-ali",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 13,
+    "articleCount": 58,
     "tradition": "राधावल्लभ"
   },
   {
     "id": "48c78ed9-8e01-481e-b186-02f978419c9c",
-    "name": "वल्लभ रसिक जी",
+    "name": "श्री वल्लभ रसिक जी",
     "nameEng": "vallabh rasik ji",
     "slug": "vallabh-rasik-ji",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 1,
+    "articleCount": 9,
     "tradition": "रसिक परम्परा"
   },
   {
     "id": "996d36b6-5578-4736-a9ed-4c2e4738abad",
-    "name": "सहजोबाई",
+    "name": "श्री सहजो बाई",
     "nameEng": "sahjobaai",
     "slug": "sahjobaai",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 3,
+    "articleCount": 27,
     "tradition": "रसिक परम्परा"
   },
   {
     "id": "61607840-d9f7-4001-a946-22d65db154cd",
-    "name": "हित गोपाल दास",
+    "name": "श्री हित गोपाल दास जी",
     "nameEng": "hit gopal das",
     "slug": "hit-gopal-das",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 15,
+    "articleCount": 62,
     "tradition": "राधावल्लभ"
   },
   {
@@ -910,65 +910,65 @@
   },
   {
     "id": "d415c17b-eb1c-4f7d-9bf5-a1a019db7a2a",
-    "name": "नाभादास जी",
+    "name": "श्री नाभादास जी",
     "nameEng": "nabhadas ji",
     "slug": "nabhadas-ji",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 1,
+    "articleCount": 4,
     "tradition": "रसिक परम्परा"
   },
   {
     "id": "c764a15e-4115-47b1-8727-a2f470f25f89",
-    "name": "ललित विहारिणी जी",
+    "name": "श्री ललित विहारिणी जी",
     "nameEng": "lalit viharini ji",
     "slug": "lalit-viharini-ji",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 2,
+    "articleCount": 17,
     "tradition": "रसिक परम्परा"
   },
   {
     "id": "1d5398b0-0b02-41ef-9537-02bcff281ab9",
-    "name": "दंडी स्वामी श्री हरे कृष्णानन्द सरस्वती",
+    "name": "डंडी स्वामी श्री हरे कृष्णानन्द सरस्वती",
     "nameEng": "dandi swami",
     "slug": "dandi-swami",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 8,
+    "articleCount": 64,
     "tradition": "रसिक परम्परा"
   },
   {
     "id": "e91ea84e-d4af-44a4-a6ec-714f20d01103",
-    "name": "रामराय जी",
+    "name": "श्री रामराय जी",
     "nameEng": "ramray ji",
     "slug": "ramray-ji",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 1,
+    "articleCount": 23,
     "tradition": "रसिक परम्परा"
   },
   {
     "id": "ae4f6afb-57b9-4064-af88-a1e53fad8b2d",
-    "name": "लाल बलवीर जी",
+    "name": "श्री लाल बलबीर जी",
     "nameEng": "lal balveer ji",
     "slug": "lal-balveer-ji",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 7,
+    "articleCount": 106,
     "tradition": "रसिक परम्परा"
   },
   {
     "id": "8a269f22-136c-43c1-9bae-5604ea66973f",
-    "name": "चतुर दास जी",
+    "name": "श्री चतुर दास जी",
     "nameEng": "chatur das ji",
     "slug": "chatur-das-ji",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 1,
+    "articleCount": 15,
     "tradition": "रसिक परम्परा"
   },
   {
     "id": "7d25ae7c-9036-4448-9f94-e4d6838a1626",
-    "name": "प्रियाशरण जी",
+    "name": "श्री प्रियाशरण जी",
     "nameEng": "priyasharan ji",
     "slug": "priyasharan-ji",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 1,
+    "articleCount": 3,
     "tradition": "रसिक परम्परा"
   },
   {
@@ -991,38 +991,38 @@
   },
   {
     "id": "b806d9ff-06d8-4726-b4c9-216a61205938",
-    "name": "अभयराम जी",
+    "name": "श्री अभयराम जी",
     "nameEng": "ahbayram ji",
     "slug": "ahbayram-ji",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 4,
+    "articleCount": 26,
     "tradition": "रसिक परम्परा"
   },
   {
     "id": "24e0051d-1324-48c8-a289-597256ace273",
-    "name": "संकेत अली",
+    "name": "श्री संकेत अली जी",
     "nameEng": "sanket ali",
     "slug": "sanket-ali",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 4,
+    "articleCount": 14,
     "tradition": "रसिक परम्परा"
   },
   {
     "id": "dc27106a-1463-44db-bb9d-369f13a9ae04",
-    "name": "रूप सखी जी",
+    "name": "श्री रूप सखी जी",
     "nameEng": "rup sakhi ji",
     "slug": "rup-sakhi-ji",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 3,
+    "articleCount": 50,
     "tradition": "राधावल्लभ"
   },
   {
     "id": "3dbd8bee-727f-4027-b486-a96443a871b0",
-    "name": "भोली गोपी जी",
+    "name": "श्री भोली गोपी जी",
     "nameEng": "bholi gopi ji",
     "slug": "bholi-gopi-ji",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 1,
+    "articleCount": 4,
     "tradition": "रसिक परम्परा"
   },
   {
@@ -1045,29 +1045,29 @@
   },
   {
     "id": "e3390dd1-cce7-46be-baa7-a2a49be13c0a",
-    "name": "कबीर दास जी",
+    "name": "संत कबीरदास जी",
     "nameEng": "kabeer das ji",
     "slug": "kabeer-das-ji",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 4,
+    "articleCount": 10,
     "tradition": "रसिक परम्परा"
   },
   {
     "id": "e2e4b82a-c41d-44b6-8459-831b30279e0a",
-    "name": "सरस देव जी",
+    "name": "श्री सरस देव जी",
     "nameEng": "saras dev ji",
     "slug": "saras-dev-ji",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 2,
+    "articleCount": 12,
     "tradition": "रसिक परम्परा"
   },
   {
     "id": "6fa1184c-353a-4da0-9e39-31e330bd1583",
-    "name": "नामदेव जी",
+    "name": "संत नामदेव जी",
     "nameEng": "namdev ji",
     "slug": "namdev-ji",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 1,
+    "articleCount": 2,
     "tradition": "रसिक परम्परा"
   },
   {
@@ -1076,7 +1076,7 @@
     "nameEng": "kripaniwas ji",
     "slug": "kripaniwas-ji",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 13,
+    "articleCount": 14,
     "tradition": "रसिक परम्परा"
   },
   {
@@ -1085,16 +1085,16 @@
     "nameEng": "saryusakhi ji",
     "slug": "saryusakhi-ji",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 11,
+    "articleCount": 10,
     "tradition": "राधावल्लभ"
   },
   {
     "id": "7f699aa2-4330-4800-a98f-a5c9c4a835ee",
-    "name": "रसिक अली जी",
+    "name": "श्री रसिक अली जी",
     "nameEng": "rasik ali ji",
     "slug": "rasik-ali-ji",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 15,
+    "articleCount": 16,
     "tradition": "रसिक परम्परा"
   },
   {
@@ -1103,7 +1103,7 @@
     "nameEng": "yugal ananyaali ji",
     "slug": "yugal-ananyaali-ji",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 17,
+    "articleCount": 16,
     "tradition": "रसिक परम्परा"
   },
   {
@@ -1121,7 +1121,7 @@
     "nameEng": "siya ali ji",
     "slug": "siya-ali-ji",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 1,
+    "articleCount": 8,
     "tradition": "रसिक परम्परा"
   },
   {
@@ -1135,11 +1135,11 @@
   },
   {
     "id": "5df65729-5181-4b10-9e8a-b0f690867ec8",
-    "name": "युगलप्रिया जी",
+    "name": "श्री युगलप्रिया जी",
     "nameEng": "yugalpriya ji",
     "slug": "yugalpriya-ji",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 21,
+    "articleCount": 39,
     "tradition": "रसिक परम्परा"
   },
   {
@@ -1162,11 +1162,11 @@
   },
   {
     "id": "ca561dfb-4501-4b59-9ea8-88e264bb31c8",
-    "name": "गोस्वामी हरिराय ( रसिक प्रीतम) जी",
+    "name": "गोस्वामी श्री हरिराय जी",
     "nameEng": "hariray ji (rasik preetam)",
     "slug": "hariray-ji-rasik-preetam",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 8,
+    "articleCount": 54,
     "tradition": "रसिक परम्परा"
   },
   {
@@ -1175,7 +1175,7 @@
     "nameEng": "ramswaroop ali ji",
     "slug": "ramswaroop-ali-ji",
     "biography": "श्री वृन्दावन धाम के परम रसिक संत एवं वाणी रचनाकार।",
-    "articleCount": 128,
+    "articleCount": 124,
     "tradition": "रसिक परम्परा"
   }
 ]
