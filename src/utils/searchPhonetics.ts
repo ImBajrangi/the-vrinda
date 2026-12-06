@@ -140,6 +140,59 @@ export function fnv1aHex(token: string, buckets = 256): string {
   return idx.toString(16).padStart(2, '0');
 }
 
+const WORD_TOKEN_CACHE = new Map<string, { tokens: string[]; devChars?: string[] }>();
+const WORD_TOKEN_CACHE_MAX = typeof window === 'undefined' ? 350000 : 12000;
+
+function computeWordTokens(w: string, hasDev: boolean): { tokens: string[]; devChars?: string[] } {
+  const cached = WORD_TOKEN_CACHE.get(w);
+  if (cached) return cached;
+
+  const outTokens: string[] = [w];
+  let devChars: string[] | undefined;
+
+  if (hasDev) {
+    const chars = Array.from(w);
+    if (chars.length >= 4) outTokens.push('p:' + chars.slice(0, 4).join(''));
+    if (chars.length >= 6) outTokens.push('p:' + chars.slice(0, 6).join(''));
+    if (chars.length >= 7) devChars = chars;
+
+    const lat = toPhoneticLatin(w);
+    for (const lw of lat.split(' ')) {
+      if (lw.length >= 3) {
+        outTokens.push('r:' + lw.slice(0, 12));
+        if (lw.length >= 7) outTokens.push('rp:' + lw.slice(0, 6));
+        const sk = toConsonantSkeleton(lw);
+        if (sk.length >= 3) {
+          outTokens.push('s:' + sk.slice(0, 8));
+          if (sk.length >= 6) outTokens.push('sp:' + sk.slice(0, 5));
+        }
+      }
+    }
+  } else {
+    const cleanLat = w.replace(/[^a-z0-9]/g, '');
+    if (cleanLat.length >= 3) {
+      outTokens.push(cleanLat);
+      if (cleanLat.length >= 5) outTokens.push('p:' + cleanLat.slice(0, 4));
+      const ph = toPhoneticLatin(cleanLat);
+      if (ph.length >= 3) {
+        outTokens.push('r:' + ph.slice(0, 12));
+        if (ph.length >= 7) outTokens.push('rp:' + ph.slice(0, 6));
+        const sk = toConsonantSkeleton(ph);
+        if (sk.length >= 3) {
+          outTokens.push('s:' + sk.slice(0, 8));
+          if (sk.length >= 6) outTokens.push('sp:' + sk.slice(0, 5));
+        }
+      }
+    }
+  }
+
+  const entry = { tokens: outTokens, devChars };
+  if (WORD_TOKEN_CACHE.size < WORD_TOKEN_CACHE_MAX) {
+    WORD_TOKEN_CACHE.set(w, entry);
+  }
+  return entry;
+}
+
 /**
  * Extracts high-signal index/query tokens in 2 passes so long verses NEVER starve trailing words:
  * - Pass 1: Every normalized word, stem prefix (`p:`), Roman phonetic (`r:`), and skeleton (`s:`/`sp:`)
@@ -157,46 +210,16 @@ export function extractSearchTokens(
   const words = norm.split(' ').filter((w) => w.length >= 2);
   const compoundWords: Array<{ chars: string[]; word: string }> = [];
 
-  // Pass 1: Index all whole words, stems, Roman phonetics & consonant skeletons first
+  // Pass 1: Index all whole words, stems, Roman phonetics & consonant skeletons first (memoized per word!)
   for (const w of words) {
     if (tokens.size >= maxTokens) break;
     const hasDev = /[\u0900-\u097F]/.test(w);
-    tokens.add(w);
-
-    if (hasDev) {
-      const chars = Array.from(w);
-      if (chars.length >= 4) tokens.add('p:' + chars.slice(0, 4).join(''));
-      if (chars.length >= 6) tokens.add('p:' + chars.slice(0, 6).join(''));
-      if (chars.length >= 7) compoundWords.push({ chars, word: w });
-
-      const lat = toPhoneticLatin(w);
-      for (const lw of lat.split(' ')) {
-        if (lw.length >= 3) {
-          tokens.add('r:' + lw.slice(0, 12));
-          if (lw.length >= 7) tokens.add('rp:' + lw.slice(0, 6));
-          const sk = toConsonantSkeleton(lw);
-          if (sk.length >= 3) {
-            tokens.add('s:' + sk.slice(0, 8));
-            if (sk.length >= 6) tokens.add('sp:' + sk.slice(0, 5));
-          }
-        }
-      }
-    } else {
-      const cleanLat = w.replace(/[^a-z0-9]/g, '');
-      if (cleanLat.length >= 3) {
-        tokens.add(cleanLat);
-        if (cleanLat.length >= 5) tokens.add('p:' + cleanLat.slice(0, 4));
-        const ph = toPhoneticLatin(cleanLat);
-        if (ph.length >= 3) {
-          tokens.add('r:' + ph.slice(0, 12));
-          if (ph.length >= 7) tokens.add('rp:' + ph.slice(0, 6));
-          const sk = toConsonantSkeleton(ph);
-          if (sk.length >= 3) {
-            tokens.add('s:' + sk.slice(0, 8));
-            if (sk.length >= 6) tokens.add('sp:' + sk.slice(0, 5));
-          }
-        }
-      }
+    const { tokens: wToks, devChars } = computeWordTokens(w, hasDev);
+    for (let i = 0; i < wToks.length; i++) {
+      tokens.add(wToks[i]);
+    }
+    if (devChars) {
+      compoundWords.push({ chars: devChars, word: w });
     }
   }
 
