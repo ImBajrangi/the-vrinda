@@ -43,11 +43,10 @@ export function AnalyticsConsentManager() {
   return (
     <aside
       aria-label="Analytics privacy choices"
-      className="fixed inset-x-3 bottom-3 sm:inset-x-auto sm:right-5 sm:bottom-5 z-[100] pointer-events-none sm:max-w-[390px]"
-      style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
+      className="fixed inset-x-3 bottom-[calc(4.85rem+env(safe-area-inset-bottom,0px))] md:inset-x-auto md:right-5 md:bottom-5 z-[100] pointer-events-none md:max-w-[390px]"
     >
-      {/* Concentric geometry: outer rounded-[24px], padding p-3.5 (14px) -> inner pill actions rounded-full */}
-      <div className="pointer-events-auto rounded-[24px] border border-amber-900/12 bg-[#FFFDF9] p-3.5 shadow-[0_12px_36px_rgba(24,24,27,0.14)] dark:border-amber-700/35 dark:bg-[#171310] dark:shadow-[0_14px_40px_rgba(0,0,0,0.55)]">
+      {/* Concentric geometry: outer rounded-[24px], padding p-3 sm:p-3.5 -> inner pill actions rounded-full */}
+      <div className="pointer-events-auto rounded-[24px] border border-amber-900/12 bg-[#FFFDF9] p-3 sm:p-3.5 shadow-[0_12px_36px_rgba(24,24,27,0.14)] dark:border-amber-700/35 dark:bg-[#171310] dark:shadow-[0_14px_40px_rgba(0,0,0,0.55)]">
         <div className="flex items-center justify-between gap-2">
           <h2 className="font-serif text-[13px] font-bold text-[#18181B] dark:text-[#FFF8EE]">
             गोपनीयता विकल्प · Privacy

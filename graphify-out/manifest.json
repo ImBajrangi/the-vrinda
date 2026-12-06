@@ -2235,8 +2235,8 @@
     "semantic_hash": ""
   },
   "src/components/common/FloatingNavbar.tsx": {
-    "mtime": 1796348793.6235662,
-    "ast_hash": "39b604c6b2ab3c3be0e255853eae7a85",
+    "mtime": 1796447189.4975984,
+    "ast_hash": "f695b1a57abbd9b19f4aa7f52000d93b",
     "semantic_hash": ""
   },
   "src/components/common/GlassIconButton.tsx": {
@@ -2320,8 +2320,8 @@
     "semantic_hash": ""
   },
   "src/components/reader/MobileScriptureDrawer.tsx": {
-    "mtime": 1796192792.1632266,
-    "ast_hash": "a7df88926a83e01e7839f7b2efb0bb42",
+    "mtime": 1796447286.812826,
+    "ast_hash": "c28f0fe29deabdafab37eeb6ac7e56e3",
     "semantic_hash": ""
   },
   "src/components/reader/PadavaliReader.tsx": {
@@ -10520,8 +10520,8 @@
     "semantic_hash": ""
   },
   "src/components/common/AnalyticsConsentManager.tsx": {
-    "mtime": 1796392224.4323447,
-    "ast_hash": "05708947854bfb84a3375e272b90d4ec",
+    "mtime": 1796522178.4207056,
+    "ast_hash": "da0d95bf82c766cf66e98768a467bf29",
     "semantic_hash": ""
   },
   "src/components/common/NavbarMenus.tsx": {
