@@ -155,7 +155,7 @@ export const DhamTirthaSection: React.FC<DhamTirthaSectionProps> = ({
     { id: 'govardhan,nandgaon', label: 'गोवर्धन व नंदगाँव' },
     { id: 'barsana', label: 'श्री बरसाना' },
     { id: 'gokul,mathura,braj-mandal', label: 'गोकुल व मथुरा' },
-    { id: 'ayodhya,kashi,puri,dwarka,char-dham,himalayas,saurashtra,malwa,south-india', label: 'सनातन महातीर्थ' },
+    { id: 'ayodhya,kashi,puri,dwarka,char-dham,tirtha,himalayas,saurashtra,malwa,south-india', label: 'सनातन महातीर्थ' },
   ];
 
   // ==========================================

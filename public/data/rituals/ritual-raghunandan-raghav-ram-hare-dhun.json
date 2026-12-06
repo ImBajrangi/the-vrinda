@@ -1,0 +1,41 @@
+{
+  "id": "raghunandan-raghav-ram-hare-dhun",
+  "slug": "raghunandan-raghav-ram-hare-dhun",
+  "title": "Raghunandan Raghav Ram Hare Dhun",
+  "titleDevanagari": "रघुनन्दन राघव राम हरे - धुन",
+  "category": "bhajan",
+  "categoryHindi": "भजन संग्रह",
+  "deity": "Raghunandan",
+  "deityDevanagari": "रघुनन्दन राघव राम हरे",
+  "author": "सनातन उपासना परंपरा",
+  "totalVerses": 2,
+  "durationMinutes": 3,
+  "stanzas": [
+    {
+      "stanzaNumber": 1,
+      "textDevanagari": [
+        "रघुनन्दन राघव राम हरे",
+        "सिया राम हरे सिया राम हरे ।रघुनन्दन राघव राम हरे",
+        "सिया राम हरे सिया राम हरे ।",
+        "रघुनन्दन राघव राम हरे"
+      ]
+    },
+    {
+      "stanzaNumber": 2,
+      "textDevanagari": [
+        "सिया राम हरे सिया राम हरे ।"
+      ]
+    }
+  ],
+  "pujaVidhi": {
+    "timing": "प्रातः एवं संध्या नित्य उपासना वेला",
+    "steps": [
+      "शुद्ध आसन पर बैठकर आराध्य का ध्यान करते हुए श्रद्धापूर्वक पाठ करें।"
+    ],
+    "benefits": "मन की शांति, भक्ति भावना की दृढ़ता एवं मंगल कल्याण की प्राप्ति।"
+  },
+  "tags": [
+    "bhajan",
+    "रघुनन्दन राघव राम हरे - धुन"
+  ]
+}

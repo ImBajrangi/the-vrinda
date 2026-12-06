@@ -59,8 +59,10 @@ function repairCorruptedVerseLine(line) {
   out = out.replace(/\s+11\d{1,2}%\s*$/u, ' ॥');
   out = out.replace(/\s+\d{1,2}%\s*$/u, ' ॥');
   out = out.replace(/\s+11(\d{1,2})(?:11|1)?\s*$/u, ' ॥$1॥');
-  // Close half-opened trailing verse citations like "।।1" / "।।36" / "।।40"
-  out = out.replace(/(?:\s*)(?:।।|॥)\s*([\d०-९]{1,3})\s*$/u, ' ।।$1।।');
+  // Normalize double-single-danda "।।" -> proper Devanagari Double Danda "॥" (prevents font-rendering "11711" artifact)
+  out = out.replace(/।।/g, '॥');
+  // Close half-opened trailing verse citations like "॥1" / "॥36" / "॥40"
+  out = out.replace(/(?:\s*)॥\s*([\d०-९]{1,3}(?:\s*[खगघक])?)\s*$/u, ' ॥$1॥');
   return out.replace(/\s+/g, ' ').trim();
 }
 

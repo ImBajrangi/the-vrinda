@@ -175,12 +175,17 @@ async function main() {
     const accessToken = await getGoogleAccessToken(serviceAccount);
     console.log('  ✓ Google OAuth2 token received successfully!');
 
-    // Assemble high-authority cornerstone URLs across both bhav & path
+    // Assemble high-authority cornerstone URLs across both bhav & path (zero 301 canonical mismatches)
     const targetSet = new Set([
       'https://bhav.vrindopnishad.in/',
+      'https://bhav.vrindopnishad.in/pustakalaya',
       'https://bhav.vrindopnishad.in/padavali',
       'https://bhav.vrindopnishad.in/pad/shri-radha-kripa-kataksha-stotram',
       'https://bhav.vrindopnishad.in/ritual/shri-radha-kripa-kataksha-stotram',
+      'https://bhav.vrindopnishad.in/ritual/shri-ramraksha-stotram',
+      'https://bhav.vrindopnishad.in/ritual/kaila-devi',
+      'https://bhav.vrindopnishad.in/story/dwadash-mahabhagwat-yamraj',
+      'https://bhav.vrindopnishad.in/bio/goswami-viththalnath-ji',
       'https://bhav.vrindopnishad.in/place/vanshivat-bhandirvan',
       'https://bhav.vrindopnishad.in/place/sudama-kuti-vrindavan',
       'https://bhav.vrindopnishad.in/place/bansi-vat-vrindavan',
@@ -196,14 +201,23 @@ async function main() {
       'https://path.vrindopnishad.in/grantha/durga-saptashati',
     ]);
 
-    // Add all 24 Rasik Granthas
+    // Priority: Submit all 11 Cloudflare R2 PDFs directly for Googlebot Indexing
+    const pustakalayaFile = path.resolve(projectRoot, 'src/data/pustakalayaCatalog.ts');
+    if (fs.existsSync(pustakalayaFile)) {
+      const catSrc = fs.readFileSync(pustakalayaFile, 'utf-8');
+      for (const m of catSrc.matchAll(/pdfPath:\s*'(\/books\/[^']+\.pdf)'/g)) {
+        targetSet.add(`https://bhav.vrindopnishad.in${m[1]}`);
+      }
+    }
+
+    // Add all 24 Rasik Granthas on their authoritative bhav. host (avoid path. 301 waste)
     const granthasPath = path.resolve(projectRoot, 'src/data/canonicalGranthas.json');
     if (fs.existsSync(granthasPath)) {
       try {
         const granthas = JSON.parse(fs.readFileSync(granthasPath, 'utf-8'));
         for (const g of granthas) {
           if (!['valmiki-ramayana', 'shrimad-bhagavatam', 'ramcharitmanas', 'bhagavad-gita', 'durga-saptashati'].includes(g.id)) {
-            targetSet.add(`https://path.vrindopnishad.in/grantha/${encodeURIComponent(g.id)}`);
+            targetSet.add(`https://bhav.vrindopnishad.in/grantha/${encodeURIComponent(g.id)}`);
           }
         }
       } catch (e) {}
@@ -220,7 +234,7 @@ async function main() {
       targetSet.add(`https://path.vrindopnishad.in/grantha/ramcharitmanas/${k}`);
     }
 
-    // Add Celebrated Padas from searchCatalog
+    // Add Celebrated Padas on authoritative bhav. host
     const catalogPath = path.resolve(projectRoot, 'src/data/searchCatalog.json');
     if (fs.existsSync(catalogPath)) {
       try {
@@ -231,7 +245,7 @@ async function main() {
           if (pCount >= 30) break;
           const slug = item.id || item.slug;
           if (slug && !slug.startsWith('valmiki-') && !slug.startsWith('shrimad-') && !slug.startsWith('ramcharitmanas')) {
-            targetSet.add(`https://path.vrindopnishad.in/pad/${encodeURIComponent(slug)}`);
+            targetSet.add(`https://bhav.vrindopnishad.in/pad/${encodeURIComponent(slug)}`);
             pCount++;
           }
         }

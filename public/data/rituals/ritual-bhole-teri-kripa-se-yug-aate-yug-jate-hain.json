@@ -1,0 +1,59 @@
+{
+  "id": "bhole-teri-kripa-se-yug-aate-yug-jate-hain",
+  "slug": "bhole-teri-kripa-se-yug-aate-yug-jate-hain",
+  "title": "Bhole Teri Kripa Se Yug Aate Yug Jate Hain",
+  "titleDevanagari": "भोले तेरी कृपा से युग आते युग जाते है: भजन",
+  "category": "bhajan",
+  "categoryHindi": "भजन संग्रह",
+  "deity": "Bhole",
+  "deityDevanagari": "भोले तेरी कृपा से युग आते युग जाते है: भजन",
+  "author": "सनातन उपासना परंपरा",
+  "totalVerses": 4,
+  "durationMinutes": 3,
+  "stanzas": [
+    {
+      "stanzaNumber": 1,
+      "textDevanagari": [
+        "भोले तेरी कृपा से",
+        "युग आते युग जाते है",
+        "युगो युगो से ब्रह्मा विष्णु",
+        "हे शिव तेरे गुण गाते है।।हर युग का तू रचयिता है"
+      ]
+    },
+    {
+      "stanzaNumber": 2,
+      "textDevanagari": [
+        "हर पल तू संग रहता है",
+        "करमो का फल तू देता है",
+        "बदले मे कुछ ना लेता है।।",
+        "ओ भोले सबसे निराले तेरे काम"
+      ]
+    },
+    {
+      "stanzaNumber": 3,
+      "textDevanagari": [
+        "भोले सबसे निराले तेरे काम।।",
+        "भोले तेरी कृपा से",
+        "युग आते युग जाते है",
+        "युगो युगो से ब्रह्मा विष्णु"
+      ]
+    },
+    {
+      "stanzaNumber": 4,
+      "textDevanagari": [
+        "हे शिव तेरे गुण गाते है।।"
+      ]
+    }
+  ],
+  "pujaVidhi": {
+    "timing": "प्रातः एवं संध्या नित्य उपासना वेला",
+    "steps": [
+      "शुद्ध आसन पर बैठकर आराध्य का ध्यान करते हुए श्रद्धापूर्वक पाठ करें।"
+    ],
+    "benefits": "मन की शांति, भक्ति भावना की दृढ़ता एवं मंगल कल्याण की प्राप्ति।"
+  },
+  "tags": [
+    "bhajan",
+    "भोले तेरी कृपा से युग आते युग "
+  ]
+}

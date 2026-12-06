@@ -995,8 +995,8 @@ export const SacredDatabase = {
         return memoryList;
       }
 
-      // 2. Check IndexedDB with versioned key (v6 enforces verified chapter payload)
-      const cacheKey = `vrind_epic_ch_v7_${granthaId}_${chapterMeta.id}`;
+      // 2. Check IndexedDB with versioned key (v8 enforces restored chronological Ramcharitmanas chunks)
+      const cacheKey = `vrind_epic_ch_v8_${granthaId}_${chapterMeta.id}`;
       try {
         const cached = await get<SacredPad[]>(cacheKey);
         if (

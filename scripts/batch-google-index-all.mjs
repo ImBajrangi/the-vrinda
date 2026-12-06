@@ -155,9 +155,10 @@ function compileMasterCatalog() {
   const bhavBase = 'https://bhav.vrindopnishad.in';
   const pathBase = 'https://path.vrindopnishad.in';
 
-  // 1. Core Sanctuary & Parayana Pillar Views
+  // 1. Core Sanctuary, Pustakalaya PDFs & Parayana Pillar Views
   const pillars = [
     `${bhavBase}/`,
+    `${bhavBase}/pustakalaya`,
     `${bhavBase}/rasik-saints-of-vrindavan`,
     `${bhavBase}/vrindavan-ashtayama-seva-darshan-timings`,
     `${bhavBase}/rasik-vani-granthas-list`,
@@ -173,6 +174,16 @@ function compileMasterCatalog() {
     `${pathBase}/`,
   ];
   for (const u of pillars) urls.push(u);
+
+  const pustakalayaPath = path.resolve(projectRoot, 'src/data/pustakalayaCatalog.ts');
+  if (fs.existsSync(pustakalayaPath)) {
+    try {
+      const catSrc = fs.readFileSync(pustakalayaPath, 'utf-8');
+      for (const m of catSrc.matchAll(/pdfPath:\s*'(\/books\/[^']+\.pdf)'/g)) {
+        urls.push(`${bhavBase}${m[1]}`);
+      }
+    } catch {}
+  }
 
   // 1.25 Topical Pillar Guides (34 high-authority SEO guides)
   const guidesMetaPath = path.resolve(projectRoot, 'src/data/topicalGuidesMeta.json');

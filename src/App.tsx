@@ -149,6 +149,9 @@ const LazyRagaDirectoryView = lazy(() =>
 const LazyThemeHubView = lazy(() =>
   import('./components/sections/ThemeHubView').then((m) => ({ default: m.ThemeHubView }))
 );
+const LazyPustakalayaView = lazy(() =>
+  import('./components/sections/PustakalayaView').then((m) => ({ default: m.PustakalayaView }))
+);
 const LazyDedicatedPadReadingView = lazy(() =>
   import('./components/reader/DedicatedPadReadingView').then((m) => ({ default: m.DedicatedPadReadingView }))
 );
@@ -249,12 +252,14 @@ export interface AppComponents {
   FestivalGuideView?: React.ComponentType<any>;
   RagaDirectoryView?: React.ComponentType<any>;
   ThemeHubView?: React.ComponentType<any>;
+  PustakalayaView?: React.ComponentType<any>;
   DedicatedPadReadingView?: React.ComponentType<any>;
   SacredSectionsBanner?: React.ComponentType<any>;
 }
 
 export type SpecialViewState =
   | { type: 'knowledge-base' }
+  | { type: 'pustakalaya' }
   | { type: 'glossary'; slug?: string }
   | { type: 'festivals'; slug?: string }
   | { type: 'ragas'; slug?: string }
@@ -410,6 +415,8 @@ function resolveCurrentRoute(): AppRouteState {
 
     if (rawPath === '/knowledge-base' || rawPath === '/guides') {
       specialView = { type: 'knowledge-base' };
+    } else if (rawPath === '/pustakalaya' || rawPath === '/books' || rawPath === '/library') {
+      specialView = { type: 'pustakalaya' };
     } else if (rawPath === '/glossary' || rawPath.startsWith('/glossary/')) {
       const term = rawPath.replace(/^\/glossary\/?/, '').trim();
       specialView = { type: 'glossary', slug: term ? decodeURIComponent(term) : undefined };
@@ -547,6 +554,7 @@ export function App({
   const FestivalGuideViewComp = components?.FestivalGuideView || LazyFestivalGuideView;
   const RagaDirectoryViewComp = components?.RagaDirectoryView || LazyRagaDirectoryView;
   const ThemeHubViewComp = components?.ThemeHubView || LazyThemeHubView;
+  const PustakalayaViewComp = components?.PustakalayaView || LazyPustakalayaView;
   const DedicatedPadReadingViewComp = components?.DedicatedPadReadingView || LazyDedicatedPadReadingView;
   const SacredSectionsBannerComp = components?.SacredSectionsBanner || LazySacredSectionsBanner;
   const [initialRoute] = useState<AppRouteState>(() => resolveCurrentRoute());
@@ -964,7 +972,7 @@ export function App({
       const p = window.location.pathname.replace(/\/+$/, '') || '/';
       const isCleanDeepPath =
         /^\/(?:pad|pada|lyrics|content|verse|sant|saints|grantha|raga|theme|ritual|place|story|bio|festivals|glossary)\//i.test(p) ||
-        /^\/(?:ragas|themes|glossary|festivals|knowledge-base|guides|rasik-saints-of-vrindavan|vrindavan-ashtayama-seva-darshan-timings|rasik-vani-granthas-list|online-tulsi-mala-naam-jap)$/i.test(p);
+        /^\/(?:ragas|themes|glossary|festivals|knowledge-base|guides|pustakalaya|books|library|rasik-saints-of-vrindavan|vrindavan-ashtayama-seva-darshan-timings|rasik-vani-granthas-list|online-tulsi-mala-naam-jap)$/i.test(p);
       if (
         isCleanDeepPath ||
         activeGuideSlug ||
@@ -1747,6 +1755,15 @@ export function App({
                   onSelectGuide={(nextSlug: string) => handleNavigatePath(`/${nextSlug}`)}
                   onOpenGlossary={() => handleNavigatePath('/glossary')}
                   onOpenFestivals={() => handleNavigatePath('/festivals')}
+                />
+              </Suspense>
+            </div>
+          ) : specialView?.type === 'pustakalaya' ? (
+            <div className="w-full pb-28 md:pb-16">
+              <Suspense fallback={<ReaderLoadingSkeleton />}>
+                <PustakalayaViewComp
+                  onNavigateHome={() => handleNavigatePath('/')}
+                  onNavigatePath={(p: string) => handleNavigatePath(p)}
                 />
               </Suspense>
             </div>

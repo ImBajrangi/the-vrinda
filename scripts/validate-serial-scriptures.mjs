@@ -141,6 +141,20 @@ export function validateSerialScriptures() {
     }
   }
 
+  // 7. Validate Ramcharitmanas (7 Kandas chronological, 0 Kannada chars, <= 24 lines per card)
+  const rcm = loadGrantha('ramcharitmanas');
+  const rcmKands = new Set(rcm.map((x) => x.chapterId));
+  if (rcmKands.size !== 7) {
+    failures.push(`Ramcharitmanas expected all 7 Kandas, found ${rcmKands.size}`);
+  }
+  const rcmOversized = rcm.filter((x) => (x.verses || []).flatMap((v) => v.linesDevanagari || []).length > 24);
+  if (rcmOversized.length > 0) {
+    failures.push(`Ramcharitmanas has ${rcmOversized.length} lumped cards exceeding 24 lines (e.g. ${rcmOversized[0].id})`);
+  }
+  if (rcm.some((x) => /[\u0C80-\u0CFF]/.test(JSON.stringify(x)))) {
+    failures.push('Ramcharitmanas contains Kannada-script corruption');
+  }
+
   if (failures.length > 0) {
     throw new Error(`Serial Scripture Validation Failed:\n  - ${failures.join('\n  - ')}`);
   }
@@ -155,6 +169,7 @@ export function validateSerialScriptures() {
     bayaleesLeelaVerses: bl.length,
     premVatika: pv.length,
     gopiGeet: gg.length,
+    ramcharitmanasCards: rcm.length,
   };
 }
 

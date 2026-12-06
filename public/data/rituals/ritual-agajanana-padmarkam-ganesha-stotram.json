@@ -1,0 +1,39 @@
+{
+  "id": "agajanana-padmarkam-ganesha-stotram",
+  "slug": "agajanana-padmarkam-ganesha-stotram",
+  "title": "Agajanana Padmarkam Ganesha Stotram",
+  "titleDevanagari": "अगजानन पद्मार्कं - गणेश स्तोत्रम",
+  "category": "stotra",
+  "categoryHindi": "स्तोत्र संग्रह",
+  "deity": "Agajanana",
+  "deityDevanagari": "अगजानन पद्मार्कं",
+  "author": "सनातन उपासना परंपरा",
+  "totalVerses": 2,
+  "durationMinutes": 3,
+  "stanzas": [
+    {
+      "stanzaNumber": 1,
+      "textDevanagari": [
+        "अगजानन पद्मार्कं गजाननं अहर्निशम् ।",
+        "अनेकदंतं भक्तानां एकदन्तं उपास्महे ॥"
+      ]
+    },
+    {
+      "stanzaNumber": 2,
+      "textDevanagari": [
+        "भक्तिभारत लिरिक्स"
+      ]
+    }
+  ],
+  "pujaVidhi": {
+    "timing": "प्रातः एवं संध्या नित्य उपासना वेला",
+    "steps": [
+      "शुद्ध आसन पर बैठकर आराध्य का ध्यान करते हुए श्रद्धापूर्वक पाठ करें।"
+    ],
+    "benefits": "मन की शांति, भक्ति भावना की दृढ़ता एवं मंगल कल्याण की प्राप्ति।"
+  },
+  "tags": [
+    "stotra",
+    "अगजानन पद्मार्कं - गणेश स्तोत्"
+  ]
+}

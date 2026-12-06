@@ -23,15 +23,21 @@ export interface EdgeExecutionContext {
   waitUntil: (promise: Promise<any>) => void;
 }
 
-export interface R2ObjectBodyLike {
-  body: ReadableStream<Uint8Array>;
-  arrayBuffer: () => Promise<ArrayBuffer>;
+export interface R2ObjectHeadLike {
+  size?: number;
+  range?: { offset: number; length: number };
   httpMetadata?: { contentType?: string; cacheControl?: string };
   httpEtag?: string;
 }
 
+export interface R2ObjectBodyLike extends R2ObjectHeadLike {
+  body: ReadableStream<Uint8Array>;
+  arrayBuffer: () => Promise<ArrayBuffer>;
+}
+
 export interface R2BucketLike {
-  get: (key: string) => Promise<R2ObjectBodyLike | null>;
+  get: (key: string, options?: { range?: Headers | { offset?: number; length?: number; suffix?: number } }) => Promise<R2ObjectBodyLike | null>;
+  head?: (key: string) => Promise<R2ObjectHeadLike | null>;
   put: (
     key: string,
     value: ReadableStream<Uint8Array> | ArrayBuffer | ArrayBufferView | string,
@@ -376,15 +382,26 @@ export async function handleTtsApi(
  * Optional Cloudflare R2 Edge Media Proxy (/media/* or static asset miss fallback).
  * Zero-cost global egress when VRIND_R2 is bound; gracefully returns null when unbound or missing.
  */
-export async function tryServeFromR2(env: EdgeEnv, objectKey: string): Promise<Response | null> {
+export async function tryServeFromR2(
+  env: EdgeEnv,
+  objectKey: string,
+  request?: Request
+): Promise<Response | null> {
   const r2Bucket = env?.VRIND_R2 || env?.vrindopnishad_media;
   if (!r2Bucket || !objectKey) return null;
   try {
     const cleanKey = objectKey.replace(/^\/+/, '');
-    const obj = await r2Bucket.get(cleanKey);
+    const isHead = request?.method === 'HEAD';
+    const hasRangeHeader = !isHead && Boolean(request?.headers?.get('range'));
+    const obj: R2ObjectHeadLike | R2ObjectBodyLike | null = isHead && r2Bucket.head
+      ? await r2Bucket.head(cleanKey)
+      : hasRangeHeader && request
+        ? await r2Bucket.get(cleanKey, { range: request.headers })
+        : await r2Bucket.get(cleanKey);
     if (!obj) return null;
     const ext = cleanKey.split('.').pop()?.toLowerCase() || '';
     const inferredType =
+      ext === 'pdf' ? 'application/pdf' :
       ext === 'mp3' ? 'audio/mpeg' :
       ext === 'webp' ? 'image/webp' :
       ext === 'json' ? 'application/json; charset=UTF-8' :
@@ -394,10 +411,36 @@ export async function tryServeFromR2(env: EdgeEnv, objectKey: string): Promise<R
       'Content-Type': obj.httpMetadata?.contentType || inferredType,
       'Cache-Control': obj.httpMetadata?.cacheControl || 'public, max-age=31536000, immutable',
       'CDN-Cache-Control': 'public, max-age=31536000',
+      'Accept-Ranges': 'bytes',
       'X-Vrind-Storage': 'R2',
     };
+    if (ext === 'pdf') {
+      const fileName = cleanKey.split('/').pop() || 'vrindopnishad-granth.pdf';
+      const wantsDownload = request ? new URL(request.url).searchParams.get('download') === '1' : false;
+      const origin = request ? new URL(request.url).origin : 'https://bhav.vrindopnishad.in';
+      const canonicalPdfUrl = `${origin}/${cleanKey}`;
+      headers['Content-Disposition'] = wantsDownload
+        ? `attachment; filename="${fileName}"`
+        : `inline; filename="${fileName}"`;
+      headers['X-Content-Type-Options'] = 'nosniff';
+      headers['Link'] = `<${canonicalPdfUrl}>; rel="canonical"`;
+      headers['X-Robots-Tag'] = wantsDownload ? 'noindex, nofollow' : 'all';
+    }
     if (obj.httpEtag) headers.ETag = obj.httpEtag;
-    return new Response(obj.body, { status: 200, headers });
+    const bodyOrNull: ReadableStream<Uint8Array> | null = isHead
+      ? null
+      : (obj as R2ObjectBodyLike).body ?? null;
+    if (hasRangeHeader && obj.range && typeof obj.size === 'number') {
+      const start = obj.range.offset;
+      const end = Math.min(obj.size - 1, start + obj.range.length - 1);
+      headers['Content-Range'] = `bytes ${start}-${end}/${obj.size}`;
+      headers['Content-Length'] = String(end - start + 1);
+      return new Response(bodyOrNull, { status: 206, headers });
+    }
+    if (typeof obj.size === 'number') {
+      headers['Content-Length'] = String(obj.size);
+    }
+    return new Response(bodyOrNull, { status: 200, headers });
   } catch {
     return null;
   }

@@ -1394,6 +1394,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
       ...(isBhavHost
         ? [
           'Sitemap: https://bhav.vrindopnishad.in/sitemap.xml',
+          'Sitemap: https://bhav.vrindopnishad.in/sitemap-books.xml',
           'Sitemap: https://bhav.vrindopnishad.in/sitemap-images.xml',
           'Sitemap: https://bhav.vrindopnishad.in/feed.xml',
           'Sitemap: https://path.vrindopnishad.in/sitemap-path.xml',
@@ -1500,6 +1501,20 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     return `${canonicalBaseDomain}/grantha/${encodeURIComponent(rawSlug)}`;
   };
 
+  // Serve R2-backed sacred PDFs (/books/*.pdf) & media (/r2/*) BEFORE legacy /books -> /grantha 301 rules
+  if (pathname.startsWith('/r2/')) {
+    const r2Res = await tryServeFromR2(context.env, pathname.slice(4), request);
+    if (r2Res) return r2Res;
+  }
+  if (pathname.startsWith('/books/') && pathname.toLowerCase().endsWith('.pdf')) {
+    const r2Res = await tryServeFromR2(context.env, pathname, request);
+    if (r2Res) return r2Res;
+    return new Response('404 Not Found: Sacred PDF book not found in R2 storage.', {
+      status: 404,
+      headers: { 'Content-Type': 'text/plain; charset=UTF-8', 'Cache-Control': 'public, max-age=60' },
+    });
+  }
+
   // 3.0b Plural & Legacy Sant-Vaani Route Single-Hop 301 Redirects
   const legacySaintMatch = pathname.match(/^(?:\/(?:hi|en))?\/(?:saints|saint|sants)\/([^/?#]+)/i) ||
     pathname.match(/^\/(?:hi|en)\/sant\/([^/?#]+)/i);
@@ -1508,8 +1523,10 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     return Response.redirect(resolveSaintUrlSingleHop(slug), 301);
   }
 
-  const legacyGranthaMatch = pathname.match(/^(?:\/(?:hi|en))?\/(?:granthas|books?)\/([^/?#]+)/i) ||
-    pathname.match(/^\/(?:hi|en)\/grantha\/([^/?#]+)/i);
+  const legacyGranthaMatch = !pathname.toLowerCase().endsWith('.pdf')
+    ? (pathname.match(/^(?:\/(?:hi|en))?\/(?:granthas|books?)\/([^/?#]+)/i) ||
+      pathname.match(/^\/(?:hi|en)\/grantha\/([^/?#]+)/i))
+    : null;
   if (legacyGranthaMatch) {
     const slug = safeDecodeURIComponent(legacyGranthaMatch[1]).trim();
     return Response.redirect(resolveGranthaUrlSingleHop(slug), 301);
@@ -1624,15 +1641,10 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     }
   }
 
-  if (pathname.startsWith('/r2/')) {
-    const r2Res = await tryServeFromR2(context.env, pathname.slice(4));
-    if (r2Res) return r2Res;
-  }
-
-  // Fast-path for non-HTML static assets
+  // Fast-path for non-HTML static assets (note: /r2/ & /books/*.pdf already handled above)
   const staticExtensions = [
     '.js', '.css', '.png', '.webp', '.jpg', '.jpeg', '.gif', '.svg',
-    '.ico', '.xml', '.gz', '.json', '.webmanifest', '.woff', '.woff2', '.ttf', '.mp3',
+    '.ico', '.xml', '.gz', '.json', '.webmanifest', '.woff', '.woff2', '.ttf', '.mp3', '.pdf',
   ];
   if (
     pathname.startsWith('/assets/') ||
@@ -1643,7 +1655,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
 
     // Try optional R2 bucket offload before returning 404 for static audio/images/data chunks
     if ((context.env.VRIND_R2 || context.env.vrindopnishad_media) && (res.status === 404 || (res.headers.get('content-type') || '').includes('text/html'))) {
-      const r2Fallback = await tryServeFromR2(context.env, pathname);
+      const r2Fallback = await tryServeFromR2(context.env, pathname, request);
       if (r2Fallback) return r2Fallback;
     }
 
@@ -3864,6 +3876,26 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
       'itemListElement': [
         { '@type': 'ListItem', 'position': 1, 'name': 'वृन्दोपनिषद् 2.0', 'item': `${canonicalBaseDomain}/` },
         { '@type': 'ListItem', 'position': 2, 'name': 'ज्ञानकोश विकी', 'item': canonicalUrl },
+      ],
+    });
+  } else if (pathname === '/pustakalaya' || pathname === '/books' || pathname === '/library') {
+    hasPrerenderedStaticRoot = true;
+    title = 'श्री वृन्दोपनिषद् ग्रंथ पुस्तकालय (Sacred PDF Pustakalaya) • गीताप्रेस, भक्तमाल व गीता';
+    description = 'श्री रामचरितमानस, साधक संजीवनी, श्री भक्तमाल (४ खण्ड), शुक सुधा, सुन्दरकाण्ड, श्रीरामरक्षास्तोत्रम् एवं श्रीविष्णु सहस्रनाम प्रामाणिक PDF पठन व डाउनलोड हेतु।';
+    canonicalUrl = `${bhavCanonicalDomain}/pustakalaya`;
+    entitySchema = {
+      '@type': 'CollectionPage',
+      '@id': `${canonicalUrl}#collection`,
+      'name': 'श्री वृन्दोपनिषद् पवित्र ग्रंथ पुस्तकालय',
+      'description': description,
+      'url': canonicalUrl,
+    };
+    extraSchemas.push({
+      '@type': 'BreadcrumbList',
+      '@id': `${canonicalUrl}#breadcrumb`,
+      'itemListElement': [
+        { '@type': 'ListItem', 'position': 1, 'name': 'वृन्दोपनिषद् 2.0', 'item': `${canonicalBaseDomain}/` },
+        { '@type': 'ListItem', 'position': 2, 'name': 'पवित्र ग्रंथ पुस्तकालय', 'item': canonicalUrl },
       ],
     });
   } else if (pathname === '/festivals') {

@@ -7,7 +7,6 @@ import {
   Search,
   BookOpen,
   Music,
-  ChevronLeft,
   ChevronRight,
   ChevronDown,
   ScrollText,
@@ -136,7 +135,13 @@ export const sanitizeSacredText = (text: string): string => {
     res = res.replace(regex, replacement);
   }
   res = res.replace(/&#(\d+);/g, (_, dec) => String.fromCharCode(Number(dec)));
-  return res.replace(/&(?:zwnj|zwj|#x200c|#x200C|#8204|#x200d|#x200D|#8205);?/gi, '').replace(/🥀/g, '');
+  res = res
+    .replace(/&(?:zwnj|zwj|#x200c|#x200C|#8204|#x200d|#x200D|#8205);?/gi, '')
+    .replace(/🥀/g, '');
+  if (!/^॥\s*(?:दोहा|चौपाई|सोरठा|छन्द|छंद|श्लोक|सवैया|कवित्त)\s*॥$/u.test(res.trim())) {
+    res = res.replace(/\s+([।॥])(?=(?:\s*[\d०-९]+\s*[।॥]*)?$)/gu, '$1');
+  }
+  return res;
 };
 
 /**
@@ -2319,8 +2324,9 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
 
   return (
     <div className="w-full pb-20 sm:pb-24 md:pb-16 pt-0 sm:pt-4 px-1 sm:px-0">
-      {/* Mobile-Optimized Reader Header: 1-Tap Drawer, Auto-Hiding Chrome */}
+      {/* Mobile-Optimized Reader Header: Floating Sticky Top Bar with Progress & Typography */}
       <MobileReaderHeader
+        sticky={true}
         scriptureTitle={
           selectedAuthor
             ? selectedAuthor
@@ -2333,6 +2339,11 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
             ? `पद ${selectedPad.verseNumber}`
             : currentIdx >= 0
             ? `पद ${currentIdx + 1}`
+            : undefined
+        }
+        progressLabel={
+          filteredPads.length > 0 && currentIdx >= 0
+            ? `${currentIdx + 1}/${filteredPads.length}`
             : undefined
         }
         onOpenSelector={() => {
@@ -2468,8 +2479,8 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
               type="button"
               onClick={handleToggleTransliteration}
               className={`h-8 px-3 rounded-full text-xs font-medium transition-colors cursor-pointer shrink-0 ${showTransliteration
-                  ? 'bg-[#FEF08A] text-[#78350F] font-bold'
-                  : 'bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#334155]'
+                  ? 'bg-[#FEF08A] text-[#422006] font-bold vrind-on-gold'
+                  : 'bg-[#F1F5F9] dark:bg-[#241D15] hover:bg-[#E2E8F0] dark:hover:bg-[#31281E] text-[#334155] dark:text-[#C4BCAE]'
                 }`}
               title="Toggle IAST Roman Transliteration"
             >
@@ -2481,8 +2492,8 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
               type="button"
               onClick={() => setIsFocusReadingMode(!isFocusReadingMode)}
               className={`h-8 px-3.5 rounded-full text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer shrink-0 ${isFocusReadingMode
-                  ? 'bg-[#FEF08A] text-[#78350F] font-bold'
-                  : 'bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#334155]'
+                  ? 'bg-[#FEF08A] text-[#422006] font-bold vrind-on-gold'
+                  : 'bg-[#F1F5F9] dark:bg-[#241D15] hover:bg-[#E2E8F0] dark:hover:bg-[#31281E] text-[#334155] dark:text-[#C4BCAE]'
                 }`}
               title="Distraction-Free Reading Mode"
             >
@@ -2616,7 +2627,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                   <Type className="w-3.5 h-3.5 text-neutral-400" />
                   <span>Font Size</span>
                 </div>
-                <div className="relative flex items-center p-1 bg-neutral-100/90 rounded-full w-full">
+                <div className="relative flex items-center p-1 bg-neutral-100/90 dark:bg-[#241D15] dark:border dark:border-[#3A3024] rounded-full w-full">
                   <span
                     aria-hidden="true"
                     className="absolute top-1 bottom-1 rounded-full bg-[#FEF08A] pointer-events-none transition-transform duration-[380ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
@@ -2636,7 +2647,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                       key={s.id}
                       type="button"
                       onClick={() => handleSetFontSize(s.id)}
-                      className={`relative z-10 flex-1 py-1 rounded-full text-xs font-semibold transition-colors duration-200 cursor-pointer text-center ${fontSize === s.id ? 'text-[#18181B] font-bold' : 'text-neutral-500 hover:text-neutral-900'
+                      className={`relative z-10 flex-1 py-1 rounded-full text-xs font-semibold transition-colors duration-200 cursor-pointer text-center ${fontSize === s.id ? 'text-[#422006] font-bold vrind-on-gold' : 'text-neutral-600 dark:text-[#C4BCAE] hover:text-neutral-900 dark:hover:text-[#F4EFE6]'
                         }`}
                     >
                       {s.label}
@@ -2651,7 +2662,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                   <BookOpen className="w-3.5 h-3.5 text-neutral-400" />
                   <span>Typeface (फॉन्ट शैली)</span>
                 </div>
-                <div className="relative flex items-center p-1 bg-neutral-100/90 rounded-full w-full">
+                <div className="relative flex items-center p-1 bg-neutral-100/90 dark:bg-[#241D15] dark:border dark:border-[#3A3024] rounded-full w-full">
                   <span
                     aria-hidden="true"
                     className="absolute top-1 bottom-1 rounded-full bg-[#FEF08A] pointer-events-none transition-transform duration-[380ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
@@ -2672,8 +2683,8 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                     onClick={() => handleSetFontFamily('laila')}
                     className={`relative z-10 flex-1 py-1 px-1 rounded-full text-xs font-semibold transition-colors duration-200 cursor-pointer text-center font-laila ${
                       fontFamily === 'laila' || fontFamily === 'serif'
-                        ? 'text-[#18181B] font-bold'
-                        : 'text-neutral-500 hover:text-neutral-900'
+                        ? 'text-[#422006] font-bold vrind-on-gold'
+                        : 'text-neutral-600 dark:text-[#C4BCAE] hover:text-neutral-900 dark:hover:text-[#F4EFE6]'
                     }`}
                   >
                     Laila (काव्य)
@@ -2682,7 +2693,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                     type="button"
                     onClick={() => handleSetFontFamily('rozha')}
                     className={`relative z-10 flex-1 py-1 px-1 rounded-full text-xs font-semibold transition-colors duration-200 cursor-pointer text-center font-rozha ${
-                      fontFamily === 'rozha' ? 'text-[#18181B] font-bold' : 'text-neutral-500 hover:text-neutral-900'
+                      fontFamily === 'rozha' ? 'text-[#422006] font-bold vrind-on-gold' : 'text-neutral-600 dark:text-[#C4BCAE] hover:text-neutral-900 dark:hover:text-[#F4EFE6]'
                     }`}
                   >
                     Rozha (राजसी)
@@ -2692,8 +2703,8 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                     onClick={() => handleSetFontFamily('native')}
                     className={`relative z-10 flex-1 py-1 px-1 rounded-full text-xs font-semibold transition-colors duration-200 cursor-pointer text-center font-native ${
                       fontFamily === 'native' || fontFamily === 'devanagari'
-                        ? 'text-[#18181B] font-bold'
-                        : 'text-neutral-500 hover:text-neutral-900'
+                        ? 'text-[#422006] font-bold vrind-on-gold'
+                        : 'text-neutral-600 dark:text-[#C4BCAE] hover:text-neutral-900 dark:hover:text-[#F4EFE6]'
                     }`}
                   >
                     System (आधुनिक)
@@ -2707,7 +2718,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                   <AlignLeft className="w-3.5 h-3.5 text-neutral-400" />
                   <span>Alignment</span>
                 </div>
-                <div className="relative flex items-center p-1 bg-neutral-100/90 rounded-full w-full">
+                <div className="relative flex items-center p-1 bg-neutral-100/90 dark:bg-[#241D15] dark:border dark:border-[#3A3024] rounded-full w-full">
                   <span
                     aria-hidden="true"
                     className="absolute top-1 bottom-1 rounded-full bg-[#FEF08A] pointer-events-none transition-transform duration-[380ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
@@ -2728,7 +2739,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                         key={a.id}
                         type="button"
                         onClick={() => handleSetTextAlign(a.id)}
-                        className={`relative z-10 flex-1 py-1 px-1.5 rounded-full text-xs font-semibold flex items-center justify-center gap-1 transition-colors duration-200 cursor-pointer ${textAlign === a.id ? 'text-[#18181B] font-bold' : 'text-neutral-500 hover:text-neutral-900'
+                        className={`relative z-10 flex-1 py-1 px-1.5 rounded-full text-xs font-semibold flex items-center justify-center gap-1 transition-colors duration-200 cursor-pointer ${textAlign === a.id ? 'text-[#422006] font-bold vrind-on-gold' : 'text-neutral-600 dark:text-[#C4BCAE] hover:text-neutral-900 dark:hover:text-[#F4EFE6]'
                           }`}
                       >
                         <Icon className="w-3.5 h-3.5 shrink-0" />
@@ -2745,7 +2756,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                   <Gauge className="w-3.5 h-3.5 text-neutral-400" />
                   <span>Audio Pace</span>
                 </div>
-                <div className="relative flex items-center p-1 bg-neutral-100/90 rounded-full w-full">
+                <div className="relative flex items-center p-1 bg-neutral-100/90 dark:bg-[#241D15] dark:border dark:border-[#3A3024] rounded-full w-full">
                   <span
                     aria-hidden="true"
                     className="absolute top-1 bottom-1 rounded-full bg-[#FEF08A] pointer-events-none transition-transform duration-[380ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
@@ -2760,7 +2771,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                       key={pace}
                       type="button"
                       onClick={() => handleSetPlaybackPace(pace)}
-                      className={`relative z-10 flex-1 py-1 rounded-full text-xs font-mono font-semibold transition-colors duration-200 cursor-pointer text-center ${playbackPace === pace ? 'text-[#18181B] font-bold' : 'text-neutral-500 hover:text-neutral-900'
+                      className={`relative z-10 flex-1 py-1 rounded-full text-xs font-mono font-semibold transition-colors duration-200 cursor-pointer text-center ${playbackPace === pace ? 'text-[#422006] font-bold vrind-on-gold' : 'text-neutral-600 dark:text-[#C4BCAE] hover:text-neutral-900 dark:hover:text-[#F4EFE6]'
                         }`}
                     >
                       {pace}
@@ -4370,56 +4381,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                   }))}
               </div>
 
-              {/* Bottom Prev / Next Navigation Controls */}
-              <div className={`flex items-center justify-between pt-6 mt-8 border-t ${currentTheme.borderColor}`}>
-                {hasPrev ? (
-                  <a
-                    href={`/pad/${encodeURIComponent(filteredPads[currentIdx - 1]?.slug || filteredPads[currentIdx - 1]?.id)}`}
-                    onClick={(e) => {
-                      if (!e.metaKey && !e.ctrlKey) {
-                        e.preventDefault();
-                        handlePrevPad();
-                      }
-                    }}
-                    className="flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold transition-colors cursor-pointer bg-[#FAF6EE] text-[#443528] hover:bg-[#EFE7D8] no-underline"
-                  >
-                    <ChevronLeft className="w-4 h-4" />
-                    <span>पिछला पद</span>
-                  </a>
-                ) : (
-                  <span className="flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold opacity-40 cursor-not-allowed text-[#94A3B8] bg-neutral-50">
-                    <ChevronLeft className="w-4 h-4" />
-                    <span>पिछला पद</span>
-                  </span>
-                )}
-
-                <span className={`text-xs ${currentTheme.translitColor} font-mono font-medium`}>
-                  पद {currentIdx + 1} / {filteredPads.length}
-                </span>
-
-                {hasNext ? (
-                  <a
-                    href={`/pad/${encodeURIComponent(filteredPads[currentIdx + 1]?.slug || filteredPads[currentIdx + 1]?.id)}`}
-                    onClick={(e) => {
-                      if (!e.metaKey && !e.ctrlKey) {
-                        e.preventDefault();
-                        handleNextPad();
-                      }
-                    }}
-                    className="flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold transition-colors cursor-pointer bg-[#FEF08A] hover:bg-[#FDE047] text-[#78350F] font-bold no-underline"
-                  >
-                    <span>अगला पद</span>
-                    <ChevronRight className="w-4 h-4 text-[#CA8A04]" />
-                  </a>
-                ) : (
-                  <span className="flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold opacity-40 cursor-not-allowed text-[#94A3B8] bg-neutral-100">
-                    <span>अगला पद</span>
-                    <ChevronRight className="w-4 h-4 text-[#CA8A04]" />
-                  </span>
-                )}
-              </div>
-
-              {/* Sticky Floating Continue Reading Pill for Ekal Paath (Single-Card Mode) */}
+              {/* Relative Sticky Floating Continuity & Prev/Next Thumb Bar */}
               <FloatingEkalPaathBar
                 onSwitchToContinuous={() => handleSetReadingMode('continuous')}
                 hasPrev={hasPrev}

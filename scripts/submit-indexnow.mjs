@@ -68,6 +68,7 @@ export async function runIndexNowSubmission() {
   };
 
   const bhavUrls = [
+    ...safeUrls('public/sitemap-books.xml'),
     ...safeUrls('public/sitemap-main.xml'),
     ...safeUrls('public/sitemap-granthas.xml'),
     ...safeUrls('public/sitemap-saints.xml'),

@@ -1,0 +1,49 @@
+{
+  "id": "pavman-mantra-om-asato-maa-sadgamaya",
+  "slug": "pavman-mantra-om-asato-maa-sadgamaya",
+  "title": "Pavman Mantra: Om Asato Maa Sadgamaya",
+  "titleDevanagari": "पवमान मंत्र: ॐ असतो मा सद्गमय।",
+  "category": "mantra",
+  "categoryHindi": "मंत्र एवं स्तुति संग्रह",
+  "deity": "Pavman",
+  "deityDevanagari": "पवमान मंत्र: ॐ असतो मा सद्गमय।",
+  "author": "सनातन उपासना परंपरा",
+  "totalVerses": 3,
+  "durationMinutes": 3,
+  "stanzas": [
+    {
+      "stanzaNumber": 1,
+      "textDevanagari": [
+        "ॐ असतो मा सद्गमय।",
+        "तमसो मा ज्योतिर्गमय।",
+        "मृत्योर्मामृतं गमय ॥"
+      ]
+    },
+    {
+      "stanzaNumber": 2,
+      "textDevanagari": [
+        "ॐ शान्ति शान्ति शान्तिः ॥",
+        "- बृहदारण्यकोपनिषद् 1.3.28हिन्दी भावार्थ:",
+        "हे प्रभु! मुझे असत्य से सत्य की ओर ।",
+        "मुझे अन्धकार से प्रकाश की ओर ।"
+      ]
+    },
+    {
+      "stanzaNumber": 3,
+      "textDevanagari": [
+        "और मुझे मृत्यु से अमरता की ओर ले चलो॥"
+      ]
+    }
+  ],
+  "pujaVidhi": {
+    "timing": "प्रातः एवं संध्या नित्य उपासना वेला",
+    "steps": [
+      "शुद्ध आसन पर बैठकर आराध्य का ध्यान करते हुए श्रद्धापूर्वक पाठ करें।"
+    ],
+    "benefits": "मन की शांति, भक्ति भावना की दृढ़ता एवं मंगल कल्याण की प्राप्ति।"
+  },
+  "tags": [
+    "mantra",
+    "पवमान मंत्र: ॐ असतो मा सद्गमय।"
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T14:26:59.369Z",
+  "generatedAt": "2026-12-06T04:04:56.104Z",
   "epicsCount": 5,
   "epics": [
     {
@@ -25,7 +25,7 @@
       "name": "श्री रामचरितमानस",
       "author": "गोस्वामी तुलसीदास",
       "description": "कलयुग तारक प्रभु श्री राम के पावन चरित्र का अवधी महाकाव्य",
-      "totalVerses": 960,
+      "totalVerses": 2269,
       "totalChapters": 7,
       "indexPath": "/data/epics/ramcharitmanas/index.json"
     },

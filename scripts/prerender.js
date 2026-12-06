@@ -85,6 +85,7 @@ async function prerender() {
     { url: '/festivals/krishna-janmashtami', file: 'festivals/krishna-janmashtami.html' },
     { url: '/festivals/gopashtami', file: 'festivals/gopashtami.html' },
     { url: '/glossary', file: 'glossary.html' },
+    { url: '/pustakalaya', file: 'pustakalaya.html' },
     { url: '/ragas', file: 'ragas.html' },
     { url: '/themes', file: 'themes.html' },
   ];

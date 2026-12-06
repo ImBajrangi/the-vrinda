@@ -29,15 +29,13 @@ export const FloatingEkalPaathBar: React.FC<FloatingEkalPaathBarProps> = ({
   nextHref,
   onPrev,
   onNext,
-  isChromeVisible = true,
+  isChromeVisible: _isChromeVisible = true,
   isAudioDockOpen = false,
 }) => {
-  // Never transform the position:sticky element itself (WebKit jitters transformed sticky nodes);
-  // animate only the inner capsule on mobile when FloatingNavbar reveals/hides.
-  const mobileLiftClass =
-    isChromeVisible && !isAudioDockOpen
-      ? '-translate-y-[72px] md:translate-y-0 duration-[320ms] ease-[cubic-bezier(0.22,1,0.36,1)]'
-      : 'translate-y-0 duration-[260ms] ease-[cubic-bezier(0.22,1,0.36,1)]';
+  // Sticky bottom clearance: sits 6px clear above mobile FloatingNavbar (70px), lifting to 140px when audio dock is open, and naturally parks at end of Pad container
+  const stickyBottomClass = isAudioDockOpen
+    ? 'bottom-[calc(8.75rem+env(safe-area-inset-bottom,0px))]'
+    : 'bottom-[calc(4.75rem+env(safe-area-inset-bottom,0px))]';
 
   const handleLinkClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
@@ -64,7 +62,7 @@ export const FloatingEkalPaathBar: React.FC<FloatingEkalPaathBarProps> = ({
     const baseClasses =
       'w-10 h-10 rounded-full flex items-center justify-center shrink-0 transition-colors';
     const stateClasses = enabled
-      ? 'bg-[#FAF6EE] hover:bg-[#EFE7D8] text-[#443528] cursor-pointer active:scale-95'
+      ? 'bg-[#FAF6EE] dark:bg-[#2E251C] hover:bg-[#EFE7D8] text-[#443528] dark:text-[#FEF08A] cursor-pointer active:scale-95'
       : 'opacity-30 text-[#64748B] cursor-not-allowed pointer-events-none';
 
     if (enabled && href) {
@@ -99,13 +97,11 @@ export const FloatingEkalPaathBar: React.FC<FloatingEkalPaathBarProps> = ({
 
   return (
     <div
-      className={`${
-        isAudioDockOpen ? 'relative md:sticky' : 'sticky'
-      } bottom-3 md:bottom-6 z-20 flex justify-center pointer-events-none pt-2 pb-1`}
+      className={`sticky ${stickyBottomClass} md:bottom-6 z-20 flex justify-center pointer-events-none pt-3 pb-1 transition-[bottom] duration-[260ms] ease-[cubic-bezier(0.22,1,0.36,1)]`}
     >
-      {/* Mobile (< md): Compact concentric Apple-pill thumb dock synced with bottom navbar */}
+      {/* Mobile (< md): Relative sticky floating thumb dock cleanly above bottom nav */}
       <div
-        className={`md:hidden pointer-events-auto inline-flex items-center p-1 gap-1 rounded-full bg-white border border-amber-900/12 shadow-[0_10px_28px_rgba(24,24,27,0.13),0_2px_6px_rgba(28,20,13,0.06)] max-w-[calc(100vw-24px)] transition-transform ${mobileLiftClass}`}
+        className="md:hidden pointer-events-auto inline-flex items-center p-1 gap-1 rounded-full bg-[#FFFDF9] dark:bg-[#191410] border border-amber-900/12 dark:border-[#3A3024] shadow-[0_8px_24px_rgba(24,24,27,0.12)] dark:shadow-[0_10px_28px_rgba(0,0,0,0.45)] max-w-[calc(100vw-24px)]"
       >
         {hasStepNav && renderThumbNav('prev')}
 

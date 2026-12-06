@@ -1223,13 +1223,13 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
               transform: (isChromeVisible ?? showChrome) ? 'translate3d(0, 0, 0)' : 'translate3d(0, -56px, 0)',
               transition: 'transform 340ms cubic-bezier(0.22, 1, 0.36, 1)',
             }}
-            className="md:hidden fixed top-[110px] left-3 right-3 z-40 rounded-[24px] bg-[#FFFDF9] border border-[#E6DEC8] shadow-[0_14px_34px_-8px_rgba(28,20,13,0.18)] p-3.5 space-y-3 will-change-transform select-none"
+            className="md:hidden fixed top-[110px] left-3 right-3 z-40 rounded-[24px] bg-[#FFFDF9] dark:bg-[#191410] border border-[#E6DEC8] dark:border-[#3A3024] shadow-[0_14px_34px_-8px_rgba(28,20,13,0.18)] p-3.5 space-y-3 will-change-transform select-none"
           >
             {/* Row 1: Font Size Segmented Track with Sliding Active Capsule */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between px-1">
-                <span className="text-[11px] font-serif font-bold text-stone-600">अक्षर आकार</span>
-                <span className="text-[11px] font-serif text-amber-800/80">
+                <span className="text-[11px] font-serif font-bold text-stone-600 dark:text-[#D6CEC2]">अक्षर आकार</span>
+                <span className="text-[11px] font-serif text-amber-800/80 dark:text-[#FACC15]">
                   {fontSize === 'sm' ? 'सुगठित (छोटा)' : fontSize === 'md' ? 'संतुलित (मध्यम)' : 'स्पष्ट (बड़ा)'}
                 </span>
               </div>
@@ -1237,7 +1237,7 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
                 ref={mobileFontIndicator.containerRef}
                 role="tablist"
                 aria-label="अक्षर आकार"
-                className="relative flex items-center bg-[#FAF6EE] border border-amber-900/[0.08] rounded-full p-1"
+                className="relative flex items-center bg-[#FAF6EE] dark:bg-[#241D15] border border-amber-900/[0.08] dark:border-[#3A3024] rounded-full p-1"
               >
                 {mobileFontIndicator.pillStyle.ready && (
                   <span
@@ -1260,7 +1260,7 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
                       aria-selected={active}
                       onClick={() => setFontSize(sz)}
                       className={`relative z-10 flex-1 h-8 rounded-full font-serif text-xs transition-colors cursor-pointer touch-manipulation ${
-                        active ? 'text-[#78350F] font-bold vrind-on-gold' : 'text-stone-600 font-medium'
+                        active ? 'text-[#422006] font-bold vrind-on-gold' : 'text-stone-600 dark:text-[#C4BCAE] font-medium'
                       }`}
                     >
                       {sz === 'sm' ? 'अ छोटा' : sz === 'md' ? 'आ मध्यम' : 'अ बड़ा'}
@@ -1272,12 +1272,12 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
 
             {/* Row 2: Paper Tone Segmented Track */}
             <div className="space-y-1.5">
-              <span className="block px-1 text-[11px] font-serif font-bold text-stone-600">पृष्ठ आभा</span>
+              <span className="block px-1 text-[11px] font-serif font-bold text-stone-600 dark:text-[#D6CEC2]">पृष्ठ आभा</span>
               <div
                 ref={mobileToneIndicator.containerRef}
                 role="tablist"
                 aria-label="पृष्ठ आभा"
-                className="relative flex items-center bg-[#FAF6EE] border border-amber-900/[0.08] rounded-full p-1"
+                className="relative flex items-center bg-[#FAF6EE] dark:bg-[#241D15] border border-amber-900/[0.08] dark:border-[#3A3024] rounded-full p-1"
               >
                 {mobileToneIndicator.pillStyle.ready && (
                   <span
@@ -1300,7 +1300,7 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
                       aria-selected={active}
                       onClick={() => setPaperTone(tone)}
                       className={`relative z-10 flex-1 h-8 rounded-full font-serif text-xs transition-colors cursor-pointer touch-manipulation ${
-                        active ? 'text-[#78350F] font-bold vrind-on-gold' : 'text-stone-600 font-medium'
+                        active ? 'text-[#422006] font-bold vrind-on-gold' : 'text-stone-600 dark:text-[#C4BCAE] font-medium'
                       }`}
                     >
                       {tone === 'porcelain' ? 'श्वेत स्फटिक' : 'चन्दन पत्र'}
@@ -1317,8 +1317,8 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
                 onClick={() => setShowRoman((v) => !v)}
                 className={`h-9 px-3 rounded-full text-xs font-serif font-semibold flex items-center justify-center gap-1.5 border transition-colors cursor-pointer touch-manipulation ${
                   showRoman
-                    ? 'bg-[#1C140D] text-[#FEF08A] border-[#1C140D]'
-                    : 'bg-[#FAF6EE] text-stone-700 border-amber-900/[0.08]'
+                    ? 'bg-[#1C140D] dark:bg-[#FEF08A] text-[#FEF08A] dark:text-[#422006] dark:vrind-on-gold border-[#1C140D] dark:border-[#FEF08A]'
+                    : 'bg-[#FAF6EE] dark:bg-[#241D15] text-stone-700 dark:text-[#C4BCAE] border-amber-900/[0.08] dark:border-[#3A3024]'
                 }`}
               >
                 <Languages className="w-3.5 h-3.5 shrink-0" />
@@ -1337,8 +1337,8 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
                 }}
                 className={`h-9 px-3 rounded-full text-xs font-serif font-semibold flex items-center justify-center gap-1.5 border transition-colors cursor-pointer touch-manipulation ${
                   focusedShlokaSeo
-                    ? 'bg-[#1C140D] text-[#FEF08A] border-[#1C140D]'
-                    : 'bg-[#FAF6EE] text-stone-700 border-amber-900/[0.08]'
+                    ? 'bg-[#1C140D] dark:bg-[#FEF08A] text-[#FEF08A] dark:text-[#422006] dark:vrind-on-gold border-[#1C140D] dark:border-[#FEF08A]'
+                    : 'bg-[#FAF6EE] dark:bg-[#241D15] text-stone-700 dark:text-[#C4BCAE] border-amber-900/[0.08] dark:border-[#3A3024]'
                 }`}
               >
                 <BookOpen className="w-3.5 h-3.5 shrink-0" />

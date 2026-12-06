@@ -17,6 +17,7 @@ import {
 import { IOSSpinner } from './IOSActivityIndicator';
 import { useSlidingIndicator } from '../../hooks/useSlidingIndicator';
 import { resolveDarshanChoicesForContent } from '../../config/darshanVisualRules';
+import { toAsciiSlug, transliterateDevanagari } from '../../utils/transliterate';
 import {
   SacredSharePayload,
   ShareCardThemeId,
@@ -192,12 +193,15 @@ export const SacredShareStudioModal: React.FC<SacredShareStudioModalProps> = ({
     : '';
 
   useEffect(() => {
-    if (!isOpen || !payloadRef.current || !pdfConfigKey) {
-      setCachedPdfResult(null);
-      setPdfProgress(null);
-      setIsPreparingPdf(false);
-      completedPdfKeyRef.current = '';
-      inflightPdfRef.current = null;
+    // Only build multi-page PDF when PDF tab is active (prevents low-RAM Android OOM on simple JPG shares)
+    if (!isOpen || mode !== 'pdf' || !payloadRef.current || !pdfConfigKey) {
+      if (!isOpen) {
+        setCachedPdfResult(null);
+        setPdfProgress(null);
+        setIsPreparingPdf(false);
+        completedPdfKeyRef.current = '';
+        inflightPdfRef.current = null;
+      }
       return;
     }
 
@@ -267,8 +271,7 @@ export const SacredShareStudioModal: React.FC<SacredShareStudioModalProps> = ({
         });
     };
 
-    const delayMs = mode === 'pdf' ? 0 : 400;
-    const timer = window.setTimeout(startOrAttachPdf, delayMs);
+    const timer = window.setTimeout(startOrAttachPdf, 40);
 
     return () => {
       cancelled = true;
@@ -315,12 +318,15 @@ export const SacredShareStudioModal: React.FC<SacredShareStudioModalProps> = ({
     }
   };
 
-  const sanitizeFilename = (raw: string) =>
-    (raw || 'vrindopnishad-shloka')
-      .replace(/[^\u0900-\u097Fa-zA-Z0-9_-]+/g, '-')
+  // Clean ASCII-transliterated filename so Android/iOS Share Sheets always display image & PDF previews cleanly
+  const sanitizeFilename = (raw: string) => {
+    const ascii = toAsciiSlug(transliterateDevanagari(raw || ''))
+      .replace(/[^a-zA-Z0-9-]+/g, '-')
       .replace(/-+/g, '-')
       .replace(/^-|-$/g, '')
-      .slice(0, 64) || 'vrindopnishad';
+      .slice(0, 56);
+    return ascii ? `vrindopnishad-${ascii}` : 'vrindopnishad-shloka';
+  };
 
   const triggerDownload = (blob: Blob, filename: string) => {
     const url = URL.createObjectURL(blob);

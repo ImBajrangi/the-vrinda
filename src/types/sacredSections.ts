@@ -156,6 +156,14 @@ export type DhamRegion =
   | 'dwarka'
   | 'kashi'
   | 'char-dham'
+  | 'tirtha'
+  | 'himalayas'
+  | 'saurashtra'
+  | 'malwa'
+  | 'south-india'
+  | 'gokul'
+  | 'nandgaon'
+  | 'braj-mandal'
   | 'all';
 
 export interface DarshanSlot {
@@ -222,6 +230,7 @@ export type RitualCategory =
   | 'ashtakam'
   | 'sahasranama'
   | 'mantra'
+  | 'bhajan'
   | 'kavach';
 
 export interface RitualStanza {

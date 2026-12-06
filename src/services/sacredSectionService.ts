@@ -27,10 +27,10 @@ import {
 } from '../types/sacredSections';
 
 // Storage cache keys
-const IDB_KEY_STORIES_INDEX = 'vrindopnisad_sec_stories_idx_v1';
-const IDB_KEY_BIOS_INDEX = 'vrindopnisad_sec_bios_idx_v1';
-const IDB_KEY_PLACES_INDEX = 'vrindopnisad_sec_places_idx_v1';
-const IDB_KEY_RITUALS_INDEX = 'vrindopnisad_sec_rituals_idx_v1';
+const IDB_KEY_STORIES_INDEX = 'vrindopnisad_sec_stories_idx_v2';
+const IDB_KEY_BIOS_INDEX = 'vrindopnisad_sec_bios_idx_v2';
+const IDB_KEY_PLACES_INDEX = 'vrindopnisad_sec_places_idx_v2';
+const IDB_KEY_RITUALS_INDEX = 'vrindopnisad_sec_rituals_idx_v2';
 
 // In-Memory cache maps
 const memoryStories = new Map<string, SacredStory>();

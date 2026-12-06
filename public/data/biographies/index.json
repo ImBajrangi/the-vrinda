@@ -1,9 +1,28 @@
 {
   "category": "biographies",
   "categoryHindi": "रसिक संत, महर्षि एवं आचार्य चरित्र",
-  "count": 25,
-  "updatedAt": "2026-11-18T08:00:00Z",
+  "count": 320,
+  "updatedAt": "2026-12-06T02:27:59Z",
   "items": [
+    {
+      "id": "goswami-viththalnath-ji",
+      "slug": "goswami-viththalnath-ji",
+      "name": "Goswami Shri Viththalnath Ji (Shri Gusain Ji)",
+      "nameDevanagari": "गोस्वामी श्री विट्ठलनाथ जी (श्री गुसाँईं जी)",
+      "titleHonorific": "पुष्टिमार्ग आचार्य एवं अष्टछाप स्थापक",
+      "period": "१६वीं शताब्दी (१५१५ – १५८५ ई.)",
+      "tradition": "पुष्टिमार्ग (वल्लभ सम्प्रदाय)",
+      "samadhiPlace": "गिरिराज गोवर्धन (गोकुल - मथुरा मंडल)",
+      "worksCount": 3,
+      "lifeSummary": "श्रीमद् वल्लभाचार्य महाप्रभु के द्वितीय पुत्र गोस्वामी श्री विट्ठलनाथ जी (श्री गुसाँईं जी), जिन्होंने अष्टछाप की स्",
+      "avatarWebp": "/assets/saints/hit-harivansh.webp",
+      "tags": [
+        "विट्ठलनाथ जी",
+        "श्री गुसाँईं जी",
+        "पुष्टिमार्ग",
+        "अष्टछाप"
+      ]
+    },
     {
       "id": "jagadguru-adi-shankaracharya",
       "slug": "jagadguru-adi-shankaracharya",
@@ -378,6 +397,4710 @@
         "पंढरपुर"
       ],
       "chunkFile": "bio-sant-namdev.json"
+    },
+    {
+      "id": "acharya-prashant",
+      "slug": "acharya-prashant",
+      "name": "Acharya Prashant",
+      "nameDevanagari": "आचार्य प्रशांत",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "7 मार्च 1978",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "आगरा, उत्तर प्रदेश, भारत",
+      "worksCount": 0,
+      "lifeSummary": "वास्तविक नाम: प्रशांत त्रिपाठी",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "abhinavagupta",
+      "slug": "abhinavagupta",
+      "name": "Abhinavagupta",
+      "nameDevanagari": "अभिनवगुप्त",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "950-960 ई.",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "कश्मीर",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - महामहेश्वर, आचार्य अभिनवगुप्त, गुरुनाथ",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "acharya-vidyasagar",
+      "slug": "acharya-vidyasagar",
+      "name": "Acharya Vidyasagar",
+      "nameDevanagari": "आचार्य विद्यासागर",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "शरद पूर्णिमा, 10 अक्टूबर 1946",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "सदलगा, बेलगाम जिला, कर्नाटक",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल : आचार्य विद्यासागर",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "abhinava-vidyatirtha",
+      "slug": "abhinava-vidyatirtha",
+      "name": "Abhinava Vidyatirtha",
+      "nameDevanagari": "अभिनव विद्यातीर्थ",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "बेंगलुरु, कर्नाटक",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल | अभिनव विद्यातीर्थ",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "acyuta-gopi",
+      "slug": "acyuta-gopi",
+      "name": "Acyuta Gopi",
+      "nameDevanagari": "अच्युत गोपी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "पावन धाम",
+      "worksCount": 0,
+      "lifeSummary": "अच्युत गोपी अमेरिका के न्यूयॉर्क में रहते हैं। वह हिंदू धर्म में आस्था रखती हैं और भगवान कृष्ण की भक्ति में लीन रहत",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "abhinandananatha",
+      "slug": "abhinandananatha",
+      "name": "Abhinandananatha",
+      "nameDevanagari": "अभिनंदननाथ",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "अयोध्या",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - अभिनंदननाथ जी, अभिनंदन स्वामी",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "adinath",
+      "slug": "adinath",
+      "name": "Swami Adinath Ji",
+      "nameDevanagari": "स्वामी आदिनाथ जी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "अयोध्या",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - भगवान आदिनाथ, इक्ष्वाकु, आदिनाथ, ऋषभनाथ, ऋषभदेव",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "ajitanatha",
+      "slug": "ajitanatha",
+      "name": "Ajitanatha",
+      "nameDevanagari": "अजितनाथ",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "अयोध्या",
+      "worksCount": 0,
+      "lifeSummary": "निर्वाण स्थान: सम्मेद शिखरजी (पारसनाथ पर्वत)",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "advaita-acharya",
+      "slug": "advaita-acharya",
+      "name": "Advaita Acharya",
+      "nameDevanagari": "अद्वैत आचार्य",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "1434 ईस्वी",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "नवग्राम, सिलहट क्षेत्र (वर्तमान बांग्लादेश)",
+      "worksCount": 0,
+      "lifeSummary": "वास्तविक नाम: कमलाक्ष (कुछ परंपराओं में इन्हें कमलाकांत के नाम से भी जाना जाता है)",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "akhandananda",
+      "slug": "akhandananda",
+      "name": "Swami Akhandananda",
+      "nameDevanagari": "स्वामी अखंडानंद",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "30 सितम्बर 1864",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "अहिरीटोला, कोलकाता",
+      "worksCount": 0,
+      "lifeSummary": "जन्म स्थान - अहिरीटोला, कोलकाता",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "akka-mahadevi",
+      "slug": "akka-mahadevi",
+      "name": "Akka Mahadevi",
+      "nameDevanagari": "अक्का महादेवी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "1130",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "उडुताडी, शिवमोग्गा, कर्नाटक",
+      "worksCount": 0,
+      "lifeSummary": "जन्म स्थान - उडुताडी, शिवमोग्गा, कर्नाटक",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "anandmurti",
+      "slug": "anandmurti",
+      "name": "Anandmurti Gurumaa",
+      "nameDevanagari": "आनंदमूर्ति गुरुमा",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "8 अप्रैल, 1966",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "अमृतसर, पंजाब",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल | आनंदमूर्ति गुरुमा",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "amritanandamayi",
+      "slug": "amritanandamayi",
+      "name": "Amritanandamayi",
+      "nameDevanagari": "अमृतानंदमयी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "27 सितंबर 1953",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "वल्लिकावु, क्लप्पाना, करुणागपल्ली, कोल्लम, केरल",
+      "worksCount": 0,
+      "lifeSummary": "वास्तविक नाम - सुधामणि इदमन्नेल",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "andal",
+      "slug": "andal",
+      "name": "Andal",
+      "nameDevanagari": "आण्डाल",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "785 ईस्वी, तमिल महीने 'आदि' में पूरम नक्षत्र",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "श्रीविल्लिपुत्तूर, पांड्य राज्य, तमिलकम",
+      "worksCount": 0,
+      "lifeSummary": "जन्म - 785 ईस्वी, तमिल महीने 'आदि' में पूरम नक्षत्र",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "aranatha",
+      "slug": "aranatha",
+      "name": "Bhagwan Aranatha Ji",
+      "nameDevanagari": "भगवान अरनाथ जी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "हस्तिनापुर",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - भगवान अरनाथ जी, अरनाथ",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "anandamayi-ma",
+      "slug": "anandamayi-ma",
+      "name": "Anandamayi Ma",
+      "nameDevanagari": "आनंदमयी माँ",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "30 अप्रैल 1896",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "खेओरा, ब्राह्मणबारिया जिला, बंगाल प्रेसीडेंसी (बां",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - श्री माँ, श्री आनंदमयी माँ",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "anantanatha",
+      "slug": "anantanatha",
+      "name": "Anantanatha Swami",
+      "nameDevanagari": "अनंतनाथ स्वामी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "अयोध्या",
+      "worksCount": 0,
+      "lifeSummary": "जन्म दिवस - वैशाख कृष्ण मास की 13वीं तिथि",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "ahilyabai-holkar",
+      "slug": "ahilyabai-holkar",
+      "name": "Ahilyabai Holkar",
+      "nameDevanagari": "अहिल्याबाई होल्कर",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "31 मई 1725",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "चोंडी",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल | अहिल्याबाई होल्कर",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "annamacharya",
+      "slug": "annamacharya",
+      "name": "Annamacharya",
+      "nameDevanagari": "अन्नमाचार्य",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "9 मई 1408",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "तल्लापाका गाँव, वर्तमान आंध्र प्रदेश",
+      "worksCount": 0,
+      "lifeSummary": "वास्तविक नाम - अन्नमय्या पद कविता पितामहुदु",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "avdheshanand-giri-ji-maharaj",
+      "slug": "avdheshanand-giri-ji-maharaj",
+      "name": "Avdheshanand Giri Ji Maharaj",
+      "nameDevanagari": "अवधेशानंद गिरी जी महाराज",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "24 नवंबर 1962 (आयु 60 वर्ष)",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "खुर्जा, बुलंदशहर जिला, उत्तर प्रदेश, भारत",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमालः स्वामी अवधेशानंद गिरि जी महाराज",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "arishtanemi",
+      "slug": "arishtanemi",
+      "name": "Bhagwan Arishtanemi Ji",
+      "nameDevanagari": "भगवान अरिष्टनेमि जी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "सौरिपुरा (द्वारका)",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल: भगवान अरिष्टनेमि जी",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "avimukteshwaranand-saraswati",
+      "slug": "avimukteshwaranand-saraswati",
+      "name": "Avimukteshwaranand Saraswati",
+      "nameDevanagari": "स्वामी अविमुक्तेश्वरानंद सरस्वती",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "15 अगस्त 1969 (श्रावण शुक्ला द्वितीय)",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "ब्राह्मणपुर गांव, प्रतापगढ़ जिला। यूपी",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल | अविमुक्तेश्वरानंद सरस्वती",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "ashok-singhal",
+      "slug": "ashok-singhal",
+      "name": "Ashok Singhal",
+      "nameDevanagari": "अशोक सिंघल",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "आगरा, संयुक्त प्रांत आगरा और अवध, ब्रिटिश भारत",
+      "worksCount": 0,
+      "lifeSummary": "जन्म तिथि - 27 सितंबर 1926",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "aniruddhacharya",
+      "slug": "aniruddhacharya",
+      "name": "Aniruddhacharya",
+      "nameDevanagari": "अनिरुद्धाचार्य",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "27 सितंबर 1989",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "जबलपुर, मध्य प्रदेश",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - श्री अनिरुद्धाचार्य जी महाराज",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "anup-jalota",
+      "slug": "anup-jalota",
+      "name": "Anup Jalota",
+      "nameDevanagari": "अनूप जलोटा",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "29 जुलाई 1953",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "नैनीताल, उत्तराखंड, भारत",
+      "worksCount": 0,
+      "lifeSummary": "जन्म स्थान-नैनीताल, उत्तराखंड, भारत",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "anuradha-paudwal",
+      "slug": "anuradha-paudwal",
+      "name": "Anuradha Paudwal",
+      "nameDevanagari": "अनुराधा पौडवाल",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "27 अक्टूबर 1954 (आयु 68 वर्ष)",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "कारवार, कर्नाटक, भारत",
+      "worksCount": 0,
+      "lifeSummary": "भक्त गायिका | अनुराधा पौडवाल",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "baba-keena-ram",
+      "slug": "baba-keena-ram",
+      "name": "Baba Keena Ram",
+      "nameDevanagari": "बाबा कीनाराम जी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "भाद्रपद, चतुर्दशी, 1601 ई.",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "रामगढ़, उत्तर प्रदेश",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - महाराज श्री बाबा किनाराम",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "baba-nagpal",
+      "slug": "baba-nagpal",
+      "name": "Baba Nagpal",
+      "nameDevanagari": "बाबा नागपाल",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "3 मार्च, कर्नाटक",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - बाबा संत नागपाल",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "baba-ramdev",
+      "slug": "baba-ramdev",
+      "name": "Baba Ramdev",
+      "nameDevanagari": "बाबा रामदेव",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "25 दिसंबर 1965",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "महेंद्रगढ़, हरियाणा",
+      "worksCount": 0,
+      "lifeSummary": "वास्तविक नाम - राम किसान यादव",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "balarama-dasa",
+      "slug": "balarama-dasa",
+      "name": "Balarama Dasa",
+      "nameDevanagari": "बलराम दास",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "1472",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "पुरी, ओडिशा, भारत",
+      "worksCount": 0,
+      "lifeSummary": "असली नाम: कृपासिद्ध बलराम दास",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "bahinabai",
+      "slug": "bahinabai",
+      "name": "Bahinabai",
+      "nameDevanagari": "बहिणाबाई",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "1628",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "देवगांव रंगारी, एलोरा के पास, महाराष्ट्र, भारत",
+      "worksCount": 0,
+      "lifeSummary": "जन्म स्थान - देवगांव रंगारी, एलोरा के पास, महाराष्ट्र, भारत",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "basava",
+      "slug": "basava",
+      "name": "Basava",
+      "nameDevanagari": "बसवा",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "1131",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "विजयपुरा ज़िला, कर्नाटक, भारत",
+      "worksCount": 0,
+      "lifeSummary": "असली नाम: जगद्गुरु बसवेश्वर",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "balaknath-yogi",
+      "slug": "balaknath-yogi",
+      "name": "Balaknath Yogi",
+      "nameDevanagari": "बालकनाथ योगी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "16 अप्रैल 1984 (आयु 39 वर्ष)",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "कोहराना, राजस्थान, भारत",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - महंत बालकनाथ योगी",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "bhakti-charu-swami",
+      "slug": "bhakti-charu-swami",
+      "name": "Bhakti Charu Swami",
+      "nameDevanagari": "भक्ति चारु स्वामी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "17 सितम्बर 1945",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "पावन धाम",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमालः भक्ति चारु स्वामी",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "bhakta-salabega",
+      "slug": "bhakta-salabega",
+      "name": "Bhakta Salabega",
+      "nameDevanagari": "भक्त सालबेग",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "1607–1608 ईस्वी",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "ओडिशा, भारत",
+      "worksCount": 0,
+      "lifeSummary": "पिता - लालबेग (एक मुगल सूबेदार)",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "brahmakumari-shivani",
+      "slug": "brahmakumari-shivani",
+      "name": "Brahmakumari Shivani",
+      "nameDevanagari": "ब्रह्मकुमारी शिवानी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "31 मई 1972 (आयु 50 वर्ष)",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "पुणे, महाराष्ट्र",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल | ब्रह्मकुमारी शिवानी",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "bhaktisiddhanta-sarasvati",
+      "slug": "bhaktisiddhanta-sarasvati",
+      "name": "Bhaktisiddhanta Sarasvati",
+      "nameDevanagari": "भक्तिसिद्धांत सरस्वती",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "6 फ़रवरी 1874",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "पुरी, ओडिशा, भारत",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल: भक्तिसिद्धांत सरस्वती",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "bhadrachala-ramadasu",
+      "slug": "bhadrachala-ramadasu",
+      "name": "Bhadrachala Ramadasu",
+      "nameDevanagari": "भद्राचल रामदासु",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "1620 ई",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "नेलाकोंडापल्ली, गोलकुंडा सल्तनत (वर्तमान खम्मम जिल",
+      "worksCount": 0,
+      "lifeSummary": "वास्तविक नाम: कांचरला गोपन्ना",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "bilvamangal",
+      "slug": "bilvamangal",
+      "name": "Bilvamangal",
+      "nameDevanagari": "बिल्वमंगल जी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "8वीं शताब्दी",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "गुलबर्गा ज़िला, आन्ध्र प्रदेश",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल | ठाकुर बिल्वमंगल जी",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "brahmanand-swami",
+      "slug": "brahmanand-swami",
+      "name": "Brahmanand Swami",
+      "nameDevanagari": "ब्रह्मानंद स्वामी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "12 फ़रवरी 1772 (वसंत पंचमी)",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "खान गांव, सिरोही, माउंट आबू",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमालः ब्रह्मानन्द स्वामी",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "bhagatji-maharaj",
+      "slug": "bhagatji-maharaj",
+      "name": "Bhagatji Maharaj",
+      "nameDevanagari": "भगतजी महाराज",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "20 मार्च 1829",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "महुवा, गुजरात, भारत",
+      "worksCount": 0,
+      "lifeSummary": "वास्तविक नाम: प्रागजी भक्त",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "bharathi-teertha",
+      "slug": "bharathi-teertha",
+      "name": "Bharathi Teertha",
+      "nameDevanagari": "भारती तीर्थ",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "11 अप्रैल 1951 (आयु 72 वर्ष)",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "मछलीपट्टनम, मद्रास राज्य, (वर्तमान आंध्र,) भारत",
+      "worksCount": 0,
+      "lifeSummary": "असली नाम - सीतारामा अंजनेयालू",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "bhakti-ashraya-vaishnava-swami",
+      "slug": "bhakti-ashraya-vaishnava-swami",
+      "name": "Bhakti Ashraya Vaishnava Swami",
+      "nameDevanagari": "भक्ति आश्रय वैष्णव स्वामी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "1961",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "पावन धाम",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल | आश्रय वैष्णव स्वामी",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "brahma-baba",
+      "slug": "brahma-baba",
+      "name": "Brahma Baba",
+      "nameDevanagari": "ब्रह्मा बाबा",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "15 दिसम्बर 1876",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "हैदराबाद, पाकिस्तान",
+      "worksCount": 0,
+      "lifeSummary": "असली नाम - लेखराज खूबचंद कृपलानी",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "brahmendra-swami",
+      "slug": "brahmendra-swami",
+      "name": "Brahmendra Swami",
+      "nameDevanagari": "ब्रह्मेंद्र स्वामी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "वरहाड़ के दुधेवाड़ी",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल: परमहंस ब्रह्मेंद्रस्वामी",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "bhakti-tirtha",
+      "slug": "bhakti-tirtha",
+      "name": "Bhakti Tirtha Swami",
+      "nameDevanagari": "भक्ति तीर्थ स्वामी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "क्लीवलैंड, ओहियो, संयुक्त राज्य अमेरिका",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमालः भक्ति तीर्थ स्वामी",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "chandraprabha",
+      "slug": "chandraprabha",
+      "name": "Chandraprabha Ji",
+      "nameDevanagari": "चन्द्रप्रभा जी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "वाराणसी",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - श्री चन्द्रप्रभा जी, चंद्रनाथ",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "chaturbhuj-sahay",
+      "slug": "chaturbhuj-sahay",
+      "name": "Chaturbhuj Sahay",
+      "nameDevanagari": "चतुर्भुज सहाय",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "3 नवंबर 1883",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "एटा, उत्तर प्रदेश, भारत",
+      "worksCount": 0,
+      "lifeSummary": "वास्तविक नाम - डॉ. चतुर्भुज सहाय",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "chidvilasananda",
+      "slug": "chidvilasananda",
+      "name": "Gurumayi Chidvilasananda",
+      "nameDevanagari": "गुरुमाई चिद्विलासानंद",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "24 जून 1955",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "मंगलौर, भारत",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल | गुरुमाई चिद्विलासानंद",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "chinmayananda-saraswati",
+      "slug": "chinmayananda-saraswati",
+      "name": "Swami Chinmayananda Saraswati",
+      "nameDevanagari": "स्वामी चिन्मयानन्द सरस्वती",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "8 मई 1916,",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "एर्नाकुलम, केरल",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल | चिन्मयानंद सरस्वती",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "chattampi-swamikal",
+      "slug": "chattampi-swamikal",
+      "name": "Chattampi Swamikal",
+      "nameDevanagari": "चटम्पी स्वामीकल",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "25 अगस्त 1853",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "तिरुवनंतपुरम, केरल",
+      "worksCount": 0,
+      "lifeSummary": "वास्तविक नाम: अय्यप्पन पिल्लई",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "chaitanya-mahaprabhu",
+      "slug": "chaitanya-mahaprabhu",
+      "name": "Chaitanya Mahaprabhu",
+      "nameDevanagari": "चैतन्य महाप्रभु",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "18 फरवरी 1486 | चैतन्य महाप्रभु जयंती",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "नवद्वीप, पश्चिम बंगाल",
+      "worksCount": 0,
+      "lifeSummary": "वास्तविक नाम - विश्वंभर मिश्रा",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "chandrashekarendra-saraswati",
+      "slug": "chandrashekarendra-saraswati",
+      "name": "Chandrashekarendra Saraswati",
+      "nameDevanagari": "चन्द्रशेखरेन्द्र सरस्वती",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "20 मई 1894",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "विल्लुपुरम, तमिलनाडु",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल: चन्द्रशेखरेन्द्र सरस्वती",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "chidananda-saraswati",
+      "slug": "chidananda-saraswati",
+      "name": "Chidananda Saraswati",
+      "nameDevanagari": "चिदानन्द सरस्वती",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "24 सितम्बर 1916",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "पावन धाम",
+      "worksCount": 0,
+      "lifeSummary": "भाषा - संस्कृत, अंग्रेजी, कन्नड़, तमिल",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "dadaji-dhuniwale",
+      "slug": "dadaji-dhuniwale",
+      "name": "Dadaji Dhuniwale",
+      "nameDevanagari": "दादाजी धूनीवाले",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "भारत के मध्य प्रदेश के नरसिंहपुर जिले में साईंखेड़",
+      "worksCount": 0,
+      "lifeSummary": "वास्तविक नाम - स्वामी केशवानन्दजी महाराज",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "chinna-jeeyar",
+      "slug": "chinna-jeeyar",
+      "name": "Chinna Jeeyar",
+      "nameDevanagari": "चिन्ना जीयर",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "28 अक्टूबर 1867",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "अर्थमुरु, पूर्वी गोदावरी जिला, आंध्र प्रदेश",
+      "worksCount": 0,
+      "lifeSummary": "वास्तविक नाम - अकुलमन्नादा चिलकमरि श्रीमन नारायण चार्युलु",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "dadi-gulzar",
+      "slug": "dadi-gulzar",
+      "name": "Dadi Gulzar",
+      "nameDevanagari": "दादी गुलज़ार",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "1929",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "सिंध, हैदराबाद, पाकिस्तान",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - हृदय मोहिनी जी, दादी गुलज़ार",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "dada-dev-maharaj",
+      "slug": "dada-dev-maharaj",
+      "name": "Dada Dev Maharaj",
+      "nameDevanagari": "दादा देव महाराज",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "दशहरा, 597 ई. 654 विक्रम संवत",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "टोडारायसिंह गांव, टोंक जिला, राजस्थान",
+      "worksCount": 0,
+      "lifeSummary": "वास्तविक नाम - जय देव सोलंकी",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "chinmayanand-bapu",
+      "slug": "chinmayanand-bapu",
+      "name": "Swami Chinmayanand Bapu",
+      "nameDevanagari": "स्वामी चिन्मयानंद बापू",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "4 दिसम्बर 1980",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "गैपुरा गांव जिला मिर्जापुर, उत्तर प्रदेश",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमालः स्वामी चिन्मयानंद बापू",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "dadi-janki",
+      "slug": "dadi-janki",
+      "name": "Dadi Janki",
+      "nameDevanagari": "दादी जानकी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "1 जनवरी 1916",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "हैदराबाद, बॉम्बे प्रेसीडेंसी, ब्रिटिश भारत",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - राजयोगिनी दादी जनक",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "dadi-ratanmohini",
+      "slug": "dadi-ratanmohini",
+      "name": "Dadi Ratanmohini",
+      "nameDevanagari": "दादी रतनमोहिनी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "25 मार्च, 1925",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "हैदराबाद सिंध, पाकिस्तान",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - दादी रतनमोहिनी दीदी, राजयोगिनी दादी रतनमोहिनी",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "dattatreya",
+      "slug": "dattatreya",
+      "name": "Dattatreya",
+      "nameDevanagari": "दत्तात्रेय",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "मार्गशीर्ष की पूर्णिमा | दत्त जयंती",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "महुर गांव, महाराष्ट्र",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - त्रिनाथ (तीन हिंदू देवताओं ब्रह्मा, विष्णु और शिव का अवतार)",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "chokhamela",
+      "slug": "chokhamela",
+      "name": "Chokhamela",
+      "nameDevanagari": "चोखामेला",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "13वीं - 14वीं शताब्दी",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "मेहुना राजा, देउलगांव राजा तालुका, बुलढाणा जिला, म",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - संत चोखामेला, चोखा",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "devraha-baba",
+      "slug": "devraha-baba",
+      "name": "Devraha Baba",
+      "nameDevanagari": "देवरहा बाबा",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "देवरिया",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - अजेय योगी, चमत्कारी बाबा",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "dalailama",
+      "slug": "dalailama",
+      "name": "Dalai Lama",
+      "nameDevanagari": "दलाई लामा",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "6 जुलाई 1935 (आयु 87)",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "तख्तसेर, अमदो, तिब्बत",
+      "worksCount": 0,
+      "lifeSummary": "वास्तविक नाम - ल्हामो थोंडुप",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "dhirendra-krishna-shastri",
+      "slug": "dhirendra-krishna-shastri",
+      "name": "Dhirendra Krishna Shastri",
+      "nameDevanagari": "धीरेन्द्र कृष्ण शास्त्री",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "4 जुलाई 1996 | गड़ा, छतरपुर, मध्यप्रदेश",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "पावन धाम",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल | महाराज बागेश्वरधाम",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "devchandraji",
+      "slug": "devchandraji",
+      "name": "Devchandraji",
+      "nameDevanagari": "देवचन्द्रजी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "11 अक्टूबर 1581",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "उमरकोट, सिंध, पाकिस्तान",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - अनंत श्री विभूषित निजानन्दाचार्य सद्गुरु श्री देवचंद्रजी महाराज, श्री देवचंद्र जी महाराज",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "dadu-dayal",
+      "slug": "dadu-dayal",
+      "name": "Dadu Dayal",
+      "nameDevanagari": "दादू दयाल",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "अहमदाबाद, भारत",
+      "worksCount": 0,
+      "lifeSummary": "जन्मतिथि - चैत्र शुक्ल अष्टमी, 1544",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "devnarayan",
+      "slug": "devnarayan",
+      "name": "Devnarayan ji",
+      "nameDevanagari": "देवनारायण जी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "माघ शुक्ल सप्तमी",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "मालासेरी डूंगरी, मालासेरी, राजस्थान",
+      "worksCount": 0,
+      "lifeSummary": "वास्तविक नाम - देवनारायण गुर्जर",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "devi-chitralekha",
+      "slug": "devi-chitralekha",
+      "name": "Devi Chitralekha",
+      "nameDevanagari": "देवी चित्रलेखा",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "19 जनवरी 1997",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "ग्राम खंबी, जिला पलवल, हरियाणा",
+      "worksCount": 0,
+      "lifeSummary": "असली नाम - चित्रलेखा शर्मा",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "devi-ahalya",
+      "slug": "devi-ahalya",
+      "name": "Devi Ahalya",
+      "nameDevanagari": "देवी अहल्या",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "पावन धाम",
+      "worksCount": 0,
+      "lifeSummary": "प्रसिद्ध - पंचकन्याएँअहिल्या हिंदू इतिहास में सबसे पूजनीय महिला पात्रों में से एक हैं, जो अपनी सुंदरता, पवित्रता, ध",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "deshbhushan",
+      "slug": "deshbhushan",
+      "name": "Deshbhushan",
+      "nameDevanagari": "देशभूषण",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "मार्गशीर्ष शुक्ल पक्ष प्रतिपदा, 1905",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "कोथली, कर्नाटक",
+      "worksCount": 0,
+      "lifeSummary": "वास्तविक नाम - श्री. बाला गौड़ा पाटिल, बलप्पा",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "dayanand-saraswati",
+      "slug": "dayanand-saraswati",
+      "name": "Dayanand Saraswati",
+      "nameDevanagari": "दयानंद सरस्वती",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "12 फरवरी 1824 (दयानंद सरस्वती जयंती)",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "टंकारा, अजमेर",
+      "worksCount": 0,
+      "lifeSummary": "वास्तविक नाम - मूल शंकर तिवारी",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "dhramnath",
+      "slug": "dhramnath",
+      "name": "Dharmanatha Swami",
+      "nameDevanagari": "धर्मनाथ स्वामी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "रत्नपुरी",
+      "worksCount": 0,
+      "lifeSummary": "शिष्य - श्री अरिष्टसेन, 43 गणधर",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "dronacharya",
+      "slug": "dronacharya",
+      "name": "Dronacharya",
+      "nameDevanagari": "द्रोणाचार्य",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "पावन धाम",
+      "worksCount": 0,
+      "lifeSummary": "वास्तविक नाम - द्रोणाचार्य",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "dnyaneshwar",
+      "slug": "dnyaneshwar",
+      "name": "Dnyaneshwar",
+      "nameDevanagari": "ज्ञानेश्वर",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "1275, कृष्ण जन्माष्टमी",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "पैठण तालुका, छत्रपति संभाजीनगर जिला, महाराष्ट्र, भ",
+      "worksCount": 0,
+      "lifeSummary": "मूल नाम - ज्ञानेश्वर विट्ठल कुलकर्णी",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "eknath",
+      "slug": "eknath",
+      "name": "Eknath",
+      "nameDevanagari": "एकनाथ",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "संभाजी नगर, महाराष्ट्र, भारत",
+      "worksCount": 0,
+      "lifeSummary": "गुरु - जनार्दन स्वामी, नामदेव",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "gaurang-das-prabhu",
+      "slug": "gaurang-das-prabhu",
+      "name": "Gaurang Das Prabhu",
+      "nameDevanagari": "गौरांग दास प्रभु",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "भिलाई, बिहार",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल | गौरांग दास प्रभु",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "gagangiri-maharaj",
+      "slug": "gagangiri-maharaj",
+      "name": "Gagangiri Maharaj",
+      "nameDevanagari": "गगनगिरी महाराज",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "30 नवंबर 1906",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "मांडुरे, पाटण, महाराष्ट्र",
+      "worksCount": 0,
+      "lifeSummary": "असली नाम: श्रीपाद गणपतराव पाटणकर",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "gautam-buddha",
+      "slug": "gautam-buddha",
+      "name": "Gautam Buddha",
+      "nameDevanagari": "गौतम बुद्ध",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "564 ई.पू (वैशाख शुक्ल पूर्णिमा)",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "लुंबिनी प्रांत, नेपाल",
+      "worksCount": 0,
+      "lifeSummary": "वास्तविक नाम - सिद्धार्थ गौतम",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "gaur-gopal-das",
+      "slug": "gaur-gopal-das",
+      "name": "Gaur Gopal Das",
+      "nameDevanagari": "गौर गोपाल दास",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "24 दिसंबर 1973, महाराष्ट्र",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "अहमदनगर",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - गौर गोपाल प्रभु",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "gautama-maharishi",
+      "slug": "gautama-maharishi",
+      "name": "Gautama Maharishi",
+      "nameDevanagari": "गौतम महर्षि",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "पावन धाम",
+      "worksCount": 0,
+      "lifeSummary": "माता-पिता - दीर्घतमास या राहुगण",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "gaya-prasad-maharaj",
+      "slug": "gaya-prasad-maharaj",
+      "name": "Gaya Prasad Maharaj",
+      "nameDevanagari": "गया प्रसाद महाराज",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "ग्राम कल्याणीउर, जिला फ़तेहपुर, उत्तर प्रदेश",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल | गया प्रसाद महाराज",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "ghasidas",
+      "slug": "ghasidas",
+      "name": "Ghasidas",
+      "nameDevanagari": "घासीदास",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "18 दिसम्बर 1756, छत्तीसगढ़",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "गिरौदपुरी, नागपुर साम्राज्य (छत्तीसगढ़), मराठा साम",
+      "worksCount": 0,
+      "lifeSummary": "वास्तविक नाम - गुरु घासीदास",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "gopalananda",
+      "slug": "gopalananda",
+      "name": "Gopalananda Swami",
+      "nameDevanagari": "गोपालानन्द स्वामी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "1 फ़रवरी 1781",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "टोरडा, इदर राज्य (वर्तमान, गुजरात)",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमालः गोपालानन्द स्वामी",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "gopal-bhatt-goswami",
+      "slug": "gopal-bhatt-goswami",
+      "name": "Gopal Bhatt Goswami",
+      "nameDevanagari": "गोपाल भट्ट गोस्वामी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "1503 ई. श्रीरंगम में",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल: गोपाल भट्ट गोस्वामी",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "gokulnathji",
+      "slug": "gokulnathji",
+      "name": "Gokulnathji",
+      "nameDevanagari": "गोकुलनाथजी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "14 दिसम्बर 1551 मार्गशीर्ष शुक्ल सप्तमी विक्रम संव",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "पावन धाम",
+      "worksCount": 0,
+      "lifeSummary": "जन्म - 14 दिसम्बर 1551 मार्गशीर्ष शुक्ल सप्तमी विक्रम संवत 1608",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "gorakhnath",
+      "slug": "gorakhnath",
+      "name": "Gorakhnath",
+      "nameDevanagari": "गोरखनाथ",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "11वीं शताब्दी",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "जायस सिटी, उत्तर प्रदेश",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - गोरक्षनाथ, नवनाथ",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "gopal-krishna-goswami",
+      "slug": "gopal-krishna-goswami",
+      "name": "Gopal Krishna Goswami",
+      "nameDevanagari": "गोपाल कृष्ण गोस्वामी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "14 अगस्त 1944, नई दिल्ली, अन्नदा एकादशी",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "दिल्ली, भारत",
+      "worksCount": 0,
+      "lifeSummary": "भक्तिमाल | गोपाल कृष्ण गोस्वामी",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "gulabrao-maharaj",
+      "slug": "gulabrao-maharaj",
+      "name": "Gulabrao Maharaj",
+      "nameDevanagari": "गुलाबराव महाराज",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "6 जुलाई 1881",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "अमरावती, महाराष्ट्र, भारत",
+      "worksCount": 0,
+      "lifeSummary": "असली नाम: गुलाब गोंडोजी मोहोड",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "gurinder-singh-dhillon",
+      "slug": "gurinder-singh-dhillon",
+      "name": "Gurinder Singh Dhillon",
+      "nameDevanagari": "गुरिंदर सिंह ढिल्लों",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "मोगा, पंजाब",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल | गुरिंदर सिंह ढिल्लों",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "guru-amar-das",
+      "slug": "guru-amar-das",
+      "name": "Guru Amar Das",
+      "nameDevanagari": "गुरु अमर दास",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "5 मई 1479",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "बासर्के, दिल्ली सल्तनत (वर्तमान अमृतसर जिला)",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - श्री गुरु अमर दास साहिब जी, तीसरे नानक",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "guru-har-krishan",
+      "slug": "guru-har-krishan",
+      "name": "Guru Har Krishan",
+      "nameDevanagari": "गुरु हर कृष्ण साहिब",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "7 जुलाई 1656",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "कीरतपुर साहिब, लाहौर सूबा, मुगल साम्राज्य",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल | गुरु हर कृष्ण साहिब",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "guru-angad-dev",
+      "slug": "guru-angad-dev",
+      "name": "Guru Angad Dev",
+      "nameDevanagari": "गुरु अंगद देव",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "गुरुवार, 31 मार्च 1504",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "मत्ते दी सराय, श्री मुक्तसर साहिब, पंजाब",
+      "worksCount": 0,
+      "lifeSummary": "जन्म स्थान - मत्ते दी सराय, श्री मुक्तसर साहिब, पंजाब",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "guru-arjan-dev",
+      "slug": "guru-arjan-dev",
+      "name": "Guru Arjan Dev Ji",
+      "nameDevanagari": "गुरु अर्जन देव जी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "15 अप्रैल 1563 ई",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "गोइदवाल, पंजाब",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमालः गुरु अर्जन देव जी",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "govindapada",
+      "slug": "govindapada",
+      "name": "Govindapada",
+      "nameDevanagari": "गोविन्दपाद",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "छठी शताब्दी ईसा पूर्व",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "कश्मीर",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - परम पूज्य गोविन्दपाद जी महाराज",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "guru-govind-singh",
+      "slug": "guru-govind-singh",
+      "name": "Guru Govind Singh",
+      "nameDevanagari": "गुरु गोबिंद सिंह",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "22 दिसम्बर 1666 (गुरु गोबिंद सिंह प्रकाश पर्व)",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "पटना, बिहार",
+      "worksCount": 0,
+      "lifeSummary": "वास्तविक नाम - गोबिंद राय, गोबिंद दास",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "gunatitanand",
+      "slug": "gunatitanand",
+      "name": "Gunatitanand Swami",
+      "nameDevanagari": "गुणातीतानन्द स्वामी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "28 सितम्बर 1784 (सुद पुनम, आषाढ़ी विक्रम संवत् 184",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "भद्रा, गुजरात, भारत",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमालः गुणातीतानन्द स्वामी",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "guru-hargobind",
+      "slug": "guru-hargobind",
+      "name": "Guru Hargobind",
+      "nameDevanagari": "गुरु हरगोबिंद",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "19 जून 1595",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "अमृतसर",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - श्री गुरु हरगोबिंद साहिब जी",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "guru-har-rai",
+      "slug": "guru-har-rai",
+      "name": "Guru Har Rai",
+      "nameDevanagari": "गुरु हर राय",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "16 जनवरी 1630,",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "कीरतपुर साहिब, पंजाब",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - सातवें सिख गुरु",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "guru-jambheshwar",
+      "slug": "guru-jambheshwar",
+      "name": "Guru Jambheshwar",
+      "nameDevanagari": "गुरु जम्भेश्वर",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "1451",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "पिपासर, राजस्थान",
+      "worksCount": 0,
+      "lifeSummary": "भक्तिमालः जम्भेश्वर | गुरु जम्भेश्वर",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "guru-tegh-bahadur",
+      "slug": "guru-tegh-bahadur",
+      "name": "Guru Tegh Bahadur",
+      "nameDevanagari": "गुरु तेगबहादुर",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "1 अप्रैल 1621, अमृतसर",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "अमृतसर",
+      "worksCount": 0,
+      "lifeSummary": "जन्म - 1 अप्रैल 1621, अमृतसर",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "guru-ram-das",
+      "slug": "guru-ram-das",
+      "name": "Guru Ram Das",
+      "nameDevanagari": "गुरु राम दास",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "24 सितंबर 1534",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "लाहौर",
+      "worksCount": 0,
+      "lifeSummary": "पत्नी - माता भानी (गुरु अमर दास जी की छोटी बेटी) (विवाह 18 फरवरी 1554)",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "guru-nanak",
+      "slug": "guru-nanak",
+      "name": "Guru Nanak",
+      "nameDevanagari": "गुरु नानक",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "कार्तिक शुक्ला पूर्णिमा (गुरु नानक जयंती)",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "ननकाना साहिब, पाकिस्तान",
+      "worksCount": 0,
+      "lifeSummary": "जन्म स्थान - ननकाना साहिब, पाकिस्तान",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "gyanmati",
+      "slug": "gyanmati",
+      "name": "Gyanmati Mataji",
+      "nameDevanagari": "ज्ञानमती माताजी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "22 अक्टूबर 1934",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "टिकैत नगर, जिला बाराबंकी, उत्तर प्रदेश",
+      "worksCount": 0,
+      "lifeSummary": "वास्तविक नाम - कुमारी मैना देवी जी",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "gyansagar",
+      "slug": "gyansagar",
+      "name": "Acharya Gyansagar",
+      "nameDevanagari": "आचार्य ज्ञानसागर",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "1891 (भाद्रपद कृष्ण एकादशी)",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "रानोली, सीकर राजस्थान",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - आचार्य ज्ञानसागर या ज्ञानसागर, आचार्य श्री 108 ज्ञानसागर जी महाराज",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "gyanvatsal",
+      "slug": "gyanvatsal",
+      "name": "Swami Gyanvatsal",
+      "nameDevanagari": "स्वामी ज्ञानवत्सल",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "12 नवंबर 1958",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "वल्लभ विद्यानगर, आणंद, गुजरात",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल | स्वामी ज्ञानवत्सल",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "hh-chidanand-saraswati",
+      "slug": "hh-chidanand-saraswati",
+      "name": "HH Chidanand Saraswati",
+      "nameDevanagari": "एचएच चिदानंद सरस्वती",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "1952",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "दिल्ली",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल | पूज्य चिदानन्द सरस्वती",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "haridas",
+      "slug": "haridas",
+      "name": "Swami Haridas",
+      "nameDevanagari": "स्वामी हरिदास",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "राधा अष्टमी, वर्ष 1535 विक्रमी (1478 ई.) के भाद्रप",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "हरिदासपुर, अलीगढ, उत्तर प्रदेश",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - कुंजबिहारी श्रीहरिदास, श्रीहरिदास",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "hanuman-prasad-poddar",
+      "slug": "hanuman-prasad-poddar",
+      "name": "Hanuman Prasad Poddar",
+      "nameDevanagari": "हनुमान प्रसाद पोद्दार",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "17 सितंबर 1892",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "रतनगढ़, राजस्थान",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल: हनुमान प्रसाद पोद्दार",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "hanuman-ji",
+      "slug": "hanuman-ji",
+      "name": "Hanuman ji",
+      "nameDevanagari": "हनुमान जी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "(चैत्र शुक्ल पूर्णिमा) हनुमान जयंती",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "किष्किंधा",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - मारुति, बजरंगबली, अंजनेय, पवनपुत्र, बालाजी",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "hariharan",
+      "slug": "hariharan",
+      "name": "Hariharan",
+      "nameDevanagari": "हरिहरन",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "3 अप्रैल 1955",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "त्रिवेन्द्रम, त्रावणकोर-कोचीन, भारत",
+      "worksCount": 0,
+      "lifeSummary": "वास्तविक नाम - हरिहरन अनंत सुब्रमणि",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "hemant-chauhan",
+      "slug": "hemant-chauhan",
+      "name": "Hemant Chauhan",
+      "nameDevanagari": "हेमन्त चौहान",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "7 नवंबर, 1955",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "राजकोट, भारत",
+      "worksCount": 0,
+      "lifeSummary": "पिता - श्री महेंद्र सिंह चौहान",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "hita-ambrish",
+      "slug": "hita-ambrish",
+      "name": "Hita Ambrish",
+      "nameDevanagari": "हित अंबरीश",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "9th अक्टूबर 1983",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "हिसार, हरियाणा, भारत",
+      "worksCount": 0,
+      "lifeSummary": "गुरु - आचार्य श्री हित हरिवंशजी",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "indresh-upadhyay-ji",
+      "slug": "indresh-upadhyay-ji",
+      "name": "Indresh Upadhyay Ji",
+      "nameDevanagari": "इंद्रेश उपाध्याय जी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "7 अगस्त 1997",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "वृन्दावन, उत्तर प्रदेश",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमालः श्री इंद्रेश उपाध्याय जी",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "hastamalakacharya",
+      "slug": "hastamalakacharya",
+      "name": "Hastamalakacharya",
+      "nameDevanagari": "हस्तामलकाचार्य",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "शिवल्ली, पश्चिमी तट कर्नाटक",
+      "worksCount": 0,
+      "lifeSummary": "जन्म स्थान - शिवल्ली, पश्चिमी तट कर्नाटक",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "jagannatha-dasa",
+      "slug": "jagannatha-dasa",
+      "name": "Jagannatha Dasa",
+      "nameDevanagari": "जगन्नाथ दास",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "कपिलेश्वरपुर, पुरी, भारत",
+      "worksCount": 0,
+      "lifeSummary": "वास्तविक नाम - अतिबडि जगन्नाथ दास",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "jagdamba-saraswati",
+      "slug": "jagdamba-saraswati",
+      "name": "Mateshwari Jagadamba Saraswati",
+      "nameDevanagari": "मातेश्वरी जगदम्बा सरस्वती",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "1920",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "अमृतसर, पंजाब, ब्रिटिश भारत",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - मातेश्वरी जगदम्बा सरस्वती, राधे, मम्मा",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "jagjit-singh",
+      "slug": "jagjit-singh",
+      "name": "Jagjit Singh",
+      "nameDevanagari": "जगजीत सिंह",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "8 फ़रवरी 1941",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "श्री गंगानगर, बीकानेर राज्य, ब्रिटिश भारत (वर्तमान",
+      "worksCount": 0,
+      "lifeSummary": "असली नाम - जगमोहन सिंह धीमान",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "jaya-kishori-ji",
+      "slug": "jaya-kishori-ji",
+      "name": "Jaya Kishori Ji",
+      "nameDevanagari": "जया किशोरी जी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "13 जुलाई 1985",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "कोलकाता, पश्चिम बंगाल",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - किशोरी जी, राधा",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "jayatirtha",
+      "slug": "jayatirtha",
+      "name": "Jayatirtha",
+      "nameDevanagari": "जयतीर्थ",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "1345 ईस्वी",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "पंढरपुर के पास मंगलवेढा (वर्तमान में महाराष्ट्र के",
+      "worksCount": 0,
+      "lifeSummary": "वास्तविक नाम - धोंडो पंत रघुनाथ देशपांडे",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "jayendra-saraswathi",
+      "slug": "jayendra-saraswathi",
+      "name": "Jayendra Saraswathi",
+      "nameDevanagari": "जयेन्द्र सरस्वती",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "इरुल्निकी, थिरुथुराईपूंडी, तमिलनाडु",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल | जयेन्द्र सरस्वती",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "jubin-nautiyal",
+      "slug": "jubin-nautiyal",
+      "name": "Jubin Nautiyal",
+      "nameDevanagari": "जुबिन नौटियाल",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "14 जून 1989",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "देहरादून, उत्तराखंड, भारत",
+      "worksCount": 0,
+      "lifeSummary": "जन्म स्थान - देहरादून, उत्तराखंड, भारत",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "kabirdas",
+      "slug": "kabirdas",
+      "name": "Kabirdas",
+      "nameDevanagari": "कबीरदास",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "ज्येष्ठ मास की शुक्ल पूर्णिमा विक्रमी संवत 1455 (स",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "पावन धाम",
+      "worksCount": 0,
+      "lifeSummary": "शिष्य - गुरु नानक देव, धर्मदास साहब, गरीबदास साहब, घीसादास साहब",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "kaadsiddheshwar",
+      "slug": "kaadsiddheshwar",
+      "name": "Kaadsiddheshwar",
+      "nameDevanagari": "काडसिद्धेश्वर",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "23 अप्रैल 1905",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "लिंगनूर गाँव, कोल्हापुर, महाराष्ट्र, भारत",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - श्री समर्थ सद्गुरु मुप्पिन काडसिद्धेश्वर महाराज",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "kailash-kher",
+      "slug": "kailash-kher",
+      "name": "Kailash Kher",
+      "nameDevanagari": "कैलाश खेर",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "7 जुलाई 1973",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "मेरठ, उत्तर प्रदेश, भारत",
+      "worksCount": 0,
+      "lifeSummary": "जन्म स्थान - मेरठ, उत्तर प्रदेश, भारत",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "kapila-muni",
+      "slug": "kapila-muni",
+      "name": "Maharshi Kapila",
+      "nameDevanagari": "महर्षि कपिल",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "7वीं से 6वीं शताब्दी ईसा पूर्व, कार्तिक पूर्णिमा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "बिंदुसरोवर (आज का कोलायत, बीकानेर के पास, राजस्थान",
+      "worksCount": 0,
+      "lifeSummary": "जन्म - 7वीं से 6वीं शताब्दी ईसा पूर्व, कार्तिक पूर्णिमा",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "kalki-bhagawan",
+      "slug": "kalki-bhagawan",
+      "name": "Kalki Bhagawan",
+      "nameDevanagari": "कल्कि भगवान",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "नाथम, तमिलनाडु, भारत",
+      "worksCount": 0,
+      "lifeSummary": "असली नाम - विजय कुमार नायडू",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "koshalendraprasad-pande",
+      "slug": "koshalendraprasad-pande",
+      "name": "Koshalendraprasad Pande",
+      "nameDevanagari": "कोशलेंद्रप्रसाद पांडे",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "18 अक्टूबर 1972 (उम्र 50 वर्ष),",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "अहमदाबाद",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल: कोशलेंद्रप्रसाद पांडे",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "karpatri",
+      "slug": "karpatri",
+      "name": "Karpatri",
+      "nameDevanagari": "स्वामी करपात्री",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "11 अगस्त 1907",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "प्रतापगढ़, उत्तर प्रदेश",
+      "worksCount": 0,
+      "lifeSummary": "वास्तविक नाम - हर नारायण ओझा",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "kheta-nath-maharaj",
+      "slug": "kheta-nath-maharaj",
+      "name": "Baba Khetanath Maharaj",
+      "nameDevanagari": "बाबा खेतानाथ",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "कार्तिक सुदी अष्टमी (गोपा अष्टमी) विक्रमी संवत् 19",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "अहीरवाल क्षेत्र का सीहमा गांव, नारनौल जिला महेंद्र",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - बाबा खेतानाथ महाराज, बाबा खेताना",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "krishnananda-saraswati",
+      "slug": "krishnananda-saraswati",
+      "name": "Krishnananda Saraswati",
+      "nameDevanagari": "कृष्णानंद सरस्वती",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "25 अप्रैल 1922",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "पुत्तूर, कर्नाटक, भारत",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमालः कृष्णानंद सरस्वती",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "kripalu-maharaj",
+      "slug": "kripalu-maharaj",
+      "name": "Kripalu Maharaj",
+      "nameDevanagari": "कृपालु महाराज",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "शरद पूर्णिमा, 5 अक्टूबर 1922",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "ग्राम मनगढ़, जिला प्रतापगढ़",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल | जगद्गुरू श्री कृपालु जी महाराज",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "kamlesh-patel",
+      "slug": "kamlesh-patel",
+      "name": "Kamlesh Patel",
+      "nameDevanagari": "कमलेश पटेल (दाजी) (Kamlesh Patel (Daaji))",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "28 सितंबर 1956",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "काला, गुजरात, भारत",
+      "worksCount": 0,
+      "lifeSummary": "असली नाम - कमलेश देसाईभाई पटेल",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "krishna-das",
+      "slug": "krishna-das",
+      "name": "Krishna Das",
+      "nameDevanagari": "कृष्ण दास",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "लॉन्ग आइलैंड, न्यूयॉर्क",
+      "worksCount": 0,
+      "lifeSummary": "जन्म स्थान: लॉन्ग आइलैंड, न्यूयॉर्क",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "kumbhandas",
+      "slug": "kumbhandas",
+      "name": "Kumbhandas",
+      "nameDevanagari": "कुम्भनदास",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "1499, चैत्र मास में 11वां दिन",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "जमुनावतो ग्राम, गोवर्धन, मथुरा",
+      "worksCount": 0,
+      "lifeSummary": "वास्तविक नाम - श्री कुम्भनदासजी",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "kunthunatha",
+      "slug": "kunthunatha",
+      "name": "Kunthunatha Ji",
+      "nameDevanagari": "कुंथुनाथ जी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "मृत्यु के चक्र से मुक्ति की ओर मार्गदर्शन करती हैं",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "हस्तिनापुर",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - कुन्थुनाथ भगवान, कुन्थु",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "lata-mangeshkar",
+      "slug": "lata-mangeshkar",
+      "name": "Lata Mangeshkar",
+      "nameDevanagari": "लता मंगेशकर",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "28 सितंबर 1929, इंदौर",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "पावन धाम",
+      "worksCount": 0,
+      "lifeSummary": "स्वर कोकिला के नाम से विख्यात भारत रत्न लता मंगेशकर एक प्रसिद्ध भारतीय पार्श्व गायिका, भजन गायिका और सामयिक संगीतका",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "latoori-singh",
+      "slug": "latoori-singh",
+      "name": "Mahatma Latoori Singh",
+      "nameDevanagari": "महात्मा लटूरी सिंह",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "पावन धाम",
+      "worksCount": 0,
+      "lifeSummary": "उज्जैन के राजा गंधर्वसेन के प्रतापी पुत्र राजा भर्तृहरि एवं सम्राट विक्रमादित्य के बड़े भाई, उन्होंने गुरु गोरखनाथ ",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "lakhbir-singh-lakha",
+      "slug": "lakhbir-singh-lakha",
+      "name": "Lakhbir Singh Lakha",
+      "nameDevanagari": "लखबीर सिंह लखा",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "25 अगस्त 1950, पंजाब, भारत",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - जगराता के राजा, लखा",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "madhvacharya",
+      "slug": "madhvacharya",
+      "name": "Madhvacharya",
+      "nameDevanagari": "माधवाचार्य",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "1238 (आश्विन शुक्ल दशमी)",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "उडुपी, कर्नाटक के पास पजाका",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - पूर्ण प्रज्ञा, आनंद तीर्थ",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "lokanath-swami",
+      "slug": "lokanath-swami",
+      "name": "Lokanath Swami",
+      "nameDevanagari": "लोकनाथ स्वामी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "अरवाडे गांव, महाराष्ट्र",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - एचएच लोकनाथ स्वामी, लोकनाथ स्वामी महाराज",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "madhvi-madhukar",
+      "slug": "madhvi-madhukar",
+      "name": "Madhvi Madhukar",
+      "nameDevanagari": "माधवी मधुकर",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "2 नवंबर",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "भागलपुर, बिहार, भारत",
+      "worksCount": 0,
+      "lifeSummary": "गुरु - रामभद्राचार्य, निश्चलानंद सरस्वती",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "mahadevendra-saraswati",
+      "slug": "mahadevendra-saraswati",
+      "name": "Mahadevendra Saraswati",
+      "nameDevanagari": "महादेवेन्द्र सरस्वती",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "तिरुविसनल्लूर, तंजावुर, तमिलनाडु",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल | महादेवेन्द्र सरस्वती",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "mahant-avaidyanath",
+      "slug": "mahant-avaidyanath",
+      "name": "Mahant Avaidyanath",
+      "nameDevanagari": "महंत अवैद्यनाथ",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "28 मई 1921",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "पावन धाम",
+      "worksCount": 0,
+      "lifeSummary": "असली नाम - कृपाल सिंह बिष्ट",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "mahant-digvijaynath",
+      "slug": "mahant-digvijaynath",
+      "name": "Mahant Digvijaynath",
+      "nameDevanagari": "महन्त दिग्विजयनाथ",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "1894",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "कांकरवा ठिकाना, उदयपुर रियासत, ब्रिटिश भारत (वर्तम",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल | महन्त दिग्विजयनाथ",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "mahant-swami-maharaj",
+      "slug": "mahant-swami-maharaj",
+      "name": "Mahant Swami Maharaj",
+      "nameDevanagari": "महंत स्वामी महाराज",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "13 सितंबर 1933",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "जबलपुर, मध्य प्रदेश, भारत",
+      "worksCount": 0,
+      "lifeSummary": "भक्तिमल | महंत स्वामी महाराज",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "maharishi-mahesh-yogi",
+      "slug": "maharishi-mahesh-yogi",
+      "name": "Maharishi Mahesh Yogi",
+      "nameDevanagari": "महर्षि महेश योगी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "12 जनवरी 1918",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "जबलपुर, भोपाल",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल: महर्षि महेश योगी जी",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "maharaja-agrasen",
+      "slug": "maharaja-agrasen",
+      "name": "Maharaja Agrasen",
+      "nameDevanagari": "महाराज अग्रसेन",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "15 सितंबर (अग्रसेन जयंती)",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "प्रतापनगर",
+      "worksCount": 0,
+      "lifeSummary": "वास्तविक नाम - महाराज अग्रसेन",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "mahaveer",
+      "slug": "mahaveer",
+      "name": "Bhagwan Mahaveer",
+      "nameDevanagari": "भगवान महावीर",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "599 ईसा पूर्व",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "कुंडग्राम (वैशाली, बिहार के पास)",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - जैन धर्म के 24वें तीर्थंकर, तीर्थंकर महावीर",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "mallinatha",
+      "slug": "mallinatha",
+      "name": "Mallinatha Swami Ji",
+      "nameDevanagari": "मल्लिनाथ स्वामी जी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "मिथिलापुरी जैन तीर्थ, मिथिला",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल: मल्लिनाथ स्वामी जी",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "maharishi-agastya",
+      "slug": "maharishi-agastya",
+      "name": "Maharishi Agastya",
+      "nameDevanagari": "महर्षि अगस्त्य",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "पावन धाम",
+      "worksCount": 0,
+      "lifeSummary": "पिता - मित्र-वरुण, पुलस्त्य",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "meerabai",
+      "slug": "meerabai",
+      "name": "Meerabai",
+      "nameDevanagari": "मीराबाई",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "1498, शरद पूर्णिमा (मीराबाई जयंती)",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "कुडकी, जैतारण तहसील, पाली जिला, राजस्थान",
+      "worksCount": 0,
+      "lifeSummary": "जन्म - 1498, शरद पूर्णिमा (मीराबाई जयंती)",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "malini-awasthi",
+      "slug": "malini-awasthi",
+      "name": "Malini Awasthi",
+      "nameDevanagari": "मालिनी अवस्थी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "11 फ़रवरी 1967",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "कन्नौज, उत्तर प्रदेश, भारत",
+      "worksCount": 0,
+      "lifeSummary": "भजन गायिका | मालिनी अवस्थी",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "mahendra-kapoor",
+      "slug": "mahendra-kapoor",
+      "name": "Mahendra Kapoor",
+      "nameDevanagari": "महेन्द्र कपूर",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "अमृतसर, पंजाब, ब्रिटिश भारत (पालन-पोषण: मुंबई)",
+      "worksCount": 0,
+      "lifeSummary": "ख्याति - प्रसिद्ध भारतीय पार्श्व गायक",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "morari-bapu",
+      "slug": "morari-bapu",
+      "name": "Morari Bapu",
+      "nameDevanagari": "मोरारी बापू",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "25 सितंबर 1946 (आयु 76 वर्ष)",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "महुवा, गुजरात के पास तालगाजरदा गांव",
+      "worksCount": 0,
+      "lifeSummary": "वास्तविक नाम - मोरारीदास प्रभुदास हरियाणी",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "mata-bhani",
+      "slug": "mata-bhani",
+      "name": "Mata Bhani",
+      "nameDevanagari": "माता भानी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "19 जनवरी, 1535",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "पावन धाम",
+      "worksCount": 0,
+      "lifeSummary": "मृत्यु - 9 अप्रैल 1598 (गोइन्दवाल)",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "maharishi-valmiki",
+      "slug": "maharishi-valmiki",
+      "name": "Maharishi Valmiki",
+      "nameDevanagari": "महर्षि वाल्मीकि",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "400 ईसा पूर्व, भारत",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "पावन धाम",
+      "worksCount": 0,
+      "lifeSummary": "प्रसिद्ध - सप्तऋषियों में से एक",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "mirra-alfassa",
+      "slug": "mirra-alfassa",
+      "name": "Mirra Alfassa",
+      "nameDevanagari": "मीरा अल्फासा",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "21 फ़रवरी 1878",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "पेरिस, फ़्रांस",
+      "worksCount": 0,
+      "lifeSummary": "वास्तविक नाम - ब्लैंच राचेल मिर्रा अल्फासा",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "matrusri-anasuya-devi",
+      "slug": "matrusri-anasuya-devi",
+      "name": "Matrusri Anasuya Devi",
+      "nameDevanagari": "मातृश्री अनसूया देवी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "28 मार्च, 1923",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "आंध्र प्रदेश में मन्नावा गांव",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल | मातृश्री अनसूया देवी",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "markandeya",
+      "slug": "markandeya",
+      "name": "Markandeya Rishi",
+      "nameDevanagari": "मार्कंडेय ऋषि",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "हिंदू चंद्र कैलेंडर के माघ महीने के शुक्ल पक्ष का ",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "पावन धाम",
+      "worksCount": 0,
+      "lifeSummary": "जन्म - हिंदू चंद्र कैलेंडर के माघ महीने के शुक्ल पक्ष का 13वां दिन।",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "mridul-krishna-goswami",
+      "slug": "mridul-krishna-goswami",
+      "name": "Mridul Krishna Goswami",
+      "nameDevanagari": "गोस्वामी मृदुल कृष्ण जी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "1 अगस्त 1975",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "वृंदावन, उत्तर प्रदेश, भारत",
+      "worksCount": 0,
+      "lifeSummary": "भक्तिमाल | मृदुल कृष्ण गोस्वामी",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "mataji-nirmala-devi",
+      "slug": "mataji-nirmala-devi",
+      "name": "Shri Mataji Nirmala Devi",
+      "nameDevanagari": "श्री माताजी निर्मला देवी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "21 मार्च 1923",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "छिंदवाड़ा, मध्य प्रदेश",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल: श्री माताजी निर्मला देवी",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "mukundananda",
+      "slug": "mukundananda",
+      "name": "Swami Mukundananda",
+      "nameDevanagari": "स्वामी मुकुंदानंद",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "19 दिसम्बर 1960",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "कटक, ओडिशा",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल | स्वामी मुकुंदानंद",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "maithili-thakur",
+      "slug": "maithili-thakur",
+      "name": "Maithili Thakur",
+      "nameDevanagari": "मैथिली ठाकुर",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "25 जुलाई 2000",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "बेनीपट्टी, मधुबनी जिला, बिहार",
+      "worksCount": 0,
+      "lifeSummary": "जन्म स्थान - बेनीपट्टी, मधुबनी जिला, बिहार",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "ms-subhalakshmi",
+      "slug": "ms-subhalakshmi",
+      "name": "MS Subhalakshmi",
+      "nameDevanagari": "एमएस शुभलक्ष्मी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "मदुरै, तमिलनाडु",
+      "worksCount": 0,
+      "lifeSummary": "भक्तगायक | एमएस शुभलक्ष्मी",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "munisuvrat-swami",
+      "slug": "munisuvrat-swami",
+      "name": "Munisuvrat Swami Ji",
+      "nameDevanagari": "मुनिसुव्रत स्वामी जी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "राजगीर (बिहार)",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल: मुनिसुव्रत स्वामी जी",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "muni-sudha-sagar",
+      "slug": "muni-sudha-sagar",
+      "name": "Muni Sudha Sagar Ji",
+      "nameDevanagari": "मुनि सुधासागरजी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "21 अगस्त 1958",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "इसरवारा, सागर जिला, मध्य प्रदेश",
+      "worksCount": 0,
+      "lifeSummary": "वास्तविक नाम: जय कुमार जैन",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "nahar-singh-pandey",
+      "slug": "nahar-singh-pandey",
+      "name": "Nahar Singh Pandey",
+      "nameDevanagari": "नाहर सिंह पांडे",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "पावन धाम",
+      "worksCount": 0,
+      "lifeSummary": "नाहर सिंह पाण्डे जी का दूत कार्य -",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "narada",
+      "slug": "narada",
+      "name": "Narada",
+      "nameDevanagari": "नारद",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "ज्येष्ठ महीने के कृष्ण पक्ष की प्रतिपदा तिथि (नारद",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "ब्रह्मलोक",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम – नारद मुनि, देवर्षि (दिव्य ऋषि), देवताओं के संदेशवाहक",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "nithyananda",
+      "slug": "nithyananda",
+      "name": "Nithyananda",
+      "nameDevanagari": "नित्यानंद",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "तिरुवन्नामलाई, तमिलनाडु",
+      "worksCount": 0,
+      "lifeSummary": "असली नाम-अरुणाचलम राजशेखरन",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "namdev",
+      "slug": "namdev",
+      "name": "Namdev",
+      "nameDevanagari": "नामदेव",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "26 अक्टूबर 1270",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "नरसी, हिंगोली, महाराष्ट्र",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - नाम दयाव, नामदेव, नामदेउ",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "nirmalananda-swamiji",
+      "slug": "nirmalananda-swamiji",
+      "name": "Nirmalananda Swamiji",
+      "nameDevanagari": "निर्मलानंद स्वामीजी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "गुब्बी, तुमकुरु जिला, कर्नाटक, भारत",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल | निर्मलानंद स्वामीजी",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "nabhadas",
+      "slug": "nabhadas",
+      "name": "Nabhadas",
+      "nameDevanagari": "नाभादास जी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "पावन धाम",
+      "worksCount": 0,
+      "lifeSummary": "गुरु - श्री अग्रदास जी महाराज",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "narendra-chanchal",
+      "slug": "narendra-chanchal",
+      "name": "Narendra Chanchal",
+      "nameDevanagari": "नरेंद्र चंचल",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "16 अक्टूबर 1940",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "अमृतसर, पंजाब, ब्रिटिश भारत",
+      "worksCount": 0,
+      "lifeSummary": "जन्म स्थान - अमृतसर, पंजाब, ब्रिटिश भारत",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "narendra-modi",
+      "slug": "narendra-modi",
+      "name": "Narendra Modi",
+      "nameDevanagari": "नरेंद्र मोदी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "17 सितम्बर 1950",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "वडनगर, बॉम्बे राज्य, भारत (वर्तमान गुजरात)",
+      "worksCount": 0,
+      "lifeSummary": "वास्तविक नाम: नरेंद्र दामोदरदास मोदी",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "narasimha-saraswati",
+      "slug": "narasimha-saraswati",
+      "name": "Narasimha Saraswati",
+      "nameDevanagari": "नरसिंह सरस्वती",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "1378 ईस्वी",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "कारंजा लाड, बहमनी सल्तनत, महाराष्ट्र",
+      "worksCount": 0,
+      "lifeSummary": "गुरु - स्वामी कृष्ण सरस्वती",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "nischalananda-saraswati",
+      "slug": "nischalananda-saraswati",
+      "name": "Nischalananda Saraswati",
+      "nameDevanagari": "निश्चलानंद सरस्वती",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "30 जून 1943 (आषाढ़ कृष्ण त्रयोदशी)",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "मधुबनी, बिहार",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल | निश्चलानंद सरस्वती",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "padmanabha-tirtha",
+      "slug": "padmanabha-tirtha",
+      "name": "Padmanabha Tirtha",
+      "nameDevanagari": "पद्मनाभ तीर्थ",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "पुन्तम्बा",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - श्री पद्मनाभ तीर्थरु",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "padmapadacharya",
+      "slug": "padmapadacharya",
+      "name": "Padmapadacharya",
+      "nameDevanagari": "पद्मपादाचार्य",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "चोलों की भूमि कावेरी के तट पर",
+      "worksCount": 0,
+      "lifeSummary": "वास्तविक नाम - श्री सनन्दना",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "neeb-karoli-baba",
+      "slug": "neeb-karoli-baba",
+      "name": "Neeb Karori Baba",
+      "nameDevanagari": "नीब करौरी बाबा",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "मार्गशीर्ष शुक्ला अष्टमी",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "अकबरपुर जिला फिरोजाबाद उत्तर प्रदेश, भारत",
+      "worksCount": 0,
+      "lifeSummary": "अपभ्रंश नाम - नीम करोली बाबा",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "nishadraj",
+      "slug": "nishadraj",
+      "name": "Nishadraj",
+      "nameDevanagari": "निषादराज",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "पावन धाम",
+      "worksCount": 0,
+      "lifeSummary": "वास्तविक नाम - निषादराज गुहा",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "narayana-guru",
+      "slug": "narayana-guru",
+      "name": "Shri Narayana Guru",
+      "nameDevanagari": "श्री नारायण गुरु",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "तिरुवनंतपुरम, केरल",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल | श्री नारायण गुरु",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "pandit-jasraj",
+      "slug": "pandit-jasraj",
+      "name": "Pandit Jasraj",
+      "nameDevanagari": "पंडित जसराज",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "28 जनवरी 1930",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "पीली मंदोरी, हिसार, पंजाब, ब्रिटिश भारत",
+      "worksCount": 0,
+      "lifeSummary": "जन्म स्थान - पीली मंदोरी, हिसार, पंजाब, ब्रिटिश भारत",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "nityananda",
+      "slug": "nityananda",
+      "name": "Nityananda Prabhu",
+      "nameDevanagari": "नित्यानंद प्रभु",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "लगभग 1474. नित्यानंद त्रयोदशी",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "एकाचक्र, बंगाल सल्तनत (वर्तमान बीरचंद्रपुर, पश्चिम",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - नित्यानंद प्रभु, नित्यानंद राम और निताई",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "padmaprabha",
+      "slug": "padmaprabha",
+      "name": "Padmaprabha",
+      "nameDevanagari": "पद्मप्रभा",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "कौशांबी",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - भगवान पद्मप्रभ स्वामी",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "parshvanath-swami-maharaj",
+      "slug": "parshvanath-swami-maharaj",
+      "name": "Bhagwan Parshvanatha",
+      "nameDevanagari": "भगवान पार्श्वनाथ",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "872 ई.पू",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "काशी (वर्तमान वाराणसी), भारत",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल: पार्श्वनाथ महाराज",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "pramukh-swami-maharaj",
+      "slug": "pramukh-swami-maharaj",
+      "name": "Pramukh Swami Maharaj",
+      "nameDevanagari": "प्रमुख स्वामी महाराज",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "7 दिसम्बर 1921",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "चांसद, गुजरात",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल: प्रमुख स्वामी महाराज",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "rajan-ji",
+      "slug": "rajan-ji",
+      "name": "Shri Rajan Ji Maharaj",
+      "nameDevanagari": "श्री राजन जी महाराज",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "6 सितंबर, 1982",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "कोलकाता, पश्चिम बंगाल",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल | पूज्य श्री राजन जी महाराज",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "pujya-mota",
+      "slug": "pujya-mota",
+      "name": "Pujya Shree Mota",
+      "nameDevanagari": "पूज्य श्री मोटा",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "4 सितंबर, 1898",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "सावली, पंचमहल ज़िले का एक गाँव, गुजरात",
+      "worksCount": 0,
+      "lifeSummary": "असली नाम: चुनीलाल आशाराम भावसार",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "prabhupada",
+      "slug": "prabhupada",
+      "name": "Prabhupada",
+      "nameDevanagari": "प्रभुपाद",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "1 सितम्बर 1896 / प्रभुपाद आविर्भाव दिवस / भाद्रपद ",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "कलकत्ता, बंगाल प्रेसीडेंसी, ब्रिटिश भारत",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - अभय चरणारविन्द भक्तिवेदान्त स्वामी",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "pundrik-goswami",
+      "slug": "pundrik-goswami",
+      "name": "Pundrik Goswami",
+      "nameDevanagari": "पुण्डरीक गोस्वामी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "20 जुलाई 1988",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "वृन्दावन शह, रउत्तर प्रदेश",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल: पुण्डरीक गोस्वामी",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "priyadas",
+      "slug": "priyadas",
+      "name": "Priyadas",
+      "nameDevanagari": "प्रियादास जी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "पावन धाम",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल | श्री प्रियादास जी",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "paramahansa-yogananda",
+      "slug": "paramahansa-yogananda",
+      "name": "Paramahansa Yogananda",
+      "nameDevanagari": "परमहंस योगानंद",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "5 जनवरी 1893",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "गोरखपुर",
+      "worksCount": 0,
+      "lifeSummary": "वास्तविक नाम - मुकुन्द लाल घोष",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "prannathji",
+      "slug": "prannathji",
+      "name": "Prannathji",
+      "nameDevanagari": "प्राणनाथजी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "26th अक्टूबर, 1618",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "जामनगर, गुजरात",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - महामति प्राणनाथजी, श्री महराज",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "rajendra-das",
+      "slug": "rajendra-das",
+      "name": "Malook Peeth Shri Rajendra Das ji Maharaj",
+      "nameDevanagari": "मलूक पीठ श्री राजेंद्र दास जी महाराज",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "ऋषि पंचमी",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "टीकमगढ़ जिला, बुन्देलखण्ड, मध्य प्रदेश",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल | मलूक पीठ श्री राजेंद्र दास जी महाराज",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "prembhushan-ji",
+      "slug": "prembhushan-ji",
+      "name": "Pujya Prembhushanji Maharaj",
+      "nameDevanagari": "पूज्य प्रेमभूषणजी महाराज",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "21 जनवरी, 1969",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "प्रयागराज (इलाहाबाद), उत्तर प्रदेश, भारत",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल | पूज्य प्रेमभूषणजी महाराज",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "pandurang-shastri-athavale",
+      "slug": "pandurang-shastri-athavale",
+      "name": "Pandurang Shastri Athavale",
+      "nameDevanagari": "पांडुरंग शास्त्री आठवले",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "19 अक्टूबर 1920, रोहा, महाराष्ट्र",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल: पांडुरंग शास्त्री आठवले",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "pushpdant-maharaj",
+      "slug": "pushpdant-maharaj",
+      "name": "Pushpdant Bhagwan",
+      "nameDevanagari": "पुष्पदंत भगवान",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "काकंदी",
+      "worksCount": 0,
+      "lifeSummary": "वास्तविक नाम - पुष्पदंत भगवान",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "radhanath-swami",
+      "slug": "radhanath-swami",
+      "name": "Radhanath Swami",
+      "nameDevanagari": "राधानाथ स्वामी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "7 दिसंबर 1950 (आयु 73 वर्ष)",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "शिकागो, इलिनोइस, संयुक्त राज्य अमेरिका",
+      "worksCount": 0,
+      "lifeSummary": "वास्तविक नाम - रिचर्ड स्लाविन",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "ramakrishna-paramahamsa",
+      "slug": "ramakrishna-paramahamsa",
+      "name": "Ramakrishna Paramahamsa",
+      "nameDevanagari": "रामकृष्ण परमहंस",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "18 फरवरी 1836 (फाल्गुन शुक्ला द्वितीय - रामकृष्ण ज",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "कामारपुकुर, बंगाल प्रेसीडेंसी",
+      "worksCount": 0,
+      "lifeSummary": "वास्तविक नाम - गदाधर चट्टोपाध्याय",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "ramana-maharshi",
+      "slug": "ramana-maharshi",
+      "name": "Ramana Maharshi",
+      "nameDevanagari": "रमण महर्षि",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "30 दिसम्बर 1879",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "तिरुचुली, तमिलनाडु, भारत",
+      "worksCount": 0,
+      "lifeSummary": "वास्तविक नाम: वेंकटरमन अय्यर",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "ram-vilas-vedanti",
+      "slug": "ram-vilas-vedanti",
+      "name": "Ram Vilas Vedanti",
+      "nameDevanagari": "राम विलास वेदांती",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "रीवा, मध्य प्रदेश, भारत",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल: राम विलास वेदांती",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "rajeshwaranand",
+      "slug": "rajeshwaranand",
+      "name": "Rajeshwaranand",
+      "nameDevanagari": "राजेश्वरानंद",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "22 सितम्बर 1955",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "उत्तर प्रदेश के बुन्देलखण्ड क्षेत्र में उरई के पास",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल | श्री राजेश्वरानंद जी महाराज",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "ramalinga-swamigal",
+      "slug": "ramalinga-swamigal",
+      "name": "Ramalinga Swamigal",
+      "nameDevanagari": "रामलिंग स्वामीगल",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "5 अक्टूबर 1823",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "मरुदुर, चिदम्बरम, तमिलनाडु",
+      "worksCount": 0,
+      "lifeSummary": "वास्तविक नाम - तिरुवरुतप्रकाश वल्लालर चिदम्बरम रामलिंगम",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "ramanand-swami",
+      "slug": "ramanand-swami",
+      "name": "Ramanand Swami",
+      "nameDevanagari": "रामानंद स्वामी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "विक्रम संवत् 1795 (1738 ई.), जन्माष्टमी",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "अयोध्या",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - सहजानन्द स्वामी",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "rama-tirtha",
+      "slug": "rama-tirtha",
+      "name": "Rama Tirtha",
+      "nameDevanagari": "राम तीर्थ",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "22 अक्टूबर 1873",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "मुरलीवाला गाँव, ब्रिटिश भारत (वर्तमान में गुजरांवा",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - स्वामी राम तीर्थ, गोसाईं तीर्थ राम, राम स्वामी",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "ravindra-puri",
+      "slug": "ravindra-puri",
+      "name": "Shrimahant Ravindra Puri",
+      "nameDevanagari": "श्रीमहंत रवीन्द्र पुरी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "20 अप्रैल 1970",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "उत्तर प्रदेश",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - श्रीमहंत रवीन्द्र पुरी",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "ramesh-oza",
+      "slug": "ramesh-oza",
+      "name": "Ramesh Oza",
+      "nameDevanagari": "रमेश ओझा",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "देवका, गुजरात, भारत",
+      "worksCount": 0,
+      "lifeSummary": "जन्म स्थान - देवका, गुजरात, भारत",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "rambhadracharya",
+      "slug": "rambhadracharya",
+      "name": "Rambhadracharya",
+      "nameDevanagari": "रामभद्राचार्य",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "14 जनवरी 1950",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "जौनपुर जिला, उत्तर प्रदेश, भारत",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल | जगद्गुरु रामानंदाचार्य स्वामी रामभद्राचार्य",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "ramdev-pir",
+      "slug": "ramdev-pir",
+      "name": "Ramdev Pir",
+      "nameDevanagari": "रामदेव पीर",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "भाद्रपक्ष शुक्ल द्वितीया, विक्रम संवत 1462",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "उडुकाशमीर, शिव तहसील, बाड़मेर, राजस्थान",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - रामदेवजी, रामदेव पीर, रामशाह पीर",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "ramesh-baba",
+      "slug": "ramesh-baba",
+      "name": "Ramesh Baba",
+      "nameDevanagari": "रमेश बाबा",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "पौष कृष्ण सप्तमी | सन 1938",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "प्रयाग, उत्तर प्रदेश",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - रमेश पुरी महाराज, श्री रामेश्वर प्रसाद शुक्ला",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "rishi-jamadagni",
+      "slug": "rishi-jamadagni",
+      "name": "Rishi Jamadagni",
+      "nameDevanagari": "ऋषि जमदग्नि",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "पावन धाम",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - जमदग्नि मुनि, जमदग्नि महर्षि, जमदग्नि आचार्य, भार्गव",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "ravidas",
+      "slug": "ravidas",
+      "name": "Ravidas",
+      "nameDevanagari": "रविदास",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "5 फरवरी, 1377 / माघ शुक्ला पूर्णिमा (रविदास जयंती)",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "वाराणसी",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम: रैदास, गुरु रविदास, संत रविदास, भक्त रविदास, रोहिदास और रुहिदास",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "ramanuja",
+      "slug": "ramanuja",
+      "name": "Ramanuja",
+      "nameDevanagari": "रामानुज",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "25 अप्रैल 1017",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "श्रीपेरंबदूर",
+      "worksCount": 0,
+      "lifeSummary": "मृत्यु - 1137 CE (120 वर्ष की आयु)",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "rishi-atri",
+      "slug": "rishi-atri",
+      "name": "Rishi Atri",
+      "nameDevanagari": "ऋषि अत्रि",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "पावन धाम",
+      "worksCount": 0,
+      "lifeSummary": "आराध्य - त्रिमूर्ति - ब्रह्मा, विष्णु और शिव",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "riteshwar",
+      "slug": "riteshwar",
+      "name": "Sadguru Shri Riteshwar Ji",
+      "nameDevanagari": "सद्गुरु श्री रितेश्वर जी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "5 जनवरी, 1973",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "गोरखपुर, उत्तर प्रदेश",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल: सद्गुरु श्री रितेश्वर जी",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "sadhvi-ritambhara",
+      "slug": "sadhvi-ritambhara",
+      "name": "Sadhvi Ritambhara",
+      "nameDevanagari": "साध्वी ऋतंभरा",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "2 जनवरी 1964 (आयु 59 वर्ष)",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "दोराहा, लुधियाना, पंजाब",
+      "worksCount": 0,
+      "lifeSummary": "वास्तविक नाम - निशा ऋतंबरा",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "rishi-kashyapa",
+      "slug": "rishi-kashyapa",
+      "name": "Rishi Kashyapa",
+      "nameDevanagari": "ऋषि कश्यप",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "हिमालय क्षेत्र",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - सप्तऋषि कश्यप, प्रजापति",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "sambhavanatha",
+      "slug": "sambhavanatha",
+      "name": "Sambhavanatha",
+      "nameDevanagari": "संभवनाथ",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "श्रावस्ती",
+      "worksCount": 0,
+      "lifeSummary": "शिष्याएँ - चारु, श्यामा, 105 गांधार",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "sadhguru",
+      "slug": "sadhguru",
+      "name": "Sadhguru",
+      "nameDevanagari": "सद्गुरु",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "3 सितंबर 1957",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "मैसूर",
+      "worksCount": 0,
+      "lifeSummary": "वास्तविक नाम - जगदीश वासुदेव",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "sant-ramdas-dandraua-dham",
+      "slug": "sant-ramdas-dandraua-dham",
+      "name": "Sant Ramdas Dandraua Dham",
+      "nameDevanagari": "संत रामदास दंदरौआ धाम",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "मद्रोली गांव, भिंड जिला, मध्य प्रदेश",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल | संत रामदास दंदरौआ धाम",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "sadanand-saraswati",
+      "slug": "sadanand-saraswati",
+      "name": "HH Swami Sadanand Saraswati",
+      "nameDevanagari": "एचएच स्वामी सदानंद सरस्वती",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "1958",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "ग्राम बरगी, नरसिंहपुर",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल | एचएच स्वामी सदानंद सरस्वती",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "sarada-devi",
+      "slug": "sarada-devi",
+      "name": "Sarada Devi",
+      "nameDevanagari": "सारदा देवी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "22 दिसम्बर 1853 (पौष कृष्ण सप्तमी)",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "जॉयरामबती, पश्चिम बंगाल",
+      "worksCount": 0,
+      "lifeSummary": "वास्तविक नाम - सारदामणि मुखोपाध्याय",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "rishi-bharadvaja",
+      "slug": "rishi-bharadvaja",
+      "name": "Rishi Bharadvaja",
+      "nameDevanagari": "ऋषि भारद्वाज",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "पावन धाम",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - भारद्वाज बार्हस्पत्य",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "rishi-vishwamitra",
+      "slug": "rishi-vishwamitra",
+      "name": "Rishi Vishwamitra",
+      "nameDevanagari": "ऋषि विश्वामित्र",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "पावन धाम",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - ब्रह्मर्षि, राजर्षि, सप्तर्षि, कौशिक",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "rishi-vasistha",
+      "slug": "rishi-vasistha",
+      "name": "Rishi Vasistha",
+      "nameDevanagari": "ऋषि वसिष्ठ",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "पावन धाम",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - ब्रह्मर्षि, अरुंधति नाथ",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "sathya-sai-baba",
+      "slug": "sathya-sai-baba",
+      "name": "Sathya Sai Baba",
+      "nameDevanagari": "सत्य साईं बाबा",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "23 नवंबर 1926",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "पुट्टपर्थी, आंध्र प्रदेश",
+      "worksCount": 0,
+      "lifeSummary": "वास्तविक नाम - रत्नाकरम सत्यनारायण राजू",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "satpal-maharaj",
+      "slug": "satpal-maharaj",
+      "name": "Satpal Maharaj",
+      "nameDevanagari": "सतपाल महाराज",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "21 सितम्बर 1951",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "कनखल, हरिद्वार",
+      "worksCount": 0,
+      "lifeSummary": "जन्म स्थान - कनखल, हरिद्वार",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "shankaracharya",
+      "slug": "shankaracharya",
+      "name": "Shankaracharya Ji",
+      "nameDevanagari": "शंकराचार्य जी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "508 ईसा पूर्व | आदि शंकराचार्य जयंती",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "कालड़ी, केरल",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल | आदि गुरु शंकराचार्य",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "satyanand-saraswati",
+      "slug": "satyanand-saraswati",
+      "name": "Swami Satyanand Saraswati",
+      "nameDevanagari": "स्वामी सत्यानंद सरस्वती",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "25 दिसम्बर 1923",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "पावन धाम",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल: स्वामी सत्यानंद सरस्वती",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "shabri",
+      "slug": "shabri",
+      "name": "Shabri",
+      "nameDevanagari": "शबरी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "कृष्ण पक्ष सप्तमी, फाल्गुन",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "शिवरीनारायण, छत्तीसगढ़",
+      "worksCount": 0,
+      "lifeSummary": "जन्म - कृष्ण पक्ष सप्तमी, फाल्गुन",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "shastriji-maharaj",
+      "slug": "shastriji-maharaj",
+      "name": "Shastriji Maharaj",
+      "nameDevanagari": "शास्त्रीजी महाराज",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "31 जनवरी 1865",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "महेलाव, गुजरात, भारत",
+      "worksCount": 0,
+      "lifeSummary": "भक्तिमल | शास्त्रीजी महाराज",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "shraddhanand",
+      "slug": "shraddhanand",
+      "name": "Swami Shraddhanand",
+      "nameDevanagari": "स्वामी श्रद्धानन्द",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "22 फ़रवरी 1856",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "तलवान, जालंधर, पंजाब, भारत",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमालः स्वामी श्रद्धानन्द",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "shantinatha",
+      "slug": "shantinatha",
+      "name": "Bhagwan Shantinatha Ji",
+      "nameDevanagari": "भगवान शांतिनाथ",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "हस्तिनापुर",
+      "worksCount": 0,
+      "lifeSummary": "शिष्य - चक्रायुध स्वामी, 36 गणधर",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "shiv-dayal-singh",
+      "slug": "shiv-dayal-singh",
+      "name": "Shiv Dayal Singh",
+      "nameDevanagari": "शिव दयाल सिंह",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "पन्नी गली, आगरा, सीडेड प्रांत, ब्रिटिश भारत",
+      "worksCount": 0,
+      "lifeSummary": "वास्तविक नाम - श्री सेठ शिव दयाल सिंह",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "shitalanatha-maharaj",
+      "slug": "shitalanatha-maharaj",
+      "name": "Shitalanatha Bhagwan",
+      "nameDevanagari": "शीतलनाथ भगवान",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "भद्दिलपुर",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - श्री शीतलनाथ भगवान",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "sharda-sinha",
+      "slug": "sharda-sinha",
+      "name": "Sharda Sinha",
+      "nameDevanagari": "शारदा सिन्हा",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "1 अक्टूबर 1952, ग्राम हुलास, जिला सुपौल (बिहार)",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "पावन धाम",
+      "worksCount": 0,
+      "lifeSummary": "जन्म- 1 अक्टूबर 1952, ग्राम हुलास, जिला सुपौल (बिहार)",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "shri-hit-premanand-ji-maharaj",
+      "slug": "shri-hit-premanand-ji-maharaj",
+      "name": "Pujya Shri Hit Premanand Govind Sharan Maharaj",
+      "nameDevanagari": "पूज्य श्री हित प्रेमानंद गोविन्द शरण महाराज",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "अखरी गांव, सरसोल ब्लॉक, कानपुर, उत्तर प्रदेश",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल | पूज्य श्री हित प्रेमानंद गोविन्द शरण महाराज",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "shri-dasji",
+      "slug": "shri-dasji",
+      "name": "Shri Dasji",
+      "nameDevanagari": "श्रीदासजी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "पावन धाम",
+      "worksCount": 0,
+      "lifeSummary": "प्रसिद्ध - सन्त सेवाभक्तमाल कथा",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "shardha-ram-phillauri",
+      "slug": "shardha-ram-phillauri",
+      "name": "Shardha Ram Phillauri",
+      "nameDevanagari": "श्रद्धा राम फिल्लौरी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "30 सितम्बर, 1837",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "फिल्लौर, दल्लेवालिया मिस्ल, सिख साम्राज्य",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल | श्रद्धा राम फिल्लौरी",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "shreyansnath-maharaj",
+      "slug": "shreyansnath-maharaj",
+      "name": "Shreyansnath Bhagwan",
+      "nameDevanagari": "श्रेयांसनाथ भगवान",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "सिंहपुरी, सारनाथ",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - श्री श्रेयांसनाथ भगवान",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "shukrana-guruji",
+      "slug": "shukrana-guruji",
+      "name": "Shukrana Guruji",
+      "nameDevanagari": "शुक्राना गुरुजी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "पंजाब के मालेरकोटला में डुगरी गाँव",
+      "worksCount": 0,
+      "lifeSummary": "वास्तविक नाम - निर्मल सिंह महाराज",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "shriram-sharma",
+      "slug": "shriram-sharma",
+      "name": "Pandit Shriram Sharma",
+      "nameDevanagari": "पंडित श्रीराम शर्मा",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "20 सितम्बर, 1911 (आश्विन कृष्ण त्रयोदशी विक्रमी सं",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "आगरा, उत्तर प्रदेश",
+      "worksCount": 0,
+      "lifeSummary": "वास्तविक नाम - पंडित श्रीराम शर्मा आचार्य",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "shukdevji",
+      "slug": "shukdevji",
+      "name": "Shukdevji",
+      "nameDevanagari": "शुकदेवजी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "पावन धाम",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - मुनिश्रेष्ठ शुकदेव जी, शुकदेव, शुक मुनि, शुकदेव ऋषि",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "shri-gopal-ji",
+      "slug": "shri-gopal-ji",
+      "name": "Shri Gopal Ji",
+      "nameDevanagari": "श्रीगोपाल जी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "पावन धाम",
+      "worksCount": 0,
+      "lifeSummary": "निवास स्थान - जोबनेर ग्राम",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "shri-devkinandan-thakur",
+      "slug": "shri-devkinandan-thakur",
+      "name": "Shri Devkinandan Thakur Ji",
+      "nameDevanagari": "श्री देवकीनंदन ठाकुर जी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "12 सितम्बर 1978",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "ओहावा गाँव, मथुरा, उत्तर प्रदेश",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल | श्री देवकीनंदन ठाकुर जी",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "siddharameshwar",
+      "slug": "siddharameshwar",
+      "name": "Siddharameshwar",
+      "nameDevanagari": "सिधरमेश्वर",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "1888",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "पाथरी, सोलापुर, महाराष्ट्र, भारत",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - श्री सिधरमेश्वर महाराज",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "sister-nivedita",
+      "slug": "sister-nivedita",
+      "name": "Sister Nivedita",
+      "nameDevanagari": "भगिनी निवेदिता",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "28 अक्टूबर 1867",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "डुंगानोन, काउंटी टायरोन, उत्तरी आयरलैंड, यूनाइटेड ",
+      "worksCount": 0,
+      "lifeSummary": "वास्तविक नाम - मार्गरेट एलिजाबेथ नोबल",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "sivananda-saraswati",
+      "slug": "sivananda-saraswati",
+      "name": "Swami Sivananda Saraswati",
+      "nameDevanagari": "स्वामी शिवानंद सरस्वती",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "8 सितम्बर 1887",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "पावन धाम",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल: स्वामी शिवानंद सरस्वती",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "sripada-sri-vallabha",
+      "slug": "sripada-sri-vallabha",
+      "name": "Sripada Sri Vallabha",
+      "nameDevanagari": "श्रीपाद श्रीवल्लभ",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "1320, गणेश चतुर्थी",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "पीथापुरम, आंध्र प्रदेश",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल | श्रीपाद श्री वल्लभ",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "siyaram-baba",
+      "slug": "siyaram-baba",
+      "name": "Siyaram Baba",
+      "nameDevanagari": "सियाराम बाबा",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "1933",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "भावनगर, गुजरात",
+      "worksCount": 0,
+      "lifeSummary": "वास्तविक नाम: संत सियाराम बाबा",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "sri-aurobindo",
+      "slug": "sri-aurobindo",
+      "name": "Sri Aurobindo",
+      "nameDevanagari": "श्री अरबिंदो",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "15 अगस्त 1872",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "कोलकाता",
+      "worksCount": 0,
+      "lifeSummary": "भाषा - अंग्रेजी, फ्रेंच, बंगाली, लैटिन, ग्रीक, संस्कृत, गुजराती, मराठी और हिंदी",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "sivasri-skandaprasad",
+      "slug": "sivasri-skandaprasad",
+      "name": "Sivasri Skandaprasad",
+      "nameDevanagari": "शिवश्री स्कंदप्रसाद",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "1 अगस्त, 1996",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "चेन्नई, तमिलनाडु, भारत",
+      "worksCount": 0,
+      "lifeSummary": "भक्त गायिका | शिवश्री स्कंदप्रसाद",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "suparshvanath",
+      "slug": "suparshvanath",
+      "name": "Suparshvanath",
+      "nameDevanagari": "सुपार्श्वनाथ",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "वाराणसी",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - सुपार्श्व, भगवान श्री सुपार्श्वनाथ जी",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "sri-sri-ravishankar",
+      "slug": "sri-sri-ravishankar",
+      "name": "Sri Sri Ravishankar",
+      "nameDevanagari": "श्री श्री रविशंकर",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "13 मई 1956 (अक्षय तृतीया)",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "पापनासम, तमिलनाडु",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल: श्री श्री रविशंकर",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "surdas",
+      "slug": "surdas",
+      "name": "Surdas",
+      "nameDevanagari": "सूरदास",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "1478 (वैशाख महीने में शुक्ल पक्ष पंचमी )",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "ग्राम सीही, फरीदाबाद, हरियाणा",
+      "worksCount": 0,
+      "lifeSummary": "जन्म - 1478 (वैशाख महीने में शुक्ल पक्ष पंचमी )",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "sureshwara",
+      "slug": "sureshwara",
+      "name": "Sri Sureshwaracharya",
+      "nameDevanagari": "श्री सुरेश्वराचार्य",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "पावन धाम",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - श्री सुरेश्वराचार्य",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "sukhdev-ji",
+      "slug": "sukhdev-ji",
+      "name": "Sukhdev ji",
+      "nameDevanagari": "शुकदेव जी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "पावन धाम",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - मुनिश्रेष्ठ शुकदेव जी",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "sukhabodhananda",
+      "slug": "sukhabodhananda",
+      "name": "Swami Sukhabodhananda",
+      "nameDevanagari": "स्वामी सुखबोधानंद",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "25 अप्रैल 1955",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "बेंगलुरु, कर्नाटक",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल | स्वामी सुखबोधानंद",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "swami-brahmananda-saraswati",
+      "slug": "swami-brahmananda-saraswati",
+      "name": "Swami Brahmananda Saraswati",
+      "nameDevanagari": "स्वामी ब्रह्मानंद सरस्वती",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "21 दिसम्बर 1871",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "सुरहुरपुर, अयोध्या के पास, उत्तर प्रदेश",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमालः स्वामी ब्रह्मानंद सरस्वती",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "sonu-nigam",
+      "slug": "sonu-nigam",
+      "name": "Sonu Nigam",
+      "nameDevanagari": "सोनू निगम",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "30 जुलाई 1973",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "फ़रीदाबाद, हरियाणा, भारत",
+      "worksCount": 0,
+      "lifeSummary": "असली नाम - सोनू कुमार निगम",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "swami-ji-maharaj-datiya",
+      "slug": "swami-ji-maharaj-datiya",
+      "name": "Swami ji Maharaj Datiya",
+      "nameDevanagari": "स्वामीजी महाराज दतिया",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "उत्तर प्रदेश, भारत",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल | स्वामीजी महाराज दतिया",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "swami-pranavananda",
+      "slug": "swami-pranavananda",
+      "name": "Swami Pranavananda",
+      "nameDevanagari": "स्वामी प्रणवानंद",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "29 जनवरी 1941",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "बजितपुर, मदारीपुर जिला, बांग्लादेश",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल | स्वामी प्रणवानंद",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "sumatinatha",
+      "slug": "sumatinatha",
+      "name": "Sumatinatha",
+      "nameDevanagari": "सुमतिनाथ",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "अयोध्या",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - सुमतिनाथ जी, सुमतिनाथ भगवान",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "sursuri-ji",
+      "slug": "sursuri-ji",
+      "name": "Sursuri Ji",
+      "nameDevanagari": "सुरसुरी जी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "जन्म स्थान -",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "वैवाहिक स्थिति -",
+      "worksCount": 0,
+      "lifeSummary": "सुरसुरी जी",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "suresh-wadkar",
+      "slug": "suresh-wadkar",
+      "name": "Suresh Wadkar",
+      "nameDevanagari": "सुरेश वाडकर",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "7 अगस्त 1955",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "कोल्हापुर, बॉम्बे राज्य (वर्तमान महाराष्ट्र), भारत",
+      "worksCount": 0,
+      "lifeSummary": "असली नाम - सुरेश ईश्वर वाडकर",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "swami-samarth",
+      "slug": "swami-samarth",
+      "name": "Swami Samarth",
+      "nameDevanagari": "स्वामी समर्थ",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "1275 ई",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "पावन धाम",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - अक्कलोत स्वामी, चंचल भारती, दिगंबर स्वामी",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "swami-ram-shankar",
+      "slug": "swami-ram-shankar",
+      "name": "Swami Ramshankar",
+      "nameDevanagari": "स्वामी रामशंकर",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "1 नवंबर 1987",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "देवरिया, उत्तर प्रदेश",
+      "worksCount": 0,
+      "lifeSummary": "वास्तविक नाम - राम प्रकाश भट्ट",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "swami-vivekanand",
+      "slug": "swami-vivekanand",
+      "name": "Swami Vivekanand",
+      "nameDevanagari": "स्वामी विवेकानंद",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "12 जनवरी 1863 (माघ कृष्ण सप्तमी, विक्रम सम्वत 1919",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "कलकत्ता",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल | स्वामी विवेकानंद",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "swaroopanand-saraswati",
+      "slug": "swaroopanand-saraswati",
+      "name": "Swami Swaroopanand Saraswati",
+      "nameDevanagari": "स्वामी स्वरूपानंद सरस्वती",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "2 सितंबर 1924",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "दिघोरी गांव, सिवनी, मध्य प्रदेश",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमालः स्वामी स्वरूपानंद सरस्वती",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "swaminarayan",
+      "slug": "swaminarayan",
+      "name": "Swaminarayan",
+      "nameDevanagari": "स्वामीनारायण",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "3 अप्रैल 1781",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "छपैया, अवध साम्राज्य (वर्तमान उत्तर प्रदेश, भारत)",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - स्वामीजी, सहजानन्द स्वामी",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "tarun-sagar",
+      "slug": "tarun-sagar",
+      "name": "Tarun Sagar",
+      "nameDevanagari": "तरूण सागर",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "ग्राम गुहंजी, जिला दमोह, मध्य प्रदेश",
+      "worksCount": 0,
+      "lifeSummary": "पूरा नाम- मुनि श्री 108 तरुण सागर जी महाराज",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "thakur-anukulchandra",
+      "slug": "thakur-anukulchandra",
+      "name": "Thakur Anukulchandra",
+      "nameDevanagari": "ठाकुर अनुकूलचंद्र",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "14 सितम्बर 1888",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "हेमायतपुर, ब्रिटिश भारत",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल | ठाकुर अनुकुलचंद्र",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "totakacharya",
+      "slug": "totakacharya",
+      "name": "Totakacharya",
+      "nameDevanagari": "त्रोटकाचार्य",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "पावन धाम",
+      "worksCount": 0,
+      "lifeSummary": "प्रसिद्ध - ज्योतिर्पीठ, उत्तराखंड के प्रथम जगद्गुरु",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "tapovan-maharaj",
+      "slug": "tapovan-maharaj",
+      "name": "Swami Tapovan Maharaj",
+      "nameDevanagari": "स्वामी तपोवन महाराज",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "3 दिसंबर 1889",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "मुदप्पल्लूर, पालघाट तालुक, केरल",
+      "worksCount": 0,
+      "lifeSummary": "वास्तविक नाम - सुब्रह्मण्यम नायर, चिप्पू कुट्टी (बचपन का नाम)",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "thiruvalluvar",
+      "slug": "thiruvalluvar",
+      "name": "Thiruvalluvar",
+      "nameDevanagari": "तिरुवल्लुवर",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "मदुरै, तमिलनाडु",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - मुधरपावलर, देइवप्पुलावर, माधानुपंगी, नानमुगनार, नायनार, पोय्यिरपुलावर, धीवर, पेरुनावलर",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "trailanga-swami",
+      "slug": "trailanga-swami",
+      "name": "Trailanga Swami",
+      "nameDevanagari": "त्रैलंग स्वामी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "29 दिसम्बर1607 (पौष शुक्ल एकादशी)",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "विजयनगरम",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - स्वामी गणपति सरस्वती",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "udit-narayan",
+      "slug": "udit-narayan",
+      "name": "Udit Narayan",
+      "nameDevanagari": "उदित नारायण",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "1 दिसंबर 1955",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "बैसी, पूर्णिया, बिहार",
+      "worksCount": 0,
+      "lifeSummary": "जन्म स्थान - बैसी, पूर्णिया, बिहार",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "tukaram",
+      "slug": "tukaram",
+      "name": "Tukaram",
+      "nameDevanagari": "तुकाराम",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "21 जनवरी 1608",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "देहू, पुणे, महाराष्ट्र, भारत",
+      "worksCount": 0,
+      "lifeSummary": "असली नाम – तुकाराम बोल्होबा आंबिले",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "vallabhacharya",
+      "slug": "vallabhacharya",
+      "name": "Vallabhacharya",
+      "nameDevanagari": "वल्लभाचार्य",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "27 अप्रैल 1479 (वरुथिनी एकादशी) (वल्लभाचार्य जयंती",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "चंपारण",
+      "worksCount": 0,
+      "lifeSummary": "वास्तविक नाम - वल्लभाचार्य महाप्रभु",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "tulsi-das",
+      "slug": "tulsi-das",
+      "name": "Tulsi Das",
+      "nameDevanagari": "तुलसीदास जी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "11 अगस्त 1511 | श्रावण शुक्ला सप्तमी | तुलसीदास जय",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "उत्तर प्रदेश के बांदा जिले के राजपुर में",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल | गोस्वामी तुलसीदास",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "vachananand-guru",
+      "slug": "vachananand-guru",
+      "name": "Swami Vachananand Guru",
+      "nameDevanagari": "स्वामी वचनानंद गुरु",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "20 जुलाई 1983",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "अथानी, कर्नाटक",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल | स्वामी वचनानंद गुरु",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "veer-savarkar",
+      "slug": "veer-savarkar",
+      "name": "Veer Savarkar",
+      "nameDevanagari": "वीर सावरकर",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "आगरा, आगरा और अवध संयुक्त प्रांत, ब्रिटिश भारत",
+      "worksCount": 0,
+      "lifeSummary": "वास्तविक नाम - विनायक दामोदर सावरकर",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "vasupujya",
+      "slug": "vasupujya",
+      "name": "Vasupujya Swami Ji",
+      "nameDevanagari": "वासुपूज्य स्वामी जी",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "मृत्यु के चक्र से मुक्त हुए।",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "चम्पापुर",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - श्री वासुपूज्य भगवान, श्री वासुपूज्य स्वामी भगवान",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "vedamurti-devavrat",
+      "slug": "vedamurti-devavrat",
+      "name": "Vedamurti Devavrat",
+      "nameDevanagari": "वेदमूर्ति देवव्रत",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "अहिल्या नगर, महाराष्ट्र, भारत",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमालः वेदमूर्ति देवव्रतः",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "vijayendra-saraswati",
+      "slug": "vijayendra-saraswati",
+      "name": "Vijayendra Saraswati",
+      "nameDevanagari": "विजयेंद्र सरस्वती",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "पेरियापलायम गांव, अरानी, ​​तिरुवल्लूर, तमिलनाडु",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल | विजयेंद्र सरस्वती",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "vimalnatha",
+      "slug": "vimalnatha",
+      "name": "Vimalnatha Bhagwan",
+      "nameDevanagari": "विमलनाथ भगवान",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "काम्पिल्य",
+      "worksCount": 0,
+      "lifeSummary": "शिष्य - श्री अमर, 116 गणधर",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "tyagaraja",
+      "slug": "tyagaraja",
+      "name": "Tyagaraja",
+      "nameDevanagari": "त्यागराज",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "4 मई 1767",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "तिरुवरूर, तंजावुर, मराठा साम्राज्य",
+      "worksCount": 0,
+      "lifeSummary": "वास्तविक नाम: काकरला त्यागब्रह्मम्",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "virajanand-dandeesha",
+      "slug": "virajanand-dandeesha",
+      "name": "Virajanand Dandeesha",
+      "nameDevanagari": "विरजानंद दंडीशा",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "1778",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "करतारपुर, जालंधर, पंजाब",
+      "worksCount": 0,
+      "lifeSummary": "अन्य नाम - विरजानंद दंडीशा स्वामी",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "vinod-bihari-das",
+      "slug": "vinod-bihari-das",
+      "name": "Vinod Bihari Das",
+      "nameDevanagari": "विनोद बिहारी दास",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "9 अप्रैल 1947",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "पावन धाम",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल : विनोद बिहारी दास",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "vishwesha-tirtha",
+      "slug": "vishwesha-tirtha",
+      "name": "Vishwesha Tirtha",
+      "nameDevanagari": "विश्वेश तीर्थ",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "27 अप्रैल 1931",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "पावन धाम",
+      "worksCount": 0,
+      "lifeSummary": "गुरु - श्री विद्यामान्य तीर्थ स्वामीजी",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "yogi-adityanath",
+      "slug": "yogi-adityanath",
+      "name": "Yogi Adityanath",
+      "nameDevanagari": "योगी आदित्यनाथ",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "5 जून 1972",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "पावन धाम",
+      "worksCount": 0,
+      "lifeSummary": "असली नाम - अजय मोहन सिंह बिष्ट",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
+    },
+    {
+      "id": "vyasachala-mahadevendra-saraswati",
+      "slug": "vyasachala-mahadevendra-saraswati",
+      "name": "Vyasachala Mahadevendra Saraswati",
+      "nameDevanagari": "व्यासचला महादेवेन्द्र सरस्वती",
+      "titleHonorific": "भक्तमाल एवं सनातन संत परंपरा",
+      "period": "सनातन संत परंपरा",
+      "tradition": "भक्ति परंपरा",
+      "samadhiPlace": "तमिलनाडु",
+      "worksCount": 0,
+      "lifeSummary": "भक्तमाल | व्यासचला महादेवेन्द्र सरस्वती",
+      "tags": [
+        "भक्तमाल",
+        "संत चरित्र"
+      ]
     }
   ]
 }

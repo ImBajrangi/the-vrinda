@@ -473,6 +473,7 @@ function createSitemapSuite(baseUrl, prefix = '') {
     { loc: `${baseUrl}/biographies`, lastmod: today, changefreq: 'weekly', priority: 0.9 },
     { loc: `${baseUrl}/places`, lastmod: today, changefreq: 'weekly', priority: 0.9 },
     { loc: `${baseUrl}/rituals`, lastmod: today, changefreq: 'weekly', priority: 0.9 },
+    { loc: `${baseUrl}/pustakalaya`, lastmod: today, changefreq: 'weekly', priority: 0.9 },
   ];
 
   // Ingest all Sacred Sections (Rituals, Places, Stories, Biographies) with clean ASCII URLs
@@ -724,11 +725,32 @@ function createSitemapSuite(baseUrl, prefix = '') {
   // 5. Image Sitemap (High-Resolution WebP Vrindavan Temples & Saints with Geolocation)
   const imagesXml = buildImageSitemap(baseUrl);
 
+  // 5b. Dedicated Sacred R2 PDF Pustakalaya Sitemap (bhav only)
+  const booksUrls = [];
+  if (filePrefix === 'sitemap') {
+    const pustakalayaPath = path.resolve(projectRoot, 'src/data/pustakalayaCatalog.ts');
+    if (fs.existsSync(pustakalayaPath)) {
+      const src = fs.readFileSync(pustakalayaPath, 'utf-8');
+      const pdfMatches = [...src.matchAll(/pdfPath:\s*['"](\/books\/[^'"]+\.pdf)['"]/g)];
+      booksUrls.push({ loc: `${baseUrl}/pustakalaya`, lastmod: today, changefreq: 'weekly', priority: 0.95 });
+      for (const m of pdfMatches) {
+        booksUrls.push({
+          loc: `${baseUrl}${m[1]}`,
+          lastmod: today,
+          changefreq: 'monthly',
+          priority: 0.95,
+        });
+      }
+    }
+  }
+  const booksXml = booksUrls.length ? buildUrlset(booksUrls) : null;
+
   // 6. Sitemap Index (pointing to standard .xml sitemaps)
   const indexXml = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     `  <sitemap><loc>${baseUrl}/${filePrefix}-main.xml</loc><lastmod>${today}</lastmod></sitemap>`,
+    ...(booksXml ? [`  <sitemap><loc>${baseUrl}/sitemap-books.xml</loc><lastmod>${today}</lastmod></sitemap>`] : []),
     `  <sitemap><loc>${baseUrl}/${filePrefix}-granthas.xml</loc><lastmod>${today}</lastmod></sitemap>`,
     `  <sitemap><loc>${baseUrl}/${filePrefix}-saints.xml</loc><lastmod>${today}</lastmod></sitemap>`,
     `  <sitemap><loc>${baseUrl}/${filePrefix}-ragas.xml</loc><lastmod>${today}</lastmod></sitemap>`,
@@ -743,6 +765,7 @@ function createSitemapSuite(baseUrl, prefix = '') {
   return {
     [`${filePrefix}.xml`]: { content: indexXml, isBinary: false },
     [`${filePrefix}-main.xml`]: { content: mainXml, isBinary: false },
+    ...(booksXml ? { 'sitemap-books.xml': { content: booksXml, isBinary: false } } : {}),
     [`${filePrefix}-granthas.xml`]: { content: granthasXml, isBinary: false },
     [`${filePrefix}-saints.xml`]: { content: saintsXml, isBinary: false },
     [`${filePrefix}-ragas.xml`]: { content: ragasXml, isBinary: false },

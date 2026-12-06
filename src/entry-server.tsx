@@ -45,6 +45,7 @@ import { GlossaryView } from './components/sections/GlossaryView';
 import { FestivalGuideView } from './components/sections/FestivalGuideView';
 import { RagaDirectoryView } from './components/sections/RagaDirectoryView';
 import { ThemeHubView } from './components/sections/ThemeHubView';
+import { PustakalayaView } from './components/sections/PustakalayaView';
 import { DedicatedPadReadingView } from './components/reader/DedicatedPadReadingView';
 import { FESTIVALS_BY_SLUG } from './data/festivalsData';
 import brajGlossaryData from './data/brajGlossary.json';
@@ -223,6 +224,8 @@ export function render(url: string = '/'): RenderResult {
       tab = 'smaran';
     } else if (pathname === '/knowledge-base' || pathname === '/guides') {
       specialView = { type: 'knowledge-base' };
+    } else if (pathname === '/pustakalaya' || pathname === '/books' || pathname === '/library') {
+      specialView = { type: 'pustakalaya' };
     } else if (pathname === '/glossary' || pathname.startsWith('/glossary/')) {
       const sub = pathname.replace(/^\/glossary\/?/, '').trim();
       specialView = { type: 'glossary', slug: sub ? decodeURIComponent(sub) : undefined };
@@ -543,6 +546,19 @@ export function render(url: string = '/'): RenderResult {
         url: 'https://bhav.vrindopnishad.in/knowledge-base',
       },
     };
+  } else if (specialView?.type === 'pustakalaya') {
+    seoConfig = {
+      tab: 'smaran',
+      ogType: 'website',
+      title: 'श्री वृन्दोपनिषद् पवित्र ग्रंथ पुस्तकालय (Sacred PDF Pustakalaya) • गीताप्रेस व भक्तमाल',
+      description: 'श्री रामचरितमानस, साधक संजीवनी, श्री भक्तमाल (४ खण्ड), शुक सुधा, सुन्दरकाण्ड, श्रीरामरक्षा व श्रीविष्णु सहस्रनाम प्रामाणिक PDF पठन व डाउनलोड हेतु।',
+      canonicalUrl: 'https://bhav.vrindopnishad.in/pustakalaya',
+      collection: {
+        name: 'श्री वृन्दोपनिषद् पवित्र ग्रंथ पुस्तकालय',
+        description: 'गीताप्रेस एवं वैष्णव परम्परा के प्रामाणिक ग्रंथों का नि:शुल्क PDF पठन एवं डाउनलोड केन्द्र।',
+        url: 'https://bhav.vrindopnishad.in/pustakalaya',
+      },
+    };
   } else if (specialView?.type === 'festivals') {
     const f = specialView.slug ? FESTIVALS_BY_SLUG[specialView.slug] : undefined;
     if (f) {
@@ -772,6 +788,7 @@ export function render(url: string = '/'): RenderResult {
           FestivalGuideView,
           RagaDirectoryView,
           ThemeHubView,
+          PustakalayaView,
           DedicatedPadReadingView,
           SacredSectionsBanner,
         }}

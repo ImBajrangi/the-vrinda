@@ -1,8 +1,8 @@
 {
   "category": "places",
   "categoryHindi": "श्री धाम, पवित्र तीर्थ एवं लीला स्थल",
-  "count": 35,
-  "updatedAt": "2026-12-04T13:20:00Z",
+  "count": 405,
+  "updatedAt": "2026-12-06T02:27:59Z",
   "items": [
     {
       "id": "gokul-raman-reti",
@@ -567,6 +567,5556 @@
         "वृन्दावन आश्रम"
       ],
       "chunkFile": "place-sudama-kuti-vrindavan.json"
+    },
+    {
+      "id": "ambika-bhawani-mandir",
+      "slug": "ambika-bhawani-mandir",
+      "name": "Ambika Bhawani Mandir",
+      "nameDevanagari": "अंबिका भवानी मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "अंबिका भवानी मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-ambika-bhawani-mandir.json"
+    },
+    {
+      "id": "adi-chitragupta-mandir-patna",
+      "slug": "adi-chitragupta-mandir-patna",
+      "name": "Adi Chitragupta Mandir Patna",
+      "nameDevanagari": "आदि चित्रगुप्त मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "आदि चित्रगुप्त मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-adi-chitragupta-mandir-patna.json"
+    },
+    {
+      "id": "ananta-basudev-temple",
+      "slug": "ananta-basudev-temple",
+      "name": "Shri Ananta Basudev Temple",
+      "nameDevanagari": "श्री अनंत वासुदेव मंदिर",
+      "dhamRegion": "kashi",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री अनंत वासुदेव मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-ananta-basudev-temple.json"
+    },
+    {
+      "id": "adiyogi",
+      "slug": "adiyogi",
+      "name": "Adiyogi",
+      "nameDevanagari": "आदियोगी",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "आदियोगी",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-adiyogi.json"
+    },
+    {
+      "id": "anjani-mata-mandir-salasar",
+      "slug": "anjani-mata-mandir-salasar",
+      "name": "Anjani Mata Mandir Salasar",
+      "nameDevanagari": "अंजनी माता मंदिर सालासर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "अंजनी माता मंदिर सालासर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-anjani-mata-mandir-salasar.json"
+    },
+    {
+      "id": "angkor-wat",
+      "slug": "angkor-wat",
+      "name": "Angkor Wat Temple",
+      "nameDevanagari": "अंगकोरवाट मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "अंगकोरवाट मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-angkor-wat.json"
+    },
+    {
+      "id": "alopi-devi-mandir",
+      "slug": "alopi-devi-mandir",
+      "name": "Alopi Devi Mandir",
+      "nameDevanagari": "अलोपी देवी मंदिर",
+      "dhamRegion": "kashi",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "अलोपी देवी मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-alopi-devi-mandir.json"
+    },
+    {
+      "id": "arulmigu-dhandayuthapani-swamy-temple",
+      "slug": "arulmigu-dhandayuthapani-swamy-temple",
+      "name": "Arulmigu Dhandayuthapani Swamy Temple",
+      "nameDevanagari": "अरुल्मिगु धनदायुथापानी स्वामी मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "अरुल्मिगु धनदायुथापानी स्वामी मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-arulmigu-dhandayuthapani-swamy-temple.json"
+    },
+    {
+      "id": "anusuya-mandir-chitrakoot",
+      "slug": "anusuya-mandir-chitrakoot",
+      "name": "Sati Anusuya mandir Chitrakoot",
+      "nameDevanagari": "सती अनुसुइया मंदिर चित्रकूट",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "सती अनुसुइया मंदिर चित्रकूट",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-anusuya-mandir-chitrakoot.json"
+    },
+    {
+      "id": "anjani-mata-mandir-karauli",
+      "slug": "anjani-mata-mandir-karauli",
+      "name": "Anjani Mata Mandir Karauli",
+      "nameDevanagari": "अंजनी माता मंदिर करौली",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "अंजनी माता मंदिर करौली",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-anjani-mata-mandir-karauli.json"
+    },
+    {
+      "id": "akshardham-delhi",
+      "slug": "akshardham-delhi",
+      "name": "Akshardham Temple",
+      "nameDevanagari": "अक्षरधाम मंदिर",
+      "dhamRegion": "kashi",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "अक्षरधाम मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-akshardham-delhi.json"
+    },
+    {
+      "id": "arulmigu-parthasarathy-swamy-temple",
+      "slug": "arulmigu-parthasarathy-swamy-temple",
+      "name": "Arulmigu Parthasarathy Swamy Temple",
+      "nameDevanagari": "अरुलमिगु श्री पार्थसारथीस्वामी मंदिर",
+      "dhamRegion": "kashi",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "अरुलमिगु श्री पार्थसारथीस्वामी मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-arulmigu-parthasarathy-swamy-temple.json"
+    },
+    {
+      "id": "108-foot-hanumanji",
+      "slug": "108-foot-hanumanji",
+      "name": "108 Foot Sankat Mochan Dham",
+      "nameDevanagari": "108 फुट संकट मोचन धाम",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "108 फुट संकट मोचन धाम",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-108-foot-hanumanji.json"
+    },
+    {
+      "id": "annapurna-mandir-meerut",
+      "slug": "annapurna-mandir-meerut",
+      "name": "Shri Annapurna Mandir",
+      "nameDevanagari": "श्री अन्नपूर्णा मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री अन्नपूर्णा मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-annapurna-mandir-meerut.json"
+    },
+    {
+      "id": "annapurna-mandir-indore",
+      "slug": "annapurna-mandir-indore",
+      "name": "Annapurna Mandir, Indore",
+      "nameDevanagari": "अन्नपूर्णा मंदिर, इंदौर",
+      "dhamRegion": "kashi",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "अन्नपूर्णा मंदिर, इंदौर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-annapurna-mandir-indore.json"
+    },
+    {
+      "id": "annapurna-mata-mandir",
+      "slug": "annapurna-mata-mandir",
+      "name": "Annapurna Mata Mandir",
+      "nameDevanagari": "अन्नपूर्णा माता मंदिर",
+      "dhamRegion": "kashi",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "अन्नपूर्णा माता मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-annapurna-mata-mandir.json"
+    },
+    {
+      "id": "arulmigu-subramaniya-swamy-temple",
+      "slug": "arulmigu-subramaniya-swamy-temple",
+      "name": "Arulmigu Subramaniya Swamy Temple",
+      "nameDevanagari": "अरुलमिगु सुब्रमण्य स्वामी मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "अरुलमिगु सुब्रमण्य स्वामी मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-arulmigu-subramaniya-swamy-temple.json"
+    },
+    {
+      "id": "ashok-vatika",
+      "slug": "ashok-vatika",
+      "name": "Ashok Vatika",
+      "nameDevanagari": "अशोक वाटिका",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "अशोक वाटिका",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-ashok-vatika.json"
+    },
+    {
+      "id": "baglamukhi-mandir-nalkheda",
+      "slug": "baglamukhi-mandir-nalkheda",
+      "name": "Baglamukhi Mandir Nalkheda",
+      "nameDevanagari": "बगलामुखी मंदिर नलखेड़ा",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "बगलामुखी मंदिर नलखेड़ा",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-baglamukhi-mandir-nalkheda.json"
+    },
+    {
+      "id": "baba-baidyanath-temple",
+      "slug": "baba-baidyanath-temple",
+      "name": "Baba Baidyanath Temple",
+      "nameDevanagari": "बाबा बैद्यनाथ मंदिर",
+      "dhamRegion": "ayodhya",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "बाबा बैद्यनाथ मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-baba-baidyanath-temple.json"
+    },
+    {
+      "id": "ashtadashabhuja-mahalakshmi-mandir",
+      "slug": "ashtadashabhuja-mahalakshmi-mandir",
+      "name": "Ashtadashabhuja Mahalakshmi Mandir",
+      "nameDevanagari": "अष्टदशभुजा महालक्ष्मी मंदिर",
+      "dhamRegion": "himalayas",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "अष्टदशभुजा महालक्ष्मी मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-ashtadashabhuja-mahalakshmi-mandir.json"
+    },
+    {
+      "id": "ashtalakshmi-temple-chennai",
+      "slug": "ashtalakshmi-temple-chennai",
+      "name": "Ashtalakshmi Temple, Chennai",
+      "nameDevanagari": "अष्टलक्ष्मी मंदिर, चेन्नई",
+      "dhamRegion": "puri",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "अष्टलक्ष्मी मंदिर, चेन्नई",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-ashtalakshmi-temple-chennai.json"
+    },
+    {
+      "id": "bada-hanuman-mandir-brijghat",
+      "slug": "bada-hanuman-mandir-brijghat",
+      "name": "Bada Hanuman Mandir",
+      "nameDevanagari": "बड़ा हनुमान मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "बड़ा हनुमान मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-bada-hanuman-mandir-brijghat.json"
+    },
+    {
+      "id": "badrinath-mandir-mayur-vihar",
+      "slug": "badrinath-mandir-mayur-vihar",
+      "name": "Shri Badrinath Mandir",
+      "nameDevanagari": "श्री बद्रीनाथ मंदिर",
+      "dhamRegion": "himalayas",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री बद्रीनाथ मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-badrinath-mandir-mayur-vihar.json"
+    },
+    {
+      "id": "baba-balaknath-maa-baglamukhi-mandir",
+      "slug": "baba-balaknath-maa-baglamukhi-mandir",
+      "name": "Maa Baglamukhi Mandir",
+      "nameDevanagari": "माँ बगलामुखी मंदिर",
+      "dhamRegion": "puri",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "माँ बगलामुखी मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-baba-balaknath-maa-baglamukhi-mandir.json"
+    },
+    {
+      "id": "bade-hanumanji-mandir",
+      "slug": "bade-hanumanji-mandir",
+      "name": "Bade Hanumanji Mandir",
+      "nameDevanagari": "बड़े हनुमानजी मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "बड़े हनुमानजी मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-bade-hanumanji-mandir.json"
+    },
+    {
+      "id": "bahuchara-mata-mandir",
+      "slug": "bahuchara-mata-mandir",
+      "name": "Bahuchara Mata Mandir",
+      "nameDevanagari": "बहुचरा माता मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "बहुचरा माता मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-bahuchara-mata-mandir.json"
+    },
+    {
+      "id": "baladevjew-mandir",
+      "slug": "baladevjew-mandir",
+      "name": "Baladevjew Mandir",
+      "nameDevanagari": "श्री बलदेवज्यू मंदिर",
+      "dhamRegion": "puri",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री बलदेवज्यू मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-baladevjew-mandir.json"
+    },
+    {
+      "id": "baglamukhi-mandir-jaipur",
+      "slug": "baglamukhi-mandir-jaipur",
+      "name": "Mata Baglamukhi Mandir Jaipur",
+      "nameDevanagari": "माता बगलामुखी मंदिर जयपुर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "माता बगलामुखी मंदिर जयपुर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-baglamukhi-mandir-jaipur.json"
+    },
+    {
+      "id": "balaji-dham-hansi",
+      "slug": "balaji-dham-hansi",
+      "name": "Balaji Dham, Hansi",
+      "nameDevanagari": "बालाजी धाम, हांसी",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "बालाजी धाम, हांसी",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-balaji-dham-hansi.json"
+    },
+    {
+      "id": "bageshwar-dham",
+      "slug": "bageshwar-dham",
+      "name": "Bageshwar Dham",
+      "nameDevanagari": "बागेश्वर धाम",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "बागेश्वर धाम",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-bageshwar-dham.json"
+    },
+    {
+      "id": "balaji-mandir-siliguri",
+      "slug": "balaji-mandir-siliguri",
+      "name": "Shri Balaji Mandir Siliguri",
+      "nameDevanagari": "श्री बालाजी मंदिर सिलीगुड़ी",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री बालाजी मंदिर सिलीगुड़ी",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-balaji-mandir-siliguri.json"
+    },
+    {
+      "id": "balaji-mandir-vaishali",
+      "slug": "balaji-mandir-vaishali",
+      "name": "Balaji Mandir, Vaishali",
+      "nameDevanagari": "बालाजी मंदिर, वैशाली",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "बालाजी मंदिर, वैशाली",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-balaji-mandir-vaishali.json"
+    },
+    {
+      "id": "balaji-shikohabad",
+      "slug": "balaji-shikohabad",
+      "name": "Shikohabad Balaji",
+      "nameDevanagari": "शिकोहाबाद बालाजी",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "शिकोहाबाद बालाजी",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-balaji-shikohabad.json"
+    },
+    {
+      "id": "bala-hanuman-mandir",
+      "slug": "bala-hanuman-mandir",
+      "name": "Bala Hanuman Mandir, Jamnagar",
+      "nameDevanagari": "बाला हनुमान मंदिर, जामनगर",
+      "dhamRegion": "kashi",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "बाला हनुमान मंदिर, जामनगर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-bala-hanuman-mandir.json"
+    },
+    {
+      "id": "balaji-mandir-meerut",
+      "slug": "balaji-mandir-meerut",
+      "name": "Meerut Balaji",
+      "nameDevanagari": "मेरठ बालाजी",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "मेरठ बालाजी",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-balaji-mandir-meerut.json"
+    },
+    {
+      "id": "balaji-dham-mandir-indrapuram",
+      "slug": "balaji-dham-mandir-indrapuram",
+      "name": "Balaji Dham Mandir, Indrapuram",
+      "nameDevanagari": "बालाजी धाम मंदिर, इंदिरापुरम",
+      "dhamRegion": "puri",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "बालाजी धाम मंदिर, इंदिरापुरम",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-balaji-dham-mandir-indrapuram.json"
+    },
+    {
+      "id": "bangali-baba-ganesh-mandir",
+      "slug": "bangali-baba-ganesh-mandir",
+      "name": "Bangali Baba Shri Ganesh Mandir",
+      "nameDevanagari": "बंगाली बाबा श्री गणेश मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "बंगाली बाबा श्री गणेश मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-bangali-baba-ganesh-mandir.json"
+    },
+    {
+      "id": "bangla-sahib",
+      "slug": "bangla-sahib",
+      "name": "Gurudwara Bangla Sahib",
+      "nameDevanagari": "गुरुद्वारा बंगला साहिब",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "गुरुद्वारा बंगला साहिब",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-bangla-sahib.json"
+    },
+    {
+      "id": "basukinath-temple",
+      "slug": "basukinath-temple",
+      "name": "Basukinath Temple",
+      "nameDevanagari": "बासुकीनाथ मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "बासुकीनाथ मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-basukinath-temple.json"
+    },
+    {
+      "id": "bhadrakali-mandir-ahmedabad",
+      "slug": "bhadrakali-mandir-ahmedabad",
+      "name": "Bhadrakali Mandir, Ahmedabad",
+      "nameDevanagari": "भद्रकाली मंदिर, अहमदाबाद",
+      "dhamRegion": "puri",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "भद्रकाली मंदिर, अहमदाबाद",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-bhadrakali-mandir-ahmedabad.json"
+    },
+    {
+      "id": "bateshwar-morena",
+      "slug": "bateshwar-morena",
+      "name": "Bateshwar Temple, Morena",
+      "nameDevanagari": "बटेश्वर मंदिर, मुरैना",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "बटेश्वर मंदिर, मुरैना",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-bateshwar-morena.json"
+    },
+    {
+      "id": "banke-bihari-mandir-punjabi-bagh",
+      "slug": "banke-bihari-mandir-punjabi-bagh",
+      "name": "Shri Banke Bihari Mandir",
+      "nameDevanagari": "श्री बांके बिहारी मन्दिर",
+      "dhamRegion": "vrindavan",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री बांके बिहारी मन्दिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-banke-bihari-mandir-punjabi-bagh.json"
+    },
+    {
+      "id": "bhadrakali-mandir-kurukshetra",
+      "slug": "bhadrakali-mandir-kurukshetra",
+      "name": "Bhadrakali Mandir, Kurukshetra",
+      "nameDevanagari": "भद्रकाली मंदिर, कुरूक्षेत्र",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "भद्रकाली मंदिर, कुरूक्षेत्र",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-bhadrakali-mandir-kurukshetra.json"
+    },
+    {
+      "id": "bhimakali-temple",
+      "slug": "bhimakali-temple",
+      "name": "Shri Bhimakali Temple",
+      "nameDevanagari": "श्री भीमाकाली मंदिर",
+      "dhamRegion": "kashi",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री भीमाकाली मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-bhimakali-temple.json"
+    },
+    {
+      "id": "barmani",
+      "slug": "barmani",
+      "name": "Barmani",
+      "nameDevanagari": "बरमानी",
+      "dhamRegion": "puri",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "बरमानी",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-barmani.json"
+    },
+    {
+      "id": "bhidbhanjan-mahadev-mandir",
+      "slug": "bhidbhanjan-mahadev-mandir",
+      "name": "Shri Bhidbhanjan Mahadev Mandir",
+      "nameDevanagari": "श्री भीड़भंजन महादेव मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री भीड़भंजन महादेव मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-bhidbhanjan-mahadev-mandir.json"
+    },
+    {
+      "id": "bijasan-mata-mandir",
+      "slug": "bijasan-mata-mandir",
+      "name": "Bijasan Mata Mandir, Indore",
+      "nameDevanagari": "बिजासन माता मंदिर, इंदौर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "बिजासन माता मंदिर, इंदौर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-bijasan-mata-mandir.json"
+    },
+    {
+      "id": "bhagwan-valmiki-mandir",
+      "slug": "bhagwan-valmiki-mandir",
+      "name": "Bhagwan Valmiki Mandir",
+      "nameDevanagari": "भगवान वाल्मीकि मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "भगवान वाल्मीकि मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-bhagwan-valmiki-mandir.json"
+    },
+    {
+      "id": "batuk-bhairav-mandir",
+      "slug": "batuk-bhairav-mandir",
+      "name": "Batuk Bhairav Mandir",
+      "nameDevanagari": "बटुक भैरव मंदिर",
+      "dhamRegion": "kashi",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "बटुक भैरव मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-batuk-bhairav-mandir.json"
+    },
+    {
+      "id": "bhoramdeo-mandir",
+      "slug": "bhoramdeo-mandir",
+      "name": "Bhoramdeo Mandir",
+      "nameDevanagari": "भोरमदेव मंदिर",
+      "dhamRegion": "kashi",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "भोरमदेव मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-bhoramdeo-mandir.json"
+    },
+    {
+      "id": "bhootnath-temple-lucknow",
+      "slug": "bhootnath-temple-lucknow",
+      "name": "Bhootnath Temple Lucknow",
+      "nameDevanagari": "भूतनाथ मंदिर लखनऊ",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "भूतनाथ मंदिर लखनऊ",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-bhootnath-temple-lucknow.json"
+    },
+    {
+      "id": "bhagwat-dham",
+      "slug": "bhagwat-dham",
+      "name": "Bhagwat Dham",
+      "nameDevanagari": "भगवत धाम",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "भगवत धाम",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-bhagwat-dham.json"
+    },
+    {
+      "id": "bijethua-mahaviran-dham",
+      "slug": "bijethua-mahaviran-dham",
+      "name": "Bijethua Mahaviran Dham",
+      "nameDevanagari": "बिजेथुआ महावीरन धाम",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "बिजेथुआ महावीरन धाम",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-bijethua-mahaviran-dham.json"
+    },
+    {
+      "id": "bindudham",
+      "slug": "bindudham",
+      "name": "Bindudham",
+      "nameDevanagari": "बिन्दुधाम",
+      "dhamRegion": "govardhan",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "बिन्दुधाम",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-bindudham.json"
+    },
+    {
+      "id": "bhoganandishwara-temple",
+      "slug": "bhoganandishwara-temple",
+      "name": "Bhoganandishwara Temple",
+      "nameDevanagari": "भोगनंदीश्वर मंदिर",
+      "dhamRegion": "kashi",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "भोगनंदीश्वर मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-bhoganandishwara-temple.json"
+    },
+    {
+      "id": "bhadkeshwar-mahadev-mandir",
+      "slug": "bhadkeshwar-mahadev-mandir",
+      "name": "Shri Bhadkeshwar Mahadev Mandir",
+      "nameDevanagari": "श्री भड़केश्वर महादेव मंदिर",
+      "dhamRegion": "dwarka",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री भड़केश्वर महादेव मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-bhadkeshwar-mahadev-mandir.json"
+    },
+    {
+      "id": "bhimashankar-jyotirlinga",
+      "slug": "bhimashankar-jyotirlinga",
+      "name": "Bhimashankar Jyotirlinga",
+      "nameDevanagari": "भीमाशंकर ज्योतिर्लिंग",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "भीमाशंकर ज्योतिर्लिंग",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-bhimashankar-jyotirlinga.json"
+    },
+    {
+      "id": "birla-gita-mandir-dwarka",
+      "slug": "birla-gita-mandir-dwarka",
+      "name": "Birla Gita Mandir",
+      "nameDevanagari": "बिरला गीता मंदिर",
+      "dhamRegion": "dwarka",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "बिरला गीता मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-birla-gita-mandir-dwarka.json"
+    },
+    {
+      "id": "birla-temple-kanpur",
+      "slug": "birla-temple-kanpur",
+      "name": "Birla Temple, Kanpur",
+      "nameDevanagari": "बिरला मंदिर, कानपुर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "बिरला मंदिर, कानपुर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-birla-temple-kanpur.json"
+    },
+    {
+      "id": "chandi-wale-hanuman-mandir",
+      "slug": "chandi-wale-hanuman-mandir",
+      "name": "Chandi Wale Hanuman Mandir",
+      "nameDevanagari": "श्री चांदीवाले हनुमान मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री चांदीवाले हनुमान मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-chandi-wale-hanuman-mandir.json"
+    },
+    {
+      "id": "chandi-mandir-hapur",
+      "slug": "chandi-mandir-hapur",
+      "name": "Chandi Mandir Hapur",
+      "nameDevanagari": "चंडी मंदिर हापुड़",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "चंडी मंदिर हापुड़",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-chandi-mandir-hapur.json"
+    },
+    {
+      "id": "brihadeeswara-temple",
+      "slug": "brihadeeswara-temple",
+      "name": "Brihadeeswara Temple",
+      "nameDevanagari": "बृहदेश्वर मंदिर",
+      "dhamRegion": "kashi",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "बृहदेश्वर मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-brihadeeswara-temple.json"
+    },
+    {
+      "id": "birla-temple-new-delhi",
+      "slug": "birla-temple-new-delhi",
+      "name": "Birla Temple Delhi",
+      "nameDevanagari": "बिरला मंदिर दिल्ली",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "बिरला मंदिर दिल्ली",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-birla-temple-new-delhi.json"
+    },
+    {
+      "id": "birla-temple-patna",
+      "slug": "birla-temple-patna",
+      "name": "Birla Mandir, Patna",
+      "nameDevanagari": "बिरला मंदिर. पटना",
+      "dhamRegion": "kashi",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "बिरला मंदिर. पटना",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-birla-temple-patna.json"
+    },
+    {
+      "id": "chandrabhaga-shakti-peeth",
+      "slug": "chandrabhaga-shakti-peeth",
+      "name": "Shri Chandrabhaga Shakti Peeth",
+      "nameDevanagari": "श्री चंद्रभागा शक्ति पीठ",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री चंद्रभागा शक्ति पीठ",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-chandrabhaga-shakti-peeth.json"
+    },
+    {
+      "id": "buddhist-birla-temple",
+      "slug": "buddhist-birla-temple",
+      "name": "Buddhist Birla Temple",
+      "nameDevanagari": "बौद्ध बिरला मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "बौद्ध बिरला मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-buddhist-birla-temple.json"
+    },
+    {
+      "id": "chintaman-ganesh-mandir",
+      "slug": "chintaman-ganesh-mandir",
+      "name": "Chintaman Ganesh Mandir",
+      "nameDevanagari": "चिंतामन गणेश मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "चिंतामन गणेश मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-chintaman-ganesh-mandir.json"
+    },
+    {
+      "id": "dandraua-dham",
+      "slug": "dandraua-dham",
+      "name": "Dandraua Dham",
+      "nameDevanagari": "दंदरौआ धाम",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "दंदरौआ धाम",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-dandraua-dham.json"
+    },
+    {
+      "id": "damanjodi-hanuman-statue",
+      "slug": "damanjodi-hanuman-statue",
+      "name": "Damanjodi Hanuman Statue",
+      "nameDevanagari": "दामनजोड़ी हनुमान प्रतिमा",
+      "dhamRegion": "puri",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "दामनजोड़ी हनुमान प्रतिमा",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-damanjodi-hanuman-statue.json"
+    },
+    {
+      "id": "dakshin-delhi-kalibari",
+      "slug": "dakshin-delhi-kalibari",
+      "name": "Dakshin Delhi Kalibari",
+      "nameDevanagari": "दक्षिण दिल्ली कालीबाड़ी",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "दक्षिण दिल्ली कालीबाड़ी",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-dakshin-delhi-kalibari.json"
+    },
+    {
+      "id": "dakshineswar",
+      "slug": "dakshineswar",
+      "name": "Dakshineswar Temple",
+      "nameDevanagari": "दक्षिणेश्वर मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "दक्षिणेश्वर मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-dakshineswar.json"
+    },
+    {
+      "id": "chausath-yogini-temple",
+      "slug": "chausath-yogini-temple",
+      "name": "Chausath Yogini Temple",
+      "nameDevanagari": "चौंसठ योगिनी मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "चौंसठ योगिनी मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-chausath-yogini-temple.json"
+    },
+    {
+      "id": "dagadusheth-halwai-ganapati-temple",
+      "slug": "dagadusheth-halwai-ganapati-temple",
+      "name": "Dagadusheth Ganapati Temple",
+      "nameDevanagari": "दगडूशेठ गणपति मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "दगडूशेठ गणपति मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-dagadusheth-halwai-ganapati-temple.json"
+    },
+    {
+      "id": "chaturshringi-mandir",
+      "slug": "chaturshringi-mandir",
+      "name": "Chaturshringi Mandir",
+      "nameDevanagari": "चतुरश्रृंगी मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "चतुरश्रृंगी मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-chaturshringi-mandir.json"
+    },
+    {
+      "id": "danteshwari-mandir",
+      "slug": "danteshwari-mandir",
+      "name": "Danteshwari Mandir",
+      "nameDevanagari": "दंतेश्वरी मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "दंतेश्वरी मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-danteshwari-mandir.json"
+    },
+    {
+      "id": "dada-dev-mandir",
+      "slug": "dada-dev-mandir",
+      "name": "Shri Dada Dev Mandir",
+      "nameDevanagari": "श्री दादा देव मंदिर",
+      "dhamRegion": "dwarka",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री दादा देव मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-dada-dev-mandir.json"
+    },
+    {
+      "id": "chittaranjan-park-kali-mandir",
+      "slug": "chittaranjan-park-kali-mandir",
+      "name": "Chittaranjan Park Kali Mandir",
+      "nameDevanagari": "चित्तरंजन पार्क काली मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "चित्तरंजन पार्क काली मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-chittaranjan-park-kali-mandir.json"
+    },
+    {
+      "id": "chhatarpur-mandir",
+      "slug": "chhatarpur-mandir",
+      "name": "Chhatarpur Mandir",
+      "nameDevanagari": "छत्तरपुर मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "छत्तरपुर मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-chhatarpur-mandir.json"
+    },
+    {
+      "id": "dauji-barhad",
+      "slug": "dauji-barhad",
+      "name": "Dauji Barhad",
+      "nameDevanagari": "दाऊजी बृजहद",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "दाऊजी बृजहद",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-dauji-barhad.json"
+    },
+    {
+      "id": "dauji-hathras",
+      "slug": "dauji-hathras",
+      "name": "Dauji Hathras",
+      "nameDevanagari": "दाऊजी हाथरस",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "दाऊजी हाथरस",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-dauji-hathras.json"
+    },
+    {
+      "id": "deshu-mata-temple",
+      "slug": "deshu-mata-temple",
+      "name": "Shri Deshu Mata Temple",
+      "nameDevanagari": "श्री देशु माता मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री देशु माता मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-deshu-mata-temple.json"
+    },
+    {
+      "id": "dhakeshwari-devi-mandir",
+      "slug": "dhakeshwari-devi-mandir",
+      "name": "Dhakeshwari Devi Mandir",
+      "nameDevanagari": "ढाकेश्वरी देवी मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "ढाकेश्वरी देवी मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-dhakeshwari-devi-mandir.json"
+    },
+    {
+      "id": "durga-mandir-ramprastha",
+      "slug": "durga-mandir-ramprastha",
+      "name": "Durga Mandir Ramprastha",
+      "nameDevanagari": "दुर्गा मंदिर, रामप्रस्थ",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "दुर्गा मंदिर, रामप्रस्थ",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-durga-mandir-ramprastha.json"
+    },
+    {
+      "id": "ganesh-mandir-cp",
+      "slug": "ganesh-mandir-cp",
+      "name": "Ganesh Mandir",
+      "nameDevanagari": "गणेश मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "गणेश मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-ganesh-mandir-cp.json"
+    },
+    {
+      "id": "gandaki-shaktipeeth",
+      "slug": "gandaki-shaktipeeth",
+      "name": "Gandaki Shaktipeeth",
+      "nameDevanagari": "गंडकी शक्तिपीठ",
+      "dhamRegion": "himalayas",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "गंडकी शक्तिपीठ",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-gandaki-shaktipeeth.json"
+    },
+    {
+      "id": "ganesh-tekri",
+      "slug": "ganesh-tekri",
+      "name": "Ganesh Tekri",
+      "nameDevanagari": "गणेश टेकरी",
+      "dhamRegion": "kashi",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "गणेश टेकरी",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-ganesh-tekri.json"
+    },
+    {
+      "id": "draupadi-ghat-mandir",
+      "slug": "draupadi-ghat-mandir",
+      "name": "Draupadi Ghat Mandir",
+      "nameDevanagari": "द्रौपदी घाट मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "द्रौपदी घाट मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-draupadi-ghat-mandir.json"
+    },
+    {
+      "id": "dhaulinag-mandir",
+      "slug": "dhaulinag-mandir",
+      "name": "Dhaulinag Mandir",
+      "nameDevanagari": "धौलीनाग मंदिर",
+      "dhamRegion": "himalayas",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "धौलीनाग मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-dhaulinag-mandir.json"
+    },
+    {
+      "id": "gangotri",
+      "slug": "gangotri",
+      "name": "Gangotri",
+      "nameDevanagari": "गंगोत्री",
+      "dhamRegion": "kashi",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "गंगोत्री",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-gangotri.json"
+    },
+    {
+      "id": "dronacharya-mandir-dankaur",
+      "slug": "dronacharya-mandir-dankaur",
+      "name": "Dronacharya Mandir",
+      "nameDevanagari": "द्रोणाचार्य मंदिर",
+      "dhamRegion": "govardhan",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "द्रोणाचार्य मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-dronacharya-mandir-dankaur.json"
+    },
+    {
+      "id": "devi-patan-mandir",
+      "slug": "devi-patan-mandir",
+      "name": "Devi Patan Mandir",
+      "nameDevanagari": "देवी पाटन मंदिर",
+      "dhamRegion": "ayodhya",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "देवी पाटन मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-devi-patan-mandir.json"
+    },
+    {
+      "id": "dehotsarg-tirth",
+      "slug": "dehotsarg-tirth",
+      "name": "Dehotsarg Tirth",
+      "nameDevanagari": "देहोत्सर्ग तीर्थ",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "देहोत्सर्ग तीर्थ",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-dehotsarg-tirth.json"
+    },
+    {
+      "id": "galtaji-dham",
+      "slug": "galtaji-dham",
+      "name": "Galtaji Dham",
+      "nameDevanagari": "गलताजी धाम",
+      "dhamRegion": "kashi",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "गलताजी धाम",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-galtaji-dham.json"
+    },
+    {
+      "id": "dolbedi-sri-sri-satyanarayan-mandir",
+      "slug": "dolbedi-sri-sri-satyanarayan-mandir",
+      "name": "Sri Sri Satyanarayan Temple, Dolbedi, Puri",
+      "nameDevanagari": "श्री श्री सत्यनारायण मंदिर, दोलबेदी, पुरी",
+      "dhamRegion": "kashi",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री श्री सत्यनारायण मंदिर, दोलबेदी, पुरी",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-dolbedi-sri-sri-satyanarayan-mandir.json"
+    },
+    {
+      "id": "ganesh-tok-gangtok",
+      "slug": "ganesh-tok-gangtok",
+      "name": "Ganesh Tok",
+      "nameDevanagari": "गणेश टोक",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "गणेश टोक",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-ganesh-tok-gangtok.json"
+    },
+    {
+      "id": "ganga-godavari-udgam",
+      "slug": "ganga-godavari-udgam",
+      "name": "Ganga Godavari Udgam",
+      "nameDevanagari": "गंगा गोदावरी उद्‍गम",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "गंगा गोदावरी उद्‍गम",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-ganga-godavari-udgam.json"
+    },
+    {
+      "id": "garib-nath-mandir",
+      "slug": "garib-nath-mandir",
+      "name": "Garib Nath Mandir",
+      "nameDevanagari": "गरीब नाथ मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "गरीब नाथ मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-garib-nath-mandir.json"
+    },
+    {
+      "id": "gaur-city-mandir",
+      "slug": "gaur-city-mandir",
+      "name": "Radha Krishna Mandir, Gaur City",
+      "nameDevanagari": "राधा कृष्ण मंदिर, गौर सिटी",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "राधा कृष्ण मंदिर, गौर सिटी",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-gaur-city-mandir.json"
+    },
+    {
+      "id": "geeta-gayatri-mandir-gurugram",
+      "slug": "geeta-gayatri-mandir-gurugram",
+      "name": "Geeta Gayatri Mandir",
+      "nameDevanagari": "गीता गायत्री मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "गीता गायत्री मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-geeta-gayatri-mandir-gurugram.json"
+    },
+    {
+      "id": "gorakhnath-math",
+      "slug": "gorakhnath-math",
+      "name": "Gorakhnath Math",
+      "nameDevanagari": "गोरखनाथ मठ",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "गोरखनाथ मठ",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-gorakhnath-math.json"
+    },
+    {
+      "id": "gayatri-shaktipeeth-dwarka",
+      "slug": "gayatri-shaktipeeth-dwarka",
+      "name": "Shri Gayatri Shaktipeeth",
+      "nameDevanagari": "श्री गायत्री शक्तिपीठ, द्वारका",
+      "dhamRegion": "dwarka",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री गायत्री शक्तिपीठ, द्वारका",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-gayatri-shaktipeeth-dwarka.json"
+    },
+    {
+      "id": "gogamedi-mandir",
+      "slug": "gogamedi-mandir",
+      "name": "Gogamedi Mandir",
+      "nameDevanagari": "गोगामेड़ी मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "गोगामेड़ी मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-gogamedi-mandir.json"
+    },
+    {
+      "id": "gilahraj-hanuman-mandir",
+      "slug": "gilahraj-hanuman-mandir",
+      "name": "Gilahraj Hanuman Mandir",
+      "nameDevanagari": "गिलहराज हनुमान मंदिर",
+      "dhamRegion": "puri",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "गिलहराज हनुमान मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-gilahraj-hanuman-mandir.json"
+    },
+    {
+      "id": "grishneshwar-jyotirlinga",
+      "slug": "grishneshwar-jyotirlinga",
+      "name": "Grishneshwar Jyotirlinga",
+      "nameDevanagari": "घृष्णेश्वर ज्योतिर्लिंग",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "घृष्णेश्वर ज्योतिर्लिंग",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-grishneshwar-jyotirlinga.json"
+    },
+    {
+      "id": "ghanteshwar-hanuman-mandir",
+      "slug": "ghanteshwar-hanuman-mandir",
+      "name": "Ghanteshwar Hanuman Mandir",
+      "nameDevanagari": "घंटेश्वर हनुमान मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "घंटेश्वर हनुमान मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-ghanteshwar-hanuman-mandir.json"
+    },
+    {
+      "id": "guhyeshwari-shakti-peeth",
+      "slug": "guhyeshwari-shakti-peeth",
+      "name": "Guhyeshwari Shakti Peeth",
+      "nameDevanagari": "गुह्येश्वरी शक्ति पीठ",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "गुह्येश्वरी शक्ति पीठ",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-guhyeshwari-shakti-peeth.json"
+    },
+    {
+      "id": "guwahati-vishwakarma-mandir",
+      "slug": "guwahati-vishwakarma-mandir",
+      "name": "Guwahati Vishwakarma Mandir",
+      "nameDevanagari": "गुवाहाटी विश्वकर्मा मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "गुवाहाटी विश्वकर्मा मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-guwahati-vishwakarma-mandir.json"
+    },
+    {
+      "id": "govind-devji-mandir",
+      "slug": "govind-devji-mandir",
+      "name": "Shri Govind Ji Mandir",
+      "nameDevanagari": "श्री गोविंद जी मंदिर",
+      "dhamRegion": "vrindavan",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री गोविंद जी मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-govind-devji-mandir.json"
+    },
+    {
+      "id": "gundicha-temple",
+      "slug": "gundicha-temple",
+      "name": "Shri Gundicha Temple",
+      "nameDevanagari": "श्री गुंडिचा मंदिर",
+      "dhamRegion": "puri",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री गुंडिचा मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-gundicha-temple.json"
+    },
+    {
+      "id": "guruvayur-temple",
+      "slug": "guruvayur-temple",
+      "name": "Guruvayur Temple",
+      "nameDevanagari": "गुरुवायुर मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "गुरुवायुर मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-guruvayur-temple.json"
+    },
+    {
+      "id": "guru-ravidas-janmasthal",
+      "slug": "guru-ravidas-janmasthal",
+      "name": "Sri Guru Ravidas Janmasthal",
+      "nameDevanagari": "श्री गुरु रविदास जन्मस्थल",
+      "dhamRegion": "govardhan",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री गुरु रविदास जन्मस्थल",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-guru-ravidas-janmasthal.json"
+    },
+    {
+      "id": "gupta-vrindavan-dham-jaipur",
+      "slug": "gupta-vrindavan-dham-jaipur",
+      "name": "Gupta Vrindavan Dham Jaipur Coming Soon",
+      "nameDevanagari": "गुप्त वृंदावन धाम जयपुर",
+      "dhamRegion": "vrindavan",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "गुप्त वृंदावन धाम जयपुर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-gupta-vrindavan-dham-jaipur.json"
+    },
+    {
+      "id": "gwalior-sun-temple",
+      "slug": "gwalior-sun-temple",
+      "name": "Gwalior Sun Temple",
+      "nameDevanagari": "ग्वालियर सूर्य मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "ग्वालियर सूर्य मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-gwalior-sun-temple.json"
+    },
+    {
+      "id": "hanumaan-bari",
+      "slug": "hanumaan-bari",
+      "name": "Hanumaan Bari",
+      "nameDevanagari": "हनुमान बरी",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "हनुमान बरी",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-hanumaan-bari.json"
+    },
+    {
+      "id": "gulmohar-shivalay",
+      "slug": "gulmohar-shivalay",
+      "name": "Gulmohar Shivalay",
+      "nameDevanagari": "गुलमोहर शिवालय",
+      "dhamRegion": "govardhan",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "गुलमोहर शिवालय",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-gulmohar-shivalay.json"
+    },
+    {
+      "id": "hanuman-garhi",
+      "slug": "hanuman-garhi",
+      "name": "Hanuman Garhi",
+      "nameDevanagari": "हनुमान गढ़ी",
+      "dhamRegion": "ayodhya",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "हनुमान गढ़ी",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-hanuman-garhi.json"
+    },
+    {
+      "id": "gufa-wala-mandir",
+      "slug": "gufa-wala-mandir",
+      "name": "Gufa Wala Mandir",
+      "nameDevanagari": "गुफा वाला मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "गुफा वाला मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-gufa-wala-mandir.json"
+    },
+    {
+      "id": "hanuman-mandir-aliganj",
+      "slug": "hanuman-mandir-aliganj",
+      "name": "Prachin Hanuman Mandir, Aliganj",
+      "nameDevanagari": "प्राचीन हनुमान मंदिर, अलीगंज",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "प्राचीन हनुमान मंदिर, अलीगंज",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-hanuman-mandir-aliganj.json"
+    },
+    {
+      "id": "hanuman-garhi-datia",
+      "slug": "hanuman-garhi-datia",
+      "name": "Hanuman Garhi, Datia",
+      "nameDevanagari": "हनुमान गढ़ी, दतिया",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "हनुमान गढ़ी, दतिया",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-hanuman-garhi-datia.json"
+    },
+    {
+      "id": "hanuman-mandir-ramchandi",
+      "slug": "hanuman-mandir-ramchandi",
+      "name": "Ramchandi Hanuman Mandir",
+      "nameDevanagari": "रामचंडी हनुमान मंदिर",
+      "dhamRegion": "puri",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "रामचंडी हनुमान मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-hanuman-mandir-ramchandi.json"
+    },
+    {
+      "id": "har-ki-pauri",
+      "slug": "har-ki-pauri",
+      "name": "Har Ki Pauri, Haridwar",
+      "nameDevanagari": "हर की पौड़ी, हरिद्वार",
+      "dhamRegion": "puri",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "हर की पौड़ी, हरिद्वार",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-har-ki-pauri.json"
+    },
+    {
+      "id": "hanuman-mandir-betiyahata",
+      "slug": "hanuman-mandir-betiyahata",
+      "name": "Hanuman Mandir, Gorakhpur",
+      "nameDevanagari": "हनुमान मंदिर, गोरखपुर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "हनुमान मंदिर, गोरखपुर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-hanuman-mandir-betiyahata.json"
+    },
+    {
+      "id": "hanuman-mandir-ip-extension",
+      "slug": "hanuman-mandir-ip-extension",
+      "name": "Hanuman Mandir",
+      "nameDevanagari": "हनुमान मंदिर, आईपी ​​एक्सटेंशन",
+      "dhamRegion": "kashi",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "हनुमान मंदिर, आईपी ​​एक्सटेंशन",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-hanuman-mandir-ip-extension.json"
+    },
+    {
+      "id": "hanuman-mandir-bhimashankar",
+      "slug": "hanuman-mandir-bhimashankar",
+      "name": "Shri Hanuman Mandir",
+      "nameDevanagari": "श्री हनुमान मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री हनुमान मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-hanuman-mandir-bhimashankar.json"
+    },
+    {
+      "id": "hanuman-mandir-sobh",
+      "slug": "hanuman-mandir-sobh",
+      "name": "Hanuman Mandir Sobh",
+      "nameDevanagari": "हनुमान मंदिर, सोभ",
+      "dhamRegion": "kashi",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "हनुमान मंदिर, सोभ",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-hanuman-mandir-sobh.json"
+    },
+    {
+      "id": "iskcon-mayapur",
+      "slug": "iskcon-mayapur",
+      "name": "ISKCON Mayapur",
+      "nameDevanagari": "इस्कॉन मायापुर",
+      "dhamRegion": "govardhan",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "इस्कॉन मायापुर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-iskcon-mayapur.json"
+    },
+    {
+      "id": "hanuman-vatika",
+      "slug": "hanuman-vatika",
+      "name": "Hanuman Vatika",
+      "nameDevanagari": "हनुमान वाटिका",
+      "dhamRegion": "puri",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "हनुमान वाटिका",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-hanuman-vatika.json"
+    },
+    {
+      "id": "hatu-mata-temple",
+      "slug": "hatu-mata-temple",
+      "name": "Hatu Mata Temple",
+      "nameDevanagari": "हाटू माता मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "हाटू माता मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-hatu-mata-temple.json"
+    },
+    {
+      "id": "iskcon-chennai",
+      "slug": "iskcon-chennai",
+      "name": "ISKCON Chennai",
+      "nameDevanagari": "इस्कॉन चेन्नई",
+      "dhamRegion": "puri",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "इस्कॉन चेन्नई",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-iskcon-chennai.json"
+    },
+    {
+      "id": "hutheesing-jain-mandir",
+      "slug": "hutheesing-jain-mandir",
+      "name": "Hutheesing Jain Mandir",
+      "nameDevanagari": "हुथीसिंग जैन मंदिर",
+      "dhamRegion": "kashi",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "हुथीसिंग जैन मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-hutheesing-jain-mandir.json"
+    },
+    {
+      "id": "hinglaj-mata-mandir-delhi",
+      "slug": "hinglaj-mata-mandir-delhi",
+      "name": "Shri Hinglaj Bhawani Mandir",
+      "nameDevanagari": "श्री हिंगलाज भवानी मंदिर",
+      "dhamRegion": "kashi",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री हिंगलाज भवानी मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-hinglaj-mata-mandir-delhi.json"
+    },
+    {
+      "id": "ichhapuran-balaji-mandir",
+      "slug": "ichhapuran-balaji-mandir",
+      "name": "Ichhapuran Balaji Mandir",
+      "nameDevanagari": "इच्छापूर्ण बालाजी मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "इच्छापूर्ण बालाजी मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-ichhapuran-balaji-mandir.json"
+    },
+    {
+      "id": "iskcon-temple-bengaluru",
+      "slug": "iskcon-temple-bengaluru",
+      "name": "ISKCON Temple Bengaluru",
+      "nameDevanagari": "इस्कॉन मंदिर बेंगलुरु",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "इस्कॉन मंदिर बेंगलुरु",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-iskcon-temple-bengaluru.json"
+    },
+    {
+      "id": "iskcon-temple-kanpur",
+      "slug": "iskcon-temple-kanpur",
+      "name": "ISKCON Temple Kanpur",
+      "nameDevanagari": "इस्कॉन मंदिर कानपुर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "इस्कॉन मंदिर कानपुर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-iskcon-temple-kanpur.json"
+    },
+    {
+      "id": "hanuman-mandir-indrapuram",
+      "slug": "hanuman-mandir-indrapuram",
+      "name": "Hanuman Mandir, Indrapuram",
+      "nameDevanagari": "हनुमान मंदिर, इंद्रपुरम",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "हनुमान मंदिर, इंद्रपुरम",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-hanuman-mandir-indrapuram.json"
+    },
+    {
+      "id": "iskcon-temple-chowpatty",
+      "slug": "iskcon-temple-chowpatty",
+      "name": "ISKCON Chowpatty",
+      "nameDevanagari": "इस्कॉन चौपाटी",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "इस्कॉन चौपाटी",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-iskcon-temple-chowpatty.json"
+    },
+    {
+      "id": "iskcon-temple-noida",
+      "slug": "iskcon-temple-noida",
+      "name": "Noida ISKCON Mandir",
+      "nameDevanagari": "नोयडा इस्कॉन मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "नोयडा इस्कॉन मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-iskcon-temple-noida.json"
+    },
+    {
+      "id": "iskcon-temple-ghaziabad",
+      "slug": "iskcon-temple-ghaziabad",
+      "name": "ISKCON Temple Ghaziabad",
+      "nameDevanagari": "इस्कॉन मंदिर गाजियाबाद",
+      "dhamRegion": "puri",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "इस्कॉन मंदिर गाजियाबाद",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-iskcon-temple-ghaziabad.json"
+    },
+    {
+      "id": "iskcon-temple-delhi",
+      "slug": "iskcon-temple-delhi",
+      "name": "ISKCON Temple Delhi",
+      "nameDevanagari": "इस्कॉन मंदिर दिल्ली",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "इस्कॉन मंदिर दिल्ली",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-iskcon-temple-delhi.json"
+    },
+    {
+      "id": "iskcon-temple-punjabi-bagh",
+      "slug": "iskcon-temple-punjabi-bagh",
+      "name": "Sri Sri Radha Govind Ji Mandir",
+      "nameDevanagari": "श्री श्री राधा गोविंद जी मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री श्री राधा गोविंद जी मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-iskcon-temple-punjabi-bagh.json"
+    },
+    {
+      "id": "iskcon-temple-rohini",
+      "slug": "iskcon-temple-rohini",
+      "name": "ISKCON Temple Rohini",
+      "nameDevanagari": "इस्कॉन टेंपल रोहिणी",
+      "dhamRegion": "puri",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "इस्कॉन टेंपल रोहिणी",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-iskcon-temple-rohini.json"
+    },
+    {
+      "id": "jagdish-mandir",
+      "slug": "jagdish-mandir",
+      "name": "Jagdish Mandir",
+      "nameDevanagari": "जगदीश मंदिर",
+      "dhamRegion": "govardhan",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "जगदीश मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-jagdish-mandir.json"
+    },
+    {
+      "id": "jalla-hanuman-mandir",
+      "slug": "jalla-hanuman-mandir",
+      "name": "Jalla Hanuman Mandir",
+      "nameDevanagari": "जल्ला हनुमान मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "जल्ला हनुमान मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-jalla-hanuman-mandir.json"
+    },
+    {
+      "id": "jageshwari-mata-mandir",
+      "slug": "jageshwari-mata-mandir",
+      "name": "Jageshwari Mata Mandir",
+      "nameDevanagari": "जागेश्वरी माता मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "जागेश्वरी माता मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-jageshwari-mata-mandir.json"
+    },
+    {
+      "id": "kaal-bhairav-mandir-varanasi",
+      "slug": "kaal-bhairav-mandir-varanasi",
+      "name": "Kaal Bhairav ​​Mandir, Varanasi",
+      "nameDevanagari": "काल भैरव मंदिर, वाराणसी",
+      "dhamRegion": "kashi",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "काल भैरव मंदिर, वाराणसी",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-kaal-bhairav-mandir-varanasi.json"
+    },
+    {
+      "id": "kainchi-dham",
+      "slug": "kainchi-dham",
+      "name": "Kainchi Dham",
+      "nameDevanagari": "कैंची धाम",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "कैंची धाम",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-kainchi-dham.json"
+    },
+    {
+      "id": "kalaram-mandir",
+      "slug": "kalaram-mandir",
+      "name": "Shri Kalaram Mandir",
+      "nameDevanagari": "श्री कालाराम मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री कालाराम मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-kalaram-mandir.json"
+    },
+    {
+      "id": "jagannath-dham",
+      "slug": "jagannath-dham",
+      "name": "Jagannath Dham",
+      "nameDevanagari": "जगन्नाथ धाम",
+      "dhamRegion": "govardhan",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "जगन्नाथ धाम",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-jagannath-dham.json"
+    },
+    {
+      "id": "jagannath-mandir-ahmedabad",
+      "slug": "jagannath-mandir-ahmedabad",
+      "name": "Shree Jagannathji Mandir",
+      "nameDevanagari": "श्री जगन्नाथजी मंदिर",
+      "dhamRegion": "puri",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री जगन्नाथजी मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-jagannath-mandir-ahmedabad.json"
+    },
+    {
+      "id": "jambudweep",
+      "slug": "jambudweep",
+      "name": "Jambudweep Tirth",
+      "nameDevanagari": "जम्बूद्वीप तीर्थ",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "जम्बूद्वीप तीर्थ",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-jambudweep.json"
+    },
+    {
+      "id": "kali-bahan-mandir",
+      "slug": "kali-bahan-mandir",
+      "name": "Kali Bahan Mandir",
+      "nameDevanagari": "काली बांह मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "काली बांह मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-kali-bahan-mandir.json"
+    },
+    {
+      "id": "kadyawaril-ganapati-temple",
+      "slug": "kadyawaril-ganapati-temple",
+      "name": "Kadyawaril Ganapati Temple",
+      "nameDevanagari": "कड्यावरिल गणपति मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "कड्यावरिल गणपति मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-kadyawaril-ganapati-temple.json"
+    },
+    {
+      "id": "jakhu-hanuman-mandir",
+      "slug": "jakhu-hanuman-mandir",
+      "name": "Jakhu Hanuman Mandir Shimla",
+      "nameDevanagari": "जाखू हनुमान मंदिर शिमला",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "जाखू हनुमान मंदिर शिमला",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-jakhu-hanuman-mandir.json"
+    },
+    {
+      "id": "jeen-mata-mandir",
+      "slug": "jeen-mata-mandir",
+      "name": "Jeen Mata Mandir",
+      "nameDevanagari": "जीण माता मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "जीण माता मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-jeen-mata-mandir.json"
+    },
+    {
+      "id": "kaal-bhairav-mandir-ujjain",
+      "slug": "kaal-bhairav-mandir-ujjain",
+      "name": "Kaal Bhairav Mandir Ujjain",
+      "nameDevanagari": "कालभैरव मंदिर उज्जैन",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "कालभैरव मंदिर उज्जैन",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-kaal-bhairav-mandir-ujjain.json"
+    },
+    {
+      "id": "jhandewalan",
+      "slug": "jhandewalan",
+      "name": "Jhandewalan",
+      "nameDevanagari": "झंडेवालान",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "झंडेवालान",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-jhandewalan.json"
+    },
+    {
+      "id": "kadyavarcha-ganpati-matheran",
+      "slug": "kadyavarcha-ganpati-matheran",
+      "name": "Kadyavarcha Ganpati Matheran",
+      "nameDevanagari": "कड्यावरचा गणपति माथेरान",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "कड्यावरचा गणपति माथेरान",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-kadyavarcha-ganpati-matheran.json"
+    },
+    {
+      "id": "jagannath-mandir-hauz-khas",
+      "slug": "jagannath-mandir-hauz-khas",
+      "name": "Shri Jagannath Mandir",
+      "nameDevanagari": "श्री जगन्नाथ मंदिर",
+      "dhamRegion": "puri",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री जगन्नाथ मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-jagannath-mandir-hauz-khas.json"
+    },
+    {
+      "id": "jagannath-mandir-vaishali",
+      "slug": "jagannath-mandir-vaishali",
+      "name": "Shri Jagannath Mandir",
+      "nameDevanagari": "श्री जगन्नाथ मंदिर",
+      "dhamRegion": "puri",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री जगन्नाथ मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-jagannath-mandir-vaishali.json"
+    },
+    {
+      "id": "kalighat-mandir",
+      "slug": "kalighat-mandir",
+      "name": "Kalighat Mandir",
+      "nameDevanagari": "कालीघाट मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "कालीघाट मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-kalighat-mandir.json"
+    },
+    {
+      "id": "kali-mandir-sikandra",
+      "slug": "kali-mandir-sikandra",
+      "name": "Kali Mandir, Sikandra",
+      "nameDevanagari": "काली मंदिर, सिकंदरा आगरा",
+      "dhamRegion": "puri",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "काली मंदिर, सिकंदरा आगरा",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-kali-mandir-sikandra.json"
+    },
+    {
+      "id": "kalyana-venkateswara-temple-narayanavanam",
+      "slug": "kalyana-venkateswara-temple-narayanavanam",
+      "name": "Kalyana Venkateswara Temple Narayanavanam",
+      "nameDevanagari": "कल्याण वेंकटेश्वर मंदिर नारायणवनम",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "कल्याण वेंकटेश्वर मंदिर नारायणवनम",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-kalyana-venkateswara-temple-narayanavanam.json"
+    },
+    {
+      "id": "kalika-mandir-nashik",
+      "slug": "kalika-mandir-nashik",
+      "name": "Shri Kalika Mandir",
+      "nameDevanagari": "श्री कालिका मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री कालिका मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-kalika-mandir-nashik.json"
+    },
+    {
+      "id": "kanipakam-vinayaka-temple",
+      "slug": "kanipakam-vinayaka-temple",
+      "name": "Kanipakam Vinayaka Temple",
+      "nameDevanagari": "कनिपाकम विनायक मंदिर",
+      "dhamRegion": "kashi",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "कनिपाकम विनायक मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-kanipakam-vinayaka-temple.json"
+    },
+    {
+      "id": "kandariya-mahadev-mandir",
+      "slug": "kandariya-mahadev-mandir",
+      "name": "Kandariya Mahadev Mandir",
+      "nameDevanagari": "कंदरिया महादेव मंदिर",
+      "dhamRegion": "kashi",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "कंदरिया महादेव मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-kandariya-mahadev-mandir.json"
+    },
+    {
+      "id": "kapila-theertham",
+      "slug": "kapila-theertham",
+      "name": "Kapila Theertham",
+      "nameDevanagari": "कपिला तीर्थम",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "कपिला तीर्थम",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-kapila-theertham.json"
+    },
+    {
+      "id": "kamakhya-temple",
+      "slug": "kamakhya-temple",
+      "name": "Kamakhya Temple",
+      "nameDevanagari": "कामाख्या मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "कामाख्या मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-kamakhya-temple.json"
+    },
+    {
+      "id": "kedarnath",
+      "slug": "kedarnath",
+      "name": "Kedarnath",
+      "nameDevanagari": "केदारनाथ",
+      "dhamRegion": "himalayas",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "केदारनाथ",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-kedarnath.json"
+    },
+    {
+      "id": "kankaali-mata-mandir",
+      "slug": "kankaali-mata-mandir",
+      "name": "Kankaali Mata Mandir",
+      "nameDevanagari": "कंकाली माता मन्दिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "कंकाली माता मन्दिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-kankaali-mata-mandir.json"
+    },
+    {
+      "id": "kasar-devi-mandir",
+      "slug": "kasar-devi-mandir",
+      "name": "Kasar Devi Mandir",
+      "nameDevanagari": "कसार देवी मंदिर",
+      "dhamRegion": "kashi",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "कसार देवी मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-kasar-devi-mandir.json"
+    },
+    {
+      "id": "kankali-devi-mandir",
+      "slug": "kankali-devi-mandir",
+      "name": "Kankali Devi Mandir",
+      "nameDevanagari": "कंकाली देवी मंदिर",
+      "dhamRegion": "kashi",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "कंकाली देवी मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-kankali-devi-mandir.json"
+    },
+    {
+      "id": "kashtabhanjan-dev-hanumanji-mandir",
+      "slug": "kashtabhanjan-dev-hanumanji-mandir",
+      "name": "Kashtabhanjan Dev Hanumanji Mandir",
+      "nameDevanagari": "कष्टभंजन देव हनुमानजी मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "कष्टभंजन देव हनुमानजी मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-kashtabhanjan-dev-hanumanji-mandir.json"
+    },
+    {
+      "id": "khatu-shyam-mandir",
+      "slug": "khatu-shyam-mandir",
+      "name": "Khatu Shyam Mandir",
+      "nameDevanagari": "खाटू श्याम मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "खाटू श्याम मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-khatu-shyam-mandir.json"
+    },
+    {
+      "id": "khirchor-gopinath",
+      "slug": "khirchor-gopinath",
+      "name": "Khirchor Gopinath",
+      "nameDevanagari": "खीरचोर गोपीनाथ",
+      "dhamRegion": "vrindavan",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "खीरचोर गोपीनाथ",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-khirchor-gopinath.json"
+    },
+    {
+      "id": "kasba-ganapati-mandir-pune",
+      "slug": "kasba-ganapati-mandir-pune",
+      "name": "Shri Kasba Ganpati Mandir",
+      "nameDevanagari": "श्री कसबा गणपति मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री कसबा गणपति मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-kasba-ganapati-mandir-pune.json"
+    },
+    {
+      "id": "kokilavan-shani-mandir",
+      "slug": "kokilavan-shani-mandir",
+      "name": "Kokilavan Shani Mandir",
+      "nameDevanagari": "कोकिलावन शनि मंदिर",
+      "dhamRegion": "mathura",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "कोकिलावन शनि मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-kokilavan-shani-mandir.json"
+    },
+    {
+      "id": "khajrana-ganesh-mandir",
+      "slug": "khajrana-ganesh-mandir",
+      "name": "Khajrana Ganesh Mandir",
+      "nameDevanagari": "खजराना गणेश मंदिर",
+      "dhamRegion": "puri",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "खजराना गणेश मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-khajrana-ganesh-mandir.json"
+    },
+    {
+      "id": "kheer-bhawani-mandir",
+      "slug": "kheer-bhawani-mandir",
+      "name": "Shri Kheer Bhawani Durga Mandir",
+      "nameDevanagari": "श्री खीर भवानी दुर्गा मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री खीर भवानी दुर्गा मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-kheer-bhawani-mandir.json"
+    },
+    {
+      "id": "khodaldham",
+      "slug": "khodaldham",
+      "name": "Khodaldham",
+      "nameDevanagari": "खोडलधाम",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "खोडलधाम",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-khodaldham.json"
+    },
+    {
+      "id": "karni-mata-mandir-udaipur",
+      "slug": "karni-mata-mandir-udaipur",
+      "name": "Karni Mata Mandir, Udaipur",
+      "nameDevanagari": "करणी माता मंदिर, उदयपुर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "करणी माता मंदिर, उदयपुर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-karni-mata-mandir-udaipur.json"
+    },
+    {
+      "id": "kiratpur-sahib",
+      "slug": "kiratpur-sahib",
+      "name": "Kiratpur Sahib",
+      "nameDevanagari": "कीरतपुर साहिब",
+      "dhamRegion": "puri",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "कीरतपुर साहिब",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-kiratpur-sahib.json"
+    },
+    {
+      "id": "khole-ke-hanumanji",
+      "slug": "khole-ke-hanumanji",
+      "name": "Khole Ke Hanuman Ji",
+      "nameDevanagari": "खोले के हनुमान जी",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "खोले के हनुमान जी",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-khole-ke-hanumanji.json"
+    },
+    {
+      "id": "langde-ki-chowki",
+      "slug": "langde-ki-chowki",
+      "name": "Langde Ki Chowki",
+      "nameDevanagari": "लंगड़े की चौकी",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "लंगड़े की चौकी",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-langde-ki-chowki.json"
+    },
+    {
+      "id": "krishna-dham-mandir",
+      "slug": "krishna-dham-mandir",
+      "name": "Krishna Dham Mandir",
+      "nameDevanagari": "कृष्ण धाम मंदिर",
+      "dhamRegion": "vrindavan",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "कृष्ण धाम मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-krishna-dham-mandir.json"
+    },
+    {
+      "id": "maa-daat-kali-temple",
+      "slug": "maa-daat-kali-temple",
+      "name": "Maa Daat Kali Temple",
+      "nameDevanagari": "माँ डाट काली मंदिर",
+      "dhamRegion": "himalayas",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "माँ डाट काली मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-maa-daat-kali-temple.json"
+    },
+    {
+      "id": "lenyadri-ganapati-temple",
+      "slug": "lenyadri-ganapati-temple",
+      "name": "Lenyadri Ganapati Temple",
+      "nameDevanagari": "लेन्याद्री गणपति मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "लेन्याद्री गणपति मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-lenyadri-ganapati-temple.json"
+    },
+    {
+      "id": "laxmi-narayan-mandir-tapovan",
+      "slug": "laxmi-narayan-mandir-tapovan",
+      "name": "Shri Laxmi Narayan Mandir",
+      "nameDevanagari": "श्री लक्ष्मी नारायण मंदिर",
+      "dhamRegion": "dwarka",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री लक्ष्मी नारायण मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-laxmi-narayan-mandir-tapovan.json"
+    },
+    {
+      "id": "maa-bata-mangala-temple",
+      "slug": "maa-bata-mangala-temple",
+      "name": "Maa Bata Mangala Temple",
+      "nameDevanagari": "माँ बाट मंगला मंदिर",
+      "dhamRegion": "puri",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "माँ बाट मंगला मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-maa-bata-mangala-temple.json"
+    },
+    {
+      "id": "maa-chinmastike-mandir",
+      "slug": "maa-chinmastike-mandir",
+      "name": "Maa Chinmastike Mandir",
+      "nameDevanagari": "माँ छिन्नमस्ता मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "माँ छिन्नमस्ता मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-maa-chinmastike-mandir.json"
+    },
+    {
+      "id": "lingaraj-temple",
+      "slug": "lingaraj-temple",
+      "name": "Shri Lingaraj Mandir",
+      "nameDevanagari": "श्री लिंगराज मंदिर",
+      "dhamRegion": "puri",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री लिंगराज मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-lingaraj-temple.json"
+    },
+    {
+      "id": "maa-sharda-temple-maihar",
+      "slug": "maa-sharda-temple-maihar",
+      "name": "Maa Sharda Mandir",
+      "nameDevanagari": "माँ शारदा मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "माँ शारदा मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-maa-sharda-temple-maihar.json"
+    },
+    {
+      "id": "laungpur-siddh-baba-mandir",
+      "slug": "laungpur-siddh-baba-mandir",
+      "name": "Shri Laungpur Siddh Baba Mandir",
+      "nameDevanagari": "श्री लौंगपुर सिद्ध बाबा मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री लौंगपुर सिद्ध बाबा मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-laungpur-siddh-baba-mandir.json"
+    },
+    {
+      "id": "maa-dewri-mandir",
+      "slug": "maa-dewri-mandir",
+      "name": "Maa Dewri Mandir",
+      "nameDevanagari": "माँ देवड़ी मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "माँ देवड़ी मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-maa-dewri-mandir.json"
+    },
+    {
+      "id": "maan-mandir",
+      "slug": "maan-mandir",
+      "name": "Maan Mandir",
+      "nameDevanagari": "मान मन्दिर",
+      "dhamRegion": "barsana",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "मान मन्दिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-maan-mandir.json"
+    },
+    {
+      "id": "maa-durga-mandir",
+      "slug": "maa-durga-mandir",
+      "name": "Mohan Nagar Maa Durga Mandir",
+      "nameDevanagari": "मोहन नगर माँ दुर्गा मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "मोहन नगर माँ दुर्गा मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-maa-durga-mandir.json"
+    },
+    {
+      "id": "mahakaleshwar",
+      "slug": "mahakaleshwar",
+      "name": "Mahakaleshwar",
+      "nameDevanagari": "महाकालेश्वर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "महाकालेश्वर ज्योतिर्लिंग भगवान शिव को समर्पित एक हिंदू मंदिर है जिसे 12 ज्योतिर्लिंग में से तीसरा प्रमुख ज्योतिर्लि",
+      "deity": "महाकालेश्वर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-mahakaleshwar.json"
+    },
+    {
+      "id": "madan-mohan-mandir-karauli",
+      "slug": "madan-mohan-mandir-karauli",
+      "name": "Madan Mohan Mandir Karauli",
+      "nameDevanagari": "मदन मोहन मंदिर करौली",
+      "dhamRegion": "vrindavan",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "मदन मोहन मंदिर करौली",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-madan-mohan-mandir-karauli.json"
+    },
+    {
+      "id": "madapam-hanuman-statue",
+      "slug": "madapam-hanuman-statue",
+      "name": "Madapam Hanuman Statue",
+      "nameDevanagari": "मदपम हनुमान प्रतिमा",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "मदपम हनुमान प्रतिमा",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-madapam-hanuman-statue.json"
+    },
+    {
+      "id": "mahadev-mandir-tambdi-surla",
+      "slug": "mahadev-mandir-tambdi-surla",
+      "name": "Mahadev Mandir Tambdi Surla",
+      "nameDevanagari": "महादेव मंदिर तांबडी सुरला",
+      "dhamRegion": "kashi",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "महादेव मंदिर तांबडी सुरला",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-mahadev-mandir-tambdi-surla.json"
+    },
+    {
+      "id": "madan-mohan-mandir",
+      "slug": "madan-mohan-mandir",
+      "name": "Shri Radha Madan Mohan Mandir",
+      "nameDevanagari": "श्री राधा मदन मोहन मंदिर",
+      "dhamRegion": "vrindavan",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री राधा मदन मोहन मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-madan-mohan-mandir.json"
+    },
+    {
+      "id": "mahakali-mandir-pavagadh",
+      "slug": "mahakali-mandir-pavagadh",
+      "name": "Mahakali Temple, Pavagadh",
+      "nameDevanagari": "महाकाली मंदिर, पावागढ़",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "महाकाली मंदिर, पावागढ़",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-mahakali-mandir-pavagadh.json"
+    },
+    {
+      "id": "mahalakshmi-devasthanam-de-usa",
+      "slug": "mahalakshmi-devasthanam-de-usa",
+      "name": "Mahalakshmi Devasthanam DE USA",
+      "nameDevanagari": "महालक्ष्मी देवस्थानम",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "महालक्ष्मी देवस्थानम",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-mahalakshmi-devasthanam-de-usa.json"
+    },
+    {
+      "id": "mahalakshmi-temple-mumbai",
+      "slug": "mahalakshmi-temple-mumbai",
+      "name": "Shri Mahalakshmi Mandir",
+      "nameDevanagari": "श्री महालक्ष्मी मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री महालक्ष्मी मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-mahalakshmi-temple-mumbai.json"
+    },
+    {
+      "id": "mahalakshmi-temple-pune",
+      "slug": "mahalakshmi-temple-pune",
+      "name": "Mahalakshmi Temple, Pune",
+      "nameDevanagari": "महालक्ष्मी मंदिर, पुणे",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "महालक्ष्मी मंदिर, पुणे",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-mahalakshmi-temple-pune.json"
+    },
+    {
+      "id": "makardhwaj-hanuman-mandir",
+      "slug": "makardhwaj-hanuman-mandir",
+      "name": "Makardhwaj Mandir",
+      "nameDevanagari": "मकरध्वज मंदिर",
+      "dhamRegion": "puri",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "मकरध्वज मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-makardhwaj-hanuman-mandir.json"
+    },
+    {
+      "id": "mallikarjuna-jyotirlinga",
+      "slug": "mallikarjuna-jyotirlinga",
+      "name": "Mallikarjuna Jyotirlinga",
+      "nameDevanagari": "मल्लिकार्जुन ज्योतिर्लिंग",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "मल्लिकार्जुन ज्योतिर्लिंग",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-mallikarjuna-jyotirlinga.json"
+    },
+    {
+      "id": "mahamaya-mandir-bilaspur",
+      "slug": "mahamaya-mandir-bilaspur",
+      "name": "Mahamaya Mandir Bilaspur",
+      "nameDevanagari": "महामाया मंदिर बिलासपुर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "महामाया मंदिर बिलासपुर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-mahamaya-mandir-bilaspur.json"
+    },
+    {
+      "id": "matangeshwar-temple",
+      "slug": "matangeshwar-temple",
+      "name": "Matangeshwar Temple",
+      "nameDevanagari": "मतंगेश्वर मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "मतंगेश्वर मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-matangeshwar-temple.json"
+    },
+    {
+      "id": "mata-mandir-jaimai",
+      "slug": "mata-mandir-jaimai",
+      "name": "Jaimai Mata Mandir",
+      "nameDevanagari": "जायमई माता मंदिर",
+      "dhamRegion": "kashi",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "जायमई माता मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-mata-mandir-jaimai.json"
+    },
+    {
+      "id": "mangla-gauri-temple-gaya",
+      "slug": "mangla-gauri-temple-gaya",
+      "name": "Mangla Gauri Temple Gaya",
+      "nameDevanagari": "मंगला गौरी मंदिर गया",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "मंगला गौरी मंदिर गया",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-mangla-gauri-temple-gaya.json"
+    },
+    {
+      "id": "mahalsa-narayani-temple-mardol",
+      "slug": "mahalsa-narayani-temple-mardol",
+      "name": "Mahalsa Narayani Temple, Mardol",
+      "nameDevanagari": "महालसा नारायणी मंदिर, मर्डोल",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "महालसा नारायणी मंदिर, मर्डोल",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-mahalsa-narayani-temple-mardol.json"
+    },
+    {
+      "id": "mehandipur-balaji",
+      "slug": "mehandipur-balaji",
+      "name": "Mehandipur Balaji",
+      "nameDevanagari": "मेहंदीपुर बालाजी",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "मेहंदीपुर बालाजी",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-mehandipur-balaji.json"
+    },
+    {
+      "id": "manokamna-hanuman-mandir-patna",
+      "slug": "manokamna-hanuman-mandir-patna",
+      "name": "Mahavir Mandir, Patna",
+      "nameDevanagari": "महावीर मंदिर, पटना",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "महावीर मंदिर, पटना",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-manokamna-hanuman-mandir-patna.json"
+    },
+    {
+      "id": "mansa-devi-panchkula",
+      "slug": "mansa-devi-panchkula",
+      "name": "Mansa Devi Panchkula",
+      "nameDevanagari": "मनसा देवी पंचकुला",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "मनसा देवी पंचकुला",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-mansa-devi-panchkula.json"
+    },
+    {
+      "id": "mukti-dham-mukam",
+      "slug": "mukti-dham-mukam",
+      "name": "Mukti Dham, Mukam",
+      "nameDevanagari": "मुक्ति धाम, मुकाम",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "मुक्ति धाम, मुकाम",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-mukti-dham-mukam.json"
+    },
+    {
+      "id": "mundeshwari-mandir",
+      "slug": "mundeshwari-mandir",
+      "name": "Mundeshwari Mandir",
+      "nameDevanagari": "मुंडेश्वरी मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "मुंडेश्वरी मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-mundeshwari-mandir.json"
+    },
+    {
+      "id": "mukteshwar-dham",
+      "slug": "mukteshwar-dham",
+      "name": "Mukteshwar Dham",
+      "nameDevanagari": "मुक्तेश्वर धाम",
+      "dhamRegion": "himalayas",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "मुक्तेश्वर धाम",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-mukteshwar-dham.json"
+    },
+    {
+      "id": "manan-dham",
+      "slug": "manan-dham",
+      "name": "Shree Manan Dham",
+      "nameDevanagari": "श्री मनन धाम",
+      "dhamRegion": "vrindavan",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री मनन धाम",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-manan-dham.json"
+    },
+    {
+      "id": "moti-dungri-temple",
+      "slug": "moti-dungri-temple",
+      "name": "Moti Dungri Ganesh Ji Temple",
+      "nameDevanagari": "मोती डूंगरी गणेश जी मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "मोती डूंगरी गणेश जी मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-moti-dungri-temple.json"
+    },
+    {
+      "id": "nagchandreshwar-mandir",
+      "slug": "nagchandreshwar-mandir",
+      "name": "Nagchandreshwar Mandir",
+      "nameDevanagari": "नागचंद्रेश्वर मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "नागचंद्रेश्वर मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-nagchandreshwar-mandir.json"
+    },
+    {
+      "id": "mangal-mahadev-birla-kanan",
+      "slug": "mangal-mahadev-birla-kanan",
+      "name": "Mangal Mahadev Birla Kanan",
+      "nameDevanagari": "मंगल महादेव बिरला कानन",
+      "dhamRegion": "puri",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "मंगल महादेव बिरला कानन",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-mangal-mahadev-birla-kanan.json"
+    },
+    {
+      "id": "namakkal-anjaneyar-mandir",
+      "slug": "namakkal-anjaneyar-mandir",
+      "name": "Namakkal Anjaneyar Mandir",
+      "nameDevanagari": "नमक्कल अंजनेयार मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "नमक्कल अंजनेयार मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-namakkal-anjaneyar-mandir.json"
+    },
+    {
+      "id": "nageshwar-jyotirlinga",
+      "slug": "nageshwar-jyotirlinga",
+      "name": "Nageshwar Jyotirlinga",
+      "nameDevanagari": "नागेश्वर ज्योतिर्लिंग",
+      "dhamRegion": "dwarka",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "नागेश्वर ज्योतिर्लिंग",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-nageshwar-jyotirlinga.json"
+    },
+    {
+      "id": "nandan-pahar",
+      "slug": "nandan-pahar",
+      "name": "Nandan Pahar",
+      "nameDevanagari": "नंदन पहाड़ मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "नंदन पहाड़ मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-nandan-pahar.json"
+    },
+    {
+      "id": "nanganallur-anjaneyar-temple",
+      "slug": "nanganallur-anjaneyar-temple",
+      "name": "Nanganallur Anjaneya Temple",
+      "nameDevanagari": "नंगनल्लूर अंजनेय मंदिर",
+      "dhamRegion": "puri",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "नंगनल्लूर अंजनेय मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-nanganallur-anjaneyar-temple.json"
+    },
+    {
+      "id": "narasimha-temple-puri",
+      "slug": "narasimha-temple-puri",
+      "name": "Narasimha Temple Puri",
+      "nameDevanagari": "नरसिम्हा मंदिर पुरी",
+      "dhamRegion": "puri",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "नरसिम्हा मंदिर पुरी",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-narasimha-temple-puri.json"
+    },
+    {
+      "id": "neerputhoor-mahadeva-temple",
+      "slug": "neerputhoor-mahadeva-temple",
+      "name": "Neerputhoor Mahadeva Temple",
+      "nameDevanagari": "नीरपुथूर महादेव मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "नीरपुथूर महादेव मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-neerputhoor-mahadeva-temple.json"
+    },
+    {
+      "id": "naulakha-mandir",
+      "slug": "naulakha-mandir",
+      "name": "Naulakha Temple",
+      "nameDevanagari": "नौलखा मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "नौलखा मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-naulakha-mandir.json"
+    },
+    {
+      "id": "neelkanth-shiv-mandir-bishanpura",
+      "slug": "neelkanth-shiv-mandir-bishanpura",
+      "name": "Shri Neelkanth Shiv Mandir",
+      "nameDevanagari": "श्री नीलकंठ शिव मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री नीलकंठ शिव मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-neelkanth-shiv-mandir-bishanpura.json"
+    },
+    {
+      "id": "panchmukhi-hanuman-mandir-laxman-dungri",
+      "slug": "panchmukhi-hanuman-mandir-laxman-dungri",
+      "name": "Shri Panchmukhi Hanuman Mandir",
+      "nameDevanagari": "श्री पंचमुखी हनुमान मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री पंचमुखी हनुमान मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-panchmukhi-hanuman-mandir-laxman-dungri.json"
+    },
+    {
+      "id": "omkareshwar-jyotirlinga",
+      "slug": "omkareshwar-jyotirlinga",
+      "name": "Omkareshwar Jyotirlinga",
+      "nameDevanagari": "ॐकारेश्वर ज्योतिर्लिंग",
+      "dhamRegion": "kashi",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "ॐकारेश्वर ज्योतिर्लिंग",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-omkareshwar-jyotirlinga.json"
+    },
+    {
+      "id": "new-delhi-kalibari",
+      "slug": "new-delhi-kalibari",
+      "name": "New Delhi Kalibari",
+      "nameDevanagari": "नई दिल्ली कालीबाड़ी",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "नई दिल्ली कालीबाड़ी",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-new-delhi-kalibari.json"
+    },
+    {
+      "id": "nilparvat-temples",
+      "slug": "nilparvat-temples",
+      "name": "Nilparvat Temples",
+      "nameDevanagari": "नीलपर्वत मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "नीलपर्वत मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-nilparvat-temples.json"
+    },
+    {
+      "id": "panki-hanuman-mandir",
+      "slug": "panki-hanuman-mandir",
+      "name": "Panki Hanuman Mandir",
+      "nameDevanagari": "पनकी हनुमान मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "पनकी हनुमान मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-panki-hanuman-mandir.json"
+    },
+    {
+      "id": "padmanabhaswamy-temple",
+      "slug": "padmanabhaswamy-temple",
+      "name": "Padmanabhaswamy Temple",
+      "nameDevanagari": "पद्मनाभस्वामी मंदिर",
+      "dhamRegion": "kashi",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "पद्मनाभस्वामी मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-padmanabhaswamy-temple.json"
+    },
+    {
+      "id": "noida-kalibari",
+      "slug": "noida-kalibari",
+      "name": "Noida Kalibari",
+      "nameDevanagari": "नोयडा कालीबाड़ी",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "नोयडा कालीबाड़ी",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-noida-kalibari.json"
+    },
+    {
+      "id": "narsingh-mandir-joshimath",
+      "slug": "narsingh-mandir-joshimath",
+      "name": "Narsingh Mandir, Joshimath",
+      "nameDevanagari": "नरसिंह मंदिर, जोशीमठ",
+      "dhamRegion": "himalayas",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "नरसिंह मंदिर, जोशीमठ",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-narsingh-mandir-joshimath.json"
+    },
+    {
+      "id": "parinirvana-stupa-mandir",
+      "slug": "parinirvana-stupa-mandir",
+      "name": "Parinirvana Stupa Mandir",
+      "nameDevanagari": "परिनिर्वान स्तुप मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "परिनिर्वान स्तुप मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-parinirvana-stupa-mandir.json"
+    },
+    {
+      "id": "neelam-mata-mandir",
+      "slug": "neelam-mata-mandir",
+      "name": "Shri Neelam Mata Vaishno Mandir",
+      "nameDevanagari": "श्री नीलम माता वैष्णो मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री नीलम माता वैष्णो मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-neelam-mata-mandir.json"
+    },
+    {
+      "id": "naya-hanuman-mandir",
+      "slug": "naya-hanuman-mandir",
+      "name": "Naya Hanuman Mandir",
+      "nameDevanagari": "नया हनुमान मंदिर",
+      "dhamRegion": "ayodhya",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "नया हनुमान मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-naya-hanuman-mandir.json"
+    },
+    {
+      "id": "pahua-wali-mata",
+      "slug": "pahua-wali-mata",
+      "name": "Pahua Wali Mata",
+      "nameDevanagari": "पहुआ वाली माता",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "पहुआ वाली माता",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-pahua-wali-mata.json"
+    },
+    {
+      "id": "panchmukhi-hanuman-mandir-rameshwaram",
+      "slug": "panchmukhi-hanuman-mandir-rameshwaram",
+      "name": "Panchmukhi Hanuman Mandir, Rameshwaram",
+      "nameDevanagari": "पंचमुखी हनुमान मंदिर, रामेश्वरम",
+      "dhamRegion": "kashi",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "पंचमुखी हनुमान मंदिर, रामेश्वरम",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-panchmukhi-hanuman-mandir-rameshwaram.json"
+    },
+    {
+      "id": "panchwati",
+      "slug": "panchwati",
+      "name": "Panchwati",
+      "nameDevanagari": "पंचवटी",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "पंचवटी",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-panchwati.json"
+    },
+    {
+      "id": "paritala-anjaneya-swamy-temple",
+      "slug": "paritala-anjaneya-swamy-temple",
+      "name": "Paritala Anjaneya Swamy Temple",
+      "nameDevanagari": "परिताल अंजनेय स्वामी मंदिर",
+      "dhamRegion": "puri",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "परिताल अंजनेय स्वामी मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-paritala-anjaneya-swamy-temple.json"
+    },
+    {
+      "id": "parushram-mandir-trimbak",
+      "slug": "parushram-mandir-trimbak",
+      "name": "Bhagwan Parshuram Mandir",
+      "nameDevanagari": "भगवान परशुराम मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "भगवान परशुराम मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-parushram-mandir-trimbak.json"
+    },
+    {
+      "id": "parshuram-mandir-chiplun",
+      "slug": "parshuram-mandir-chiplun",
+      "name": "Parshuram Mandir Chiplun",
+      "nameDevanagari": "परशुराम मंदिर चिपलुन",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "परशुराम मंदिर चिपलुन",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-parshuram-mandir-chiplun.json"
+    },
+    {
+      "id": "pilua-hanuman-temple",
+      "slug": "pilua-hanuman-temple",
+      "name": "Pilua Hanuman Temple",
+      "nameDevanagari": "पिलुआ हनुमान मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "पिलुआ हनुमान मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-pilua-hanuman-temple.json"
+    },
+    {
+      "id": "pashchim-delhi-kalibari",
+      "slug": "pashchim-delhi-kalibari",
+      "name": "Pashchim Delhi Kalibari",
+      "nameDevanagari": "पश्चिम दिल्ली कालीबाड़ी",
+      "dhamRegion": "puri",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "पश्चिम दिल्ली कालीबाड़ी",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-pashchim-delhi-kalibari.json"
+    },
+    {
+      "id": "prachin-kaal-bhairav-mandir",
+      "slug": "prachin-kaal-bhairav-mandir",
+      "name": "Prachin Kaal Bhairav Mandir",
+      "nameDevanagari": "प्राचीन काल भैरव मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "प्राचीन काल भैरव मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-prachin-kaal-bhairav-mandir.json"
+    },
+    {
+      "id": "pushtipati-ganesh-mandir",
+      "slug": "pushtipati-ganesh-mandir",
+      "name": "Pushtipati Ganesh Mandir",
+      "nameDevanagari": "पुष्टिपति गणेश मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "पुष्टिपति गणेश मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-pushtipati-ganesh-mandir.json"
+    },
+    {
+      "id": "prachin-hanuman-mandir",
+      "slug": "prachin-hanuman-mandir",
+      "name": "Hanuman Mandir, Connaught Place",
+      "nameDevanagari": "हनुमान मंदिर, कनाट प्लेस",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "हनुमान मंदिर, कनाट प्लेस",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-prachin-hanuman-mandir.json"
+    },
+    {
+      "id": "radha-krishna-vivah-sthali",
+      "slug": "radha-krishna-vivah-sthali",
+      "name": "Radha Krishna Vivah Sthali, Vrindavan",
+      "nameDevanagari": "राधा-कृष्ण विवाह स्थली, वृंदावन",
+      "dhamRegion": "vrindavan",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "राधा-कृष्ण विवाह स्थली, वृंदावन",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-radha-krishna-vivah-sthali.json"
+    },
+    {
+      "id": "prachin-hanuman-mandir-vaishali",
+      "slug": "prachin-hanuman-mandir-vaishali",
+      "name": "Prachin Hanuman Mandir Vaishali",
+      "nameDevanagari": "प्राचीन हनुमान मंदिर, वैशाली",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "प्राचीन हनुमान मंदिर, वैशाली",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-prachin-hanuman-mandir-vaishali.json"
+    },
+    {
+      "id": "prachin-ganesh-mandir",
+      "slug": "prachin-ganesh-mandir",
+      "name": "Prachin Ganesh Mandir",
+      "nameDevanagari": "प्राचीन गणेश मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "प्राचीन गणेश मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-prachin-ganesh-mandir.json"
+    },
+    {
+      "id": "prachin-hanuman-mandir-shankar-vihar",
+      "slug": "prachin-hanuman-mandir-shankar-vihar",
+      "name": "Akhand Jyoti Manokamna Siddh Sankat Mochan Prachin Hanuman Mandir",
+      "nameDevanagari": "अखंड ज्योति मनोकामना सिद्ध संकट मोचन प्राचीन हनुमान मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "अखंड ज्योति मनोकामना सिद्ध संकट मोचन प्राचीन हनुमा",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-prachin-hanuman-mandir-shankar-vihar.json"
+    },
+    {
+      "id": "radha-raman-mandir",
+      "slug": "radha-raman-mandir",
+      "name": "Radha Raman Mandir",
+      "nameDevanagari": "राधा रमण मंदिर",
+      "dhamRegion": "vrindavan",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "राधा रमण मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-radha-raman-mandir.json"
+    },
+    {
+      "id": "purnagiri-temple",
+      "slug": "purnagiri-temple",
+      "name": "Purnagiri Temple",
+      "nameDevanagari": "पूर्णागिरी मंदिर",
+      "dhamRegion": "himalayas",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "पूर्णागिरी मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-purnagiri-temple.json"
+    },
+    {
+      "id": "pitambara-peeth",
+      "slug": "pitambara-peeth",
+      "name": "Pitambara Peeth",
+      "nameDevanagari": "पीताम्बरा पीठ",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "पीताम्बरा पीठ",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-pitambara-peeth.json"
+    },
+    {
+      "id": "radha-krishna-mandir-jhadasa-gurugram",
+      "slug": "radha-krishna-mandir-jhadasa-gurugram",
+      "name": "Shri Radha Krishna Mohan Kund Mandir",
+      "nameDevanagari": "श्री राधा कृष्ण मोहन कुंड मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री राधा कृष्ण मोहन कुंड मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-radha-krishna-mandir-jhadasa-gurugram.json"
+    },
+    {
+      "id": "radha-rani-mandir",
+      "slug": "radha-rani-mandir",
+      "name": "Shri Radha Rani Mandir, Barsana",
+      "nameDevanagari": "श्री राधा रानी मंदिर, बरसाना",
+      "dhamRegion": "vrindavan",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री राधा रानी मंदिर, बरसाना",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-radha-rani-mandir.json"
+    },
+    {
+      "id": "prem-mandir",
+      "slug": "prem-mandir",
+      "name": "Prem Mandir",
+      "nameDevanagari": "प्रेम मंदिर",
+      "dhamRegion": "vrindavan",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "प्रेम मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-prem-mandir.json"
+    },
+    {
+      "id": "radha-vallabh-mandir-vrindavan",
+      "slug": "radha-vallabh-mandir-vrindavan",
+      "name": "Radha Vallabh Mandir, Vrindavan",
+      "nameDevanagari": "राधा वल्लभ मंदिर, वृंदावन",
+      "dhamRegion": "vrindavan",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "राधा वल्लभ मंदिर, वृंदावन",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-radha-vallabh-mandir-vrindavan.json"
+    },
+    {
+      "id": "pashupatinath-mandir-mandsaur",
+      "slug": "pashupatinath-mandir-mandsaur",
+      "name": "Pashupatinath Mandir Mandsaur",
+      "nameDevanagari": "पशुपतिनाथ मंदिर मंदसौर",
+      "dhamRegion": "kashi",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "पशुपतिनाथ मंदिर मंदसौर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-pashupatinath-mandir-mandsaur.json"
+    },
+    {
+      "id": "radhanayanmani-mandir",
+      "slug": "radhanayanmani-mandir",
+      "name": "Shri Radhanayanmani Ji Mandir",
+      "nameDevanagari": "श्री राधानयनमणी जी मंदिर",
+      "dhamRegion": "puri",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री राधानयनमणी जी मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-radhanayanmani-mandir.json"
+    },
+    {
+      "id": "ram-mandir-bhimashankar",
+      "slug": "ram-mandir-bhimashankar",
+      "name": "Shri Ram Mandir",
+      "nameDevanagari": "श्री राम मंदिर, भीमाशंकर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री राम मंदिर, भीमाशंकर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-ram-mandir-bhimashankar.json"
+    },
+    {
+      "id": "rajarani-temple",
+      "slug": "rajarani-temple",
+      "name": "Raja-Rani Temple",
+      "nameDevanagari": "राजा-रानी मंदिर",
+      "dhamRegion": "kashi",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "राजा-रानी मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-rajarani-temple.json"
+    },
+    {
+      "id": "ram-mandir-shikohabad",
+      "slug": "ram-mandir-shikohabad",
+      "name": "Shri Ram Mandir",
+      "nameDevanagari": "श्री राम मंदिर, शिकोहाबाद",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "शिकोहाबाद के मेला वाले बाग में टुईयाँ वाले मंदिर के सामने स्थित है, यह नवनिर्मित श्री राम मंदिर जिसे टुईयाँ वाले रा",
+      "deity": "श्री राम मंदिर, शिकोहाबाद",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-ram-mandir-shikohabad.json"
+    },
+    {
+      "id": "ram-mandir-somnath",
+      "slug": "ram-mandir-somnath",
+      "name": "Shri Ram Mandir",
+      "nameDevanagari": "श्री राम मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री राम मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-ram-mandir-somnath.json"
+    },
+    {
+      "id": "sanchi-stupa",
+      "slug": "sanchi-stupa",
+      "name": "Sanchi Stupa",
+      "nameDevanagari": "साँची स्तूप",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "साँची स्तूप",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-sanchi-stupa.json"
+    },
+    {
+      "id": "rameswaram",
+      "slug": "rameswaram",
+      "name": "Rameswaram",
+      "nameDevanagari": "रामेश्वरम",
+      "dhamRegion": "puri",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "रामेश्वरम",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-rameswaram.json"
+    },
+    {
+      "id": "ratangarh-mata-temple",
+      "slug": "ratangarh-mata-temple",
+      "name": "Ratangarh Mata Temple",
+      "nameDevanagari": "रतनगढ़ माता मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "रतनगढ़ माता मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-ratangarh-mata-temple.json"
+    },
+    {
+      "id": "sankta-devi-mandir-lakhimpur",
+      "slug": "sankta-devi-mandir-lakhimpur",
+      "name": "Sankta Devi Mandir Lakhimpur",
+      "nameDevanagari": "संकटा देवी मंदिर लखीमपुर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "संकटा देवी मंदिर लखीमपुर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-sankta-devi-mandir-lakhimpur.json"
+    },
+    {
+      "id": "sakhi-gopal-mandir",
+      "slug": "sakhi-gopal-mandir",
+      "name": "Sakhi Gopal Temple",
+      "nameDevanagari": "साखी गोपाल मंदिर",
+      "dhamRegion": "puri",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "साखी गोपाल मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-sakhi-gopal-mandir.json"
+    },
+    {
+      "id": "sarund-mata-mandir",
+      "slug": "sarund-mata-mandir",
+      "name": "Sarund Mata Mandir",
+      "nameDevanagari": "सरुंड माता मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "सरुंड माता मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-sarund-mata-mandir.json"
+    },
+    {
+      "id": "salasar-balaji-mandir",
+      "slug": "salasar-balaji-mandir",
+      "name": "Salasar Balaji Mandir",
+      "nameDevanagari": "सालासर बालाजी मंदिर",
+      "dhamRegion": "kashi",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "सालासर बालाजी मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-salasar-balaji-mandir.json"
+    },
+    {
+      "id": "rukmani-mandir",
+      "slug": "rukmani-mandir",
+      "name": "Rukmani Mandir",
+      "nameDevanagari": "रुक्मणी मंदिर, द्वारका",
+      "dhamRegion": "kashi",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "रुक्मणी मंदिर, द्वारका",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-rukmani-mandir.json"
+    },
+    {
+      "id": "sevokeshwari-kali-mandir",
+      "slug": "sevokeshwari-kali-mandir",
+      "name": "Sevokeshwari Kali Mandir Siliguri",
+      "nameDevanagari": "सेवोकेश्वरी काली मंदिर सिलीगुड़ी",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "सेवोकेश्वरी काली मंदिर सिलीगुड़ी",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-sevokeshwari-kali-mandir.json"
+    },
+    {
+      "id": "santoshi-mata-mandir-hari-nagar",
+      "slug": "santoshi-mata-mandir-hari-nagar",
+      "name": "Santoshi Mata Mandir",
+      "nameDevanagari": "संतोषी माता मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "संतोषी माता मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-santoshi-mata-mandir-hari-nagar.json"
+    },
+    {
+      "id": "sanichara-mandir",
+      "slug": "sanichara-mandir",
+      "name": "Sanichara Mandir",
+      "nameDevanagari": "शनिचरा मंदिर",
+      "dhamRegion": "puri",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "शनिचरा मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-sanichara-mandir.json"
+    },
+    {
+      "id": "shakambhari-mata-mandir-sakrai",
+      "slug": "shakambhari-mata-mandir-sakrai",
+      "name": "Shakambhari Mata Mandir Sakrai",
+      "nameDevanagari": "शाकंभरी माता मंदिर सकराय",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "शाकंभरी माता मंदिर सकराय",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-shakambhari-mata-mandir-sakrai.json"
+    },
+    {
+      "id": "sankat-mochan-hanuman-mandir-jaipur",
+      "slug": "sankat-mochan-hanuman-mandir-jaipur",
+      "name": "Sankat Mochan Hanuman Mandir",
+      "nameDevanagari": "संकट मोचन हनुमान मंदिर",
+      "dhamRegion": "kashi",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "संकट मोचन हनुमान मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-sankat-mochan-hanuman-mandir-jaipur.json"
+    },
+    {
+      "id": "rangji-mandir",
+      "slug": "rangji-mandir",
+      "name": "Sri Rangji Mandir",
+      "nameDevanagari": "रंगजी मंदिर",
+      "dhamRegion": "vrindavan",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "रंगजी मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-rangji-mandir.json"
+    },
+    {
+      "id": "shakumbhari-devi-saharanpur",
+      "slug": "shakumbhari-devi-saharanpur",
+      "name": "Shakumbhari Devi, Saharanpur",
+      "nameDevanagari": "शाकम्भरी देवी, सहारनपुर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "शाकम्भरी देवी, सहारनपुर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-shakumbhari-devi-saharanpur.json"
+    },
+    {
+      "id": "sarasbaug-ganesh-temple",
+      "slug": "sarasbaug-ganesh-temple",
+      "name": "Sarasbaug Ganesh Temple",
+      "nameDevanagari": "सारसबाग गणपती मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "सारसबाग गणपती मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-sarasbaug-ganesh-temple.json"
+    },
+    {
+      "id": "ranganathaswamy-temple",
+      "slug": "ranganathaswamy-temple",
+      "name": "Ranganathaswamy Temple",
+      "nameDevanagari": "रंगनाथस्वामी मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "रंगनाथ स्वामी मंदिर, कर्नाटक के श्रीरंगम में स्थित हिन्दुओं का एक पवित्र धार्मिक स्थल है। यह मंदिर हिन्दू देवता भगव",
+      "deity": "रंगनाथस्वामी मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-ranganathaswamy-temple.json"
+    },
+    {
+      "id": "shaktipeeth-mandir-gurugram",
+      "slug": "shaktipeeth-mandir-gurugram",
+      "name": "Shaktipeeth Mandir",
+      "nameDevanagari": "शक्तिपीठ मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "शक्तिपीठ मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-shaktipeeth-mandir-gurugram.json"
+    },
+    {
+      "id": "shankaracharya-temple",
+      "slug": "shankaracharya-temple",
+      "name": "Shankaracharya Temple",
+      "nameDevanagari": "शंकराचार्य मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "शंकराचार्य मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-shankaracharya-temple.json"
+    },
+    {
+      "id": "shankh-mandir-gandhinagar",
+      "slug": "shankh-mandir-gandhinagar",
+      "name": "Shankh Mandir",
+      "nameDevanagari": "शंख मंदिर",
+      "dhamRegion": "dwarka",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "शंख मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-shankh-mandir-gandhinagar.json"
+    },
+    {
+      "id": "shanti-stupa-dhauligiri",
+      "slug": "shanti-stupa-dhauligiri",
+      "name": "Dhauligiri Shanti Stupa",
+      "nameDevanagari": "धौलिगिरि शांति स्तूप",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "धौलिगिरि शांति स्तूप",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-shanti-stupa-dhauligiri.json"
+    },
+    {
+      "id": "shitala-devi-mandir-patna",
+      "slug": "shitala-devi-mandir-patna",
+      "name": "Shitala Devi Mandir Patna",
+      "nameDevanagari": "शीतला देवी मंदिर पटना",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "शीतला देवी मंदिर पटना",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-shitala-devi-mandir-patna.json"
+    },
+    {
+      "id": "sharan-basaveshwara-temple",
+      "slug": "sharan-basaveshwara-temple",
+      "name": "Sharan Basaveshwara Temple",
+      "nameDevanagari": "शरण बसवेश्वर मंदिर",
+      "dhamRegion": "kashi",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "शरण बसवेश्वर मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-sharan-basaveshwara-temple.json"
+    },
+    {
+      "id": "shiv-mandir-chakkarpur-gurugram",
+      "slug": "shiv-mandir-chakkarpur-gurugram",
+      "name": "Chakkarpur Shiv Mandir",
+      "nameDevanagari": "चक्करपुर शिव मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "चक्करपुर शिव मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-shiv-mandir-chakkarpur-gurugram.json"
+    },
+    {
+      "id": "shiv-mandir-kalkaji",
+      "slug": "shiv-mandir-kalkaji",
+      "name": "Kalkaji Shiv Mandir",
+      "nameDevanagari": "कालकाजी शिव मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "कालकाजी शिव मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-shiv-mandir-kalkaji.json"
+    },
+    {
+      "id": "shiv-shani-mandir-44-noida",
+      "slug": "shiv-shani-mandir-44-noida",
+      "name": "Prachin Shiv Shani Mandir",
+      "nameDevanagari": "प्राचीन शिव शनि मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "प्राचीन शिव शनि मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-shiv-shani-mandir-44-noida.json"
+    },
+    {
+      "id": "shri-achaleshwar-mahadev-mandir",
+      "slug": "shri-achaleshwar-mahadev-mandir",
+      "name": "Shri Achaleshwar Mahadev Mandir",
+      "nameDevanagari": "श्री अचलेश्वर महादेव मंदिर",
+      "dhamRegion": "kashi",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री अचलेश्वर महादेव मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-shri-achaleshwar-mahadev-mandir.json"
+    },
+    {
+      "id": "shri-annapurna-mandir-varanasi",
+      "slug": "shri-annapurna-mandir-varanasi",
+      "name": "Annapurna Mandir Varanasi",
+      "nameDevanagari": "अन्नपूर्णा मंदिर वाराणसी",
+      "dhamRegion": "kashi",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "अन्नपूर्णा मंदिर वाराणसी",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-shri-annapurna-mandir-varanasi.json"
+    },
+    {
+      "id": "shri-hanumant-dham",
+      "slug": "shri-hanumant-dham",
+      "name": "Shri Hanumant Dham",
+      "nameDevanagari": "श्री हनुमंत धाम",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री हनुमंत धाम",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-shri-hanumant-dham.json"
+    },
+    {
+      "id": "shiv-navgrah-dham-delhi",
+      "slug": "shiv-navgrah-dham-delhi",
+      "name": "Chandni Chowk Shiv Mandir",
+      "nameDevanagari": "चाँदनी चौक शिव मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "चाँदनी चौक शिव मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-shiv-navgrah-dham-delhi.json"
+    },
+    {
+      "id": "shiv-mandir-indirapuram",
+      "slug": "shiv-mandir-indirapuram",
+      "name": "Shri Shiv Mandir",
+      "nameDevanagari": "श्री शिव मंदिर",
+      "dhamRegion": "govardhan",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री शिव मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-shiv-mandir-indirapuram.json"
+    },
+    {
+      "id": "shri-hanuman-balaji-mandir",
+      "slug": "shri-hanuman-balaji-mandir",
+      "name": "Hanuman Balaji Mandir, Vivek Vihar",
+      "nameDevanagari": "हनुमान बालाजी मंदिर, विवेक विहार",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "हनुमान बालाजी मंदिर, विवेक विहार",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-shri-hanuman-balaji-mandir.json"
+    },
+    {
+      "id": "shri-prasanna-mahalakshmi-sannidhi",
+      "slug": "shri-prasanna-mahalakshmi-sannidhi",
+      "name": "Shri Prasanna Mahalakshmi Sannidhi",
+      "nameDevanagari": "श्री प्रसन्न महालक्ष्मी सन्निधि",
+      "dhamRegion": "kashi",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री प्रसन्न महालक्ष्मी सन्निधि",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-shri-prasanna-mahalakshmi-sannidhi.json"
+    },
+    {
+      "id": "shri-krishna-janmabhoomi",
+      "slug": "shri-krishna-janmabhoomi",
+      "name": "Shri Krishna Janmabhoomi",
+      "nameDevanagari": "श्री कृष्ण जन्मभूमि",
+      "dhamRegion": "vrindavan",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री कृष्ण जन्मभूमि",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-shri-krishna-janmabhoomi.json"
+    },
+    {
+      "id": "shri-radha-govindji-temple",
+      "slug": "shri-radha-govindji-temple",
+      "name": "Shri Radha Govindji Temple",
+      "nameDevanagari": "श्री राधा गोविंदजी मंदिर",
+      "dhamRegion": "puri",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री राधा गोविंदजी मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-shri-radha-govindji-temple.json"
+    },
+    {
+      "id": "shri-ranchhodraiji-maharaj-mandir",
+      "slug": "shri-ranchhodraiji-maharaj-mandir",
+      "name": "Shri Ranchhodraiji Maharaj Mandir, Dakor",
+      "nameDevanagari": "श्री रणछोड़रायजी महाराज मंदिर, डाकोर",
+      "dhamRegion": "kashi",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री रणछोड़रायजी महाराज मंदिर, डाकोर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-shri-ranchhodraiji-maharaj-mandir.json"
+    },
+    {
+      "id": "shri-radha-krishna-mandir-vaishali",
+      "slug": "shri-radha-krishna-mandir-vaishali",
+      "name": "Shri Radha Krishna Mandir",
+      "nameDevanagari": "श्री राधा कृष्ण मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री राधा कृष्ण मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-shri-radha-krishna-mandir-vaishali.json"
+    },
+    {
+      "id": "shri-kalkaji-mandir",
+      "slug": "shri-kalkaji-mandir",
+      "name": "Shri Kalkaji Mandir",
+      "nameDevanagari": "श्री कालकाजी मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री कालकाजी मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-shri-kalkaji-mandir.json"
+    },
+    {
+      "id": "shri-renuka-yellamma-devi-temple",
+      "slug": "shri-renuka-yellamma-devi-temple",
+      "name": "Shri Renuka Yellamma Devi Temple",
+      "nameDevanagari": "श्री रेणुका येल्लम्मा देवी मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री रेणुका येल्लम्मा देवी मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-shri-renuka-yellamma-devi-temple.json"
+    },
+    {
+      "id": "shri-subha-siddhi-vinayaka-mandir",
+      "slug": "shri-subha-siddhi-vinayaka-mandir",
+      "name": "Shri Subha Siddhi Vinayak Mandir",
+      "nameDevanagari": "श्री शुभ सिद्धि विनायक मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री शुभ सिद्धि विनायक मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-shri-subha-siddhi-vinayaka-mandir.json"
+    },
+    {
+      "id": "shriji-ke-hauman",
+      "slug": "shriji-ke-hauman",
+      "name": "ShriJi Ke Haumanji",
+      "nameDevanagari": "श्रीजी के हनुमानजी",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्रीजी के हनुमानजी",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-shriji-ke-hauman.json"
+    },
+    {
+      "id": "shrinathji",
+      "slug": "shrinathji",
+      "name": "Shrinathji Mandir",
+      "nameDevanagari": "श्रीनाथजी मंदिर",
+      "dhamRegion": "vrindavan",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्रीनाथजी मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-shrinathji.json"
+    },
+    {
+      "id": "shrungagiri-sri-shanmukha-swami-temple",
+      "slug": "shrungagiri-sri-shanmukha-swami-temple",
+      "name": "Shrungagiri Sri Shanmukha Swami Temple",
+      "nameDevanagari": "श्रृंगागिरी श्री षण्मुख स्वामी मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्रृंगागिरी श्री षण्मुख स्वामी मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-shrungagiri-sri-shanmukha-swami-temple.json"
+    },
+    {
+      "id": "siddheshwar-mahadev-mandir-vaishali",
+      "slug": "siddheshwar-mahadev-mandir-vaishali",
+      "name": "Shri Siddheshwar Mahadev Mandir",
+      "nameDevanagari": "श्री सिद्धेश्वर महादेव मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री सिद्धेश्वर महादेव मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-siddheshwar-mahadev-mandir-vaishali.json"
+    },
+    {
+      "id": "sidh-mahavir-mandir-puri",
+      "slug": "sidh-mahavir-mandir-puri",
+      "name": "Sidh Mahavir Mandir Puri",
+      "nameDevanagari": "सिद्ध महावीर मंदिर, पुरी",
+      "dhamRegion": "kashi",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "सिद्ध महावीर मंदिर, पुरी",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-sidh-mahavir-mandir-puri.json"
+    },
+    {
+      "id": "sidhdata-mandir",
+      "slug": "sidhdata-mandir",
+      "name": "Sidhdata Mandir",
+      "nameDevanagari": "सिद्धिदाता मंदिर",
+      "dhamRegion": "puri",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "सिद्धिदाता मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-sidhdata-mandir.json"
+    },
+    {
+      "id": "siddhivinayak-temple",
+      "slug": "siddhivinayak-temple",
+      "name": "Siddhivinayak Temple",
+      "nameDevanagari": "सिद्धिविनायक मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "सिद्धिविनायक मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-siddhivinayak-temple.json"
+    },
+    {
+      "id": "siddhi-ganesh-mandir-gurugram",
+      "slug": "siddhi-ganesh-mandir-gurugram",
+      "name": "Siddhi Ganesh Mandir Gurugram",
+      "nameDevanagari": "श्री सिद्धी गणेश मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री सिद्धी गणेश मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-siddhi-ganesh-mandir-gurugram.json"
+    },
+    {
+      "id": "simhachalam-temple",
+      "slug": "simhachalam-temple",
+      "name": "Simhachalam Temple, Visakhapatnam",
+      "nameDevanagari": "सिंहाचलम मंदिर, विशाखापत्तनम",
+      "dhamRegion": "kashi",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "सिंहाचलम मंदिर, विशाखापत्तनम",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-simhachalam-temple.json"
+    },
+    {
+      "id": "sita-ram-mandir-sydney",
+      "slug": "sita-ram-mandir-sydney",
+      "name": "Sita Ram Mandir Sydney",
+      "nameDevanagari": "सीता राम मंदिर, सिडनी",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "सीता राम मंदिर, सिडनी",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-sita-ram-mandir-sydney.json"
+    },
+    {
+      "id": "sirsi-marikamba-temple",
+      "slug": "sirsi-marikamba-temple",
+      "name": "Sirsi Marikamba Temple",
+      "nameDevanagari": "सिरसी मारिकाम्बा मंदिर",
+      "dhamRegion": "kashi",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "सिरसी मारिकाम्बा मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-sirsi-marikamba-temple.json"
+    },
+    {
+      "id": "sita-ramachandraswamy-temple-bhadrachalam",
+      "slug": "sita-ramachandraswamy-temple-bhadrachalam",
+      "name": "Sita Ramachandraswamy Temple Bhadrachalam",
+      "nameDevanagari": "सीता रामचन्द्रस्वामी मंदिर भद्राचलम",
+      "dhamRegion": "ayodhya",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "सीता रामचन्द्रस्वामी मंदिर भद्राचलम",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-sita-ramachandraswamy-temple-bhadrachalam.json"
+    },
+    {
+      "id": "sidhivinayak-temple-dwarka",
+      "slug": "sidhivinayak-temple-dwarka",
+      "name": "Shri Sidhivinayak Mandir",
+      "nameDevanagari": "श्री सिद्धिविनायक मंदिर",
+      "dhamRegion": "dwarka",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री सिद्धिविनायक मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-sidhivinayak-temple-dwarka.json"
+    },
+    {
+      "id": "sivasagar-sivadol",
+      "slug": "sivasagar-sivadol",
+      "name": "Sivasagar Sivadol",
+      "nameDevanagari": "शिवसागर शिवडोल",
+      "dhamRegion": "kashi",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "शिवसागर शिवडोल",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-sivasagar-sivadol.json"
+    },
+    {
+      "id": "sorakayala-swamy-temple",
+      "slug": "sorakayala-swamy-temple",
+      "name": "Sri Sorakayala Swamy Temple",
+      "nameDevanagari": "श्री सोराकायला स्वामी मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री सोराकायला स्वामी मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-sorakayala-swamy-temple.json"
+    },
+    {
+      "id": "sri-ganesha-temple-berlin",
+      "slug": "sri-ganesha-temple-berlin",
+      "name": "Sri Ganesha Temple, Berlin",
+      "nameDevanagari": "श्री गणेश मंदिर, बर्लिन",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री गणेश मंदिर, बर्लिन",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-sri-ganesha-temple-berlin.json"
+    },
+    {
+      "id": "sree-poornathrayeesa-temple",
+      "slug": "sree-poornathrayeesa-temple",
+      "name": "Sree Poornathrayeesa Temple, Tripunithura",
+      "nameDevanagari": "श्री पूर्णत्रयेसा मंदिर, त्रिपुनिथुरा",
+      "dhamRegion": "puri",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री पूर्णत्रयेसा मंदिर, त्रिपुनिथुरा",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-sree-poornathrayeesa-temple.json"
+    },
+    {
+      "id": "statue-of-belief",
+      "slug": "statue-of-belief",
+      "name": "Statue of Belief",
+      "nameDevanagari": "स्टैच्यू ऑफ बिलीफ",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "स्टैच्यू ऑफ बिलीफ",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-statue-of-belief.json"
+    },
+    {
+      "id": "srivilliputhur-andal-temple",
+      "slug": "srivilliputhur-andal-temple",
+      "name": "Srivilliputhur Andal Temple",
+      "nameDevanagari": "श्रीविल्लिपुत्तूर अंदल मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्रीविल्लिपुत्तूर अंदल मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-srivilliputhur-andal-temple.json"
+    },
+    {
+      "id": "statue-of-equality",
+      "slug": "statue-of-equality",
+      "name": "Statue of Equality",
+      "nameDevanagari": "स्टैच्यू ऑफ इक्वलिटी",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "स्टैच्यू ऑफ इक्वलिटी",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-statue-of-equality.json"
+    },
+    {
+      "id": "surya-mandir-galtaji",
+      "slug": "surya-mandir-galtaji",
+      "name": "Surya Mandir, Jaipur",
+      "nameDevanagari": "सूर्य मंदिर, जयपुर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "सूर्य मंदिर, जयपुर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-surya-mandir-galtaji.json"
+    },
+    {
+      "id": "tadkeshwar-dham-lansdowne",
+      "slug": "tadkeshwar-dham-lansdowne",
+      "name": "Tadkeshwar Dham Lansdowne",
+      "nameDevanagari": "तडकेश्वर धाम लैंसडाउन",
+      "dhamRegion": "himalayas",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "तडकेश्वर धाम लैंसडाउन",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-tadkeshwar-dham-lansdowne.json"
+    },
+    {
+      "id": "tarapith",
+      "slug": "tarapith",
+      "name": "Tarapith",
+      "nameDevanagari": "तारापीठ",
+      "dhamRegion": "dwarka",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "तारापीठ",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-tarapith.json"
+    },
+    {
+      "id": "tarwale-balaji",
+      "slug": "tarwale-balaji",
+      "name": "Tarwale Balaji Mandir",
+      "nameDevanagari": "तारवाले बालाजी मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "तारवाले बालाजी मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-tarwale-balaji.json"
+    },
+    {
+      "id": "taraknath-temple",
+      "slug": "taraknath-temple",
+      "name": "Taraknath Temple",
+      "nameDevanagari": "तारकनाथ मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "तारकनाथ मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-taraknath-temple.json"
+    },
+    {
+      "id": "tapovan-mandir-nashik",
+      "slug": "tapovan-mandir-nashik",
+      "name": "Tapovan Nashik",
+      "nameDevanagari": "तपोवन नासिक",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "तपोवन नासिक",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-tapovan-mandir-nashik.json"
+    },
+    {
+      "id": "tekri-sarkar",
+      "slug": "tekri-sarkar",
+      "name": "Tekri Sarkar Mandir",
+      "nameDevanagari": "टेकरी सरकार मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "टेकरी सरकार मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-tekri-sarkar.json"
+    },
+    {
+      "id": "taptapani-kandhuni-mata-mandir",
+      "slug": "taptapani-kandhuni-mata-mandir",
+      "name": "Maa Kandhuni Devi Mandir",
+      "nameDevanagari": "माँ कंधुणी देवी मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "माँ कंधुणी देवी मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-taptapani-kandhuni-mata-mandir.json"
+    },
+    {
+      "id": "thakurji-mandir-agra",
+      "slug": "thakurji-mandir-agra",
+      "name": "Shri Thakur Ji Maharaj Mandir, Kuberpur, Agra",
+      "nameDevanagari": "श्री ठाकुर जी महाराज मंदिर, कुबेरपुर, आगरा",
+      "dhamRegion": "govardhan",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री ठाकुर जी महाराज मंदिर, कुबेरपुर, आगरा",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-thakurji-mandir-agra.json"
+    },
+    {
+      "id": "thawe-mandir",
+      "slug": "thawe-mandir",
+      "name": "Thawewali Mandir",
+      "nameDevanagari": "थावेवाली मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "थावेवाली मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-thawe-mandir.json"
+    },
+    {
+      "id": "thakurbari-mandir-gangtok",
+      "slug": "thakurbari-mandir-gangtok",
+      "name": "Thakurbari Mandir Gangtok",
+      "nameDevanagari": "ठाकुरबाड़ी मंदिर गंगटोक",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "ठाकुरबाड़ी मंदिर गंगटोक",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-thakurbari-mandir-gangtok.json"
+    },
+    {
+      "id": "tiruchengattankudi-uthirapathiswaraswamy-temple",
+      "slug": "tiruchengattankudi-uthirapathiswaraswamy-temple",
+      "name": "Tiruchengattankudi Uthirapathiswaraswamy Temple",
+      "nameDevanagari": "तिरुचेंगट्टंकुडी उथिरापतिश्वरस्वामी मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "तिरुचेंगट्टंकुडी उथिरापतिश्वरस्वामी मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-tiruchengattankudi-uthirapathiswaraswamy-temple.json"
+    },
+    {
+      "id": "thyagaraja-temple-tiruvarur",
+      "slug": "thyagaraja-temple-tiruvarur",
+      "name": "Thyagaraja Temple Tiruvarur",
+      "nameDevanagari": "त्यागराज मंदिर तिरुवरूर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "त्यागराज मंदिर तिरुवरूर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-thyagaraja-temple-tiruvarur.json"
+    },
+    {
+      "id": "thirumalagiri-sri-lakshmi-venkateswara-swamy-temple",
+      "slug": "thirumalagiri-sri-lakshmi-venkateswara-swamy-temple",
+      "name": "Thirumalagiri Sri Lakshmi Venkateswara Swamy Temple",
+      "nameDevanagari": "थिरुमलागिरी श्री लक्ष्मी वेंकटेश्वर स्वामी मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "थिरुमलागिरी श्री लक्ष्मी वेंकटेश्वर स्वामी मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-thirumalagiri-sri-lakshmi-venkateswara-swamy-temple.json"
+    },
+    {
+      "id": "trivati-nath-mandir",
+      "slug": "trivati-nath-mandir",
+      "name": "Trivatinath Temple",
+      "nameDevanagari": "त्रिवटीनाथ मंदिर",
+      "dhamRegion": "kashi",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "त्रिवटीनाथ मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-trivati-nath-mandir.json"
+    },
+    {
+      "id": "teli-ka-mandir",
+      "slug": "teli-ka-mandir",
+      "name": "Teli Ka Mandir",
+      "nameDevanagari": "तेली का मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "तेली का मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-teli-ka-mandir.json"
+    },
+    {
+      "id": "trilokinath-mandir-tunde",
+      "slug": "trilokinath-mandir-tunde",
+      "name": "Triloknath Mandir, Tunde",
+      "nameDevanagari": "त्रिलोकनाथ मंदिर, टुंडे",
+      "dhamRegion": "himalayas",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "त्रिलोकनाथ मंदिर, टुंडे",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-trilokinath-mandir-tunde.json"
+    },
+    {
+      "id": "trimbakeshwar-jyotirlinga",
+      "slug": "trimbakeshwar-jyotirlinga",
+      "name": "Trimbakeshwar Jyotirlinga",
+      "nameDevanagari": "त्र्यंबकेश्वर ज्योतिर्लिंग",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "त्र्यंबकेश्वर ज्योतिर्लिंग",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-trimbakeshwar-jyotirlinga.json"
+    },
+    {
+      "id": "triveni-hanuman-mandir",
+      "slug": "triveni-hanuman-mandir",
+      "name": "Triveni Hanuman Mandir",
+      "nameDevanagari": "त्रिवेणी हनुमान मंदिर",
+      "dhamRegion": "puri",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "त्रिवेणी हनुमान मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-triveni-hanuman-mandir.json"
+    },
+    {
+      "id": "tirthraj-muchkund",
+      "slug": "tirthraj-muchkund",
+      "name": "Tirthraj Muchkund",
+      "nameDevanagari": "तीर्थराज मुचुकुन्द",
+      "dhamRegion": "mathura",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "तीर्थराज मुचुकुन्द",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-tirthraj-muchkund.json"
+    },
+    {
+      "id": "tulsibaug-ganpati-mandir",
+      "slug": "tulsibaug-ganpati-mandir",
+      "name": "Tulsibaug Ganpati Mandir",
+      "nameDevanagari": "तुलसीबाग गणपति मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "तुलसीबाग गणपति मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-tulsibaug-ganpati-mandir.json"
+    },
+    {
+      "id": "tryambakeshwar-mahadev-mandir-mahalaxmi",
+      "slug": "tryambakeshwar-mahadev-mandir-mahalaxmi",
+      "name": "Shri Tryambakeshwar Mahadev Mandir",
+      "nameDevanagari": "श्री त्रयंबकेश्वर महादेव मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री त्रयंबकेश्वर महादेव मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-tryambakeshwar-mahadev-mandir-mahalaxmi.json"
+    },
+    {
+      "id": "tungnath-temple",
+      "slug": "tungnath-temple",
+      "name": "Tungnath Temple",
+      "nameDevanagari": "तुंगनाथ मंदिर",
+      "dhamRegion": "himalayas",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "तुंगनाथ मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-tungnath-temple.json"
+    },
+    {
+      "id": "umiya-mata-mandir",
+      "slug": "umiya-mata-mandir",
+      "name": "Umiya Mata Mandir",
+      "nameDevanagari": "उमिया माता मंदिर",
+      "dhamRegion": "kashi",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "उमिया माता मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-umiya-mata-mandir.json"
+    },
+    {
+      "id": "tuyian-wala-mandir",
+      "slug": "tuyian-wala-mandir",
+      "name": "Tuyian Wala Mandir",
+      "nameDevanagari": "टुईयाँ वाला मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "टुईयाँ वाला मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-tuyian-wala-mandir.json"
+    },
+    {
+      "id": "vaishali-kalibari",
+      "slug": "vaishali-kalibari",
+      "name": "Vaishali Kalibari",
+      "nameDevanagari": "वैशाली कालीबाड़ी",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "वैशाली कालीबाड़ी",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-vaishali-kalibari.json"
+    },
+    {
+      "id": "vaishno-devi-mandir-gulabi-bagh",
+      "slug": "vaishno-devi-mandir-gulabi-bagh",
+      "name": "Shri Vaishno Devi Mandir",
+      "nameDevanagari": "श्री वैष्णो देवी मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री वैष्णो देवी मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-vaishno-devi-mandir-gulabi-bagh.json"
+    },
+    {
+      "id": "uttara-guruvayurappan-temple",
+      "slug": "uttara-guruvayurappan-temple",
+      "name": "Uttara Guruvayurappan Temple",
+      "nameDevanagari": "उत्तरा गुरुवायुरप्पन मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "उत्तरा गुरुवायुरप्पन मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-uttara-guruvayurappan-temple.json"
+    },
+    {
+      "id": "varadharaja-perumal-temple",
+      "slug": "varadharaja-perumal-temple",
+      "name": "Varadharaja Perumal Temple, Kanchipuram",
+      "nameDevanagari": "वरदराज पेरुमल मंदिर, कांचीपुरम",
+      "dhamRegion": "kashi",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "वरदराज पेरुमल मंदिर, कांचीपुरम",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-varadharaja-perumal-temple.json"
+    },
+    {
+      "id": "valmiki-ashram-nehru-park",
+      "slug": "valmiki-ashram-nehru-park",
+      "name": "Bhagwan Shri Valmiki Ashram",
+      "nameDevanagari": "भगवान श्री वाल्मीकि आश्रम",
+      "dhamRegion": "puri",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "भगवान श्री वाल्मीकि आश्रम",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-valmiki-ashram-nehru-park.json"
+    },
+    {
+      "id": "venkateswara-temple-nj-usa",
+      "slug": "venkateswara-temple-nj-usa",
+      "name": "Venkateswara Temple NJ USA",
+      "nameDevanagari": "वेंकटेश्वर मंदिर एनजे यूएसए",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "वेंकटेश्वर मंदिर एनजे यूएसए",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-venkateswara-temple-nj-usa.json"
+    },
+    {
+      "id": "venkateswara-temple-sydney",
+      "slug": "venkateswara-temple-sydney",
+      "name": "Venkateswara Temple Sydney",
+      "nameDevanagari": "वेंकटेश्वर टेंपल सिडनी",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "श्री वेंकटेश्वर मंदिर एक ऑस्ट्रेलियाई हिंदू मंदिर है जो न्यू साउथ वेल्स के हेलेंसबर्ग में स्थित है। हेलेंसबर्ग दक्ष",
+      "deity": "वेंकटेश्वर टेंपल सिडनी",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-venkateswara-temple-sydney.json"
+    },
+    {
+      "id": "vighneshwar-temple-ozar",
+      "slug": "vighneshwar-temple-ozar",
+      "name": "Vighneshwar Temple Ozar",
+      "nameDevanagari": "विघ्नेश्वर मंदिर, ओझर",
+      "dhamRegion": "kashi",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "विघ्नेश्वर मंदिर, ओझर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-vighneshwar-temple-ozar.json"
+    },
+    {
+      "id": "veni-madhav-mandir",
+      "slug": "veni-madhav-mandir",
+      "name": "Veni Madhav Mandir",
+      "nameDevanagari": "वेणी माधव मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "वेणी माधव मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-veni-madhav-mandir.json"
+    },
+    {
+      "id": "vindhyavasini-temple",
+      "slug": "vindhyavasini-temple",
+      "name": "Vindhyavasini Temple",
+      "nameDevanagari": "विंध्यवासिनी मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "विंध्यवासिनी मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-vindhyavasini-temple.json"
+    },
+    {
+      "id": "varshney-mandir",
+      "slug": "varshney-mandir",
+      "name": "Shri Varshney Mandir",
+      "nameDevanagari": "श्री वार्ष्णेय मंदिर",
+      "dhamRegion": "vrindavan",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री वार्ष्णेय मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-varshney-mandir.json"
+    },
+    {
+      "id": "vinayaka-temple-59-noida",
+      "slug": "vinayaka-temple-59-noida",
+      "name": "Sri Vinayaka Temple",
+      "nameDevanagari": "श्री विनायक मंदिर, नोयडा-62",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री विनायक मंदिर, नोयडा-62",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-vinayaka-temple-59-noida.json"
+    },
+    {
+      "id": "vimalamba-shakti-peeth",
+      "slug": "vimalamba-shakti-peeth",
+      "name": "Shri Vimalamba Shakti Peeth",
+      "nameDevanagari": "श्री विमलाम्बा शक्ति पीठ",
+      "dhamRegion": "govardhan",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री विमलाम्बा शक्ति पीठ",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-vimalamba-shakti-peeth.json"
+    },
+    {
+      "id": "vishal-ganapati-mandir",
+      "slug": "vishal-ganapati-mandir",
+      "name": "Vishal Ganapati Mandir",
+      "nameDevanagari": "विशाल गणपति मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "विशाल गणपति मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-vishal-ganapati-mandir.json"
+    },
+    {
+      "id": "vankhandeshwar-mandir",
+      "slug": "vankhandeshwar-mandir",
+      "name": "Barkhandi Sirsaganj",
+      "nameDevanagari": "बरखंडी सिरसागंज",
+      "dhamRegion": "govardhan",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "बरखंडी सिरसागंज",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-vankhandeshwar-mandir.json"
+    },
+    {
+      "id": "yogmaya-mandir",
+      "slug": "yogmaya-mandir",
+      "name": "Shri Yogmaya Mandir",
+      "nameDevanagari": "श्री योगमाया मंदिर",
+      "dhamRegion": "tirtha",
+      "regionNameHindi": "पावन सनातन तीर्थ",
+      "briefSignificance": "मुख्य आकर्षण - Key Highlights",
+      "deity": "श्री योगमाया मंदिर",
+      "tags": [
+        "मंदिर",
+        "तीर्थ दर्शन"
+      ],
+      "chunkFile": "place-yogmaya-mandir.json"
     }
   ]
 }

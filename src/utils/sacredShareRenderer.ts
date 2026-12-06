@@ -147,7 +147,6 @@ const LAILA_FAMILY = '"Laila", "Noto Serif Devanagari", Georgia, serif';
 let fontsReadyPromise: Promise<void> | null = null;
 const logoCache = new Map<'light' | 'dark', Promise<HTMLImageElement | null>>();
 const coverImageCache = new Map<string, Promise<HTMLImageElement | null>>();
-const a4MasterTemplateCache = new Map<string, HTMLCanvasElement>();
 
 export async function ensureLailaFontsLoaded(): Promise<void> {
   if (typeof document === 'undefined' || !('fonts' in document)) return;
@@ -1084,15 +1083,23 @@ export async function renderSingleShareCardJpegBlob(
   options: RenderCardOptions = {}
 ): Promise<{ blob: Blob; dataUrl: string; width: number; height: number }> {
   const canvas = await renderSingleShareCardCanvas(payload, options);
-  const dataUrl = canvas.toDataURL('image/jpeg', 0.92);
-  const blob = await new Promise<Blob>((resolve, reject) => {
-    canvas.toBlob(
-      (b) => (b ? resolve(b) : reject(new Error('Failed to generate JPEG image'))),
-      'image/jpeg',
-      0.92
-    );
-  });
-  return { blob, dataUrl, width: canvas.width, height: canvas.height };
+  const width = canvas.width;
+  const height = canvas.height;
+  try {
+    const dataUrl = canvas.toDataURL('image/jpeg', 0.9);
+    const blob = await new Promise<Blob>((resolve, reject) => {
+      canvas.toBlob(
+        (b) => (b ? resolve(b) : reject(new Error('Failed to generate JPEG image'))),
+        'image/jpeg',
+        0.9
+      );
+    });
+    return { blob, dataUrl, width, height };
+  } finally {
+    // Release GPU canvas bitmap immediately so low-memory mobile tabs stay fast
+    canvas.width = 0;
+    canvas.height = 0;
+  }
 }
 
 /**
@@ -1176,17 +1183,13 @@ const PDF_H = 1414; // Exact A4 ratio at crisp 120 DPI (~35% faster render & sma
 const PDF_CARD_PAD = 28;
 
 /**
- * Builds & caches the stationary A4 sheet background + border + watermark once per palette,
- * eliminating redundant text rasterization across 10-40 page Pothi exports (<0.3ms blit per page).
+ * Builds the ephemeral A4 sheet background + border + watermark once per export,
+ * released cleanly inside `finally` so mobile browsers never accumulate GPU surfaces.
  */
-function getOrBuildA4MasterCanvas(
+function buildA4MasterCanvas(
   palette: CardPalette,
   logoImg: HTMLImageElement | null
 ): HTMLCanvasElement {
-  const key = `${palette.id}:${logoImg ? '1' : '0'}`;
-  const existing = a4MasterTemplateCache.get(key);
-  if (existing) return existing;
-
   const master = document.createElement('canvas');
   master.width = PDF_W;
   master.height = PDF_H;
@@ -1221,7 +1224,6 @@ function getOrBuildA4MasterCanvas(
   ctx.lineWidth = 1;
   ctx.stroke();
 
-  // Gentle left spine binding hairline bar
   drawRoundedRect(ctx, cardX + 22, cardY + 56, 3.5, cardH - 112, 2);
   ctx.fillStyle = palette.dividerColor;
   ctx.fill();
@@ -1238,7 +1240,6 @@ function getOrBuildA4MasterCanvas(
     PDF_H * 0.54
   );
 
-  // Footer rule pre-baked into master template
   const leftX = cardX + 54;
   const rightEdgeX = cardX + cardW - 54;
   const footerY = cardY + cardH - 46;
@@ -1253,11 +1254,11 @@ function getOrBuildA4MasterCanvas(
     ctx.drawImage(logoImg, leftX, footerY - 10, 20, 19);
   }
 
-  a4MasterTemplateCache.set(key, master);
   return master;
 }
 
-function createA4PageCanvas(
+function paintA4PageShell(
+  ctx: CanvasRenderingContext2D,
   masterTemplate: HTMLCanvasElement,
   palette: CardPalette,
   logoImg: HTMLImageElement | null,
@@ -1267,13 +1268,8 @@ function createA4PageCanvas(
   domainLabel: string,
   isFirstPage: boolean,
   studyLegend?: string
-): { canvas: HTMLCanvasElement; ctx: CanvasRenderingContext2D; startY: number; maxY: number; contentW: number; leftX: number; footerY: number; rightEdgeX: number } {
-  const canvas = document.createElement('canvas');
-  canvas.width = PDF_W;
-  canvas.height = PDF_H;
-  const ctx = canvas.getContext('2d')!;
-
-  // Instant <0.3ms master copy instead of re-drawing rounded borders & watermarks per sheet
+): { startY: number; maxY: number; contentW: number; leftX: number; footerY: number; rightEdgeX: number } {
+  ctx.clearRect(0, 0, PDF_W, PDF_H);
   ctx.drawImage(masterTemplate, 0, 0);
 
   const cardX = PDF_CARD_PAD;
@@ -1283,11 +1279,10 @@ function createA4PageCanvas(
 
   const leftX = cardX + 54;
   const rightEdgeX = cardX + cardW - 54;
-  const contentW = cardW - 108; // 836px printable body width -> ideal comfortable reading line length
+  const contentW = cardW - 108;
   let y = cardY + 46;
 
   if (isFirstPage) {
-    // Editorial Title Header Banner with optional Darshan cover miniature
     const bannerH = coverImg ? 124 : 114;
     const bannerRadius = 18;
     const tones = getStudyBoxTones(palette);
@@ -1348,7 +1343,6 @@ function createA4PageCanvas(
 
     y += bannerH + 34;
   } else {
-    // Clean quiet running header on pages 2..N
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
     ctx.font = `700 16px ${LAILA_FAMILY}`;
@@ -1370,7 +1364,6 @@ function createA4PageCanvas(
     y += 30;
   }
 
-  // Footer Brand Invitation (left) + Free domain cue + page count (right, stamped after pagination)
   const footerY = cardY + cardH - 46;
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
@@ -1382,16 +1375,25 @@ function createA4PageCanvas(
     footerY
   );
 
-  return { canvas, ctx, startY: y, maxY: footerY - 48, contentW, leftX, footerY, rightEdgeX };
+  return { startY: y, maxY: footerY - 48, contentW, leftX, footerY, rightEdgeX };
 }
 
 function yieldControl(): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, 0));
 }
 
+type PdfDrawOp =
+  | { type: 'badge'; y: number; badgeLabel: string; raga?: string }
+  | { type: 'verseLine'; y: number; text: string }
+  | { type: 'romanLine'; y: number; text: string }
+  | { type: 'studyCard'; y: number; h: number; studyData: VerseStudyData }
+  | { type: 'meaningLine'; y: number; text: string }
+  | { type: 'rule'; y: number };
+
 /**
- * Fast, cooperative multi-page A4 Pothi PDF generator featuring open readable
- * margins, crisp Laila typography, left-bar Bhavarth callouts, and cached page templates.
+ * Low-memory OOM-proof multi-page A4 Pothi PDF generator:
+ * Pass 1 computes lightweight page layout ops without allocating bitmaps;
+ * Pass 2 recycles ONE single A4 canvas (`~5.6 MB` VRAM total) across any page count.
  */
 export async function renderWholeContentPdfBlob(
   payload: SacredSharePayload,
@@ -1405,7 +1407,6 @@ export async function renderWholeContentPdfBlob(
     loadOfficialLogo(palette.logoVariant),
     loadCoverImage(options.backgroundImageUrl),
   ]);
-  const masterTemplate = getOrBuildA4MasterCanvas(palette, logoImg);
   const domainLabel = getDomainDisplay(payload);
 
   const sourceVerses: ShareVerseEntry[] =
@@ -1419,7 +1420,7 @@ export async function renderWholeContentPdfBlob(
           },
         ];
 
-  const maxVerses = options.maxVerses ?? 120;
+  const maxVerses = options.maxVerses ?? 80;
   const verses = sourceVerses.slice(0, maxVerses);
   const docTitle = payload.fullDocumentTitle || payload.scriptureName || payload.title;
   const subtitle = [payload.subtitle, payload.author].filter(Boolean).join(' • ') || undefined;
@@ -1431,19 +1432,17 @@ export async function renderWholeContentPdfBlob(
     .filter(Boolean)
     .join(' • ');
 
-  const builtPages: Array<ReturnType<typeof createA4PageCanvas>> = [];
-  let page = createA4PageCanvas(
-    masterTemplate,
-    palette,
-    logoImg,
-    coverImg,
-    docTitle,
-    subtitle,
-    domainLabel,
-    true,
-    studyLegend
-  );
-  let y = page.startY;
+  const cardX = PDF_CARD_PAD;
+  const cardY = PDF_CARD_PAD;
+  const cardW = PDF_W - PDF_CARD_PAD * 2;
+  const cardH = PDF_H - PDF_CARD_PAD * 2;
+  const leftX = cardX + 54;
+  const rightEdgeX = cardX + cardW - 54;
+  const contentW = cardW - 108;
+  const footerY = cardY + cardH - 46;
+  const maxY = footerY - 48;
+  const firstPageStartY = cardY + 46 + (coverImg ? 124 : 114) + 34;
+  const nextPageStartY = cardY + 46 + 56;
   const cx = PDF_W / 2;
 
   const pdfVerseFontSize = 27;
@@ -1455,24 +1454,35 @@ export async function renderWholeContentPdfBlob(
   const pdfGlossaryFontSize = 16;
   const pdfGlossaryLineH = 24;
 
+  // Tiny probe canvas for exact font measurement without allocating full A4 bitmaps
+  const probeCanvas = document.createElement('canvas');
+  probeCanvas.width = 16;
+  probeCanvas.height = 16;
+  const probeCtx = probeCanvas.getContext('2d')!;
+
+  const pagesOps: PdfDrawOp[][] = [[]];
+  let currentOps = pagesOps[0];
+  let y = firstPageStartY;
+
+  const pushPage = () => {
+    currentOps = [];
+    pagesOps.push(currentOps);
+    y = nextPageStartY;
+  };
+
   for (let idx = 0; idx < verses.length; idx++) {
-    if (idx > 0 && idx % 6 === 0) {
-      await yieldControl();
-    }
-
     const entry = verses[idx];
-    const { ctx, contentW, leftX } = page;
-    ctx.font = `600 ${pdfVerseFontSize}px ${LAILA_FAMILY}`;
-    const wrappedLines = wrapTextLines(ctx, entry.lines, contentW - 48);
+    probeCtx.font = `600 ${pdfVerseFontSize}px ${LAILA_FAMILY}`;
+    const wrappedLines = wrapTextLines(probeCtx, entry.lines, contentW - 48);
 
-    ctx.font = `italic 500 ${pdfRomanFontSize}px ${LAILA_FAMILY}`;
+    probeCtx.font = `italic 500 ${pdfRomanFontSize}px ${LAILA_FAMILY}`;
     const rawRoman = includeRoman
       ? entry.lines.map((l) => transliterateDevanagari(l)).filter(Boolean)
       : [];
-    const wrappedRoman = rawRoman.length > 0 ? wrapTextLines(ctx, rawRoman, contentW - 56) : [];
+    const wrappedRoman = rawRoman.length > 0 ? wrapTextLines(probeCtx, rawRoman, contentW - 56) : [];
 
     const studyData = buildVerseStudyData(
-      ctx,
+      probeCtx,
       entry.lines,
       entry.meaning,
       contentW - 52,
@@ -1483,209 +1493,181 @@ export async function renderWholeContentPdfBlob(
     const studyBoxH = measureStudyCardHeight(studyData, pdfMeaningLineH, pdfGlossaryLineH);
 
     const verseBodyH = measureCoupletVerseHeight(wrappedLines, pdfVerseLineH);
-    const headerTagH = 34;
-    const romanH = wrappedRoman.length > 0 ? wrappedRoman.length * pdfRomanLineH + 14 : 0;
-    const studyTotalH = studyBoxH > 0 ? 12 + studyBoxH : 0;
-    const blockHeight = headerTagH + verseBodyH + romanH + studyTotalH + 26;
+    const blockHeight =
+      34 + verseBodyH + (wrappedRoman.length > 0 ? wrappedRoman.length * pdfRomanLineH + 14 : 0) + (studyBoxH > 0 ? 12 + studyBoxH : 0) + 26;
 
-    if (y > page.startY && y + blockHeight > page.maxY) {
-      builtPages.push(page);
-      page = createA4PageCanvas(
-        masterTemplate,
-        palette,
-        logoImg,
-        null,
-        docTitle,
-        subtitle,
-        domainLabel,
-        false
-      );
-      y = page.startY;
+    if (y > (pagesOps.length === 1 ? firstPageStartY : nextPageStartY) && y + blockHeight > maxY) {
+      pushPage();
     }
 
-    // 1. Clean Centered / Left Gold Numbered Pill for the Verse
-    const badgeLabel = entry.verseLabel || `॥ क्रम ${idx + 1} ॥`;
-    page.ctx.font = `700 15.5px ${LAILA_FAMILY}`;
-    const badgeW = Math.min(contentW - 100, page.ctx.measureText(badgeLabel).width + 28);
-    drawRoundedRect(page.ctx, leftX, y - 14, badgeW, 28, 14);
-    page.ctx.fillStyle = palette.pillSurface;
-    page.ctx.fill();
-    page.ctx.strokeStyle = palette.innerRule;
-    page.ctx.lineWidth = 1;
-    page.ctx.stroke();
-
-    page.ctx.textAlign = 'center';
-    page.ctx.textBaseline = 'middle';
-    page.ctx.fillStyle = palette.titleColor;
-    page.ctx.fillText(badgeLabel, leftX + badgeW / 2, y + 1);
-
-    if (payload.raga) {
-      page.ctx.textAlign = 'right';
-      page.ctx.font = `500 14.5px ${LAILA_FAMILY}`;
-      page.ctx.fillStyle = palette.footerText;
-      page.ctx.fillText(`राग ${payload.raga}`, leftX + contentW, y + 1);
-    }
+    currentOps.push({
+      type: 'badge',
+      y,
+      badgeLabel: entry.verseLabel || `॥ क्रम ${idx + 1} ॥`,
+      raga: payload.raga,
+    });
     y += 38;
 
-    // 2. Centered Clear Laila Devanagari Mool Path
-    page.ctx.textAlign = 'center';
-    page.ctx.textBaseline = 'middle';
-    page.ctx.font = `600 ${pdfVerseFontSize}px ${LAILA_FAMILY}`;
-    page.ctx.fillStyle = palette.verseColor;
     for (let i = 0; i < wrappedLines.length; i++) {
-      if (y > page.maxY) {
-        builtPages.push(page);
-        page = createA4PageCanvas(
-          masterTemplate,
-          palette,
-          logoImg,
-          null,
-          docTitle,
-          subtitle,
-          domainLabel,
-          false
-        );
-        y = page.startY;
-        page.ctx.textAlign = 'center';
-        page.ctx.textBaseline = 'middle';
-        page.ctx.font = `600 ${pdfVerseFontSize}px ${LAILA_FAMILY}`;
-        page.ctx.fillStyle = palette.verseColor;
-      }
-      page.ctx.fillText(wrappedLines[i], cx, y);
+      if (y > maxY) pushPage();
+      currentOps.push({ type: 'verseLine', y, text: wrappedLines[i] });
       y += pdfVerseLineH;
       if (wrappedLines.length >= 4 && i % 2 === 1 && i < wrappedLines.length - 1) {
         y += 10;
       }
     }
 
-    // 3. Phonetic Roman Guide
     if (wrappedRoman.length > 0) {
       y += 2;
-      page.ctx.textAlign = 'center';
-      page.ctx.textBaseline = 'middle';
-      page.ctx.font = `italic 500 ${pdfRomanFontSize}px ${LAILA_FAMILY}`;
-      page.ctx.fillStyle = palette.subtitleColor;
       for (const rLine of wrappedRoman) {
-        if (y > page.maxY) {
-          builtPages.push(page);
-          page = createA4PageCanvas(
-            masterTemplate,
-            palette,
-            logoImg,
-            null,
-            docTitle,
-            subtitle,
-            domainLabel,
-            false
-          );
-          y = page.startY;
-          page.ctx.textAlign = 'center';
-          page.ctx.textBaseline = 'middle';
-          page.ctx.font = `italic 500 ${pdfRomanFontSize}px ${LAILA_FAMILY}`;
-          page.ctx.fillStyle = palette.subtitleColor;
-        }
-        page.ctx.fillText(rLine, cx, y);
+        if (y > maxY) pushPage();
+        currentOps.push({ type: 'romanLine', y, text: rLine });
         y += pdfRomanLineH;
       }
     }
 
-    // 4. Airy, High-Contrast Bhavarth Study Callout
     if (studyBoxH > 0) {
       y += 8;
-      if (y + studyBoxH > page.maxY && y > page.startY) {
-        builtPages.push(page);
-        page = createA4PageCanvas(
-          masterTemplate,
-          palette,
-          logoImg,
-          null,
-          docTitle,
-          subtitle,
-          domainLabel,
-          false
-        );
-        y = page.startY;
+      if (y + studyBoxH > maxY && y > (pagesOps.length === 1 ? firstPageStartY : nextPageStartY)) {
+        pushPage();
       }
-      if (y + studyBoxH <= page.maxY + 24) {
-        drawStudyComprehensionCard(page.ctx, leftX, y, contentW, studyBoxH, palette, studyData, {
-          meaningFont: `400 ${pdfMeaningFontSize}px ${LAILA_FAMILY}`,
-          meaningLineH: pdfMeaningLineH,
-          glossaryFont: `500 ${pdfGlossaryFontSize}px ${LAILA_FAMILY}`,
-          glossaryLineH: pdfGlossaryLineH,
-          kickerSize: 16,
-          radius: 14,
-        });
+      if (y + studyBoxH <= maxY + 24) {
+        currentOps.push({ type: 'studyCard', y, h: studyBoxH, studyData });
         y += studyBoxH + 12;
       } else {
-        page.ctx.textAlign = 'left';
-        page.ctx.font = `400 ${pdfMeaningFontSize}px ${LAILA_FAMILY}`;
-        page.ctx.fillStyle = palette.meaningColor;
         for (const mLine of studyData.meaningLines) {
-          if (y > page.maxY) {
-            builtPages.push(page);
-            page = createA4PageCanvas(
-              masterTemplate,
-              palette,
-              logoImg,
-              null,
-              docTitle,
-              subtitle,
-              domainLabel,
-              false
-            );
-            y = page.startY;
-            page.ctx.textAlign = 'left';
-            page.ctx.font = `400 ${pdfMeaningFontSize}px ${LAILA_FAMILY}`;
-            page.ctx.fillStyle = palette.meaningColor;
-          }
-          page.ctx.fillText(mLine, leftX + 14, y);
+          if (y > maxY) pushPage();
+          currentOps.push({ type: 'meaningLine', y, text: mLine });
           y += pdfMeaningLineH;
         }
       }
     }
 
     y += 12;
-    drawOrnamentalRule(page.ctx, cx, y, 80, palette.dividerColor);
+    currentOps.push({ type: 'rule', y });
     y += 24;
   }
 
-  builtPages.push(page);
+  probeCanvas.width = 0;
+  probeCanvas.height = 0;
 
-  // Stamp exact page numbers across all sheets before image compression
-  const totalPages = builtPages.length;
-  builtPages.forEach((p, idx) => {
-    p.ctx.textAlign = 'right';
-    p.ctx.textBaseline = 'middle';
-    p.ctx.font = `600 15px ${LAILA_FAMILY}`;
-    p.ctx.fillStyle = palette.subtitleColor;
-    p.ctx.fillText(`पृष्ठ ${idx + 1} / ${totalPages}`, p.rightEdgeX, p.footerY);
-  });
-
-  const firstPageDataUrl = builtPages[0].canvas.toDataURL('image/jpeg', 0.86);
+  // Pass 2: Recycle ONE single A4 canvas page-by-page (<6 MB total VRAM regardless of page count)
+  const masterTemplate = buildA4MasterCanvas(palette, logoImg);
+  const workCanvas = document.createElement('canvas');
+  workCanvas.width = PDF_W;
+  workCanvas.height = PDF_H;
+  const ctx = workCanvas.getContext('2d')!;
+  const totalPages = pagesOps.length;
   const jpegPages: Array<{ jpegBytes: Uint8Array; width: number; height: number }> = [];
+  let firstPageDataUrl = '';
 
-  // Cooperative batched encoding so UI stays 60fps on low-end mobile GPUs/CPUs
-  for (let i = 0; i < totalPages; i++) {
-    const c = builtPages[i].canvas;
-    const blob = await new Promise<Blob>((resolve, reject) => {
-      c.toBlob(
-        (b) => (b ? resolve(b) : reject(new Error('Failed to render PDF page'))),
-        'image/jpeg',
-        0.88
+  try {
+    for (let pIdx = 0; pIdx < totalPages; pIdx++) {
+      paintA4PageShell(
+        ctx,
+        masterTemplate,
+        palette,
+        logoImg,
+        pIdx === 0 ? coverImg : null,
+        docTitle,
+        subtitle,
+        domainLabel,
+        pIdx === 0,
+        studyLegend
       );
-    });
-    const buf = new Uint8Array(await blob.arrayBuffer());
-    jpegPages.push({ jpegBytes: buf, width: c.width, height: c.height });
-    options.onProgress?.(i + 1, totalPages);
-    if (i % 3 === 2 && i < totalPages - 1) {
-      await yieldControl();
-    }
-  }
 
-  return {
-    blob: buildPdfFromJpegs(jpegPages),
-    pageCount: jpegPages.length,
-    includedVerses: verses.length,
-    firstPageDataUrl,
-  };
+      for (const op of pagesOps[pIdx]) {
+        if (op.type === 'badge') {
+          ctx.font = `700 15.5px ${LAILA_FAMILY}`;
+          const badgeW = Math.min(contentW - 100, ctx.measureText(op.badgeLabel).width + 28);
+          drawRoundedRect(ctx, leftX, op.y - 14, badgeW, 28, 14);
+          ctx.fillStyle = palette.pillSurface;
+          ctx.fill();
+          ctx.strokeStyle = palette.innerRule;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = palette.titleColor;
+          ctx.fillText(op.badgeLabel, leftX + badgeW / 2, op.y + 1);
+
+          if (op.raga) {
+            ctx.textAlign = 'right';
+            ctx.font = `500 14.5px ${LAILA_FAMILY}`;
+            ctx.fillStyle = palette.footerText;
+            ctx.fillText(`राग ${op.raga}`, leftX + contentW, op.y + 1);
+          }
+        } else if (op.type === 'verseLine') {
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.font = `600 ${pdfVerseFontSize}px ${LAILA_FAMILY}`;
+          ctx.fillStyle = palette.verseColor;
+          ctx.fillText(op.text, cx, op.y);
+        } else if (op.type === 'romanLine') {
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.font = `italic 500 ${pdfRomanFontSize}px ${LAILA_FAMILY}`;
+          ctx.fillStyle = palette.subtitleColor;
+          ctx.fillText(op.text, cx, op.y);
+        } else if (op.type === 'studyCard') {
+          drawStudyComprehensionCard(ctx, leftX, op.y, contentW, op.h, palette, op.studyData, {
+            meaningFont: `400 ${pdfMeaningFontSize}px ${LAILA_FAMILY}`,
+            meaningLineH: pdfMeaningLineH,
+            glossaryFont: `500 ${pdfGlossaryFontSize}px ${LAILA_FAMILY}`,
+            glossaryLineH: pdfGlossaryLineH,
+            kickerSize: 16,
+            radius: 14,
+          });
+        } else if (op.type === 'meaningLine') {
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          ctx.font = `400 ${pdfMeaningFontSize}px ${LAILA_FAMILY}`;
+          ctx.fillStyle = palette.meaningColor;
+          ctx.fillText(op.text, leftX + 14, op.y);
+        } else if (op.type === 'rule') {
+          drawOrnamentalRule(ctx, cx, op.y, 80, palette.dividerColor);
+        }
+      }
+
+      // Stamp exact page number
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      ctx.font = `600 15px ${LAILA_FAMILY}`;
+      ctx.fillStyle = palette.subtitleColor;
+      ctx.fillText(`पृष्ठ ${pIdx + 1} / ${totalPages}`, rightEdgeX, footerY);
+
+      if (pIdx === 0) {
+        firstPageDataUrl = workCanvas.toDataURL('image/jpeg', 0.84);
+      }
+
+      const blob = await new Promise<Blob>((resolve, reject) => {
+        workCanvas.toBlob(
+          (b) => (b ? resolve(b) : reject(new Error('Failed to render PDF page'))),
+          'image/jpeg',
+          0.86
+        );
+      });
+      const buf = new Uint8Array(await blob.arrayBuffer());
+      jpegPages.push({ jpegBytes: buf, width: PDF_W, height: PDF_H });
+      options.onProgress?.(pIdx + 1, totalPages);
+
+      if (pIdx < totalPages - 1) {
+        await yieldControl();
+      }
+    }
+
+    return {
+      blob: buildPdfFromJpegs(jpegPages),
+      pageCount: jpegPages.length,
+      includedVerses: verses.length,
+      firstPageDataUrl,
+    };
+  } finally {
+    // Zero out canvas dimensions immediately to reclaim GPU VRAM
+    workCanvas.width = 0;
+    workCanvas.height = 0;
+    masterTemplate.width = 0;
+    masterTemplate.height = 0;
+  }
 }

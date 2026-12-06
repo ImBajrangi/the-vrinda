@@ -222,8 +222,10 @@ export const NityaUpasanaReader: React.FC<NityaUpasanaReaderProps> = ({
     { id: 'all', label: 'समस्त उपासना' },
     { id: 'aarti', label: 'मंगल आरती' },
     { id: 'chalisa', label: 'चालीसा' },
-    { id: 'ashtakam', label: 'अष्टकम' },
     { id: 'stotra', label: 'स्तोत्रम्' },
+    { id: 'mantra', label: 'मंत्र व नामावली' },
+    { id: 'ashtakam', label: 'अष्टकम' },
+    { id: 'bhajan', label: 'भजन संग्रह' },
   ];
 
   const chantingFontSizeClasses = {

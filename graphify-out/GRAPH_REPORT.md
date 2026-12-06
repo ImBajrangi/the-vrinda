@@ -1,21 +1,21 @@
-# Graph Report - vrindopnisad  (2026-12-05)
+# Graph Report - vrindopnisad  (2026-12-06)
 
 ## Corpus Check
-- 1824 files · ~11,870,004 words
+- 4364 files · ~13,063,694 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 3239 nodes · 5206 edges · 264 communities (196 shown, 68 thin omitted)
-- Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 17 edges (avg confidence: 0.76)
+- 3260 nodes · 5246 edges · 264 communities (197 shown, 67 thin omitted)
+- Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 19 edges (avg confidence: 0.75)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `96a54c81`
+- Built from commit: `ce21903b`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- handleEdgeRequest
+- [[path]].ts
 - cacheService.ts
 - devotionalSummaryService.ts
 - sacredDatabase.ts
@@ -30,17 +30,17 @@
 - devDependencies
 - CFElement
 - Handoff Report — Explorer 2 (TS6133 Investigation: `PadavaliReader.tsx`)
-- SadhanaRingProgress.tsx
+- botGroqEngine.ts
 - NaadAcousticsEngine
 - test-framework.mjs
-- LiquidBotSpeedDial.tsx
+- BotAvatarRoster.tsx
 - CanonicalSaint
 - 1. Observation
 - reconcile-catalog.mjs
 - Explorer 1 Survey Report: Top Menu Bar, SacredLogo & Action Pill Dynamics
 - 1. Observation
 - 1. Observation
-- botGroqEngine.ts
+- transliterate.ts
 - benchmark-traffic.mjs
 - devotional-summary-e2e.mjs
 - 1. Observation
@@ -108,7 +108,7 @@
 - Independent Victory Audit Report (Iteration 2) — Vrindopanishad 2.0
 - ⚡ Vrindopnisad 2.0 — Empirical Performance Baseline Report
 - canonical_sort_all_granthas.py
-- MahagranthReader.tsx
+- PadavaliReader.tsx
 - adversarial-challenger-stress.mjs
 - challenger-r2-empirical.mjs
 - bayalees-leela
@@ -236,35 +236,35 @@
 - AssistantCacheService
 - reconstruct-serialized-granthas.py
 - naadVideoCatalog.ts
-- ThemeHubView.tsx
+- TopicalGuideView.tsx
 - reconstruct-radha-sudha-nidhi.py
 - sitemapService.ts
 - NavTab
 - seo-edge-guardrails.md
 - .setInnerContent
-- agentQueue.ts
+- devotional.ts
 - SacredPad
 - darshanVisualRules.ts
 - ICMSProvider
 - DynamicNotchNavbar.tsx
 - repair-epics-corpus.mjs
-- entry-server.tsx
-- apiHandlers.ts
+- IOSActivityIndicator.tsx
+- SpotlightSearchModal.tsx
 - App
 - fetchFullEpicChapterVerses
 - ui-design-standards.md
-- SpotlightSearchModal.tsx
+- formatDevanagariNumerals
 - FeedCard.tsx
 - index-semantic-vectorize.mjs
 - search-index-sync.md
 - clean-all-granthas.mjs
-- StaticFileCMSProvider
+- restore-ramcharitmanas.mjs
 - DateStrip.tsx
 - api-token-conservation.md
-- PadavaliReader.tsx
+- entry-server.tsx
 - CFHTMLRewriter
-- buildPadBackchainLinks
-- [[path]].ts
+- LiquidBotSpeedDial.tsx
+- padaTitle.ts
 - SEOService
 - StaticFileCMSProvider.ts
 - shlokaMeta.ts
@@ -278,57 +278,57 @@
 6. `granthas` - 31 edges
 7. `scripts` - 30 edges
 8. `PadavaliReader()` - 30 edges
-9. `render()` - 28 edges
+9. `render()` - 29 edges
 10. `NaadAcousticsEngine` - 25 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `recoverMissingPadSlug()` --calls--> `toAsciiSlug()`  [EXTRACTED]
-  functions/[[path]].ts → src/utils/transliterate.ts
-- `resolveEdgeSaint()` --calls--> `compactSaintKey()`  [EXTRACTED]
-  functions/[[path]].ts → src/utils/saintSlug.ts
-- `resolveEdgeSaint()` --calls--> `stripSaintHonorifics()`  [EXTRACTED]
-  functions/[[path]].ts → src/utils/saintSlug.ts
 - `handleEdgeRequest()` --calls--> `resolveDarshanChoicesForContent()`  [EXTRACTED]
   functions/[[path]].ts → src/config/darshanVisualRules.ts
 - `handleEdgeRequest()` --calls--> `getDhamArtwork()`  [EXTRACTED]
+  functions/[[path]].ts → src/services/devotionalVisuals.ts
+- `handleEdgeRequest()` --calls--> `getKathaArtwork()`  [EXTRACTED]
+  functions/[[path]].ts → src/services/devotionalVisuals.ts
+- `handleEdgeRequest()` --calls--> `getRitualArtwork()`  [EXTRACTED]
+  functions/[[path]].ts → src/services/devotionalVisuals.ts
+- `handleEdgeRequest()` --calls--> `getSaintPortrait()`  [EXTRACTED]
   functions/[[path]].ts → src/services/devotionalVisuals.ts
 
 ## Import Cycles
 - None detected.
 
-## Communities (264 total, 68 thin omitted)
+## Communities (264 total, 67 thin omitted)
 
-### Community 0 - "handleEdgeRequest"
-Cohesion: 0.09
-Nodes (23): tryServeFromR2(), BIOS_MAP, buildCachedRedirect(), cleanPadAnchorTitle(), escapeHtml(), extractChapterSampleTitle(), formatSlug(), getEpicChapterList() (+15 more)
+### Community 0 - "[[path]].ts"
+Cohesion: 0.07
+Nodes (48): EdgeEnv, tryServeFromR2(), ALLOWED_GROQ_MODELS, BackchainItem, BIOS_MAP, buildCachedRedirect(), buildPadBackchainLinks(), CELEBRATED_PAD_SLUGS (+40 more)
 
 ### Community 1 - "cacheService.ts"
-Cohesion: 0.06
-Nodes (58): BreathPhase, DhyanaFocusModal(), DhyanaFocusModalProps, broadcastSync(), CACHED_PADS_KEY, computeChittaShantiScore(), computeDhyanaFlowStage(), computeProgressPercent() (+50 more)
+Cohesion: 0.08
+Nodes (43): BreathPhase, DhyanaFocusModal(), DhyanaFocusModalProps, broadcastSync(), CACHED_PADS_KEY, computeChittaShantiScore(), computeDhyanaFlowStage(), computeProgressPercent() (+35 more)
 
 ### Community 2 - "devotionalSummaryService.ts"
-Cohesion: 0.06
-Nodes (52): DevotionalVersePresenter(), DevotionalVersePresenterProps, renderShlokaLayout(), EPIC_COLLECTION_IDS, InlinePurportCard(), InlinePurportCardProps, broadcastSummaryCached(), CANONICAL_DEVOTIONAL_SUMMARIES (+44 more)
+Cohesion: 0.07
+Nodes (49): EPIC_COLLECTION_IDS, InlinePurportCard(), InlinePurportCardProps, broadcastSummaryCached(), CANONICAL_DEVOTIONAL_SUMMARIES, CANONICAL_TEXT_MAPPINGS, computeDevotionalCacheKey(), computeQuoteCacheKey() (+41 more)
 
 ### Community 3 - "sacredDatabase.ts"
 Cohesion: 0.05
-Nodes (37): SACRED_PADS, allGranthas, allPadas, allSaints, authorCache, BrajGlossaryTerm, catalogByIdMap, CatalogIndexItem (+29 more)
+Nodes (39): SACRED_PADS, allGranthas, allPadas, allSaints, authorCache, BrajGlossaryTerm, catalogByIdMap, CatalogIndexItem (+31 more)
 
 ### Community 4 - "panchangService.ts"
 Cohesion: 0.10
 Nodes (34): FestivalFaq, FestivalGuideEntry, FESTIVALS_LIST, resolveBotReply(), buildGroundedContext(), BRAJ_UTSAV_BY_MASA_TITHI, computeLiveMandirSchedule(), computePanchangForDate() (+26 more)
 
 ### Community 5 - "sacredAudioEngine.ts"
-Cohesion: 0.07
-Nodes (54): loadAudioEngine(), FloatingAudioPlayer(), formatAudioTime(), isTextInputElement(), TEXT_INPUT_TYPES, useKeyboardOpen(), IndicatorGeometry, useSlidingIndicator() (+46 more)
+Cohesion: 0.05
+Nodes (68): FloatingAudioPlayer(), formatAudioTime(), PustakalayaViewProps, PUSTAKALAYA_BOOKS, PUSTAKALAYA_CATEGORIES, PustakalayaBook, PustakalayaCategory, PustakalayaVolume (+60 more)
 
 ### Community 6 - ".cache_bundle.mjs"
 Cohesion: 0.19
 Nodes (26): broadcastSync(), computeMantraCount(), computeProgressPercent(), computeSadhanaSummary(), computeStreakStatus(), formatDevanagariNumerals(), getCachedBookmarks(), getFeedInteractions() (+18 more)
 
 ### Community 7 - "App.tsx"
-Cohesion: 0.04
-Nodes (52): AppComponents, AudioEngineMod, BRAJ_SANKALPA_GEMS, FeedTabType, LazyAgentHubModal, LazyAnalyticsConsentManager, LazyBeginnerGuideModal, LazyBotFleetSection (+44 more)
+Cohesion: 0.05
+Nodes (37): AppComponents, AudioEngineMod, BRAJ_SANKALPA_GEMS, FeedTabType, LazyAgentHubModal, LazyAnalyticsConsentManager, LazyBeginnerGuideModal, LazyBotFleetSection (+29 more)
 
 ### Community 8 - "scripts"
 Cohesion: 0.07
@@ -354,25 +354,25 @@ Nodes (21): autoprefixer, devDependencies, autoprefixer, @playwright/test, postc
 Cohesion: 0.11
 Nodes (17): 1.1 Targeted Identifiers in `src/components/reader/PadavaliReader.tsx`, 1.2 Dead Ends Log & TSConfig Direct Evidence, 1.3 Tool Command Execution Results, 1. `BRAJ_GLOSSARY`, 1. Observation, 2. `isGlossaryOpen` and `setIsGlossaryOpen`, 2. Logic Chain, 3. Caveats (+9 more)
 
-### Community 15 - "SadhanaRingProgress.tsx"
-Cohesion: 0.21
-Nodes (10): DynamicNotchNavbarProps, PillarType, SadhanaPillarModal(), SadhanaPillarModalProps, LazyDarshanLightboxModal, SadhanaRingProgressProps, computeMantraCount(), SadhanaState (+2 more)
+### Community 15 - "botGroqEngine.ts"
+Cohesion: 0.11
+Nodes (23): assistantCache, CacheEntry, BotReplyResult, BOT_CATEGORY_BY_ID, BOT_HOME_SECTION_BY_ID, BOT_SYSTEM_DIRECTIVES, BotSectionHome, BotStreamReplyResult (+15 more)
 
 ### Community 16 - "NaadAcousticsEngine"
-Cohesion: 0.12
-Nodes (11): isLowTierDevice(), NAAD_PITCH_CONFIG, NaadAcousticsEngine, NaadAcousticsSnapshot, NaadListener, NaadPitchKey, NaadSpeechSpeed, NaadVoiceStyle (+3 more)
+Cohesion: 0.18
+Nodes (3): isLowTierDevice(), NaadAcousticsEngine, resolveRagaScale()
 
 ### Community 17 - "test-framework.mjs"
 Cohesion: 0.31
 Nodes (12): assert, describe(), __dirname, __filename, findJSXAttributeValues(), getAllSourceFiles(), loadTSModule(), parseTS() (+4 more)
 
-### Community 18 - "LiquidBotSpeedDial.tsx"
-Cohesion: 0.17
-Nodes (24): BotAvatarRoster(), BotAvatarRosterProps, BotFleetSection(), ChatMessage, LiquidBotSpeedDial(), LiquidBotSpeedDialProps, SOURCE_SHORT_MAP, SanctuaryBotAvatar() (+16 more)
+### Community 18 - "BotAvatarRoster.tsx"
+Cohesion: 0.15
+Nodes (15): BotAvatarRosterProps, BotFleetSection(), SanctuaryBotAvatar(), SanctuaryBotAvatarProps, SANCTUARY_BOTS, SanctuaryBotAgent, AgentHubModal(), LazyAgentHub (+7 more)
 
 ### Community 19 - "CanonicalSaint"
 Cohesion: 0.29
-Nodes (5): SaintsDirectoryModal(), SaintsDirectoryModalProps, SpotlightSearchModalProps, CanonicalSaint, CMSSaintEntry
+Nodes (4): SaintsDirectoryModal(), SaintsDirectoryModalProps, CanonicalSaint, CMSSaintEntry
 
 ### Community 20 - "1. Observation"
 Cohesion: 0.12
@@ -394,9 +394,9 @@ Nodes (14): 1.1 Resolution of TS6133 Identifiers in `src/components/reader/Padav
 Cohesion: 0.14
 Nodes (13): 1.1 Status of Flagged TS6133 Identifiers in `src/components/reader/PadavaliReader.tsx`, 1.2 TypeScript Compilation Output, 1.3 Production Build Output (`npm run build`), 1.4 Master E2E Suite Output (`node tests/run-e2e.mjs`), 1.5 Adversarial Gate Output (`node tests/adversarial-gate.mjs`), 1.6 UI Screenshot Captures (`node tests/capture_ui_screenshots.mjs`), 1.7 Animation Rule Compliance, 1. Observation (+5 more)
 
-### Community 25 - "botGroqEngine.ts"
-Cohesion: 0.10
-Nodes (25): assistantCache, CacheEntry, BotReplyResult, BOT_CATEGORIES, BOT_CATEGORY_BY_ID, BOT_HOME_SECTION_BY_ID, BOT_SYSTEM_DIRECTIVES, BotCategoryId (+17 more)
+### Community 25 - "transliterate.ts"
+Cohesion: 0.20
+Nodes (13): normPadKey(), recoverMissingPadSlug(), resolveEdgeSaint(), safeDecodeURIComponent(), SAINTS_COMPACT_MAP, SAINTS_MAP, compactSaintKey(), safeDecodeDeep() (+5 more)
 
 ### Community 26 - "benchmark-traffic.mjs"
 Cohesion: 0.18
@@ -658,9 +658,9 @@ Nodes (6): 1. Measured Performance Targets vs Reality, 2. JavaScript Bundle & As
 Cohesion: 0.43
 Nodes (4): clean_text(), process_all(), sanitize_pad(), sort_grantha_pads()
 
-### Community 93 - "MahagranthReader.tsx"
-Cohesion: 0.08
-Nodes (34): SacredDiscoveryShelf(), EPICS, EpicShlokaCard, LazySacredShareStudioModal, MahagranthReader(), MahagranthReaderProps, STREAM_CARD_CONTAIN_STYLE, MobileReaderHeader() (+26 more)
+### Community 93 - "PadavaliReader.tsx"
+Cohesion: 0.06
+Nodes (38): DevotionalVersePresenter(), DevotionalVersePresenterProps, renderShlokaLayout(), FloatingEkalPaathBar(), FloatingEkalPaathBarProps, EPICS, EpicShlokaCard, LazySacredShareStudioModal (+30 more)
 
 ### Community 94 - "adversarial-challenger-stress.mjs"
 Cohesion: 0.29
@@ -916,11 +916,11 @@ Nodes (5): clean_filename(), export_biographies(), export_places(), export_ritua
 
 ### Community 220 - "sacredShareRenderer.ts"
 Cohesion: 0.09
-Nodes (46): FOCUS_CYCLE, SacredShareStudioModal(), SacredShareStudioModalProps, ShareFormatMode, THEME_SWATCHES, BrajWordStudyPanel(), BrajWordStudyPanelProps, BRAJ_DICTIONARY (+38 more)
+Nodes (47): FOCUS_CYCLE, SacredShareStudioModal(), SacredShareStudioModalProps, ShareFormatMode, THEME_SWATCHES, BrajWordStudyPanel(), BrajWordStudyPanelProps, BRAJ_DICTIONARY (+39 more)
 
 ### Community 221 - "sacredSections.ts"
 Cohesion: 0.06
-Nodes (40): CharitraDarshanProps, DhamTirthaSectionProps, KathaSanctuaryProps, NityaUpasanaReaderProps, CHIME_PATHS, chimeService, ChimeType, memoryBios (+32 more)
+Nodes (57): SacredDiscoveryShelf(), CharitraDarshan(), CharitraDarshanProps, DhamTirthaSection(), DhamTirthaSectionProps, KathaSanctuary(), KathaSanctuaryProps, NityaUpasanaReader() (+49 more)
 
 ### Community 223 - "analytics.ts"
 Cohesion: 0.17
@@ -942,9 +942,9 @@ Nodes (15): add_redirect(), ascii_slug(), clean_zwj(), dev_num(), is_clean_slug(
 Cohesion: 0.21
 Nodes (10): VerifiedKirtanStage(), VerifiedKirtanStageProps, FALLBACK_PLAYABLE_VIDEOS, findSyncVideoForPad(), loadYouTubeEmbedAPI(), NaadKirtanVideo, resolveBestVideoForPad(), SYNC_PAD_VIDEO_MAP (+2 more)
 
-### Community 229 - "ThemeHubView.tsx"
-Cohesion: 0.08
-Nodes (29): HUB_ITEMS, SanctuaryHubId, SanctuaryHubNav(), SanctuaryHubNavProps, SectionBotCompanion(), SectionBotCompanionProps, FestivalGuideViewProps, GLOSSARY_LIST (+21 more)
+### Community 229 - "TopicalGuideView.tsx"
+Cohesion: 0.13
+Nodes (18): SectionBotCompanion(), SectionBotCompanionProps, KnowledgeBaseHubView(), KnowledgeBaseHubViewProps, GUIDE_ITEMS, GuideLangContent, GUIDES_MAP, HeadingItem (+10 more)
 
 ### Community 230 - "reconstruct-radha-sudha-nidhi.py"
 Cohesion: 0.67
@@ -955,52 +955,52 @@ Cohesion: 0.50
 Nodes (3): buildUrlset(), escapeXml(), SitemapService
 
 ### Community 232 - "NavTab"
-Cohesion: 0.12
-Nodes (18): AppProps, AppRouteState, FloatingNavbar(), FloatingNavbarProps, NavTab, TABS, CollectionNavItem, MobileExploreDrawer() (+10 more)
+Cohesion: 0.11
+Nodes (20): AppProps, AppRouteState, FloatingNavbar(), FloatingNavbarProps, NavTab, TABS, CollectionNavItem, MobileExploreDrawer() (+12 more)
 
-### Community 236 - "agentQueue.ts"
-Cohesion: 0.28
-Nodes (5): AgentHubModal(), LazyAgentHub, popAnyAgentEvent(), QueuedAgentEvent, Window
+### Community 236 - "devotional.ts"
+Cohesion: 0.09
+Nodes (22): DynamicNotchNavbarProps, PillarType, SadhanaPillarModal(), SadhanaPillarModalProps, SadhanaRingProgressProps, computeMantraCount(), AuthorHierarchyInfo, ChapterInfo (+14 more)
 
 ### Community 237 - "SacredPad"
-Cohesion: 0.14
-Nodes (12): CMSEditorialBadgeProps, SacredDiscoveryShelfProps, FloatingAudioPlayerProps, DedicatedPadReadingViewProps, EntityOverviewBannerProps, EpicShlokaCardProps, PadavaliReaderProps, RagaDirectoryViewProps (+4 more)
+Cohesion: 0.16
+Nodes (11): CMSEditorialBadgeProps, SacredDiscoveryShelfProps, FloatingAudioPlayerProps, DedicatedPadReadingViewProps, EntityOverviewBannerProps, EpicShlokaCardProps, PadavaliReaderProps, ThemeHubViewProps (+3 more)
 
 ### Community 238 - "darshanVisualRules.ts"
-Cohesion: 0.20
-Nodes (10): DARSHAN_RULES_BY_CATEGORY, DARSHAN_RULES_BY_GRANTHA, DARSHAN_RULES_BY_TAG, DarshanContextQuery, DarshanVisualChoice, DeveloperDarshanOverrides, getActiveOverrides(), hashSeed() (+2 more)
+Cohesion: 0.18
+Nodes (11): DARSHAN_RULES_BY_CATEGORY, DARSHAN_RULES_BY_GRANTHA, DARSHAN_RULES_BY_TAG, DarshanContextQuery, DarshanVisualChoice, DeveloperDarshanOverrides, getActiveOverrides(), hashSeed() (+3 more)
 
 ### Community 239 - "ICMSProvider"
-Cohesion: 0.15
-Nodes (3): ICMSProvider, CMSService, CMSManifest
+Cohesion: 0.11
+Nodes (4): ICMSProvider, CMSService, StaticFileCMSProvider, CMSManifest
 
 ### Community 240 - "DynamicNotchNavbar.tsx"
-Cohesion: 0.13
-Nodes (21): DarshanLightboxModal(), DarshanLightboxModalProps, DarshanLightboxSlide, COLLECTION_ITEMS, DynamicNotchNavbar(), LazyMobileExploreDrawer, LazySangrahaDesktopPopover, STUDY_HUB_ITEMS (+13 more)
+Cohesion: 0.11
+Nodes (24): DarshanLightboxModal(), DarshanLightboxModalProps, DarshanLightboxSlide, COLLECTION_ITEMS, DynamicNotchNavbar(), LazyMobileExploreDrawer, LazySangrahaDesktopPopover, STUDY_HUB_ITEMS (+16 more)
 
 ### Community 241 - "repair-epics-corpus.mjs"
 Cohesion: 0.29
 Nodes (9): buildCanonicalEpicSample(), cleanAndSplitSanskritLines(), cleanAndSplitTranslitLines(), __dirname, __filename, KANDA_META, projectRoot, run() (+1 more)
 
-### Community 242 - "entry-server.tsx"
-Cohesion: 0.19
-Nodes (24): react, react, resolveCurrentRoute(), EntityOverviewBanner(), CharitraDarshan(), DhamTirthaSection(), FestivalGuideView(), GlossaryView() (+16 more)
+### Community 242 - "IOSActivityIndicator.tsx"
+Cohesion: 0.10
+Nodes (18): ArtworkGraphicSlot(), ArtworkGraphicSlotProps, GraphicAspectRatio, GraphicSlotTheme, IOSPillLoaderProps, IOSSpinnerProps, IOSTopProgressBar(), navigationProgress (+10 more)
 
-### Community 243 - "apiHandlers.ts"
-Cohesion: 0.07
-Nodes (55): ALLOWED_V25_VOICES, ALLOWED_V30_VOICES, CompactDocTuple, decodeBase64ToBytes(), DOC_CHUNK_LRU, EdgeExecutionContext, fetchStaticJson(), getAllowedOriginHeaders() (+47 more)
+### Community 243 - "SpotlightSearchModal.tsx"
+Cohesion: 0.06
+Nodes (63): ALLOWED_V25_VOICES, ALLOWED_V30_VOICES, CompactDocTuple, decodeBase64ToBytes(), DOC_CHUNK_LRU, EdgeExecutionContext, fetchStaticJson(), getAllowedOriginHeaders() (+55 more)
 
 ### Community 244 - "App"
-Cohesion: 0.17
-Nodes (19): App(), getBrajAtmosphereLabel(), ScallopedBadge(), ScallopedBadgeProps, BadgeItem, getDevotionalStage(), MilestonesView(), MilestonesViewProps (+11 more)
+Cohesion: 0.16
+Nodes (19): App(), getBrajAtmosphereLabel(), loadAudioEngine(), ScallopedBadge(), ScallopedBadgeProps, BadgeItem, getDevotionalStage(), MilestonesView() (+11 more)
 
 ### Community 245 - "fetchFullEpicChapterVerses"
 Cohesion: 0.40
 Nodes (5): EPIC_FILE_MAP_CACHE, fetchFullEpicChapterVerses(), getChapterSnippet(), normalizeEpicChapterSlug(), resolveCanonicalShlokaUrl()
 
-### Community 247 - "SpotlightSearchModal.tsx"
-Cohesion: 0.13
-Nodes (24): IOSSpinner(), CombinedItem, matchesBilingual(), SearchFilterType, SpotlightSearchModal(), TRENDING_SEARCH_PROMPTS, classifyRagaMood(), cleanRagaDisplayName() (+16 more)
+### Community 247 - "formatDevanagariNumerals"
+Cohesion: 0.11
+Nodes (30): react, react, HUB_ITEMS, SanctuaryHubId, SanctuaryHubNav(), SanctuaryHubNavProps, EntityOverviewBanner(), MahagranthReader() (+22 more)
 
 ### Community 248 - "FeedCard.tsx"
 Cohesion: 0.39
@@ -1014,49 +1014,53 @@ Nodes (10): buildSemanticCorpus(), CACHE_FILE, clamp(), __dirname, embedBatch(),
 Cohesion: 0.21
 Nodes (13): cleanSingleDevanagariLine(), __dirname, __filename, GRANTHAS_DIR, IAST_CONSONANTS, IAST_VOWELS, iastToDevanagari(), isPureEnglishProse() (+5 more)
 
+### Community 252 - "restore-ramcharitmanas.mjs"
+Cohesion: 0.29
+Nodes (9): cleanLine(), __dirname, extractDohaNumbers(), __filename, getMeterLabel(), KANDAS, projectRoot, run() (+1 more)
+
 ### Community 253 - "DateStrip.tsx"
 Cohesion: 0.53
 Nodes (5): countBaseAksharas(), DateStrip(), DateStripProps, formatCompactTithiLabel(), DayItem
 
-### Community 255 - "PadavaliReader.tsx"
-Cohesion: 0.08
-Nodes (47): DedicatedPadReadingView(), LazySacredShareStudioModal, RAW_RAGA_INDEX, resolveRagaSlug(), FloatingEkalPaathBar(), FloatingEkalPaathBarProps, ENTITY_REGEX_MAP, LazyBrajWordStudyPanel (+39 more)
+### Community 255 - "entry-server.tsx"
+Cohesion: 0.15
+Nodes (32): DedicatedPadReadingView(), LazySacredShareStudioModal, RAW_RAGA_INDEX, resolveRagaSlug(), PadavaliReader(), FestivalGuideView(), FestivalGuideViewProps, PustakalayaView() (+24 more)
 
-### Community 257 - "buildPadBackchainLinks"
-Cohesion: 0.40
-Nodes (5): buildPadBackchainLinks(), ensureCrawlIndex(), hashSlug32(), PAD_TO_THEMES_MAP, RAGA_NAME_TO_SLUG_MAP
+### Community 257 - "LiquidBotSpeedDial.tsx"
+Cohesion: 0.21
+Nodes (17): BotAvatarRoster(), IOSSpinner(), ChatMessage, LiquidBotSpeedDial(), LiquidBotSpeedDialProps, SOURCE_SHORT_MAP, AgentHub(), AgentHubProps (+9 more)
 
-### Community 258 - "[[path]].ts"
-Cohesion: 0.09
-Nodes (26): EdgeEnv, ALLOWED_GROQ_MODELS, BackchainItem, CELEBRATED_PAD_SLUGS, CHAPTER_SNIPPETS, EdgeEpicVerseRow, Env, EPIC_SECTIONS (+18 more)
+### Community 258 - "padaTitle.ts"
+Cohesion: 0.47
+Nodes (5): canonicalPadaTextKey(), deduplicatePadas(), EPIC_COLLECTION_IDS, KNOWN_GRANTHAS, scorePadaRichness()
 
 ### Community 260 - "StaticFileCMSProvider.ts"
-Cohesion: 0.16
-Nodes (11): FeedCardProps, SACRED_FEED_POSTS, CanonicalGrantha, CMSAshtayamaEntry, CMSContentStatus, CMSFeedPostEntry, CMSGranthaEntry, CMSMetadata (+3 more)
+Cohesion: 0.15
+Nodes (12): SpotlightSearchModalProps, FeedCardProps, SACRED_FEED_POSTS, CanonicalGrantha, CMSAshtayamaEntry, CMSContentStatus, CMSFeedPostEntry, CMSGranthaEntry (+4 more)
 
 ### Community 261 - "shlokaMeta.ts"
 Cohesion: 0.47
 Nodes (5): buildShlokaSeoMeta(), extractChapterRefNumber(), extractShlokaHook(), RAMAYANA_KAND_NUMS, ShlokaSeoMeta
 
 ## Knowledge Gaps
-- **1760 isolated node(s):** `EdgeEpicVerseRow`, `GRANTHA_ALIASES`, `SAINT_ALIASES`, `PagesFunction`, `EPICS_META` (+1755 more)
+- **1765 isolated node(s):** `EdgeEpicVerseRow`, `GRANTHA_ALIASES`, `SAINT_ALIASES`, `PagesFunction`, `EPICS_META` (+1760 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **68 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **67 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `dependencies` connect `dependencies` to `entry-server.tsx`, `package.json`?**
-  _High betweenness centrality (0.020) - this node is a cross-community bridge._
-- **Why does `react` connect `entry-server.tsx` to `dependencies`?**
-  _High betweenness centrality (0.020) - this node is a cross-community bridge._
-- **Why does `GlossaryView()` connect `entry-server.tsx` to `ThemeHubView.tsx`, `darshanVisualRules.ts`?**
+- **Why does `dependencies` connect `dependencies` to `formatDevanagariNumerals`, `package.json`?**
+  _High betweenness centrality (0.021) - this node is a cross-community bridge._
+- **Why does `react` connect `formatDevanagariNumerals` to `dependencies`, `entry-server.tsx`?**
+  _High betweenness centrality (0.021) - this node is a cross-community bridge._
+- **Why does `GlossaryView()` connect `formatDevanagariNumerals` to `darshanVisualRules.ts`, `entry-server.tsx`?**
   _High betweenness centrality (0.012) - this node is a cross-community bridge._
 - **What connects `EdgeEpicVerseRow`, `GRANTHA_ALIASES`, `SAINT_ALIASES` to the rest of the system?**
-  _1760 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `handleEdgeRequest` be split into smaller, more focused modules?**
-  _Cohesion score 0.08695652173913043 - nodes in this community are weakly interconnected._
+  _1765 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `[[path]].ts` be split into smaller, more focused modules?**
+  _Cohesion score 0.06972789115646258 - nodes in this community are weakly interconnected._
 - **Should `cacheService.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.05817028027498678 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.07922705314009662 - nodes in this community are weakly interconnected._
 - **Should `devotionalSummaryService.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.06168831168831169 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.06636500754147813 - nodes in this community are weakly interconnected._

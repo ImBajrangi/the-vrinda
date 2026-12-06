@@ -1,0 +1,61 @@
+{
+  "id": "sat-srushti-tandav-rachayita-natraj-stuti",
+  "slug": "sat-srushti-tandav-rachayita-natraj-stuti",
+  "title": "Sat Srushti Tandav Rachayita, Natraj Stuti",
+  "titleDevanagari": "नटराज स्तुति - सत सृष्टि तांडव रचयिता",
+  "category": "stotra",
+  "categoryHindi": "स्तोत्र संग्रह",
+  "deity": "Sat",
+  "deityDevanagari": "नटराज स्तुति",
+  "author": "सनातन उपासना परंपरा",
+  "totalVerses": 4,
+  "durationMinutes": 3,
+  "stanzas": [
+    {
+      "stanzaNumber": 1,
+      "textDevanagari": [
+        "सत सृष्टि तांडव रचयिता",
+        "नटराज राज नमो नमः ।",
+        "हे आद्य गुरु शंकर पिता",
+        "नटराज राज नमो नमः ॥गंभीर नाद मृदंगना"
+      ]
+    },
+    {
+      "stanzaNumber": 2,
+      "textDevanagari": [
+        "धबके उरे ब्रह्माडना ।",
+        "नित होत नाद प्रचंडना",
+        "नटराज राज नमो नमः ॥"
+      ]
+    },
+    {
+      "stanzaNumber": 3,
+      "textDevanagari": [
+        "शिर ज्ञान गंगा चंद्रमा",
+        "चिद्ब्रह्म ज्योति ललाट मां ।",
+        "विषनाग माला कंठ मां",
+        "नटराज राज नमो नमः ॥"
+      ]
+    },
+    {
+      "stanzaNumber": 4,
+      "textDevanagari": [
+        "तवशक्ति वामांगे स्थिता",
+        "हे चंद्रिका अपराजिता ।",
+        "चहु वेद गाए संहिता",
+        "नटराज राज नमोः ॥"
+      ]
+    }
+  ],
+  "pujaVidhi": {
+    "timing": "प्रातः एवं संध्या नित्य उपासना वेला",
+    "steps": [
+      "शुद्ध आसन पर बैठकर आराध्य का ध्यान करते हुए श्रद्धापूर्वक पाठ करें।"
+    ],
+    "benefits": "मन की शांति, भक्ति भावना की दृढ़ता एवं मंगल कल्याण की प्राप्ति।"
+  },
+  "tags": [
+    "stotra",
+    "नटराज स्तुति - सत सृष्टि तांडव"
+  ]
+}

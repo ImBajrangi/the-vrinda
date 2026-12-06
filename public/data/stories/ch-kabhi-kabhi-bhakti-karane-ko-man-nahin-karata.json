@@ -1,0 +1,33 @@
+{
+  "id": "kabhi-kabhi-bhakti-karane-ko-man-nahin-karata",
+  "slug": "kabhi-kabhi-bhakti-karane-ko-man-nahin-karata",
+  "title": "Kabhi Kabhi Bhakti Karane Ko Man Nahin Karata",
+  "titleDevanagari": "कभी-कभी भक्ति करने को मन नहीं करता? - प्रेरक कहानी",
+  "category": "bhaktamal",
+  "categoryHindi": "प्रेरक भक्ति प्रसंग",
+  "summary": "एक बार तुलसीदास जी से एक भक्त ने पूछा: कभी-कभी भक्ति करने को मन नहीं करता फिर भी नाम जपने के लिये बैठ जाते है, क्या उसका",
+  "readingTimeMinutes": 3,
+  "tradition": "सनातन कथा परंपरा",
+  "tags": [
+    "प्रेरक भक्ति प्रसंग",
+    "कभी-कभी भक्ति करने को मन नहीं "
+  ],
+  "purport": "धर्म, श्रद्धा और सदाचार का पथ ही आत्मकल्याण का आधार है।",
+  "characters": [],
+  "chapters": [
+    {
+      "id": "kabhi-kabhi-bhakti-karane-ko-man-nahin-karata-ch-1",
+      "chapterNumber": 1,
+      "title": "Section 1",
+      "titleDevanagari": "प्रसंग 1",
+      "content": "एक बार तुलसीदास जी से एक भक्त ने पूछा: कभी-कभी भक्ति करने को मन नहीं करता फिर भी नाम जपने के लिये बैठ जाते है, क्या उसका भी कोई फल मिलता है?तुलसी दास जी ने मुस्करा कर कहा:\n\nतुलसी मेरे राम को, रीझ भजो या खीज।\n\nभौम पड़ा जामे सभी, उल्टा सीधा बीज॥\n\nअर्थात्: भूमि में जब बीज बोये जाते हैं तो यह नहीं देखा जाता कि बीज उल्टे पड़े हैं या सीधे पर फिर भी कालांतर में फसल बन जाती है,"
+    },
+    {
+      "id": "kabhi-kabhi-bhakti-karane-ko-man-nahin-karata-ch-2",
+      "chapterNumber": 2,
+      "title": "Section 2",
+      "titleDevanagari": "प्रसंग 2",
+      "content": "इसी प्रकार प्रभु नाम सुमिरन कैसे भी किया जाये उसके सुमिरन का फल अवश्य ही मिलता है।\n\nराम जैसा नगीना नहीं सारे जग की बजरिया में।\n\nनील मणि ही सजाऊँगा नयनो की पुतलिया में।"
+    }
+  ]
+}

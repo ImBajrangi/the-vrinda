@@ -1,0 +1,51 @@
+{
+  "id": "kushmanda-devi-kavach",
+  "slug": "kushmanda-devi-kavach",
+  "title": "Kushmanda Devi Kavach",
+  "titleDevanagari": "कूष्मांडा देवी कवच",
+  "category": "kavach",
+  "categoryHindi": "कवच संग्रह",
+  "deity": "Kushmanda",
+  "deityDevanagari": "कूष्मांडा देवी कवच",
+  "author": "सनातन उपासना परंपरा",
+  "totalVerses": 3,
+  "durationMinutes": 3,
+  "stanzas": [
+    {
+      "stanzaNumber": 1,
+      "textDevanagari": [
+        "हंसरै में शिर पातु",
+        "कूष्माण्डे भवनाशिनीम् ।",
+        "हसलकरीं नेत्रेच,",
+        "हसरौश्च ललाटकम् ॥"
+      ]
+    },
+    {
+      "stanzaNumber": 2,
+      "textDevanagari": [
+        "कौमारी पातु सर्वगात्रे,",
+        "वाराही उत्तरे तथा,",
+        "पूर्वे पातु वैष्णवी",
+        "इन्द्राणी दक्षिणे मम ।"
+      ]
+    },
+    {
+      "stanzaNumber": 3,
+      "textDevanagari": [
+        "दिगिव्दिक्षु सर्वत्रेव",
+        "कूं बीजं सर्वदावतु ॥"
+      ]
+    }
+  ],
+  "pujaVidhi": {
+    "timing": "प्रातः एवं संध्या नित्य उपासना वेला",
+    "steps": [
+      "शुद्ध आसन पर बैठकर आराध्य का ध्यान करते हुए श्रद्धापूर्वक पाठ करें।"
+    ],
+    "benefits": "मन की शांति, भक्ति भावना की दृढ़ता एवं मंगल कल्याण की प्राप्ति।"
+  },
+  "tags": [
+    "kavach",
+    "कूष्मांडा देवी कवच"
+  ]
+}

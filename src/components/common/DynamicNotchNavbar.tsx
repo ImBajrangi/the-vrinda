@@ -86,6 +86,7 @@ const STUDY_HUB_ITEMS: ReadonlyArray<{
   { path: '/themes', viewType: 'themes', label: 'ब्रज लीला प्रसंग', shortMobile: 'लीला प्रसंग', sub: 'होली, राधाष्टमी, झूलन', icon: Sparkles },
   { path: '/knowledge-base', viewType: 'knowledge-base', label: 'सनातन ज्ञानकोश विकी', shortMobile: 'ज्ञानकोश', sub: '३५+ मार्गदर्शिकाएँ', icon: BookOpen },
   { path: '/glossary', viewType: 'glossary', label: 'ब्रजभाषा शब्दकोश', shortMobile: 'शब्दकोश', sub: 'सिद्धान्त व शब्दार्थ', icon: BookMarked },
+  { path: '/pustakalaya', viewType: 'pustakalaya', label: 'ग्रंथ एवं PDF पुस्तकालय', shortMobile: 'पुस्तकालय', sub: 'गीताप्रेस, भक्तमाल, गीता', icon: ScrollText },
   { path: '/festivals', viewType: 'festivals', label: 'ब्रज महोत्सव धरोहर', shortMobile: 'महोत्सव', sub: 'उत्सव कैलेंडर', icon: CalendarHeart },
   { path: '/faq', viewType: 'guide', label: 'साधक प्रश्नोत्तरी', shortMobile: 'FAQ', sub: 'शंका समाधान', icon: HelpCircle },
 ];

@@ -6737,7 +6737,7 @@
     "chapterName": "द्वितीय स्कन्ध (साधन लीला), अध्याय 8",
     "section": "द्वितीय स्कन्ध (साधन लीला)",
     "verseCount": 26,
-    "openingVerse": "एतद् वेदितुमिच्छामि तत्त्वं वेदविदां वर । • हरेरद्भुतवीर्यस्य कथा लोकसुमङ्गलाः ।।२।।"
+    "openingVerse": "एतद् वेदितुमिच्छामि तत्त्वं वेदविदां वर । • हरेरद्भुतवीर्यस्य कथा लोकसुमङ्गलाः ॥२॥"
   },
   "shrimad-bhagavatam:skandh-2-adhyay-9": {
     "granthaId": "shrimad-bhagavatam",
@@ -9826,8 +9826,8 @@
     "chapterId": "bal-kand",
     "chapterName": "बालकाण्ड",
     "section": "मूल पाठ",
-    "verseCount": 345,
-    "openingVerse": "वर्णानामर्थसंघानां रसानां छन्दसामपि। • मंगलानां च कर्त्तारौ वन्दे वाणीविनायकौ॥1॥"
+    "verseCount": 761,
+    "openingVerse": "॥ श्लोक ॥ • वर्णानामर्थसंघानां रसानां छन्दसामपि।"
   },
   "ramcharitmanas:ayodhya-kand": {
     "granthaId": "ramcharitmanas",
@@ -9836,7 +9836,7 @@
     "chapterId": "ayodhya-kand",
     "chapterName": "अयोध्याकाण्ड",
     "section": "मूल पाठ",
-    "verseCount": 326,
+    "verseCount": 664,
     "openingVerse": "॥ श्लोक ॥ • यस्याङ्के च विभाति भूधरसुता देवापगा मस्तके"
   },
   "ramcharitmanas:aranya-kand": {
@@ -9846,8 +9846,8 @@
     "chapterId": "aranya-kand",
     "chapterName": "अरण्यकाण्ड",
     "section": "मूल पाठ",
-    "verseCount": 37,
-    "openingVerse": "मूलं धर्मतरोर्विवेकजलधेः पूर्णेन्दुमानन्ददं • वैराग्याम्बुजभास्करं ह्यघघनध्वान्तापहं तापहम्।"
+    "verseCount": 108,
+    "openingVerse": "॥ श्लोक ॥ • मूलं धर्मतरोर्विवेकजलधेः पूर्णेन्दुमानन्ददं"
   },
   "ramcharitmanas:kishkindha-kand": {
     "granthaId": "ramcharitmanas",
@@ -9856,7 +9856,7 @@
     "chapterId": "kishkindha-kand",
     "chapterName": "किष्किन्धाकाण्ड",
     "section": "मूल पाठ",
-    "verseCount": 29,
+    "verseCount": 62,
     "openingVerse": "॥ श्लोक ॥ • कुन्देन्दीवरसुन्दरावतिबलौ विज्ञानधामावुभौ"
   },
   "ramcharitmanas:sundar-kand": {
@@ -9866,7 +9866,7 @@
     "chapterId": "sundar-kand",
     "chapterName": "सुन्दरकाण्ड",
     "section": "मूल पाठ",
-    "verseCount": 54,
+    "verseCount": 121,
     "openingVerse": "॥ श्लोक ॥ • शान्तं शाश्वतमप्रमेयमनघं निर्वाणशान्तिप्रदं"
   },
   "ramcharitmanas:lanka-kand": {
@@ -9876,7 +9876,7 @@
     "chapterId": "lanka-kand",
     "chapterName": "लंकाकाण्ड",
     "section": "मूल पाठ",
-    "verseCount": 97,
+    "verseCount": 277,
     "openingVerse": "॥ श्लोक ॥ • रामं कामारिसेव्यं भवभयहरणं कालमत्तेभसिंहं"
   },
   "ramcharitmanas:uttar-kand": {
@@ -9886,7 +9886,7 @@
     "chapterId": "uttar-kand",
     "chapterName": "उत्तरकाण्ड",
     "section": "मूल पाठ",
-    "verseCount": 72,
+    "verseCount": 276,
     "openingVerse": "॥ श्लोक ॥ • केकीकण्ठाभनीलं सुरवरविलसद्विप्रपादाब्जचिह्नं"
   },
   "bhagavad-gita:adhyay-1": {

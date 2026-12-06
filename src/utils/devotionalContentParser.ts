@@ -91,6 +91,9 @@ export function parseDevotionalContent(rawLines: string[]): ParsedSacredPadaCont
   for (const raw of rawLines) {
     let line = sanitizeSacredText(raw || '').trim();
     if (!line) continue;
+    if (!pureMeterBadgeRegex.test(line)) {
+      line = line.replace(/\s+([।॥])(?=(?:\s*[\d०-९]+\s*[।॥]*)?$)/gu, '$1');
+    }
 
     // Discard empty bullet/dashes/scraper dividers like *, –*–*–, ***
     if (/^(\*|\-|\–|\—|\s)+$/.test(line)) continue;

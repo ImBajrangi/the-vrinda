@@ -98,6 +98,32 @@ export function generateRssFeed(outputDirs = ['public', 'dist']) {
     }
   }
 
+  // Pustakalaya & All 11 R2 PDF Granths (High-Priority Googlebot Discovery)
+  bhavItems.push({
+    title: 'श्री वृन्दोपनिषद् ग्रंथ पुस्तकालय (Sacred PDF Pustakalaya) • गीताप्रेस व भक्तमाल',
+    link: `${bhavBase}/pustakalaya`,
+    guid: `${bhavBase}/pustakalaya`,
+    pubDate: buildDateRfc822,
+    description: 'गीताप्रेस एवं वैष्णव परम्परा के ११ प्रामाणिक ग्रंथ (श्री रामचरितमानस, श्री भक्तमाल, साधक संजीवनी, शुक सुधा, सुन्दरकाण्ड, रामरक्षा, विष्णु सहस्रनाम) नि:शुल्क PDF पठन व डाउनलोड।',
+  });
+  const pustakalayaCatalogFile = path.resolve(projectRoot, 'src/data/pustakalayaCatalog.ts');
+  if (fs.existsSync(pustakalayaCatalogFile)) {
+    try {
+      const catSrc = fs.readFileSync(pustakalayaCatalogFile, 'utf-8');
+      const bookEntries = [...catSrc.matchAll(/titleDevanagari:\s*'([^']+)'[\s\S]*?summary:\s*'([^']+)'[\s\S]*?pdfPath:\s*'([^']+)'/g)];
+      for (const m of bookEntries) {
+        const pdfUrl = `${bhavBase}${m[3]}`;
+        bhavItems.push({
+          title: `${m[1]} (PDF पुस्तक)`,
+          link: pdfUrl,
+          guid: pdfUrl,
+          pubDate: buildDateRfc822,
+          description: m[2],
+        });
+      }
+    } catch {}
+  }
+
   // Celebrated Padas
   if (fs.existsSync(catalogPath)) {
     try {

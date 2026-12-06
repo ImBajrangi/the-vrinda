@@ -835,6 +835,7 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
             </div>
           </header>
 
+          <div className="relative space-y-6">
           {/* 3. Authentic Devanagari Verse Body */}
           <section
             aria-label="मूल पाठ"
@@ -1044,6 +1045,30 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
             </section>
           )}
 
+          {/* Relative Sticky Bottom Continuity Dock while reading verse sections */}
+          {onOpenInReader && !isZenMode && (
+            <FloatingEkalPaathBar
+              onSwitchToContinuous={() => onOpenInReader(pad)}
+              hasPrev={Boolean(prevPad)}
+              hasNext={Boolean(nextPad)}
+              prevHref={prevPad ? `/pad/${encodeURIComponent(prevPad.slug || prevPad.id)}` : undefined}
+              nextHref={nextPad ? `/pad/${encodeURIComponent(nextPad.slug || nextPad.id)}` : undefined}
+              onPrev={
+                prevPad && onSelectPad
+                  ? () => onSelectPad(prevPad.slug || prevPad.id, prevPad)
+                  : undefined
+              }
+              onNext={
+                nextPad && onSelectPad
+                  ? () => onSelectPad(nextPad.slug || nextPad.id, nextPad)
+                  : undefined
+              }
+              isChromeVisible={isChromeVisible}
+              isAudioDockOpen={isAudioDockOpen}
+            />
+          )}
+          </div>
+
           {/* 6. Previous / Next Pad Navigation + Direct Continuous Stream Entry */}
           {(prevPad || nextPad || onOpenInReader) && (
             <div className="space-y-2.5">
@@ -1096,29 +1121,6 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
               )}
 
             </div>
-          )}
-
-          {/* Floating Bottom Continue Reading Dock during Single-Pad Reading (Ekal Paath) */}
-          {onOpenInReader && !isZenMode && (
-            <FloatingEkalPaathBar
-              onSwitchToContinuous={() => onOpenInReader(pad)}
-              hasPrev={Boolean(prevPad)}
-              hasNext={Boolean(nextPad)}
-              prevHref={prevPad ? `/pad/${encodeURIComponent(prevPad.slug || prevPad.id)}` : undefined}
-              nextHref={nextPad ? `/pad/${encodeURIComponent(nextPad.slug || nextPad.id)}` : undefined}
-              onPrev={
-                prevPad && onSelectPad
-                  ? () => onSelectPad(prevPad.slug || prevPad.id, prevPad)
-                  : undefined
-              }
-              onNext={
-                nextPad && onSelectPad
-                  ? () => onSelectPad(nextPad.slug || nextPad.id, nextPad)
-                  : undefined
-              }
-              isChromeVisible={isChromeVisible}
-              isAudioDockOpen={isAudioDockOpen}
-            />
           )}
 
           {/* 7. FAQ Section matching Rich Snippets Schema (hidden during Zen focus contemplation) */}

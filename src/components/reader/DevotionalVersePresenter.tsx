@@ -76,14 +76,18 @@ function renderShlokaLayout(
     const mm = line.match(SHLOKA_METER_RE);
     if (mm) {
       flushBuf();
-      blocks.push({ kind: 'meter', text: `॥ ${mm[1]} ॥` });
+      const label = `॥ ${mm[1]} ॥`;
+      const prev = blocks[blocks.length - 1];
+      if (!(prev && prev.kind === 'meter' && prev.text === label)) {
+        blocks.push({ kind: 'meter', text: label });
+      }
       continue;
     }
 
-    // Extract inline trailing verse reference marker (e.g. "।।1.1.26।।") so it renders cleanly BELOW the verse
+    // Extract inline trailing verse reference marker (e.g. "॥ 1.1.26 ॥") so it renders cleanly BELOW the verse
     const citMatch = line.match(TRAILING_CITATION_RE);
     const pushBalanced = (textLine: string) => {
-      const t = textLine.trim();
+      const t = textLine.trim().replace(/\s+([।॥])/g, '$1');
       if (!t) return;
       // Break combined two-hemistich lines cleanly at single danda (।) so mobile screens don't wrap awkwardly mid-phrase
       if (t.length > 36 && /।\s+\S/.test(t)) {
@@ -100,7 +104,7 @@ function renderShlokaLayout(
       const normalizedLine = stripped
         ? /[।॥|]$/.test(stripped)
           ? stripped
-          : `${stripped} ।`
+          : `${stripped}।`
         : '';
       if (normalizedLine) pushBalanced(normalizedLine);
       bufCitations.push(citMatch[1].trim());
@@ -109,6 +113,9 @@ function renderShlokaLayout(
     }
   }
   flushBuf();
+  while (blocks.length > 0 && blocks[blocks.length - 1].kind === 'meter') {
+    blocks.pop();
+  }
 
   return (
     <div className={`space-y-4 py-1 select-text ${textAlignClass}`}>
@@ -134,9 +141,9 @@ function renderShlokaLayout(
         }
         const citationLabel =
           blk.citations.length === 1
-            ? `।।${blk.citations[0]}।।`
+            ? `॥ ${blk.citations[0]} ॥`
             : blk.citations.length > 1
-              ? `।।${blk.citations[0]} – ${blk.citations[blk.citations.length - 1]}।।`
+              ? `॥ ${blk.citations[0]} – ${blk.citations[blk.citations.length - 1]} ॥`
               : '';
         return (
           <div key={bIdx} className="space-y-1.5 sm:space-y-2">
