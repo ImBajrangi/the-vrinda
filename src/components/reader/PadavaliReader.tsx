@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useRef, useCallback, lazy, Suspense } from 'react';
+import React, { useState, useEffect, useMemo, useRef, useCallback, startTransition, lazy, Suspense } from 'react';
 import { createPortal } from 'react-dom';
 import {
   Play,
@@ -34,7 +34,7 @@ import { SacredDatabase } from '../../services/sacredDatabase';
 import { extractPurePadaTitle } from '../../utils/padaTitle';
 import { safeDecodeDeep, compactSaintKey } from '../../utils/saintSlug';
 import { useSidebarState } from '../../hooks/useSidebarState';
-import { useSlidingIndicator } from '../../hooks/useSlidingIndicator';
+import { VerseScrubberTrack } from './VerseScrubberTrack';
 import { SacredPad, AuthorHierarchyInfo } from '../../types/devotional';
 import { InlinePurportCard } from './InlinePurportCard';
 import { DevotionalVersePresenter } from './DevotionalVersePresenter';
@@ -345,7 +345,8 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
     }
     return 20;
   });
-  const scrubberBtnRefs = useRef<{ [key: string]: HTMLButtonElement | null }>({});
+  const pendingCanvasRafRef = useRef<number>(0);
+  const scrollSaveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const isProgrammaticScrollRef = useRef<boolean>(false);
   const scrollTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState<boolean>(false);
@@ -700,52 +701,14 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
   activeScrollerVerseIdRef.current = activeScrollerVerseId;
   const selectedPadRef = useRef<SacredPad>(selectedPad);
   selectedPadRef.current = selectedPad;
-  const {
-    containerRef: mobileVerseTrackRef,
-    setItemRef: setMobileVerseRef,
-    pillStyle: mobileVersePillStyle,
-  } = useSlidingIndicator<string>(activeMobileVerseKey, [
-    streamLimit,
-    searchQuery,
-    selectedAuthor,
-    selectedChapter,
-    selectedGrantha,
-    readingMode,
-  ]);
-  const {
-    containerRef: desktopVerseTrackRef,
-    setItemRef: setDesktopVerseRef,
-    pillStyle: desktopVersePillStyle,
-  } = useSlidingIndicator<string>(activeMobileVerseKey, [
-    streamLimit,
-    searchQuery,
-    selectedAuthor,
-    selectedChapter,
-    selectedGrantha,
-    readingMode,
-  ]);
-  const mobileVerseBtnMapRef = useRef<Map<string, HTMLButtonElement | null>>(new Map());
-  const attachMobileVerseRef = useCallback(
-    (padId: string) => (el: HTMLButtonElement | null) => {
-      mobileVerseBtnMapRef.current.set(padId, el);
-      setMobileVerseRef(padId)(el);
-    },
-    [setMobileVerseRef]
-  );
-  const attachDesktopVerseRef = useCallback(
-    (padId: string) => (el: HTMLButtonElement | null) => {
-      scrubberBtnRefs.current[padId] = el;
-      setDesktopVerseRef(padId)(el);
-    },
-    [setDesktopVerseRef]
-  );
-  const centerMobileScrubberBtn = useCallback((padId: string) => {
-    const track = mobileVerseTrackRef.current;
-    const btn = mobileVerseBtnMapRef.current.get(padId);
-    if (!track || !btn) return;
-    const targetLeft = Math.max(0, btn.offsetLeft - track.clientWidth / 2 + btn.offsetWidth / 2);
-    track.scrollTo({ left: targetLeft, behavior: 'smooth' });
-  }, [mobileVerseTrackRef]);
+  const filteredPadsRef = useRef<SacredPad[]>([]);
+  const handleSelectPadRef = useRef<(pad: SacredPad, options?: { scroll?: boolean }) => void>(() => {});
+  const handleScrubberSelectPad = useCallback((pad: SacredPad) => {
+    handleSelectPadRef.current(pad);
+  }, []);
+  const handleScrubberLoadMore = useCallback(() => {
+    setStreamLimit((prev) => Math.min(filteredPadsRef.current.length, prev + 24));
+  }, []);
 
   const lastExplicitGranthaIdRef = useRef<string | undefined>(selectedGranthaId);
   const initialAppliedRef = useRef(false);
@@ -1633,17 +1596,6 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
       isProgrammaticScrollRef.current = false;
     }, 950);
 
-    // Sync desktop & mobile horizontal scrubber tracks purely horizontally
-    const scrubEl = scrubberBtnRefs.current[padId];
-    if (scrubEl && scrubEl.offsetParent !== null) {
-      const parentTrack = scrubEl.parentElement;
-      if (parentTrack) {
-        const left = Math.max(0, scrubEl.offsetLeft - parentTrack.clientWidth / 2 + scrubEl.offsetWidth / 2);
-        parentTrack.scrollTo({ left, behavior: instant ? 'auto' : 'smooth' });
-      }
-    }
-    centerMobileScrubberBtn(padId);
-
     // Sync left sidebar cleanly via bounded container scrollTop (never sideEl.scrollIntoView which cancels window scroll!)
     const sideEl = sidebarItemRefs.current[padId];
     if (sideEl && sideEl.offsetParent !== null) {
@@ -1659,18 +1611,37 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
       }
     }
 
-    if (!performPadCanvasScroll(padId, instant)) {
-      pendingScrollPadIdRef.current = padId;
-      pendingScrollInstantRef.current = instant;
-    } else {
-      pendingScrollPadIdRef.current = null;
-      pendingScrollInstantRef.current = false;
+    if (pendingCanvasRafRef.current) {
+      cancelAnimationFrame(pendingCanvasRafRef.current);
+      pendingCanvasRafRef.current = 0;
     }
-  }, [centerMobileScrubberBtn, performPadCanvasScroll]);
+
+    if (instant) {
+      if (!performPadCanvasScroll(padId, true)) {
+        pendingScrollPadIdRef.current = padId;
+        pendingScrollInstantRef.current = true;
+      } else {
+        pendingScrollPadIdRef.current = null;
+        pendingScrollInstantRef.current = false;
+      }
+    } else {
+      // Defer smooth window scroll by 1 rAF frame so the sliding counter pill initiates CSS transform cleanly on Frame 0
+      pendingCanvasRafRef.current = requestAnimationFrame(() => {
+        pendingCanvasRafRef.current = 0;
+        if (!performPadCanvasScroll(padId, false)) {
+          pendingScrollPadIdRef.current = padId;
+          pendingScrollInstantRef.current = false;
+        } else {
+          pendingScrollPadIdRef.current = null;
+          pendingScrollInstantRef.current = false;
+        }
+      });
+    }
+  }, [performPadCanvasScroll]);
 
   const handleSelectPad = async (pad: SacredPad, options: { scroll?: boolean } = { scroll: true }) => {
     handoffStabilizeIdRef.current = null;
-    // 1. Immediately sync active verse highlight and external ref before notifying parent
+    // 1. Immediately sync urgent active verse pill highlight on Frame 0
     lastExplicitPadIdRef.current = pad.id;
     setActiveScrollerVerseId(pad.id);
 
@@ -1683,7 +1654,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
     }
 
     // 3. Ensure stream limit covers this pad in continuous mode
-    const targetIdx = filteredPads.findIndex((p) => p.id === pad.id);
+    const targetIdx = filteredPadsRef.current.findIndex((p) => p.id === pad.id);
     if (targetIdx >= streamLimit) {
       setStreamLimit((prev) => Math.max(prev, targetIdx + 30));
     }
@@ -1693,30 +1664,43 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
       scrollToPadView(pad.id);
     }
 
-    if (selectedPad?.id === pad.id && selectedPad?.verses && selectedPad.verses.length > 0) return;
-    navigationProgress.start();
-    userInteractedPadRef.current = true;
-    setLoadingPadId(pad.id);
-    setSelectedPad(pad);
-    if (onExternalSelectPad) onExternalSelectPad(pad);
-    setActiveStanzaIndex(0);
-    saveReaderState({ lastPadId: pad.id });
-    try {
-      const cleanTitle = extractPurePadaTitle(pad.titleDevanagari).title || pad.titleDevanagari;
-      const payload = {
-        slug: (pad.slug || pad.id || '').trim(),
-        title: cleanTitle,
-        saint: pad.author || '',
-      };
-      if (payload.slug) {
-        window.localStorage.setItem('vrindopnishad_last_pad', JSON.stringify(payload));
-        window.dispatchEvent(new CustomEvent('vrind-last-pad-change', { detail: payload }));
-      }
-    } catch {
-      // Ignore storage quota errors
+    if (selectedPadRef.current?.id === pad.id && selectedPadRef.current?.verses && selectedPadRef.current.verses.length > 0) {
+      return;
     }
 
-    if (!pad.verses || pad.verses.length === 0) {
+    const hasVerses = Boolean(pad.verses && pad.verses.length > 0);
+    userInteractedPadRef.current = true;
+    if (!hasVerses) {
+      navigationProgress.start();
+      setLoadingPadId(pad.id);
+    }
+
+    startTransition(() => {
+      setSelectedPad(pad);
+      if (onExternalSelectPadRef.current) onExternalSelectPadRef.current(pad);
+      setActiveStanzaIndex(0);
+    });
+
+    if (scrollSaveTimerRef.current) clearTimeout(scrollSaveTimerRef.current);
+    scrollSaveTimerRef.current = setTimeout(() => {
+      saveReaderState({ lastPadId: pad.id });
+      try {
+        const cleanTitle = extractPurePadaTitle(pad.titleDevanagari).title || pad.titleDevanagari;
+        const payload = {
+          slug: (pad.slug || pad.id || '').trim(),
+          title: cleanTitle,
+          saint: pad.author || '',
+        };
+        if (payload.slug) {
+          window.localStorage.setItem('vrindopnishad_last_pad', JSON.stringify(payload));
+          window.dispatchEvent(new CustomEvent('vrind-last-pad-change', { detail: payload }));
+        }
+      } catch {
+        // Ignore storage quota errors
+      }
+    }, 60);
+
+    if (!hasVerses) {
       try {
         const slug = pad.slug || pad.id;
         if (slug) {
@@ -1727,14 +1711,15 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
         }
       } catch (err) {
         console.warn('Error fetching full verses for pad:', err);
+      } finally {
+        setLoadingPadId(null);
+        requestAnimationFrame(() => {
+          navigationProgress.done();
+        });
       }
     }
-
-    setLoadingPadId(null);
-    requestAnimationFrame(() => {
-      navigationProgress.done();
-    });
   };
+  handleSelectPadRef.current = handleSelectPad;
 
   const handleToggleTransliteration = () => {
     const next = !showTransliteration;
@@ -2225,86 +2210,115 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
     return () => clearTimeout(timer);
   }, [selectedPad.id, filteredPads, visibleCount]);
 
-  // Persistent Active Verse ScrollSpy: Zero observer teardown on active verse switch (eliminates boundary flicker)
+  filteredPadsRef.current = filteredPads;
+
+  // Frame-accurate Passive rAF ScrollSpy: tracks finger scroll at 60/120fps with zero 110ms drop lockouts
   useEffect(() => {
-    if (readingMode !== 'continuous' || typeof window === 'undefined' || !('IntersectionObserver' in window)) {
+    if (readingMode !== 'continuous' || typeof window === 'undefined') {
       return;
     }
 
-    let lastCommitAt = 0;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (isProgrammaticScrollRef.current) return;
-        const now = Date.now();
-        if (now - lastCommitAt < 110) return;
+    let rafId = 0;
 
-        const visibleEntries = entries.filter((e) => e.isIntersecting);
-        if (visibleEntries.length === 0) return;
+    const evaluateActiveVerse = () => {
+      rafId = 0;
+      if (isProgrammaticScrollRef.current) return;
 
-        // Sort by closest to upper-third reading anchor (130px)
-        visibleEntries.sort(
-          (a, b) => Math.abs(a.boundingClientRect.top - 130) - Math.abs(b.boundingClientRect.top - 130)
-        );
-        const topEntry = visibleEntries[0];
-        const padId = topEntry.target.id.replace('verse-stream-', '');
-        const currentActiveId = activeScrollerVerseIdRef.current;
+      const cards = document.querySelectorAll<HTMLElement>('[id^="verse-stream-"]');
+      if (cards.length === 0) return;
 
-        if (!padId || padId === currentActiveId) return;
+      const readingAnchorY = Math.min(265, Math.max(176, Math.round(window.innerHeight * 0.28)));
+      const curId = activeScrollerVerseIdRef.current;
+      let bestId = '';
+      let bestDist = Infinity;
+      let curDist = Infinity;
+      let curSpans = false;
+      let bestSpans = false;
 
-        // Hysteresis: avoid jittering between adjacent padas when boundaries overlap equally
-        const currentEl = currentActiveId ? document.getElementById(`verse-stream-${currentActiveId}`) : null;
-        if (currentEl) {
-          const curRect = currentEl.getBoundingClientRect();
-          const curVisible = curRect.bottom > 100 && curRect.top < window.innerHeight * 0.5;
-          const nextDist = Math.abs(topEntry.boundingClientRect.top - 130);
-          const curDist = Math.abs(curRect.top - 130);
-          if (curVisible && curDist <= nextDist + 32) return;
+      // Single batched DOM measurement pass (zero interleaved writes)
+      for (let i = 0; i < cards.length; i++) {
+        const card = cards[i];
+        const rect = card.getBoundingClientRect();
+        const id = card.id.slice(13); // 'verse-stream-'.length === 13
+        const spans = rect.top <= readingAnchorY && rect.bottom >= readingAnchorY;
+        const gapDist = spans
+          ? 0
+          : rect.top > readingAnchorY
+          ? rect.top - readingAnchorY
+          : readingAnchorY - rect.bottom;
+
+        if (id === curId) {
+          curSpans = spans;
+          curDist = gapDist;
         }
-
-        lastCommitAt = now;
-        setActiveScrollerVerseId(padId);
-        const matched = filteredPads.find((p) => p.id === padId);
-        if (matched && matched.id !== selectedPadRef.current.id) {
-          setSelectedPad(matched);
-          saveReaderState({ lastPadId: padId });
-          centerMobileScrubberBtn(padId);
-
-          const scrubEl = scrubberBtnRefs.current[padId];
-          if (scrubEl && scrubEl.offsetParent !== null) {
-            const parentTrack = scrubEl.parentElement;
-            if (parentTrack) {
-              const left = Math.max(0, scrubEl.offsetLeft - parentTrack.clientWidth / 2 + scrubEl.offsetWidth / 2);
-              parentTrack.scrollTo({ left, behavior: 'smooth' });
-            }
+        if (spans) {
+          if (!bestSpans || gapDist < bestDist) {
+            bestSpans = true;
+            bestDist = gapDist;
+            bestId = id;
           }
+        } else if (!bestSpans && gapDist < bestDist) {
+          bestDist = gapDist;
+          bestId = id;
         }
-      },
-      {
-        root: null,
-        rootMargin: '-110px 0px -55% 0px',
-        threshold: [0, 0.12, 0.3],
       }
-    );
 
-    const streamItems = document.querySelectorAll('[id^="verse-stream-"]');
-    streamItems.forEach((item) => observer.observe(item));
+      if (!bestId || bestId === curId) return;
+      // Keep current verse if both sit in an ambiguous ~6px micro-gap tie
+      if (curSpans || (!bestSpans && curDist <= bestDist + 6)) {
+        if (curSpans) return;
+        if (curDist <= bestDist + 6) return;
+      }
 
-    return () => {
-      observer.disconnect();
+      setActiveScrollerVerseId(bestId);
+      const matched = filteredPadsRef.current.find((p) => p.id === bestId);
+      if (matched && matched.id !== selectedPadRef.current.id) {
+        startTransition(() => {
+          setSelectedPad(matched);
+        });
+      }
+
+      if (scrollSaveTimerRef.current) clearTimeout(scrollSaveTimerRef.current);
+      const padToSave = bestId;
+      scrollSaveTimerRef.current = setTimeout(() => {
+        saveReaderState({ lastPadId: padToSave });
+      }, 320);
     };
-  }, [readingMode, filteredPads, streamLimit, centerMobileScrubberBtn]);
+
+    const scheduleSpy = () => {
+      if (rafId) return;
+      rafId = requestAnimationFrame(evaluateActiveVerse);
+    };
+
+    window.addEventListener('scroll', scheduleSpy, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', scheduleSpy);
+      if (rafId) cancelAnimationFrame(rafId);
+      if (scrollSaveTimerRef.current) clearTimeout(scrollSaveTimerRef.current);
+      if (pendingCanvasRafRef.current) cancelAnimationFrame(pendingCanvasRafRef.current);
+    };
+  }, [readingMode]);
 
   // Clear continuity lock on any manual user wheel/touch scroll so reader always moves freely afterward
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const cancelStabilize = () => {
       handoffStabilizeIdRef.current = null;
+      if (isProgrammaticScrollRef.current) {
+        isProgrammaticScrollRef.current = false;
+        if (scrollTimeoutRef.current) {
+          clearTimeout(scrollTimeoutRef.current);
+          scrollTimeoutRef.current = null;
+        }
+      }
     };
     window.addEventListener('wheel', cancelStabilize, { passive: true });
     window.addEventListener('touchmove', cancelStabilize, { passive: true });
+    window.addEventListener('scrollend', cancelStabilize, { passive: true });
     return () => {
       window.removeEventListener('wheel', cancelStabilize);
       window.removeEventListener('touchmove', cancelStabilize);
+      window.removeEventListener('scrollend', cancelStabilize);
     };
   }, []);
 
@@ -2350,8 +2364,14 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
     return () => cancelAnimationFrame(raf);
   }, [isActiveTab, streamLimit, filteredPads, readingMode, selectedGrantha, selectedChapter, scrollToPadView]);
 
-  // Current Pada Index in Filtered List for Prev/Next
+  // Current Pada Index in Filtered List for Prev/Next & Header Progress
   const currentIdx = filteredPads.findIndex((p) => p.id === selectedPad.id);
+  const activeHeaderIdx = useMemo(() => {
+    if (readingMode !== 'continuous') return currentIdx;
+    const liveIdx = activeScrollerVerseId ? filteredPads.findIndex((p) => p.id === activeScrollerVerseId) : -1;
+    return liveIdx >= 0 ? liveIdx : currentIdx;
+  }, [readingMode, filteredPads, activeScrollerVerseId, currentIdx]);
+  const activeHeaderPad = (activeHeaderIdx >= 0 ? filteredPads[activeHeaderIdx] : null) || selectedPad;
   const hasPrev = currentIdx > 0;
   const hasNext = currentIdx >= 0 && currentIdx < filteredPads.length - 1;
 
@@ -2509,51 +2529,17 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                   <span className="sr-only">{isAutoScrolling ? 'विराम' : 'स्वाध्याय'}</span>
                 </button>
                 <div className="h-4 w-px bg-amber-900/[0.1] shrink-0 mx-0.5" aria-hidden="true" />
-                <div
-                  ref={mobileVerseTrackRef}
-                  dir="ltr"
-                  translate="no"
-                  className="notranslate relative flex items-center gap-1 overflow-x-auto no-scrollbar touch-pan-x flex-1 min-w-0 px-0.5"
-                >
-                  {mobileVersePillStyle.ready && (
-                    <span
-                      data-testid="mobile-verse-slider"
-                      aria-hidden="true"
-                      className="absolute top-0 bottom-0 left-0 z-[5] rounded-full bg-[#FEF08A] pointer-events-none transition-[transform,width] duration-[280ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
-                      style={{
-                        width: `${mobileVersePillStyle.width}px`,
-                        transform: `translate3d(${mobileVersePillStyle.left}px, 0, 0)`,
-                      }}
-                    />
-                  )}
-                  {filteredPads.slice(0, streamLimit).map((pad, idx) => {
-                    const isActive = (activeScrollerVerseId || selectedPad.id) === pad.id;
-                    return (
-                      <button
-                        key={pad.id}
-                        ref={attachMobileVerseRef(pad.id)}
-                        type="button"
-                        onClick={() => handleSelectPad(pad)}
-                        className={`relative z-10 h-7 min-w-[36px] px-2.5 rounded-full text-[11px] font-mono font-bold flex items-center justify-center shrink-0 cursor-pointer transition-colors duration-200 active:scale-95 ${
-                          isActive ? 'text-[#78350F] vrind-on-gold' : 'text-neutral-600'
-                        }`}
-                      >
-                        <span className="tabular-nums">{idx + 1}</span>
-                      </button>
-                    );
-                  })}
-                  {filteredPads.length > streamLimit && (
-                    <button
-                      type="button"
-                      onClick={() => setStreamLimit((prev) => Math.min(filteredPads.length, prev + 24))}
-                      aria-label={`और ${filteredPads.length - streamLimit} पद दिखाएँ`}
-                      title="और पद दिखाएँ"
-                      className="relative z-10 h-7 px-2.5 rounded-full text-[#78350F] hover:bg-white/70 text-[11px] font-mono font-bold shrink-0 cursor-pointer active:scale-95 transition-colors"
-                    >
-                      +{filteredPads.length - streamLimit}
-                    </button>
-                  )}
-                </div>
+                <VerseScrubberTrack
+                  pads={filteredPads}
+                  streamLimit={streamLimit}
+                  activePadId={activeMobileVerseKey}
+                  sliderTestId="mobile-verse-slider"
+                  minButtonWidthClass="min-w-[36px]"
+                  textSizeClass="text-[11px]"
+                  inactiveBtnClass="text-neutral-600"
+                  onSelectPad={handleScrubberSelectPad}
+                  onLoadMore={handleScrubberLoadMore}
+                />
               </div>
             </div>
           ) : undefined
@@ -2566,15 +2552,15 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
         chapterTitle={
           currentChapter
             ? currentChapter.name
-            : selectedPad?.verseNumber
-            ? `पद ${selectedPad.verseNumber}`
-            : currentIdx >= 0
-            ? `पद ${currentIdx + 1}`
+            : activeHeaderPad?.verseNumber
+            ? `पद ${activeHeaderPad.verseNumber}`
+            : activeHeaderIdx >= 0
+            ? `पद ${activeHeaderIdx + 1}`
             : undefined
         }
         progressLabel={
-          filteredPads.length > 0 && currentIdx >= 0
-            ? `${currentIdx + 1}/${filteredPads.length}`
+          filteredPads.length > 0 && activeHeaderIdx >= 0
+            ? `${activeHeaderIdx + 1}/${filteredPads.length}`
             : undefined
         }
         onOpenSelector={() => {
@@ -3844,63 +3830,19 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                 <span className="pl-2.5 pr-1 text-[10.5px] font-mono font-bold text-[#92400E] shrink-0 tracking-wide">
                   पद क्रम
                 </span>
-                <div
-                  ref={desktopVerseTrackRef}
-                  dir="ltr"
-                  translate="no"
-                  onWheel={(e) => {
-                    const el = e.currentTarget;
-                    if (el.scrollWidth > el.clientWidth && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-                      el.scrollLeft += e.deltaY;
-                    }
-                  }}
-                  className="notranslate relative flex items-center gap-1 overflow-x-auto no-scrollbar touch-pan-x px-0.5 flex-1 min-w-0"
-                >
-                  {desktopVersePillStyle.ready && (
-                    <span
-                      data-testid="desktop-verse-slider"
-                      aria-hidden="true"
-                      className="absolute top-0 bottom-0 left-0 z-[5] rounded-full bg-[#FEF08A] pointer-events-none transition-[transform,width] duration-[280ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
-                      style={{
-                        width: `${desktopVersePillStyle.width}px`,
-                        transform: `translate3d(${desktopVersePillStyle.left}px, 0, 0)`,
-                      }}
-                    />
-                  )}
-                  {filteredPads.slice(0, streamLimit).map((pad, idx) => {
-                    const isActive = (activeScrollerVerseId || selectedPad.id) === pad.id;
-                    const displayNumber = idx + 1;
-                    return (
-                      <button
-                        key={pad.id}
-                        ref={attachDesktopVerseRef(pad.id)}
-                        type="button"
-                        onClick={() => {
-                          handleSelectPad(pad);
-                        }}
-                        className={`relative z-10 h-7 min-w-[38px] px-2.5 rounded-full text-xs font-mono font-bold flex items-center justify-center transition-colors duration-200 cursor-pointer shrink-0 active:scale-95 ${
-                          isActive
-                            ? 'text-[#78350F] font-bold vrind-on-gold'
-                            : 'text-[#6E675F] hover:text-[#1C140D] hover:bg-white/70'
-                        }`}
-                        title={pad.verseNumber ? `पद ${pad.verseNumber}: ${pad.titleDevanagari}` : pad.titleDevanagari}
-                      >
-                        <span className="tabular-nums">{displayNumber}</span>
-                      </button>
-                    );
-                  })}
-                  {filteredPads.length > streamLimit && (
-                    <button
-                      type="button"
-                      onClick={() => setStreamLimit((prev) => Math.min(filteredPads.length, prev + 24))}
-                      aria-label={`और ${filteredPads.length - streamLimit} पद दिखाएँ`}
-                      title="और पद दिखाएँ"
-                      className="relative z-10 h-7 px-2.5 rounded-full text-[#78350F] hover:bg-white/70 text-xs font-mono font-bold shrink-0 cursor-pointer transition-colors"
-                    >
-                      +{filteredPads.length - streamLimit}
-                    </button>
-                  )}
-                </div>
+                <VerseScrubberTrack
+                  pads={filteredPads}
+                  streamLimit={streamLimit}
+                  activePadId={activeMobileVerseKey}
+                  sliderTestId="desktop-verse-slider"
+                  minButtonWidthClass="min-w-[38px]"
+                  textSizeClass="text-xs"
+                  inactiveBtnClass="text-[#6E675F] hover:text-[#1C140D] hover:bg-white/70"
+                  enableWheelHorizontalScroll={true}
+                  showTitleTooltip={true}
+                  onSelectPad={handleScrubberSelectPad}
+                  onLoadMore={handleScrubberLoadMore}
+                />
 
                 {/* Minimal Bg-Related Controls */}
                 <div className="h-4 w-px bg-amber-900/[0.1] shrink-0 mx-0.5" aria-hidden="true" />
@@ -4004,7 +3946,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                         data-active={selectedPad.id === pad.id ? 'true' : undefined}
                         onClick={(e) => {
                           if ((e.target as HTMLElement).closest('button, a')) return;
-                          if (selectedPad.id !== pad.id || activeScrollerVerseId !== pad.id) {
+                          if (selectedPad.id !== pad.id || activeScrollerVerseIdRef.current !== pad.id) {
                             handleSelectPad(pad, { scroll: false });
                           }
                         }}

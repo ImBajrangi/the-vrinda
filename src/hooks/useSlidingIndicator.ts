@@ -16,6 +16,7 @@ export function useSlidingIndicator<K extends string | number>(
 ) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const itemRefs = useRef<Map<K, HTMLElement | null>>(new Map());
+  const refCallbacks = useRef<Map<K, (el: HTMLElement | null) => void>>(new Map());
   const [pillStyle, setPillStyle] = useState<IndicatorGeometry>({
     left: 0,
     width: 0,
@@ -23,8 +24,22 @@ export function useSlidingIndicator<K extends string | number>(
   });
 
   const setItemRef = useCallback(
-    (key: K) => (el: HTMLElement | null) => {
-      itemRefs.current.set(key, el);
+    (key: K) => {
+      let cb = refCallbacks.current.get(key);
+      if (!cb) {
+        cb = (el: HTMLElement | null) => {
+          if (el) {
+            itemRefs.current.set(key, el);
+          } else {
+            itemRefs.current.delete(key);
+          }
+        };
+        if (refCallbacks.current.size > 1200) {
+          refCallbacks.current.clear();
+        }
+        refCallbacks.current.set(key, cb);
+      }
+      return cb;
     },
     []
   );
@@ -64,17 +79,11 @@ export function useSlidingIndicator<K extends string | number>(
     const ro = new ResizeObserver(scheduleMeasure);
     if (container) ro.observe(container);
     if (target) ro.observe(target);
-    let mo: MutationObserver | null = null;
-    if (container && typeof MutationObserver !== 'undefined') {
-      mo = new MutationObserver(scheduleMeasure);
-      mo.observe(container, { childList: true, subtree: true, characterData: true });
-    }
     return () => {
       cancelAnimationFrame(rafId);
       ro.disconnect();
-      mo?.disconnect();
     };
   }, [measure, activeKey]);
 
-  return { containerRef, setItemRef, pillStyle, remeasure: measure };
+  return { containerRef, setItemRef, pillStyle, remeasure: measure, itemRefs };
 }
