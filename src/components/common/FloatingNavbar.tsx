@@ -180,7 +180,7 @@ export const FloatingNavbar: React.FC<FloatingNavbarProps> = ({
       {/* Concentric floating dock: rounded-full caps + crisp 9.5px labels + flat matte #FEF08A sliding cylinder */}
       <nav
         aria-label="Mobile Navigation"
-        className={`relative w-full max-w-[368px] h-[58px] rounded-full bg-white border border-amber-900/[0.08] shadow-[0_8px_28px_rgba(24,24,27,0.10),0_2px_6px_rgba(0,0,0,0.03)] flex items-center p-[5px] gap-1 box-border transform-gpu touch-manipulation select-none ${
+        className={`relative w-full max-w-[368px] h-[58px] rounded-full bg-white border border-amber-900/[0.12] dark:border-[#3A3024] flex items-center p-[5px] gap-1 box-border transform-gpu touch-manipulation select-none ${
           effectiveVisible ? 'pointer-events-auto' : 'pointer-events-none'
         }`}
       >

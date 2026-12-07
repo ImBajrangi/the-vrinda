@@ -3140,7 +3140,10 @@ export function App({
               hasFloatingAudio={showPlayer}
             />
             <LazyAgentHubModal />
-            <LazyAnalyticsConsentManager />
+            <LazyAnalyticsConsentManager
+              isChromeVisible={showChrome}
+              isAudioDockOpen={showPlayer}
+            />
           </Suspense>
         )}
       </div>

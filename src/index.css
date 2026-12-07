@@ -35,7 +35,7 @@ html, body, #root, button, a, [role="button"], input, select, textarea {
 }
 
 .vrind-sticky-veil {
-  background: linear-gradient(180deg, #FDFBF7 0%, #FDFBF7 68%, rgba(253, 251, 247, 0.9) 84%, rgba(253, 251, 247, 0) 100%);
+  background: linear-gradient(180deg, #FDFBF7 0%, #FDFBF7 84%, rgba(253, 251, 247, 0.94) 94%, rgba(253, 251, 247, 0) 100%);
 }
 
 .vrind-bottom-scrim {
@@ -1217,7 +1217,7 @@ html.dark .vrind-app-canvas {
 }
 
 html.dark .vrind-sticky-veil {
-  background: linear-gradient(180deg, #0E0C0A 0%, #0E0C0A 68%, rgba(14, 12, 10, 0.9) 84%, rgba(14, 12, 10, 0) 100%);
+  background: linear-gradient(180deg, #0E0C0A 0%, #0E0C0A 84%, rgba(14, 12, 10, 0.94) 94%, rgba(14, 12, 10, 0) 100%);
 }
 
 html.dark .vrind-bottom-scrim {

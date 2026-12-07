@@ -33,6 +33,56 @@ const IDB_KEY_PLACES_INDEX = 'vrindopnisad_sec_places_idx_v2';
 const IDB_KEY_RITUALS_INDEX = 'vrindopnisad_sec_rituals_idx_v2';
 
 // In-Memory cache maps
+
+async function fetchSectionJson<T>(url: string, timeoutMs = 7500): Promise<T | null> {
+  for (let attempt = 0; attempt <= 1; attempt++) {
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+    try {
+      const res = await fetch(url, controller ? { signal: controller.signal } : undefined);
+      if (timer) clearTimeout(timer);
+      if (res.ok) {
+        return (await res.json()) as T;
+      }
+      if (res.status >= 400 && res.status < 500) {
+        return null;
+      }
+    } catch {
+      if (timer) clearTimeout(timer);
+    }
+    if (attempt === 0) {
+      await new Promise((r) => setTimeout(r, 150));
+    }
+  }
+  return null;
+}
+
+async function fetchSectionEntityWithCache<T>(
+  cachePrefix: string,
+  urls: string[],
+  memoryMap: Map<string, T>,
+  key: string
+): Promise<T | null> {
+  const idbKey = `${cachePrefix}_${key.toLowerCase()}`;
+  try {
+    const cached = await idbGet<T>(idbKey);
+    if (cached) {
+      memoryMap.set(key, cached);
+      return cached;
+    }
+  } catch {
+    // Continue to network
+  }
+  for (const url of urls) {
+    const entity = await fetchSectionJson<T>(url);
+    if (entity) {
+      memoryMap.set(key, entity);
+      idbSet(idbKey, entity).catch(() => {});
+      return entity;
+    }
+  }
+  return null;
+}
 const memoryStories = new Map<string, SacredStory>();
 const memoryBios = new Map<string, SacredBiography>();
 const memoryPlaces = new Map<string, SacredPlace>();
@@ -641,9 +691,8 @@ export class SacredSectionService {
 
     // Try Network
     try {
-      const res = await fetch('/data/stories/index.json');
-      if (res.ok) {
-        const manifest: CorpusIndexManifest<SacredStoryPreview> | SacredStoryPreview[] = await res.json();
+      const manifest = await fetchSectionJson<CorpusIndexManifest<SacredStoryPreview> | SacredStoryPreview[]>('/data/stories/index.json');
+      if (manifest) {
         const items = Array.isArray(manifest) ? manifest : manifest.items || [];
         if (items.length > 0) {
           cachedStoriesIndex = items;
@@ -676,9 +725,8 @@ export class SacredSectionService {
 
   private static async syncStoriesIndexFromNetwork(): Promise<void> {
     try {
-      const res = await fetch('/data/stories/index.json');
-      if (res.ok) {
-        const manifest: CorpusIndexManifest<SacredStoryPreview> | SacredStoryPreview[] = await res.json();
+      const manifest = await fetchSectionJson<CorpusIndexManifest<SacredStoryPreview> | SacredStoryPreview[]>('/data/stories/index.json');
+      if (manifest) {
         const items = Array.isArray(manifest) ? manifest : manifest.items || [];
         if (items.length > 0) {
           cachedStoriesIndex = items;
@@ -704,27 +752,14 @@ export class SacredSectionService {
       return seedMatch;
     }
 
-    // Try chunk fetch from public/data/stories/
-    try {
-      const chunkUrls = [
-        `/data/stories/ch-${idOrSlug}.json`,
-        `/data/stories/${idOrSlug}.json`,
-      ];
-      for (const url of chunkUrls) {
-        try {
-          const res = await fetch(url);
-          if (res.ok) {
-            const story: SacredStory = await res.json();
-            memoryStories.set(idOrSlug, story);
-            return story;
-          }
-        } catch {
-          // continue
-        }
-      }
-    } catch {
-      // ignore
-    }
+    // Try chunk fetch + IndexedDB item cache from public/data/stories/
+    const resolvedStory = await fetchSectionEntityWithCache<SacredStory>(
+      'vrind_sec_story_v1',
+      [`/data/stories/ch-${idOrSlug}.json`, `/data/stories/${idOrSlug}.json`],
+      memoryStories,
+      idOrSlug
+    );
+    if (resolvedStory) return resolvedStory;
 
     return null;
   }
@@ -749,9 +784,8 @@ export class SacredSectionService {
     }
 
     try {
-      const res = await fetch('/data/biographies/index.json');
-      if (res.ok) {
-        const manifest: CorpusIndexManifest<SacredBiographyPreview> | SacredBiographyPreview[] = await res.json();
+      const manifest = await fetchSectionJson<CorpusIndexManifest<SacredBiographyPreview> | SacredBiographyPreview[]>('/data/biographies/index.json');
+      if (manifest) {
         const items = Array.isArray(manifest) ? manifest : manifest.items || [];
         if (items.length > 0) {
           cachedBiosIndex = items;
@@ -782,9 +816,8 @@ export class SacredSectionService {
 
   private static async syncBiosIndexFromNetwork(): Promise<void> {
     try {
-      const res = await fetch('/data/biographies/index.json');
-      if (res.ok) {
-        const manifest = await res.json();
+      const manifest = await fetchSectionJson<any>('/data/biographies/index.json');
+      if (manifest) {
         const items = Array.isArray(manifest) ? manifest : manifest.items || [];
         if (items.length > 0) {
           cachedBiosIndex = items;
@@ -810,22 +843,13 @@ export class SacredSectionService {
     }
 
     try {
-      const chunkUrls = [
-        `/data/biographies/bio-${idOrSlug}.json`,
-        `/data/biographies/${idOrSlug}.json`,
-      ];
-      for (const url of chunkUrls) {
-        try {
-          const res = await fetch(url);
-          if (res.ok) {
-            const bio: SacredBiography = await res.json();
-            memoryBios.set(idOrSlug, bio);
-            return bio;
-          }
-        } catch {
-          // continue
-        }
-      }
+      const directBio = await fetchSectionEntityWithCache<SacredBiography>(
+        'vrind_sec_bio_v1',
+        [`/data/biographies/bio-${idOrSlug}.json`, `/data/biographies/${idOrSlug}.json`],
+        memoryBios,
+        idOrSlug
+      );
+      if (directBio) return directBio;
 
       // Honorific / -ji normalized fallback (e.g. swami-haridas-ji -> swami-haridas)
       const normKey = idOrSlug
@@ -878,9 +902,8 @@ export class SacredSectionService {
     }
 
     try {
-      const res = await fetch('/data/places/index.json');
-      if (res.ok) {
-        const manifest = await res.json();
+      const manifest = await fetchSectionJson<any>('/data/places/index.json');
+      if (manifest) {
         const items = Array.isArray(manifest) ? manifest : manifest.items || [];
         if (items.length > 0) {
           cachedPlacesIndex = items;
@@ -911,9 +934,8 @@ export class SacredSectionService {
 
   private static async syncPlacesIndexFromNetwork(): Promise<void> {
     try {
-      const res = await fetch('/data/places/index.json');
-      if (res.ok) {
-        const manifest = await res.json();
+      const manifest = await fetchSectionJson<any>('/data/places/index.json');
+      if (manifest) {
         const items = Array.isArray(manifest) ? manifest : manifest.items || [];
         if (items.length > 0) {
           cachedPlacesIndex = items;
@@ -938,26 +960,13 @@ export class SacredSectionService {
       return seedMatch;
     }
 
-    try {
-      const chunkUrls = [
-        `/data/places/place-${idOrSlug}.json`,
-        `/data/places/${idOrSlug}.json`,
-      ];
-      for (const url of chunkUrls) {
-        try {
-          const res = await fetch(url);
-          if (res.ok) {
-            const place: SacredPlace = await res.json();
-            memoryPlaces.set(idOrSlug, place);
-            return place;
-          }
-        } catch {
-          // continue
-        }
-      }
-    } catch {
-      // ignore
-    }
+    const resolvedPlace = await fetchSectionEntityWithCache<SacredPlace>(
+      'vrind_sec_place_v1',
+      [`/data/places/place-${idOrSlug}.json`, `/data/places/${idOrSlug}.json`],
+      memoryPlaces,
+      idOrSlug
+    );
+    if (resolvedPlace) return resolvedPlace;
 
     return null;
   }
@@ -982,9 +991,8 @@ export class SacredSectionService {
     }
 
     try {
-      const res = await fetch('/data/rituals/index.json');
-      if (res.ok) {
-        const manifest = await res.json();
+      const manifest = await fetchSectionJson<any>('/data/rituals/index.json');
+      if (manifest) {
         const items = Array.isArray(manifest) ? manifest : manifest.items || [];
         if (items.length > 0) {
           cachedRitualsIndex = items;
@@ -1015,9 +1023,8 @@ export class SacredSectionService {
 
   private static async syncRitualsIndexFromNetwork(): Promise<void> {
     try {
-      const res = await fetch('/data/rituals/index.json');
-      if (res.ok) {
-        const manifest = await res.json();
+      const manifest = await fetchSectionJson<any>('/data/rituals/index.json');
+      if (manifest) {
         const items = Array.isArray(manifest) ? manifest : manifest.items || [];
         if (items.length > 0) {
           cachedRitualsIndex = items;
@@ -1042,26 +1049,13 @@ export class SacredSectionService {
       return seedMatch;
     }
 
-    try {
-      const chunkUrls = [
-        `/data/rituals/ritual-${idOrSlug}.json`,
-        `/data/rituals/${idOrSlug}.json`,
-      ];
-      for (const url of chunkUrls) {
-        try {
-          const res = await fetch(url);
-          if (res.ok) {
-            const ritual: SacredRitual = await res.json();
-            memoryRituals.set(idOrSlug, ritual);
-            return ritual;
-          }
-        } catch {
-          // continue
-        }
-      }
-    } catch {
-      // ignore
-    }
+    const resolvedRitual = await fetchSectionEntityWithCache<SacredRitual>(
+      'vrind_sec_ritual_v1',
+      [`/data/rituals/ritual-${idOrSlug}.json`, `/data/rituals/${idOrSlug}.json`],
+      memoryRituals,
+      idOrSlug
+    );
+    if (resolvedRitual) return resolvedRitual;
 
     if (seedMatch) {
       memoryRituals.set(idOrSlug, seedMatch);

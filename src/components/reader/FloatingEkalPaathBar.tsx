@@ -29,8 +29,8 @@ export const FloatingEkalPaathBar: React.FC<FloatingEkalPaathBarProps> = ({
   nextHref,
   onPrev,
   onNext,
-  isChromeVisible: _isChromeVisible = true,
-  isAudioDockOpen: _isAudioDockOpen = false,
+  isChromeVisible = true,
+  isAudioDockOpen = false,
 }) => {
 
   const handleLinkClick = (
@@ -90,15 +90,20 @@ export const FloatingEkalPaathBar: React.FC<FloatingEkalPaathBarProps> = ({
   };
 
   const hasStepNav = Boolean(onPrev || onNext || prevHref || nextHref);
+  const mobileBottomClass = isAudioDockOpen
+    ? 'bottom-[136px]'
+    : isChromeVisible
+      ? 'bottom-[76px]'
+      : 'bottom-3';
 
   return (
     <div
       data-testid="ekal-paath-continuity-bar"
-      className="relative z-10 flex justify-center mt-6 mb-2"
+      className={`sticky md:relative ${mobileBottomClass} md:bottom-auto z-30 flex justify-center mt-6 mb-2 pointer-events-none transition-[bottom] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]`}
     >
-      {/* Mobile (< md): Calm in-flow floating thumb dock positioned relatively below verse text */}
+      {/* Mobile (< md): Floating sticky thumb dock clearing bottom FloatingNavbar / Audio Player cleanly */}
       <div
-        className="md:hidden inline-flex items-center p-1 gap-1 rounded-full bg-[#FFFDF9] dark:bg-[#191410] border border-amber-900/12 dark:border-[#3A3024] shadow-[0_8px_24px_rgba(24,24,27,0.1)] dark:shadow-[0_10px_28px_rgba(0,0,0,0.45)] max-w-[calc(100vw-24px)]"
+        className="md:hidden pointer-events-auto inline-flex items-center p-1 gap-1 rounded-full bg-[#FFFDF9] dark:bg-[#191410] border border-amber-900/12 dark:border-[#3A3024] max-w-[calc(100vw-24px)]"
       >
         {hasStepNav && renderThumbNav('prev')}
 
@@ -106,7 +111,7 @@ export const FloatingEkalPaathBar: React.FC<FloatingEkalPaathBarProps> = ({
           type="button"
           onClick={onSwitchToContinuous}
           aria-label="संपूर्ण ग्रंथ अखंड पाठ (Continuous Reading) में पढ़ें"
-          className="h-10 px-4 rounded-full bg-[#FEF08A] hover:bg-[#FDE047] active:scale-[0.98] text-[#422006] vrind-on-gold font-bold text-xs font-serif flex items-center gap-1.5 cursor-pointer transition-colors min-w-0 shadow-[0_1px_4px_rgba(202,138,4,0.18)]"
+          className="h-10 px-4 rounded-full bg-[#FEF08A] hover:bg-[#FDE047] active:scale-[0.98] text-[#422006] vrind-on-gold font-bold text-xs font-serif flex items-center gap-1.5 cursor-pointer transition-colors min-w-0"
         >
           <BookOpen className="w-3.5 h-3.5 shrink-0" />
           <span className="truncate whitespace-nowrap">
@@ -126,7 +131,7 @@ export const FloatingEkalPaathBar: React.FC<FloatingEkalPaathBarProps> = ({
         onClick={onSwitchToContinuous}
         aria-label="संपूर्ण ग्रंथ अखंड पाठ (Continuous Reading) में पढ़ें"
         title="सभी पदों को एक साथ अखंड पाठ (Continuous Stream) में पढ़ें"
-        className="hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1C140D] hover:bg-[#2F2217] text-[#FEF08A] border border-amber-300/40 ring-1 ring-amber-200/15 shadow-[0_10px_28px_rgba(0,0,0,0.22)] text-xs font-serif font-bold transition-colors cursor-pointer max-w-full"
+        className="hidden md:inline-flex pointer-events-auto items-center gap-2 px-5 py-2.5 rounded-full bg-[#1C140D] hover:bg-[#2F2217] text-[#FEF08A] border border-amber-300/40 ring-1 ring-amber-200/15 text-xs font-serif font-bold transition-colors cursor-pointer max-w-full"
       >
         <BookOpen className="w-4 h-4 shrink-0" />
         <span className="truncate">संपूर्ण ग्रंथ अखंड पाठ (Continuous Reading) में पढ़ें</span>

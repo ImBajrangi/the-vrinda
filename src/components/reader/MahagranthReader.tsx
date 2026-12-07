@@ -542,12 +542,12 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
           }
           setSelectedChapterId(targetChapter);
           const loadKey = `${selectedGranthaId}:${targetChapter}`;
-          loadedChapterKeyRef.current = loadKey;
 
           const padas = await SacredDatabase.fetchEpicChapter(selectedGranthaId, targetChapter);
-          if (cancelled || loadedChapterKeyRef.current !== loadKey) return;
+          if (cancelled) return;
           const cleanPadas = Array.isArray(padas) ? padas.filter(Boolean) : [];
           cleanPadas.sort((a, b) => (a.verseNumber || a.index || 0) - (b.verseNumber || b.index || 0));
+          loadedChapterKeyRef.current = cleanPadas.length > 0 ? loadKey : '';
           setChapterPadas(cleanPadas);
           setLoadingChapter(false);
           setLoadingGranthaId(null);
@@ -597,19 +597,18 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
     if (!selectedGranthaId || !selectedChapterId) return;
     const loadKey = `${selectedGranthaId}:${selectedChapterId}`;
 
-    // Prevent double-fetch flash while first useEffect or current chapter is already loaded
-    if (loadedChapterKeyRef.current === loadKey) {
+    if (loadedChapterKeyRef.current === loadKey && chapterPadas.length > 0) {
       return;
     }
-    loadedChapterKeyRef.current = loadKey;
 
     let cancelled = false;
     setLoadingChapter(true);
     SacredDatabase.fetchEpicChapter(selectedGranthaId, selectedChapterId)
       .then((padas) => {
-        if (cancelled || loadedChapterKeyRef.current !== loadKey) return;
+        if (cancelled) return;
         const cleanPadas = Array.isArray(padas) ? padas.filter(Boolean) : [];
         cleanPadas.sort((a, b) => (a.verseNumber || a.index || 0) - (b.verseNumber || b.index || 0));
+        loadedChapterKeyRef.current = cleanPadas.length > 0 ? loadKey : '';
         setChapterPadas(cleanPadas);
         setLoadingChapter(false);
         navigationProgress.done();
@@ -620,6 +619,7 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
       .catch((err) => {
         if (!cancelled) {
           console.error('[MahagranthReader] Failed to fetch chapter:', err);
+          loadedChapterKeyRef.current = '';
           setLoadingChapter(false);
           navigationProgress.done();
         }
@@ -1093,6 +1093,7 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
         if (loadedChapterKeyRef.current !== loadKey) return;
         const cleanPadas = Array.isArray(padas) ? padas.filter(Boolean) : [];
         cleanPadas.sort((a, b) => (a.verseNumber || a.index || 0) - (b.verseNumber || b.index || 0));
+        if (cleanPadas.length === 0) loadedChapterKeyRef.current = '';
         setChapterPadas(cleanPadas);
         setLoadingChapter(false);
         navigationProgress.done();
@@ -1109,6 +1110,7 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
       })
       .catch((err) => {
         console.error('[MahagranthReader] Failed to fetch chapter:', err);
+        loadedChapterKeyRef.current = '';
         setLoadingChapter(false);
         navigationProgress.done();
       });

@@ -8,13 +8,25 @@ import {
   stopAnalytics,
   subscribeToAnalyticsPreferences,
 } from '../../services/analytics';
+import { useKeyboardOpen } from '../../hooks/useKeyboardOpen';
 
 type ConsentState = AnalyticsConsent | 'unknown';
 
-export function AnalyticsConsentManager() {
+export interface AnalyticsConsentManagerProps {
+  /** Mirrors Mobile FloatingNavbar visibility so card glides cleanly alongside bottom chrome */
+  isChromeVisible?: boolean;
+  /** Shifts upward gracefully when FloatingAudioPlayer dock is visible */
+  isAudioDockOpen?: boolean;
+}
+
+export function AnalyticsConsentManager({
+  isChromeVisible = true,
+  isAudioDockOpen = false,
+}: AnalyticsConsentManagerProps) {
   const [consent, setConsent] = useState<ConsentState>('unknown');
   const [isOpen, setIsOpen] = useState(false);
   const configured = isAnalyticsConfigured();
+  const isKeyboardOpen = useKeyboardOpen();
 
   useEffect(() => {
     if (!configured) return;
@@ -40,13 +52,20 @@ export function AnalyticsConsentManager() {
 
   if (!configured || !isOpen) return null;
 
+  // Match mobile FloatingNavbar clearance smoothly & rest near bottom edge when chrome hides
+  const mobileBottomClass = isAudioDockOpen
+    ? 'bottom-[calc(8.4rem+env(safe-area-inset-bottom,0px))]'
+    : isChromeVisible && !isKeyboardOpen
+      ? 'bottom-[calc(4.7rem+env(safe-area-inset-bottom,0px))]'
+      : 'bottom-[calc(0.75rem+env(safe-area-inset-bottom,0px))]';
+
   return (
     <aside
       aria-label="Analytics privacy choices"
-      className="fixed inset-x-3 bottom-[calc(4.85rem+env(safe-area-inset-bottom,0px))] md:inset-x-auto md:right-5 md:bottom-5 z-[100] pointer-events-none md:max-w-[390px]"
+      className={`fixed inset-x-0 ${mobileBottomClass} md:inset-x-auto md:right-5 md:bottom-5 z-[100] px-2.5 max-w-md w-full mx-auto md:w-auto md:max-w-[390px] md:px-0 pointer-events-none transition-[bottom] duration-[340ms] ease-[cubic-bezier(0.22,1,0.36,1)]`}
     >
-      {/* Concentric geometry: outer rounded-[24px], padding p-3 sm:p-3.5 -> inner pill actions rounded-full */}
-      <div className="pointer-events-auto rounded-[24px] border border-amber-900/12 bg-[#FFFDF9] p-3 sm:p-3.5 shadow-[0_12px_36px_rgba(24,24,27,0.14)] dark:border-amber-700/35 dark:bg-[#171310] dark:shadow-[0_14px_40px_rgba(0,0,0,0.55)]">
+      {/* Concentric geometry: outer rounded-[24px], padding p-3 -> inner pill actions rounded-full, zero heavy shadows */}
+      <div className="pointer-events-auto w-full max-w-[368px] mx-auto md:max-w-none rounded-[24px] border border-amber-900/12 dark:border-[#3A3024] bg-[#FFFDF9] dark:bg-[#171310] p-3 sm:p-3.5">
         <div className="flex items-center justify-between gap-2">
           <h2 className="font-serif text-[13px] font-bold text-[#18181B] dark:text-[#FFF8EE]">
             गोपनीयता विकल्प · Privacy

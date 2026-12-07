@@ -151,8 +151,9 @@ function scorePadaRichness(pad: SacredPad): number {
 }
 
 /**
- * Deduplicates non-epic pad lists by ID, normalized slug, and semantic Mukhda key within the same grantha,
- * keeping whichever version has richer verse data while leaving epic verses untouched.
+ * Deduplicates non-epic pad lists strictly by canonical ID and normalized slug,
+ * preferring whichever copy has fuller verse metadata so stub starter seeds
+ * upgrade cleanly without collapsing distinct canonical padas.
  */
 export function deduplicatePadas(pads: SacredPad[]): SacredPad[] {
   if (!pads || pads.length <= 1) return pads || [];
@@ -160,7 +161,6 @@ export function deduplicatePadas(pads: SacredPad[]): SacredPad[] {
   const result: SacredPad[] = [];
   const seenIds = new Map<string, number>();
   const seenSlugs = new Map<string, number>();
-  const seenSemantic = new Map<string, number>();
 
   for (const pad of pads) {
     if (!pad || !pad.id) continue;
@@ -175,35 +175,9 @@ export function deduplicatePadas(pads: SacredPad[]): SacredPad[] {
     }
 
     const slugKey = (pad.slug || '').trim().toLowerCase();
-    const titleKey = canonicalPadaTextKey(pad.titleDevanagari);
-    const firstVerseLine = pad.verses?.[0]?.linesDevanagari?.[0] || '';
-    const verseKey = canonicalPadaTextKey(firstVerseLine).slice(0, 28);
-
-    // Canonical pre-serialized granthas (Bayalis Leela, Radha Sudha Nidhi, Sphut Vani, Prem Vatika)
-    // share legitimate verses or refrains across Leelas/chapters; never collapse them semantically.
-    const isSerializedCanonical = /^(?:bayalees|radha-sudha-nidhi|shri-hit-sphut-vani|raskhan-prem-vatika)-/.test(pad.id);
-    if (isSerializedCanonical) {
-      if (!seenIds.has(pad.id) && (!slugKey || !seenSlugs.has(slugKey))) {
-        seenIds.set(pad.id, result.length);
-        if (slugKey) seenSlugs.set(slugKey, result.length);
-        result.push(pad);
-      }
-      continue;
-    }
-
-    // Semantic key inside the same grantha when either titles match with sufficient length or first lines match
-    const semanticKey =
-      titleKey.length >= 10
-        ? `${pad.collectionId}::${titleKey}::${verseKey || ''}`
-        : '';
-    const shortTitleKey =
-      titleKey.length >= 16 ? `${pad.collectionId}::${titleKey}` : '';
-
     const matchIdx =
       seenIds.get(pad.id) ??
-      (slugKey ? seenSlugs.get(slugKey) : undefined) ??
-      (semanticKey ? seenSemantic.get(semanticKey) : undefined) ??
-      (shortTitleKey ? seenSemantic.get(shortTitleKey) : undefined);
+      (slugKey ? seenSlugs.get(slugKey) : undefined);
 
     if (matchIdx !== undefined) {
       const existing = result[matchIdx];
@@ -212,8 +186,6 @@ export function deduplicatePadas(pads: SacredPad[]): SacredPad[] {
       }
       seenIds.set(pad.id, matchIdx);
       if (slugKey) seenSlugs.set(slugKey, matchIdx);
-      if (semanticKey) seenSemantic.set(semanticKey, matchIdx);
-      if (shortTitleKey) seenSemantic.set(shortTitleKey, matchIdx);
       continue;
     }
 
@@ -221,8 +193,6 @@ export function deduplicatePadas(pads: SacredPad[]): SacredPad[] {
     result.push(pad);
     seenIds.set(pad.id, idx);
     if (slugKey) seenSlugs.set(slugKey, idx);
-    if (semanticKey) seenSemantic.set(semanticKey, idx);
-    if (shortTitleKey) seenSemantic.set(shortTitleKey, idx);
   }
 
   return result;

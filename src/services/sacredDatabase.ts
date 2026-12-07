@@ -30,6 +30,32 @@ import {
 
 export { cleanSacredString, extractPurePadaTitle, deduplicatePadas };
 
+async function fetchWithTimeoutRetry(
+  url: string,
+  options: { timeoutMs?: number; retries?: number } = {}
+): Promise<Response> {
+  const { timeoutMs = 9500, retries = 1 } = options;
+  let lastError: unknown;
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+    try {
+      const res = await fetch(url, controller ? { signal: controller.signal } : undefined);
+      if (timer) clearTimeout(timer);
+      if (res.ok || attempt === retries || (res.status >= 400 && res.status < 500)) {
+        return res;
+      }
+    } catch (err) {
+      if (timer) clearTimeout(timer);
+      lastError = err;
+    }
+    if (attempt < retries) {
+      await new Promise((r) => setTimeout(r, 180));
+    }
+  }
+  throw lastError instanceof Error ? lastError : new Error(`Request timed out or failed: ${url}`);
+}
+
 let legacySlugRedirectsCache: Record<string, string> | null = null;
 async function resolveLegacySlug(slugOrId: string): Promise<string> {
   if (!legacySlugRedirectsCache) {
@@ -546,7 +572,7 @@ export const SacredDatabase = {
     });
   },
 
-  appendPadas(rawPadas: any[], options?: { skipDeduplicate?: boolean }): void {
+  appendPadas(rawPadas: any[], options?: { skipDeduplicate?: boolean; silent?: boolean }): void {
     if (!rawPadas || !rawPadas.length) return;
     const normalized = rawPadas.map(normalizeCanonicalPad);
     let insertedNew = false;
@@ -600,11 +626,13 @@ export const SacredDatabase = {
 
     clearDerivedCaches();
 
-    dbListeners.forEach((fn) => {
-      try {
-        fn();
-      } catch {}
-    });
+    if (!options?.silent) {
+      dbListeners.forEach((fn) => {
+        try {
+          fn();
+        } catch {}
+      });
+    }
   },
 
   async initialize(): Promise<void> {
@@ -690,7 +718,7 @@ export const SacredDatabase = {
         // Non-blocking when deep-linking directly into a specific pad so manifest RTT never stalls verse paint
         const revalidateManifest = async () => {
           try {
-            const mRes = await fetch('/data/manifest.json');
+            const mRes = await fetchWithTimeoutRetry('/data/manifest.json', { timeoutMs: 6500 });
             if (mRes.ok) {
               const freshManifest = await mRes.json();
               if (activeManifest?.granthas && freshManifest?.granthas) {
@@ -730,7 +758,7 @@ export const SacredDatabase = {
             const cacheKey = currentHitMeta?.hash ? `vrind_grantha_hit-chaurasi_${currentHitMeta.hash}` : 'vrind_grantha_hit-chaurasi';
 
             try {
-              const chunkRes = await fetch(`/data/granthas/${targetFile}`);
+              const chunkRes = await fetchWithTimeoutRetry(`/data/granthas/${targetFile}`, { timeoutMs: 10000 });
               if (chunkRes.ok) {
                 const freshHitPadas = await chunkRes.json();
                 SacredDatabase.appendPadas(freshHitPadas, { skipDeduplicate: true });
@@ -799,7 +827,7 @@ export const SacredDatabase = {
         activeManifest = cached;
         return cached;
       }
-      const res = await fetch('/data/manifest.json');
+      const res = await fetchWithTimeoutRetry('/data/manifest.json', { timeoutMs: 6500 });
       if (res.ok) {
         activeManifest = await res.json();
         await set('vrind_manifest_v3', activeManifest);
@@ -825,7 +853,7 @@ export const SacredDatabase = {
       for (const [colId, meta] of granthaEntries) {
         const file = meta.file || `${colId}.json`;
         try {
-          const res = await fetch(`/data/granthas/${file}`);
+          const res = await fetchWithTimeoutRetry(`/data/granthas/${file}`, { timeoutMs: 12000 });
           if (res.ok) {
             const chunk = await res.json();
             allChunks.push(...chunk);
@@ -890,7 +918,7 @@ export const SacredDatabase = {
       } catch {}
 
       try {
-        const res = await fetch(`/data/epics/${granthaId}/index.json`);
+        const res = await fetchWithTimeoutRetry(`/data/epics/${granthaId}/index.json`, { timeoutMs: 8000 });
         if (res.ok) {
           const data: EpicIndexData = await res.json();
           epicIndices.set(granthaId, data);
@@ -1016,7 +1044,7 @@ export const SacredDatabase = {
 
       // 3. Fetch verified chunk file from CDN
       try {
-        const res = await fetch(`/data/epics/${granthaId}/${chapterMeta.file}`);
+        const res = await fetchWithTimeoutRetry(`/data/epics/${granthaId}/${chapterMeta.file}`, { timeoutMs: 9000 });
         if (res.ok) {
           const rawChunk: any[] = await res.json();
           const chunkData: SacredPad[] = (Array.isArray(rawChunk) ? rawChunk : [])
@@ -1100,11 +1128,11 @@ export const SacredDatabase = {
           prioritySlice.push(chunkData[matchIdx]);
           if (matchIdx < chunkData.length - 1) prioritySlice.push(chunkData[matchIdx + 1]);
           // Immediate 0ms paint of target pad + immediate prev/next navigation siblings
-          this.appendPadas(prioritySlice, { skipDeduplicate: true });
+          this.appendPadas(prioritySlice, { skipDeduplicate: true, silent: true });
         }
       }
       // Single-pass incremental append of full collection, then restore exact canonical grantha sequence
-      this.appendPadas(chunkData, { skipDeduplicate: true });
+      this.appendPadas(chunkData, { skipDeduplicate: true, silent: true });
       const ordered: SacredPad[] = [];
       const seenOrdered = new Set<string>();
       for (const raw of chunkData) {
@@ -1149,7 +1177,7 @@ export const SacredDatabase = {
 
         // Level 3: Fetch static immutable versioned JSON chunk from Cloudflare Edge
         try {
-          const cdnRes = await fetch(`/data/granthas/${targetFile}`);
+          const cdnRes = await fetchWithTimeoutRetry(`/data/granthas/${targetFile}`, { timeoutMs: 11000 });
           if (cdnRes.ok) {
             const chunkData = await cdnRes.json();
             const result = ingestChunkDataFast(chunkData);
@@ -1244,7 +1272,7 @@ export const SacredDatabase = {
     // Edge single-pad API fast path (~1.2 KB JSON in Cloudflare production; safely skips HTML dev fallback)
     if (typeof window !== 'undefined') {
       try {
-        const apiRes = await fetch(`/api/pad?slug=${encodeURIComponent(slug)}`);
+        const apiRes = await fetchWithTimeoutRetry(`/api/pad?slug=${encodeURIComponent(slug)}`, { timeoutMs: 3200, retries: 0 });
         const ctype = apiRes.headers.get('content-type') || '';
         if (apiRes.ok && ctype.includes('application/json')) {
           const data = await apiRes.json();
@@ -1474,7 +1502,7 @@ export const SacredDatabase = {
 
   async loadCanonicalAsset<T>(assetName: string): Promise<T | null> {
     try {
-      const res = await fetch(`/data/canonical/${assetName}.json`);
+      const res = await fetchWithTimeoutRetry(`/data/canonical/${assetName}.json`, { timeoutMs: 8500 });
       if (!res.ok) return null;
       return (await res.json()) as T;
     } catch {
@@ -1723,15 +1751,49 @@ export const SacredDatabase = {
     }));
   },
 
-  getAvailableRagas(granthaId?: string, authorName?: string | null): string[] {
+  isGranthaFullyHydrated(granthaId: string): boolean {
+    if (!granthaId || granthaId === 'all') return false;
+    if (this.isEpicGrantha(granthaId)) return loadedGranthas.has(granthaId);
+    const existing = padasByGrantha.get(granthaId);
+    const metaCount = activeManifest?.granthas?.[granthaId]?.count || this.getGranthaById(granthaId)?.count || 0;
+    return Boolean(
+      loadedGranthas.has(granthaId) &&
+      existing &&
+      existing.length > 0 &&
+      (metaCount === 0 || existing.length >= metaCount) &&
+      !existing[0]?.isStub &&
+      (existing[0]?.verses?.length || 0) > 0
+    );
+  },
+
+  async ensureCategoryPadasLoaded(category: string): Promise<SacredPad[]> {
+    if (!category || category === 'all' || category === 'authors') {
+      return allPadas;
+    }
+    const targetGranthas = allGranthas.filter(
+      (g) => g.category === category && !this.isEpicGrantha(g.id)
+    );
+    const missing = targetGranthas.filter((g) => !this.isGranthaFullyHydrated(g.id));
+    if (missing.length > 0) {
+      await Promise.all(
+        missing.map((g) => this.fetchGranthaPadas(g.id).catch(() => []))
+      );
+      categoryCache.delete(category);
+    }
+    return this.getPadasByCategory(category);
+  },
+
+  getAvailableRagas(granthaId?: string, authorName?: string | null, category?: string): string[] {
     const ragaCounts = new Map<string, number>();
     let padasToScan: SacredPad[];
     if (authorName) {
       padasToScan = this.getPadasByAuthor(authorName);
-    } else if (!granthaId || granthaId === 'all') {
-      padasToScan = allPadas;
+    } else if (granthaId && granthaId !== 'all') {
+      padasToScan = this.getPadasByGrantha(granthaId);
+    } else if (category && category !== 'all' && category !== 'authors') {
+      padasToScan = this.getPadasByCategory(category);
     } else {
-      padasToScan = padasByGrantha.get(granthaId) || [];
+      padasToScan = allPadas;
     }
 
     padasToScan.forEach((p) => {
@@ -1762,7 +1824,7 @@ export const SacredDatabase = {
         if (idb && idb.granthas) {
           cachedHierarchy = idb;
         }
-        const res = await fetch('/data/scripture-hierarchy.json');
+        const res = await fetchWithTimeoutRetry('/data/scripture-hierarchy.json', { timeoutMs: 8000 });
         if (res.ok) {
           const fresh = await res.json();
           cachedHierarchy = fresh;
@@ -1771,6 +1833,8 @@ export const SacredDatabase = {
         }
       } catch (err) {
         console.warn('Failed to load scripture hierarchy:', err);
+      } finally {
+        if (!cachedHierarchy) hierarchyPromise = null;
       }
       return cachedHierarchy;
     })();
@@ -1964,12 +2028,17 @@ export const SacredDatabase = {
       }
     }
 
-    for (const chunkId of chunksToLoad) {
-      try {
-        await this.fetchGranthaPadas(chunkId);
-      } catch (err) {
-        console.warn('Failed to pre-hydrate chunk for author:', chunkId, err);
-      }
+    const chunkList = Array.from(chunksToLoad);
+    for (let i = 0; i < chunkList.length; i += 4) {
+      const batch = chunkList.slice(i, i + 4);
+      await Promise.all(
+        batch.map((chunkId) =>
+          this.fetchGranthaPadas(chunkId).catch((err) => {
+            console.warn('Failed to pre-hydrate chunk for author:', chunkId, err);
+            return [];
+          })
+        )
+      );
     }
 
     // Invalidate authorCache so fresh hydrated padas are immediately indexed
@@ -1993,13 +2062,14 @@ export const SacredDatabase = {
     }
 
     const cleanTarget = chapterId.replace(/^(ch|leela|adhyay|sarga)-/, '').trim().toLowerCase();
+    const targetLower = chapterId.trim().toLowerCase();
     const result = list.filter((p) => {
       if (p.chapterId === chapterId) return true;
       if (p.chapterName === chapterId) return true;
       const pClean = (p.chapterId || '').replace(/^(ch|leela|adhyay|sarga)-/, '').trim().toLowerCase();
-      if (pClean && (pClean === cleanTarget || cleanTarget.includes(pClean) || pClean.includes(cleanTarget))) return true;
+      if (pClean && pClean === cleanTarget) return true;
       const nameClean = (p.chapterName || '').trim().toLowerCase();
-      if (nameClean && (nameClean === cleanTarget || nameClean === chapterId.toLowerCase() || nameClean.includes(cleanTarget) || cleanTarget.includes(nameClean))) return true;
+      if (nameClean && (nameClean === cleanTarget || nameClean === targetLower)) return true;
       return false;
     });
 
@@ -2189,7 +2259,7 @@ export const SacredDatabase = {
       try {
         const manifest = await this.getManifestAsync();
         const catalogFile = manifest?.catalog?.file || 'catalog.json';
-        const res = await fetch(`/data/${catalogFile}`);
+        const res = await fetchWithTimeoutRetry(`/data/${catalogFile}`, { timeoutMs: 12000 });
         if (res.ok) {
           const catData = await res.json();
           this.loadSearchCatalog(catData);

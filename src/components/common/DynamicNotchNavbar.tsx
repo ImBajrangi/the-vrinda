@@ -332,7 +332,7 @@ export const DynamicNotchNavbar: React.FC<DynamicNotchNavbarProps> = ({
           transform: hideOnScroll && !isMenuRendered ? 'translate3d(0, -100%, 0)' : 'translate3d(0, 0, 0)',
           transition: 'transform 340ms cubic-bezier(0.22, 1, 0.36, 1), opacity 280ms cubic-bezier(0.22, 1, 0.36, 1)',
         }}
-        className={`sticky top-0 z-50 w-full bg-white shadow-[0_2px_18px_rgba(24,24,27,0.045)] select-none will-change-transform md:!transform-none ${
+        className={`sticky top-0 z-50 w-full bg-white border-b border-amber-900/[0.08] dark:border-[#2E251C] select-none will-change-transform md:!transform-none ${
           !isVisibleOnMobile ? 'hidden md:block' : 'block'
         } ${
           hideOnScroll && !isMenuRendered

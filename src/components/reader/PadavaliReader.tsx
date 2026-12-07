@@ -257,14 +257,30 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
   const [loadingGranthaId, setLoadingGranthaId] = useState<string | null>(null);
   const [loadingAuthor, setLoadingAuthor] = useState<boolean>(false);
   const [loadingPadId, setLoadingPadId] = useState<string | null>(null);
-  const [selectedGrantha, setSelectedGrantha] = useState<string>(
-    selectedAuthorProp ? 'all' : (selectedGranthaId || getReaderStateSync().selectedTradition || 'all')
-  );
+  const [selectedGrantha, setSelectedGrantha] = useState<string>(() => {
+    if (selectedAuthorProp) return 'all';
+    if (selectedGranthaId && selectedGranthaId !== 'all') return selectedGranthaId;
+    if (initialPadId) {
+      const targetPad = SacredDatabase.getPadById(initialPadId);
+      if (targetPad?.collectionId && !SacredDatabase.isEpicGrantha(targetPad.collectionId)) {
+        return targetPad.collectionId;
+      }
+    }
+    const saved = getReaderStateSync().selectedTradition;
+    return saved && saved !== 'all' ? saved : 'hit-chaurasi';
+  });
   type GranthaCategory = 'all' | 'rasik-vani' | 'kavya' | 'dham-leela' | 'authors';
   const [granthaCategory, setGranthaCategory] = useState<GranthaCategory>(() => {
     if (selectedAuthorProp) return 'authors';
-    if (selectedGranthaId) {
-      const g = SacredDatabase.getGranthaById(selectedGranthaId);
+    const saved = getReaderStateSync().selectedTradition;
+    const initialGId =
+      selectedGranthaId && selectedGranthaId !== 'all'
+        ? selectedGranthaId
+        : initialPadId
+          ? SacredDatabase.getPadById(initialPadId)?.collectionId
+          : (saved && saved !== 'all' ? saved : 'hit-chaurasi');
+    if (initialGId && initialGId !== 'all') {
+      const g = SacredDatabase.getGranthaById(initialGId);
       if (g?.category) return g.category as GranthaCategory;
     }
     return 'all';
@@ -530,10 +546,38 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
     }
   }, [selectedGrantha, selectedAuthor, granthaCategory]);
 
-  // Dynamically compute available classical ragas based on selected scripture collection or saint
-  const availableRagas = useMemo(() => {
-    return SacredDatabase.getAvailableRagas(selectedGrantha, selectedAuthor);
-  }, [selectedGrantha, selectedAuthor, allPadas]);
+  // Base pool before search/raga filter so raga counts & availability always match filteredPads 1:1
+  const ragaBasePool = useMemo(() => {
+    if (selectedAuthor) {
+      return SacredDatabase.getPadasByAuthor(selectedAuthor).filter((p) => !SacredDatabase.isEpicGrantha(p.collectionId));
+    }
+    if (selectedGrantha !== 'all') {
+      if (SacredDatabase.isEpicGrantha(selectedGrantha)) {
+        return allPadas.filter((p) => !SacredDatabase.isEpicGrantha(p.collectionId));
+      }
+      const list = selectedChapter !== 'all'
+        ? SacredDatabase.getPadasByChapter(selectedGrantha, selectedChapter)
+        : SacredDatabase.getPadasByGrantha(selectedGrantha);
+      return list.filter((p) => !SacredDatabase.isEpicGrantha(p.collectionId));
+    }
+    if (granthaCategory !== 'all' && granthaCategory !== 'authors') {
+      return SacredDatabase.getPadasByCategory(granthaCategory).filter((p) => !SacredDatabase.isEpicGrantha(p.collectionId));
+    }
+    return allPadas.filter((p) => !SacredDatabase.isEpicGrantha(p.collectionId));
+  }, [allPadas, selectedAuthor, selectedGrantha, selectedChapter, granthaCategory]);
+
+  // Dynamically compute available classical ragas + exact counts from active ragaBasePool
+  const { availableRagas, ragaCountMap } = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const p of ragaBasePool) {
+      const r = p.rag?.trim();
+      if (r) counts.set(r, (counts.get(r) || 0) + 1);
+    }
+    const sorted = Array.from(counts.entries())
+      .sort((a, b) => b[1] - a[1])
+      .map(([r]) => r);
+    return { availableRagas: sorted, ragaCountMap: counts };
+  }, [ragaBasePool]);
 
   // Retain rendered ragas during collapsing animation so items smoothly slide without disappearing abruptly
   const [renderedRagas, setRenderedRagas] = useState<string[]>(availableRagas);
@@ -703,7 +747,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
     track.scrollTo({ left: targetLeft, behavior: 'smooth' });
   }, [mobileVerseTrackRef]);
 
-  const lastExplicitGranthaIdRef = useRef<string | undefined>(undefined);
+  const lastExplicitGranthaIdRef = useRef<string | undefined>(selectedGranthaId);
   const initialAppliedRef = useRef(false);
   const lastExplicitPadIdRef = useRef<string | undefined>(selectedPadId || initialPadId);
   const lastHandoffNonceRef = useRef<number | null>(null);
@@ -720,6 +764,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
   continuousHandoffRef.current = continuousHandoff;
   const lastFetchedAuthorKeyRef = useRef<string | null>(null);
   const authorFetchSeqRef = useRef(0);
+  const granthaFetchSeqRef = useRef(0);
 
   useEffect(() => {
     let isCancelled = false;
@@ -740,11 +785,15 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
         return;
       }
 
+      // Default Rasik Padavali landing starts directly on first verse without restricting all-chapter view
+      if (selectedGranthaId && selectedGranthaId !== 'all') {
+        lastExplicitGranthaIdRef.current = selectedGranthaId;
+      }
       const handoff = continuousHandoffRef.current;
       const hasFreshHandoff = Boolean(handoff && handoff.nonce !== lastHandoffNonceRef.current);
       const targetId = hasFreshHandoff
         ? handoff!.pad.id
-        : (!initialAppliedRef.current ? (initialPadIdRef.current || selectedPadIdRef.current) : undefined);
+        : (!initialAppliedRef.current ? initialPadIdRef.current : undefined);
       const targetPadObj =
         hasFreshHandoff && handoff?.pad?.collectionId === selectedGranthaId
           ? handoff.pad
@@ -791,6 +840,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                 ? loaded.find((p) => p.id === activeTargetId || p.slug === activeTargetId)
                 : null;
               const chosenPad = targetPad || loaded[0];
+              lastExplicitPadIdRef.current = chosenPad.id;
               setSelectedPad(chosenPad);
               setActiveScrollerVerseId(chosenPad.id);
               if (targetPad) {
@@ -948,10 +998,37 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
       return;
     }
 
+    const hasExplicitDeepLinkPad = Boolean(
+      initialPadId ||
+      (typeof window !== 'undefined' &&
+        (window.location.pathname.startsWith('/pad/') ||
+         new URLSearchParams(window.location.search).has('pad')))
+    );
+    const isSameCurrentPad = Boolean(
+      selectedPad &&
+      selectedPadId &&
+      (selectedPad.id === selectedPadId || (selectedPad.slug && selectedPad.slug === selectedPadId))
+    );
     const isInitialMount = !initialAppliedRef.current;
-    const isExternalChange = Boolean(selectedPadId && selectedPadId !== lastExplicitPadIdRef.current);
+    const isExternalChange = Boolean(
+      selectedPadId &&
+      selectedPadId !== lastExplicitPadIdRef.current &&
+      !isSameCurrentPad
+    );
 
-    if (isInitialMount || isExternalChange) {
+    if (isSameCurrentPad && selectedPadId) {
+      lastExplicitPadIdRef.current = selectedPadId;
+    }
+
+    if (isInitialMount) {
+      initialAppliedRef.current = true;
+      if (!hasExplicitDeepLinkPad) {
+        if (selectedPadId) lastExplicitPadIdRef.current = selectedPadId;
+        return;
+      }
+    }
+
+    if ((isInitialMount && hasExplicitDeepLinkPad) || isExternalChange) {
       const p = SacredDatabase.getPadById(targetId);
       if (p) {
         initialAppliedRef.current = true;
@@ -1532,7 +1609,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
     if (readingMode === 'continuous') {
       const el = document.getElementById(`verse-stream-${padId}`);
       if (!el) return false;
-      const clearance = window.innerWidth >= 1024 ? 152 : window.innerWidth >= 768 ? 144 : 128;
+      const clearance = window.innerWidth >= 1024 ? 152 : window.innerWidth >= 768 ? 144 : 168;
       const rect = el.getBoundingClientRect();
       const targetY = Math.max(0, rect.top + window.scrollY - clearance);
       const dist = Math.abs(targetY - window.scrollY);
@@ -1593,7 +1670,8 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
 
   const handleSelectPad = async (pad: SacredPad, options: { scroll?: boolean } = { scroll: true }) => {
     handoffStabilizeIdRef.current = null;
-    // 1. Immediately sync active verse highlight for scrubber and sidebar
+    // 1. Immediately sync active verse highlight and external ref before notifying parent
+    lastExplicitPadIdRef.current = pad.id;
     setActiveScrollerVerseId(pad.id);
 
     // 2. Auto-switch grantha or chapter if content is not in current view
@@ -1664,19 +1742,32 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
     saveReaderState({ showTransliteration: next });
   };
 
-  const handleSelectGrantha = async (granthaId: string) => {
+  const handleSelectGrantha = async (
+    granthaId: string,
+    options?: { keepAuthor?: boolean; categoryOverride?: GranthaCategory; forceReload?: boolean }
+  ) => {
     handoffStabilizeIdRef.current = null;
     pendingScrollPadIdRef.current = null;
-    if (granthaId === selectedGrantha && !loadingGranthaId) {
-      const existing = SacredDatabase.getPadasByGrantha(granthaId);
-      if (existing && existing.length > 0) return;
+    const effectiveCategory = options?.categoryOverride ?? granthaCategory;
+    const seq = ++granthaFetchSeqRef.current;
+    lastExplicitGranthaIdRef.current = granthaId;
+
+    if (
+      !options?.forceReload &&
+      granthaId === selectedGrantha &&
+      !loadingGranthaId &&
+      selectedChapter === 'all' &&
+      (granthaId === 'all' || SacredDatabase.isGranthaFullyHydrated(granthaId))
+    ) {
+      return;
     }
     navigationProgress.start();
     setLoadingGranthaId(granthaId);
     setSelectedGrantha(granthaId);
-    if (granthaCategory !== 'authors') {
+    if (!options?.keepAuthor && effectiveCategory !== 'authors') {
       setSelectedAuthor(null);
-      if (onSelectAuthorProp) onSelectAuthorProp(null);
+      lastFetchedAuthorKeyRef.current = null;
+      onSelectAuthorPropRef.current?.(null);
     }
     if (onSelectGranthaId) onSelectGranthaId(granthaId);
     setSelectedRaga('all');
@@ -1684,36 +1775,64 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
     setSidebarQuery('');
     setSelectedChapter('all');
     setVisibleCount(30);
+    setStreamLimit(20);
     saveReaderState({ selectedTradition: granthaId });
+
+    const commitOpeningPad = (pad: SacredPad | undefined) => {
+      if (!pad) return;
+      lastExplicitPadIdRef.current = pad.id;
+      setSelectedPad(pad);
+      setActiveScrollerVerseId(pad.id);
+      onExternalSelectPadRef.current?.(pad);
+      saveReaderState({ lastPadId: pad.id });
+    };
 
     try {
       if (granthaId !== 'all') {
         const cached = SacredDatabase.getPadasByGrantha(granthaId);
-        if (cached && cached.length > 0) {
-          setSelectedPad(cached[0]);
-          setActiveScrollerVerseId(cached[0].id);
+        if (cached && cached.length > 0 && cached[0].collectionId === granthaId) {
+          commitOpeningPad(cached[0]);
         }
         // Always ensure full grantha chunk is hydrated
         const loaded = await SacredDatabase.fetchGranthaPadas(granthaId);
+        if (granthaFetchSeqRef.current !== seq) return;
         setAllPadas([...SacredDatabase.getAllPadas()]);
         if (loaded && loaded.length > 0) {
-          setSelectedPad(loaded[0]);
-          setActiveScrollerVerseId(loaded[0].id);
+          commitOpeningPad(loaded[0]);
         }
       } else {
-        const first = allPadas[0];
-        if (first) {
-          setSelectedPad(first);
-          setActiveScrollerVerseId(first.id);
+        if (effectiveCategory && effectiveCategory !== 'all' && effectiveCategory !== 'authors') {
+          const catLoaded = await SacredDatabase.ensureCategoryPadasLoaded(effectiveCategory);
+          if (granthaFetchSeqRef.current !== seq) return;
+          setAllPadas([...SacredDatabase.getAllPadas()]);
+          const firstCatPad = catLoaded.find((p) => !SacredDatabase.isEpicGrantha(p.collectionId));
+          if (firstCatPad) {
+            commitOpeningPad(firstCatPad);
+          }
+        } else {
+          const first = SacredDatabase.getAllPadas().find((p) => !SacredDatabase.isEpicGrantha(p.collectionId));
+          if (first) {
+            commitOpeningPad(first);
+          }
         }
       }
+      requestAnimationFrame(() => {
+        const el = document.getElementById('reading-canvas-top');
+        if (el && window.scrollY > el.offsetTop) {
+          const clearance = window.innerWidth >= 768 ? 104 : 80;
+          const targetY = Math.max(0, el.getBoundingClientRect().top + window.scrollY - clearance);
+          window.scrollTo({ top: targetY, behavior: 'auto' });
+        }
+      });
     } catch (err) {
       console.warn('Error loading grantha chunk:', err);
     } finally {
-      setLoadingGranthaId(null);
-      requestAnimationFrame(() => {
-        navigationProgress.done();
-      });
+      if (granthaFetchSeqRef.current === seq) {
+        setLoadingGranthaId(null);
+        requestAnimationFrame(() => {
+          navigationProgress.done();
+        });
+      }
     }
   };
 
@@ -1724,37 +1843,37 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
       const existing = SacredDatabase.getPadasByGrantha(selectedGrantha);
       const expectedCount = SacredDatabase.getGranthaById(selectedGrantha)?.count || 0;
       const needsHydration =
-        !existing ||
-        existing.length === 0 ||
-        (expectedCount > 0 && existing.length < expectedCount) ||
-        Boolean(existing[0]?.isStub);
+        !SacredDatabase.isGranthaFullyHydrated(selectedGrantha) &&
+        (!existing ||
+          existing.length === 0 ||
+          (expectedCount > 0 && existing.length < expectedCount) ||
+          Boolean(existing[0]?.isStub));
       if (needsHydration) {
         setLoadingGranthaId(selectedGrantha);
       }
       SacredDatabase.fetchGranthaPadas(selectedGrantha)
         .then((padas) => {
           if (!isCancelled) {
-            setLoadingGranthaId(null);
+            setLoadingGranthaId((curr) => (curr === selectedGrantha ? null : curr));
             if (padas && padas.length > 0) {
               setAllPadas([...SacredDatabase.getAllPadas()]);
               setSelectedPad((curr) => {
                 if (!curr || curr.collectionId !== selectedGrantha) {
+                  lastExplicitPadIdRef.current = padas[0].id;
                   return padas[0];
                 }
                 return curr;
               });
               setActiveScrollerVerseId((curr) => {
-                if (!curr) return padas[0]?.id || '';
+                if (!curr || curr !== selectedPadRef.current?.id) return padas[0]?.id || curr;
                 return curr;
               });
             }
           }
         })
         .catch(() => {
-          if (!isCancelled) setLoadingGranthaId(null);
+          if (!isCancelled) setLoadingGranthaId((curr) => (curr === selectedGrantha ? null : curr));
         });
-    } else {
-      setLoadingGranthaId(null);
     }
     return () => {
       isCancelled = true;
@@ -1764,26 +1883,36 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
   const handleSelectCategory = (catId: GranthaCategory) => {
     handoffStabilizeIdRef.current = null;
     pendingScrollPadIdRef.current = null;
-    navigationProgress.start();
     setGranthaCategory(catId);
     setSelectedAuthor(null);
+    lastFetchedAuthorKeyRef.current = null;
+    onSelectAuthorPropRef.current?.(null);
     setSelectedChapter('all');
     setSelectedRaga('all');
     setSearchQuery('');
     setSidebarQuery('');
 
     if (catId === 'all') {
-      requestAnimationFrame(() => navigationProgress.done());
+      void handleSelectGrantha('all', { categoryOverride: 'all', forceReload: true });
     } else if (catId === 'authors') {
+      granthaFetchSeqRef.current++;
+      lastExplicitGranthaIdRef.current = 'all';
       setSelectedGrantha('all');
+      onSelectGranthaId?.('all');
+      setLoadingGranthaId(null);
+      navigationProgress.start();
       requestAnimationFrame(() => navigationProgress.done());
     } else {
       const catGranthas = allGranthas.filter((g) => g.category === catId);
       const isCurrentInCat = catGranthas.some((g) => g.id === selectedGrantha);
-      if (!isCurrentInCat && catGranthas.length > 0) {
-        void handleSelectGrantha(catGranthas[0].id);
+      const targetGrantha = isCurrentInCat ? selectedGrantha : catGranthas[0]?.id;
+      if (targetGrantha) {
+        void handleSelectGrantha(targetGrantha, {
+          categoryOverride: catId,
+          forceReload: true,
+        });
       } else {
-        requestAnimationFrame(() => navigationProgress.done());
+        void handleSelectGrantha('all', { categoryOverride: catId, forceReload: true });
       }
     }
   };
@@ -1884,10 +2013,9 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
   };
 
   const availableChapters = useMemo(() => {
-    const granthaId = selectedGrantha !== 'all' ? selectedGrantha : selectedPad?.collectionId;
-    if (!granthaId || granthaId === 'all') return [];
-    return SacredDatabase.getGranthaChapters(granthaId);
-  }, [selectedGrantha, selectedPad?.collectionId, allPadas]);
+    if (!selectedGrantha || selectedGrantha === 'all') return [];
+    return SacredDatabase.getGranthaChapters(selectedGrantha);
+  }, [selectedGrantha, allPadas]);
 
   const currentChapter = useMemo(() => {
     if (selectedChapter === 'all') return null;
@@ -1950,25 +2078,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
     const q = searchQuery.trim().toLowerCase();
 
     // Step 1: Select smallest pre-indexed slice directly from SacredDatabase
-    let baseList: SacredPad[];
-    if (selectedAuthor) {
-      baseList = SacredDatabase.getPadasByAuthor(selectedAuthor).filter((p) => !SacredDatabase.isEpicGrantha(p.collectionId));
-    } else if (selectedGrantha !== 'all') {
-      if (SacredDatabase.isEpicGrantha(selectedGrantha)) {
-        baseList = allPadas.filter((p) => !SacredDatabase.isEpicGrantha(p.collectionId));
-      } else {
-        const chapterList = selectedChapter !== 'all'
-          ? SacredDatabase.getPadasByChapter(selectedGrantha, selectedChapter)
-          : [];
-        baseList = ((chapterList && chapterList.length > 0)
-          ? chapterList
-          : SacredDatabase.getPadasByGrantha(selectedGrantha)).filter((p) => !SacredDatabase.isEpicGrantha(p.collectionId));
-      }
-    } else if (granthaCategory !== 'all' && granthaCategory !== 'authors') {
-      baseList = SacredDatabase.getPadasByCategory(granthaCategory).filter((p) => !SacredDatabase.isEpicGrantha(p.collectionId));
-    } else {
-      baseList = allPadas.filter((p) => !SacredDatabase.isEpicGrantha(p.collectionId));
-    }
+    const baseList = ragaBasePool;
 
     // Step 2: Instant fast-path if no search query and no raga filter (0ms cold path)
     if (!q && selectedRaga === 'all') {
@@ -2011,12 +2121,9 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
       ) ?? false;
     });
   }, [
-    allPadas,
+    ragaBasePool,
     searchQuery,
-    selectedGrantha,
-    granthaCategory,
     selectedAuthor,
-    selectedChapter,
     selectedRaga,
   ]);
 
@@ -2353,7 +2460,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
       ? SacredDatabase.getPadasByGrantha(currentGranthaId)
       : (displayedSidebarPads.length > 0 ? displayedSidebarPads : filteredPads);
 
-    return padasToDisplay.slice(0, 400).map((p, idx) => ({
+    return padasToDisplay.slice(0, 600).map((p, idx) => ({
       id: p.id,
       name: `${p.index ? p.index : idx + 1}. ${p.titleDevanagari}`,
       section: p.author,
@@ -2366,6 +2473,91 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
       {/* Mobile-Optimized Reader Header: Floating Sticky Top Bar with Progress & Typography */}
       <MobileReaderHeader
         sticky={true}
+        bottomSlot={
+          readingMode === 'continuous' ? (
+            <div
+              data-testid="mobile-verse-scrubber-bar"
+              className="pointer-events-auto mt-1.5 px-2"
+            >
+              <div className="flex items-center gap-1 rounded-full bg-[#FFFDF9] dark:bg-[#191410] p-1.5 border border-amber-900/[0.12] dark:border-[#3A3024]">
+                <button
+                  type="button"
+                  onClick={handleToggleWordStudy}
+                  aria-label="ब्रज शब्दार्थ"
+                  title="ब्रज शब्दार्थ"
+                  className={`h-8 rounded-full inline-flex items-center justify-center shrink-0 transition-[min-width,background-color,color,padding] duration-200 cursor-pointer active:scale-95 ${
+                    isWordStudyOpen
+                      ? 'min-w-[44px] px-3 bg-[#1C140D] text-[#FEF08A]'
+                      : 'w-8 text-[#78350F] hover:bg-white'
+                  }`}
+                >
+                  <BookOpen className="w-3.5 h-3.5 shrink-0" />
+                  <span className="sr-only">शब्दार्थ</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setIsAutoScrolling(!isAutoScrolling)}
+                  aria-label={isAutoScrolling ? 'स्वाध्याय रोकें' : 'स्वाध्याय प्रवाह शुरू करें'}
+                  title={isAutoScrolling ? 'स्वाध्याय प्रवाह रोकें' : 'स्वाध्याय प्रवाह (स्वचालित पाठ)'}
+                  className={`h-8 rounded-full inline-flex items-center justify-center shrink-0 transition-[min-width,background-color,color,padding] duration-200 cursor-pointer active:scale-95 ${
+                    isAutoScrolling
+                      ? 'min-w-[44px] px-3 bg-amber-600 text-white'
+                      : 'w-8 bg-[#FEF08A] text-[#78350F]'
+                  }`}
+                >
+                  {isAutoScrolling ? <Pause className="w-3.5 h-3.5 fill-current shrink-0" /> : <Play className="w-3.5 h-3.5 fill-current ml-0.5 shrink-0" />}
+                  <span className="sr-only">{isAutoScrolling ? 'विराम' : 'स्वाध्याय'}</span>
+                </button>
+                <div className="h-4 w-px bg-amber-900/[0.1] shrink-0 mx-0.5" aria-hidden="true" />
+                <div
+                  ref={mobileVerseTrackRef}
+                  dir="ltr"
+                  translate="no"
+                  className="notranslate relative flex items-center gap-1 overflow-x-auto no-scrollbar touch-pan-x flex-1 min-w-0 px-0.5"
+                >
+                  {mobileVersePillStyle.ready && (
+                    <span
+                      data-testid="mobile-verse-slider"
+                      aria-hidden="true"
+                      className="absolute top-0 bottom-0 left-0 z-[5] rounded-full bg-[#FEF08A] pointer-events-none transition-[transform,width] duration-[280ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+                      style={{
+                        width: `${mobileVersePillStyle.width}px`,
+                        transform: `translate3d(${mobileVersePillStyle.left}px, 0, 0)`,
+                      }}
+                    />
+                  )}
+                  {filteredPads.slice(0, streamLimit).map((pad, idx) => {
+                    const isActive = (activeScrollerVerseId || selectedPad.id) === pad.id;
+                    return (
+                      <button
+                        key={pad.id}
+                        ref={attachMobileVerseRef(pad.id)}
+                        type="button"
+                        onClick={() => handleSelectPad(pad)}
+                        className={`relative z-10 h-7 min-w-[36px] px-2.5 rounded-full text-[11px] font-mono font-bold flex items-center justify-center shrink-0 cursor-pointer transition-colors duration-200 active:scale-95 ${
+                          isActive ? 'text-[#78350F] vrind-on-gold' : 'text-neutral-600'
+                        }`}
+                      >
+                        <span className="tabular-nums">{idx + 1}</span>
+                      </button>
+                    );
+                  })}
+                  {filteredPads.length > streamLimit && (
+                    <button
+                      type="button"
+                      onClick={() => setStreamLimit((prev) => Math.min(filteredPads.length, prev + 24))}
+                      aria-label={`और ${filteredPads.length - streamLimit} पद दिखाएँ`}
+                      title="और पद दिखाएँ"
+                      className="relative z-10 h-7 px-2.5 rounded-full text-[#78350F] hover:bg-white/70 text-[11px] font-mono font-bold shrink-0 cursor-pointer active:scale-95 transition-colors"
+                    >
+                      +{filteredPads.length - streamLimit}
+                    </button>
+                  )}
+                </div>
+              </div>
+            </div>
+          ) : undefined
+        }
         scriptureTitle={
           selectedAuthor
             ? selectedAuthor
@@ -2440,7 +2632,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
             handleSelectAuthor(id);
             setDrawerMode('padas');
           } else {
-            const p = allPadas.find((item) => item.id === id);
+            const p = SacredDatabase.getPadById(id) || allPadas.find((item) => item.id === id);
             if (p) {
               handleSelectPad(p);
             }
@@ -3056,11 +3248,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                   सभी राग
                 </button>
                 {renderedRagas.map((r) => {
-                  const count = allPadas.filter(
-                    (p) =>
-                      (selectedGrantha === 'all' || p.collectionId === selectedGrantha) &&
-                      p.rag === r
-                  ).length;
+                  const count = ragaCountMap.get(r) || 0;
                   const isActive = selectedRaga === r;
                   return (
                     <button
@@ -3596,88 +3784,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                 </div>
               </div>
 
-              {/* Relative Mobile Minimal Cylindrical Pad Scrubber (Non-sticky so it never collides with MobileReaderHeader) */}
-              <div
-                data-testid="mobile-verse-scrubber-bar"
-                className="md:hidden relative z-10 mb-3"
-              >
-                <div className="flex items-center gap-1 rounded-full bg-[#FFFDF9] dark:bg-[#191410] p-1.5 shadow-[0_6px_20px_rgba(24,24,27,0.06),0_1px_4px_rgba(24,24,27,0.03)] dark:shadow-[0_8px_24px_rgba(0,0,0,0.45)] border border-amber-900/[0.08] dark:border-[#3A3024]">
-                  <button
-                    type="button"
-                    onClick={handleToggleWordStudy}
-                    aria-label="ब्रज शब्दार्थ"
-                    title="ब्रज शब्दार्थ"
-                    className={`h-8 rounded-full inline-flex items-center justify-center shrink-0 transition-[min-width,background-color,color,padding] duration-200 cursor-pointer active:scale-95 ${
-                      isWordStudyOpen
-                        ? 'min-w-[44px] px-3 bg-[#1C140D] text-[#FEF08A]'
-                        : 'w-8 text-[#78350F] hover:bg-white'
-                    }`}
-                  >
-                    <BookOpen className="w-3.5 h-3.5 shrink-0" />
-                    <span className="sr-only">शब्दार्थ</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setIsAutoScrolling(!isAutoScrolling)}
-                    aria-label={isAutoScrolling ? 'स्वाध्याय रोकें' : 'स्वाध्याय प्रवाह शुरू करें'}
-                    title={isAutoScrolling ? 'स्वाध्याय प्रवाह रोकें' : 'स्वाध्याय प्रवाह (स्वचालित पाठ)'}
-                    className={`h-8 rounded-full inline-flex items-center justify-center shrink-0 transition-[min-width,background-color,color,padding] duration-200 cursor-pointer active:scale-95 ${
-                      isAutoScrolling
-                        ? 'min-w-[44px] px-3 bg-amber-600 text-white'
-                        : 'w-8 bg-[#FEF08A] text-[#78350F]'
-                    }`}
-                  >
-                    {isAutoScrolling ? <Pause className="w-3.5 h-3.5 fill-current shrink-0" /> : <Play className="w-3.5 h-3.5 fill-current ml-0.5 shrink-0" />}
-                    <span className="sr-only">{isAutoScrolling ? 'विराम' : 'स्वाध्याय'}</span>
-                  </button>
-                  <div className="h-4 w-px bg-amber-900/[0.1] shrink-0 mx-0.5" aria-hidden="true" />
-                  <div
-                    ref={mobileVerseTrackRef}
-                    dir="ltr"
-                    translate="no"
-                    className="notranslate relative flex items-center gap-1 overflow-x-auto no-scrollbar touch-pan-x flex-1 min-w-0 px-0.5"
-                  >
-                    {mobileVersePillStyle.ready && (
-                      <span
-                        data-testid="mobile-verse-slider"
-                        aria-hidden="true"
-                        className="absolute top-0 bottom-0 left-0 z-[5] rounded-full bg-[#FEF08A] pointer-events-none transition-[transform,width] duration-[280ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
-                        style={{
-                          width: `${mobileVersePillStyle.width}px`,
-                          transform: `translate3d(${mobileVersePillStyle.left}px, 0, 0)`,
-                        }}
-                      />
-                    )}
-                    {filteredPads.slice(0, streamLimit).map((pad, idx) => {
-                      const isActive = (activeScrollerVerseId || selectedPad.id) === pad.id;
-                      return (
-                        <button
-                          key={pad.id}
-                          ref={attachMobileVerseRef(pad.id)}
-                          type="button"
-                          onClick={() => handleSelectPad(pad)}
-                          className={`relative z-10 h-7 min-w-[36px] px-2.5 rounded-full text-[11px] font-mono font-bold flex items-center justify-center shrink-0 cursor-pointer transition-colors duration-200 active:scale-95 ${
-                            isActive ? 'text-[#78350F] vrind-on-gold' : 'text-neutral-600'
-                          }`}
-                        >
-                          <span className="tabular-nums">{idx + 1}</span>
-                        </button>
-                      );
-                    })}
-                    {filteredPads.length > streamLimit && (
-                      <button
-                        type="button"
-                        onClick={() => setStreamLimit((prev) => Math.min(filteredPads.length, prev + 24))}
-                        aria-label={`और ${filteredPads.length - streamLimit} पद दिखाएँ`}
-                        title="और पद दिखाएँ"
-                        className="relative z-10 h-7 px-2.5 rounded-full text-[#78350F] hover:bg-white/70 text-[11px] font-mono font-bold shrink-0 cursor-pointer active:scale-95 transition-colors"
-                      >
-                        +{filteredPads.length - streamLimit}
-                      </button>
-                    )}
-                  </div>
-                </div>
-              </div>
+              {/* Mobile counting scrubber renders inside unified sticky MobileReaderHeader bottomSlot above */}
 
               {/* Header Title for Chapter Stream (Desktop Only - MobileReaderHeader provides top chrome on mobile) */}
               <div className={`hidden sm:flex pb-3 sm:pb-5 border-b ${currentTheme.borderColor} items-center justify-between gap-3 flex-wrap`}>
@@ -3733,7 +3840,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
               </div>
 
               {/* Sticky Minimal Cylindrical Floating Bar (Desktop & Tablet >= md — sits purely over card without dark rectangle veil) */}
-              <div className="pad-action-bar hidden md:flex sticky top-[76px] lg:top-[84px] z-20 p-1.5 rounded-full bg-[#FAF8F4] dark:bg-[#191410] border border-amber-900/[0.08] dark:border-[#3A3024] shadow-[0_6px_22px_rgba(24,24,27,0.05)] items-center gap-1.5 max-w-full">
+              <div className="pad-action-bar hidden md:flex sticky top-[76px] lg:top-[84px] z-20 p-1.5 rounded-full bg-[#FAF8F4] dark:bg-[#191410] border border-amber-900/[0.12] dark:border-[#3A3024] items-center gap-1.5 max-w-full">
                 <span className="pl-2.5 pr-1 text-[10.5px] font-mono font-bold text-[#92400E] shrink-0 tracking-wide">
                   पद क्रम
                 </span>

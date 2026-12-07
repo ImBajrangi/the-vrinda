@@ -24,6 +24,8 @@ interface MobileReaderHeaderProps {
   sticky?: boolean;
   /** Whether the header should be visible */
   isVisible?: boolean;
+  /** Optional secondary bar (e.g. verse scrubber) stacked cleanly inside the same floating sticky layer */
+  bottomSlot?: React.ReactNode;
 }
 
 /**
@@ -41,6 +43,7 @@ export const MobileReaderHeader: React.FC<MobileReaderHeaderProps> = ({
   isAppearanceOpen = false,
   sticky = false,
   isVisible = true,
+  bottomSlot,
 }) => {
   const showChapter = Boolean(
     chapterTitle && chapterTitle.trim() !== '' && chapterTitle.trim() !== scriptureTitle.trim()
@@ -59,11 +62,11 @@ export const MobileReaderHeader: React.FC<MobileReaderHeaderProps> = ({
       }
       className={`md:hidden ${
         sticky
-          ? 'sticky top-[56px] z-[35] vrind-sticky-veil pt-2 pb-3 -mx-3 px-3 mb-2 pointer-events-none will-change-transform'
+          ? 'sticky top-[56px] z-[35] pt-2 pb-1 -mx-3 px-3 mb-2 pointer-events-none will-change-transform'
           : 'relative z-20 mb-3'
       } w-auto select-none`}
     >
-      <div className="pointer-events-auto w-full h-11 rounded-full bg-[#FFFDF9] dark:bg-[#191410] border border-amber-900/[0.08] dark:border-[#3A3024] shadow-[0_6px_20px_rgba(24,24,27,0.06),0_1px_4px_rgba(24,24,27,0.03)] dark:shadow-[0_8px_24px_rgba(0,0,0,0.45)] p-1.5 flex items-center gap-1">
+      <div className="pointer-events-auto w-full h-11 rounded-full bg-[#FFFDF9] dark:bg-[#191410] border border-amber-900/[0.12] dark:border-[#3A3024] p-1.5 flex items-center gap-1">
         {/* Left: Back button when inside focused shloka / sub-view */}
         {onBack && (
           <button
@@ -128,6 +131,7 @@ export const MobileReaderHeader: React.FC<MobileReaderHeaderProps> = ({
           </>
         )}
       </div>
+      {bottomSlot}
     </div>
   );
 };
