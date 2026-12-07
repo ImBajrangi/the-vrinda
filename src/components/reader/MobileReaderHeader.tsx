@@ -26,6 +26,8 @@ interface MobileReaderHeaderProps {
   isVisible?: boolean;
   /** Optional secondary bar (e.g. verse scrubber) stacked cleanly inside the same floating sticky layer */
   bottomSlot?: React.ReactNode;
+  /** Optional contextual popover drawer (Appearance or Word Study) anchored cleanly below the sticky bars without scrolling */
+  drawerSlot?: React.ReactNode;
 }
 
 /**
@@ -44,6 +46,7 @@ export const MobileReaderHeader: React.FC<MobileReaderHeaderProps> = ({
   sticky = false,
   isVisible = true,
   bottomSlot,
+  drawerSlot,
 }) => {
   const showChapter = Boolean(
     chapterTitle && chapterTitle.trim() !== '' && chapterTitle.trim() !== scriptureTitle.trim()
@@ -116,6 +119,7 @@ export const MobileReaderHeader: React.FC<MobileReaderHeaderProps> = ({
             <span className="w-px h-4 bg-amber-900/12 dark:bg-[#3A3024] mx-0.5 shrink-0" aria-hidden="true" />
             <button
               type="button"
+              data-reader-toggle="appearance"
               onClick={onToggleAppearance}
               className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors cursor-pointer select-none shrink-0 active:scale-95 touch-manipulation ${
                 isAppearanceOpen
@@ -132,6 +136,7 @@ export const MobileReaderHeader: React.FC<MobileReaderHeaderProps> = ({
         )}
       </div>
       {bottomSlot}
+      {drawerSlot}
     </div>
   );
 };

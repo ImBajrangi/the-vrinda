@@ -18,12 +18,6 @@ import {
   BookOpenCheck,
   Copy,
   Check,
-  Type,
-  AlignLeft,
-  AlignCenter,
-  AlignJustify,
-  Gauge,
-  Palette,
   Share2,
   PanelLeftClose,
   PanelLeftOpen,
@@ -55,6 +49,7 @@ import {
   DevotionalSummaryRequest,
 } from '../../services/devotionalSummaryService';
 import { MobileReaderHeader } from './MobileReaderHeader';
+import { ReaderAppearanceControls } from './ReaderAppearanceControls';
 import { MobileScriptureDrawer } from './MobileScriptureDrawer';
 import { useScrollDirection } from '../../hooks/useScrollDirection';
 import { SacredDiscoveryShelf } from '../common/SacredDiscoveryShelf';
@@ -1118,16 +1113,17 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
       const next = !prev;
       if (next) {
         setHasLoadedWordStudy(true);
-        requestAnimationFrame(() => {
-          const el = wordStudyAnchorRef.current;
-          if (!el) return;
-          const rect = el.getBoundingClientRect();
-          const minTopOffset = window.innerWidth < 768 ? 88 : 148;
-          // Ensure panel header clears sticky reader bars on both mobile and desktop
-          if (rect.top < minTopOffset || rect.top > window.innerHeight - 120) {
-            window.scrollTo({ top: Math.max(0, rect.top + window.scrollY - minTopOffset), behavior: 'smooth' });
-          }
-        });
+        setIsSettingsOpen(false);
+        setIsDesktopFloatingSettings(false);
+        if (typeof window !== 'undefined' && window.innerWidth >= 768 && readingMode === 'continuous') {
+          const rect = wordStudyAnchorRef.current?.getBoundingClientRect();
+          // Never force-scroll user back up when reading deep down: float inline at viewport top instead
+          setIsDesktopFloatingWordStudy(!rect || rect.top < 76);
+        } else {
+          setIsDesktopFloatingWordStudy(false);
+        }
+      } else {
+        setIsDesktopFloatingWordStudy(false);
       }
       return next;
     });
@@ -1211,17 +1207,21 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
   };
 
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const [isDesktopFloatingSettings, setIsDesktopFloatingSettings] = useState(false);
+  const [isDesktopFloatingWordStudy, setIsDesktopFloatingWordStudy] = useState(false);
   const settingsTrayRef = useRef<HTMLDivElement>(null);
+  const mobileFloatingPanelRef = useRef<HTMLDivElement>(null);
+  const desktopFloatingPanelRef = useRef<HTMLDivElement>(null);
   const settingsToggleTopRef = useRef<HTMLButtonElement>(null);
   const settingsToggleBottomRef = useRef<HTMLButtonElement>(null);
   const [drawerHeight, setDrawerHeight] = useState<number>(0);
 
-  // Expert Measured Height Animation (100% Flicker-Free, 0px Subpixel Jitter)
+  // Expert Measured Height Animation (Desktop Inline Tray)
   useEffect(() => {
     const el = settingsTrayRef.current;
     if (!el) return;
 
-    if (isSettingsOpen) {
+    if (isSettingsOpen && !isDesktopFloatingSettings) {
       setDrawerHeight(el.scrollHeight);
 
       const ro = new ResizeObserver(() => {
@@ -1234,31 +1234,61 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
     } else {
       setDrawerHeight(0);
     }
-  }, [isSettingsOpen]);
+  }, [isSettingsOpen, isDesktopFloatingSettings]);
 
   const handleToggleSettings = () => {
-    setIsSettingsOpen((prev) => !prev);
+    setIsSettingsOpen((prev) => {
+      const next = !prev;
+      if (next) {
+        setIsWordStudyOpen(false);
+        setIsDesktopFloatingWordStudy(false);
+        if (typeof window !== 'undefined' && window.innerWidth >= 768) {
+          const rect = settingsTrayRef.current?.getBoundingClientRect();
+          setIsDesktopFloatingSettings(!rect || rect.top < 40);
+        } else {
+          setIsDesktopFloatingSettings(false);
+        }
+      } else {
+        setIsDesktopFloatingSettings(false);
+      }
+      return next;
+    });
   };
 
-  // Platform-wide consistent dismissal: close settings tray on outside tap or Escape
+  // Platform-wide consistent dismissal: close active settings / floating study drawer on outside tap or Escape
   useEffect(() => {
-    if (!isSettingsOpen) return;
+    if (!isSettingsOpen && !isDesktopFloatingWordStudy && !(isWordStudyOpen && typeof window !== 'undefined' && window.innerWidth < 768)) {
+      return;
+    }
 
     const handleOutsideClick = (e: MouseEvent | TouchEvent) => {
       const target = e.target as Node;
+      const elTarget = target instanceof Element ? target : null;
+      if (elTarget?.closest('[data-reader-toggle="appearance"], [data-reader-toggle="wordstudy"]')) {
+        return;
+      }
       if (
-        settingsTrayRef.current &&
-        !settingsTrayRef.current.contains(target) &&
+        (!settingsTrayRef.current || !settingsTrayRef.current.contains(target)) &&
+        (!mobileFloatingPanelRef.current || !mobileFloatingPanelRef.current.contains(target)) &&
+        (!desktopFloatingPanelRef.current || !desktopFloatingPanelRef.current.contains(target)) &&
         (!settingsToggleTopRef.current || !settingsToggleTopRef.current.contains(target)) &&
         (!settingsToggleBottomRef.current || !settingsToggleBottomRef.current.contains(target))
       ) {
         setIsSettingsOpen(false);
+        setIsDesktopFloatingSettings(false);
+        if (isDesktopFloatingWordStudy || (typeof window !== 'undefined' && window.innerWidth < 768)) {
+          setIsWordStudyOpen(false);
+          setIsDesktopFloatingWordStudy(false);
+        }
       }
     };
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setIsSettingsOpen(false);
+        setIsDesktopFloatingSettings(false);
+        setIsWordStudyOpen(false);
+        setIsDesktopFloatingWordStudy(false);
       }
     };
 
@@ -1269,7 +1299,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
       document.removeEventListener('pointerdown', handleOutsideClick);
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [isSettingsOpen]);
+  }, [isSettingsOpen, isDesktopFloatingWordStudy, isWordStudyOpen]);
 
   const [isGlossaryOpen, setIsGlossaryOpen] = useState(false);
   const [isGlossaryClosing, setIsGlossaryClosing] = useState(false);
@@ -2488,11 +2518,96 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
     }));
   }, [drawerMode, allGranthas, hierarchyAuthors, displayedSidebarPads, filteredPads, selectedGrantha, selectedPad?.collectionId, allPadas]);
 
+  const activeStudyVerseText = useMemo(() => {
+    const padToRead = readingMode === 'continuous' ? activeHeaderPad : selectedPad;
+    if (padToRead?.verses?.length) {
+      return padToRead.verses.flatMap((v) => v.linesDevanagari || []).join(' ');
+    }
+    return filteredPads
+      .slice(0, 6)
+      .flatMap((p) => p.verses?.flatMap((v) => v.linesDevanagari || []) || [])
+      .join(' ');
+  }, [readingMode, activeHeaderPad, selectedPad, filteredPads]);
+
+  const renderFloatingPopoverContent = (onClose: () => void, mode: 'settings' | 'wordstudy') =>
+    mode === 'settings' ? (
+      <ReaderAppearanceControls
+        readerTheme={readerTheme}
+        fontSize={fontSize}
+        fontFamily={fontFamily}
+        textAlign={textAlign}
+        playbackPace={playbackPace}
+        onSetReaderTheme={handleSetReaderTheme}
+        onSetFontSize={handleSetFontSize}
+        onSetFontFamily={handleSetFontFamily}
+        onSetTextAlign={handleSetTextAlign}
+        onSetPlaybackPace={handleSetPlaybackPace}
+        floating={true}
+        onClose={onClose}
+      />
+    ) : (
+      <Suspense fallback={null}>
+        <LazyBrajWordStudyPanel verseText={activeStudyVerseText} onClose={onClose} />
+      </Suspense>
+    );
+
   return (
     <div className="w-full pb-20 sm:pb-24 md:pb-16 pt-0 sm:pt-4 px-1 sm:px-0">
+      {/* Calm Backdrop Dimmer on Mobile when AA / Word Study is open in place (zero scroll disturbance) */}
+      {(isSettingsOpen || isWordStudyOpen) && (
+        <div
+          data-testid="mobile-floating-backdrop"
+          className="md:hidden fixed inset-0 z-[34] bg-black/20"
+          onClick={() => {
+            setIsSettingsOpen(false);
+            setIsWordStudyOpen(false);
+          }}
+          aria-hidden="true"
+        />
+      )}
+
+      {/* Scrolled Desktop Floating Popover Layer (Appearance or Word Study at current reading viewport) */}
+      {(isDesktopFloatingSettings || isDesktopFloatingWordStudy) && (
+        <div
+          ref={desktopFloatingPanelRef}
+          data-testid={isDesktopFloatingSettings ? 'desktop-floating-appearance' : 'desktop-floating-wordstudy'}
+          className="hidden md:block fixed top-[134px] lg:top-[142px] left-1/2 -translate-x-1/2 w-[min(720px,calc(100vw-48px))] z-[42] max-h-[calc(100dvh-170px)] overflow-y-auto no-scrollbar rounded-[26px]"
+        >
+          {renderFloatingPopoverContent(
+            () => {
+              if (isDesktopFloatingSettings) {
+                setIsSettingsOpen(false);
+                setIsDesktopFloatingSettings(false);
+              } else {
+                setIsWordStudyOpen(false);
+                setIsDesktopFloatingWordStudy(false);
+              }
+            },
+            isDesktopFloatingSettings ? 'settings' : 'wordstudy'
+          )}
+        </div>
+      )}
+
       {/* Mobile-Optimized Reader Header: Floating Sticky Top Bar with Progress & Typography */}
       <MobileReaderHeader
         sticky={true}
+        drawerSlot={
+          (isSettingsOpen || isWordStudyOpen) ? (
+            <div
+              ref={mobileFloatingPanelRef}
+              data-testid={isSettingsOpen ? 'mobile-floating-appearance' : 'mobile-floating-wordstudy'}
+              className="pointer-events-auto mt-1.5 px-1 max-h-[calc(100dvh-205px)] overflow-y-auto no-scrollbar rounded-[26px]"
+            >
+              {renderFloatingPopoverContent(
+                () => {
+                  setIsSettingsOpen(false);
+                  setIsWordStudyOpen(false);
+                },
+                isSettingsOpen ? 'settings' : 'wordstudy'
+              )}
+            </div>
+          ) : undefined
+        }
         bottomSlot={
           readingMode === 'continuous' ? (
             <div
@@ -2502,6 +2617,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
               <div className="flex items-center gap-1 rounded-full bg-[#FFFDF9] dark:bg-[#191410] p-1.5 border border-amber-900/[0.12] dark:border-[#3A3024]">
                 <button
                   type="button"
+                  data-reader-toggle="wordstudy"
                   onClick={handleToggleWordStudy}
                   aria-label="ब्रज शब्दार्थ"
                   title="ब्रज शब्दार्थ"
@@ -2669,6 +2785,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
             <button
               ref={settingsToggleTopRef}
               type="button"
+              data-reader-toggle="appearance"
               onClick={handleToggleSettings}
               className={`h-8 px-3 rounded-full text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer shrink-0 ${isSettingsOpen
                   ? 'bg-[#FEF08A] text-[#78350F] font-bold'
@@ -2723,281 +2840,31 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
 
       {/* ========================================================================= */}
       {/* Interactive Typography & Devotional Ambiance Customizer Inline Drawer     */}
-      {/* Expert Measured Height Architecture (100% Flicker-Free & Subpixel Smooth) */}
+      {/* Desktop inline drawer when at top of reader (mobile & scrolled use floating card) */}
       {/* ========================================================================= */}
       <div
-        className="w-full overflow-hidden transition-[height,opacity] duration-[340ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[height,opacity]"
+        className="hidden md:block w-full overflow-hidden transition-[height,opacity] duration-[340ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[height,opacity]"
         style={{
-          height: isSettingsOpen ? `${drawerHeight}px` : '0px',
-          opacity: isSettingsOpen ? 1 : 0,
-          pointerEvents: isSettingsOpen ? 'auto' : 'none',
+          height: isSettingsOpen && !isDesktopFloatingSettings ? `${drawerHeight}px` : '0px',
+          opacity: isSettingsOpen && !isDesktopFloatingSettings ? 1 : 0,
+          pointerEvents: isSettingsOpen && !isDesktopFloatingSettings ? 'auto' : 'none',
         }}
-        aria-hidden={!isSettingsOpen}
-        inert={!isSettingsOpen ? true : undefined}
+        aria-hidden={!isSettingsOpen || isDesktopFloatingSettings}
+        inert={!isSettingsOpen || isDesktopFloatingSettings ? true : undefined}
       >
         <div ref={settingsTrayRef} className="pb-5">
-          <div className="native-drawer-surface p-4 sm:p-5 rounded-2xl sm:rounded-3xl bg-white border border-neutral-200/80 shadow-2xs space-y-4 text-[#18181B]">
-            {/* Top Section: Sacred Ambiance Canvas Selection (Full Width 3-Column Grid) */}
-            <div className="space-y-2">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-neutral-500 font-mono">
-                  <Palette className="w-3.5 h-3.5 text-amber-600" />
-                  <span>पवित्र परिवेश • Sacred Ambiance Theme</span>
-                </div>
-                <span className="text-[11px] text-neutral-400 font-mono hidden sm:inline">
-                  {readerTheme === 'ivory' ? 'Porcelain White Canvas' : readerTheme === 'mint' ? 'Tamal Green Grove Canvas' : 'Chandan Gold Sandalwood Canvas'}
-                </span>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 w-full">
-                {[
-                  {
-                    id: 'ivory' as ReaderTheme,
-                    label: 'पावन पत्र',
-                    desc: 'Porcelain White',
-                    cardBg: 'bg-white',
-                    borderColor: 'border-neutral-200',
-                    activeRing: 'ring-2 ring-neutral-900/10 border-neutral-900 shadow-xs',
-                    titleColor: 'text-[#0F172A]',
-                    subColor: 'text-neutral-500',
-                    swatchBg: '#FFFFFF',
-                    swatchBorder: '#D4D4D8',
-                  },
-                  {
-                    id: 'mint' as ReaderTheme,
-                    label: 'तमाल निकुंज',
-                    desc: 'Tamal Green',
-                    cardBg: 'bg-[#F0FDF4]',
-                    borderColor: 'border-emerald-200',
-                    activeRing: 'ring-2 ring-emerald-500/20 border-emerald-600 shadow-xs',
-                    titleColor: 'text-[#14532D]',
-                    subColor: 'text-emerald-700/80',
-                    swatchBg: '#DCFCE7',
-                    swatchBorder: '#86EFAC',
-                  },
-                  {
-                    id: 'chandan' as ReaderTheme,
-                    label: 'चन्दन प्रभा',
-                    desc: 'Chandan Gold',
-                    cardBg: 'bg-[#FAF7EE]',
-                    borderColor: 'border-amber-200',
-                    activeRing: 'ring-2 ring-amber-500/20 border-amber-600 shadow-xs',
-                    titleColor: 'text-[#3D260F]',
-                    subColor: 'text-amber-800/80',
-                    swatchBg: '#FEF08A',
-                    swatchBorder: '#FCD34D',
-                  },
-                ].map((t) => {
-                  const isThemeActive = readerTheme === t.id;
-                  return (
-                    <button
-                      key={t.id}
-                      type="button"
-                      onClick={() => handleSetReaderTheme(t.id)}
-                      className={`group relative flex items-center justify-between p-3 rounded-2xl text-left transition-colors duration-200 cursor-pointer border ${t.cardBg} ${isThemeActive
-                          ? `${t.activeRing} font-bold`
-                          : `${t.borderColor} opacity-85 hover:opacity-100`
-                        }`}
-                    >
-                      <div className="flex items-center gap-3 min-w-0">
-                        <div
-                          className={`w-6 h-6 rounded-full shrink-0 border ${t.swatchBorder} shadow-2xs flex items-center justify-center`}
-                          style={{ backgroundColor: t.swatchBg }}
-                        >
-                          {isThemeActive && (
-                            <span className="w-2 h-2 rounded-full bg-current opacity-70" />
-                          )}
-                        </div>
-                        <div className="min-w-0">
-                          <div className={`text-sm font-semibold font-devanagari leading-snug truncate ${t.titleColor}`}>
-                            {t.label}
-                          </div>
-                          <div className={`text-[11px] font-mono leading-tight truncate ${t.subColor}`}>
-                            {t.desc}
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="shrink-0 ml-2">
-                        {isThemeActive ? (
-                          <div className="w-5 h-5 rounded-full bg-amber-400 text-neutral-900 flex items-center justify-center shadow-2xs">
-                            <Check className="w-3.5 h-3.5 stroke-[2.5]" />
-                          </div>
-                        ) : (
-                          <div className="w-5 h-5 rounded-full border border-neutral-300/60 opacity-30 group-hover:opacity-60" />
-                        )}
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Delicate Hairline Divider */}
-            <div className="border-t border-neutral-100" />
-
-            {/* Bottom Section: 4 Equal Symmetrical Reading & Audio Controls (4-Column Grid) */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 w-full">
-              {/* Control 1: Font Size Stepper */}
-              <div className="space-y-1.5">
-                <div className="flex items-center gap-1.5 text-[11px] font-bold text-neutral-500 uppercase tracking-wider font-mono">
-                  <Type className="w-3.5 h-3.5 text-neutral-400" />
-                  <span>Font Size</span>
-                </div>
-                <div className="relative flex items-center p-1 bg-neutral-100/90 dark:bg-[#241D15] dark:border dark:border-[#3A3024] rounded-full w-full">
-                  <span
-                    aria-hidden="true"
-                    className="absolute top-1 bottom-1 rounded-full bg-[#FEF08A] pointer-events-none transition-transform duration-[380ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
-                    style={{
-                      width: 'calc((100% - 8px) / 4)',
-                      left: '4px',
-                      transform: `translateX(${['sm', 'md', 'lg', 'xl'].indexOf(fontSize) * 100}%)`,
-                    }}
-                  />
-                  {[
-                    { id: 'sm' as ReaderFontSize, label: 'Small' },
-                    { id: 'md' as ReaderFontSize, label: 'Normal' },
-                    { id: 'lg' as ReaderFontSize, label: 'Large' },
-                    { id: 'xl' as ReaderFontSize, label: 'Extra' },
-                  ].map((s) => (
-                    <button
-                      key={s.id}
-                      type="button"
-                      onClick={() => handleSetFontSize(s.id)}
-                      className={`relative z-10 flex-1 py-1 rounded-full text-xs font-semibold transition-colors duration-200 cursor-pointer text-center ${fontSize === s.id ? 'text-[#422006] font-bold vrind-on-gold' : 'text-neutral-600 dark:text-[#C4BCAE] hover:text-neutral-900 dark:hover:text-[#F4EFE6]'
-                        }`}
-                    >
-                      {s.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Control 2: Typeface Laila vs Rozha vs Native OS */}
-              <div className="space-y-1.5">
-                <div className="flex items-center gap-1.5 text-[11px] font-bold text-neutral-500 uppercase tracking-wider font-mono">
-                  <BookOpen className="w-3.5 h-3.5 text-neutral-400" />
-                  <span>Typeface (फॉन्ट शैली)</span>
-                </div>
-                <div className="relative flex items-center p-1 bg-neutral-100/90 dark:bg-[#241D15] dark:border dark:border-[#3A3024] rounded-full w-full">
-                  <span
-                    aria-hidden="true"
-                    className="absolute top-1 bottom-1 rounded-full bg-[#FEF08A] pointer-events-none transition-transform duration-[380ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
-                    style={{
-                      width: 'calc((100% - 8px) / 3)',
-                      left: '4px',
-                      transform: `translateX(${
-                        fontFamily === 'rozha'
-                          ? 100
-                          : fontFamily === 'native' || fontFamily === 'devanagari'
-                          ? 200
-                          : 0
-                      }%)`,
-                    }}
-                  />
-                  <button
-                    type="button"
-                    onClick={() => handleSetFontFamily('laila')}
-                    className={`relative z-10 flex-1 py-1 px-1 rounded-full text-xs font-semibold transition-colors duration-200 cursor-pointer text-center font-laila ${
-                      fontFamily === 'laila' || fontFamily === 'serif'
-                        ? 'text-[#422006] font-bold vrind-on-gold'
-                        : 'text-neutral-600 dark:text-[#C4BCAE] hover:text-neutral-900 dark:hover:text-[#F4EFE6]'
-                    }`}
-                  >
-                    Laila (काव्य)
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleSetFontFamily('rozha')}
-                    className={`relative z-10 flex-1 py-1 px-1 rounded-full text-xs font-semibold transition-colors duration-200 cursor-pointer text-center font-rozha ${
-                      fontFamily === 'rozha' ? 'text-[#422006] font-bold vrind-on-gold' : 'text-neutral-600 dark:text-[#C4BCAE] hover:text-neutral-900 dark:hover:text-[#F4EFE6]'
-                    }`}
-                  >
-                    Rozha (राजसी)
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleSetFontFamily('native')}
-                    className={`relative z-10 flex-1 py-1 px-1 rounded-full text-xs font-semibold transition-colors duration-200 cursor-pointer text-center font-native ${
-                      fontFamily === 'native' || fontFamily === 'devanagari'
-                        ? 'text-[#422006] font-bold vrind-on-gold'
-                        : 'text-neutral-600 dark:text-[#C4BCAE] hover:text-neutral-900 dark:hover:text-[#F4EFE6]'
-                    }`}
-                  >
-                    System (आधुनिक)
-                  </button>
-                </div>
-              </div>
-
-              {/* Control 3: Alignment (Left, Center, Justified) */}
-              <div className="space-y-1.5">
-                <div className="flex items-center gap-1.5 text-[11px] font-bold text-neutral-500 uppercase tracking-wider font-mono">
-                  <AlignLeft className="w-3.5 h-3.5 text-neutral-400" />
-                  <span>Alignment</span>
-                </div>
-                <div className="relative flex items-center p-1 bg-neutral-100/90 dark:bg-[#241D15] dark:border dark:border-[#3A3024] rounded-full w-full">
-                  <span
-                    aria-hidden="true"
-                    className="absolute top-1 bottom-1 rounded-full bg-[#FEF08A] pointer-events-none transition-transform duration-[380ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
-                    style={{
-                      width: 'calc((100% - 8px) / 3)',
-                      left: '4px',
-                      transform: `translateX(${['left', 'center', 'justify'].indexOf(textAlign) * 100}%)`,
-                    }}
-                  />
-                  {[
-                    { id: 'left' as ReaderTextAlign, label: 'Left', icon: AlignLeft },
-                    { id: 'center' as ReaderTextAlign, label: 'Center', icon: AlignCenter },
-                    { id: 'justify' as ReaderTextAlign, label: 'Justified', icon: AlignJustify },
-                  ].map((a) => {
-                    const Icon = a.icon;
-                    return (
-                      <button
-                        key={a.id}
-                        type="button"
-                        onClick={() => handleSetTextAlign(a.id)}
-                        className={`relative z-10 flex-1 py-1 px-1.5 rounded-full text-xs font-semibold flex items-center justify-center gap-1 transition-colors duration-200 cursor-pointer ${textAlign === a.id ? 'text-[#422006] font-bold vrind-on-gold' : 'text-neutral-600 dark:text-[#C4BCAE] hover:text-neutral-900 dark:hover:text-[#F4EFE6]'
-                          }`}
-                      >
-                        <Icon className="w-3.5 h-3.5 shrink-0" />
-                        <span className="hidden xl:inline">{a.label}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Control 4: Recitation Audio Pace */}
-              <div className="space-y-1.5">
-                <div className="flex items-center gap-1.5 text-[11px] font-bold text-neutral-500 uppercase tracking-wider font-mono">
-                  <Gauge className="w-3.5 h-3.5 text-neutral-400" />
-                  <span>Audio Pace</span>
-                </div>
-                <div className="relative flex items-center p-1 bg-neutral-100/90 dark:bg-[#241D15] dark:border dark:border-[#3A3024] rounded-full w-full">
-                  <span
-                    aria-hidden="true"
-                    className="absolute top-1 bottom-1 rounded-full bg-[#FEF08A] pointer-events-none transition-transform duration-[380ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
-                    style={{
-                      width: 'calc((100% - 8px) / 3)',
-                      left: '4px',
-                      transform: `translateX(${Math.max(0, ['0.8x', '1.0x', '1.2x'].indexOf(playbackPace)) * 100}%)`,
-                    }}
-                  />
-                  {(['0.8x', '1.0x', '1.2x'] as const).map((pace) => (
-                    <button
-                      key={pace}
-                      type="button"
-                      onClick={() => handleSetPlaybackPace(pace)}
-                      className={`relative z-10 flex-1 py-1 rounded-full text-xs font-mono font-semibold transition-colors duration-200 cursor-pointer text-center ${playbackPace === pace ? 'text-[#422006] font-bold vrind-on-gold' : 'text-neutral-600 dark:text-[#C4BCAE] hover:text-neutral-900 dark:hover:text-[#F4EFE6]'
-                        }`}
-                    >
-                      {pace}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
+          <ReaderAppearanceControls
+            readerTheme={readerTheme}
+            fontSize={fontSize}
+            fontFamily={fontFamily}
+            textAlign={textAlign}
+            playbackPace={playbackPace}
+            onSetReaderTheme={handleSetReaderTheme}
+            onSetFontSize={handleSetFontSize}
+            onSetFontFamily={handleSetFontFamily}
+            onSetTextAlign={handleSetTextAlign}
+            onSetPlaybackPace={handleSetPlaybackPace}
+          />
         </div>
       </div>
 
@@ -3816,6 +3683,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                   <button
                     ref={settingsToggleBottomRef}
                     type="button"
+                    data-reader-toggle="appearance"
                     onClick={handleToggleSettings}
                     className="h-8 px-3 rounded-full bg-white hover:bg-neutral-100 text-neutral-600 hover:text-neutral-900 border border-neutral-200 text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors shadow-2xs"
                   >
@@ -3849,6 +3717,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                 <div className="flex items-center gap-1 shrink-0">
                   <button
                     type="button"
+                    data-reader-toggle="wordstudy"
                     onClick={handleToggleWordStudy}
                     className={`pad-action-btn h-7 px-3 rounded-full text-xs font-semibold flex items-center gap-1.5 shrink-0 transition-colors cursor-pointer select-none active:scale-95 ${
                       isWordStudyOpen
@@ -3879,25 +3748,23 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                 </div>
               </div>
 
-              {/* Interactive Braj Word Study Tray (Continuous Mode) */}
-              <div ref={wordStudyAnchorRef} className={isWordStudyOpen ? 'mb-6 scroll-mt-44' : 'scroll-mt-44 -mt-6'}>
+              {/* Interactive Braj Word Study Tray (Desktop inline when at top; mobile & scrolled use floating card) */}
+              <div ref={wordStudyAnchorRef} className={isWordStudyOpen && !isDesktopFloatingWordStudy ? 'hidden md:block mb-6 scroll-mt-44' : 'hidden md:block scroll-mt-44 -mt-6'}>
                 {hasLoadedWordStudy && (
                   <div
-                    className={`accordion-slide-container ${isWordStudyOpen ? 'is-open' : 'is-closed'}`}
-                    aria-hidden={!isWordStudyOpen}
-                    inert={!isWordStudyOpen ? true : undefined}
+                    className={`accordion-slide-container ${isWordStudyOpen && !isDesktopFloatingWordStudy ? 'is-open' : 'is-closed'}`}
+                    aria-hidden={!isWordStudyOpen || isDesktopFloatingWordStudy}
+                    inert={!isWordStudyOpen || isDesktopFloatingWordStudy ? true : undefined}
                   >
                     <div className="accordion-slide-content">
                       <div className="accordion-slide-card">
                         <Suspense fallback={null}>
                           <LazyBrajWordStudyPanel
-                            verseText={
-                              (selectedPad?.verses?.length
-                                ? selectedPad.verses.flatMap((v) => v.linesDevanagari || [])
-                                : filteredPads.slice(0, 6).flatMap((p) => p.verses?.flatMap((v) => v.linesDevanagari || []) || [])
-                              ).join(' ')
-                            }
-                            onClose={() => setIsWordStudyOpen(false)}
+                            verseText={activeStudyVerseText}
+                            onClose={() => {
+                              setIsWordStudyOpen(false);
+                              setIsDesktopFloatingWordStudy(false);
+                            }}
                           />
                         </Suspense>
                       </div>
@@ -4276,10 +4143,15 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
 
                     <button
                       type="button"
+                      data-reader-toggle="wordstudy"
                       onClick={() => {
                         setIsWordStudyOpen((v) => {
                           const next = !v;
-                          if (next) setHasLoadedWordStudy(true);
+                          if (next) {
+                            setHasLoadedWordStudy(true);
+                            setIsSettingsOpen(false);
+                            setIsDesktopFloatingSettings(false);
+                          }
                           return next;
                         });
                       }}
@@ -4312,6 +4184,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                     <button
                       ref={settingsToggleBottomRef}
                       type="button"
+                      data-reader-toggle="appearance"
                       onClick={handleToggleSettings}
                       className="w-8 h-8 rounded-full bg-white hover:bg-white/80 text-[#64748B] hover:text-[#0F172A] flex items-center justify-center transition-colors cursor-pointer"
                       title="Typography & Ambiance Settings"
@@ -4363,10 +4236,10 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                 </div>
               </div>
 
-              {/* Interactive Braj Word Study Tray */}
+              {/* Interactive Braj Word Study Tray (Desktop inline in single mode; mobile uses floating card) */}
               {hasLoadedWordStudy && selectedPad?.verses && (
                 <div
-                  className={`accordion-slide-container ${isWordStudyOpen ? 'is-open mb-6' : 'is-closed'}`}
+                  className={`hidden md:block accordion-slide-container ${isWordStudyOpen ? 'is-open mb-6' : 'is-closed'}`}
                   aria-hidden={!isWordStudyOpen}
                   inert={!isWordStudyOpen ? true : undefined}
                 >
