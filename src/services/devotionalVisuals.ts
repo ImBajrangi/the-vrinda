@@ -6,6 +6,10 @@ import {
   hashDarshanSeed,
   resolveDarshanVariations,
 } from '../config/darshanVisualRules';
+import saintPortraitsMapData from '../data/saintPortraitsMap.json';
+
+const SAINT_PORTRAITS_MAP: Record<string, string> =
+  (saintPortraitsMapData as Record<string, string>) || {};
 
 export interface BookCoverConfig {
   bg: string;
@@ -21,6 +25,15 @@ export const getSaintPortrait = (saint: {
   const slug = (saint.slug || '').toLowerCase();
   const name = (saint.name || '').toLowerCase();
   const tradition = (saint.tradition || '').toLowerCase();
+
+  // 0. Exact canonical slug lookup from curated WebP saint portraits registry (50+ unique portraits)
+  if (slug && SAINT_PORTRAITS_MAP[slug]) {
+    return SAINT_PORTRAITS_MAP[slug];
+  }
+  const compactKey = slug.replace(/[^a-z0-9-]/g, '');
+  if (compactKey && SAINT_PORTRAITS_MAP[compactKey]) {
+    return SAINT_PORTRAITS_MAP[compactKey];
+  }
 
   // 1. Direct canonical saint matches
   if (slug.includes('raskhan') || name.includes('रसखान')) return '/assets/saints/raskhan.webp';
