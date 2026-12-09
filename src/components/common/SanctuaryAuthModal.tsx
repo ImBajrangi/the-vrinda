@@ -266,7 +266,7 @@ export const SanctuaryAuthModal: React.FC<SanctuaryAuthModalProps> = ({
                 type="submit"
                 disabled={isBusy}
                 aria-busy={isBusy}
-                className="w-full h-10 rounded-full bg-[#1C140D] text-[#FEF08A] dark:bg-[#FEF08A] dark:text-[#422006] vrind-on-gold text-xs font-serif font-bold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 transition-colors"
+                className="w-full h-10 rounded-full bg-[#1C140D] text-[#FEF08A] dark:bg-[#FEF08A] dark:text-[#422006] dark:vrind-on-gold text-xs font-serif font-bold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 transition-colors"
               >
                 {isBusy && <IOSSpinner size="xs" theme="current" />}
                 <span>{mode === 'magic' ? 'साइन-इन लिंक भेजें' : 'साइन-इन करें'}</span>

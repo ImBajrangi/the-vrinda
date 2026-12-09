@@ -175,7 +175,7 @@ export const ExperimentalSoundLabSection: React.FC<ExperimentalSoundLabSectionPr
             onClick={() => void handleToggleStems()}
             className={`px-2.5 py-1 rounded-full text-[11px] font-serif font-bold cursor-pointer inline-flex items-center gap-1 ${
               stemsActive
-                ? 'bg-[#1C140D] text-[#FEF08A] dark:bg-[#FEF08A] dark:text-[#422006] vrind-on-gold'
+                ? 'bg-[#1C140D] text-[#FEF08A] dark:bg-[#FEF08A] dark:text-[#422006] dark:vrind-on-gold'
                 : 'bg-white dark:bg-[#14100C] text-[#5C4B3B] dark:text-[#C4B9A8] border border-amber-900/15 dark:border-[#3A3024]'
             }`}
           >
@@ -318,7 +318,7 @@ export const ExperimentalSoundLabSection: React.FC<ExperimentalSoundLabSectionPr
             disabled={busyKey === 'binaural' || (!labSnap.binauralActive && (!headphonesConfirmed || !lowVolumeConfirmed))}
             aria-busy={busyKey === 'binaural'}
             onClick={() => void handleToggleBinaural()}
-            className="px-3 py-1 rounded-full bg-[#1C140D] text-[#FEF08A] dark:bg-[#FEF08A] dark:text-[#422006] vrind-on-gold text-[11px] font-serif font-bold cursor-pointer disabled:opacity-45 inline-flex items-center gap-1"
+            className="px-3 py-1 rounded-full bg-[#1C140D] text-[#FEF08A] dark:bg-[#FEF08A] dark:text-[#422006] dark:vrind-on-gold text-[11px] font-serif font-bold cursor-pointer disabled:opacity-45 inline-flex items-center gap-1"
           >
             {busyKey === 'binaural' && <IOSSpinner size="xs" theme="current" />}
             <span>{labSnap.binauralActive ? 'Stop Binaural' : 'Start Soft Binaural'}</span>

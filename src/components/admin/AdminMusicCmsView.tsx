@@ -512,7 +512,7 @@ export const AdminMusicCmsView: React.FC<AdminMusicCmsViewProps> = ({
           <button
             type="button"
             onClick={onOpenAuthModal}
-            className="h-10 px-5 rounded-full bg-[#1C140D] text-[#FEF08A] dark:bg-[#FEF08A] dark:text-[#422006] vrind-on-gold text-xs font-serif font-bold cursor-pointer"
+            className="h-10 px-5 rounded-full bg-[#1C140D] text-[#FEF08A] dark:bg-[#FEF08A] dark:text-[#422006] dark:vrind-on-gold text-xs font-serif font-bold cursor-pointer"
           >
             साइन-इन / खाता बदलें
           </button>
@@ -709,7 +709,7 @@ export const AdminMusicCmsView: React.FC<AdminMusicCmsViewProps> = ({
                     type="submit"
                     disabled={busyAction === 'save-track'}
                     aria-busy={busyAction === 'save-track'}
-                    className="h-9 px-5 rounded-full bg-[#1C140D] text-[#FEF08A] dark:bg-[#FEF08A] dark:text-[#422006] vrind-on-gold text-xs font-serif font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
+                    className="h-9 px-5 rounded-full bg-[#1C140D] text-[#FEF08A] dark:bg-[#FEF08A] dark:text-[#422006] dark:vrind-on-gold text-xs font-serif font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
                   >
                     {busyAction === 'save-track' ? <IOSSpinner size="xs" theme="current" /> : <Plus className="w-3.5 h-3.5" />}
                     <span>Save Track</span>
@@ -935,7 +935,7 @@ export const AdminMusicCmsView: React.FC<AdminMusicCmsViewProps> = ({
                     type="submit"
                     disabled={busyAction === 'save-mapping'}
                     aria-busy={busyAction === 'save-mapping'}
-                    className="h-9 px-4 rounded-full bg-[#1C140D] text-[#FEF08A] dark:bg-[#FEF08A] dark:text-[#422006] vrind-on-gold text-xs font-bold cursor-pointer inline-flex items-center gap-1.5"
+                    className="h-9 px-4 rounded-full bg-[#1C140D] text-[#FEF08A] dark:bg-[#FEF08A] dark:text-[#422006] dark:vrind-on-gold text-xs font-bold cursor-pointer inline-flex items-center gap-1.5"
                   >
                     {busyAction === 'save-mapping' && <IOSSpinner size="xs" theme="current" />}
                     <span>Save Mapping</span>
@@ -1141,7 +1141,7 @@ export const AdminMusicCmsView: React.FC<AdminMusicCmsViewProps> = ({
                         setBusyAction(null);
                       }
                     }}
-                    className="px-4 py-1.5 rounded-full bg-[#1C140D] text-[#FEF08A] dark:bg-[#FEF08A] dark:text-[#422006] vrind-on-gold text-xs font-serif font-bold cursor-pointer inline-flex items-center gap-1.5"
+                    className="px-4 py-1.5 rounded-full bg-[#1C140D] text-[#FEF08A] dark:bg-[#FEF08A] dark:text-[#422006] dark:vrind-on-gold text-xs font-serif font-bold cursor-pointer inline-flex items-center gap-1.5"
                   >
                     {busyAction === 'save-breath' && <IOSSpinner size="xs" theme="current" />}
                     <span>Save Breath Segments &amp; LUFS</span>
@@ -1209,7 +1209,7 @@ export const AdminMusicCmsView: React.FC<AdminMusicCmsViewProps> = ({
                         setBusyAction(null);
                       }
                     }}
-                    className="px-4 py-1.5 rounded-full bg-[#1C140D] text-[#FEF08A] dark:bg-[#FEF08A] dark:text-[#422006] vrind-on-gold text-xs font-serif font-bold cursor-pointer inline-flex items-center gap-1.5"
+                    className="px-4 py-1.5 rounded-full bg-[#1C140D] text-[#FEF08A] dark:bg-[#FEF08A] dark:text-[#422006] dark:vrind-on-gold text-xs font-serif font-bold cursor-pointer inline-flex items-center gap-1.5"
                   >
                     {busyAction === 'save-mood' && <IOSSpinner size="xs" theme="current" />}
                     <span>Save Mood Vector</span>
