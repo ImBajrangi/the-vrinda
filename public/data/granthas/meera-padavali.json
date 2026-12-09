@@ -1,32 +1,8 @@
 [
   {
-    "id": "mirabai-temple-vrindavan",
-    "collectionId": "meera-padavali",
-    "index": 1,
-    "titleDevanagari": "मीराबाई मन्दिर - वृंदावन",
-    "author": "श्री मीराबाई",
-    "slug": "mirabai-temple-vrindavan",
-    "verses": [
-      {
-        "stanzaNumber": 1,
-        "linesDevanagari": [
-          "मीराबाई भगवान श्री कृष्ण और उनकी खोज में साल 1524 में वृंदावन आयी थी। वह वृंदावन में 1524 से 1539 तक रही थीं। उसके बाद, उन्होंने वृंदावन छोड़ दिया और अपनी मृत्यु तक (वर्ष 1550) द्वारका में ही रही। मीराबाई भगवान श्री कृष्ण को अपने पति के रूप में मानती थीं। जबकि वृंदावन के रसिक संत, सहचरी भाव या श्री राधा रानी की सखी भाव में युगल उपसना (राधा कृष्ण एक साथ) के रूप में आदेश किये हैं जिसका रस निकुंज रस है और सर्वोत्तम है और श्री राधा रानी को वृन्दावन में रसिक संतों का जीवन माना जाता है। और द्वारिका में, श्री कृष्ण को पति के रूप में पूजा की जाता है जो वृन्दावन के रसिकों को नहीं सुहाता।",
-          "मंदिर का समय:",
-          "सवेरे 10:00 बजे - मंगला आरती",
-          "शाम 07:00 -08:00 बजे - शयन आरती",
-          "स्थान:",
-          "मीराबाई मन्दिर राधा-दामोदर मन्दिर के निकट स्थित है।"
-        ]
-      }
-    ],
-    "chapterId": "ch-वृंदावन",
-    "chapterName": "वृंदावन",
-    "verseNumber": 42
-  },
-  {
     "id": "mhara-olgiya-ghr-aaya-ji",
     "collectionId": "meera-padavali",
-    "index": 2,
+    "index": 1,
     "titleDevanagari": "म्हारा ओलगिया घर आया जी",
     "author": "श्री मीराबाई",
     "slug": "mhara-olgiya-ghr-aaya-ji",
@@ -52,7 +28,7 @@
   {
     "id": "piya-bin-suno-chhai-ji-mharo-des-shri-mira-bai",
     "collectionId": "meera-padavali",
-    "index": 3,
+    "index": 2,
     "titleDevanagari": "पिय बिन सूनो छै जी म्हारो देस - श्री मीरा बाई",
     "author": "श्री मीराबाई",
     "slug": "piya-bin-suno-chhai-ji-mharo-des-shri-mira-bai",
@@ -76,7 +52,7 @@
   {
     "id": "jago-banshivare-lalna-jago-more-pyare",
     "collectionId": "meera-padavali",
-    "index": 4,
+    "index": 3,
     "titleDevanagari": "जागो वंशीवारे ललना, जागो मोरे प्यारे ।",
     "author": "श्री मीराबाई",
     "slug": "jago-banshivare-lalna-jago-more-pyare",
@@ -102,7 +78,7 @@
   {
     "id": "main-govind-gun-gaana-shri-mirabai",
     "collectionId": "meera-padavali",
-    "index": 5,
+    "index": 4,
     "titleDevanagari": "मैं गोबिंद गुण गाणा - श्री मीराबाई",
     "author": "श्री मीराबाई",
     "slug": "main-govind-gun-gaana-shri-mirabai",
@@ -129,7 +105,7 @@
   {
     "id": "ab-main-srn-tihari-ji",
     "collectionId": "meera-padavali",
-    "index": 6,
+    "index": 5,
     "titleDevanagari": "अब मैं सरण तिहारी जी,",
     "author": "श्री मीराबाई",
     "slug": "ab-main-srn-tihari-ji",
@@ -154,7 +130,7 @@
   {
     "id": "hamaro-pranaam-banke-bihari-ko-shri-meerabai-ji",
     "collectionId": "meera-padavali",
-    "index": 7,
+    "index": 6,
     "titleDevanagari": "हमरो प्रणाम बांके बिहारी को - श्री मीराबाई जी",
     "author": "श्री मीराबाई",
     "slug": "hamaro-pranaam-banke-bihari-ko-shri-meerabai-ji",
@@ -175,40 +151,9 @@
     "rag": "ललित"
   },
   {
-    "id": "kli-men-mira-nam-dhrayo",
-    "collectionId": "meera-padavali",
-    "index": 8,
-    "titleDevanagari": "कलि में मीरा नाम धरायो",
-    "author": "श्री मीराबाई",
-    "slug": "kli-men-mira-nam-dhrayo",
-    "verses": [
-      {
-        "stanzaNumber": 1,
-        "linesDevanagari": [
-          "अब यह कौन पड़ी है यहाँ! मैं तो स्वयं अपना ताप ठंडा करने आयी थी। सुना है सखियों से कि यहीं गिरिराज जू की पूजा हुई थी और यह निकुञ्ज ! यहीं सखियों ने सखाओं ने मिलकर श्यामसुन्दर और किशोरी जू का विवाह रचाया था। लीला स्थलियोंके दर्शनकर इस रजसे स्नानकर स्वयंको कृतार्थ कर लूँ। यहाँ वासका सौभाग्य भी मिला तो कब-जब मनमीत चले गये छोड़ कर रे मन; अपना क्या है! जिन्होंने पाकर खोया है वे धनी हैं, किंतु तू ! तूने खोया क्या और पाया क्या? नहीं मैंने तो पाया ही पाया है मैं इस व्रजकी नहीं; अतः उनके दर्शनका धन भी अयाचित ही पा गयी—पा उनकी असीम-अमित महिमाका ज्ञान। उसी भाँति भिक्षुककी झोलीमें अकस्मात ही आ गिरी किसी स्वर्णमुद्राकी भाँति ! पा गयी उनके पावन चरणोंका नेह। सब कुछ उनकी कृपा ही कृपा है।",
-          "मैयाने बहुत बार हठ किया, ऊँच-नीच समझाया। यहीं इसी व्रजमें विवाह कर देने की बात भी कही; किंतु मेरी 'न' के आगे हार गयी। मैया स्वर्ग सिधारी तो भैया-भाभीसे आज्ञा ले जीजीके पास आ गयी। आकर जो कुछ देखा, सब कुछ जैसे उजड़ गया है। फिर भी यह वृंदावन है। यहाँके कण कणमें उनकी उपस्थितिकी छाप है, लौट जानेको मन न हुआ। ऊधोके आने की सुनी-सुना उनका संदेशा! पहले तो आश्चर्य विमूढ़ हो गयी—'श्यामसुंदरने यह ज्ञान पुटलिया इन प्रेममूर्तियोंके लिये पठाई है ? श्रीकिशोरीजी को प्रणामकर चरणरज ली तो अचानक लगा, मेरी तरह कहीं उद्धव भी तो गुमान भरे नहीं। हैं! श्यामसुंदरने हमें संदेश और इन्हें औषधि दी हौ.... कदाचित् ।'",
-          "बात सच निकली! श्रीकिशोरीजीकी कृपा मिली- सेवा मिली। मैंने तो सब पाया ही पाया है.... किंतु यह कौन है ? यहाँ लताओंके जालमें धूलसे देह लपेटे पाहनपर कैसी अचेत पड़ी है। आह, श्यामसुंदर कैसी निष्ठुरता ! नंदगाँवकी बेटी नहीं जान पड़ती। बहु है, पर किसकी! मैं ही कहाँ सबको पहचानती हूँ।",
-          "'उठ बहिन! तनिक जल पी ले।' मैंने उसे अंकमें ले खुले रूखे केशपाश बाँधे, वस्त्र सम्हाले और सूखे होठोंसे जलपूर्ण पत्र-पुटक लगाया। नन्हें पंछी शावकके खुले चंचुपुट-से होठ जलसिक्त हुए, तो उसकी बड़ी बड़ी पलकें भी सूर्योदयके साथ उघड़ती कमल पंखुरी-सी उघड़ने लगीं। अनचिन्हीं दृष्टियाँ मिली! दोनोंमें एक ही प्रश्न एक ही साथ साकार हुआ तुम कौन हो ?",
-          "इसके साथ ही दोनोंके ही नेत्रोंने एक संदेश और दिया दोनोंको; कि ऐसा लगा! जो जल मुखके भीतर जा रहा है वह कंठसे नीचे उतरनेके ये एक ही रोगकी रोगिणी है। मेरी बात मान उसने दोनेंसे मुख लगाया। बदले नेत्रों की राह दुगने वेगसे बाहर झर रहा है। जल पी वह पुनः निढाल हो पड़ी। मैं भी मूढकी भाँति उसका मुख देखती रही। क्या पूछू, क्या कहकर उसे धीरज बंधाऊँ ? किंतु उसके नेत्र थे कि निर्झर, जैसे भीतर के अथाह सरोवरको रीता करनेकी आतुरतासे बरसते ही जा रहे थे। इस मुक रुदनने मुझे थोड़ा चौंकाया! दो दिनसे देख रही थी सखियाँ सखा, पशु पंछी और बड़े-बूढ़े भी यदा-कदा मुखसे निकलनेवाला आह- कराहको रोक नहीं पाते, पर यह जैसे पाहनकी मूरतकी आँखोंसे जलप्रपात झर रहा हो । कैसी सुन्दर मूरत.... ।",
-          "'धीरज धर बहिन!' मैंने भरे गलेसे कहा-'श्यामसुंदरने कहलाया है कि वे आवेंगे। इस प्रकार आँसू ढरेंगे तो किन आँखोंसे उन्हें देख पाओगी ? मैं बलि जाऊँ, तनिक धीरज धरो।' अपने हाथोंसे उसके आँसू पोंछते हुए मैंने उसे सम्हालना चाहा, पर वह तो फूट-फूटकर रो पड़ी।",
-          "अब तो मेरे लिये भी स्वयंको रोक पाना कठिन हो गया; हाय यह स्वर्ण वल्लरी कैसी मुर्झा गयी है। जाने कहाँ-कहाँ किस-किस उपवनमें दावानल प्रज्वलित हो उठा है और कहाँ-कहाँ हिमदाहकी वर्षा हुई।",
-          "'बहिन तो कू मेरी सौंह! अपने मनकी कह, जासों दाह बाहर निकसे। यों तो प्राण बचेंगे नहीं!'",
-          "न जाने मेरी प्रत्येक बातका विपरीत प्रभाव उसपर क्यों हो रहा था कि ज्यों-ज्यों मैं धीरज बँधाती अधिकाधिक रुदनका वेग बढ़ता जाता। मैं हार गयी ‘आह कैसे इसे समझाऊँ!' अपनी चुनरी भिगोकर मैंने उसका मुख पोंछ दिया पुनः जल पिलाया और सौंह धरायी। उसे हृदयसे लगाकर पीठपर सिरपर हाथ फेरते हुए कहा-'कुछ कहेगी नहीं बहिन ?'",
-          "'का कहूँ? दुर्भाग्यके अतिरिक्त मो पै कछु नाय!'- वह पुनः बिलख पड़ी",
-          "'कहा नाम है तेरो ? कौन की बहु है ? ' 'माधवी; अविचल जू मेरे ससुर है।",
-          "'सुन्दरकी बहु है ? \"",
-          "उसने 'हाँ' मे सिर हिला दिया।"
-        ]
-      }
-    ],
-    "chapterId": "ch-सामान्य पद",
-    "chapterName": "सामान्य पद",
-    "verseNumber": 7
-  },
-  {
     "id": "shri-radhe-rani-de-daro-banshi-mori-shri-mirabai",
     "collectionId": "meera-padavali",
-    "index": 9,
+    "index": 7,
     "titleDevanagari": "श्रीराधे रानी दे डारो बंशी मोरी - श्री मीराबाई",
     "author": "श्री मीराबाई",
     "slug": "shri-radhe-rani-de-daro-banshi-mori-shri-mirabai",
@@ -232,7 +177,7 @@
   {
     "id": "achchha-lehu-brijvasi-kanhaiya-achchha-lehu-re",
     "collectionId": "meera-padavali",
-    "index": 10,
+    "index": 8,
     "titleDevanagari": "अच्छा लेहु ब्रजवासी कन्हैया अच्छा लेहु रे ॥",
     "author": "श्री मीराबाई",
     "slug": "achchha-lehu-brijvasi-kanhaiya-achchha-lehu-re",
@@ -258,7 +203,7 @@
   {
     "id": "tumare-kaaran-sab-sukh-chhodyo-shri-mira-ji",
     "collectionId": "meera-padavali",
-    "index": 11,
+    "index": 9,
     "titleDevanagari": "तुमरे कारण सब सुख छोड़यो - श्री मीरा जी",
     "author": "श्री मीराबाई",
     "slug": "tumare-kaaran-sab-sukh-chhodyo-shri-mira-ji",
@@ -280,7 +225,7 @@
   {
     "id": "aali-mhane-laage-vrindavan-niko-mirabai",
     "collectionId": "meera-padavali",
-    "index": 12,
+    "index": 10,
     "titleDevanagari": "'आली म्हाँने लागे वृन्दावन नीको' - मीराबाई",
     "author": "श्री मीराबाई",
     "slug": "aali-mhane-laage-vrindavan-niko-mirabai",
@@ -300,7 +245,7 @@
   {
     "id": "ya-brj-men-kchhu-dekhyo-ri-tona",
     "collectionId": "meera-padavali",
-    "index": 13,
+    "index": 11,
     "titleDevanagari": "या ब्रज में कछु देख्यो री टोना",
     "author": "श्री मीराबाई",
     "slug": "ya-brj-men-kchhu-dekhyo-ri-tona",
@@ -327,7 +272,7 @@
   {
     "id": "main-to-sanvre-ke-rng-ranchi",
     "collectionId": "meera-padavali",
-    "index": 14,
+    "index": 12,
     "titleDevanagari": "मैं तो सांवरे के रंग रांची",
     "author": "श्री मीराबाई",
     "slug": "main-to-sanvre-ke-rng-ranchi",
@@ -351,7 +296,7 @@
   {
     "id": "ya-mohnke-main-rup-lubhani",
     "collectionId": "meera-padavali",
-    "index": 15,
+    "index": 13,
     "titleDevanagari": "या मोहनके मैं रूप लुभानी",
     "author": "श्री मीराबाई",
     "slug": "ya-mohnke-main-rup-lubhani",
@@ -373,7 +318,7 @@
   {
     "id": "man-re-parsi-hari-ke-charan",
     "collectionId": "meera-padavali",
-    "index": 16,
+    "index": 14,
     "titleDevanagari": "मन रे परसि हरि के चरण ।।",
     "author": "श्री मीराबाई",
     "slug": "man-re-parsi-hari-ke-charan",
@@ -401,7 +346,7 @@
   {
     "id": "mere-girdhar-gupal-dusro-na-koi",
     "collectionId": "meera-padavali",
-    "index": 17,
+    "index": 15,
     "titleDevanagari": "मेरे गिरिधर गुपाल दूसरो न कोई ।",
     "author": "श्री मीराबाई",
     "slug": "mere-girdhar-gupal-dusro-na-koi",
@@ -429,7 +374,7 @@
   {
     "id": "bnsivara-aajyo-mhare-des",
     "collectionId": "meera-padavali",
-    "index": 18,
+    "index": 16,
     "titleDevanagari": "बंसीवारा आज्यो म्हारे देस",
     "author": "श्री मीराबाई",
     "slug": "bnsivara-aajyo-mhare-des",
@@ -456,7 +401,7 @@
   {
     "id": "baso-more-nainan-mein-nandlal-mirabai",
     "collectionId": "meera-padavali",
-    "index": 19,
+    "index": 17,
     "titleDevanagari": "बसो मोरे नैनन में नंदलालबसो मोरे नैनन में नंदलाल - मीराबाई",
     "author": "श्री मीराबाई",
     "slug": "baso-more-nainan-mein-nandlal-mirabai",
@@ -480,7 +425,7 @@
   {
     "id": "jo-main-aisa-jaanti-preet-kare-dukh-hoye-sri-mirabai",
     "collectionId": "meera-padavali",
-    "index": 20,
+    "index": 18,
     "titleDevanagari": "जो मैं ऐसा जानती प्रीत करे दुःख होए - श्री मीराबाई",
     "author": "श्री मीराबाई",
     "slug": "jo-main-aisa-jaanti-preet-kare-dukh-hoye-sri-mirabai",
@@ -500,7 +445,7 @@
   {
     "id": "ram-miln-ro-ghno-umavo",
     "collectionId": "meera-padavali",
-    "index": 21,
+    "index": 19,
     "titleDevanagari": "राम मिलण रो घणो उमावो",
     "author": "श्री मीराबाई",
     "slug": "ram-miln-ro-ghno-umavo",
@@ -526,7 +471,7 @@
   {
     "id": "sanvare-ki-drishti-mano-prem-ki-katari-hai-shri-mira-bai",
     "collectionId": "meera-padavali",
-    "index": 22,
+    "index": 20,
     "titleDevanagari": "साँवरे की दृष्टि मानो प्रेम की कटारी है - श्री मीरा बाई",
     "author": "श्री मीराबाई",
     "slug": "sanvare-ki-drishti-mano-prem-ki-katari-hai-shri-mira-bai",
@@ -554,7 +499,7 @@
   {
     "id": "sanvare-di-bhalan-mayen",
     "collectionId": "meera-padavali",
-    "index": 23,
+    "index": 21,
     "titleDevanagari": "सांवरे दी भालन मायें सानूं प्रेमदी कटारियां।",
     "author": "श्री मीराबाई",
     "slug": "sanvare-di-bhalan-mayen",
@@ -578,7 +523,7 @@
   {
     "id": "ho-gaye-shyam-duj-ke-chanda",
     "collectionId": "meera-padavali",
-    "index": 24,
+    "index": 22,
     "titleDevanagari": "हो गये श्याम दूज के चंदा।",
     "author": "श्री मीराबाई",
     "slug": "ho-gaye-shyam-duj-ke-chanda",
@@ -600,7 +545,7 @@
   {
     "id": "brsai-bdriya-savn-ki-savn-ki-mnbhavn-ki",
     "collectionId": "meera-padavali",
-    "index": 25,
+    "index": 23,
     "titleDevanagari": "बरसै बदरिया सावन की, सावन की मनभावन की",
     "author": "श्री मीराबाई",
     "slug": "brsai-bdriya-savn-ki-savn-ki-mnbhavn-ki",
@@ -623,7 +568,7 @@
   {
     "id": "main-giridhar-sang-rati-gweyan",
     "collectionId": "meera-padavali",
-    "index": 26,
+    "index": 24,
     "titleDevanagari": "मैं गिरिधर सँग राती ग्वैंयां ॥",
     "author": "श्री मीराबाई",
     "slug": "main-giridhar-sang-rati-gweyan",
@@ -651,57 +596,9 @@
     "verseNumber": 25
   },
   {
-    "id": "main-to-sanware-ke-rang-raanchi-shri-mirabai",
-    "collectionId": "meera-padavali",
-    "index": 27,
-    "titleDevanagari": "मैं तो सांवरे के रंग रांची - श्री मीराबाई",
-    "author": "श्री मीराबाई",
-    "slug": "main-to-sanware-ke-rang-raanchi-shri-mirabai",
-    "verses": [
-      {
-        "stanzaNumber": 1,
-        "linesDevanagari": [
-          "मैं तो सांवरे के रंग रांची।",
-          "साजि सिंगार बांधि पग घुंघरू, लोक-लाज तजि नाची ॥१॥",
-          "गई कुमति लई साधुकी संगति, भगत रूप भइ सांची।",
-          "गाय गाय हरि के गुण निस दिन, कालब्यालसूं बांची ॥२॥",
-          "उण बिन सब जग खारो लागत, और बात सब कांची।",
-          "मीरा श्रीगिरधरन लालसूं, भगति रसीली जांची ॥३॥"
-        ]
-      }
-    ],
-    "chapterId": "ch-सामान्य पद",
-    "chapterName": "सामान्य पद",
-    "verseNumber": 26
-  },
-  {
-    "id": "shriradhe-rani-de-daro-bnshi-mori",
-    "collectionId": "meera-padavali",
-    "index": 28,
-    "titleDevanagari": "श्रीराधे रानी दे डारो बंशी मोरी",
-    "author": "श्री मीराबाई",
-    "slug": "shriradhe-rani-de-daro-bnshi-mori",
-    "verses": [
-      {
-        "stanzaNumber": 1,
-        "linesDevanagari": [
-          "श्रीराधे रानी दे डारो बंशी मोरी ।",
-          "जा बंसी में मेरी प्राण बसत है, सो बंसी गई चोरी ॥",
-          "काहे से गाऊँ प्यारी काहे से बजाऊँ, काहे से लाऊँ गईयाँ फेरी ।",
-          "मुख से गावो कान्हा हाथों से बजाओ, लकुटी से लाओ गईयाँ घेरी ॥",
-          "हा हा करत तेरे पैयाँ परत हूँ, तरस खाओ प्यारी मोरी ।",
-          "मीरा के प्रभु गिरधर नागर, बंसी लेकर छोरी ॥"
-        ]
-      }
-    ],
-    "chapterId": "ch-सामान्य पद",
-    "chapterName": "सामान्य पद",
-    "verseNumber": 27
-  },
-  {
     "id": "ya-braj-mein-kachhu-dekhyau-ri-tona-shri-mirabai",
     "collectionId": "meera-padavali",
-    "index": 29,
+    "index": 25,
     "titleDevanagari": "या ब्रज में कछु देख्यौ री टोना - श्री मीराबाई",
     "author": "श्री मीराबाई",
     "slug": "ya-braj-mein-kachhu-dekhyau-ri-tona-shri-mirabai",
@@ -729,7 +626,7 @@
   {
     "id": "aaye-aaye-ji-mahraj-apne-bhakt-ke-kaaj-sare",
     "collectionId": "meera-padavali",
-    "index": 30,
+    "index": 26,
     "titleDevanagari": "आये आये जी महाराज अपने भक्त के काज सारे ।",
     "author": "श्री मीराबाई",
     "slug": "aaye-aaye-ji-mahraj-apne-bhakt-ke-kaaj-sare",
@@ -752,7 +649,7 @@
   {
     "id": "variyan-ve-lal-variyan",
     "collectionId": "meera-padavali",
-    "index": 31,
+    "index": 27,
     "titleDevanagari": "वारियांवे लाल वारियां",
     "author": "श्री मीराबाई",
     "slug": "variyan-ve-lal-variyan",
@@ -776,7 +673,7 @@
   {
     "id": "kahin-dekhe-ri-van-shyama",
     "collectionId": "meera-padavali",
-    "index": 32,
+    "index": 28,
     "titleDevanagari": "कहीं देखे री वन श्यामा॥",
     "author": "श्री मीराबाई",
     "slug": "kahin-dekhe-ri-van-shyama",
@@ -804,7 +701,7 @@
   {
     "id": "ram-milan-ke-aaj-sakhi-mere-aarti-ur-me-jaagi-ri",
     "collectionId": "meera-padavali",
-    "index": 33,
+    "index": 29,
     "titleDevanagari": "राम मिलण के काज सखी मेरे आरति उर में जागी री।",
     "author": "श्री मीराबाई",
     "slug": "ram-milan-ke-aaj-sakhi-mere-aarti-ur-me-jaagi-ri",
@@ -830,7 +727,7 @@
   {
     "id": "din-nahin-bhookh-rain-nahin-nidra-shri-mirabai",
     "collectionId": "meera-padavali",
-    "index": 34,
+    "index": 30,
     "titleDevanagari": "दिन नहिं भूख, रैन नहीं निद्रा - श्री मीराबाई",
     "author": "श्री मीराबाई",
     "slug": "din-nahin-bhookh-rain-nahin-nidra-shri-mirabai",
@@ -850,7 +747,7 @@
   {
     "id": "rana-ji-tain-jahar-dini-main-jani",
     "collectionId": "meera-padavali",
-    "index": 35,
+    "index": 31,
     "titleDevanagari": "रानाजी तैं जहर दीनी मैं जानी।",
     "author": "श्री मीराबाई",
     "slug": "rana-ji-tain-jahar-dini-main-jani",
@@ -875,7 +772,7 @@
   {
     "id": "jake-priya-na-ram-badaidi-shri-tulsidas-a-letter-sent-to-mirabai",
     "collectionId": "meera-padavali",
-    "index": 36,
+    "index": 32,
     "titleDevanagari": "जाके प्रिय न राम बैदैही - श्री तुलसीदास जी (मीराबाई को भेजा पत्र)",
     "author": "गोस्वामी तुलसीदास",
     "slug": "jake-priya-na-ram-badaidi-shri-tulsidas-a-letter-sent-to-mirabai",
@@ -902,7 +799,7 @@
   {
     "id": "ya-brij-mein-kachhu-dekhyo-ri-tona",
     "collectionId": "meera-padavali",
-    "index": 37,
+    "index": 33,
     "titleDevanagari": "या ब्रजमें कछु देख्यो री टोना ।",
     "author": "श्री मीराबाई",
     "slug": "ya-brij-mein-kachhu-dekhyo-ri-tona",
@@ -926,7 +823,7 @@
   {
     "id": "main-shyam-divani-mera-darad-na-jane-koy",
     "collectionId": "meera-padavali",
-    "index": 38,
+    "index": 34,
     "titleDevanagari": "मैं श्याम दिवानी मेरा दरद न जाने कोय ।",
     "author": "श्री मीराबाई",
     "slug": "main-shyam-divani-mera-darad-na-jane-koy",
@@ -949,7 +846,7 @@
   {
     "id": "pyari-main-aise-dekhe-shyam-bansuri-bajawat-gaavat-kalyan",
     "collectionId": "meera-padavali",
-    "index": 39,
+    "index": 35,
     "titleDevanagari": "प्यारी मै ऐसे देखे श्याम, बांसुरी बजावत गावत कल्याण।",
     "author": "श्री मीराबाई",
     "slug": "pyari-main-aise-dekhe-shyam-bansuri-bajawat-gaavat-kalyan",
@@ -975,7 +872,7 @@
   {
     "id": "aali-mhane-laage-vrindavan-niko",
     "collectionId": "meera-padavali",
-    "index": 40,
+    "index": 36,
     "titleDevanagari": "आली म्हाँने लागे बृन्दावन नीकौ - मीराबाई",
     "author": "श्री मीराबाई",
     "slug": "aali-mhane-laage-vrindavan-niko",
@@ -1005,7 +902,7 @@
   {
     "id": "chaakar-rahsun-baag-lagaasun-nit-uth-darsan-paasun-meerabai",
     "collectionId": "meera-padavali",
-    "index": 41,
+    "index": 37,
     "titleDevanagari": "चाकर रहसूं बाग़ लगासूं, नित उठ दरसन पासूं - मीराबाई",
     "author": "श्री मीराबाई",
     "slug": "chaakar-rahsun-baag-lagaasun-nit-uth-darsan-paasun-meerabai",
@@ -1026,7 +923,7 @@
   {
     "id": "jab-te-mohi-nandnandan-drishti-paro-mai",
     "collectionId": "meera-padavali",
-    "index": 42,
+    "index": 38,
     "titleDevanagari": "जब ते मोहि नन्दनंदन दृष्टि परो माई ।",
     "author": "श्री मीराबाई",
     "slug": "jab-te-mohi-nandnandan-drishti-paro-mai",
@@ -1059,7 +956,7 @@
   {
     "id": "fagun-ke-din-char-holi-khel-mana-re",
     "collectionId": "meera-padavali",
-    "index": 43,
+    "index": 39,
     "titleDevanagari": "फागुन के दिन चार होली खेल मना रे।।",
     "author": "श्री मीराबाई",
     "slug": "fagun-ke-din-char-holi-khel-mana-re",
@@ -1083,31 +980,9 @@
     "verseNumber": 43
   },
   {
-    "id": "ya-mohan-ke-main-roop-lubhani-shri-mirabai",
-    "collectionId": "meera-padavali",
-    "index": 44,
-    "titleDevanagari": "या मोहनके मैं रूप लुभानी - श्री मीराबाई",
-    "author": "श्री मीराबाई",
-    "slug": "ya-mohan-ke-main-roop-lubhani-shri-mirabai",
-    "verses": [
-      {
-        "stanzaNumber": 1,
-        "linesDevanagari": [
-          "या मोहनके मैं रूप लुभानी।",
-          "सुंदर वदन, कमल दल लोचन, बाँकी चितवन मंद मुस्कानी ॥१॥",
-          "यमुना के तीरे-तीरे धेनु चरावै, बंशी में गावत मीठी वाणी।",
-          "तन-मन-धन गिरिधर पर वारूँ, चरण कमल ‘मीरा’ लपटानी ॥२॥"
-        ]
-      }
-    ],
-    "chapterId": "ch-सामान्य पद",
-    "chapterName": "सामान्य पद",
-    "verseNumber": 44
-  },
-  {
     "id": "sun-lije-vinti-mori",
     "collectionId": "meera-padavali",
-    "index": 45,
+    "index": 40,
     "titleDevanagari": "सुन लीजे विनती मोरी",
     "author": "श्री मीराबाई",
     "slug": "sun-lije-vinti-mori",
@@ -1137,7 +1012,7 @@
   {
     "id": "natavar-nagar-nanda-mirabai",
     "collectionId": "meera-padavali",
-    "index": 46,
+    "index": 41,
     "titleDevanagari": "नटवर नागर नंदा, भजो रे मन गोविंदा - मीराबाई",
     "author": "श्री मीराबाई",
     "slug": "natavar-nagar-nanda-mirabai",
@@ -1146,23 +1021,23 @@
         "stanzaNumber": 1,
         "linesDevanagari": [
           "नटवर नागर नंदा, भजो रे मन गोविंदा ।",
-          "श्याम सुंदर मुख चंदा, भजो रे मन गोविंदा ।। [1]",
+          "श्याम सुंदर मुख चंदा, भजो रे मन गोविंदा ॥1॥",
           "तूं ही नटवर तूं ही नागर, तूं ही बाल मुकन्दा ।",
-          "भजो रे मन गोविंदा, नटवर नागर नंदा ।। [2]",
+          "भजो रे मन गोविंदा, नटवर नागर नंदा ॥2॥",
           "सब देवन में कृष्ण बड़े हैं, ज्यों तारा विच चंदा ।",
-          "भजो रे मन गोविंदा, नटवर नागर नंदा ।। [3]",
+          "भजो रे मन गोविंदा, नटवर नागर नंदा ॥3॥",
           "सब सखियन में राधाजी बड़ी हैं, ज्यों नदियां विच गंगा ।",
-          "भजो रे मन गोविंदा, नटवर नागर नंदा ।। [4]",
+          "भजो रे मन गोविंदा, नटवर नागर नंदा ॥4॥",
           "ध्रुव तारे प्रह्लाद उबारे, नरसिंह रूप धरंता ।",
-          "भजो रे मन गोविंदा, नटवर नागर नंदा ।। [5]",
+          "भजो रे मन गोविंदा, नटवर नागर नंदा ॥5॥",
           "कालीदह में नाग ज्यों नाथों, फण-फण निरत करंता ।",
-          "भजो रे मन गोविंदा, नटवर नागर नंदा ।। [6]",
+          "भजो रे मन गोविंदा, नटवर नागर नंदा ॥6॥",
           "वृन्दावन में रास रचायो, नाचत बाल मुकन्दा ।",
-          "भजो रे मन गोविंदा, नटवर नागर नंदा ।। [7]",
+          "भजो रे मन गोविंदा, नटवर नागर नंदा ॥7॥",
           "मीरा के प्रभु गिरधर नागर, काटो जम का फंदा ।",
-          "भजो रे मन गोविंदा, नटवर नागर नंदा ।। [8]",
+          "भजो रे मन गोविंदा, नटवर नागर नंदा ॥8॥",
           "नटवर नागर नंदा, भजो रे मन गोविंदा ।",
-          "श्याम सुंदर मुख चंदा, भजो रे मन गोविंदा ।। [9]"
+          "श्याम सुंदर मुख चंदा, भजो रे मन गोविंदा ॥9॥"
         ]
       }
     ],
@@ -1173,7 +1048,7 @@
   {
     "id": "he-ri-main-to-prem-deevani-mero-dard-na-jaane-koy-shri-mira-ji",
     "collectionId": "meera-padavali",
-    "index": 47,
+    "index": 42,
     "titleDevanagari": "हे री मैं तो प्रेम दिवानी, मेरो दरद न जाने कोय - श्री मीरा जी",
     "author": "श्री मीराबाई",
     "slug": "he-ri-main-to-prem-deevani-mero-dard-na-jaane-koy-shri-mira-ji",

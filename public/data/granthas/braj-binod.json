@@ -591,29 +591,9 @@
     "verseNumber": 9
   },
   {
-    "id": "hriday-sarovar-premjal-shri-lal-balbir-ji-braj-binod-shri-vrindavan-shatak-14",
-    "collectionId": "braj-binod",
-    "index": 27,
-    "titleDevanagari": "हृदै सरोवर प्रेमजल - श्री लाल बलबीर, ब्रज बिनोद, श्री वृंदावन शतक (14)",
-    "author": "श्री लाल बलबीर जी",
-    "slug": "hriday-sarovar-premjal-shri-lal-balbir-ji-braj-binod-shri-vrindavan-shatak-14",
-    "verses": [
-      {
-        "stanzaNumber": 1,
-        "linesDevanagari": [
-          "हृदै सरोवर प्रेमजल, तुम पद हद अरविन्द।",
-          "मन मिलिंद चाहत प्रिये, सदा सदा मकरन्द॥"
-        ]
-      }
-    ],
-    "chapterId": "ch-श्री वृंदावन शतक",
-    "chapterName": "श्री वृंदावन शतक",
-    "verseNumber": 14
-  },
-  {
     "id": "jakaun-net-net-kahi-shri-lal-balbir-ji-braj-binod-shri-vrindavan-shatak-17",
     "collectionId": "braj-binod",
-    "index": 28,
+    "index": 27,
     "titleDevanagari": "जाकौं नेत नेत कहि - श्री लाल बलबीर, ब्रज बिनोद, श्री वृंदावन शतक (17)",
     "author": "श्री लाल बलबीर जी",
     "slug": "jakaun-net-net-kahi-shri-lal-balbir-ji-braj-binod-shri-vrindavan-shatak-17",
@@ -640,7 +620,7 @@
   {
     "id": "shyama-ju-ki-sahachari-shri-lal-balbir-ji-braj-binod-shri-vrindavan-shatak-19",
     "collectionId": "braj-binod",
-    "index": 29,
+    "index": 28,
     "titleDevanagari": "श्यामा जू की सहचरी - श्री लाल बलबीर, ब्रज बिनोद, श्री वृंदावन शतक (19)",
     "author": "श्री लाल बलबीर जी",
     "slug": "shyama-ju-ki-sahachari-shri-lal-balbir-ji-braj-binod-shri-vrindavan-shatak-19",
@@ -660,7 +640,7 @@
   {
     "id": "bade-bade-muni-gyan-vas-shri-lal-balbir-braj-binod-shri-vrindavan-shatak-25",
     "collectionId": "braj-binod",
-    "index": 30,
+    "index": 29,
     "titleDevanagari": "बड़े बड़े मुनी ज्ञानी वास हेत ललचानी मती - श्री लाल बलबीर, ब्रज बिनोद, श्री वृंदावन शतक (25)",
     "author": "श्री लाल बलबीर जी",
     "slug": "bade-bade-muni-gyan-vas-shri-lal-balbir-braj-binod-shri-vrindavan-shatak-25",
@@ -687,7 +667,7 @@
   {
     "id": "khelat-hansat-vanaraj-main-shri-lal-balbir-ji-braj-binod-shri-vrindavan-shatak-30",
     "collectionId": "braj-binod",
-    "index": 31,
+    "index": 30,
     "titleDevanagari": "खेलत हँसत वनराज मैं - श्री लाल बलबीर, ब्रज बिनोद, श्री वृंदावन शतक (30)",
     "author": "श्री लाल बलबीर जी",
     "slug": "khelat-hansat-vanaraj-main-shri-lal-balbir-ji-braj-binod-shri-vrindavan-shatak-30",
@@ -714,7 +694,7 @@
   {
     "id": "aayau-kar-santan-ki-sangat-shri-lal-balbir-ji-braj-binod-shri-vrindavan-shatak-41",
     "collectionId": "braj-binod",
-    "index": 32,
+    "index": 31,
     "titleDevanagari": "आयौ कर संतन की संगत - श्री लाल बलबीर, ब्रज बिनोद, श्री वृंदावन शतक (41)",
     "author": "श्री लाल बलबीर जी",
     "slug": "aayau-kar-santan-ki-sangat-shri-lal-balbir-ji-braj-binod-shri-vrindavan-shatak-41",
@@ -740,7 +720,7 @@
   {
     "id": "kisori-radhe-vinati-karon-karjor-shri-lal-balbir-ji-braj-binod-shri-vrindavan-shatak-56",
     "collectionId": "braj-binod",
-    "index": 33,
+    "index": 32,
     "titleDevanagari": "किसोरी राधे विनती करों करजोर - श्री लाल बलबीर, ब्रज बिनोद, श्री वृंदावन शतक (56)",
     "author": "श्री लाल बलबीर जी",
     "slug": "kisori-radhe-vinati-karon-karjor-shri-lal-balbir-ji-braj-binod-shri-vrindavan-shatak-56",
@@ -765,7 +745,7 @@
   {
     "id": "shriradha-mori-ek-araj-chit-lavau-shri-lal-balbir-ji-braj-binod-shri-vrindavan-shatak-57",
     "collectionId": "braj-binod",
-    "index": 34,
+    "index": 33,
     "titleDevanagari": "श्रीराधा मोरी एक अरज चित लावौ - श्री लाल बलबीर, ब्रज बिनोद, श्री वृंदावन शतक (57)",
     "author": "श्री लाल बलबीर जी",
     "slug": "shriradha-mori-ek-araj-chit-lavau-shri-lal-balbir-ji-braj-binod-shri-vrindavan-shatak-57",
@@ -787,7 +767,7 @@
   {
     "id": "deeje-mokon-shrivrinadvan-vas-shri-lal-balbir-ji-braj-binod-shri-vrindavan-shatak-60",
     "collectionId": "braj-binod",
-    "index": 35,
+    "index": 34,
     "titleDevanagari": "दीजै मौकों श्रीवृन्दावन बास - श्री लाल बलबीर, ब्रज बिनोद, श्री वृंदावन शतक (60)",
     "author": "श्री लाल बलबीर जी",
     "slug": "deeje-mokon-shrivrinadvan-vas-shri-lal-balbir-ji-braj-binod-shri-vrindavan-shatak-60",
@@ -809,7 +789,7 @@
   {
     "id": "kasi-au-prayag-dvaravati-shri-lal-balbir-ji-braj-binod-shri-vrindavan-shatak-64",
     "collectionId": "braj-binod",
-    "index": 36,
+    "index": 35,
     "titleDevanagari": "कासी औ प्रयाग द्वारावती कौं निहार आये - श्री लाल बलबीर, ब्रज बिनोद, श्री वृंदावन शतक (64)",
     "author": "श्री लाल बलबीर जी",
     "slug": "kasi-au-prayag-dvaravati-shri-lal-balbir-ji-braj-binod-shri-vrindavan-shatak-64",
@@ -835,7 +815,7 @@
   {
     "id": "ab-tau-badnaam-bhaee-aali-braj-mandal-mein-shri-lal-balbir-ji-braj-binod-prem-pachasa-41",
     "collectionId": "braj-binod",
-    "index": 37,
+    "index": 36,
     "titleDevanagari": "अब तौ बदनाम भई आली ब्रज मण्डल में - श्री लाल बलबीर, ब्रज बिनोद, प्रेम पचासा (42)",
     "author": "श्री लाल बलबीर जी",
     "slug": "ab-tau-badnaam-bhaee-aali-braj-mandal-mein-shri-lal-balbir-ji-braj-binod-prem-pachasa-41",
@@ -862,7 +842,7 @@
   {
     "id": "aayi-tumare-dvar-shrivrishbhanu-kumari-ju-shri-lal-balbir-ji-shriradha-shatak-1",
     "collectionId": "braj-binod",
-    "index": 38,
+    "index": 37,
     "titleDevanagari": "आई तुमरे द्वार श्रीवृषभानु कुमारि जू - श्री लाल बलबीर जी, श्रीराधा शतक (1)",
     "author": "श्री लाल बलबीर जी",
     "slug": "aayi-tumare-dvar-shrivrishbhanu-kumari-ju-shri-lal-balbir-ji-shriradha-shatak-1",
@@ -882,7 +862,7 @@
   {
     "id": "shri-vrishbanu-kumari-param-udar-kripal-tum-shri-lal-balbir-ji-braj-binod-shriradha-shatak-2",
     "collectionId": "braj-binod",
-    "index": 39,
+    "index": 38,
     "titleDevanagari": "श्री वृषभानु कुमारि - श्री लाल बलबीर जी, ब्रज बिनोद, श्रीराधा शतक (2)",
     "author": "श्री लाल बलबीर जी",
     "slug": "shri-vrishbanu-kumari-param-udar-kripal-tum-shri-lal-balbir-ji-braj-binod-shriradha-shatak-2",
@@ -902,7 +882,7 @@
   {
     "id": "sarad-narad-ses-surpati-pasupati-prajapati-shri-lal-balbir-ji-braj-binod-shriradha-shatak-3",
     "collectionId": "braj-binod",
-    "index": 40,
+    "index": 39,
     "titleDevanagari": "सारद नारद सेस - श्री लाल बलबीर जी, ब्रज बिनोद, श्रीराधा शतक (3)",
     "author": "श्री लाल बलबीर जी",
     "slug": "sarad-narad-ses-surpati-pasupati-prajapati-shri-lal-balbir-ji-braj-binod-shriradha-shatak-3",
@@ -922,7 +902,7 @@
   {
     "id": "shri-vrishbhanu-suta-pad-pankaj-shri-lal-balbir-ji-braj-binod-shriradha-shatak-74",
     "collectionId": "braj-binod",
-    "index": 41,
+    "index": 40,
     "titleDevanagari": "श्री वृषभानु सुता पद पंकज - श्री लाल बलबीर जी, ब्रज बिनोद,श्रीराधा शतक (74)",
     "author": "श्री लाल बलबीर जी",
     "slug": "shri-vrishbhanu-suta-pad-pankaj-shri-lal-balbir-ji-braj-binod-shriradha-shatak-74",
@@ -945,7 +925,7 @@
   {
     "id": "aaye-fag-khelan-gopal-barsane-mein-shri-lal-balbir-ji-braj-binod-shadritu-shatak",
     "collectionId": "braj-binod",
-    "index": 42,
+    "index": 41,
     "titleDevanagari": "आये फाग खेलन गोपाल बरसाने में - श्री लाल बलबीर, ब्रज बिनोद, षड्ऋतु शतक",
     "author": "श्री लाल बलबीर जी",
     "slug": "aaye-fag-khelan-gopal-barsane-mein-shri-lal-balbir-ji-braj-binod-shadritu-shatak",
@@ -972,7 +952,7 @@
   {
     "id": "main-darasan-bin-anamani-baithongi-mukh-mor-shri-premdas-ji-brother-of-shri-lal-balbir-ji-shri-premdas-ji-ki-vani-864",
     "collectionId": "braj-binod",
-    "index": 43,
+    "index": 42,
     "titleDevanagari": "मैं दरसन बिन अनमनी, बैठोंगी मुख मोर - श्री प्रेमदास जी (लाल बलबीर जी के भ्राता), श्री प्रेम दास जी की वाणी (86.4)",
     "author": "श्री प्रेमदास जी",
     "slug": "main-darasan-bin-anamani-baithongi-mukh-mor-shri-premdas-ji-brother-of-shri-lal-balbir-ji-shri-premdas-ji-ki-vani-864",
@@ -992,7 +972,7 @@
   {
     "id": "kishori-mohi-shrivan-vas-basavau-shri-premdas-ji-brother-of-shri-lal-balbir-ji-shri-premdas-ji-ki-vani-91",
     "collectionId": "braj-binod",
-    "index": 44,
+    "index": 43,
     "titleDevanagari": "किशोरी मोहि श्रीवन वास बसावौ - श्री प्रेमदास जी (लाल बलबीर जी के भ्राता), श्री प्रेम दास जी की वाणी (91)",
     "author": "श्री प्रेमदास जी",
     "slug": "kishori-mohi-shrivan-vas-basavau-shri-premdas-ji-brother-of-shri-lal-balbir-ji-shri-premdas-ji-ki-vani-91",
@@ -1014,7 +994,7 @@
   {
     "id": "yah-ras-rasikan-ke-liye-shri-premdas-ji-brother-of-shri-lal-balbir-ji-shri-premdas-ji-ki-vani-106",
     "collectionId": "braj-binod",
-    "index": 45,
+    "index": 44,
     "titleDevanagari": "यह रस रसिकन के लिये रसिकहि रस बरसंत - श्री प्रेमदास जी (लाल बलबीर जी के भ्राता), श्री प्रेम दास जी की वाणी (106)",
     "author": "श्री प्रेमदास जी",
     "slug": "yah-ras-rasikan-ke-liye-shri-premdas-ji-brother-of-shri-lal-balbir-ji-shri-premdas-ji-ki-vani-106",
@@ -1034,7 +1014,7 @@
   {
     "id": "jab-son-nihaarau-roop-shri-lal-balbir-ji-braj-binod-vipralabdha-4",
     "collectionId": "braj-binod",
-    "index": 46,
+    "index": 45,
     "titleDevanagari": "जब सों निहारौ रूप - श्री लाल बलबीर, ब्रज बिनोद, विप्रलब्धा (4)",
     "author": "श्री लाल बलबीर जी",
     "slug": "jab-son-nihaarau-roop-shri-lal-balbir-ji-braj-binod-vipralabdha-4",
@@ -1061,7 +1041,7 @@
   {
     "id": "pyari-ju-tihare-pad-pankaj-ki-balihari-shri-lal-balbir-ji-braj-binod-vipralabdha-9",
     "collectionId": "braj-binod",
-    "index": 47,
+    "index": 46,
     "titleDevanagari": "प्यारी जू तिहारे पद पंकज की बलिहारी - श्री लाल बलबीर, ब्रज बिनोद, विप्रलब्धा (9)",
     "author": "श्री लाल बलबीर जी",
     "slug": "pyari-ju-tihare-pad-pankaj-ki-balihari-shri-lal-balbir-ji-braj-binod-vipralabdha-9",
@@ -1088,7 +1068,7 @@
   {
     "id": "yah-chhavi-tarat-na-ura-tein-taari-shri-lal-balbir-braj-binod-van-vihar-varnan-10",
     "collectionId": "braj-binod",
-    "index": 48,
+    "index": 47,
     "titleDevanagari": "यह छबि टरत न उर तें टारी - श्री लाल बलबीर, ब्रज बिनोद, वन विहार वर्णन (10)",
     "author": "श्री लाल बलबीर जी",
     "slug": "yah-chhavi-tarat-na-ura-tein-taari-shri-lal-balbir-braj-binod-van-vihar-varnan-10",
@@ -1110,7 +1090,7 @@
   {
     "id": "radha-gun-gaavain-tahaan-daur-daur-jao-pyare",
     "collectionId": "braj-binod",
-    "index": 49,
+    "index": 48,
     "titleDevanagari": "राधा गुन गावैं तहाँ दौर दौर जाओ प्यारे - श्री लाल बलबीर जी, श्री ब्रज-विनोद (97)",
     "author": "श्री लाल बलबीर जी",
     "slug": "radha-gun-gaavain-tahaan-daur-daur-jao-pyare",
@@ -1137,7 +1117,7 @@
   {
     "id": "manus-janam-payau-bas-shri-lal-balbir-braj-binod-mana-shiksha-9",
     "collectionId": "braj-binod",
-    "index": 50,
+    "index": 49,
     "titleDevanagari": "मानुस जनम पायौ बास - श्री लाल बलबीर, ब्रज बिनोद, मनः शिक्षा (9)",
     "author": "श्री लाल बलबीर जी",
     "slug": "manus-janam-payau-bas-shri-lal-balbir-braj-binod-mana-shiksha-9",
@@ -1163,7 +1143,7 @@
   {
     "id": "shri-guru-deen-dayal-ju-yah-abhilasha-mor-shri-premdas-ji-brother-of-shri-lal-balbir-ji-shri-premdas-ji-ki-vani-861",
     "collectionId": "braj-binod",
-    "index": 51,
+    "index": 50,
     "titleDevanagari": "श्रीगुरु दीन दयाल जू यह अभिलाषा मोर - श्री प्रेमदास जी (लाल बलबीर जी के भ्राता), श्री प्रेम दास जी की वाणी (86.1)",
     "author": "श्री प्रेमदास जी",
     "slug": "shri-guru-deen-dayal-ju-yah-abhilasha-mor-shri-premdas-ji-brother-of-shri-lal-balbir-ji-shri-premdas-ji-ki-vani-861",
@@ -1183,7 +1163,7 @@
   {
     "id": "inaheen-kau-dhyaan-nit-karen-sanakadik-se-shri-lal-balbir-braj-binod-charan-raj-varnan-1",
     "collectionId": "braj-binod",
-    "index": 52,
+    "index": 51,
     "titleDevanagari": "इनहीं कौ ध्यान नित करें सनकादिक से - श्री लाल बलबीर, ब्रज बिनोद, चरण रज वर्णन (2)",
     "author": "श्री लाल बलबीर जी",
     "slug": "inaheen-kau-dhyaan-nit-karen-sanakadik-se-shri-lal-balbir-braj-binod-charan-raj-varnan-1",
@@ -1210,7 +1190,7 @@
   {
     "id": "shri-vrishbhan-kumari-chabi-shri-lal-balbir-braj-binod-nakh-sikh-darshan-3",
     "collectionId": "braj-binod",
-    "index": 53,
+    "index": 52,
     "titleDevanagari": "श्री वृषभान कुमारी छबि - श्री लाल बलबीर, ब्रज बिनोद, नख सिख दर्शन (3)",
     "author": "श्री लाल बलबीर जी",
     "slug": "shri-vrishbhan-kumari-chabi-shri-lal-balbir-braj-binod-nakh-sikh-darshan-3",
@@ -1230,7 +1210,7 @@
   {
     "id": "bhumilok-surlok-sab-rahe-patal-lajaye-shri-lal-balbir-braj-binod",
     "collectionId": "braj-binod",
-    "index": 54,
+    "index": 53,
     "titleDevanagari": "भूमिलोक सुरलोक सब - श्री लाल बलबीर, ब्रज बिनोद, नख सिख दर्शन (4)",
     "author": "श्री लाल बलबीर जी",
     "slug": "bhumilok-surlok-sab-rahe-patal-lajaye-shri-lal-balbir-braj-binod",
@@ -1250,7 +1230,7 @@
   {
     "id": "diyo-kishori-ladili-shrivanraj-nivas-shri-lal-balbir-braj-binod-nakh-sikh-darshan-7",
     "collectionId": "braj-binod",
-    "index": 55,
+    "index": 54,
     "titleDevanagari": "दियौ किसोरी लाड़िली - श्री लाल बलबीर, ब्रज बिनोद, नख सिख दर्शन (7)",
     "author": "श्री लाल बलबीर जी",
     "slug": "diyo-kishori-ladili-shrivanraj-nivas-shri-lal-balbir-braj-binod-nakh-sikh-darshan-7",
@@ -1270,7 +1250,7 @@
   {
     "id": "jai-jai-shri-raseshwari-shri-lal-balbir-braj-binod-nakh-sikh-darshan-15",
     "collectionId": "braj-binod",
-    "index": 56,
+    "index": 55,
     "titleDevanagari": "जै जै श्री रासेश्वरी, बिनै सुनौ चित लाय - श्री लाल बलबीर, ब्रज बिनोद, नख सिख दर्शन (15)",
     "author": "श्री लाल बलबीर जी",
     "slug": "jai-jai-shri-raseshwari-shri-lal-balbir-braj-binod-nakh-sikh-darshan-15",
@@ -1290,7 +1270,7 @@
   {
     "id": "jai-jai-shri-radharaman-jai-jai-shri-sukharas-shri-lal-balbir-ji-braj-binod-shadritu-shatak-doha-1",
     "collectionId": "braj-binod",
-    "index": 57,
+    "index": 56,
     "titleDevanagari": "जय जय श्रीराधारमन जय जय श्रीसुखरास - श्री लाल बलबीर, ब्रज बिनोद, षड्ऋतु शतक, बसन्त ऋतु (1)",
     "author": "श्री लाल बलबीर जी",
     "slug": "jai-jai-shri-radharaman-jai-jai-shri-sukharas-shri-lal-balbir-ji-braj-binod-shadritu-shatak-doha-1",
@@ -1310,7 +1290,7 @@
   {
     "id": "phoole-hain-palaas-aas-paas-shri-lal-balbir-ji-braj-binod-shadritu-shatak-basant-ritu-26",
     "collectionId": "braj-binod",
-    "index": 58,
+    "index": 57,
     "titleDevanagari": "फूले हैं पलास आस पास बन बागन में - श्री लाल बलबीर, ब्रज बिनोद, षड्ऋतु शतक, बसन्त ऋतु (26)",
     "author": "श्री लाल बलबीर जी",
     "slug": "phoole-hain-palaas-aas-paas-shri-lal-balbir-ji-braj-binod-shadritu-shatak-basant-ritu-26",
@@ -1337,7 +1317,7 @@
   {
     "id": "komal-kamal-hu-son-gahare-gulaban-son-shri-lal-balbir-ji-braj-binod-shri-radha-shatak-06",
     "collectionId": "braj-binod",
-    "index": 59,
+    "index": 58,
     "titleDevanagari": "कोमल कमल हू सों गहरे गुलाबन सों - श्री लाल बलबीर, ब्रज बिनोद, श्री राधा शतक (06)",
     "author": "श्री लाल बलबीर जी",
     "slug": "komal-kamal-hu-son-gahare-gulaban-son-shri-lal-balbir-ji-braj-binod-shri-radha-shatak-06",
@@ -1364,7 +1344,7 @@
   {
     "id": "manak-mahal-mein-birajain-raj-rajesvari-shri-lal-balbir-braj-binod-shri-radha-shatak-8",
     "collectionId": "braj-binod",
-    "index": 60,
+    "index": 59,
     "titleDevanagari": "मानक महल में बिराजैं राज राजेस्वरी - श्री लाल बलबीर, ब्रज बिनोद, श्री राधा शतक (8)",
     "author": "श्री लाल बलबीर जी",
     "slug": "manak-mahal-mein-birajain-raj-rajesvari-shri-lal-balbir-braj-binod-shri-radha-shatak-8",
@@ -1390,7 +1370,7 @@
   {
     "id": "avain-daur-daur-dara-dwaar-maharani-ju-ke-shri-laal-balbeer-ji-vrindavan-shatak-14",
     "collectionId": "braj-binod",
-    "index": 61,
+    "index": 60,
     "titleDevanagari": "आवैं दौर दौर दारा द्वार महारानी जू के - श्री लाल बलबीर जी, ब्रज बिनोद, श्री राधा शतक (14)",
     "author": "श्री लाल बलबीर जी",
     "slug": "avain-daur-daur-dara-dwaar-maharani-ju-ke-shri-laal-balbeer-ji-vrindavan-shatak-14",
@@ -1416,7 +1396,7 @@
   {
     "id": "munin-ke-vrindan-ke-vrinda-sada-shri-lal-balbir-ji-sri-radha-shatak-18",
     "collectionId": "braj-binod",
-    "index": 62,
+    "index": 61,
     "titleDevanagari": "मुनिन के वृंदन के वृंद - श्री लाल बलबीर जी, ब्रज बिनोद, श्री राधा शतक (18)",
     "author": "श्री लाल बलबीर जी",
     "slug": "munin-ke-vrindan-ke-vrinda-sada-shri-lal-balbir-ji-sri-radha-shatak-18",
@@ -1443,7 +1423,7 @@
   {
     "id": "keerti-ken-kanya-bhayi-shri-lal-balbir-ji-braj-binod-shri-radha-shatak-19",
     "collectionId": "braj-binod",
-    "index": 63,
+    "index": 62,
     "titleDevanagari": "कीरति कें कन्या भई - श्री लाल बलबीर, ब्रज बिनोद, श्री राधा शतक (19)",
     "author": "श्री लाल बलबीर जी",
     "slug": "keerti-ken-kanya-bhayi-shri-lal-balbir-ji-braj-binod-shri-radha-shatak-19",
@@ -1470,7 +1450,7 @@
   {
     "id": "swamini-ju-bhamini-ju-hans-kal-gaamini-ju-shri-laal-balbeer-ji-sri-radha-shatak-41",
     "collectionId": "braj-binod",
-    "index": 64,
+    "index": 63,
     "titleDevanagari": "स्वामिनी जू भामिनी जू हंस कल गामिनी जू - श्री लाल बलबीर जी, ब्रज बिनोद, श्री राधा शतक (41)",
     "author": "श्री लाल बलबीर जी",
     "slug": "swamini-ju-bhamini-ju-hans-kal-gaamini-ju-shri-laal-balbeer-ji-sri-radha-shatak-41",
@@ -1497,7 +1477,7 @@
   {
     "id": "jamuna-anhat-vrishbhan-ki-shri-lal-balbir-braj-binod-shri-radha-shatak-45",
     "collectionId": "braj-binod",
-    "index": 65,
+    "index": 64,
     "titleDevanagari": "जमुना अन्हात वृषभान की - श्री लाल बलबीर, ब्रज बिनोद, श्री राधा शतक (45)",
     "author": "श्री लाल बलबीर जी",
     "slug": "jamuna-anhat-vrishbhan-ki-shri-lal-balbir-braj-binod-shri-radha-shatak-45",
@@ -1523,7 +1503,7 @@
   {
     "id": "jaake-pad-neti-neti-shri-lal-balbir-ji-braj-binod-shri-radha-shatak-60",
     "collectionId": "braj-binod",
-    "index": 66,
+    "index": 65,
     "titleDevanagari": "जाके पद नेति नेति बंदत सुरेस सेस - श्री लाल बलबीर, ब्रज बिनोद, श्री राधा शतक (60)",
     "author": "श्री लाल बलबीर जी",
     "slug": "jaake-pad-neti-neti-shri-lal-balbir-ji-braj-binod-shri-radha-shatak-60",
@@ -1550,7 +1530,7 @@
   {
     "id": "asht-siddhi-dayak-hain-santan-sahayak-shri-lal-balbir-ji-shri-radha-shatak-85",
     "collectionId": "braj-binod",
-    "index": 67,
+    "index": 66,
     "titleDevanagari": "अष्ट सिद्धि दायक हैं संतन सहायक हैं - श्री लाल बलबीर, श्री राधा शतक (85)",
     "author": "श्री लाल बलबीर जी",
     "slug": "asht-siddhi-dayak-hain-santan-sahayak-shri-lal-balbir-ji-shri-radha-shatak-85",
@@ -1577,7 +1557,7 @@
   {
     "id": "sadhan-ki-aas-sada-siddh-shri-lal-balbir-ji-shri-radha-shatak-87",
     "collectionId": "braj-binod",
-    "index": 68,
+    "index": 67,
     "titleDevanagari": "साधन की आस सदाँ - श्री लाल बलबीर, श्री राधा शतक (87)",
     "author": "श्री लाल बलबीर जी",
     "slug": "sadhan-ki-aas-sada-siddh-shri-lal-balbir-ji-shri-radha-shatak-87",
@@ -1603,7 +1583,7 @@
   {
     "id": "chhaand-jag-jaalan-ke-shri-lal-balbir-ji-braj-binod-shri-radha-shatak-90",
     "collectionId": "braj-binod",
-    "index": 69,
+    "index": 68,
     "titleDevanagari": "छाँड़ जग जालन के - श्री लाल बलबीर, ब्रज बिनोद, श्री राधा शतक (90)",
     "author": "श्री लाल बलबीर जी",
     "slug": "chhaand-jag-jaalan-ke-shri-lal-balbir-ji-braj-binod-shri-radha-shatak-90",
@@ -1630,7 +1610,7 @@
   {
     "id": "dolat-firat-mukh-bolat-mein-radhe-radhe-shri-lal-balbir-shri-radha-shatak-96",
     "collectionId": "braj-binod",
-    "index": 70,
+    "index": 69,
     "titleDevanagari": "डोलत फिरत मुख बोलत में राधे राधे - श्री लाल बलबीर, श्री राधा शतक (96)",
     "author": "श्री लाल बलबीर जी",
     "slug": "dolat-firat-mukh-bolat-mein-radhe-radhe-shri-lal-balbir-shri-radha-shatak-96",
@@ -1657,7 +1637,7 @@
   {
     "id": "jog-jagy-jap-tap-teerath-gavan-vrat-shri-lal-balbir-ji-braj-binod-shri-radha-shatak-105",
     "collectionId": "braj-binod",
-    "index": 71,
+    "index": 70,
     "titleDevanagari": "जोग जग्य जप तप तीरथ गवन व्रत - श्री लाल बलबीर, ब्रज बिनोद, श्री राधा शतक (105)",
     "author": "श्री लाल बलबीर जी",
     "slug": "jog-jagy-jap-tap-teerath-gavan-vrat-shri-lal-balbir-ji-braj-binod-shri-radha-shatak-105",
@@ -1684,7 +1664,7 @@
   {
     "id": "gori-man-bhori-aho-shriradhe-sukh-raas-shri-lal-balbir-ji-vrindavan-shatak-1",
     "collectionId": "braj-binod",
-    "index": 72,
+    "index": 71,
     "titleDevanagari": "गोरी मन भोरी अहो - श्री लाल बलबीर जी, वृन्दावन शतक (1)",
     "author": "श्री लाल बलबीर जी",
     "slug": "gori-man-bhori-aho-shriradhe-sukh-raas-shri-lal-balbir-ji-vrindavan-shatak-1",
@@ -1704,7 +1684,7 @@
   {
     "id": "shriradhe-radhe-rataun-radhe-kau-ur-dhyan-shri-lal-balbeer-ji-vrindavan-shatak-2",
     "collectionId": "braj-binod",
-    "index": 73,
+    "index": 72,
     "titleDevanagari": "श्रीराधे राधे रटौं - श्री लाल बलबीर जी, वृन्दावन शतक (2)",
     "author": "श्री लाल बलबीर जी",
     "slug": "shriradhe-radhe-rataun-radhe-kau-ur-dhyan-shri-lal-balbeer-ji-vrindavan-shatak-2",
@@ -1724,7 +1704,7 @@
   {
     "id": "jai-jaai-vrindavan-shri-lal-balbir-ji-vrindavan-shatak-4",
     "collectionId": "braj-binod",
-    "index": 74,
+    "index": 73,
     "titleDevanagari": "जय जय वृंदावन - श्री लाल बलबीर जी, वृन्दावन शतक (4)",
     "author": "श्री लाल बलबीर जी",
     "slug": "jai-jaai-vrindavan-shri-lal-balbir-ji-vrindavan-shatak-4",
@@ -1744,7 +1724,7 @@
   {
     "id": "brahm-sanatan-shudh-hari-shri-lal-balbir-ji-vrindavan-shatak-5",
     "collectionId": "braj-binod",
-    "index": 75,
+    "index": 74,
     "titleDevanagari": "ब्रह्म सनातन शुद्ध हरि - श्री लाल बलबीर जी, वृन्दावन शतक (5)",
     "author": "श्री लाल बलबीर जी",
     "slug": "brahm-sanatan-shudh-hari-shri-lal-balbir-ji-vrindavan-shatak-5",
@@ -1764,7 +1744,7 @@
   {
     "id": "teen-lok-te-saras-hai-shri-lal-balbir-ji-vrindavan-shatak-8",
     "collectionId": "braj-binod",
-    "index": 76,
+    "index": 75,
     "titleDevanagari": "तीन लोक ते सरस है - श्री लाल बलबीर जी, वृन्दावन शतक (8)",
     "author": "श्री लाल बलबीर जी",
     "slug": "teen-lok-te-saras-hai-shri-lal-balbir-ji-vrindavan-shatak-8",
@@ -1784,7 +1764,7 @@
   {
     "id": "shri-radha-radha-ratau-tyaag-jagat-ki-aas-shri-laal-balbeer-ji-braj-binod-vrindavan-shatak-10",
     "collectionId": "braj-binod",
-    "index": 77,
+    "index": 76,
     "titleDevanagari": "श्री राधा राधा रटौ, त्याग जगत की आस - श्री लाल बलबीर जी, ब्रज बिनोद, वृन्दावन शतक (10)",
     "author": "श्री लाल बलबीर जी",
     "slug": "shri-radha-radha-ratau-tyaag-jagat-ki-aas-shri-laal-balbeer-ji-braj-binod-vrindavan-shatak-10",
@@ -1808,7 +1788,7 @@
   {
     "id": "namo-namo-vrishbhanuja-shri-lal-balbir-ji-vrindavan-shatak-11",
     "collectionId": "braj-binod",
-    "index": 78,
+    "index": 77,
     "titleDevanagari": "नमो नमो वृषभानुजा - श्री लाल बलबीर जी, वृन्दावन शतक (11)",
     "author": "श्री लाल बलबीर जी",
     "slug": "namo-namo-vrishbhanuja-shri-lal-balbir-ji-vrindavan-shatak-11",
@@ -1828,7 +1808,7 @@
   {
     "id": "yadapi-adham-maleen-haun-tadapi-tihari-aas-shri-lal-balbir-ji-vrindavan-shatak",
     "collectionId": "braj-binod",
-    "index": 79,
+    "index": 78,
     "titleDevanagari": "जद्यपि अधम मलीन हौं - श्री लाल बलबीर जी, वृन्दावन शतक (12)",
     "author": "श्री लाल बलबीर जी",
     "slug": "yadapi-adham-maleen-haun-tadapi-tihari-aas-shri-lal-balbir-ji-vrindavan-shatak",
@@ -1849,7 +1829,7 @@
   {
     "id": "shrivrishbhanu-kumari-ju-vinay-karaun-suni-kaan-shri-laal-balbeer-ji-vrindavan-shatak-13",
     "collectionId": "braj-binod",
-    "index": 80,
+    "index": 79,
     "titleDevanagari": "श्रीवृषभानु - कुमारि जू - श्री लाल बलबीर जी, वृन्दावन शतक (13)",
     "author": "श्री लाल बलबीर जी",
     "slug": "shrivrishbhanu-kumari-ju-vinay-karaun-suni-kaan-shri-laal-balbeer-ji-vrindavan-shatak-13",
@@ -1869,7 +1849,7 @@
   {
     "id": "yamuna-ki-kool-pai-rahi-hain-drumbeli-jhool-shri-laal-balbeer-ji-vrindavan-shatak-21",
     "collectionId": "braj-binod",
-    "index": 81,
+    "index": 80,
     "titleDevanagari": "यमुना की कूल पै रही हैं द्रुमबेली झूल - श्री लाल बलबीर जी, ब्रज बिनोद, वृन्दावन शतक (21)",
     "author": "श्री लाल बलबीर जी",
     "slug": "yamuna-ki-kool-pai-rahi-hain-drumbeli-jhool-shri-laal-balbeer-ji-vrindavan-shatak-21",
@@ -1896,7 +1876,7 @@
   {
     "id": "parau-aay-dwar-suni-sujas-apar-charu-shri-laal-balbeer-ji-vrindavan-shatak-36",
     "collectionId": "braj-binod",
-    "index": 82,
+    "index": 81,
     "titleDevanagari": "परौ आय द्वार सुनि सुजस अपार चारु - श्री लाल बलबीर जी, ब्रज बिनोद, वृन्दावन शतक (36)",
     "author": "श्री लाल बलबीर जी",
     "slug": "parau-aay-dwar-suni-sujas-apar-charu-shri-laal-balbeer-ji-vrindavan-shatak-36",
@@ -1923,7 +1903,7 @@
   {
     "id": "rasik-vihari-sukumari-pran-pyari-ju-ko-shri-laal-balbeer-ji-vrindavan-shatak-45",
     "collectionId": "braj-binod",
-    "index": 83,
+    "index": 82,
     "titleDevanagari": "रसिक विहारी सुकमारी प्रान प्यारी जू कों - श्री लाल बलबीर जी, ब्रज बिनोद, वृन्दावन शतक (45)",
     "author": "श्री लाल बलबीर जी",
     "slug": "rasik-vihari-sukumari-pran-pyari-ju-ko-shri-laal-balbeer-ji-vrindavan-shatak-45",
@@ -1950,7 +1930,7 @@
   {
     "id": "janen-ko-jatan-son-banau-yahai-dav-tero-shri-lal-balbir-braj-binod-vrindavan-shatak-50",
     "collectionId": "braj-binod",
-    "index": 84,
+    "index": 83,
     "titleDevanagari": "जानें को जतन सों बनौ यहै दाव तेरौ - श्री लाल बलबीर, ब्रज बिनोद, वृन्दावन शतक (50)",
     "author": "श्री लाल बलबीर जी",
     "slug": "janen-ko-jatan-son-banau-yahai-dav-tero-shri-lal-balbir-braj-binod-vrindavan-shatak-50",
@@ -1977,7 +1957,7 @@
   {
     "id": "meri-ter-suno-sukumari-shri-lal-balbir-shri-radha-shatak-53",
     "collectionId": "braj-binod",
-    "index": 85,
+    "index": 84,
     "titleDevanagari": "मेरी टेर सुनो सुकुमारी - श्री लाल बलबीर, वृन्दावन शतक (53)",
     "author": "श्री लाल बलबीर जी",
     "slug": "meri-ter-suno-sukumari-shri-lal-balbir-shri-radha-shatak-53",
@@ -1999,7 +1979,7 @@
   {
     "id": "shriradhe-ju-nibaahe-banengi-shri-lal-balbir-ji-vrindavan-shatak-58",
     "collectionId": "braj-binod",
-    "index": 86,
+    "index": 85,
     "titleDevanagari": "श्रीराधे जू निबाहे बनेंगी - श्री लाल बलबीर जी, वृन्दावन शतक (58)",
     "author": "श्री लाल बलबीर जी",
     "slug": "shriradhe-ju-nibaahe-banengi-shri-lal-balbir-ji-vrindavan-shatak-58",
@@ -2021,7 +2001,7 @@
   {
     "id": "amal-amol-hai-anoopam-hain-renu-yaaki-shri-lal-balbir-vrindavan-shatak-63",
     "collectionId": "braj-binod",
-    "index": 87,
+    "index": 86,
     "titleDevanagari": "अमल अमोल है अनूपम हैं रेनु याकी - श्री लाल बलबीर, ब्रज बिनोद, वृन्दावन शतक (63)",
     "author": "श्री लाल बलबीर जी",
     "slug": "amal-amol-hai-anoopam-hain-renu-yaaki-shri-lal-balbir-vrindavan-shatak-63",
@@ -2047,7 +2027,7 @@
   {
     "id": "bano-dav-tero-bain-man-le-tu-mero-shri-lal-balbir-vrindavan-shatak-66",
     "collectionId": "braj-binod",
-    "index": 88,
+    "index": 87,
     "titleDevanagari": "बनो दाव तेरो बैन मान ले तू मेरौ - श्री लाल बलबीर, ब्रज बिनोद, वृन्दावन शतक (66)",
     "author": "श्री लाल बलबीर जी",
     "slug": "bano-dav-tero-bain-man-le-tu-mero-shri-lal-balbir-vrindavan-shatak-66",
@@ -2074,7 +2054,7 @@
   {
     "id": "ere-man-mere-to-son-shri-lal-balbir-ji-braj-binod-vrindavan-shatak-67",
     "collectionId": "braj-binod",
-    "index": 89,
+    "index": 88,
     "titleDevanagari": "एरे मन मेरे तो सों विनती करत ह्वौं रे - श्री लाल बलबीर जी, ब्रज बिनोद, वृन्दावन शतक (67)",
     "author": "श्री लाल बलबीर जी",
     "slug": "ere-man-mere-to-son-shri-lal-balbir-ji-braj-binod-vrindavan-shatak-67",
@@ -2100,7 +2080,7 @@
   {
     "id": "vrindavan-chahe-das-das-hvai-kisori-ju-kau-shri-lal-balbir-ji-braj-binod-vrindavan-shatak-73",
     "collectionId": "braj-binod",
-    "index": 90,
+    "index": 89,
     "titleDevanagari": "वृन्दावन चाहे दास दास ह्वै किसोरी जू कौ - श्री लाल बलबीर, ब्रज बिनोद, वृन्दावन शतक (73)",
     "author": "श्री लाल बलबीर जी",
     "slug": "vrindavan-chahe-das-das-hvai-kisori-ju-kau-shri-lal-balbir-ji-braj-binod-vrindavan-shatak-73",
@@ -2126,7 +2106,7 @@
   {
     "id": "vrindavanavari-pyari-araj-hamari-ye-hi-shri-lal-balbir-ji-vrindavan-shatak-77",
     "collectionId": "braj-binod",
-    "index": 91,
+    "index": 90,
     "titleDevanagari": "वृन्दावनवारी प्यारी अरज हमारी ये ही - श्री लाल बलबीर, ब्रज बिनोद, वृन्दावन शतक (77)",
     "author": "श्री लाल बलबीर जी",
     "slug": "vrindavanavari-pyari-araj-hamari-ye-hi-shri-lal-balbir-ji-vrindavan-shatak-77",
@@ -2153,7 +2133,7 @@
   {
     "id": "champak-baran-mrigalochani-saloni-radhe-shri-lal-balbir-ji-vrindavan-shatak-86",
     "collectionId": "braj-binod",
-    "index": 92,
+    "index": 91,
     "titleDevanagari": "चंपक बरन मृगलोचनी सलोनी राधे - श्री लाल बलबीर, ब्रज बिनोद, वृन्दावन शतक (86)",
     "author": "श्री लाल बलबीर जी",
     "slug": "champak-baran-mrigalochani-saloni-radhe-shri-lal-balbir-ji-vrindavan-shatak-86",
@@ -2180,7 +2160,7 @@
   {
     "id": "chhabili-rangili-ras-aagari-kisori-gori-shri-lal-balbir-vrindavan-shatak-87",
     "collectionId": "braj-binod",
-    "index": 93,
+    "index": 92,
     "titleDevanagari": "छबीली रंगीली रस आगरी किसोरी गोरी - श्री लाल बलबीर, ब्रज बिनोद, वृन्दावन शतक (87)",
     "author": "श्री लाल बलबीर जी",
     "slug": "chhabili-rangili-ras-aagari-kisori-gori-shri-lal-balbir-vrindavan-shatak-87",
@@ -2206,7 +2186,7 @@
   {
     "id": "keerati-kisori-vrishbhan-ki-dulaari-pyari-shri-lal-balbir-ji-vrindavan-shatak-98",
     "collectionId": "braj-binod",
-    "index": 94,
+    "index": 93,
     "titleDevanagari": "कीरति किसोरी वृषभान की दुलारी प्यारी - श्री लाल बलबीर जी, वृन्दावन शतक (98)",
     "author": "श्री लाल बलबीर जी",
     "slug": "keerati-kisori-vrishbhan-ki-dulaari-pyari-shri-lal-balbir-ji-vrindavan-shatak-98",
@@ -2233,7 +2213,7 @@
   {
     "id": "dolat-bolat-radhika-radhika-shri-lal-balbeer-ji-braj-vinod-73",
     "collectionId": "braj-binod",
-    "index": 95,
+    "index": 94,
     "titleDevanagari": "डोलत बोलत राधिका राधिका - श्री लाल बलबीर जी, ब्रज विनोद (73)",
     "author": "श्री लाल बलबीर जी",
     "slug": "dolat-bolat-radhika-radhika-shri-lal-balbeer-ji-braj-vinod-73",
@@ -2256,7 +2236,7 @@
   {
     "id": "baba-banakhandi-mahadev-jag-jahar-hain-shri-lalbalbir-braj-binod",
     "collectionId": "braj-binod",
-    "index": 96,
+    "index": 95,
     "titleDevanagari": "बाबा बनखंडी महादेव जग जाहर हैं - श्री लाल बलबीर, ब्रज बिनोद, पक्षी बंध सवैया (5)",
     "author": "श्री लाल बलबीर जी",
     "slug": "baba-banakhandi-mahadev-jag-jahar-hain-shri-lalbalbir-braj-binod",
@@ -2282,7 +2262,7 @@
   {
     "id": "shri-vrindavan-vasi-hain-hum-shri-prem-sakhi-ji",
     "collectionId": "braj-binod",
-    "index": 97,
+    "index": 96,
     "titleDevanagari": "श्रीवृन्दावन वासी हैं हम - श्री प्रेमदास जी (लाल बलबीर जी के भ्राता)",
     "author": "श्री प्रेमदास जी",
     "slug": "shri-vrindavan-vasi-hain-hum-shri-prem-sakhi-ji",
@@ -2305,7 +2285,7 @@
   {
     "id": "kahain-laal-balbeer-hoy-aanand-agaadha",
     "collectionId": "braj-binod",
-    "index": 98,
+    "index": 97,
     "titleDevanagari": "कहैं 'लाल बलबीर' होय आनन्द अगाधा",
     "author": "श्री लाल बलबीर जी",
     "slug": "kahain-laal-balbeer-hoy-aanand-agaadha",
@@ -2325,7 +2305,7 @@
   {
     "id": "kishori-meri-yeh-abhilash-purao-shri-prem-sakhi",
     "collectionId": "braj-binod",
-    "index": 99,
+    "index": 98,
     "titleDevanagari": "किशोरी मेरी ये अभिलाष पुराओ- श्री प्रेम सखी [श्री लाल बलबीर जी के भ्राता]",
     "author": "श्री लाल बलबीर जी",
     "slug": "kishori-meri-yeh-abhilash-purao-shri-prem-sakhi",
@@ -2347,7 +2327,7 @@
   {
     "id": "vedan-kau-saar-saar-sabhi-shri-premdas-ji-brother-of-shri-lal-balbir-ji",
     "collectionId": "braj-binod",
-    "index": 100,
+    "index": 99,
     "titleDevanagari": "वेदन कौ सार, सार सबही - श्री प्रेमदासजी [श्री लाल बलबीर जी के भ्राता]",
     "author": "श्री प्रेमदास जी",
     "slug": "vedan-kau-saar-saar-sabhi-shri-premdas-ji-brother-of-shri-lal-balbir-ji",
@@ -2374,7 +2354,7 @@
   {
     "id": "kisori-mohon-dai-shri-vrindavan-vas-shri-lal-balbir",
     "collectionId": "braj-binod",
-    "index": 101,
+    "index": 100,
     "titleDevanagari": "किसोरी मोकौं दै श्री वृन्दावन वास - श्री लाल बलबीर",
     "author": "श्री लाल बलबीर जी",
     "slug": "kisori-mohon-dai-shri-vrindavan-vas-shri-lal-balbir",
@@ -2396,7 +2376,7 @@
   {
     "id": "lampti-krur-kudhang-haun-kapti-kutil-kathor-shri-lal-balbir-braj-binod",
     "collectionId": "braj-binod",
-    "index": 102,
+    "index": 101,
     "titleDevanagari": "लंपट क्रूर कुढंग हौं कपटी कुटिल कठोर- श्री लाल बलबीर, ब्रज बिनोद",
     "author": "श्री लाल बलबीर जी",
     "slug": "lampti-krur-kudhang-haun-kapti-kutil-kathor-shri-lal-balbir-braj-binod",
@@ -2416,7 +2396,7 @@
   {
     "id": "namo-namo-vrindavipin-shri-prem-sakhi-ji",
     "collectionId": "braj-binod",
-    "index": 103,
+    "index": 102,
     "titleDevanagari": "नमो नमो वृंदाविपिन - श्री प्रेमदास जी (लाल बलबीर जी के भ्राता)",
     "author": "श्री प्रेमदास जी",
     "slug": "namo-namo-vrindavipin-shri-prem-sakhi-ji",

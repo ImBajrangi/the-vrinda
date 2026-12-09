@@ -8,7 +8,7 @@
   "deity": "Lord Shiva",
   "deityDevanagari": "भगवान शिव",
   "author": "सनातन उपासना परंपरा",
-  "totalVerses": 10,
+  "totalVerses": 9,
   "durationMinutes": 3,
   "stanzas": [
     {
@@ -74,12 +74,6 @@
       "textDevanagari": [
         "शिव शिव नाम जपतां वाटे आनंद माझ्या मना हो ॥",
         "गोसावीनंदन विसरे संसारयातना हो ॥ जय जय ॥ ४ ॥"
-      ]
-    },
-    {
-      "stanzaNumber": 10,
-      "textDevanagari": [
-        "शिव चालीसा | लिङ्गाष्टकम् | शिव भजन | शिव पंचाक्षर स्तोत्र | द्वादश ज्योतिर्लिंग मंत्र"
       ]
     }
   ],

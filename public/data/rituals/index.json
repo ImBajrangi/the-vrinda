@@ -1,7 +1,7 @@
 {
   "category": "rituals",
   "categoryHindi": "नित्य उपासना, आरती एवं चालीसा",
-  "count": 1042,
+  "count": 1036,
   "updatedAt": "2026-12-08T14:48:18Z",
   "items": [
     {
@@ -200,7 +200,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Sanatana Deities",
       "deityDevanagari": "सनातन आराध्य",
-      "totalVerses": 13,
+      "totalVerses": 12,
       "durationMinutes": 4,
       "tags": [
         "bhajan",
@@ -568,7 +568,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Sanatana Deities",
       "deityDevanagari": "सनातन आराध्य",
-      "totalVerses": 10,
+      "totalVerses": 9,
       "durationMinutes": 3,
       "tags": [
         "bhajan",
@@ -828,7 +828,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Lord Shiva",
       "deityDevanagari": "भगवान शिव",
-      "totalVerses": 12,
+      "totalVerses": 11,
       "durationMinutes": 4,
       "tags": [
         "bhajan",
@@ -896,7 +896,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Goddess Durga",
       "deityDevanagari": "माँ दुर्गा भवानी",
-      "totalVerses": 8,
+      "totalVerses": 7,
       "durationMinutes": 3,
       "tags": [
         "bhajan",
@@ -913,7 +913,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Goddess Durga",
       "deityDevanagari": "माँ दुर्गा भवानी",
-      "totalVerses": 12,
+      "totalVerses": 11,
       "durationMinutes": 4,
       "tags": [
         "bhajan",
@@ -930,7 +930,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Goddess Durga",
       "deityDevanagari": "माँ दुर्गा भवानी",
-      "totalVerses": 18,
+      "totalVerses": 17,
       "durationMinutes": 6,
       "tags": [
         "bhajan",
@@ -1050,7 +1050,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Lord Krishna",
       "deityDevanagari": "भगवान श्रीकृष्ण",
-      "totalVerses": 6,
+      "totalVerses": 5,
       "durationMinutes": 3,
       "tags": [
         "bhajan",
@@ -1101,7 +1101,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Sanatana Deities",
       "deityDevanagari": "सनातन आराध्य",
-      "totalVerses": 13,
+      "totalVerses": 12,
       "durationMinutes": 4,
       "tags": [
         "bhajan",
@@ -1407,7 +1407,7 @@
       "categoryHindi": "आरती संग्रह",
       "deity": "Sanatana Deities",
       "deityDevanagari": "सनातन आराध्य",
-      "totalVerses": 10,
+      "totalVerses": 9,
       "durationMinutes": 3,
       "tags": [
         "aarti",
@@ -1594,7 +1594,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Sanatana Deities",
       "deityDevanagari": "सनातन आराध्य",
-      "totalVerses": 10,
+      "totalVerses": 9,
       "durationMinutes": 3,
       "tags": [
         "bhajan",
@@ -1747,7 +1747,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Sanatana Deities",
       "deityDevanagari": "सनातन आराध्य",
-      "totalVerses": 18,
+      "totalVerses": 17,
       "durationMinutes": 6,
       "tags": [
         "bhajan",
@@ -1917,7 +1917,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Sanatana Deities",
       "deityDevanagari": "सनातन आराध्य",
-      "totalVerses": 8,
+      "totalVerses": 7,
       "durationMinutes": 3,
       "tags": [
         "bhajan",
@@ -1985,7 +1985,7 @@
       "categoryHindi": "मंत्र एवं स्तुति संग्रह",
       "deity": "Lord Hanuman",
       "deityDevanagari": "पवनपुत्र श्री हनुमान जी",
-      "totalVerses": 253,
+      "totalVerses": 252,
       "durationMinutes": 15,
       "tags": [
         "mantra",
@@ -2563,7 +2563,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Sanatana Deities",
       "deityDevanagari": "सनातन आराध्य",
-      "totalVerses": 7,
+      "totalVerses": 6,
       "durationMinutes": 3,
       "tags": [
         "bhajan",
@@ -2580,7 +2580,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Sanatana Deities",
       "deityDevanagari": "सनातन आराध्य",
-      "totalVerses": 15,
+      "totalVerses": 14,
       "durationMinutes": 5,
       "tags": [
         "bhajan",
@@ -2852,7 +2852,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Sanatana Deities",
       "deityDevanagari": "सनातन आराध्य",
-      "totalVerses": 17,
+      "totalVerses": 16,
       "durationMinutes": 5,
       "tags": [
         "bhajan",
@@ -2903,7 +2903,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Sanatana Deities",
       "deityDevanagari": "सनातन आराध्य",
-      "totalVerses": 23,
+      "totalVerses": 22,
       "durationMinutes": 7,
       "tags": [
         "bhajan",
@@ -3005,7 +3005,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Goddess Durga",
       "deityDevanagari": "माँ दुर्गा भवानी",
-      "totalVerses": 15,
+      "totalVerses": 14,
       "durationMinutes": 5,
       "tags": [
         "bhajan",
@@ -3107,7 +3107,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Sanatana Deities",
       "deityDevanagari": "सनातन आराध्य",
-      "totalVerses": 13,
+      "totalVerses": 12,
       "durationMinutes": 4,
       "tags": [
         "bhajan",
@@ -3124,7 +3124,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Goddess Durga",
       "deityDevanagari": "माँ दुर्गा भवानी",
-      "totalVerses": 12,
+      "totalVerses": 11,
       "durationMinutes": 4,
       "tags": [
         "bhajan",
@@ -3141,7 +3141,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Rani Sati Dadi",
       "deityDevanagari": "राणी सती दादी जी",
-      "totalVerses": 11,
+      "totalVerses": 10,
       "durationMinutes": 3,
       "tags": [
         "bhajan",
@@ -3158,7 +3158,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Rani Sati Dadi",
       "deityDevanagari": "राणी सती दादी जी",
-      "totalVerses": 7,
+      "totalVerses": 6,
       "durationMinutes": 3,
       "tags": [
         "bhajan",
@@ -3517,7 +3517,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Sanatana Deities",
       "deityDevanagari": "सनातन आराध्य",
-      "totalVerses": 16,
+      "totalVerses": 15,
       "durationMinutes": 5,
       "tags": [
         "bhajan",
@@ -3789,7 +3789,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Sanatana Deities",
       "deityDevanagari": "सनातन आराध्य",
-      "totalVerses": 16,
+      "totalVerses": 15,
       "durationMinutes": 5,
       "tags": [
         "bhajan",
@@ -3911,7 +3911,7 @@
       "categoryHindi": "मंत्र एवं स्तुति संग्रह",
       "deity": "Goddess Durga",
       "deityDevanagari": "माँ दुर्गा भवानी",
-      "totalVerses": 6,
+      "totalVerses": 5,
       "durationMinutes": 3,
       "tags": [
         "mantra",
@@ -4013,7 +4013,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Sanatana Deities",
       "deityDevanagari": "सनातन आराध्य",
-      "totalVerses": 13,
+      "totalVerses": 12,
       "durationMinutes": 4,
       "tags": [
         "bhajan",
@@ -4071,23 +4071,6 @@
         "एकादशी माता की आरती"
       ],
       "chunkFile": "ritual-ekadashi-mata-ki-aarti.json"
-    },
-    {
-      "id": "famous-school-prayers",
-      "slug": "famous-school-prayers",
-      "title": "Famous School Prayers",
-      "titleDevanagari": "प्रसिद्ध स्कूल प्रार्थनाएँ",
-      "category": "bhajan",
-      "categoryHindi": "भजन संग्रह",
-      "deity": "Sanatana Deities",
-      "deityDevanagari": "सनातन आराध्य",
-      "totalVerses": 4,
-      "durationMinutes": 3,
-      "tags": [
-        "bhajan",
-        "प्रसिद्ध स्कूल प्रार्थनाएँ"
-      ],
-      "chunkFile": "ritual-famous-school-prayers.json"
     },
     {
       "id": "gaiye-ganpati-jagvandan",
@@ -4626,7 +4609,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Sanatana Deities",
       "deityDevanagari": "सनातन आराध्य",
-      "totalVerses": 10,
+      "totalVerses": 9,
       "durationMinutes": 3,
       "tags": [
         "bhajan",
@@ -4779,7 +4762,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Sanatana Deities",
       "deityDevanagari": "सनातन आराध्य",
-      "totalVerses": 21,
+      "totalVerses": 20,
       "durationMinutes": 7,
       "tags": [
         "bhajan",
@@ -4949,7 +4932,7 @@
       "categoryHindi": "स्तोत्र संग्रह",
       "deity": "Lord Rama",
       "deityDevanagari": "प्रभु श्री राम",
-      "totalVerses": 9,
+      "totalVerses": 8,
       "durationMinutes": 3,
       "tags": [
         "stotra",
@@ -5275,7 +5258,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Lord Hanuman",
       "deityDevanagari": "पवनपुत्र श्री हनुमान जी",
-      "totalVerses": 9,
+      "totalVerses": 8,
       "durationMinutes": 3,
       "tags": [
         "bhajan",
@@ -5343,7 +5326,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Lord Hanuman",
       "deityDevanagari": "पवनपुत्र श्री हनुमान जी",
-      "totalVerses": 3,
+      "totalVerses": 2,
       "durationMinutes": 3,
       "tags": [
         "bhajan",
@@ -5360,7 +5343,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Lord Krishna",
       "deityDevanagari": "भगवान श्रीकृष्ण",
-      "totalVerses": 10,
+      "totalVerses": 9,
       "durationMinutes": 3,
       "tags": [
         "bhajan",
@@ -5649,7 +5632,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Sanatana Deities",
       "deityDevanagari": "सनातन आराध्य",
-      "totalVerses": 10,
+      "totalVerses": 9,
       "durationMinutes": 3,
       "tags": [
         "bhajan",
@@ -5768,7 +5751,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Sanatana Deities",
       "deityDevanagari": "सनातन आराध्य",
-      "totalVerses": 10,
+      "totalVerses": 9,
       "durationMinutes": 3,
       "tags": [
         "bhajan",
@@ -5785,7 +5768,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Goddess Durga",
       "deityDevanagari": "माँ दुर्गा भवानी",
-      "totalVerses": 11,
+      "totalVerses": 10,
       "durationMinutes": 3,
       "tags": [
         "bhajan",
@@ -6245,7 +6228,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Sanatana Deities",
       "deityDevanagari": "सनातन आराध्य",
-      "totalVerses": 12,
+      "totalVerses": 11,
       "durationMinutes": 4,
       "tags": [
         "bhajan",
@@ -6347,7 +6330,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Rani Sati Dadi",
       "deityDevanagari": "राणी सती दादी जी",
-      "totalVerses": 10,
+      "totalVerses": 9,
       "durationMinutes": 3,
       "tags": [
         "bhajan",
@@ -7386,7 +7369,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Sanatana Deities",
       "deityDevanagari": "सनातन आराध्य",
-      "totalVerses": 11,
+      "totalVerses": 10,
       "durationMinutes": 3,
       "tags": [
         "bhajan",
@@ -7660,7 +7643,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Sanatana Deities",
       "deityDevanagari": "सनातन आराध्य",
-      "totalVerses": 10,
+      "totalVerses": 9,
       "durationMinutes": 3,
       "tags": [
         "bhajan",
@@ -7966,7 +7949,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Goddess Saraswati",
       "deityDevanagari": "माँ सरस्वती",
-      "totalVerses": 13,
+      "totalVerses": 12,
       "durationMinutes": 4,
       "tags": [
         "bhajan",
@@ -8017,7 +8000,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Sanatana Deities",
       "deityDevanagari": "सनातन आराध्य",
-      "totalVerses": 8,
+      "totalVerses": 7,
       "durationMinutes": 3,
       "tags": [
         "bhajan",
@@ -8328,7 +8311,7 @@
       "categoryHindi": "स्तोत्र संग्रह",
       "deity": "Lord Rama",
       "deityDevanagari": "प्रभु श्री राम",
-      "totalVerses": 22,
+      "totalVerses": 21,
       "durationMinutes": 7,
       "tags": [
         "stotra",
@@ -8481,7 +8464,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Sanatana Deities",
       "deityDevanagari": "सनातन आराध्य",
-      "totalVerses": 14,
+      "totalVerses": 13,
       "durationMinutes": 4,
       "tags": [
         "bhajan",
@@ -8515,7 +8498,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Sanatana Deities",
       "deityDevanagari": "सनातन आराध्य",
-      "totalVerses": 7,
+      "totalVerses": 6,
       "durationMinutes": 3,
       "tags": [
         "bhajan",
@@ -8549,7 +8532,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Srimati Radharani",
       "deityDevanagari": "श्री राधारानी",
-      "totalVerses": 11,
+      "totalVerses": 10,
       "durationMinutes": 3,
       "tags": [
         "bhajan",
@@ -8634,7 +8617,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Sanatana Deities",
       "deityDevanagari": "सनातन आराध्य",
-      "totalVerses": 11,
+      "totalVerses": 10,
       "durationMinutes": 3,
       "tags": [
         "bhajan",
@@ -8651,7 +8634,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Sanatana Deities",
       "deityDevanagari": "सनातन आराध्य",
-      "totalVerses": 10,
+      "totalVerses": 9,
       "durationMinutes": 3,
       "tags": [
         "bhajan",
@@ -8685,7 +8668,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Sanatana Deities",
       "deityDevanagari": "सनातन आराध्य",
-      "totalVerses": 7,
+      "totalVerses": 6,
       "durationMinutes": 3,
       "tags": [
         "bhajan",
@@ -8702,7 +8685,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Sanatana Deities",
       "deityDevanagari": "सनातन आराध्य",
-      "totalVerses": 9,
+      "totalVerses": 8,
       "durationMinutes": 3,
       "tags": [
         "bhajan",
@@ -8753,7 +8736,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Sanatana Deities",
       "deityDevanagari": "सनातन आराध्य",
-      "totalVerses": 10,
+      "totalVerses": 9,
       "durationMinutes": 3,
       "tags": [
         "bhajan",
@@ -8770,7 +8753,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Sanatana Deities",
       "deityDevanagari": "सनातन आराध्य",
-      "totalVerses": 19,
+      "totalVerses": 18,
       "durationMinutes": 6,
       "tags": [
         "bhajan",
@@ -8787,7 +8770,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Sanatana Deities",
       "deityDevanagari": "सनातन आराध्य",
-      "totalVerses": 12,
+      "totalVerses": 11,
       "durationMinutes": 4,
       "tags": [
         "bhajan",
@@ -8957,7 +8940,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Sanatana Deities",
       "deityDevanagari": "सनातन आराध्य",
-      "totalVerses": 10,
+      "totalVerses": 9,
       "durationMinutes": 3,
       "tags": [
         "bhajan",
@@ -9008,7 +8991,7 @@
       "categoryHindi": "आरती संग्रह",
       "deity": "Sanatana Deities",
       "deityDevanagari": "सनातन आराध्य",
-      "totalVerses": 11,
+      "totalVerses": 10,
       "durationMinutes": 3,
       "tags": [
         "aarti",
@@ -9025,7 +9008,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Lord Shiva",
       "deityDevanagari": "भगवान शिव",
-      "totalVerses": 12,
+      "totalVerses": 11,
       "durationMinutes": 4,
       "tags": [
         "bhajan",
@@ -9535,7 +9518,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Sanatana Deities",
       "deityDevanagari": "सनातन आराध्य",
-      "totalVerses": 12,
+      "totalVerses": 11,
       "durationMinutes": 4,
       "tags": [
         "bhajan",
@@ -9722,7 +9705,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Sanatana Deities",
       "deityDevanagari": "सनातन आराध्य",
-      "totalVerses": 9,
+      "totalVerses": 8,
       "durationMinutes": 3,
       "tags": [
         "bhajan",
@@ -9739,7 +9722,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Lord Rama",
       "deityDevanagari": "प्रभु श्री राम",
-      "totalVerses": 13,
+      "totalVerses": 12,
       "durationMinutes": 4,
       "tags": [
         "bhajan",
@@ -9858,7 +9841,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Sanatana Deities",
       "deityDevanagari": "सनातन आराध्य",
-      "totalVerses": 13,
+      "totalVerses": 12,
       "durationMinutes": 4,
       "tags": [
         "bhajan",
@@ -9875,7 +9858,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Sanatana Deities",
       "deityDevanagari": "सनातन आराध्य",
-      "totalVerses": 9,
+      "totalVerses": 8,
       "durationMinutes": 3,
       "tags": [
         "bhajan",
@@ -9892,7 +9875,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Lord Vishnu",
       "deityDevanagari": "भगवान श्री विष्णु",
-      "totalVerses": 12,
+      "totalVerses": 11,
       "durationMinutes": 4,
       "tags": [
         "bhajan",
@@ -10368,7 +10351,7 @@
       "categoryHindi": "सहस्रनाम व अष्टोत्तर नामावली",
       "deity": "Sanatana Deities",
       "deityDevanagari": "सनातन आराध्य",
-      "totalVerses": 28,
+      "totalVerses": 27,
       "durationMinutes": 9,
       "tags": [
         "sahasranama",
@@ -10538,7 +10521,7 @@
       "categoryHindi": "मंत्र एवं स्तुति संग्रह",
       "deity": "Lord Narasimha",
       "deityDevanagari": "भगवान नृसिंह देव",
-      "totalVerses": 28,
+      "totalVerses": 27,
       "durationMinutes": 9,
       "tags": [
         "mantra",
@@ -10674,7 +10657,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Sanatana Deities",
       "deityDevanagari": "सनातन आराध्य",
-      "totalVerses": 14,
+      "totalVerses": 13,
       "durationMinutes": 4,
       "tags": [
         "bhajan",
@@ -10878,7 +10861,7 @@
       "categoryHindi": "आरती संग्रह",
       "deity": "Lord Shiva",
       "deityDevanagari": "भगवान शिव",
-      "totalVerses": 17,
+      "totalVerses": 16,
       "durationMinutes": 5,
       "tags": [
         "aarti",
@@ -11530,7 +11513,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Sanatana Deities",
       "deityDevanagari": "सनातन आराध्य",
-      "totalVerses": 8,
+      "totalVerses": 7,
       "durationMinutes": 3,
       "tags": [
         "bhajan",
@@ -11581,7 +11564,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Rani Sati Dadi",
       "deityDevanagari": "राणी सती दादी जी",
-      "totalVerses": 9,
+      "totalVerses": 8,
       "durationMinutes": 3,
       "tags": [
         "bhajan",
@@ -12414,7 +12397,7 @@
       "categoryHindi": "स्तोत्र संग्रह",
       "deity": "Lord Ganesha",
       "deityDevanagari": "श्री गणेश जी",
-      "totalVerses": 11,
+      "totalVerses": 10,
       "durationMinutes": 3,
       "tags": [
         "stotra",
@@ -12499,7 +12482,7 @@
       "categoryHindi": "मंत्र एवं स्तुति संग्रह",
       "deity": "Lord Shiva",
       "deityDevanagari": "भगवान शिव",
-      "totalVerses": 2,
+      "totalVerses": 1,
       "durationMinutes": 3,
       "tags": [
         "mantra",
@@ -12569,7 +12552,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Lord Krishna",
       "deityDevanagari": "भगवान श्रीकृष्ण",
-      "totalVerses": 11,
+      "totalVerses": 10,
       "durationMinutes": 3,
       "tags": [
         "bhajan",
@@ -12756,7 +12739,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Navagraha Deities",
       "deityDevanagari": "नवग्रह देव",
-      "totalVerses": 18,
+      "totalVerses": 17,
       "durationMinutes": 6,
       "tags": [
         "bhajan",
@@ -12799,23 +12782,6 @@
         "संकटा माता आरती"
       ],
       "chunkFile": "ritual-sankata-mata.json"
-    },
-    {
-      "id": "sankatmochan-hanuman-ashtak",
-      "slug": "sankatmochan-hanuman-ashtak",
-      "title": "Sankatmochan Hanuman Ashtak",
-      "titleDevanagari": "संकट मोचन हनुमानाष्टक",
-      "category": "ashtakam",
-      "categoryHindi": "अष्टक संग्रह",
-      "deity": "Lord Hanuman",
-      "deityDevanagari": "पवनपुत्र श्री हनुमान जी",
-      "totalVerses": 18,
-      "durationMinutes": 6,
-      "tags": [
-        "ashtakam",
-        "संकट मोचन हनुमानाष्टक"
-      ],
-      "chunkFile": "ritual-sankatmochan-hanuman-ashtak.json"
     },
     {
       "id": "sanso-ki-mala-pe-simru-main-pee-ka-naam",
@@ -13134,7 +13100,7 @@
       "categoryHindi": "मंत्र एवं स्तुति संग्रह",
       "deity": "Lord Shiva",
       "deityDevanagari": "भगवान शिव",
-      "totalVerses": 4,
+      "totalVerses": 3,
       "durationMinutes": 3,
       "tags": [
         "mantra",
@@ -13355,7 +13321,7 @@
       "categoryHindi": "आरती संग्रह",
       "deity": "Lord Shiva",
       "deityDevanagari": "भगवान शिव",
-      "totalVerses": 10,
+      "totalVerses": 9,
       "durationMinutes": 3,
       "tags": [
         "aarti",
@@ -13474,7 +13440,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Goddess Durga",
       "deityDevanagari": "माँ दुर्गा भवानी",
-      "totalVerses": 12,
+      "totalVerses": 11,
       "durationMinutes": 4,
       "tags": [
         "bhajan",
@@ -13525,7 +13491,7 @@
       "categoryHindi": "आरती संग्रह",
       "deity": "Lord Shiva",
       "deityDevanagari": "भगवान शिव",
-      "totalVerses": 25,
+      "totalVerses": 24,
       "durationMinutes": 8,
       "tags": [
         "aarti",
@@ -14077,7 +14043,7 @@
       "categoryHindi": "आरती संग्रह",
       "deity": "Navagraha Deities",
       "deityDevanagari": "नवग्रह देव",
-      "totalVerses": 16,
+      "totalVerses": 15,
       "durationMinutes": 5,
       "tags": [
         "aarti",
@@ -14094,7 +14060,7 @@
       "categoryHindi": "स्तोत्र संग्रह",
       "deity": "Lord Rama",
       "deityDevanagari": "प्रभु श्री राम",
-      "totalVerses": 35,
+      "totalVerses": 34,
       "durationMinutes": 11,
       "tags": [
         "stotra",
@@ -14179,7 +14145,7 @@
       "categoryHindi": "आरती संग्रह",
       "deity": "Goddess Durga",
       "deityDevanagari": "माँ दुर्गा भवानी",
-      "totalVerses": 23,
+      "totalVerses": 22,
       "durationMinutes": 7,
       "tags": [
         "aarti",
@@ -14220,23 +14186,6 @@
         "माँ दुर्गा के 32 नाम"
       ],
       "chunkFile": "ritual-shri-durga-32-name.json"
-    },
-    {
-      "id": "shri-durga-chalisa",
-      "slug": "shri-durga-chalisa",
-      "title": "Durga Chalisa",
-      "titleDevanagari": "दुर्गा चालीसा",
-      "category": "chalisa",
-      "categoryHindi": "चालीसा संग्रह",
-      "deity": "Goddess Durga",
-      "deityDevanagari": "माँ दुर्गा भवानी",
-      "totalVerses": 41,
-      "durationMinutes": 13,
-      "tags": [
-        "chalisa",
-        "दुर्गा चालीसा"
-      ],
-      "chunkFile": "ritual-shri-durga-chalisa.json"
     },
     {
       "id": "shri-durga-chautisa",
@@ -14443,23 +14392,6 @@
       "chunkFile": "ritual-shri-govardhan-wasi-sanwarey-lal.json"
     },
     {
-      "id": "shri-hanuman-chalisa",
-      "slug": "shri-hanuman-chalisa",
-      "title": "Hanuman Chalisa",
-      "titleDevanagari": "हनुमान चालीसा",
-      "category": "chalisa",
-      "categoryHindi": "चालीसा संग्रह",
-      "deity": "Lord Hanuman",
-      "deityDevanagari": "पवनपुत्र श्री हनुमान जी",
-      "totalVerses": 36,
-      "durationMinutes": 12,
-      "tags": [
-        "chalisa",
-        "हनुमान चालीसा"
-      ],
-      "chunkFile": "ritual-shri-hanuman-chalisa.json"
-    },
-    {
       "id": "shri-hanuman-ji-ki-aarti",
       "slug": "shri-hanuman-ji-ki-aarti",
       "title": "Hanuman Aarti",
@@ -14502,7 +14434,7 @@
       "categoryHindi": "मंत्र एवं स्तुति संग्रह",
       "deity": "Lord Hanuman",
       "deityDevanagari": "पवनपुत्र श्री हनुमान जी",
-      "totalVerses": 10,
+      "totalVerses": 9,
       "durationMinutes": 3,
       "tags": [
         "mantra",
@@ -14723,7 +14655,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Lord Krishna",
       "deityDevanagari": "भगवान श्रीकृष्ण",
-      "totalVerses": 22,
+      "totalVerses": 21,
       "durationMinutes": 7,
       "tags": [
         "bhajan",
@@ -14815,23 +14747,6 @@
         "लक्ष्मीजी आरती"
       ],
       "chunkFile": "ritual-shri-laxmi-mata.json"
-    },
-    {
-      "id": "shri-mahalakshmi-ashtakam",
-      "slug": "shri-mahalakshmi-ashtakam",
-      "title": "Shri Mahalakshmi Ashtakam",
-      "titleDevanagari": "श्री महालक्ष्मी अष्टक",
-      "category": "ashtakam",
-      "categoryHindi": "अष्टक संग्रह",
-      "deity": "Goddess Lakshmi",
-      "deityDevanagari": "माँ लक्ष्मी",
-      "totalVerses": 12,
-      "durationMinutes": 4,
-      "tags": [
-        "ashtakam",
-        "श्री महालक्ष्मी अष्टक"
-      ],
-      "chunkFile": "ritual-shri-mahalakshmi-ashtakam.json"
     },
     {
       "id": "shri-mahaveer-bhagwan-3-jai-sanmati-deva",
@@ -15366,25 +15281,6 @@
         "नित्य पाठ"
       ],
       "chunkFile": "ritual-shri-ramchandra-kripalu.json"
-    },
-    {
-      "id": "shri-ramraksha-stotram",
-      "slug": "shri-ramraksha-stotram",
-      "title": "Shri Ramraksha Stotram",
-      "titleDevanagari": "श्री रामरक्षा स्तोत्रम्: चरितं रघुनाथस्य",
-      "category": "stotra",
-      "categoryHindi": "स्तोत्र व अष्टक संग्रह",
-      "deity": "Lord Rama",
-      "deityDevanagari": "भगवान श्रीराम",
-      "totalVerses": 42,
-      "durationMinutes": 10,
-      "tags": [
-        "रामरक्षा",
-        "रक्षा कवच",
-        "बुधकौशिक",
-        "अमोघ स्तोत्र"
-      ],
-      "chunkFile": "ritual-shri-ramraksha-stotram.json"
     },
     {
       "id": "shri-rani-sati-dadi-ji",
@@ -16298,7 +16194,7 @@
       "categoryHindi": "आरती संग्रह",
       "deity": "Goddess Durga",
       "deityDevanagari": "माँ दुर्गा भवानी",
-      "totalVerses": 16,
+      "totalVerses": 15,
       "durationMinutes": 5,
       "tags": [
         "aarti",
@@ -16332,7 +16228,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Sanatana Deities",
       "deityDevanagari": "सनातन आराध्य",
-      "totalVerses": 12,
+      "totalVerses": 11,
       "durationMinutes": 4,
       "tags": [
         "bhajan",
@@ -16451,7 +16347,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Lord Krishna",
       "deityDevanagari": "भगवान श्रीकृष्ण",
-      "totalVerses": 6,
+      "totalVerses": 5,
       "durationMinutes": 3,
       "tags": [
         "bhajan",
@@ -16723,7 +16619,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Sanatana Deities",
       "deityDevanagari": "सनातन आराध्य",
-      "totalVerses": 13,
+      "totalVerses": 12,
       "durationMinutes": 4,
       "tags": [
         "bhajan",
@@ -17097,7 +16993,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Lord Krishna",
       "deityDevanagari": "भगवान श्रीकृष्ण",
-      "totalVerses": 5,
+      "totalVerses": 4,
       "durationMinutes": 3,
       "tags": [
         "bhajan",
@@ -17267,7 +17163,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Sanatana Deities",
       "deityDevanagari": "सनातन आराध्य",
-      "totalVerses": 16,
+      "totalVerses": 15,
       "durationMinutes": 5,
       "tags": [
         "bhajan",
@@ -17335,7 +17231,7 @@
       "categoryHindi": "आरती संग्रह",
       "deity": "Goddess Durga",
       "deityDevanagari": "माँ दुर्गा भवानी",
-      "totalVerses": 13,
+      "totalVerses": 12,
       "durationMinutes": 4,
       "tags": [
         "aarti",
@@ -17573,7 +17469,7 @@
       "categoryHindi": "स्तोत्र संग्रह",
       "deity": "Lord Rama",
       "deityDevanagari": "प्रभु श्री राम",
-      "totalVerses": 9,
+      "totalVerses": 8,
       "durationMinutes": 3,
       "tags": [
         "stotra",
@@ -17726,7 +17622,7 @@
       "categoryHindi": "भजन संग्रह",
       "deity": "Sanatana Deities",
       "deityDevanagari": "सनातन आराध्य",
-      "totalVerses": 10,
+      "totalVerses": 9,
       "durationMinutes": 3,
       "tags": [
         "bhajan",

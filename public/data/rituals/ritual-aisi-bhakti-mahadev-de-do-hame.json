@@ -8,7 +8,7 @@
   "deity": "Lord Shiva",
   "deityDevanagari": "भगवान शिव",
   "author": "सनातन उपासना परंपरा",
-  "totalVerses": 12,
+  "totalVerses": 11,
   "durationMinutes": 4,
   "stanzas": [
     {
@@ -99,12 +99,6 @@
       "textDevanagari": [
         "ऐसी भक्ति महादेव दे दो हमें,",
         "रात दिन हम भजन तेरे गाते रहें ॥"
-      ]
-    },
-    {
-      "stanzaNumber": 12,
-      "textDevanagari": [
-        "शिव चालीसा | लिङ्गाष्टकम् | शिव आरती | शिव भजन | शिव पंचाक्षर स्तोत्र | द्वादश ज्योतिर्लिंग मंत्र"
       ]
     }
   ],

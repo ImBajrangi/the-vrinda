@@ -78,25 +78,18 @@
       {
         "stanzaNumber": 1,
         "linesDevanagari": [
-          "धनि धनि श्रीवृन्दावन धाम",
-          "श्री वृंदावन धाम धन्य है।",
-          "जाकी महिमा बेद बखानत, सब बिधि पूरण काम",
-          "श्री वृंदावन धाम की महिमा वेद गाकर बखान कर रहे हैं, जो सारी इच्छाओं को पूर्ण करने वाला है।",
-          "आश करत है जाकी रज की, ब्रह्मादिक सुर ग्राम",
-          "देवता और ब्रह्मा भी इस श्री वृंदावन धाम की रज की कामना करते हैं।",
-          "लाडिलीलाल जहाँ नित विहरत, रतिपति छबि अभिराम",
-          "इस श्री वृंदावन धाम में श्री श्यामा श्याम नित्य विहरण करते हैं। जिन्हें देखकर, सारी सृष्टि को मोहित करने वाले कामदेव भी मोहित हो रहे हैं।",
-          "रसिकनको जीवन धन कहियत, मंगल आठों याम",
-          "यह श्री वृंदावन धाम रसिकों का जीवन प्राण धन है, जो नित्य मंगल प्रदान करने वाला है।",
-          "नारायण बिन कृपा जुगलवर, छिन न मिलै विश्राम",
-          "श्री नारायण स्वामी कहते हैं कि बिना श्री श्यामा श्याम की कृपा के इस श्री वृंदावन धाम में किसी को भी प्रवेश नहीं है। इनकी कृपा के बिना किसी को भी शांति प्राप्त नहीं होगी।"
+          "“धनि धनि श्रीवृन्दावन धाम”"
+        ],
+        "linesTransliteration": [
+          "“Dhani Dhani ShriVrindavan Dham”"
         ]
       }
     ],
     "chapterId": "leela-पद सिद्धान्त",
     "chapterName": "पद सिद्धान्त",
     "verseNumber": 2,
-    "rag": "शहनौ"
+    "rag": "शहनौ",
+    "hindiMeaning": "इस श्री वृंदावन धाम में श्री श्यामा श्याम नित्य विहरण करते हैं। जिन्हें देखकर, सारी सृष्टि को मोहित करने वाले कामदेव भी मोहित हो रहे हैं। श्री नारायण स्वामी कहते हैं कि बिना श्री श्यामा श्याम की कृपा के इस श्री वृंदावन धाम में किसी को भी प्रवेश नहीं है। इनकी कृपा के बिना किसी को भी शांति प्राप्त नहीं होगी।"
   },
   {
     "id": "vandau-shriradha-brajchand-shri-narayan-swami-braj-vihar-3",
@@ -110,15 +103,19 @@
         "stanzaNumber": 1,
         "linesDevanagari": [
           "“वन्दौ श्रीराधा ब्रजचन्द।",
-          "जिनके गुणगण अति अपार हैं, गावत वेद भेद बहु छन्द॥”",
-          "मैं श्री श्यामा श्याम के चरण कमलों की वंदना करता हूँ जिनकी महिमा अनंत है और जिन्हें वेद भी विभिन्न छन्दों द्वारा गा रहे हैं।"
+          "जिनके गुणगण अति अपार हैं, गावत वेद भेद बहु छन्द॥”"
+        ],
+        "linesTransliteration": [
+          "“Vandau ShriRadha Brajchand",
+          "Jinke Gungan Ati Apaar Hain, Gaavat Ved Bhed Bahu Chhand”"
         ]
       }
     ],
     "chapterId": "leela-पद सिद्धान्त",
     "chapterName": "पद सिद्धान्त",
     "verseNumber": 3,
-    "rag": "शहानौ"
+    "rag": "शहानौ",
+    "hindiMeaning": "मैं श्री श्यामा श्याम के चरण कमलों की वंदना करता हूँ जिनकी महिमा अनंत है और जिन्हें वेद भी विभिन्न छन्दों द्वारा गा रहे हैं।"
   },
   {
     "id": "karu-mana-yugal-charan-anurag-bahut-divas-tohin-sovat-beete-jaag-re-murakh-jaag-bimukhan-ki-sangati-son-tu-jaise-bane-tyon-bhaag-bas-vrindavan-bhaj-radhavan-bhulike-anant-na-laag-shri-narayan-swami-braj-vihaar",
@@ -228,15 +225,15 @@
         "stanzaNumber": 1,
         "linesDevanagari": [
           "भज मन श्री राधा गोपाल ।",
-          "गोल कपोल अधर बिंबाफल, लोचन परम विशाल ॥ [1]",
+          "गोल कपोल अधर बिंबाफल, लोचन परम विशाल ॥1॥",
           "शुक नासा भौं दूज चंद्र सम, अति सुंदर है भाल ।",
-          "मुकुट चन्द्रिका शीश लसत है, घुंघरारे बर बाल ॥ [2]",
+          "मुकुट चन्द्रिका शीश लसत है, घुंघरारे बर बाल ॥2॥",
           "रतन जटित कुण्डल कर कंकण, गल मुतियन की माल ।",
-          "पग नूपुर मणिखचित बजट जब, चलत हंसगति चाल ॥ [3]",
+          "पग नूपुर मणिखचित बजट जब, चलत हंसगति चाल ॥3॥",
           "गौर श्याम तन बसन अमोलिक, कर महँदी सों लाल ।",
-          "मृदु मुसिक्यान मनोहर चितवन, बोलन अधिक रसाल ॥ [4]",
+          "मृदु मुसिक्यान मनोहर चितवन, बोलन अधिक रसाल ॥4॥",
           "कुंज भवन में बैठ दोउ जन, गावत अद्भुत ख्याल ।",
-          "नारायण या छबिको निरखत, पुनि पुनि होत निहाल ॥ [5]"
+          "नारायण या छबिको निरखत, पुनि पुनि होत निहाल ॥5॥"
         ]
       }
     ],
@@ -3019,29 +3016,9 @@
     "verseNumber": 183
   },
   {
-    "id": "guna-mandira-sundara-yugala-shri-narayan-swami-anurag-ras-184",
-    "collectionId": "narayan-swami-vani",
-    "index": 145,
-    "titleDevanagari": "गुण मन्दिर सुंदर युगल मंगल मोदनिधान - श्री नारायण स्वामी, अनुराग रस (184)",
-    "author": "श्री नारायण स्वामी जी",
-    "slug": "guna-mandira-sundara-yugala-shri-narayan-swami-anurag-ras-184",
-    "verses": [
-      {
-        "stanzaNumber": 1,
-        "linesDevanagari": [
-          "गुण मन्दिर सुंदर युगल, मंगल मोदनिधान।",
-          "नारायण निज चरण रति, यह दीजैं वरदान॥"
-        ]
-      }
-    ],
-    "chapterId": "leela-अनुराग रस",
-    "chapterName": "अनुराग रस",
-    "verseNumber": 184
-  },
-  {
     "id": "manmohan-sam-sundar-ko-hai-shri-narayan-swami-braj-vihar-prem-pariksha-leela-4",
     "collectionId": "narayan-swami-vani",
-    "index": 146,
+    "index": 145,
     "titleDevanagari": "मनमोहन सम सुन्दर को है - श्री नारायण स्वामी, ब्रज विहार, प्रेम परीक्षा लीला (4)",
     "author": "श्री नारायण स्वामी जी",
     "slug": "manmohan-sam-sundar-ko-hai-shri-narayan-swami-braj-vihar-prem-pariksha-leela-4",
@@ -3064,7 +3041,7 @@
   {
     "id": "rasiya-ko-naari-banavo-ri-shri-narayan-swami-braj-vihar-hori-leela-10",
     "collectionId": "narayan-swami-vani",
-    "index": 147,
+    "index": 146,
     "titleDevanagari": "रसिया को नारि बनावौ री - श्री नारायण स्वामी, ब्रज विहार, प्रेम परीक्षा लीला (10)",
     "author": "श्री नारायण स्वामी जी",
     "slug": "rasiya-ko-naari-banavo-ri-shri-narayan-swami-braj-vihar-hori-leela-10",
@@ -3087,7 +3064,7 @@
   {
     "id": "aavau-sakhi-mili-mangal-gaavau-shri-narayan-swami-braj-vihar-prem-pariksha-leela-15",
     "collectionId": "narayan-swami-vani",
-    "index": 148,
+    "index": 147,
     "titleDevanagari": "आवौ सखी मिलि मंगल गावौ - श्री नारायण स्वामी, ब्रज विहार, प्रेम परीक्षा लीला (15)",
     "author": "श्री नारायण स्वामी जी",
     "slug": "aavau-sakhi-mili-mangal-gaavau-shri-narayan-swami-braj-vihar-prem-pariksha-leela-15",
@@ -3114,7 +3091,7 @@
   {
     "id": "pyari-nit-aise-hi-tumen-niharu-shri-narayan-swami-braj-vihar-prem-pariksha-leela-21",
     "collectionId": "narayan-swami-vani",
-    "index": 149,
+    "index": 148,
     "titleDevanagari": "प्यारी नित ऐसे ही तुमें निहारूंहै - श्री नारायण स्वामी, ब्रज विहार, प्रेम परीक्षा लीला (21)",
     "author": "श्री नारायण स्वामी जी",
     "slug": "pyari-nit-aise-hi-tumen-niharu-shri-narayan-swami-braj-vihar-prem-pariksha-leela-21",
@@ -3137,7 +3114,7 @@
   {
     "id": "sanware-kyon-moson-risa-mani-shri-narayan-swami",
     "collectionId": "narayan-swami-vani",
-    "index": 150,
+    "index": 149,
     "titleDevanagari": "साँवरे क्यों मोसौं रिस मानी - श्री नारायण स्वामी",
     "author": "श्री नारायण स्वामी जी",
     "slug": "sanware-kyon-moson-risa-mani-shri-narayan-swami",
@@ -3162,7 +3139,7 @@
   {
     "id": "jin-mag-roko-nandakishor",
     "collectionId": "narayan-swami-vani",
-    "index": 151,
+    "index": 150,
     "titleDevanagari": "जिन मग रोको नंदकिशोर",
     "author": "श्री नारायण स्वामी जी",
     "slug": "jin-mag-roko-nandakishor",
@@ -3186,7 +3163,7 @@
   {
     "id": "aaj-mahari-ghar-deuri-badhai",
     "collectionId": "narayan-swami-vani",
-    "index": 152,
+    "index": 151,
     "titleDevanagari": "आज महरि घर देउरी बधाई।",
     "author": "श्री नारायण स्वामी जी",
     "slug": "aaj-mahari-ghar-deuri-badhai",
@@ -3213,7 +3190,7 @@
   {
     "id": "ye-dou-jhulen-ri-man-ki-mohan-har",
     "collectionId": "narayan-swami-vani",
-    "index": 153,
+    "index": 152,
     "titleDevanagari": "ये दोऊ झूलेंरी मनकी मोहन हार",
     "author": "श्री नारायण स्वामी जी",
     "slug": "ye-dou-jhulen-ri-man-ki-mohan-har",
@@ -3250,7 +3227,7 @@
   {
     "id": "aavo-ri-yah-shobha-niharen",
     "collectionId": "narayan-swami-vani",
-    "index": 154,
+    "index": 153,
     "titleDevanagari": "आवोरी यह शोभा निहारें",
     "author": "श्री नारायण स्वामी जी",
     "slug": "aavo-ri-yah-shobha-niharen",
@@ -3275,7 +3252,7 @@
   {
     "id": "rasiya-ko-naari-banavo-ri",
     "collectionId": "narayan-swami-vani",
-    "index": 155,
+    "index": 154,
     "titleDevanagari": "रसिया को नारि बनावौ री",
     "author": "श्री नारायण स्वामी जी",
     "slug": "rasiya-ko-naari-banavo-ri",
@@ -3298,7 +3275,7 @@
   {
     "id": "banshivat-yamuna-tat-nirat-banwari",
     "collectionId": "narayan-swami-vani",
-    "index": 156,
+    "index": 155,
     "titleDevanagari": "बंशीवट जमुना तट निरतत बनवारी",
     "author": "श्री नारायण स्वामी जी",
     "slug": "banshivat-yamuna-tat-nirat-banwari",
@@ -3322,7 +3299,7 @@
   {
     "id": "nandanandan-ke-aise-nain",
     "collectionId": "narayan-swami-vani",
-    "index": 157,
+    "index": 156,
     "titleDevanagari": "नंदनंदन के ऐसे नैन",
     "author": "श्री नारायण स्वामी जी",
     "slug": "nandanandan-ke-aise-nain",
@@ -3346,7 +3323,7 @@
   {
     "id": "manmohan-sam-sundar-kohai",
     "collectionId": "narayan-swami-vani",
-    "index": 158,
+    "index": 157,
     "titleDevanagari": "मनमोहन सम सुंदर कोहै",
     "author": "श्री नारायण स्वामी जी",
     "slug": "manmohan-sam-sundar-kohai",
@@ -3369,7 +3346,7 @@
   {
     "id": "sakhi-mere-man-ki-ko-jane",
     "collectionId": "narayan-swami-vani",
-    "index": 159,
+    "index": 158,
     "titleDevanagari": "सखी मेरे मनकी को जाने।",
     "author": "श्री नारायण स्वामी जी",
     "slug": "sakhi-mere-man-ki-ko-jane",
@@ -3392,7 +3369,7 @@
   {
     "id": "viharat-baag-jhulan-ke-kaje",
     "collectionId": "narayan-swami-vani",
-    "index": 160,
+    "index": 159,
     "titleDevanagari": "नन्दनन्दन बन बंशी बजाई री",
     "author": "श्री नारायण स्वामी जी",
     "slug": "viharat-baag-jhulan-ke-kaje",
@@ -3415,7 +3392,7 @@
   {
     "id": "shyam-drigan-ki-chot-buri-ri",
     "collectionId": "narayan-swami-vani",
-    "index": 161,
+    "index": 160,
     "titleDevanagari": "श्याम दृगनकी चोट बुरी री",
     "author": "श्री नारायण स्वामी जी",
     "slug": "shyam-drigan-ki-chot-buri-ri",
@@ -3438,7 +3415,7 @@
   {
     "id": "ab-main-kaise-karun-ri-beer",
     "collectionId": "narayan-swami-vani",
-    "index": 162,
+    "index": 161,
     "titleDevanagari": "अब मैं कैसे करूंरी बीर",
     "author": "श्री नारायण स्वामी जी",
     "slug": "ab-main-kaise-karun-ri-beer",
@@ -3461,7 +3438,7 @@
   {
     "id": "aaj-sakhi-pratkal-drig-meendat-jage",
     "collectionId": "narayan-swami-vani",
-    "index": 163,
+    "index": 162,
     "titleDevanagari": "आज सखी प्रातकाल दृग मींडत जगे",
     "author": "श्री नारायण स्वामी जी",
     "slug": "aaj-sakhi-pratkal-drig-meendat-jage",
@@ -3484,7 +3461,7 @@
   {
     "id": "kaise-jaun-ri-beer-ghat-bharve-nir",
     "collectionId": "narayan-swami-vani",
-    "index": 164,
+    "index": 163,
     "titleDevanagari": "कैसे जाउँ री बीर घट भरवे नीर",
     "author": "श्री नारायण स्वामी जी",
     "slug": "kaise-jaun-ri-beer-ghat-bharve-nir",
@@ -3507,7 +3484,7 @@
   {
     "id": "pritam-tum-mohi-pran-te-pyaro",
     "collectionId": "narayan-swami-vani",
-    "index": 165,
+    "index": 164,
     "titleDevanagari": "प्रीतम तुम मोहिं प्राण ते प्यारो",
     "author": "श्री नारायण स्वामी जी",
     "slug": "pritam-tum-mohi-pran-te-pyaro",
@@ -3532,7 +3509,7 @@
   {
     "id": "sanwar-kyon-moson-ris-mani",
     "collectionId": "narayan-swami-vani",
-    "index": 166,
+    "index": 165,
     "titleDevanagari": "साँवर क्यों मोसों रिस मानी",
     "author": "श्री नारायण स्वामी जी",
     "slug": "sanwar-kyon-moson-ris-mani",
@@ -3555,7 +3532,7 @@
   {
     "id": "aaj-shyam-mag-dhoom-machai",
     "collectionId": "narayan-swami-vani",
-    "index": 167,
+    "index": 166,
     "titleDevanagari": "आज श्याम मग धूम मचाई",
     "author": "श्री नारायण स्वामी जी",
     "slug": "aaj-shyam-mag-dhoom-machai",
@@ -3578,7 +3555,7 @@
   {
     "id": "dekh-sakhi-vrishbhanu-kishori",
     "collectionId": "narayan-swami-vani",
-    "index": 168,
+    "index": 167,
     "titleDevanagari": "देख सखी वृषभानु किशोरी",
     "author": "श्री नारायण स्वामी जी",
     "slug": "dekh-sakhi-vrishbhanu-kishori",
@@ -3601,7 +3578,7 @@
   {
     "id": "aaj-sakhi-pratkal-mere-grih-aaye-lal",
     "collectionId": "narayan-swami-vani",
-    "index": 169,
+    "index": 168,
     "titleDevanagari": "आज सखी प्रातकाल मेरे गृह आये लाल",
     "author": "श्री नारायण स्वामी जी",
     "slug": "aaj-sakhi-pratkal-mere-grih-aaye-lal",
@@ -3624,7 +3601,7 @@
   {
     "id": "jahi-lagan-lage-ghanshyam-ki",
     "collectionId": "narayan-swami-vani",
-    "index": 170,
+    "index": 169,
     "titleDevanagari": "जाहि लगन लगे घनश्याम की",
     "author": "श्री नारायण स्वामी जी",
     "slug": "jahi-lagan-lage-ghanshyam-ki",
@@ -3649,7 +3626,7 @@
   {
     "id": "piy-pyari-aaj-hori-khelat-yamuna-teer",
     "collectionId": "narayan-swami-vani",
-    "index": 171,
+    "index": 170,
     "titleDevanagari": "पिय प्यारी आज होरी खेलत यमुना तीर",
     "author": "श्री नारायण स्वामी जी",
     "slug": "piy-pyari-aaj-hori-khelat-yamuna-teer",
@@ -3674,7 +3651,7 @@
   {
     "id": "narayan-mana-mein-basi-lok-laaj-kulkan-ashak-hona-shaam-ko-hansi-khel-na-jaan-shri-narayan-swami-anurag-ras",
     "collectionId": "narayan-swami-vani",
-    "index": 172,
+    "index": 171,
     "titleDevanagari": "नारायण मन में बसी लोक लाज कुलकान - श्री नारायण स्वामी, अनुराग रास (127)",
     "author": "श्री नारायण स्वामी जी",
     "slug": "narayan-mana-mein-basi-lok-laaj-kulkan-ashak-hona-shaam-ko-hansi-khel-na-jaan-shri-narayan-swami-anurag-ras",
@@ -3694,7 +3671,7 @@
   {
     "id": "lal-tere-jadubhare-dou-nain",
     "collectionId": "narayan-swami-vani",
-    "index": 173,
+    "index": 172,
     "titleDevanagari": "लाल तेरे जादूभरे दोउ नैन",
     "author": "श्री नारायण स्वामी जी",
     "slug": "lal-tere-jadubhare-dou-nain",
@@ -3717,7 +3694,7 @@
   {
     "id": "hori-ho-brjraj-dulare",
     "collectionId": "narayan-swami-vani",
-    "index": 174,
+    "index": 173,
     "titleDevanagari": "होरी हो ब्रजराज दुलारे ।।",
     "author": "श्री नारायण स्वामी जी",
     "slug": "hori-ho-brjraj-dulare",
@@ -3745,7 +3722,7 @@
   {
     "id": "manmohan-jaki-drishti-parat-taki-gati-hot-hai-aur-aur",
     "collectionId": "narayan-swami-vani",
-    "index": 175,
+    "index": 174,
     "titleDevanagari": "मनमोहन जाकी दृष्टि परत ताकी गति होत है और और",
     "author": "श्री नारायण स्वामी जी",
     "slug": "manmohan-jaki-drishti-parat-taki-gati-hot-hai-aur-aur",
@@ -3768,7 +3745,7 @@
   {
     "id": "ab-nand-bhavan-mein-chalo-ri-beer",
     "collectionId": "narayan-swami-vani",
-    "index": 176,
+    "index": 175,
     "titleDevanagari": "अब नंद भवन में चलोरी बीर",
     "author": "श्री नारायण स्वामी जी",
     "slug": "ab-nand-bhavan-mein-chalo-ri-beer",
@@ -3791,7 +3768,7 @@
   {
     "id": "aap-bhale-gunvan-bano",
     "collectionId": "narayan-swami-vani",
-    "index": 177,
+    "index": 176,
     "titleDevanagari": "आप भले गुणवान बनो",
     "author": "श्री नारायण स्वामी जी",
     "slug": "aap-bhale-gunvan-bano",
@@ -3814,7 +3791,7 @@
   {
     "id": "mati-maro-pichkari-shyam-ab-deungi-main-mari",
     "collectionId": "narayan-swami-vani",
-    "index": 178,
+    "index": 177,
     "titleDevanagari": "मति मारो पिचकारी श्याम अब देउॅंगी मैं मारी",
     "author": "श्री नारायण स्वामी जी",
     "slug": "mati-maro-pichkari-shyam-ab-deungi-main-mari",
@@ -3843,7 +3820,7 @@
   {
     "id": "yah-naina-rijhwar-nayeri",
     "collectionId": "narayan-swami-vani",
-    "index": 179,
+    "index": 178,
     "titleDevanagari": "यह नैना रिझवार नयेरी",
     "author": "श्री नारायण स्वामी जी",
     "slug": "yah-naina-rijhwar-nayeri",
@@ -3866,7 +3843,7 @@
   {
     "id": "sakhi-ri-yah-mero-chit-chor",
     "collectionId": "narayan-swami-vani",
-    "index": 180,
+    "index": 179,
     "titleDevanagari": "सखीरी यह मेरो चित चोर",
     "author": "श्री नारायण स्वामी जी",
     "slug": "sakhi-ri-yah-mero-chit-chor",
@@ -3889,7 +3866,7 @@
   {
     "id": "ek-sakhi-uth-bade-bhor-hi-nandaraya-ke-bhavan-gai",
     "collectionId": "narayan-swami-vani",
-    "index": 181,
+    "index": 180,
     "titleDevanagari": "एक सखी उठ बड़े भोर ही नंदराय के भवन गई",
     "author": "श्री नारायण स्वामी जी",
     "slug": "ek-sakhi-uth-bade-bhor-hi-nandaraya-ke-bhavan-gai",
@@ -3912,7 +3889,7 @@
   {
     "id": "sakhi-tabson-chain-nahin-avai",
     "collectionId": "narayan-swami-vani",
-    "index": 182,
+    "index": 181,
     "titleDevanagari": "सखी तबसों चैन नहिं आवै",
     "author": "श्री नारायण स्वामी जी",
     "slug": "sakhi-tabson-chain-nahin-avai",
@@ -3936,7 +3913,7 @@
   {
     "id": "kar-man-nandanandan-ko-dhyan",
     "collectionId": "narayan-swami-vani",
-    "index": 183,
+    "index": 182,
     "titleDevanagari": "कर मन नंदनंदन को ध्यान।",
     "author": "श्री नारायण स्वामी जी",
     "slug": "kar-man-nandanandan-ko-dhyan",
@@ -3959,7 +3936,7 @@
   {
     "id": "sakhi-yah-drig-va-rup-lubhane",
     "collectionId": "narayan-swami-vani",
-    "index": 184,
+    "index": 183,
     "titleDevanagari": "सखि यह दृग वा रूप लुभाने",
     "author": "श्री नारायण स्वामी जी",
     "slug": "sakhi-yah-drig-va-rup-lubhane",
@@ -3982,7 +3959,7 @@
   {
     "id": "yahi-mohan-jin-mohi-brajwala",
     "collectionId": "narayan-swami-vani",
-    "index": 185,
+    "index": 184,
     "titleDevanagari": "यही मोहन जिन मोही ब्रजवाला",
     "author": "श्री नारायण स्वामी जी",
     "slug": "yahi-mohan-jin-mohi-brajwala",
@@ -4007,7 +3984,7 @@
   {
     "id": "aaj-sakhi-pritam-jo-paun-to-apne-badbhag-manaun",
     "collectionId": "narayan-swami-vani",
-    "index": 186,
+    "index": 185,
     "titleDevanagari": "आज सखी प्रीतम जो पाऊं तो अपने बड़भाग मनाऊं",
     "author": "श्री नारायण स्वामी जी",
     "slug": "aaj-sakhi-pritam-jo-paun-to-apne-badbhag-manaun",
@@ -4036,7 +4013,7 @@
   {
     "id": "aavau-sakhi-mili-mangal-gaavau",
     "collectionId": "narayan-swami-vani",
-    "index": 187,
+    "index": 186,
     "titleDevanagari": "आवौ सखी मिलि मंगल गावौ",
     "author": "श्री नारायण स्वामी जी",
     "slug": "aavau-sakhi-mili-mangal-gaavau",
@@ -4059,7 +4036,7 @@
   {
     "id": "sakhi-ri-yah-sawan-manbhavan",
     "collectionId": "narayan-swami-vani",
-    "index": 188,
+    "index": 187,
     "titleDevanagari": "सखी री यह सावन मनभावन",
     "author": "श्री नारायण स्वामी जी",
     "slug": "sakhi-ri-yah-sawan-manbhavan",
@@ -4082,7 +4059,7 @@
   {
     "id": "aaj-racho-rasras-bihari",
     "collectionId": "narayan-swami-vani",
-    "index": 189,
+    "index": 188,
     "titleDevanagari": "आज रचो रसरास बिहारी",
     "author": "श्री नारायण स्वामी जी",
     "slug": "aaj-racho-rasras-bihari",
@@ -4111,7 +4088,7 @@
   {
     "id": "mohan-bas-gaye-mere-man-mein",
     "collectionId": "narayan-swami-vani",
-    "index": 190,
+    "index": 189,
     "titleDevanagari": "मोहन बसगये मेरे मनमें",
     "author": "श्री नारायण स्वामी जी",
     "slug": "mohan-bas-gaye-mere-man-mein",
@@ -4138,7 +4115,7 @@
   {
     "id": "mopai-kaisi-yah-mohni-dari",
     "collectionId": "narayan-swami-vani",
-    "index": 191,
+    "index": 190,
     "titleDevanagari": "मोपै कैसी यह मोहनी डारी",
     "author": "श्री नारायण स्वामी जी",
     "slug": "mopai-kaisi-yah-mohni-dari",
@@ -4164,7 +4141,7 @@
   {
     "id": "saghan-ban-jhulen-dou-sukumar",
     "collectionId": "narayan-swami-vani",
-    "index": 192,
+    "index": 191,
     "titleDevanagari": "सघन बन झूलें दोउ सुकुमार",
     "author": "श्री नारायण स्वामी जी",
     "slug": "saghan-ban-jhulen-dou-sukumar",
@@ -4187,7 +4164,7 @@
   {
     "id": "lagan-nahin-chhute-eri-beer",
     "collectionId": "narayan-swami-vani",
-    "index": 193,
+    "index": 192,
     "titleDevanagari": "लगन नहीं छूटे एरी बीर",
     "author": "श्री नारायण स्वामी जी",
     "slug": "lagan-nahin-chhute-eri-beer",
@@ -4210,7 +4187,7 @@
   {
     "id": "aaj-sakhi-sapno-mein-dekhyo-rain",
     "collectionId": "narayan-swami-vani",
-    "index": 194,
+    "index": 193,
     "titleDevanagari": "आज सखी सपनो में देख्यो रैन",
     "author": "श्री नारायण स्वामी जी",
     "slug": "aaj-sakhi-sapno-mein-dekhyo-rain",
@@ -4235,7 +4212,7 @@
   {
     "id": "dekh-sakhi-nav-chhail-chhabile",
     "collectionId": "narayan-swami-vani",
-    "index": 195,
+    "index": 194,
     "titleDevanagari": "देख सखी नव छैल छबीलो",
     "author": "श्री नारायण स्वामी जी",
     "slug": "dekh-sakhi-nav-chhail-chhabile",
@@ -4258,7 +4235,7 @@
   {
     "id": "sakhi-jabsan-nandlal-nihare",
     "collectionId": "narayan-swami-vani",
-    "index": 196,
+    "index": 195,
     "titleDevanagari": "सखि जबसों नॅंदलाल निहारे",
     "author": "श्री नारायण स्वामी जी",
     "slug": "sakhi-jabsan-nandlal-nihare",
@@ -4287,7 +4264,7 @@
   {
     "id": "kyon-re-chhail-meri-matukiya-pataki",
     "collectionId": "narayan-swami-vani",
-    "index": 197,
+    "index": 196,
     "titleDevanagari": "क्योंरे छैल मेरी मटुकिया पटकी",
     "author": "श्री नारायण स्वामी जी",
     "slug": "kyon-re-chhail-meri-matukiya-pataki",

@@ -2461,31 +2461,9 @@
     "verseNumber": 6
   },
   {
-    "id": "meri-svamini-prsnn-bdn-sanvrau-sukhrasi",
-    "collectionId": "biharin-dev-vani",
-    "index": 117,
-    "titleDevanagari": "मेरी स्वामिनी प्रसन्न बदन साँवरौ सुखरासि",
-    "author": "श्री बिहारिन देव जी",
-    "slug": "meri-svamini-prsnn-bdn-sanvrau-sukhrasi",
-    "verses": [
-      {
-        "stanzaNumber": 1,
-        "linesDevanagari": [
-          "मेरी स्वामिनी प्रसन्न बदन साँवरौ सुखरासि ।",
-          "इनहिं लडाऊँ अनुदिन छिन छिन लहों स्याबासि॥",
-          "फूली फूली टहल करों मन के मननि हुलासि ।",
-          "अनन्य श्रीहरिदास बिपुल बलि बलि बिहारिनिदासि ॥"
-        ]
-      }
-    ],
-    "chapterId": "ch-सामान्य पद",
-    "chapterName": "सामान्य पद",
-    "verseNumber": 8
-  },
-  {
     "id": "darsein-parsein-ang-ang-lasain-vilasain-sukh-sindhu-na-prem-aghaihun-nitya-vihaar-aadhaar-humare-shree-bihari-biharini-ki-bali-jaihan-his-holiness-shri-biharin-dev-ji",
     "collectionId": "biharin-dev-vani",
-    "index": 118,
+    "index": 117,
     "titleDevanagari": "दरसें परसें अंग अंग लसैं विलसैं सुख सिंधु न प्रेम अघैहूँ - श्री बिहारिन देव जी",
     "author": "श्री बिहारिन देव जी",
     "slug": "darsein-parsein-ang-ang-lasain-vilasain-sukh-sindhu-na-prem-aghaihun-nitya-vihaar-aadhaar-humare-shree-bihari-biharini-ki-bali-jaihan-his-holiness-shri-biharin-dev-ji",
@@ -2505,7 +2483,7 @@
   {
     "id": "jo-chahe-chita-de-mahilan-ke-ang-sang-anusar-shri-biharin-dev-shri-biharin-dev-ki-vani",
     "collectionId": "biharin-dev-vani",
-    "index": 119,
+    "index": 118,
     "titleDevanagari": "जो चाहे चित दै, महिलन के अंग संग अनुसार - श्री बिहारिन देव - बिहारिन देव जी की वाणी",
     "author": "श्री बिहारिन देव जी",
     "slug": "jo-chahe-chita-de-mahilan-ke-ang-sang-anusar-shri-biharin-dev-shri-biharin-dev-ki-vani",
@@ -2524,7 +2502,7 @@
   {
     "id": "namo-namo-vrindavanchand",
     "collectionId": "biharin-dev-vani",
-    "index": 120,
+    "index": 119,
     "titleDevanagari": "नमो नमो वृन्दावनचंद ।",
     "author": "श्री बिहारिन देव जी",
     "slug": "namo-namo-vrindavanchand",
@@ -2547,7 +2525,7 @@
   {
     "id": "beni-guhi-margnaini-ki-mohan-mechak-manju-maha-makhtuli",
     "collectionId": "biharin-dev-vani",
-    "index": 121,
+    "index": 120,
     "titleDevanagari": "बेनि गुही मर्गनेनी की मोहन, मेचक मंजू महा मखतूली ।",
     "author": "श्री बिहारिन देव जी",
     "slug": "beni-guhi-margnaini-ki-mohan-mechak-manju-maha-makhtuli",
@@ -2572,7 +2550,7 @@
   {
     "id": "jo-guru-kare-shishya-ki-aas-shyam-bhajan-tein-hoi-udaas-swami-shri-biharindev-ji",
     "collectionId": "biharin-dev-vani",
-    "index": 122,
+    "index": 121,
     "titleDevanagari": "जो गुरु करे शिष्य की आस - स्वामी श्री बिहारिन देव जी",
     "author": "श्री बिहारिन देव जी",
     "slug": "jo-guru-kare-shishya-ki-aas-shyam-bhajan-tein-hoi-udaas-swami-shri-biharindev-ji",
@@ -2591,7 +2569,7 @@
   {
     "id": "uddhav-aadi-brahmaadik-durlabh",
     "collectionId": "biharin-dev-vani",
-    "index": 123,
+    "index": 122,
     "titleDevanagari": "उद्धव आदि ब्रह्मादिक दुर्लभ",
     "author": "श्री बिहारिन देव जी",
     "slug": "uddhav-aadi-brahmaadik-durlabh",
@@ -2614,7 +2592,7 @@
   {
     "id": "kaahu-kai-pooja-ko-aas",
     "collectionId": "biharin-dev-vani",
-    "index": 124,
+    "index": 123,
     "titleDevanagari": "काहू कै पूजा को आस",
     "author": "श्री बिहारिन देव जी",
     "slug": "kaahu-kai-pooja-ko-aas",
@@ -2637,7 +2615,7 @@
   {
     "id": "tuv-mukh-chnd-chkor-ye-naina",
     "collectionId": "biharin-dev-vani",
-    "index": 125,
+    "index": 124,
     "titleDevanagari": "तुव मुख चंद चकोर ये नैना|",
     "author": "श्री बिहारिन देव जी",
     "slug": "tuv-mukh-chnd-chkor-ye-naina",
@@ -2657,31 +2635,9 @@
     "verseNumber": 33
   },
   {
-    "id": "shribiharnidas-ldavt-tyaun-tyaun",
-    "collectionId": "biharin-dev-vani",
-    "index": 126,
-    "titleDevanagari": "श्रीबिहारनिदास लडावत त्यौं त्यौं",
-    "author": "श्री बिहारिन देव जी",
-    "slug": "shribiharnidas-ldavt-tyaun-tyaun",
-    "verses": [
-      {
-        "stanzaNumber": 1,
-        "linesDevanagari": [
-          "श्रीबिहारनिदास लडावत त्यौं त्यौं, अलकलडे लडकांहि।",
-          "उमा रमा को सची सरस्वती, ब्रजजुवती ललचांहि॥",
-          "तिनको दरस देव दुर्ल्लभ जे, आराधा राधांहि।",
-          "भुव बसि वृन्दावन नहिं सेवत, ते प्रानी पछितांहि॥"
-        ]
-      }
-    ],
-    "chapterId": "ch-सामान्य पद",
-    "chapterName": "सामान्य पद",
-    "verseNumber": 34
-  },
-  {
     "id": "aasa-jaki-jhn-bsi-thn-tahi-kau-bas",
     "collectionId": "biharin-dev-vani",
-    "index": 127,
+    "index": 125,
     "titleDevanagari": "आसा जाकी जहँ बसी तहँ ताही कौ बास",
     "author": "श्री बिहारिन देव जी",
     "slug": "aasa-jaki-jhn-bsi-thn-tahi-kau-bas",
@@ -2705,7 +2661,7 @@
   {
     "id": "deta-aasis-biharini-dasi-karhun-naval-nita-raliyan-shri-biharin-dev-shri-biharin-dev-ju-ki-vani",
     "collectionId": "biharin-dev-vani",
-    "index": 128,
+    "index": 126,
     "titleDevanagari": "देत आसीस विहारिनि दासी करहुं नवल नित रलियां - श्री बिहारिन देव - बिहारिन देव जी की वाणी",
     "author": "श्री बिहारिन देव जी",
     "slug": "deta-aasis-biharini-dasi-karhun-naval-nita-raliyan-shri-biharin-dev-shri-biharin-dev-ju-ki-vani",
@@ -2724,7 +2680,7 @@
   {
     "id": "nee-kunyj-nikunjn-men-aaju-rngili-hori",
     "collectionId": "biharin-dev-vani",
-    "index": 129,
+    "index": 127,
     "titleDevanagari": "नई कुञ्ज निकुँजन में आजु रंगीली होरी ।",
     "author": "श्री बिहारिन देव जी",
     "slug": "nee-kunyj-nikunjn-men-aaju-rngili-hori",
@@ -2750,7 +2706,7 @@
   {
     "id": "apurb-pryau-grhn-ko-jog",
     "collectionId": "biharin-dev-vani",
-    "index": 130,
+    "index": 128,
     "titleDevanagari": "अपूरब परयौ ग्रहण को जोग।",
     "author": "श्री बिहारिन देव जी",
     "slug": "apurb-pryau-grhn-ko-jog",
@@ -2770,31 +2726,9 @@
     "verseNumber": 38
   },
   {
-    "id": "ruche-mohin-brjbasin-ke-tuk",
-    "collectionId": "biharin-dev-vani",
-    "index": 131,
-    "titleDevanagari": "रुचे मोहिं ब्रजबासिन के टूक",
-    "author": "श्री बिहारिन देव जी",
-    "slug": "ruche-mohin-brjbasin-ke-tuk",
-    "verses": [
-      {
-        "stanzaNumber": 1,
-        "linesDevanagari": [
-          "रुचे मोहिं ब्रजबासिन के टूक ।",
-          "जारत तृन अभिमान अविद्या, मनहुँ अग्नि के ऊक ॥",
-          "काजहि काज कहा करकच सों, रह्यौ मौन ह्वै मूक ।",
-          "श्रीबिहारीदास हरिदास दई बुद्धि, गई हिये की हूक ॥"
-        ]
-      }
-    ],
-    "chapterId": "ch-सामान्य पद",
-    "chapterName": "सामान्य पद",
-    "verseNumber": 39
-  },
-  {
     "id": "meri-alak-ladi-albeli",
     "collectionId": "biharin-dev-vani",
-    "index": 132,
+    "index": 129,
     "titleDevanagari": "मेरी अलक लडी़ अलबेली ।",
     "author": "श्री बिहारिन देव जी",
     "slug": "meri-alak-ladi-albeli",
@@ -2814,7 +2748,7 @@
   {
     "id": "hamare-shrivrindavan-ur-aur",
     "collectionId": "biharin-dev-vani",
-    "index": 133,
+    "index": 130,
     "titleDevanagari": "हमारे श्रीवृन्दावन उर ओर ।",
     "author": "श्री बिहारिन देव जी",
     "slug": "hamare-shrivrindavan-ur-aur",
@@ -2835,33 +2769,9 @@
     "verseNumber": 44
   },
   {
-    "id": "sng-n-ab-kahu-kau-kijai",
-    "collectionId": "biharin-dev-vani",
-    "index": 134,
-    "titleDevanagari": "संग न अब काहू कौ कीजै",
-    "author": "श्री बिहारिन देव जी",
-    "slug": "sng-n-ab-kahu-kau-kijai",
-    "verses": [
-      {
-        "stanzaNumber": 1,
-        "linesDevanagari": [
-          "संग न अब काहू कौ कीजै ।",
-          "माला धरें हेत कछु औरै ताहि सु धोका दीजै ॥",
-          "जहाँ निरंतर परमारथ स्वारथ कछू न सुनीजै ।",
-          "तिनके संग बढ़े छिन छिन रति पूँजी कछू न छीजै ॥",
-          "मानुष तन कागद कौ पुतरा विनसि जाय जो भीजै ।",
-          "श्रीबिहारी दास साँचो परमारथ नाच गाइ जग जीजै ॥"
-        ]
-      }
-    ],
-    "chapterId": "ch-सामान्य पद",
-    "chapterName": "सामान्य पद",
-    "verseNumber": 49
-  },
-  {
     "id": "kou-vidya-vidhi-ved-bandhyau-bal",
     "collectionId": "biharin-dev-vani",
-    "index": 135,
+    "index": 131,
     "titleDevanagari": "कोऊ विद्या विधि वेद बँध्यौं बल",
     "author": "श्री बिहारिन देव जी",
     "slug": "kou-vidya-vidhi-ved-bandhyau-bal",
@@ -2884,7 +2794,7 @@
   {
     "id": "nitya-biharini-dasi-kahat-shyama-ke-ras-bas-shri-biharin-dev-ji-shri-biharin-dev-ji-ki-vani",
     "collectionId": "biharin-dev-vani",
-    "index": 136,
+    "index": 132,
     "titleDevanagari": "नित्य बिहारिनि दासी कहत श्यामा के रस बस - श्री बिहारिन देव - बिहारिन देव जी की वाणी",
     "author": "श्री बिहारिन देव जी",
     "slug": "nitya-biharini-dasi-kahat-shyama-ke-ras-bas-shri-biharin-dev-ji-shri-biharin-dev-ji-ki-vani",
@@ -2904,7 +2814,7 @@
   {
     "id": "lakshmipati-brajpati-ko-duralbh-shri-biharin-dev-ji-shri-biharin-dev-ji-ki-vani",
     "collectionId": "biharin-dev-vani",
-    "index": 137,
+    "index": 133,
     "titleDevanagari": "लक्ष्मीपति ब्रजपति को दुर्लभ, इनते कौन बड़ो अधिकारी - श्री बिहारिन देव जी",
     "author": "श्री बिहारिन देव जी",
     "slug": "lakshmipati-brajpati-ko-duralbh-shri-biharin-dev-ji-shri-biharin-dev-ji-ki-vani",
@@ -2923,7 +2833,7 @@
   {
     "id": "jagat-mein-paison-hi-ki-maand",
     "collectionId": "biharin-dev-vani",
-    "index": 138,
+    "index": 134,
     "titleDevanagari": "जगत में पैसन ही की माँड",
     "author": "श्री बिहारिन देव जी",
     "slug": "jagat-mein-paison-hi-ki-maand",
@@ -2948,7 +2858,7 @@
   {
     "id": "mahrani-shri-radhe-rani",
     "collectionId": "biharin-dev-vani",
-    "index": 139,
+    "index": 135,
     "titleDevanagari": "महारानी श्री राधे रानी",
     "author": "श्री बिहारिन देव जी",
     "slug": "mahrani-shri-radhe-rani",
@@ -2971,7 +2881,7 @@
   {
     "id": "it-syama-ut-syam-mnohr-khelt-umng-n-thori",
     "collectionId": "biharin-dev-vani",
-    "index": 140,
+    "index": 136,
     "titleDevanagari": "इत स्यामा उत स्याम मनोहर खेलत उमंग न थोरी ।।१।।",
     "author": "श्री बिहारिन देव जी",
     "slug": "it-syama-ut-syam-mnohr-khelt-umng-n-thori",
@@ -2996,7 +2906,7 @@
   {
     "id": "naahin-dvaitadvait-hari",
     "collectionId": "biharin-dev-vani",
-    "index": 141,
+    "index": 137,
     "titleDevanagari": "नाहीं द्वैताद्वैत हरि",
     "author": "श्री बिहारिन देव जी",
     "slug": "naahin-dvaitadvait-hari",
@@ -3021,7 +2931,7 @@
   {
     "id": "sb-sukh-sdn-bdn-tuv-radhe",
     "collectionId": "biharin-dev-vani",
-    "index": 142,
+    "index": 138,
     "titleDevanagari": "सब सुख सदन बदन तुव राधे।",
     "author": "श्री बिहारिन देव जी",
     "slug": "sb-sukh-sdn-bdn-tuv-radhe",
@@ -3041,31 +2951,9 @@
     "verseNumber": 61
   },
   {
-    "id": "suni-ahnkar-bhlau-n-bhiya",
-    "collectionId": "biharin-dev-vani",
-    "index": 143,
-    "titleDevanagari": "सुनि अहंकार भलौ न भिया",
-    "author": "श्री बिहारिन देव जी",
-    "slug": "suni-ahnkar-bhlau-n-bhiya",
-    "verses": [
-      {
-        "stanzaNumber": 1,
-        "linesDevanagari": [
-          "सुनि अहंकार भलौ न भिया ।",
-          "काहे कौं दुख सुख मानत मन, पैयत न बिना दिया ॥",
-          "बुधि विवेक भजन भरि राखत, मोहन हेरि हिया।",
-          "श्री बिहारी दास प्रभु कियौ सु मान्यौ, यों जन जानि-जिया ॥"
-        ]
-      }
-    ],
-    "chapterId": "ch-सामान्य पद",
-    "chapterName": "सामान्य पद",
-    "verseNumber": 62
-  },
-  {
     "id": "paisa-paapi-sadhu-ko-parasi-lagavai-paap",
     "collectionId": "biharin-dev-vani",
-    "index": 144,
+    "index": 139,
     "titleDevanagari": "पैसा पापी साधु कौं, परसि लगावै पाप",
     "author": "श्री बिहारिन देव जी",
     "slug": "paisa-paapi-sadhu-ko-parasi-lagavai-paap",
@@ -3090,7 +2978,7 @@
   {
     "id": "shri-biharin-das-ko-yeh-bisan-radha-naam-hridey-dhari-vasi-rahein-vrindavan-shri-biharin-dev-biharin-dev-ju-ki",
     "collectionId": "biharin-dev-vani",
-    "index": 145,
+    "index": 140,
     "titleDevanagari": "श्रीबिहारिनदास को यह बिसन राधा नाम हृदय धरि वसि रहैं वृन्दावन - श्री बिहारिन देव - बिहारिन देव जी की वाणी",
     "author": "श्री बिहारिन देव जी",
     "slug": "shri-biharin-das-ko-yeh-bisan-radha-naam-hridey-dhari-vasi-rahein-vrindavan-shri-biharin-dev-biharin-dev-ju-ki",
@@ -3109,7 +2997,7 @@
   {
     "id": "sadhan-aan-koti-tap-teerath",
     "collectionId": "biharin-dev-vani",
-    "index": 146,
+    "index": 141,
     "titleDevanagari": "साधन आन कोटि तप तीरथ",
     "author": "श्री बिहारिन देव जी",
     "slug": "sadhan-aan-koti-tap-teerath",
@@ -3132,7 +3020,7 @@
   {
     "id": "ambar-sambar-baas-base",
     "collectionId": "biharin-dev-vani",
-    "index": 147,
+    "index": 142,
     "titleDevanagari": "अम्बर सम्बर बास बसे",
     "author": "श्री बिहारिन देव जी",
     "slug": "ambar-sambar-baas-base",
@@ -3155,7 +3043,7 @@
   {
     "id": "naina-ghoomat-hain-mad-chhaakei",
     "collectionId": "biharin-dev-vani",
-    "index": 148,
+    "index": 143,
     "titleDevanagari": "नैना घूमत हैं मद छाके",
     "author": "श्री बिहारिन देव जी",
     "slug": "naina-ghoomat-hain-mad-chhaakei",
@@ -3178,7 +3066,7 @@
   {
     "id": "yh-rs",
     "collectionId": "biharin-dev-vani",
-    "index": 149,
+    "index": 144,
     "titleDevanagari": "यह रस",
     "author": "श्री बिहारिन देव जी",
     "slug": "yh-rs",
@@ -3200,7 +3088,7 @@
   {
     "id": "shribihari-biharini-kau-jas-gavat",
     "collectionId": "biharin-dev-vani",
-    "index": 150,
+    "index": 145,
     "titleDevanagari": "श्रीबिहारी बिहारिनि कौ जस गावत",
     "author": "श्री बिहारिन देव जी",
     "slug": "shribihari-biharini-kau-jas-gavat",
@@ -3223,7 +3111,7 @@
   {
     "id": "kiye-rahein-aind-bihari-son-hum-beparwah-viharini-ke-shri-biharin-dev-ji",
     "collectionId": "biharin-dev-vani",
-    "index": 151,
+    "index": 146,
     "titleDevanagari": "किये रहै एैंड बिहारी हूँ सौं - श्री बिहारिन देव",
     "author": "श्री बिहारिन देव जी",
     "slug": "kiye-rahein-aind-bihari-son-hum-beparwah-viharini-ke-shri-biharin-dev-ji",
@@ -3242,7 +3130,7 @@
   {
     "id": "parmesvar-parteeti-nahin",
     "collectionId": "biharin-dev-vani",
-    "index": 152,
+    "index": 147,
     "titleDevanagari": "परमेस्वर परतीति नहिं",
     "author": "श्री बिहारिन देव जी",
     "slug": "parmesvar-parteeti-nahin",
@@ -3267,7 +3155,7 @@
   {
     "id": "shri-vrindavan-nidhi-sab-sukh-dham-shri-biharin-dev-ji",
     "collectionId": "biharin-dev-vani",
-    "index": 153,
+    "index": 148,
     "titleDevanagari": "श्रीवृन्दावन निधि सब सुख धांम - श्री बिहारिन देव जी",
     "author": "श्री बिहारिन देव जी",
     "slug": "shri-vrindavan-nidhi-sab-sukh-dham-shri-biharin-dev-ji",
@@ -3275,24 +3163,32 @@
       {
         "stanzaNumber": 1,
         "linesDevanagari": [
-          "श्रीवृन्दावन निधि सब सुख धांम।",
-          "मन क्रम वचन अनन्य भजन बिनु नांमै गावै गुन ग्रांम ॥२॥",
-          "जांनि भक्ति फल मूल परम पद व्याज विषै छाँड़त नहीं भ्रांम।",
-          "बाढत कर्म न घटत काहू के सेवत देवन सदा सकांम ॥४॥",
-          "याही तें धन दारा विवस रस बितवत वृथा गमावत जांम।",
-          "श्रीबिहारीदास निरभै भज हरि पद चाहत छूट भयौ निहकांम ॥६॥",
-          "श्री वृन्दावन निधि समस्त सुखों और सम्पत्तियों का खजाना है। . जब कर्म बढ़ता है तो घटता क्यों नहीं, फिर भगवान की सेवा सदैव सफल होती है.. अर्थात धन का जीवन व्यर्थ जीवन में व्यतीत होता है। श्री बिहारीदास निराभाई भज हरि पद चाहत छुट भयौ निहकानम्.. - श्री बिहारिन देव जी, श्री बिहारिन देव जी की वाणी"
+          "श्रीवृन्दावन निधि सब सुख धांम ॥1॥",
+          "मन क्रम वचन अनन्य भजन बिनु नांमै गावै गुन ग्रांम ॥2॥",
+          "जांनि भक्ति फल मूल परम पद व्याज विषै छाँड़त नहीं भ्रांम ॥3॥",
+          "बाढत कर्म न घटत काहू के सेवत देवन सदा सकांम ॥4॥",
+          "याही तें धन दारा विवस रस बितवत वृथा गमावत जांम ॥5॥",
+          "श्रीबिहारीदास निरभै भज हरि पद चाहत छूट भयौ निहकांम ॥6॥"
+        ],
+        "linesTransliteration": [
+          "Shri Vrindavan Nidhi Sab Sukh Dham. [1]",
+          "Man Kram Vachan Ananya Bhajan Binu Naame Gaave Gun Gram. [2]",
+          "Jaani Bhakti Phal Mool Param Pad Vyaj Vishey Chandat Nahin Bhraam. [3]",
+          "Baadhat Karm Na Ghatat Kahu Ke Sewat Devaan Aada Sakam. [4]",
+          "Yahi Tein Dhan Daara Vivas Ras Bitvat Vratha Gmavat Jaam. [5]",
+          "Shri Biharidas Nirbhay Baj Hari Pad Chahat Choot Bhayo Nihkaam. [6]"
         ]
       }
     ],
     "chapterId": "ch-सामान्य पद",
     "chapterName": "सामान्य पद",
-    "verseNumber": 97
+    "verseNumber": 97,
+    "hindiMeaning": "श्री वृन्दावन निधि समस्त सुखों और सम्पत्तियों का खजाना है। . जब कर्म बढ़ता है तो घटता क्यों नहीं, फिर भगवान की सेवा सदैव सफल होती है.. अर्थात धन का जीवन व्यर्थ जीवन में व्यतीत होता है। श्री बिहारीदास निराभाई भज हरि पद चाहत छुट भयौ निहकानम्.. - श्री बिहारिन देव जी, श्री बिहारिन देव जी की वाणी"
   },
   {
     "id": "preeti-na-bhali-bhajan-bin-aur-shri-biharin-dev-shri-biharin-dev-ji-ki-vani-siddhant-ke-pad-173",
     "collectionId": "biharin-dev-vani",
-    "index": 154,
+    "index": 149,
     "titleDevanagari": "प्रीति न भली भजन बिन और - श्री बिहारिन देव जी",
     "author": "श्री बिहारिन देव जी",
     "slug": "preeti-na-bhali-bhajan-bin-aur-shri-biharin-dev-shri-biharin-dev-ji-ki-vani-siddhant-ke-pad-173",
@@ -3314,7 +3210,7 @@
   {
     "id": "nachat-dou-rahas-mein-rang-bhine",
     "collectionId": "biharin-dev-vani",
-    "index": 155,
+    "index": 150,
     "titleDevanagari": "नाचत दोउ रहस में रँग",
     "author": "श्री बिहारिन देव जी",
     "slug": "nachat-dou-rahas-mein-rang-bhine",
@@ -3339,7 +3235,7 @@
   {
     "id": "sab-thakur-kou-thakur-hari-ta-thakur-ki-thakurain-shri-biharin-dev-ji",
     "collectionId": "biharin-dev-vani",
-    "index": 156,
+    "index": 151,
     "titleDevanagari": "सब ठाकुर कौ ठाकुर हरि - श्री बिहारिन देव जी",
     "author": "श्री बिहारिन देव जी",
     "slug": "sab-thakur-kou-thakur-hari-ta-thakur-ki-thakurain-shri-biharin-dev-ji",
@@ -3358,7 +3254,7 @@
   {
     "id": "swarg-nark-ki-aas-na-traas-je-ras-rasik-biharini-das-shri-biharin-dev-biharin-dev-ji-ki-vaani",
     "collectionId": "biharin-dev-vani",
-    "index": 157,
+    "index": 152,
     "titleDevanagari": "स्वर्ग नर्क की आस न त्रास - श्री बिहारिन देव - बिहारिन देव जी की वाणी",
     "author": "श्री बिहारिन देव जी",
     "slug": "swarg-nark-ki-aas-na-traas-je-ras-rasik-biharini-das-shri-biharin-dev-biharin-dev-ji-ki-vaani",
@@ -3378,7 +3274,7 @@
   {
     "id": "rahay-ang-sang-anang-harain-manu",
     "collectionId": "biharin-dev-vani",
-    "index": 158,
+    "index": 153,
     "titleDevanagari": "रहैं अंग संग अनंग हरैं मनु",
     "author": "श्री बिहारिन देव जी",
     "slug": "rahay-ang-sang-anang-harain-manu",
@@ -3401,7 +3297,7 @@
   {
     "id": "lkhi-jin-lal-ki-muskyan",
     "collectionId": "biharin-dev-vani",
-    "index": 159,
+    "index": 154,
     "titleDevanagari": "लखी जिन लाल की मुसक्यान",
     "author": "श्री बिहारिन देव जी",
     "slug": "lkhi-jin-lal-ki-muskyan",
@@ -3423,7 +3319,7 @@
   {
     "id": "pandit-ya-ras-tain-bache-shri-biharin-dev-ji-ki-vani-siddhant-ki-saakhi-322",
     "collectionId": "biharin-dev-vani",
-    "index": 160,
+    "index": 155,
     "titleDevanagari": "पंडित या रस तें बचे- श्री बिहारिन देव जी की वाणी, सिद्धान्त की साखी (322)",
     "author": "श्री बिहारिन देव जी",
     "slug": "pandit-ya-ras-tain-bache-shri-biharin-dev-ji-ki-vani-siddhant-ki-saakhi-322",
@@ -3443,7 +3339,7 @@
   {
     "id": "bhai-bina-bhatjat-fire-parmarath-vyohar-shri-biharin-dev-ji-shri-biharin-dev-ji-ki-vani",
     "collectionId": "biharin-dev-vani",
-    "index": 161,
+    "index": 156,
     "titleDevanagari": "भाइ बिना भटकट फिरे -.श्री बिहारिन देव जी की वाणी, सिद्धान्त की साखी (538)",
     "author": "श्री बिहारिन देव जी",
     "slug": "bhai-bina-bhatjat-fire-parmarath-vyohar-shri-biharin-dev-ji-shri-biharin-dev-ji-ki-vani",
