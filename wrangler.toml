@@ -1,0 +1,19 @@
+name = "the-vrinda"
+compatibility_date = "2026-11-08"
+pages_build_output_dir = "dist"
+
+[[kv_namespaces]]
+binding = "TTS_CACHE"
+id = "76c8df582585429d90a7e7ce5bdb0f56"
+
+[ai]
+binding = "AI"
+
+[[vectorize]]
+binding = "VECTORIZE"
+index_name = "vrindopnisad-semantic"
+
+# Cloudflare R2 Bucket for unlimited TTS audio, MP3s, WebP darshan media & epic JSON offloading:
+[[r2_buckets]]
+binding = "VRIND_R2"
+bucket_name = "vrindopnishad-media"

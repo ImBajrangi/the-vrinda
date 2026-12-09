@@ -1,0 +1,39 @@
+{
+  "id": "pitra-gaytri-mantra",
+  "slug": "pitra-gaytri-mantra",
+  "title": "Pitra Gaytri Mantra",
+  "titleDevanagari": "पितृ गायत्री मंत्र",
+  "category": "mantra",
+  "categoryHindi": "मंत्र एवं स्तुति संग्रह",
+  "deity": "Pitru Devata",
+  "deityDevanagari": "पितृ देवता",
+  "author": "सनातन उपासना परंपरा",
+  "totalVerses": 2,
+  "durationMinutes": 3,
+  "stanzas": [
+    {
+      "stanzaNumber": 1,
+      "textDevanagari": [
+        "ॐ देवताभ्यः पितृभ्यश्च महायोगिभ्य एव च ।",
+        "नमः स्वाहायै स्वाधायै नित्यमेव नमो नमः ॥"
+      ]
+    },
+    {
+      "stanzaNumber": 2,
+      "textDevanagari": [
+        "ॐ पितृभ्यो नमः ॥"
+      ]
+    }
+  ],
+  "pujaVidhi": {
+    "timing": "प्रातः एवं संध्या नित्य उपासना वेला",
+    "steps": [
+      "शुद्ध आसन पर बैठकर आराध्य का ध्यान करते हुए श्रद्धापूर्वक पाठ करें।"
+    ],
+    "benefits": "मन की शांति, भक्ति भावना की दृढ़ता एवं मंगल कल्याण की प्राप्ति।"
+  },
+  "tags": [
+    "mantra",
+    "पितृ गायत्री मंत्र"
+  ]
+}

@@ -1,0 +1,46 @@
+[
+  {
+    "id": "ashtayama",
+    "title": "Ashtayama Nitya Leela",
+    "devanagari": "अष्टयाम नित्य लीला",
+    "typeLabel": "नित्य सेवा चक्र",
+    "location": "अहोरात्र के आठ पावन प्रहर",
+    "tradition": "नित्य निकुञ्ज चक्र • ८ प्रहर",
+    "essence": "मंगला से शयन पर्यन्त श्री प्रिया-प्रियतम की अष्टप्रहर नित्य सेवा एवं अखंड लीला रस",
+    "tagColor": "text-[#0284C7]",
+    "imageUrl": "/assets/darshan/radhavallabh-phool.webp"
+  },
+  {
+    "id": "parikrama",
+    "title": "Braj 84 Kos Parikrama",
+    "devanagari": "ब्रज चौरासी कोस परिक्रमा",
+    "typeLabel": "पावन परिक्रमा",
+    "location": "गोवर्धन, बरसाना, नन्दगाँव, वृन्दावन",
+    "tradition": "पावन वन-कुण्ड यात्रा • ८४ कोस",
+    "essence": "श्री वृन्दावन, गोवर्धन, बरसाना एवं नन्दगाँव के द्वादश वनों व कुण्डों की पावन परिक्रमा",
+    "tagColor": "text-[#C2410C]",
+    "imageUrl": "/assets/darshan/mandapa-aarti-seva.webp"
+  },
+  {
+    "id": "yamuna",
+    "title": "Shri Yamuna Maharani Ji",
+    "devanagari": "श्री यमुना महारानी जी",
+    "typeLabel": "पावन रस सरिता",
+    "location": "केशी घाट एवं विश्राम घाट",
+    "tradition": "कालिन्दी भाव • पुष्टि व रस",
+    "essence": "अंतःकरण को पावन करने वाली तथा श्री युगल सरकार की अनन्य भक्ति देने वाली दिव्य धारा",
+    "tagColor": "text-[#0284C7]",
+    "imageUrl": "/assets/temples/keshi-ghat.webp"
+  },
+  {
+    "id": "ragas",
+    "title": "Braj Classical Ragas",
+    "devanagari": "ब्रज राग संगीत धारा",
+    "typeLabel": "शास्त्रीय संगीत",
+    "location": "विभास, सारंग, बिलावल, यमन",
+    "tradition": "ध्रुपद व हवेली संगीत",
+    "essence": "अष्टयाम प्रहरों के अनुरूप गाये जाने वाले ब्रज के शास्त्रीय राग एवं रसिक कीर्तन",
+    "tagColor": "text-[#E11D48]",
+    "imageUrl": "/assets/darshan/radharaman-venu.webp"
+  }
+]

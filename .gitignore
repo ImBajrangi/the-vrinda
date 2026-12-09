@@ -1,0 +1,52 @@
+# Dependencies
+node_modules
+.pnp
+.pnp.js
+
+# Production build
+dist
+dist-ssr
+dist-server
+.wrangler
+
+# Environment & Local overrides
+.env
+.env.*
+!.env.example
+*.local
+*service-account*.json
+*service_account*.json
+*.key
+*.pem
+*.p12
+*.pfx
+.google-indexing-state.json
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# System & OS
+.DS_Store
+Thumbs.db
+
+# Test coverage & screenshots
+coverage
+*.lcov
+*.tsbuildinfo
+tests/.build_tmp
+tests/.cache_bundle.mjs
+playwright-report/
+backups/
+*.enc
+.seo-reports/
+test-results/
+test-results.json
+scratch/
+
+screenshots/*
+graphify-out/
+.vectorize-cache/
+.dev.vars

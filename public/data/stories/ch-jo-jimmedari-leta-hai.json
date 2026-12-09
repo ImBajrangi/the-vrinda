@@ -1,0 +1,33 @@
+{
+  "id": "jo-jimmedari-leta-hai",
+  "slug": "jo-jimmedari-leta-hai",
+  "title": "Jo Jimmedari Leta Hai",
+  "titleDevanagari": "जो जिम्मेदारी लेता है - प्रेरक कहानी",
+  "category": "bhaktamal",
+  "categoryHindi": "प्रेरक भक्ति प्रसंग",
+  "summary": "हमारे घर के हाल में दो पंखे लगे हैं।जिनमें एक ही अक्सर चलता है, और वही धूल लगकर गंदा हो जाता है।",
+  "readingTimeMinutes": 3,
+  "tradition": "सनातन कथा परंपरा",
+  "tags": [
+    "प्रेरक भक्ति प्रसंग",
+    "जो जिम्मेदारी लेता है - प्रेरक"
+  ],
+  "purport": "धर्म, श्रद्धा और सदाचार का पथ ही आत्मकल्याण का आधार है।",
+  "characters": [],
+  "chapters": [
+    {
+      "id": "jo-jimmedari-leta-hai-ch-1",
+      "chapterNumber": 1,
+      "title": "Section 1",
+      "titleDevanagari": "प्रसंग 1",
+      "content": "हमारे घर के हाल में दो पंखे लगे हैं।जिनमें एक ही अक्सर चलता है, और वही धूल लगकर गंदा हो जाता है।\n\nजबकि जो नहीं चलता वह साफ रहता है।\n\nबाहर से आने वाले उसी साफ दिखने वाले पंखे की तारीफ करते हैं जो नहीं चलता।\n\nऔर कहते हैं कि उसी की तरह इस पंखे को साफ रखा करो।"
+    },
+    {
+      "id": "jo-jimmedari-leta-hai-ch-2",
+      "chapterNumber": 2,
+      "title": "Section 2",
+      "titleDevanagari": "प्रसंग 2",
+      "content": "उन्हें कैसे समझाऊं कि जो जिम्मेदारी लेता है उसी से लोग और अधिक उम्मीद लगाते हैं, और वही गलत होता हैं।"
+    }
+  ]
+}

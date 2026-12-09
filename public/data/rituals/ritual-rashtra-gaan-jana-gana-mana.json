@@ -1,0 +1,43 @@
+{
+  "id": "rashtra-gaan-jana-gana-mana",
+  "slug": "rashtra-gaan-jana-gana-mana",
+  "title": "National Anthem - Jana Gana Mana",
+  "titleDevanagari": "राष्ट्रगान - जन गण मन",
+  "category": "bhajan",
+  "categoryHindi": "भजन संग्रह",
+  "deity": "Sanatana Deities",
+  "deityDevanagari": "सनातन आराध्य",
+  "author": "सनातन उपासना परंपरा",
+  "totalVerses": 2,
+  "durationMinutes": 3,
+  "stanzas": [
+    {
+      "stanzaNumber": 1,
+      "textDevanagari": [
+        "जन गण मन अधिनायक जय हे भारत भाग्य विधाता,",
+        "पंजाब सिन्ध गुजरात मराठा द्राविड़ उत्कल बंग,",
+        "विन्ध्य हिमाचल यमुना गंगा उच्छल जलधि तरंग,",
+        "तव शुभ नामे जागे, तव शुभ आशिष मागे,"
+      ]
+    },
+    {
+      "stanzaNumber": 2,
+      "textDevanagari": [
+        "गाहे तव जय गाथा ॥",
+        "जन गण मंगलदायक जय हे भारत भाग्य विधाता,",
+        "जय हे, जय हे, जय हे, जय जय जय जय हे ॥"
+      ]
+    }
+  ],
+  "pujaVidhi": {
+    "timing": "प्रातः एवं संध्या नित्य उपासना वेला",
+    "steps": [
+      "शुद्ध आसन पर बैठकर आराध्य का ध्यान करते हुए श्रद्धापूर्वक पाठ करें।"
+    ],
+    "benefits": "मन की शांति, भक्ति भावना की दृढ़ता एवं मंगल कल्याण की प्राप्ति।"
+  },
+  "tags": [
+    "bhajan",
+    "राष्ट्रगान - जन गण मन"
+  ]
+}

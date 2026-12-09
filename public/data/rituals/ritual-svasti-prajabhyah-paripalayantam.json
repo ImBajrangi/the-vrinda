@@ -1,0 +1,41 @@
+{
+  "id": "svasti-prajabhyah-paripalayantam",
+  "slug": "svasti-prajabhyah-paripalayantam",
+  "title": "Svasti Prajabhyah Paripalayantam",
+  "titleDevanagari": "स्वस्ति: प्रजाभ्यः परिपालयंतां - लोकक्षेम मंत्र",
+  "category": "mantra",
+  "categoryHindi": "मंत्र एवं स्तुति संग्रह",
+  "deity": "Sanatana Deities",
+  "deityDevanagari": "सनातन आराध्य",
+  "author": "सनातन उपासना परंपरा",
+  "totalVerses": 2,
+  "durationMinutes": 3,
+  "stanzas": [
+    {
+      "stanzaNumber": 1,
+      "textDevanagari": [
+        "स्वस्ति: प्रजाभ्यः परिपालयंतां",
+        "न्यायेन मार्गेण महीं महीशाः ।",
+        "गो ब्राह्मणेभ्यः शुभमस्तु नित्यं",
+        "लोकाः समस्ताः सुखिनोभवंतु ॥"
+      ]
+    },
+    {
+      "stanzaNumber": 2,
+      "textDevanagari": [
+        "ॐ शान्तिः शान्तिः शान्तिः । लोकक्षेम मंत्र | सम्पूर्ण विश्व के कल्याण का मंत्र"
+      ]
+    }
+  ],
+  "pujaVidhi": {
+    "timing": "प्रातः एवं संध्या नित्य उपासना वेला",
+    "steps": [
+      "शुद्ध आसन पर बैठकर आराध्य का ध्यान करते हुए श्रद्धापूर्वक पाठ करें।"
+    ],
+    "benefits": "मन की शांति, भक्ति भावना की दृढ़ता एवं मंगल कल्याण की प्राप्ति।"
+  },
+  "tags": [
+    "mantra",
+    "स्वस्ति: प्रजाभ्यः परिपालयंतां"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "id": "gajananam-bhoota-ganadhi-sevitam",
+  "slug": "gajananam-bhoota-ganadhi-sevitam",
+  "title": "Gajananam Bhoota Ganadhi Sevitam",
+  "titleDevanagari": "गजाननं भूत गणादि सेवितं - गणेश मंत्र",
+  "category": "mantra",
+  "categoryHindi": "मंत्र एवं स्तुति संग्रह",
+  "deity": "Sanatana Deities",
+  "deityDevanagari": "सनातन आराध्य",
+  "author": "सनातन उपासना परंपरा",
+  "totalVerses": 2,
+  "durationMinutes": 3,
+  "stanzas": [
+    {
+      "stanzaNumber": 1,
+      "textDevanagari": [
+        "गजाननं भूत गणादि सेवितं,",
+        "कपित्थ जम्बू फल चारू भक्षणम् ।",
+        "उमासुतं शोक विनाशकारकम्,",
+        "नमामि विघ्नेश्वर पाद पंकजम् ॥ मंत्र का मूल रूप:"
+      ]
+    },
+    {
+      "stanzaNumber": 2,
+      "textDevanagari": [
+        "गजाननं भूतगणाधिसेवितं,",
+        "कपित्थजम्बूफलचारुभक्षणम् ।",
+        "उमासुतं शोकविनाशकारकम्न,",
+        "मामि विघ्नेश्वरपादपङ्कजम् ॥"
+      ]
+    }
+  ],
+  "pujaVidhi": {
+    "timing": "प्रातः एवं संध्या नित्य उपासना वेला",
+    "steps": [
+      "शुद्ध आसन पर बैठकर आराध्य का ध्यान करते हुए श्रद्धापूर्वक पाठ करें।"
+    ],
+    "benefits": "मन की शांति, भक्ति भावना की दृढ़ता एवं मंगल कल्याण की प्राप्ति।"
+  },
+  "tags": [
+    "mantra",
+    "गजाननं भूत गणादि सेवितं - गणेश"
+  ]
+}

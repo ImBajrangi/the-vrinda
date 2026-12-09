@@ -1,0 +1,44 @@
+{
+  "id": "shiv-stuti-om-vande-dev-umapatin-surguru",
+  "slug": "shiv-stuti-om-vande-dev-umapatin-surguru",
+  "title": "Shiv Stuti: Om Vande Dev Umapatin Surguru",
+  "titleDevanagari": "शिव स्तुति: ॐ वन्दे देव उमापतिं सुरगुरुं",
+  "category": "stotra",
+  "categoryHindi": "स्तोत्र संग्रह",
+  "deity": "Lord Shiva",
+  "deityDevanagari": "भगवान शिव",
+  "author": "सनातन उपासना परंपरा",
+  "totalVerses": 2,
+  "durationMinutes": 3,
+  "stanzas": [
+    {
+      "stanzaNumber": 1,
+      "textDevanagari": [
+        "ॐ वन्दे देव उमापतिं सुरगुरुं,",
+        "वन्दे जगत्कारणम् ।",
+        "वन्दे पन्नगभूषणं मृगधरं,",
+        "वन्दे पशूनां पतिम् ॥"
+      ]
+    },
+    {
+      "stanzaNumber": 2,
+      "textDevanagari": [
+        "वन्दे सूर्य शशांक वह्नि नयनं,",
+        "वन्दे मुकुन्दप्रियम् ।",
+        "वन्दे भक्त जनाश्रयं च वरदं,",
+        "वन्दे शिवंशंकरम् ॥ शिव चालीसा | लिङ्गाष्टकम् | शिव आरती | शिव भजन | शिव पंचाक्षर स्तोत्र | द्वादश ज्योतिर्लिंग मंत्र"
+      ]
+    }
+  ],
+  "pujaVidhi": {
+    "timing": "प्रातः एवं संध्या नित्य उपासना वेला",
+    "steps": [
+      "शुद्ध आसन पर बैठकर आराध्य का ध्यान करते हुए श्रद्धापूर्वक पाठ करें।"
+    ],
+    "benefits": "मन की शांति, भक्ति भावना की दृढ़ता एवं मंगल कल्याण की प्राप्ति।"
+  },
+  "tags": [
+    "stotra",
+    "शिव स्तुति: ॐ वन्दे देव उमापति"
+  ]
+}

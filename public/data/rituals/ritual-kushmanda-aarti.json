@@ -1,0 +1,91 @@
+{
+  "id": "kushmanda-aarti",
+  "slug": "kushmanda-aarti",
+  "title": "Kushmanda Aarti",
+  "titleDevanagari": "कूष्मांडा आरती",
+  "category": "aarti",
+  "categoryHindi": "आरती संग्रह",
+  "deity": "Goddess Durga",
+  "deityDevanagari": "माँ दुर्गा भवानी",
+  "author": "सनातन उपासना परंपरा",
+  "totalVerses": 9,
+  "durationMinutes": 3,
+  "stanzas": [
+    {
+      "stanzaNumber": 1,
+      "textDevanagari": [
+        "माँ कूष्मांडा आरती:",
+        "कूष्मांडा जय जग सुखदानी ।",
+        "मुझ पर दया करो महारानी ॥ पिगंला ज्वालामुखी निराली ।",
+        "शाकंबरी मां भोली भाली ॥"
+      ]
+    },
+    {
+      "stanzaNumber": 2,
+      "textDevanagari": [
+        "लाखों नाम निराले तेरे ।",
+        "भक्त कई मतवाले तेरे ॥"
+      ]
+    },
+    {
+      "stanzaNumber": 3,
+      "textDevanagari": [
+        "भीमा पर्वत पर है डेरा ।",
+        "स्वीकारो प्रणाम ये मेरा ॥"
+      ]
+    },
+    {
+      "stanzaNumber": 4,
+      "textDevanagari": [
+        "सबकी सुनती हो जगदंबे ।",
+        "सुख पहुंचती हो मां अंबे ॥"
+      ]
+    },
+    {
+      "stanzaNumber": 5,
+      "textDevanagari": [
+        "तेरे दर्शन का मैं प्यासा ।",
+        "पूर्ण कर दो मेरी आशा ॥"
+      ]
+    },
+    {
+      "stanzaNumber": 6,
+      "textDevanagari": [
+        "मां के मन में ममता भारी ।",
+        "क्यों ना सुनेगी अरज हमारी ॥"
+      ]
+    },
+    {
+      "stanzaNumber": 7,
+      "textDevanagari": [
+        "तेरे दर पर किया है डेरा ।",
+        "दूर करो माँ संकट मेरा ॥"
+      ]
+    },
+    {
+      "stanzaNumber": 8,
+      "textDevanagari": [
+        "मेरे कारज पूरे कर दो ।",
+        "मेरे तुम भंडारे भर दो ॥"
+      ]
+    },
+    {
+      "stanzaNumber": 9,
+      "textDevanagari": [
+        "तेरा दास तुझे ही ध्याए ।",
+        "भक्त तेरे दर शीश झुकाए ॥"
+      ]
+    }
+  ],
+  "pujaVidhi": {
+    "timing": "प्रातः एवं संध्या नित्य उपासना वेला",
+    "steps": [
+      "शुद्ध आसन पर बैठकर आराध्य का ध्यान करते हुए श्रद्धापूर्वक पाठ करें।"
+    ],
+    "benefits": "मन की शांति, भक्ति भावना की दृढ़ता एवं मंगल कल्याण की प्राप्ति।"
+  },
+  "tags": [
+    "aarti",
+    "कूष्मांडा आरती"
+  ]
+}

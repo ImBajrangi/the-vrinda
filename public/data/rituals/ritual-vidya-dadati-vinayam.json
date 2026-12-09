@@ -1,0 +1,41 @@
+{
+  "id": "vidya-dadati-vinayam",
+  "slug": "vidya-dadati-vinayam",
+  "title": "Vidya Dadati Vinayam",
+  "titleDevanagari": "विद्यां ददाति विनयं",
+  "category": "mantra",
+  "categoryHindi": "मंत्र एवं स्तुति संग्रह",
+  "deity": "Goddess Saraswati",
+  "deityDevanagari": "माँ सरस्वती",
+  "author": "सनातन उपासना परंपरा",
+  "totalVerses": 2,
+  "durationMinutes": 3,
+  "stanzas": [
+    {
+      "stanzaNumber": 1,
+      "textDevanagari": [
+        "विद्यां ददाति विनयं,",
+        "विनयाद् याति पात्रताम् ।",
+        "पात्रत्वात् धनमाप्नोति,",
+        "धनात् धर्मं ततः सुखम् ॥ हिन्दी भावार्थ:"
+      ]
+    },
+    {
+      "stanzaNumber": 2,
+      "textDevanagari": [
+        "विद्या विनय देती है, विनय से पात्रता आती है, पात्रता से धन आता है, धन से धर्म होता है, और धर्म से सुख प्राप्त होता है।"
+      ]
+    }
+  ],
+  "pujaVidhi": {
+    "timing": "प्रातः एवं संध्या नित्य उपासना वेला",
+    "steps": [
+      "शुद्ध आसन पर बैठकर आराध्य का ध्यान करते हुए श्रद्धापूर्वक पाठ करें।"
+    ],
+    "benefits": "मन की शांति, भक्ति भावना की दृढ़ता एवं मंगल कल्याण की प्राप्ति।"
+  },
+  "tags": [
+    "mantra",
+    "विद्यां ददाति विनयं"
+  ]
+}

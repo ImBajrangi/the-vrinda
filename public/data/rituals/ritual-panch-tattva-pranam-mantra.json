@@ -1,0 +1,33 @@
+{
+  "id": "panch-tattva-pranam-mantra",
+  "slug": "panch-tattva-pranam-mantra",
+  "title": "Panch Tattva Pranam Mantra",
+  "titleDevanagari": "श्री पंच-तत्व प्रणाम मंत्र",
+  "category": "mantra",
+  "categoryHindi": "मंत्र एवं स्तुति संग्रह",
+  "deity": "Sanatana Deities",
+  "deityDevanagari": "सनातन आराध्य",
+  "author": "सनातन उपासना परंपरा",
+  "totalVerses": 1,
+  "durationMinutes": 3,
+  "stanzas": [
+    {
+      "stanzaNumber": 1,
+      "textDevanagari": [
+        "श्री कृष्ण चैतन्य नाम धुन संकीर्तन, इस्कान द्वारा मनन करने वाली प्रसिद्ध धुन।(जय) श्रीकृष्णचैतन्य प्रभु नित्यानंद ।",
+        "श्री अद्वैत गदाधर श्रीवासादि गौर भक्तवृंद ॥"
+      ]
+    }
+  ],
+  "pujaVidhi": {
+    "timing": "प्रातः एवं संध्या नित्य उपासना वेला",
+    "steps": [
+      "शुद्ध आसन पर बैठकर आराध्य का ध्यान करते हुए श्रद्धापूर्वक पाठ करें।"
+    ],
+    "benefits": "मन की शांति, भक्ति भावना की दृढ़ता एवं मंगल कल्याण की प्राप्ति।"
+  },
+  "tags": [
+    "mantra",
+    "श्री पंच-तत्व प्रणाम मंत्र"
+  ]
+}

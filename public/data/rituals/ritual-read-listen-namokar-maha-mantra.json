@@ -1,0 +1,44 @@
+{
+  "id": "read-listen-namokar-maha-mantra",
+  "slug": "read-listen-namokar-maha-mantra",
+  "title": "Read Listen Namokar Maha Mantra",
+  "titleDevanagari": "मंत्र: णमोकार महामंत्र",
+  "category": "mantra",
+  "categoryHindi": "मंत्र एवं स्तुति संग्रह",
+  "deity": "Sanatana Deities",
+  "deityDevanagari": "सनातन आराध्य",
+  "author": "सनातन उपासना परंपरा",
+  "totalVerses": 2,
+  "durationMinutes": 3,
+  "stanzas": [
+    {
+      "stanzaNumber": 1,
+      "textDevanagari": [
+        "णमोकार मंत्र है न्यारा, इसने लाखों को तारा।",
+        "इस महा मंत्र का जाप करो, भव जल से मिले किनारा। णमो अरिहंताणं,",
+        "णमो सिद्धाणं,",
+        "णमो आयरियाणं,"
+      ]
+    },
+    {
+      "stanzaNumber": 2,
+      "textDevanagari": [
+        "णमो उवज्झायाणं,",
+        "णमो लोए सव्व साहूणं ।",
+        "एसोपंचणमोक्कारो, सव्वपावप्पणासणो ।",
+        "मंगला णं च सव्वेसिं, पडमम हवई मंगलं ।"
+      ]
+    }
+  ],
+  "pujaVidhi": {
+    "timing": "प्रातः एवं संध्या नित्य उपासना वेला",
+    "steps": [
+      "शुद्ध आसन पर बैठकर आराध्य का ध्यान करते हुए श्रद्धापूर्वक पाठ करें।"
+    ],
+    "benefits": "मन की शांति, भक्ति भावना की दृढ़ता एवं मंगल कल्याण की प्राप्ति।"
+  },
+  "tags": [
+    "mantra",
+    "मंत्र: णमोकार महामंत्र"
+  ]
+}

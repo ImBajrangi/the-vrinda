@@ -1,0 +1,119 @@
+{
+  "id": "tukaram-aarti",
+  "slug": "tukaram-aarti",
+  "title": "Tukaram Aarti",
+  "titleDevanagari": "तुकाराम आरती",
+  "category": "aarti",
+  "categoryHindi": "आरती संग्रह",
+  "deity": "Lord Rama",
+  "deityDevanagari": "प्रभु श्री राम",
+  "author": "सनातन उपासना परंपरा",
+  "totalVerses": 13,
+  "durationMinutes": 4,
+  "stanzas": [
+    {
+      "stanzaNumber": 1,
+      "textDevanagari": [
+        "आरती तुकाराम ।",
+        "स्वामी सद्गुरु धाम ॥"
+      ]
+    },
+    {
+      "stanzaNumber": 2,
+      "textDevanagari": [
+        "सच्चिदानंद मूर्ती ।",
+        "पाय दाखवी आम्हा ॥ आरती तुकाराम ।",
+        "स्वामी सद्गुरु धाम ॥"
+      ]
+    },
+    {
+      "stanzaNumber": 3,
+      "textDevanagari": [
+        "सच्चिदानंद मूर्ती ।",
+        "पाय दाखवी आम्हा ॥"
+      ]
+    },
+    {
+      "stanzaNumber": 4,
+      "textDevanagari": [
+        "राघवे सागरात ।",
+        "पाषाण तारीले ॥"
+      ]
+    },
+    {
+      "stanzaNumber": 5,
+      "textDevanagari": [
+        "तैसे हें तुकोबाचे ।",
+        "अभंग उदकी रक्षिले ॥"
+      ]
+    },
+    {
+      "stanzaNumber": 6,
+      "textDevanagari": [
+        "आरती तुकाराम ॥",
+        "आरती तुकाराम ।",
+        "स्वामी सद्गुरु धाम ॥"
+      ]
+    },
+    {
+      "stanzaNumber": 7,
+      "textDevanagari": [
+        "सच्चिदानंद मूर्ती ।",
+        "पाय दाखवी आम्हा ॥"
+      ]
+    },
+    {
+      "stanzaNumber": 8,
+      "textDevanagari": [
+        "तुकिता तुलनेसी ।",
+        "ब्रह्म तुकासी आले ॥"
+      ]
+    },
+    {
+      "stanzaNumber": 9,
+      "textDevanagari": [
+        "म्हणोनि रामेश्वरे ।",
+        "चरणी मस्तक ठेविले ॥"
+      ]
+    },
+    {
+      "stanzaNumber": 10,
+      "textDevanagari": [
+        "आरती तुकाराम ।",
+        "स्वामी सद्गुरु धाम ॥"
+      ]
+    },
+    {
+      "stanzaNumber": 11,
+      "textDevanagari": [
+        "सच्चिदानंद मूर्ती ।",
+        "पाय दाखवी आम्हा ॥"
+      ]
+    },
+    {
+      "stanzaNumber": 12,
+      "textDevanagari": [
+        "आरती तुकाराम ।",
+        "स्वामी सद्गुरु धाम ॥"
+      ]
+    },
+    {
+      "stanzaNumber": 13,
+      "textDevanagari": [
+        "सच्चिदानंद मूर्ती ।",
+        "पाय दाखवी आम्हा ॥"
+      ]
+    }
+  ],
+  "pujaVidhi": {
+    "timing": "प्रातः एवं संध्या नित्य उपासना वेला",
+    "steps": [
+      "शुद्ध आसन पर बैठकर आराध्य का ध्यान करते हुए श्रद्धापूर्वक पाठ करें।"
+    ],
+    "benefits": "मन की शांति, भक्ति भावना की दृढ़ता एवं मंगल कल्याण की प्राप्ति।"
+  },
+  "tags": [
+    "aarti",
+    "तुकाराम आरती"
+  ]
+}

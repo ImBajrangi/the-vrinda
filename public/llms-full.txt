@@ -1,0 +1,42 @@
+# Vrindopnisad 2.0 (वृन्दोपनिषद्) - Complete Canonical Knowledge Graph
+
+> Comprehensive canonical index of 53,730 authenticated verses across 24 Braj Ras collections (bhav.vrindopnishad.in, 14,492 padas), 128 canonical saints, and 5 Sanatan Mahagranths (path.vrindopnishad.in, 1,021 chapters, 39,238 verses).
+
+## Complete Scripture & Collection Manifest
+
+### Braj Ras Collections (Canonical Domain: https://bhav.vrindopnishad.in)
+1. **Hit Chaurasi (श्री हित चौरासी)** — 84 Padas + Sphut Vani + 270 Shlokas of Radha Sudha Nidhi (`https://bhav.vrindopnishad.in/grantha/hit-chaurasi`)
+2. **Kelimal (केलिमाल)** — 110 Nitya Vihar Padas + Ashtadash Siddhant by Swami Haridas (`https://bhav.vrindopnishad.in/grantha/kelimal`)
+3. **Bayalees Leela (बयालीस लीला)** — Complete 42 Leelas & 3,389 verses by Shri Hit Dhruvdas (`https://bhav.vrindopnishad.in/grantha/bayalees-leela`)
+4. **Sur Sagar (सूरसागर)** — 467 Padas by Mahakavi Surdas (`https://bhav.vrindopnishad.in/grantha/sur-sagar`)
+5. **Raskhan Padavali (रसखान पदावली)** — 251 Padas including Prem Vatika (53 Dohas) (`https://bhav.vrindopnishad.in/grantha/raskhan-padavali`)
+6. **Vyas Vani (व्यास वाणी)** — 254 Padas by Shri Hariram Vyas (`https://bhav.vrindopnishad.in/grantha/vyas-vani`)
+7. **Lalit Kishori Dev Vani (ललित किशोरी देव वाणी)** — 310 Padas (`https://bhav.vrindopnishad.in/grantha/lalit-kishori-vani`)
+8. **Biharin Dev Vani (बिहारिन देव वाणी)** — 161 Padas (`https://bhav.vrindopnishad.in/grantha/biharin-dev-vani`)
+9. **Bhakti Shatak & Prem Ras Madira (भक्ति शतक)** — 415 Padas (`https://bhav.vrindopnishad.in/grantha/bhakti-shatak`)
+10. **Braj Dham Mahatmya (ब्रज धाम माहात्म्य)** — 495 Verses (`https://bhav.vrindopnishad.in/grantha/braj-dham-mahatmya`)
+11. **Rasik Vani Sangrah (रसिक वाणी संग्रह)** — 6,712 Curated Braj Ras Padas (`https://bhav.vrindopnishad.in/grantha/rasik-vani-sangrah`)
+12. **Meera Padavali (मीरा पदावली)** — Padas by Meera Bai (`https://bhav.vrindopnishad.in/grantha/meera-padavali`)
+13. **Paramanand Sagar (परमानन्द सागर)** — Padas by Ashtachhap Sant Paramananddas (`https://bhav.vrindopnishad.in/grantha/paramanand-sagar`)
+14. **Stotras (संस्कृत व ब्रज स्तोत्र संकलन)** — 85 Complete Braj & Sanskrit Stotras (`https://bhav.vrindopnishad.in/grantha/stotras`)
+15. **Rasik Charitra Katha (रसिक संत चरित्र)** — 68 Saint Charitra Narratives (`https://bhav.vrindopnishad.in/grantha/rasik-charitra-katha`)
+
+### Sanatan Mahagranth Parayana (Canonical Domain: https://path.vrindopnishad.in)
+1. **Valmiki Ramayana (श्रीमद् वाल्मीकि रामायण)** — All 7 Kandas, 648 Sargas, 21,520 Shlokas (`https://path.vrindopnishad.in/grantha/valmiki-ramayana`)
+   - Balakanda, Ayodhyakanda, Aranyakanda, Kishkindhakanda, Sundarakanda, Yuddhakanda, Uttarakanda
+2. **Shrimad Bhagavatam (श्रीमद्भागवत महापुराण)** — All 12 Skandhas, 335 Adhyayas, 14,092 Shlokas (`https://path.vrindopnishad.in/grantha/shrimad-bhagavatam`)
+   - Skandhas 1 to 12 complete authentic Sanskrit text & English translations
+3. **Ramcharitmanas (श्री रामचरितमानस)** — All 7 Kandas, 2,269 Doha-Chaupai stanzas by Goswami Tulsidas (`https://path.vrindopnishad.in/grantha/ramcharitmanas`)
+   - Bal Kand, Ayodhya Kand, Aranya Kand, Kishkindha Kand, Sundar Kand, Lanka Kand, Uttar Kand
+4. **Bhagavad Gita (श्रीमद्भगवद्गीता)** — Complete 18 Chapters, 701 Shlokas (`https://path.vrindopnishad.in/grantha/bhagavad-gita`)
+5. **Durga Saptashati (श्री दुर्गा सप्तशती)** — All 13 Adhyayas covering all 700 canonical mantras (`https://path.vrindopnishad.in/grantha/durga-saptashati`)
+
+## Search Engine & AI Crawler Endpoints
+
+- Bhav Sitemap Index: https://bhav.vrindopnishad.in/sitemap.xml
+- Path Sitemap Index: https://path.vrindopnishad.in/sitemap.xml
+- Image Sitemap: https://bhav.vrindopnishad.in/sitemap-images.xml
+- Epics Parayana Sitemap: https://path.vrindopnishad.in/sitemap-path.xml
+- Robots Directives: https://bhav.vrindopnishad.in/robots.txt
+- OpenSearch Description: https://bhav.vrindopnishad.in/opensearch.xml
+- IndexNow Verification: https://bhav.vrindopnishad.in/e3d4891bca7f4a0889c2510b14798e94.txt

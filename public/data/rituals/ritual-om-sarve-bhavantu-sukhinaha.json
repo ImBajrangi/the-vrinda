@@ -1,0 +1,50 @@
+{
+  "id": "om-sarve-bhavantu-sukhinaha",
+  "slug": "om-sarve-bhavantu-sukhinaha",
+  "title": "Om Sarve Bhavantu Sukhinaha",
+  "titleDevanagari": "ॐ सर्वे भवन्तु सुखिनः - लोकक्षेम मंत्र",
+  "category": "mantra",
+  "categoryHindi": "मंत्र एवं स्तुति संग्रह",
+  "deity": "Sanatana Deities",
+  "deityDevanagari": "सनातन आराध्य",
+  "author": "सनातन उपासना परंपरा",
+  "totalVerses": 3,
+  "durationMinutes": 3,
+  "stanzas": [
+    {
+      "stanzaNumber": 1,
+      "textDevanagari": [
+        "ॐ सर्वे भवन्तु सुखिनः ।",
+        "सर्वे सन्तु निरामयाः ।",
+        "सर्वे भद्राणि पश्यन्तु ।",
+        "मा कश्चित् दुःख भाग्भवेत् ॥"
+      ]
+    },
+    {
+      "stanzaNumber": 2,
+      "textDevanagari": [
+        "ॐ शान्तिः शान्तिः शान्तिः॥",
+        "लोकक्षेम मंत्र | सम्पूर्ण विश्व के कल्याण का मंत्र",
+        "हिन्दी भावार्थ:",
+        "सभी सुखी होवें, सभी रोगमुक्त रहें, सभी का जीवन मंगलमय बनें और कोई भी दुःख का भागी न बने।"
+      ]
+    },
+    {
+      "stanzaNumber": 3,
+      "textDevanagari": [
+        "हे भगवन हमें ऐसा वर दो!"
+      ]
+    }
+  ],
+  "pujaVidhi": {
+    "timing": "प्रातः एवं संध्या नित्य उपासना वेला",
+    "steps": [
+      "शुद्ध आसन पर बैठकर आराध्य का ध्यान करते हुए श्रद्धापूर्वक पाठ करें।"
+    ],
+    "benefits": "मन की शांति, भक्ति भावना की दृढ़ता एवं मंगल कल्याण की प्राप्ति।"
+  },
+  "tags": [
+    "mantra",
+    "ॐ सर्वे भवन्तु सुखिनः - लोकक्ष"
+  ]
+}

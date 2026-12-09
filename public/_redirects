@@ -1,0 +1,5 @@
+/content/*  https://bhav.vrindopnishad.in/pad/:splat  301
+/lyrics/*   https://bhav.vrindopnishad.in/pad/:splat  301
+/verse/*    https://bhav.vrindopnishad.in/pad/:splat  301
+/pada/*     https://bhav.vrindopnishad.in/pad/:splat  301
+/*          /index.html                               200

@@ -1,0 +1,53 @@
+{
+  "id": "surya-dwadash-namavali",
+  "slug": "surya-dwadash-namavali",
+  "title": "Bhagwan Surya Ke Dwadash Namavali",
+  "titleDevanagari": "भगवान सूर्य की द्वादश नामावली",
+  "category": "mantra",
+  "categoryHindi": "मंत्र एवं स्तुति संग्रह",
+  "deity": "Lord Surya & Chhathi Maiya",
+  "deityDevanagari": "भगवान सूर्यदेव एवं छठी मैया",
+  "author": "सनातन उपासना परंपरा",
+  "totalVerses": 3,
+  "durationMinutes": 3,
+  "stanzas": [
+    {
+      "stanzaNumber": 1,
+      "textDevanagari": [
+        "मित्र - ॐ मित्राय नमः।",
+        "रवि - ॐ रवये नमः।",
+        "सूर्य - ॐ सूर्याय नमः।",
+        "भानु - ॐ भानवे नमः।"
+      ]
+    },
+    {
+      "stanzaNumber": 2,
+      "textDevanagari": [
+        "खग - ॐ खगाय नमः।",
+        "पूषन् - ॐ पूष्णे नमः।",
+        "हिरण्यगर्भ - ॐ हिरण्यगर्भाय नमः।",
+        "मरीच - ॐ मरीचये नमः।"
+      ]
+    },
+    {
+      "stanzaNumber": 3,
+      "textDevanagari": [
+        "आदित्य - ॐ आदित्याय नमः।",
+        "सवित्र - ॐ सवित्रे नमः।",
+        "अर्क - ॐ अर्काय नमः।",
+        "भास्कर - ॐ भास्कराय नमः।"
+      ]
+    }
+  ],
+  "pujaVidhi": {
+    "timing": "प्रातः एवं संध्या नित्य उपासना वेला",
+    "steps": [
+      "शुद्ध आसन पर बैठकर आराध्य का ध्यान करते हुए श्रद्धापूर्वक पाठ करें।"
+    ],
+    "benefits": "मन की शांति, भक्ति भावना की दृढ़ता एवं मंगल कल्याण की प्राप्ति।"
+  },
+  "tags": [
+    "mantra",
+    "भगवान सूर्य की द्वादश नामावली"
+  ]
+}
