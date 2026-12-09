@@ -699,17 +699,8 @@ export const KathaSanctuary: React.FC<KathaSanctuaryProps> = ({
             return (
               <article
                 key={story.id}
-                tabIndex={0}
-                role="button"
                 onClick={() => handleSelectStory(story.slug || story.id)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    handleSelectStory(story.slug || story.id);
-                  }
-                }}
-                className="group rounded-[24px] bg-white hover:bg-[#FFFDF9] p-3.5 shadow-[0_2px_14px_rgba(24,24,27,0.03)] flex flex-col justify-between transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
-                aria-label={story.titleDevanagari}
+                className="group relative rounded-[24px] bg-white hover:bg-[#FFFDF9] p-3.5 shadow-[0_2px_14px_rgba(24,24,27,0.03)] flex flex-col justify-between transition-colors cursor-pointer focus-within:ring-2 focus-within:ring-amber-500"
               >
                 <div>
                   {/* Story Illustration Plate (24 - 14 = 10px concentric) */}
@@ -734,10 +725,10 @@ export const KathaSanctuary: React.FC<KathaSanctuaryProps> = ({
                           e.stopPropagation();
                           toggleBookmark(story.id);
                         }}
-                        className={`p-1 rounded-full transition-colors cursor-pointer shrink-0 ${
+                        className={`relative z-10 p-1 rounded-full transition-colors cursor-pointer shrink-0 ${
                           isBookmarked
                             ? 'text-[#78350F] bg-[#FEF08A]'
-                            : 'text-neutral-400 hover:text-amber-800'
+                            : 'text-neutral-500 hover:text-amber-800'
                         }`}
                         aria-label={isBookmarked ? 'संग्रह से हटाएं' : 'संग्रह करें'}
                       >
@@ -746,7 +737,16 @@ export const KathaSanctuary: React.FC<KathaSanctuaryProps> = ({
                     </div>
 
                     <h2 className="font-rozha text-lg text-[#18181B] group-hover:text-[#B45309] transition-colors leading-snug line-clamp-2">
-                      {story.titleDevanagari}
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleSelectStory(story.slug || story.id);
+                        }}
+                        className="text-left cursor-pointer focus-visible:outline-none"
+                      >
+                        {story.titleDevanagari}
+                      </button>
                     </h2>
 
                     <p className="text-xs text-neutral-600 font-laila mt-1.5 line-clamp-2 leading-relaxed">

@@ -103,7 +103,6 @@ export const SacredDarshanGallery: React.FC<SacredDarshanGalleryProps> = ({
         <button
           type="button"
           onClick={() => setLightboxIdx(safeIdx)}
-          aria-label="पूर्ण स्क्रीन दिव्य दर्शन देखें"
           title="पूर्ण स्क्रीन दर्शन (Zoom)"
           className="absolute top-2.5 right-2.5 h-7 px-2.5 rounded-full bg-[#1C140D] text-[#FEF08A] border border-amber-200/25 text-[10.5px] font-serif font-bold inline-flex items-center gap-1 cursor-pointer active:scale-95 transition-colors"
         >
@@ -112,6 +111,7 @@ export const SacredDarshanGallery: React.FC<SacredDarshanGalleryProps> = ({
           <span className="font-mono text-[10px] opacity-85">
             {formatDevanagariNumerals(safeIdx + 1)}/{formatDevanagariNumerals(safeVariations.length)}
           </span>
+          <span className="sr-only"> — पूर्ण स्क्रीन दिव्य दर्शन देखें</span>
         </button>
 
         <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent px-3 sm:px-3.5 py-2.5 flex items-center justify-between gap-2 text-[#FFFDF9] text-xs font-laila pointer-events-none">

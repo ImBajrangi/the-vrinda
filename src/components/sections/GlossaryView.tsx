@@ -469,7 +469,7 @@ export const GlossaryView: React.FC<GlossaryViewProps> = ({
                   <span className="px-2.5 py-0.5 rounded-[8px] bg-[#FAF8F4] text-[11px] font-serif font-bold text-amber-900">
                     {term.category || 'Theology'}
                   </span>
-                  <span className="text-[11px] font-mono text-neutral-400 truncate max-w-[140px]">
+                  <span className="text-[11px] font-mono text-neutral-600 dark:text-stone-400 truncate max-w-[140px]">
                     {term.transliteration}
                   </span>
                 </div>
@@ -478,7 +478,7 @@ export const GlossaryView: React.FC<GlossaryViewProps> = ({
                   {term.term}
                 </h2>
                 {term.termEn && (
-                  <div className="text-xs font-sans font-medium text-neutral-500">{term.termEn}</div>
+                  <div className="text-xs font-sans font-medium text-neutral-600 dark:text-stone-400">{term.termEn}</div>
                 )}
 
                 <p className="text-xs sm:text-sm font-serif text-neutral-700 leading-relaxed line-clamp-3">
@@ -487,7 +487,7 @@ export const GlossaryView: React.FC<GlossaryViewProps> = ({
               </div>
 
               <div className="flex items-center justify-between pt-2">
-                <span className="text-[11px] font-serif text-neutral-400 truncate max-w-[180px]">
+                <span className="text-[11px] font-serif text-neutral-600 dark:text-stone-400 truncate max-w-[180px]">
                   {term.references || term.context}
                 </span>
                 <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#FEF08A] text-[#78350F] text-xs font-serif font-bold shrink-0">

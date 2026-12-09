@@ -561,6 +561,7 @@ export const SadhanaPillarModal: React.FC<SadhanaPillarModalProps> = ({
       onClick={handleDismiss}
       role="dialog"
       aria-modal="true"
+      aria-label="दैनिक साधना स्तम्भ विवरण"
     >
       <div
         className={`w-full max-w-lg bg-white rounded-[28px] p-5 sm:p-6 max-h-[90vh] overflow-y-auto no-scrollbar text-[#18181B] ${

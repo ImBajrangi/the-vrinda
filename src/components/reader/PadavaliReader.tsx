@@ -5011,12 +5011,12 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
 
           {/* Sacred Colophon / End-of-Pad Dedication Flourish (soft mobile bottom breathing room above dock) */}
           <div className="mt-12 pt-8 pb-20 sm:pb-6 text-center select-none flex flex-col items-center justify-center space-y-2.5 border-t border-amber-900/10">
-            <div className="flex items-center gap-2 text-amber-800/60 text-xs font-serif">
+            <div className="flex items-center gap-2 text-amber-900/85 dark:text-amber-300/85 text-xs font-serif">
               <span className="w-8 h-px bg-amber-900/20" />
               <span>॥ श्रीराधा ॥</span>
               <span className="w-8 h-px bg-amber-900/20" />
             </div>
-            <p className="text-[11px] font-serif text-neutral-400">
+            <p className="text-[11px] font-serif text-neutral-600 dark:text-stone-400">
               श्री वृन्दावन रसिक वाणी • अखंड नित्य निकुंज रस
             </p>
             <div className="pt-2 flex items-center gap-3">

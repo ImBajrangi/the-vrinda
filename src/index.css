@@ -1762,6 +1762,17 @@ html.dark .text-emerald-800 {
   color: #A7F3D0 !important;
 }
 
+/* Muted Neutral Text Floor for Light-Mode Warm Porcelain (#FAF8F4/#FAF6EE/#FCFAF7) >= 6.8:1 WCAG AA/AAA */
+html:not(.dark) .text-neutral-500,
+html:not(.dark) .text-stone-500 {
+  color: #525252 !important;
+}
+
+html:not(.dark) .text-neutral-400,
+html:not(.dark) .text-stone-400 {
+  color: #57534E !important;
+}
+
 /* Agent Hub Modal & Bot Bubbles Dark Surface Support */
 html.dark .bot-hub-shell,
 html.dark .bot-hub-main,

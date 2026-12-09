@@ -56,20 +56,8 @@ export const BotAvatarRoster: React.FC<BotAvatarRosterProps> = ({
         return (
           <div
             key={agent.id}
-            role="button"
-            tabIndex={0}
-            aria-label={`Open ${agent.name} — ${agent.role}`}
-            onClick={() => handleCardClick(agent)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                handleCardClick(agent);
-              }
-            }}
-            onMouseEnter={() => setHoveredId(agent.id)}
-            onMouseLeave={() => setHoveredId(null)}
             style={{ cornerShape: 'squircle' } as React.CSSProperties}
-            className={`group relative flex flex-col items-center text-center px-3 py-3.5 rounded-[14px] transition-all duration-150 active:scale-[0.97] cursor-pointer select-none ${
+            className={`group relative flex flex-col items-center text-center px-3 py-3.5 rounded-[14px] transition-all duration-150 ${
               layout === 'carousel' ? 'min-w-[146px] sm:min-w-[152px] md:min-w-0 snap-start shrink-0' : ''
             } ${
               isSelected
@@ -77,34 +65,43 @@ export const BotAvatarRoster: React.FC<BotAvatarRosterProps> = ({
                 : 'bg-[#FAF7F2] hover:bg-[#F3EDE2]'
             }`}
           >
-            <div className="mb-2 flex items-center justify-center">
-              <SanctuaryBotAvatar
-                agent={agent}
-                size={size}
-                animated={isSelected || isHovered}
-                working={isHovered}
-              />
-            </div>
+            <button
+              type="button"
+              onClick={() => handleCardClick(agent)}
+              onMouseEnter={() => setHoveredId(agent.id)}
+              onMouseLeave={() => setHoveredId(null)}
+              className="w-full flex flex-col items-center text-center active:scale-[0.97] cursor-pointer select-none focus-visible:outline-none"
+            >
+              <span className="sr-only">Open </span>
+              <div className="mb-2 flex items-center justify-center">
+                <SanctuaryBotAvatar
+                  agent={agent}
+                  size={size}
+                  animated={isSelected || isHovered}
+                  working={isHovered}
+                />
+              </div>
 
-            <div className="w-full flex flex-col items-center gap-0.5">
-              <span className="text-[13.5px] font-bold text-[#1C140D] leading-tight">
-                {agent.name}
-              </span>
-              <span className="text-[11px] text-[#6B5B4D] font-medium leading-[1.35] line-clamp-2 w-full px-0.5">
-                {agent.role}
-              </span>
-              <a
-                href={homeSection.href}
-                onClick={(e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  navigateSpaRoute(homeSection.href);
-                }}
-                className="mt-1.5 text-[10.5px] font-semibold text-amber-800 hover:underline no-underline"
-              >
-                {homeSection.label} →
-              </a>
-            </div>
+              <div className="w-full flex flex-col items-center gap-0.5">
+                <span className="text-[13.5px] font-bold text-[#1C140D] leading-tight">
+                  {agent.name}
+                </span>
+                <span className="text-[11px] text-[#6B5B4D] font-medium leading-[1.35] line-clamp-2 w-full px-0.5">
+                  {agent.role}
+                </span>
+              </div>
+            </button>
+
+            <a
+              href={homeSection.href}
+              onClick={(e) => {
+                e.preventDefault();
+                navigateSpaRoute(homeSection.href);
+              }}
+              className="mt-1.5 text-[10.5px] font-semibold text-amber-800 hover:underline no-underline"
+            >
+              {homeSection.label} →
+            </a>
           </div>
         );
       })}

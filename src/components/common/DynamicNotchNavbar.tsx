@@ -557,7 +557,6 @@ export const DynamicNotchNavbar: React.FC<DynamicNotchNavbarProps> = ({
                 ref={mobileToggleRef}
                 type="button"
                 onClick={handleToggleMenu}
-                aria-label={isMobileMenuOpen ? 'Close Menu' : 'Open Explore & Collections Menu'}
                 aria-expanded={isMobileMenuOpen}
                 className={`md:hidden h-8 sm:h-9 px-2.5 rounded-full flex items-center justify-center gap-1 text-xs font-serif font-bold transition-colors cursor-pointer shrink-0 ${
                   isMobileMenuOpen
@@ -571,17 +570,20 @@ export const DynamicNotchNavbar: React.FC<DynamicNotchNavbarProps> = ({
                   <>
                     <X className="w-3.5 h-3.5 shrink-0" />
                     <span className="text-[11px] font-sans font-semibold">Close</span>
+                    <span className="sr-only"> collections menu</span>
                   </>
                 ) : activeMobileContext?.isExplore && ActiveCtxIcon ? (
                   <>
                     <ActiveCtxIcon className="w-3.5 h-3.5 shrink-0" />
                     <span className="max-w-[68px] truncate text-[11px]">{activeMobileContext.label}</span>
+                    <span className="sr-only"> collections menu</span>
                     <ChevronDown className="w-3 h-3 opacity-75 shrink-0" />
                   </>
                 ) : (
                   <>
                     <Menu className="w-3.5 h-3.5 shrink-0" />
                     <span className="text-[11px] font-sans font-semibold">Explore</span>
+                    <span className="sr-only"> collections menu</span>
                   </>
                 )}
               </button>

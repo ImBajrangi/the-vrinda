@@ -306,7 +306,7 @@ export const MusicStudioPanel: React.FC<MusicStudioPanelProps> = ({
             onClick={() => void musicEngine.setVoiceOnly(!prefs.voiceOnly)}
             className={`h-7 px-2.5 rounded-full text-[11px] font-serif font-bold inline-flex items-center gap-1 cursor-pointer transition-colors ${
               prefs.voiceOnly
-                ? 'bg-[#1C140D] text-[#FEF08A] dark:bg-[#FEF08A] dark:text-[#422006] vrind-on-gold'
+                ? 'bg-[#1C140D] text-[#FEF08A] dark:bg-[#FEF08A] dark:text-[#422006] dark:vrind-on-gold'
                 : 'bg-white dark:bg-[#191410] text-[#5C4B3B] dark:text-[#C4B9A8] border border-amber-900/10 dark:border-[#3A3024]'
             }`}
           >
@@ -322,7 +322,7 @@ export const MusicStudioPanel: React.FC<MusicStudioPanelProps> = ({
             onClick={() => void musicEngine.setClearVoiceMode(!prefs.clearVoiceMode)}
             className={`h-7 px-2.5 rounded-full text-[11px] font-serif font-bold inline-flex items-center gap-1 cursor-pointer transition-colors ${
               prefs.clearVoiceMode
-                ? 'bg-[#1C140D] text-[#FEF08A] dark:bg-[#FEF08A] dark:text-[#422006] vrind-on-gold'
+                ? 'bg-[#1C140D] text-[#FEF08A] dark:bg-[#FEF08A] dark:text-[#422006] dark:vrind-on-gold'
                 : 'bg-white dark:bg-[#191410] text-[#5C4B3B] dark:text-[#C4B9A8] border border-amber-900/10 dark:border-[#3A3024]'
             }`}
           >
@@ -461,7 +461,7 @@ export const MusicStudioPanel: React.FC<MusicStudioPanelProps> = ({
                 onClick={() => setMoodFilter(m.id)}
                 className={`px-2.5 py-1 rounded-full text-[11px] font-serif whitespace-nowrap cursor-pointer transition-colors ${
                   moodFilter === m.id
-                    ? 'bg-[#1C140D] text-[#FEF08A] dark:bg-[#FEF08A] dark:text-[#422006] vrind-on-gold font-bold'
+                    ? 'bg-[#1C140D] text-[#FEF08A] dark:bg-[#FEF08A] dark:text-[#422006] dark:vrind-on-gold font-bold'
                     : 'bg-[#FAF6EE] dark:bg-[#221B14] text-[#5C4B3B] dark:text-[#C4B9A8]'
                 }`}
               >
@@ -598,7 +598,7 @@ export const MusicStudioPanel: React.FC<MusicStudioPanelProps> = ({
               type="submit"
               disabled={busyId === 'create-pl' || !newPlaylistName.trim()}
               aria-busy={busyId === 'create-pl'}
-              className="h-8 px-3 rounded-full bg-[#1C140D] text-[#FEF08A] dark:bg-[#FEF08A] dark:text-[#422006] vrind-on-gold text-[11px] font-serif font-bold inline-flex items-center gap-1 cursor-pointer disabled:opacity-50"
+              className="h-8 px-3 rounded-full bg-[#1C140D] text-[#FEF08A] dark:bg-[#FEF08A] dark:text-[#422006] dark:vrind-on-gold text-[11px] font-serif font-bold inline-flex items-center gap-1 cursor-pointer disabled:opacity-50"
             >
               {busyId === 'create-pl' ? <IOSSpinner size="xs" theme="current" /> : <Plus className="w-3.5 h-3.5" />}
               <span>बनाएँ</span>
@@ -876,7 +876,7 @@ export const MusicStudioPanel: React.FC<MusicStudioPanelProps> = ({
                         onClick={() => void musicEngine.startSleepSession(m, prefs.sleepPinkNoise)}
                         className={`px-2 py-0.5 rounded-full text-[10.5px] font-mono cursor-pointer ${
                           prefs.sleepFadeMinutes === m && musicSnap.sleepTimer.active
-                            ? 'bg-[#1C140D] text-[#FEF08A] dark:bg-[#FEF08A] dark:text-[#422006] vrind-on-gold font-bold'
+                            ? 'bg-[#1C140D] text-[#FEF08A] dark:bg-[#FEF08A] dark:text-[#422006] dark:vrind-on-gold font-bold'
                             : 'bg-white dark:bg-[#14100C] text-[#5C4B3B] dark:text-[#C4B9A8]'
                         }`}
                       >
@@ -922,7 +922,7 @@ export const MusicStudioPanel: React.FC<MusicStudioPanelProps> = ({
                   onClick={() => naadAcoustics.toggleTanpura()}
                   className={`px-2.5 py-0.5 rounded-full text-[10.5px] font-serif font-bold cursor-pointer ${
                     tanpuraRunning
-                      ? 'bg-[#1C140D] text-[#FEF08A] dark:bg-[#FEF08A] dark:text-[#422006] vrind-on-gold'
+                      ? 'bg-[#1C140D] text-[#FEF08A] dark:bg-[#FEF08A] dark:text-[#422006] dark:vrind-on-gold'
                       : 'bg-white dark:bg-[#14100C] text-[#5C4B3B] dark:text-[#C4B9A8] border border-amber-900/10'
                   }`}
                 >
@@ -939,7 +939,7 @@ export const MusicStudioPanel: React.FC<MusicStudioPanelProps> = ({
                   onClick={() => void musicEngine.setTanpuraSa(sa)}
                   className={`py-1 rounded-full text-[10.5px] font-mono cursor-pointer ${
                     prefs.tanpuraSa === sa
-                      ? 'bg-[#1C140D] text-[#FEF08A] dark:bg-[#FEF08A] dark:text-[#422006] vrind-on-gold font-bold'
+                      ? 'bg-[#1C140D] text-[#FEF08A] dark:bg-[#FEF08A] dark:text-[#422006] dark:vrind-on-gold font-bold'
                       : 'bg-white dark:bg-[#14100C] text-[#5C4B3B] dark:text-[#C4B9A8] border border-amber-900/10 dark:border-[#3A3024]'
                   }`}
                 >
@@ -1031,7 +1031,7 @@ export const MusicStudioPanel: React.FC<MusicStudioPanelProps> = ({
                       await bluetoothCalibrator.start();
                     }
                   }}
-                  className="px-2.5 py-1 rounded-full bg-[#1C140D] text-[#FEF08A] dark:bg-[#FEF08A] dark:text-[#422006] vrind-on-gold text-[10px] font-mono font-bold cursor-pointer shrink-0"
+                  className="px-2.5 py-1 rounded-full bg-[#1C140D] text-[#FEF08A] dark:bg-[#FEF08A] dark:text-[#422006] dark:vrind-on-gold text-[10px] font-mono font-bold cursor-pointer shrink-0"
                 >
                   {calibratingBt ? `Tap on Chime (${btBeatCount}/4)` : 'Tap Sync'}
                 </button>

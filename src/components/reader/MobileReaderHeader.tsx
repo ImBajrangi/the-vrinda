@@ -89,7 +89,6 @@ export const MobileReaderHeader: React.FC<MobileReaderHeaderProps> = ({
           onClick={onOpenSelector}
           className="flex-1 min-w-0 h-8 px-2.5 rounded-full hover:bg-[#F4EDE0]/65 dark:hover:bg-[#241D15] active:bg-[#EBE1CE]/80 flex items-center justify-start min-[360px]:justify-center gap-1.5 transition-colors cursor-pointer select-none overflow-hidden touch-manipulation"
           title="ग्रंथ व पद/अध्याय सूची खोलें"
-          aria-label="Table of Contents and Chapter Selection"
         >
           <BookOpen className="w-3.5 h-3.5 text-amber-800/90 dark:text-[#FACC15] shrink-0" />
           <span className="font-serif font-bold text-xs text-stone-900 dark:text-[#F4EFE6] truncate shrink min-w-0">
@@ -103,6 +102,7 @@ export const MobileReaderHeader: React.FC<MobileReaderHeaderProps> = ({
               </span>
             </span>
           )}
+          <span className="sr-only"> — Table of Contents and Chapter Selection</span>
           <ChevronDown className="w-3.5 h-3.5 text-amber-800/75 dark:text-[#FACC15] shrink-0 ml-auto min-[360px]:ml-0" />
         </button>
 

@@ -113,6 +113,7 @@ export const SaintsDirectoryModal: React.FC<SaintsDirectoryModalProps> = ({
     <div
       role="dialog"
       aria-modal="true"
+      aria-label="श्री वृन्दावन रसिक संत निर्देशिका"
       onClick={handleDismiss}
       className={`fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 bg-black/45 transition-opacity ${
         isClosing ? 'modal-backdrop-exit' : 'modal-backdrop-enter'

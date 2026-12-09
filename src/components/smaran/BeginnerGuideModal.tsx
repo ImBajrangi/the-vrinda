@@ -103,6 +103,7 @@ export const BeginnerGuideModal: React.FC<BeginnerGuideModalProps> = ({
         }`}
         role="dialog"
         aria-modal="true"
+        aria-label="सन्त व साधना परिचय मार्गदर्शिका"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header Bar */}

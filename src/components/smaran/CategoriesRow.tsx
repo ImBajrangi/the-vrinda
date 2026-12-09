@@ -287,7 +287,6 @@ export const CategoriesRow: React.FC<CategoriesRowProps> = ({
                 key={tab.id}
                 role="tab"
                 aria-selected={isActive}
-                aria-label={`${tab.label}, ${tab.count} संग्रह`}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
                 className={`relative z-10 py-2 px-1 sm:px-3 rounded-full text-[11.5px] sm:text-xs font-semibold transition-colors duration-200 cursor-pointer select-none flex items-center justify-center gap-1 sm:gap-1.5 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none ${
@@ -300,8 +299,9 @@ export const CategoriesRow: React.FC<CategoriesRowProps> = ({
                   }`}
                 />
                 <span className="whitespace-nowrap">
-                  <span aria-hidden="true" className="sm:hidden">{tab.mobileLabel}</span>
+                  <span className="sm:hidden">{tab.mobileLabel}</span>
                   <span className="hidden sm:inline">{tab.label}</span>
+                  <span className="sr-only"> संग्रह</span>
                 </span>
                 <span
                   className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded-full leading-none shrink-0 transition-colors ${
