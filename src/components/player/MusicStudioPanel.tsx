@@ -731,6 +731,40 @@ export const MusicStudioPanel: React.FC<MusicStudioPanelProps> = ({
             </label>
           </div>
 
+          {/* Generative Seed & Evolution Options (Secondary Tab Only — Keeps Focus Sanctuary Minimal) */}
+          <div className="rounded-[16px] bg-[#FAF8F4] dark:bg-[#1E1812] border border-amber-900/10 dark:border-[#322920] p-3 space-y-2">
+            <span className="text-[11.5px] font-serif font-bold text-[#1C140D] dark:text-[#F5EFE6] block">
+              सृजन ध्वनि विकल्प (Focus Soundscape Controls)
+            </span>
+            <div className="flex items-center justify-between gap-2 flex-wrap">
+              <button
+                type="button"
+                onClick={async () => {
+                  const mod = await import('../../audio/generativeFocusEngine');
+                  const snap = mod.generativeFocusEngine.getSnapshot();
+                  mod.generativeFocusEngine.setEvolveOverTime(!snap.evolveOverTime);
+                }}
+                className="min-h-[36px] px-3 rounded-full bg-white dark:bg-[#14100C] border border-amber-900/10 dark:border-[#3A3024] text-[11px] font-serif text-[#1C140D] dark:text-[#F5EFE6] cursor-pointer"
+              >
+                Toggle Evolve Over Time (25m+)
+              </button>
+              <button
+                type="button"
+                onClick={async () => {
+                  const mod = await import('../../audio/generativeFocusEngine');
+                  const snap = mod.generativeFocusEngine.getSnapshot();
+                  const nextSeed = mod.generativeFocusEngine.randomizeSeed();
+                  if (snap.active) {
+                    await mod.generativeFocusEngine.startMode(snap.modeId, { seed: nextSeed });
+                  }
+                }}
+                className="min-h-[36px] px-3 rounded-full bg-white dark:bg-[#14100C] border border-amber-900/10 dark:border-[#3A3024] text-[11px] font-mono text-[#5C4B3B] dark:text-[#C4B9A8] cursor-pointer"
+              >
+                New Deterministic Seed
+              </button>
+            </div>
+          </div>
+
           {/* Sleep Timer */}
           <div className="rounded-[16px] bg-[#FAF8F4] dark:bg-[#1E1812] border border-amber-900/10 dark:border-[#322920] p-3 space-y-2">
             <div className="flex items-center justify-between">

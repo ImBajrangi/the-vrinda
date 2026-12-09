@@ -15,6 +15,7 @@
 
 import { rampGainSmoothly, sharedAudioContext } from './sharedAudioContext';
 import { VoiceLifecycleTracker } from './lookaheadScheduler';
+import type { LayerMixerKey } from './layerMixer';
 import type {
   AshtayamaPraharSlot,
   ContentMoodVector,
@@ -228,6 +229,33 @@ class AdaptiveStemsRuntime {
       }
     }
     return next;
+  }
+
+  /** Direct live LayerMixer update via smooth exponential `setTargetAtTime` (tau = 25 ms). */
+  public setLayerLevel(layer: LayerMixerKey, level01: number): void {
+    const v = Math.max(0, Math.min(1, Number.isFinite(level01) ? level01 : 0));
+    const ctx = sharedAudioContext.ensureContext();
+    if (!this.active || !ctx) return;
+    const now = ctx.currentTime;
+    const apply = (ch: StemChannelName, mult: number) => {
+      this.currentMix[ch] = Number((mult * v).toFixed(3));
+      const g = this.stemGains[ch];
+      if (!g) return;
+      try {
+        g.gain.setTargetAtTime(Math.max(0.0001, mult * v * 0.25), now, 0.025);
+      } catch {
+        g.gain.value = mult * v * 0.25;
+      }
+    };
+    if (layer === 'bed') {
+      apply('drone', 0.95);
+      apply('pad', 0.65);
+    } else if (layer === 'texture') {
+      apply('ambience', 0.7);
+    } else if (layer === 'melody') {
+      apply('soft_melody', 0.65);
+      apply('pulse', 0.35);
+    }
   }
 
   public stop(options?: { immediate?: boolean }): void {

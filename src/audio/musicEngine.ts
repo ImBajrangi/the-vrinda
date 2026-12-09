@@ -244,6 +244,7 @@ class VrindopnishadMusicEngine {
   private lastContentContext: ContentMusicContext | null = null;
   private retryAttempt = 0;
   private errorMessage: string | null = null;
+  private autoplayBlocked = false;
 
   private sleepTimer: SleepTimerSnapshot = { ...DEFAULT_SLEEP_TIMER };
   private sleepFadeMultiplier = 1;
@@ -507,6 +508,7 @@ class VrindopnishadMusicEngine {
       currentTime: this.currentTime,
       duration: this.duration,
       isPlaying: this.isPlayingState(),
+      autoplayBlocked: this.autoplayBlocked,
       isBuffering: this.state === 'LOADING' || this.state === 'BUFFERING' || this.state === 'RETRYING',
       isDucked: this.isDucked,
       isPinkNoiseActive: Boolean(this.pinkNoiseSource),
@@ -1549,6 +1551,7 @@ class VrindopnishadMusicEngine {
       this.state = hadPrevPlaying ? 'CROSSFADING' : 'PLAYING';
       this.playSessionStartMs = Date.now();
       this.lastUserActivityMs = Date.now();
+      this.autoplayBlocked = false;
       this.totalTransitions += 1;
 
       this.runEqualPowerCrossfade(prevDeck, nextDeck, cfSec, token);
@@ -1569,14 +1572,20 @@ class VrindopnishadMusicEngine {
       cleanupLocalOnAbort();
       if (token !== this.transitionToken) return false;
       this.teardownDeck(nextDeck);
+      const isAutoplayBlock = err instanceof Error && /notallowed|gesture|autoplay/i.test(`${err.name} ${err.message}`);
+      if (isAutoplayBlock) {
+        this.autoplayBlocked = true;
+        this.errorMessage = null;
+        this.state = 'PAUSED';
+        this.emit();
+        return false;
+      }
       if (source.url && this.retryAttempt < 3) {
         this.scheduleRetry(track.id);
       } else {
+        this.autoplayBlocked = false;
         this.state = 'ERROR';
-        this.errorMessage =
-          err instanceof Error && /notallowed|gesture/i.test(err.message)
-            ? 'संगीत चलाने के लिए कृपया Play बटन स्पर्श करें।'
-            : 'संगीत लोड नहीं हो सका। नेटवर्क जाँचकर पुनः प्रयास करें।';
+        this.errorMessage = 'संगीत लोड नहीं हो सका। नेटवर्क जाँचकर पुनः प्रयास करें।';
         this.emit();
       }
       return false;
@@ -1623,6 +1632,14 @@ class VrindopnishadMusicEngine {
       this.emit();
       return false;
     }
+    if (ctx.state === 'suspended' && options?.userInitiated === false) {
+      this.autoplayBlocked = true;
+      this.errorMessage = null;
+      this.state = 'PAUSED';
+      this.emit();
+      return false;
+    }
+    this.autoplayBlocked = false;
 
     const prevDeck = this.getActiveDeck();
     const nextDeck = this.getInactiveDeck();
@@ -1661,6 +1678,7 @@ class VrindopnishadMusicEngine {
       this.state = hadPrevPlaying ? 'CROSSFADING' : 'PLAYING';
       this.playSessionStartMs = Date.now();
       this.lastUserActivityMs = Date.now();
+      this.autoplayBlocked = false;
       this.totalTransitions += 1;
 
       this.runEqualPowerCrossfade(prevDeck, nextDeck, cfSec, token);
@@ -2048,6 +2066,19 @@ class VrindopnishadMusicEngine {
       this.syncPinkNoiseLayer();
     }
     this.emit();
+  }
+
+  public setMusicVolumeLive(vol01: number): void {
+    const clamped = Math.max(0, Math.min(1, Number.isFinite(vol01) ? vol01 : 0));
+    const targetMusic = this.prefs.voiceOnly && clamped > 0.005 ? perceptualSliderToGain(clamped) : (this.prefs.voiceOnly || !this.prefs.musicEnabled ? 0 : perceptualSliderToGain(clamped));
+    const ctx = sharedAudioContext.ensureContext();
+    if (ctx && this.channelGain) {
+      try {
+        this.channelGain.gain.setTargetAtTime(targetMusic, ctx.currentTime, 0.025);
+      } catch {
+        this.channelGain.gain.value = targetMusic;
+      }
+    }
   }
 
   public async setMusicVolume(vol01: number): Promise<void> {

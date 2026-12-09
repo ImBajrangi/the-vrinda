@@ -434,6 +434,7 @@ export interface MusicEngineSnapshot {
   currentTime: number;
   duration: number;
   isPlaying: boolean;
+  autoplayBlocked?: boolean;
   isBuffering: boolean;
   isDucked: boolean;
   isPinkNoiseActive?: boolean;

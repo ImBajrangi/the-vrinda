@@ -30,9 +30,11 @@ import {
 } from './focusInstruments';
 import { createFocusTextureLayer, type FocusTextureKind } from './focusTextures';
 import { musicEngine, type ProceduralDeckHandle } from './musicEngine';
+import { adaptiveStemsEngine } from './adaptiveStemsEngine';
 import { getSharedReverbSendBus } from './reverbBus';
 import { startAdaptiveLookaheadScheduler, VoiceLifecycleTracker } from './lookaheadScheduler';
 import { sharedAudioContext } from './sharedAudioContext';
+import type { LayerMixer, LayerMixerKey } from './layerMixer';
 import type { EvidenceTag, MusicTrack } from '../types/music';
 
 export type FocusModeId = 'deep-work' | 'creative' | 'reading-study' | 'calm-break' | 'wind-down';
@@ -331,73 +333,107 @@ export interface GenerativeFocusSnapshot {
   visualPulseEnergy: number; // 0..1 gentle low-motion visualizer signal
 }
 
-const STORAGE_KEY = 'vrindopnisad_focus_sanctuary_v1';
+const STORAGE_KEY = 'vrindopnisad_focus_sanctuary_v2';
+const LEGACY_V1_STORAGE_KEY = 'vrindopnisad_focus_sanctuary_v1';
 
-interface PersistedFocusSettings {
+export type SanctuaryTimerPreset = 'open' | '25' | '50' | '15' | 'custom';
+
+export interface PersistedFocusSettings {
+  version: 2;
   modeId: FocusModeId;
   layerMix: FocusLayerMix;
   evolveOverTime: boolean;
   seed: number;
   visualizerEnabled: boolean;
+  wakeLockEnabled: boolean;
+  timerMode: SanctuaryTimerPreset;
   pomodoroWorkMin: number;
   pomodoroBreakMin: number;
+  timerFadeSec: number;
 }
 
 const DEFAULT_PERSISTED: PersistedFocusSettings = {
+  version: 2,
   modeId: 'deep-work',
   layerMix: { ...FOCUS_PRESETS_BY_ID['deep-work'].defaultMix },
   evolveOverTime: true,
   seed: 108108,
-  visualizerEnabled: true,
+  visualizerEnabled: false,
+  wakeLockEnabled: false,
+  timerMode: '25',
   pomodoroWorkMin: 25,
   pomodoroBreakMin: 5,
+  timerFadeSec: 12,
 };
+
+function sanitizePersistedFocus(parsed: Partial<PersistedFocusSettings>, isV1Migration = false): PersistedFocusSettings {
+  const modeId: FocusModeId =
+    parsed.modeId && parsed.modeId in FOCUS_PRESETS_BY_ID ? parsed.modeId : DEFAULT_PERSISTED.modeId;
+  const clamp01 = (v: unknown, fb: number) =>
+    typeof v === 'number' && Number.isFinite(v) ? Math.max(0, Math.min(1, v)) : fb;
+  const fallbackMix = FOCUS_PRESETS_BY_ID[modeId].defaultMix;
+  const validTimerModes = new Set<SanctuaryTimerPreset>(['open', '25', '50', '15', 'custom']);
+  const timerMode =
+    parsed.timerMode && validTimerModes.has(parsed.timerMode) ? parsed.timerMode : DEFAULT_PERSISTED.timerMode;
+  return {
+    version: 2,
+    modeId,
+    layerMix: {
+      bed: clamp01(parsed.layerMix?.bed, fallbackMix.bed),
+      texture: clamp01(parsed.layerMix?.texture, fallbackMix.texture),
+      melody: clamp01(parsed.layerMix?.melody, fallbackMix.melody),
+      noise: clamp01(parsed.layerMix?.noise, fallbackMix.noise),
+    },
+    evolveOverTime: typeof parsed.evolveOverTime === 'boolean' ? parsed.evolveOverTime : true,
+    seed: typeof parsed.seed === 'number' && Number.isFinite(parsed.seed) ? Math.max(1, Math.floor(parsed.seed)) : 108108,
+    visualizerEnabled: isV1Migration ? false : typeof parsed.visualizerEnabled === 'boolean' ? parsed.visualizerEnabled : false,
+    wakeLockEnabled: typeof parsed.wakeLockEnabled === 'boolean' ? parsed.wakeLockEnabled : false,
+    timerMode,
+    pomodoroWorkMin:
+      typeof parsed.pomodoroWorkMin === 'number' && parsed.pomodoroWorkMin >= 5 && parsed.pomodoroWorkMin <= 120
+        ? Math.round(parsed.pomodoroWorkMin)
+        : 25,
+    pomodoroBreakMin:
+      typeof parsed.pomodoroBreakMin === 'number' && parsed.pomodoroBreakMin >= 1 && parsed.pomodoroBreakMin <= 30
+        ? Math.round(parsed.pomodoroBreakMin)
+        : 5,
+    timerFadeSec:
+      typeof parsed.timerFadeSec === 'number' && Number.isFinite(parsed.timerFadeSec)
+        ? Math.max(8, Math.min(20, Math.round(parsed.timerFadeSec)))
+        : 12,
+  };
+}
 
 export function loadPersistedFocusSettings(): PersistedFocusSettings {
   if (typeof window === 'undefined') return { ...DEFAULT_PERSISTED, layerMix: { ...DEFAULT_PERSISTED.layerMix } };
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return { ...DEFAULT_PERSISTED, layerMix: { ...DEFAULT_PERSISTED.layerMix } };
-    const parsed = JSON.parse(raw) as Partial<PersistedFocusSettings>;
-    const modeId: FocusModeId =
-      parsed.modeId && parsed.modeId in FOCUS_PRESETS_BY_ID ? parsed.modeId : DEFAULT_PERSISTED.modeId;
-    const clamp01 = (v: unknown, fb: number) =>
-      typeof v === 'number' && Number.isFinite(v) ? Math.max(0, Math.min(1, v)) : fb;
-    const fallbackMix = FOCUS_PRESETS_BY_ID[modeId].defaultMix;
-    return {
-      modeId,
-      layerMix: {
-        bed: clamp01(parsed.layerMix?.bed, fallbackMix.bed),
-        texture: clamp01(parsed.layerMix?.texture, fallbackMix.texture),
-        melody: clamp01(parsed.layerMix?.melody, fallbackMix.melody),
-        noise: clamp01(parsed.layerMix?.noise, fallbackMix.noise),
-      },
-      evolveOverTime: typeof parsed.evolveOverTime === 'boolean' ? parsed.evolveOverTime : true,
-      seed: typeof parsed.seed === 'number' && Number.isFinite(parsed.seed) ? Math.floor(parsed.seed) : 108108,
-      visualizerEnabled: typeof parsed.visualizerEnabled === 'boolean' ? parsed.visualizerEnabled : true,
-      pomodoroWorkMin:
-        typeof parsed.pomodoroWorkMin === 'number' && parsed.pomodoroWorkMin >= 5 && parsed.pomodoroWorkMin <= 120
-          ? Math.round(parsed.pomodoroWorkMin)
-          : 25,
-      pomodoroBreakMin:
-        typeof parsed.pomodoroBreakMin === 'number' && parsed.pomodoroBreakMin >= 1 && parsed.pomodoroBreakMin <= 30
-          ? Math.round(parsed.pomodoroBreakMin)
-          : 5,
-    };
+    const rawV2 = window.localStorage.getItem(STORAGE_KEY);
+    if (rawV2) {
+      return sanitizePersistedFocus(JSON.parse(rawV2) as Partial<PersistedFocusSettings>, false);
+    }
+    const rawV1 = window.localStorage.getItem(LEGACY_V1_STORAGE_KEY);
+    if (rawV1) {
+      const migrated = sanitizePersistedFocus(JSON.parse(rawV1) as Partial<PersistedFocusSettings>, true);
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
+      return migrated;
+    }
+    return { ...DEFAULT_PERSISTED, layerMix: { ...DEFAULT_PERSISTED.layerMix } };
   } catch {
     return { ...DEFAULT_PERSISTED, layerMix: { ...DEFAULT_PERSISTED.layerMix } };
   }
 }
 
 export function savePersistedFocusSettings(patch: Partial<PersistedFocusSettings>): PersistedFocusSettings {
-  const merged: PersistedFocusSettings = {
-    ...loadPersistedFocusSettings(),
+  const prev = loadPersistedFocusSettings();
+  const merged = sanitizePersistedFocus({
+    ...prev,
     ...patch,
+    version: 2,
     layerMix: {
-      ...loadPersistedFocusSettings().layerMix,
+      ...prev.layerMix,
       ...(patch.layerMix || {}),
     },
-  };
+  });
   if (typeof window !== 'undefined') {
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
@@ -442,7 +478,7 @@ function buildVirtualFocusTrack(preset: FocusModePreset, tuningHz: 432 | 440): M
 
 type GenListener = (snap: GenerativeFocusSnapshot) => void;
 
-class GenerativeFocusEngineController {
+class GenerativeFocusEngineController implements LayerMixer {
   private listeners = new Set<GenListener>();
   private state: GenerativeFocusSnapshot;
   private activeLayerGains: {
@@ -505,7 +541,38 @@ class GenerativeFocusEngineController {
     });
   }
 
-  public setLayerMix(partial: Partial<FocusLayerMix>): void {
+  public getLayerLevels(): FocusLayerMix {
+    return { ...this.state.layerMix };
+  }
+
+  public setLayerLevel(layer: LayerMixerKey, level01: number, options?: { persist?: boolean }): void {
+    const clean = Math.max(0, Math.min(1, Number.isFinite(level01) ? level01 : 0));
+    const next: FocusLayerMix = { ...this.state.layerMix, [layer]: clean };
+    this.state = { ...this.state, layerMix: next };
+
+    const ctx = sharedAudioContext.ensureContext();
+    const gainNode = this.activeLayerGains[layer];
+    if (ctx && gainNode) {
+      try {
+        gainNode.gain.setTargetAtTime(Math.max(0.0001, clean), ctx.currentTime, 0.028);
+      } catch {
+        gainNode.gain.value = clean;
+      }
+    }
+    adaptiveStemsEngine.setLayerLevel(layer, clean);
+
+    if (options?.persist) {
+      savePersistedFocusSettings({ layerMix: next });
+      this.emit();
+    }
+  }
+
+  public resetLayers(defaults?: Partial<FocusLayerMix>): void {
+    const presetDefaults = FOCUS_PRESETS_BY_ID[this.state.modeId]?.defaultMix || FOCUS_MODE_PRESETS[0].defaultMix;
+    this.setLayerMix({ ...presetDefaults, ...(defaults || {}) });
+  }
+
+  public setLayerMix(partial: Partial<FocusLayerMix>, options?: { persist?: boolean }): void {
     const clamp01 = (v: number) => Math.max(0, Math.min(1, Number.isFinite(v) ? v : 0));
     const next: FocusLayerMix = {
       bed: partial.bed !== undefined ? clamp01(partial.bed) : this.state.layerMix.bed,
@@ -514,7 +581,9 @@ class GenerativeFocusEngineController {
       noise: partial.noise !== undefined ? clamp01(partial.noise) : this.state.layerMix.noise,
     };
     this.state = { ...this.state, layerMix: next };
-    savePersistedFocusSettings({ layerMix: next });
+    if (options?.persist !== false) {
+      savePersistedFocusSettings({ layerMix: next });
+    }
 
     const ctx = sharedAudioContext.ensureContext();
     if (ctx) {
@@ -522,7 +591,7 @@ class GenerativeFocusEngineController {
       const apply = (node: GainNode | undefined, val: number) => {
         if (!node) return;
         try {
-          node.gain.setTargetAtTime(Math.max(0.0001, val), now, 0.045);
+          node.gain.setTargetAtTime(Math.max(0.0001, val), now, 0.028);
         } catch {
           node.gain.value = val;
         }
@@ -532,7 +601,12 @@ class GenerativeFocusEngineController {
       apply(this.activeLayerGains.melody, next.melody);
       apply(this.activeLayerGains.noise, next.noise);
     }
-    this.emit();
+    adaptiveStemsEngine.setLayerLevel('bed', next.bed);
+    adaptiveStemsEngine.setLayerLevel('texture', next.texture);
+    adaptiveStemsEngine.setLayerLevel('melody', next.melody);
+    if (options?.persist !== false) {
+      this.emit();
+    }
   }
 
   public setEvolveOverTime(enabled: boolean): void {
