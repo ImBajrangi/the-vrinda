@@ -8,7 +8,7 @@
   "deity": "Lord Shiva",
   "deityDevanagari": "भगवान शिव",
   "author": "सनातन उपासना परंपरा",
-  "totalVerses": 24,
+  "totalVerses": 25,
   "durationMinutes": 8,
   "stanzas": [
     {
@@ -211,6 +211,12 @@
       "textDevanagari": [
         "भक्त्या यः श्रृणुते ॥",
         "ॐ हर हर हर महादेव ॥"
+      ]
+    },
+    {
+      "stanzaNumber": 25,
+      "textDevanagari": [
+        "शिव चालीसा | लिङ्गाष्टकम् | शिव आरती | शिव भजन | शिव पंचाक्षर स्तोत्र | द्वादश ज्योतिर्लिंग मंत्र"
       ]
     }
   ],

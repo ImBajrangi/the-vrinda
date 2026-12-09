@@ -8,7 +8,7 @@
   "deity": "Goddess Durga",
   "deityDevanagari": "माँ दुर्गा भवानी",
   "author": "सनातन उपासना परंपरा",
-  "totalVerses": 22,
+  "totalVerses": 23,
   "durationMinutes": 7,
   "stanzas": [
     {
@@ -193,6 +193,12 @@
       "textDevanagari": [
         "माँ भवभामिनि जय! जय ॥",
         "जगजननी जय जय..॥"
+      ]
+    },
+    {
+      "stanzaNumber": 23,
+      "textDevanagari": [
+        "दुर्गा चालीसा | आरती: जय अम्बे गौरी, मैया जय श्यामा गौरी | आरती: अम्बे तू है जगदम्बे काली | महिषासुरमर्दिनि स्तोत्रम् | माता के भजन"
       ]
     }
   ],

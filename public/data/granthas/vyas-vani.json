@@ -1891,7 +1891,7 @@
       {
         "stanzaNumber": 1,
         "linesDevanagari": [
-          "“ जंत्र, मंत्र और वेद तंत्र में, सभी तार को तार ॥",
+          "“ जंत्र, मंत्र और वेद तंत्र में, सभी तार को तार ||",
           "परम धन राधा नाम आधार | ”"
         ]
       }
@@ -2457,13 +2457,13 @@
         "stanzaNumber": 1,
         "linesDevanagari": [
           "रसिक अनन्य हमारी जाति।",
-          "कुल देवी श्री राधा, बरसानौ खेरौ, व्रजवासिन सौ पाँति ॥1॥",
+          "कुल देवी श्री राधा, बरसानौ खेरौ, व्रजवासिन सौ पाँति॥ [1]",
           "गोत-गोपाल, जनेऊ-माला, सिखा सिखंडि, हरि-मंदिर भाल।",
-          "हरिगुन नाम वेद धुनि सुनियत, मूँज पखावज, कुस करताल ॥2॥",
+          "हरिगुन नाम वेद धुनि सुनियत, मूँज पखावज, कुस करताल॥ [2]",
           "साखा जमुना, हरिलीला षट्कर्म, प्रसाद प्रान, धन रास।",
-          "सेवा विधि, निषेध जड़ संगति, वृत्ति सदा वृंदावन वास ॥3॥",
+          "सेवा विधि, निषेध जड़ संगति, वृत्ति सदा वृंदावन वास॥ [3]",
           "स्मृति भागवत, कृष्ण नाम संध्या, तर्पन, गायत्री जाप।",
-          "वंशी रिषि, जजमान कल्पतरु, व्यास न देत असीस सराप ॥4॥"
+          "वंशी रिषि, जजमान कल्पतरु, व्यास न देत असीस सराप॥ [4]"
         ]
       }
     ],
@@ -4244,9 +4244,59 @@
     "verseNumber": 41
   },
   {
-    "id": "matt-gaj-gamini-nav-kishori-his-holiness-shri-hariram-vyas",
+    "id": "mann-tu-vrindavan-ke-maarg-laagi",
     "collectionId": "vyas-vani",
     "index": 193,
+    "titleDevanagari": "मन तू वृंदावन के मारग लागि",
+    "author": "श्री हरिराम व्यास जी",
+    "slug": "mann-tu-vrindavan-ke-maarg-laagi",
+    "verses": [
+      {
+        "stanzaNumber": 1,
+        "linesDevanagari": [
+          "मन तू वृंदावन के मारग लागि।",
+          "तेरौ न कोऊ न तू काहूकौ, माया मोह तजि भागि॥",
+          "यह कलिकाल व्याल विष भोयौ, जग सोयौ तू जागि ।",
+          "भवसागर हरि वोहितकौ तू, होहि कृपाकरि कागि॥",
+          "गो गिरि सर सलिता द्रुम कुंजनि, सौं औरहि अनुरागि ।",
+          "व्यास आस करि राधा-धव की, ब्रजवासिन के कौरा माँगि ॥"
+        ]
+      }
+    ],
+    "chapterId": "ch-सामान्य पद",
+    "chapterName": "सामान्य पद",
+    "verseNumber": 50
+  },
+  {
+    "id": "vrindabn-sanchau-dhn-bhaiya",
+    "collectionId": "vyas-vani",
+    "index": 194,
+    "titleDevanagari": "वृन्दाबन साँचौ धन भैया।",
+    "author": "श्री हरिराम व्यास जी",
+    "slug": "vrindabn-sanchau-dhn-bhaiya",
+    "verses": [
+      {
+        "stanzaNumber": 1,
+        "linesDevanagari": [
+          "वृन्दाबन साँचौ धन भैया।",
+          "कनक कूट कौटिक लगि तजिए, भजिये कुँवर कन्हैयाँ॥",
+          "जहाँ श्री राधा चरनरेनु की कमला लेत बलैय्या।",
+          "तिन को गोपी नाच नचावत, मोहन वेणु बजैया॥",
+          "कामधेनु के छीर सिन्धु तजि भजहु नन्द की गैय्या।",
+          "चार्यों मुक्ती कहा ले करिहों जहाँ यसौदा मैय्या॥",
+          "अद्भुत लीला, अद्भुत वैभव शत् शुकदेव कहईया।",
+          "'व्यास' दास पुकारत वनते थौरे लोग सुनइया॥"
+        ]
+      }
+    ],
+    "chapterId": "ch-सामान्य पद",
+    "chapterName": "सामान्य पद",
+    "verseNumber": 54
+  },
+  {
+    "id": "matt-gaj-gamini-nav-kishori-his-holiness-shri-hariram-vyas",
+    "collectionId": "vyas-vani",
+    "index": 195,
     "titleDevanagari": "मत्त गज-गामिनी, नव किशोरी - श्री हरिराम व्यास",
     "author": "श्री हरिराम व्यास जी",
     "slug": "matt-gaj-gamini-nav-kishori-his-holiness-shri-hariram-vyas",
@@ -4265,7 +4315,7 @@
   {
     "id": "dhandhini-shribrjrani-ju-ki-kirti-ju-pai-aaee-ju",
     "collectionId": "vyas-vani",
-    "index": 194,
+    "index": 196,
     "titleDevanagari": "ढाँढिनि श्रीब्रजरानी जू की कीरति जू पै आई जू।",
     "author": "श्री हरिराम व्यास जी",
     "slug": "dhandhini-shribrjrani-ju-ki-kirti-ju-pai-aaee-ju",
@@ -4309,7 +4359,7 @@
   {
     "id": "bhaiya-aaj-ravl-men-bjt-bdhaee",
     "collectionId": "vyas-vani",
-    "index": 195,
+    "index": 197,
     "titleDevanagari": "भैया आज रावल में बजत बधाई",
     "author": "श्री हरिराम व्यास जी",
     "slug": "bhaiya-aaj-ravl-men-bjt-bdhaee",
@@ -4335,7 +4385,7 @@
   {
     "id": "vrindavan-ras-mohi-bhave-ho",
     "collectionId": "vyas-vani",
-    "index": 196,
+    "index": 198,
     "titleDevanagari": "वृूंदावन-रस मोहि भावै हो।",
     "author": "श्री हरिराम व्यास जी",
     "slug": "vrindavan-ras-mohi-bhave-ho",
@@ -4359,7 +4409,7 @@
   {
     "id": "chalo-ri-vrindavan-vasant-aayo",
     "collectionId": "vyas-vani",
-    "index": 197,
+    "index": 199,
     "titleDevanagari": "चलो री वृंदावन वसंत आयो",
     "author": "श्री हरिराम व्यास जी",
     "slug": "chalo-ri-vrindavan-vasant-aayo",
@@ -4381,9 +4431,33 @@
     "verseNumber": 84
   },
   {
+    "id": "chali-chalihi-vrindavan-vasant-aayo",
+    "collectionId": "vyas-vani",
+    "index": 200,
+    "titleDevanagari": "चलि चलिहि वृंदावन वसंत आयौ",
+    "author": "श्री हरिराम व्यास जी",
+    "slug": "chali-chalihi-vrindavan-vasant-aayo",
+    "verses": [
+      {
+        "stanzaNumber": 1,
+        "linesDevanagari": [
+          "चलि चलिहि वृंदावन वसंत आयौ।",
+          "झूलत फूलनि के झँवरा, मारूत मकरंद उड़ायौ॥",
+          "मधुकर कोकिल कीर केकी मिलि, कोलाहल उपजायौ।",
+          "नाँचत श्याम बजावत गावत, राधा राग जमायौ॥",
+          "चोबा चंदन बूका वंदन, लाल गुलाल उड़ायौ।",
+          "व्यास स्वामिनी की छवि निरखत, रोम रोम सचु पायौ॥"
+        ]
+      }
+    ],
+    "chapterId": "ch-सामान्य पद",
+    "chapterName": "सामान्य पद",
+    "verseNumber": 90
+  },
+  {
     "id": "vyas-na-sadhan-aur-sab-hari-seva-samatool-shri-hariram-vyas-vyas-vani-siddhant-ki-saakhi-91",
     "collectionId": "vyas-vani",
-    "index": 198,
+    "index": 201,
     "titleDevanagari": "व्यास न साधन और सब, हरि सेवा समतूल- श्री हरिराम व्यास, व्यास वाणी, सिद्धांत की साखी (91)",
     "author": "श्री हरिराम व्यास जी",
     "slug": "vyas-na-sadhan-aur-sab-hari-seva-samatool-shri-hariram-vyas-vyas-vani-siddhant-ki-saakhi-91",
@@ -4403,7 +4477,7 @@
   {
     "id": "tum-kahe-ko-ladili-maan-karat",
     "collectionId": "vyas-vani",
-    "index": 199,
+    "index": 202,
     "titleDevanagari": "तुम काहेको लाडिली मान करत ।",
     "author": "श्री हरिराम व्यास जी",
     "slug": "tum-kahe-ko-ladili-maan-karat",
@@ -4425,7 +4499,7 @@
   {
     "id": "mohi-vrindavan-raj-son-kaaj-his-holiness-shri-hariram-vyas-vishakha-avtaar",
     "collectionId": "vyas-vani",
-    "index": 200,
+    "index": 203,
     "titleDevanagari": "मोहिं वृन्दावन रज सौं काज - श्री हरिराम व्यास (विशाखा अवतार)",
     "author": "श्री हरिराम व्यास जी",
     "slug": "mohi-vrindavan-raj-son-kaaj-his-holiness-shri-hariram-vyas-vishakha-avtaar",
@@ -4444,7 +4518,7 @@
   {
     "id": "nain-bhri-dekhi-ab-bhanu-tnya",
     "collectionId": "vyas-vani",
-    "index": 201,
+    "index": 204,
     "titleDevanagari": "नैन भरि देखि अब भानु तनया",
     "author": "श्री हरिराम व्यास जी",
     "slug": "nain-bhri-dekhi-ab-bhanu-tnya",
@@ -4466,7 +4540,7 @@
   {
     "id": "yahi-ananya-dharm-patpaati-yehi-vrindavan-taji-anat-na-jaayie-shri-hariram-vyas-vishakha-avtar-vyas-vaani",
     "collectionId": "vyas-vani",
-    "index": 202,
+    "index": 205,
     "titleDevanagari": "यहै अनन्य धर्म पटपाटी यहै - श्री हरिराम व्यास (विशाखा अवतार) - व्यास वाणी",
     "author": "श्री हरिराम व्यास जी",
     "slug": "yahi-ananya-dharm-patpaati-yehi-vrindavan-taji-anat-na-jaayie-shri-hariram-vyas-vishakha-avtar-vyas-vaani",
@@ -4485,7 +4559,7 @@
   {
     "id": "when-shri-hariram-vyas-ji-felt-that-kabirdas-ji-has-not-been-able-to-obtained-braj-ras",
     "collectionId": "vyas-vani",
-    "index": 203,
+    "index": 206,
     "titleDevanagari": "श्री हरिराम व्यास जी ने जब कबीर दास जी के प्रति सोचा कि वह वृन्दावन रस नहीं प्राप्त कर पाए",
     "author": "श्री हरिराम व्यास जी",
     "slug": "when-shri-hariram-vyas-ji-felt-that-kabirdas-ji-has-not-been-able-to-obtained-braj-ras",
@@ -4509,7 +4583,7 @@
   {
     "id": "aaju-bdhaee-hai-brsane",
     "collectionId": "vyas-vani",
-    "index": 204,
+    "index": 207,
     "titleDevanagari": "आजु बधाई है बरसाने।",
     "author": "श्री हरिराम व्यास जी",
     "slug": "aaju-bdhaee-hai-brsane",
@@ -4535,9 +4609,33 @@
     "verseNumber": 116
   },
   {
+    "id": "shri-radhavallabh-ki-nav",
+    "collectionId": "vyas-vani",
+    "index": 208,
+    "titleDevanagari": "श्रीराधावल्लभ की नव",
+    "author": "श्री हरिराम व्यास जी",
+    "slug": "shri-radhavallabh-ki-nav",
+    "verses": [
+      {
+        "stanzaNumber": 1,
+        "linesDevanagari": [
+          "श्रीराधावल्लभ की नव-कीरति वरनत हू न निघात।",
+          "भरतखंड की सु कविमंडली वरनत हू न अघात॥",
+          "बड़े रसिक जयदेव वखानी लीला अमृत चुचात ।",
+          "(श्री) वृंदावन हरिवंश प्रसंसित, सुनि गोरी मुसकात ॥",
+          "राग सहित हरिदास कही रस नदी बही न थहात।",
+          "रसिक अनन्यनि की जूँठनि ‘व्यास’ सखी, रुचि सुचि कै खात ॥"
+        ]
+      }
+    ],
+    "chapterId": "ch-सामान्य पद",
+    "chapterName": "सामान्य पद",
+    "verseNumber": 119
+  },
+  {
     "id": "pyari-shrivrindavn-ki-rain",
     "collectionId": "vyas-vani",
-    "index": 205,
+    "index": 209,
     "titleDevanagari": "प्यारी श्रीवृन्दावन की रैन",
     "author": "श्री हरिराम व्यास जी",
     "slug": "pyari-shrivrindavn-ki-rain",
@@ -4561,9 +4659,33 @@
     "verseNumber": 127
   },
   {
+    "id": "man-bawre-tun-hari-pad-atakyau",
+    "collectionId": "vyas-vani",
+    "index": 210,
+    "titleDevanagari": "मन बावरे तूँ हरि पद अटक्यौ",
+    "author": "श्री हरिराम व्यास जी",
+    "slug": "man-bawre-tun-hari-pad-atakyau",
+    "verses": [
+      {
+        "stanzaNumber": 1,
+        "linesDevanagari": [
+          "मन बावरे तूँ हरि पद अटक्यौ।",
+          "अब, तैं साँचौ सुख पायौ तब, दुख लगि घर घर भटक्यौ ॥",
+          "भली करी तैं मोह तोरिकैं, वृंदावन कौं सटक्यौ ।",
+          "तें देख्यौ कुंजनिमें मोहन, राधा के उर लटक्यौ ॥",
+          "तेरे वस को, को न विगूच्यौ, जनमत मरत न मटक्यौ ।",
+          "व्यास दासह्वै कैं किनि उवरहु, आसा डाइन सब जग गटक्यौ ॥"
+        ]
+      }
+    ],
+    "chapterId": "ch-सामान्य पद",
+    "chapterName": "सामान्य पद",
+    "verseNumber": 129
+  },
+  {
     "id": "gaur-shyam-shobha-sagar-kou-nahin-varaparu-vyas-swamini-ki-chabhi-aagein-sakal-saroop-ugaru-vishakha-avtar-shri-hariram-vyas-shri-vyas-vani",
     "collectionId": "vyas-vani",
-    "index": 206,
+    "index": 211,
     "titleDevanagari": "गौर स्याम सोभा सागर कौ, नाँहिन वारापारु - श्री हरिराम व्यास (विशाखा अवतार) - व्यास वाणी",
     "author": "श्री हरिराम व्यास जी",
     "slug": "gaur-shyam-shobha-sagar-kou-nahin-varaparu-vyas-swamini-ki-chabhi-aagein-sakal-saroop-ugaru-vishakha-avtar-shri-hariram-vyas-shri-vyas-vani",
@@ -4583,7 +4705,7 @@
   {
     "id": "subhag-gori-ke-gore-paeen",
     "collectionId": "vyas-vani",
-    "index": 207,
+    "index": 212,
     "titleDevanagari": "सुभग गोरी के गोरे पाँइ",
     "author": "श्री हरिराम व्यास जी",
     "slug": "subhag-gori-ke-gore-paeen",
@@ -4603,7 +4725,7 @@
   {
     "id": "pyari-ju-ke-charnavind-sheetal-sukhdai",
     "collectionId": "vyas-vani",
-    "index": 208,
+    "index": 213,
     "titleDevanagari": "प्यारी जू के चरणारविन्द शीतल सुखदाई",
     "author": "श्री हरिराम व्यास जी",
     "slug": "pyari-ju-ke-charnavind-sheetal-sukhdai",
@@ -4625,7 +4747,7 @@
   {
     "id": "mohin-shyam-kau-dar-nahin-shyama-chuthata-na-aasa-teri-tuva-pada-pankaj-paras-parsat-vyas-kaha-ab-kheri-vishakha-avtar-shri-hariram-vyas-shri-vyas-vani",
     "collectionId": "vyas-vani",
-    "index": 209,
+    "index": 214,
     "titleDevanagari": "मोहिं स्याम कौ डर नहीं, श्यामा ! छूटत न आसा तेरी - श्री हरिराम व्यास (विशाखा अवतार) - व्यास वाणी",
     "author": "श्री हरिराम व्यास जी",
     "slug": "mohin-shyam-kau-dar-nahin-shyama-chuthata-na-aasa-teri-tuva-pada-pankaj-paras-parsat-vyas-kaha-ab-kheri-vishakha-avtar-shri-hariram-vyas-shri-vyas-vani",
@@ -4643,9 +4765,33 @@
     "verseNumber": 143
   },
   {
+    "id": "mn-rti-vrindavn-sau-kijai",
+    "collectionId": "vyas-vani",
+    "index": 215,
+    "titleDevanagari": "मन रति वृंदावन सौ कीजै",
+    "author": "श्री हरिराम व्यास जी",
+    "slug": "mn-rti-vrindavn-sau-kijai",
+    "verses": [
+      {
+        "stanzaNumber": 1,
+        "linesDevanagari": [
+          "मन रति वृंदावन सौ कीजै।",
+          "खायौ पीयौ भर्यौ भूँज्यौ, अब जीवन कौ फल लीजै॥",
+          "काज अकाज जानि सब आपुनौ, दाउ सँवारौ दीजै।",
+          "देखि धेनु सुनि बैनु रैनु तजि, धृक-धृक जग जौ जीजै॥",
+          "जमुना तट वंसीवट निकट, रहत जु यह तन छीजै।",
+          "वरषत स्यामास्याम रास रस, व्यास नैंन भरि पीजै॥"
+        ]
+      }
+    ],
+    "chapterId": "ch-सामान्य पद",
+    "chapterName": "सामान्य पद",
+    "verseNumber": 147
+  },
+  {
     "id": "lalita-radha-nek-manay-de",
     "collectionId": "vyas-vani",
-    "index": 210,
+    "index": 216,
     "titleDevanagari": "ललिता, राधा नेक मनायदे",
     "author": "श्री हरिराम व्यास जी",
     "slug": "lalita-radha-nek-manay-de",
@@ -4665,9 +4811,31 @@
     "verseNumber": 151
   },
   {
+    "id": "laagi-rat-radha-shriradha-naam",
+    "collectionId": "vyas-vani",
+    "index": 217,
+    "titleDevanagari": "लागी रट, राधा श्रीराधा नाम",
+    "author": "श्री हरिराम व्यास जी",
+    "slug": "laagi-rat-radha-shriradha-naam",
+    "verses": [
+      {
+        "stanzaNumber": 1,
+        "linesDevanagari": [
+          "लागी रट, राधा श्रीराधा नाम।",
+          "ढूँढ़ फिरी वृन्दावन सगरौ, नन्द ढिठौना स्याम॥",
+          "कै मोहन या खोर साँकरी, कै मोहन नँदगांम।",
+          "श्री व्यासदास की जीवन राधे, धन बरसानौ गाँम॥"
+        ]
+      }
+    ],
+    "chapterId": "ch-सामान्य पद",
+    "chapterName": "सामान्य पद",
+    "verseNumber": 159
+  },
+  {
     "id": "jason-log-adharam-kahat-hain-soi-dharam-hai-mero-log-dahine-marag-lagyon-hov-chalat-hon-dero-shri-hariram-vyas-vishakha-avtaar-vyas-vaani",
     "collectionId": "vyas-vani",
-    "index": 211,
+    "index": 218,
     "titleDevanagari": "जासौं लोग अधर्म कहत हैं सोई धर्म है मेरो - श्री हरिराम व्यास (विशाखा अवतार) - व्यास वाणी",
     "author": "श्री हरिराम व्यास जी",
     "slug": "jason-log-adharam-kahat-hain-soi-dharam-hai-mero-log-dahine-marag-lagyon-hov-chalat-hon-dero-shri-hariram-vyas-vishakha-avtaar-vyas-vaani",
@@ -4684,9 +4852,31 @@
     "verseNumber": 160
   },
   {
+    "id": "pyari-lagai-shri-vrindavan-ki-dhuri",
+    "collectionId": "vyas-vani",
+    "index": 219,
+    "titleDevanagari": "प्यारी लागै श्रीवृन्दावन की धूरि",
+    "author": "श्री हरिराम व्यास जी",
+    "slug": "pyari-lagai-shri-vrindavan-ki-dhuri",
+    "verses": [
+      {
+        "stanzaNumber": 1,
+        "linesDevanagari": [
+          "प्यारी लागै श्रीवृन्दावन की धूरि ।",
+          "राधे जू रानी मोहन राजा, राज सदा भरिपूरि ॥",
+          "कनक-कलस करुवा महमूँदी, खासा ब्रज-कमरिनु की चूरि ।",
+          "‘व्यासहिं’ श्रीहरिवंश बताई, अपनी जीवनमूरि ॥"
+        ]
+      }
+    ],
+    "chapterId": "ch-सामान्य पद",
+    "chapterName": "सामान्य पद",
+    "verseNumber": 174
+  },
+  {
     "id": "shri-radha-lalitadik-mere-jeevani-praan-aadhar-quote-by-shri-hariram-vyas",
     "collectionId": "vyas-vani",
-    "index": 212,
+    "index": 220,
     "titleDevanagari": "श्री राधा ललितादिक मेरे जीवनी प्राण आधार, सर्वेषु व्यास दास को वन है वृन्दावनहि अभार || - श्री हरिराम व्यास (विशाखा अवतार) - व्यास वाणी",
     "author": "श्री हरिराम व्यास जी",
     "slug": "shri-radha-lalitadik-mere-jeevani-praan-aadhar-quote-by-shri-hariram-vyas",
@@ -4704,9 +4894,35 @@
     "verseNumber": 181
   },
   {
+    "id": "ananyani-kaunki-parvaahi",
+    "collectionId": "vyas-vani",
+    "index": 221,
+    "titleDevanagari": "अनन्यनि कौनकी परवाहि",
+    "author": "श्री हरिराम व्यास जी",
+    "slug": "ananyani-kaunki-parvaahi",
+    "verses": [
+      {
+        "stanzaNumber": 1,
+        "linesDevanagari": [
+          "अनन्यनि कौनकी परवाहि।",
+          "कुंज-विहारीकी आसा करि, लै कमरी करवाहि॥",
+          "कोटि मुकुति सुख होत गोखरू,जबै गड़ै तरवाहि।",
+          "(श्री) वृन्दावनके देखत भाजै नैननिकी हरवाहि॥",
+          "जमुना कूल फूल फल फूलत, गोरस की भरवाहि।",
+          "निसिदिन स्याम कामवस सेवत, राधाकी घरवाहि॥",
+          "रीझत जाहि राजसी जब तब, मारत पाथर वाहि।",
+          "इतनी आस व्यास तजि भजिये, गुदी बाँधि सरवाहि॥"
+        ]
+      }
+    ],
+    "chapterId": "ch-सामान्य पद",
+    "chapterName": "सामान्य पद",
+    "verseNumber": 182
+  },
+  {
     "id": "vrindavan-ki-shobha-nirkhat-mere-nayan-sirat",
     "collectionId": "vyas-vani",
-    "index": 213,
+    "index": 222,
     "titleDevanagari": "वृन्दाबन की शोभा निऱखत मेरे नयन सिरात ।",
     "author": "श्री हरिराम व्यास जी",
     "slug": "vrindavan-ki-shobha-nirkhat-mere-nayan-sirat",
@@ -4732,7 +4948,7 @@
   {
     "id": "baj-aaju-bdhaee-brsane-men",
     "collectionId": "vyas-vani",
-    "index": 214,
+    "index": 223,
     "titleDevanagari": "बाज आजु बधाई बरसाने में।",
     "author": "श्री हरिराम व्यास जी",
     "slug": "baj-aaju-bdhaee-brsane-men",
@@ -4758,7 +4974,7 @@
   {
     "id": "pyare-vrindavan-ke-rukh-1",
     "collectionId": "vyas-vani",
-    "index": 215,
+    "index": 224,
     "titleDevanagari": "प्यारे वृन्दावन के रूख",
     "author": "श्री हरिराम व्यास जी",
     "slug": "pyare-vrindavan-ke-rukh-1",
@@ -4776,9 +4992,31 @@
     "verseNumber": 189
   },
   {
+    "id": "radhavllbhkau-hau-bhanvtau-cherau",
+    "collectionId": "vyas-vani",
+    "index": 225,
+    "titleDevanagari": "(श्री) राधावल्लभकौ हौ भांवतौ चेरौ",
+    "author": "श्री हरिराम व्यास जी",
+    "slug": "radhavllbhkau-hau-bhanvtau-cherau",
+    "verses": [
+      {
+        "stanzaNumber": 1,
+        "linesDevanagari": [
+          "(श्री) राधावल्लभ कौ हौ भांवतौ चेरौ।",
+          "राधावल्लभ कहत सुनतही, मन न नैम जम केरौ॥",
+          "राधावल्लभ वस्तु भूलि हूँ, कियौ अनत नहिं फेरौ।",
+          "राधावल्लभ व्यासदासकै सुनहुँ श्रवन दै टेरौ॥"
+        ]
+      }
+    ],
+    "chapterId": "ch-सामान्य पद",
+    "chapterName": "सामान्य पद",
+    "verseNumber": 190
+  },
+  {
     "id": "kahu-ke-bal-bhajan-hai-kahu-ke-aachar-shri-hariram-vyas-vishakya-avtar-vyas-vani-saakhi-22",
     "collectionId": "vyas-vani",
-    "index": 216,
+    "index": 226,
     "titleDevanagari": "काहू के बल भजन कौ काहू के आचार - श्री हरिराम व्यास",
     "author": "श्री हरिराम व्यास जी",
     "slug": "kahu-ke-bal-bhajan-hai-kahu-ke-aachar-shri-hariram-vyas-vishakya-avtar-vyas-vani-saakhi-22",
@@ -4798,7 +5036,7 @@
   {
     "id": "aaj-brishbhan-ke-aanand",
     "collectionId": "vyas-vani",
-    "index": 217,
+    "index": 227,
     "titleDevanagari": "आज वृषभान के आनंद।",
     "author": "श्री हरिराम व्यास जी",
     "slug": "aaj-brishbhan-ke-aanand",
@@ -4824,7 +5062,7 @@
   {
     "id": "vrindavan-ke-rookh-humaro-mat-pita-guru-bandhu-his-holiness-shri-hariram-vyas-vishakha-avtaar-vyas-vaani",
     "collectionId": "vyas-vani",
-    "index": 218,
+    "index": 228,
     "titleDevanagari": "वृन्दावन के रूख हमारो मात पिता गुरु बंधु - श्री हरिराम व्यास (विशाखा अवतार) - व्यास वाणी",
     "author": "श्री हरिराम व्यास जी",
     "slug": "vrindavan-ke-rookh-humaro-mat-pita-guru-bandhu-his-holiness-shri-hariram-vyas-vishakha-avtaar-vyas-vaani",
@@ -4841,9 +5079,28 @@
     "verseNumber": 193
   },
   {
+    "id": "vrindavan-ki-shobha-nirkhat-mere-nain-sirat",
+    "collectionId": "vyas-vani",
+    "index": 229,
+    "titleDevanagari": "वृन्दावन की सोभा निरखत मेरे नैन सिरात।",
+    "author": "श्री हरिराम व्यास जी",
+    "slug": "vrindavan-ki-shobha-nirkhat-mere-nain-sirat",
+    "verses": [
+      {
+        "stanzaNumber": 1,
+        "linesDevanagari": [
+          "वृन्दावन की सोभा निरखत मेरे नैन सिरात।कुंज निकुंज पुंज सुख बरसत हरषत सबकौ गात॥ राधा मोहन के निज मंदिर महाप्रलय नहीं जात।ब्रह्मा तें उपज्यो न अखंडित कबहूँ नाहिं नसात॥ फनिपर रवि तरि नहिं बिराट महँ नहिं संध्या नहिं प्रात।माया कालरहित नित नूतन सदा फूल फल पात॥ निरगुन सगुन ब्रह्मतें न्यारौ बिहरत सदा सुहात।ब्यास बिलास रास अद्भुत गति, निगम अगोचर बात॥"
+        ]
+      }
+    ],
+    "chapterId": "ch-सामान्य पद",
+    "chapterName": "सामान्य पद",
+    "verseNumber": 194
+  },
+  {
     "id": "aaju-vrishbhan-ke-aannd",
     "collectionId": "vyas-vani",
-    "index": 219,
+    "index": 230,
     "titleDevanagari": "आजु वृषभान के आनन्द।",
     "author": "श्री हरिराम व्यास जी",
     "slug": "aaju-vrishbhan-ke-aannd",
@@ -4869,7 +5126,7 @@
   {
     "id": "vyaas-aas-chodhu-sab-ki-kripa-kari-radhanandanadan",
     "collectionId": "vyas-vani",
-    "index": 220,
+    "index": 231,
     "titleDevanagari": "‘व्यास’ आस छाँड़हु सब ही की - श्री हरिराम व्यास (विशाखा अवतार) - व्यास वाणी",
     "author": "श्री हरिराम व्यास जी",
     "slug": "vyaas-aas-chodhu-sab-ki-kripa-kari-radhanandanadan",
@@ -4888,7 +5145,7 @@
   {
     "id": "badha-de-radha-kit-gai",
     "collectionId": "vyas-vani",
-    "index": 221,
+    "index": 232,
     "titleDevanagari": "बाधा दे राधा कित गई",
     "author": "श्री हरिराम व्यास जी",
     "slug": "badha-de-radha-kit-gai",
@@ -4910,7 +5167,7 @@
   {
     "id": "jo-kou-vrindavan-ras-chakhe-vyas-vaas-braj-ko-so-pave-jo-braj-swamini-rakhey",
     "collectionId": "vyas-vani",
-    "index": 222,
+    "index": 233,
     "titleDevanagari": "जो कोऊ वृन्दावन रस चाखे - - श्री हरिराम व्यास (विशाखा अवतार) - व्यास वाणी",
     "author": "श्री हरिराम व्यास जी",
     "slug": "jo-kou-vrindavan-ras-chakhe-vyas-vaas-braj-ko-so-pave-jo-braj-swamini-rakhey",
@@ -4930,7 +5187,7 @@
   {
     "id": "vyashhin-brahman-mati-ganon-shri-hariram-vyas",
     "collectionId": "vyas-vani",
-    "index": 223,
+    "index": 234,
     "titleDevanagari": "व्यासहिं ब्राह्मण मति गनों - श्री हरिराम व्यास",
     "author": "श्री हरिराम व्यास जी",
     "slug": "vyashhin-brahman-mati-ganon-shri-hariram-vyas",
@@ -4950,7 +5207,7 @@
   {
     "id": "vyashin-brahman-mati-ganon-hari-bhaktan-ko-das-shri-hariram-vyas",
     "collectionId": "vyas-vani",
-    "index": 224,
+    "index": 235,
     "titleDevanagari": "व्यासहिं ब्राह्मण मति गनौं हरि भक्तन को दास - श्री हरिराम व्यास",
     "author": "श्री हरिराम व्यास जी",
     "slug": "vyashin-brahman-mati-ganon-hari-bhaktan-ko-das-shri-hariram-vyas",
@@ -4970,7 +5227,7 @@
   {
     "id": "pranay-kop-boli-kitav-apradh-kiye-tain-mere-param-udaar-vyaas-ki-swamini-chaadi-diye-kari-chere-shri-hariram-vyas-vishakha-avtaar-vyas-vani",
     "collectionId": "vyas-vani",
-    "index": 225,
+    "index": 236,
     "titleDevanagari": "प्रनय कोप बोली, कितव अपराध किये तें मेरे - श्री हरिराम व्यास (विशाखा अवतार) - व्यास वाणी",
     "author": "श्री हरिराम व्यास जी",
     "slug": "pranay-kop-boli-kitav-apradh-kiye-tain-mere-param-udaar-vyaas-ki-swamini-chaadi-diye-kari-chere-shri-hariram-vyas-vishakha-avtaar-vyas-vani",
@@ -4990,7 +5247,7 @@
   {
     "id": "ek-pakori-sab-jag-chhutyo",
     "collectionId": "vyas-vani",
-    "index": 226,
+    "index": 237,
     "titleDevanagari": "एक पकौरी सब जग छूट्यौ ।",
     "author": "श्री हरिराम व्यास जी",
     "slug": "ek-pakori-sab-jag-chhutyo",
@@ -5009,7 +5266,7 @@
   {
     "id": "vyas-hin-aas-shyam-shyama-son-shri-hariram-vyas",
     "collectionId": "vyas-vani",
-    "index": 227,
+    "index": 238,
     "titleDevanagari": "व्यास हिं आस श्याम श्यामा सों - श्री हरिराम व्यास",
     "author": "श्री हरिराम व्यास जी",
     "slug": "vyas-hin-aas-shyam-shyama-son-shri-hariram-vyas",
@@ -5026,9 +5283,28 @@
     "verseNumber": 217
   },
   {
+    "id": "lal-ko-nachan-sikhvat-pyari",
+    "collectionId": "vyas-vani",
+    "index": 239,
+    "titleDevanagari": "लाल को नाचन सिखवत प्यारी",
+    "author": "श्री हरिराम व्यास जी",
+    "slug": "lal-ko-nachan-sikhvat-pyari",
+    "verses": [
+      {
+        "stanzaNumber": 1,
+        "linesDevanagari": [
+          "लाल को नाचन सिखवत प्यारी । जैसोई सुभग बन्यो श्रीवृंदावन तैसी शरद उजियारी ॥ मान गुमान लकुट लिये ठाढी, डरपत कुंज बिहारी । थेई थेई करत लाल, मनमोहन उरप तुरंप गति न्यारी ॥ वंशीवट यमुना तट,कुंजन रहस रच्यो गिरिधारी । कोउ मृदंग कोड वीण बजावत कोई हँसत दै तारी ॥ छविसो गावत खडी नचावत रोम रोम बलिहारी। देख देख ब्रह्मादिक नारद अचरज सोच विचारी ॥ व्यास स्वामिनी सो छविनिरखत रीझ देत करतारी ॥"
+        ]
+      }
+    ],
+    "chapterId": "ch-सामान्य पद",
+    "chapterName": "सामान्य पद",
+    "verseNumber": 218
+  },
+  {
     "id": "vrindavan-na-tajai-adhikaari-shri-hariram-vyas-vishakha-avtaar-vyas-vani",
     "collectionId": "vyas-vani",
-    "index": 228,
+    "index": 240,
     "titleDevanagari": "वृन्दावन न तजै अधिकारी - श्री हरिराम व्यास (विशाखा अवतार) - व्यास वाणी",
     "author": "श्री हरिराम व्यास जी",
     "slug": "vrindavan-na-tajai-adhikaari-shri-hariram-vyas-vishakha-avtaar-vyas-vani",
@@ -5048,7 +5324,7 @@
   {
     "id": "dekh-sakhi-aaj-banyo-shri-vrindavipin-samaj",
     "collectionId": "vyas-vani",
-    "index": 229,
+    "index": 241,
     "titleDevanagari": "देख सखि आज बन्यो श्री वृंदाविपिन समाज ।",
     "author": "श्री हरिराम व्यास जी",
     "slug": "dekh-sakhi-aaj-banyo-shri-vrindavipin-samaj",
@@ -5076,7 +5352,7 @@
   {
     "id": "subhag-gori-ke-gore-paeen-shri-hariram-vyas-vyas-vani-purvardh-80",
     "collectionId": "vyas-vani",
-    "index": 230,
+    "index": 242,
     "titleDevanagari": "सुभग गोरी के गोरे पाँइ - रसिक अनन्य श्री हरिराम व्यास",
     "author": "श्री हरिराम व्यास जी",
     "slug": "subhag-gori-ke-gore-paeen-shri-hariram-vyas-vyas-vani-purvardh-80",
@@ -5096,7 +5372,7 @@
   {
     "id": "dhni-vrishbhanu-dhny-brsano-dhni-radha-ki-may",
     "collectionId": "vyas-vani",
-    "index": 231,
+    "index": 243,
     "titleDevanagari": "धनि वृषभानु धन्य बरसानो, धनि राधा की माय",
     "author": "श्री हरिराम व्यास जी",
     "slug": "dhni-vrishbhanu-dhny-brsano-dhni-radha-ki-may",
@@ -5118,7 +5394,7 @@
   {
     "id": "param-dhan-radhey-naam-adhaar-jasu-shyam-murali-mah-terat-sumirat-barambar-shri-hariram-vyas",
     "collectionId": "vyas-vani",
-    "index": 232,
+    "index": 244,
     "titleDevanagari": "जाकौ श्याम मुरली में टेरत, सुमिरत बारम्बार - श्री हरिराम व्यास (विशाखा अवतार) - व्यास वाणी",
     "author": "श्री हरिराम व्यास जी",
     "slug": "param-dhan-radhey-naam-adhaar-jasu-shyam-murali-mah-terat-sumirat-barambar-shri-hariram-vyas",
@@ -5142,7 +5418,7 @@
   {
     "id": "nav-kunvar-chakra-chudha-nripati-sanvaro",
     "collectionId": "vyas-vani",
-    "index": 233,
+    "index": 245,
     "titleDevanagari": "नव कुँवर चक्र चूडा नृपति सांवरो",
     "author": "श्री हरिराम व्यास जी",
     "slug": "nav-kunvar-chakra-chudha-nripati-sanvaro",
@@ -5168,7 +5444,7 @@
   {
     "id": "vrindavan-ke-raja-hai-dou-shyam-radhika-rani",
     "collectionId": "vyas-vani",
-    "index": 234,
+    "index": 246,
     "titleDevanagari": "वृंदावन के राजा हैं दोउ श्याम राधिका रानी ।",
     "author": "श्री हरिराम व्यास जी",
     "slug": "vrindavan-ke-raja-hai-dou-shyam-radhika-rani",
@@ -5192,7 +5468,7 @@
   {
     "id": "jb-jb-kaundht-damini",
     "collectionId": "vyas-vani",
-    "index": 235,
+    "index": 247,
     "titleDevanagari": "जब जब कौंधत दामिनी",
     "author": "श्री हरिराम व्यास जी",
     "slug": "jb-jb-kaundht-damini",
@@ -5214,7 +5490,7 @@
   {
     "id": "param-dhan-radha-naam-aadhar",
     "collectionId": "vyas-vani",
-    "index": 236,
+    "index": 248,
     "titleDevanagari": "परम धन राधा नाम आधार l",
     "author": "श्री हरिराम व्यास जी",
     "slug": "param-dhan-radha-naam-aadhar",
@@ -5238,7 +5514,7 @@
   {
     "id": "shri-vrindavan-ki-sobha-dekhat-virale-sadhu-siraat-ihi-ras-tinke-tan-mann-rache-tinhe-na-aur-suhaat-shri-hariram-vyas-vishakha-avtar-vyas-vani",
     "collectionId": "vyas-vani",
-    "index": 237,
+    "index": 249,
     "titleDevanagari": "श्री वृन्दावन की सोभा देखत विरले साधु सिरात - श्री हरिराम व्यास - व्यास वाणी",
     "author": "श्री हरिराम व्यास जी",
     "slug": "shri-vrindavan-ki-sobha-dekhat-virale-sadhu-siraat-ihi-ras-tinke-tan-mann-rache-tinhe-na-aur-suhaat-shri-hariram-vyas-vishakha-avtar-vyas-vani",
@@ -5258,7 +5534,7 @@
   {
     "id": "nchvn-sikhvt-pyari-piy-kau",
     "collectionId": "vyas-vani",
-    "index": 238,
+    "index": 250,
     "titleDevanagari": "नचवन सिखवत प्यारी पिय कौ",
     "author": "श्री हरिराम व्यास जी",
     "slug": "nchvn-sikhvt-pyari-piy-kau",
@@ -5282,7 +5558,7 @@
   {
     "id": "vrindavan-ki-shobha-dekhat-mere-nain-siraat-shri-hariram-vyas-vishakha-avtar-vyas-vani",
     "collectionId": "vyas-vani",
-    "index": 239,
+    "index": 251,
     "titleDevanagari": "\"वृन्दावन की शोभा देखत मेरे नैन सिरात |\" - श्री हरिराम व्यास (विशाखा अवतार) - व्यास वाणी",
     "author": "श्री हरिराम व्यास जी",
     "slug": "vrindavan-ki-shobha-dekhat-mere-nain-siraat-shri-hariram-vyas-vishakha-avtar-vyas-vani",
@@ -5299,9 +5575,31 @@
     "verseNumber": 239
   },
   {
+    "id": "shriradhavallabh-tum-mere-hita",
+    "collectionId": "vyas-vani",
+    "index": 252,
+    "titleDevanagari": "श्रीराधावल्लभ तुम मेरे हित",
+    "author": "श्री हरिराम व्यास जी",
+    "slug": "shriradhavallabh-tum-mere-hita",
+    "verses": [
+      {
+        "stanzaNumber": 1,
+        "linesDevanagari": [
+          "श्रीराधावल्लभ तुम मेरे हित।",
+          "और सबै स्वारथ के संगी, गुर चोपरी दै पोषत पितु॥",
+          "यह मैं जानि सबनि सौं तोरी, तुमसौं जोरी दै चरनन चितु।",
+          "इतनी आस व्यास की पुजवहु, ज्यौं चातिक पोषत पावस-रितु॥"
+        ]
+      }
+    ],
+    "chapterId": "ch-सामान्य पद",
+    "chapterName": "सामान्य पद",
+    "verseNumber": 241
+  },
+  {
     "id": "vyas-swamini-shyam-bhamini-vrindavanchand-ujiyari-shri-hariram-vyas",
     "collectionId": "vyas-vani",
-    "index": 240,
+    "index": 253,
     "titleDevanagari": "व्यास स्वामिनि श्याम भामिनि वृन्दावनचंद उजियारी - श्री हरिराम व्यास",
     "author": "श्री हरिराम व्यास जी",
     "slug": "vyas-swamini-shyam-bhamini-vrindavanchand-ujiyari-shri-hariram-vyas",
@@ -5320,7 +5618,7 @@
   {
     "id": "piy-kaun-nanchn-sikhbt-pyari",
     "collectionId": "vyas-vani",
-    "index": 241,
+    "index": 254,
     "titleDevanagari": "पिय कौं नाँचन सिखबत प्यारी",
     "author": "श्री हरिराम व्यास जी",
     "slug": "piy-kaun-nanchn-sikhbt-pyari",

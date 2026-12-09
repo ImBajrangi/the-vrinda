@@ -243,9 +243,89 @@
     ]
   },
   {
-    "id": "kaun-chatur-juvati-priya-shri-harivansh-mahaprabhu-shri-hit-chaurasi-6",
+    "id": "aaju-prabhaat-lata-mandir-mein-shri-harivansh-mahaprabhu-shri-hit-chaurasi-5",
     "collectionId": "hit-chaurasi",
     "index": 5,
+    "verseNumber": 5,
+    "titleDevanagari": "आजु प्रभात लता-मंदिर में - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 5) (विभास)",
+    "author": "श्री हित हरिवंश महाप्रभु",
+    "rag": "विभास",
+    "slug": "aaju-prabhaat-lata-mandir-mein-shri-harivansh-mahaprabhu-shri-hit-chaurasi-5",
+    "chapterId": "hit-chaurasi",
+    "chapterName": "श्री हित चौरासी",
+    "verses": [
+      {
+        "stanzaNumber": 1,
+        "linesDevanagari": [
+          "आजु प्रभात लता-मंदिर में,",
+          "सुख बरसत अति हरषि युगल वर ।"
+        ],
+        "linesTransliteration": [
+          "aaju prabhaat lata-mandir mein,",
+          "sukh barasat ati harashi yugal var"
+        ]
+      },
+      {
+        "stanzaNumber": 2,
+        "linesDevanagari": [
+          "गौर श्याम अभिराम रंगभरे,",
+          "लटकि-लटकि पग धरत अवनि पर ॥"
+        ],
+        "linesTransliteration": [
+          "gaur shyaam abhiraam rangabhare,",
+          "lataki-lataki pag dharat avani par"
+        ]
+      },
+      {
+        "stanzaNumber": 3,
+        "linesDevanagari": [
+          "कुच-कुमकुम रंजित मालावलि,",
+          "सुरत नाथ श्रीश्याम धाम धर ।"
+        ],
+        "linesTransliteration": [
+          "kuch-kumakum ranjit maalaavali,",
+          "surat naath shreeshyaam dhaam dhar"
+        ]
+      },
+      {
+        "stanzaNumber": 4,
+        "linesDevanagari": [
+          "प्रिया प्रेम के अंक अलंकृत,",
+          "चित्रित चतुर-शिरोमणि निजकर ॥"
+        ],
+        "linesTransliteration": [
+          "priya prem ke ank alankrt,",
+          "chitrit chatur-shiromani nijakar"
+        ]
+      },
+      {
+        "stanzaNumber": 5,
+        "linesDevanagari": [
+          "दम्पति अति अनुराग मुदित कल,",
+          "गान करत मन हरत परस्पर ।"
+        ],
+        "linesTransliteration": [
+          "dampati ati anuraag mudit kal,",
+          "gaan karat man harat paraspar"
+        ]
+      },
+      {
+        "stanzaNumber": 6,
+        "linesDevanagari": [
+          "(जैश्री) हित हरिवंश प्रशंस-परायण,",
+          "गायन अलि सुर देत मधुर तर ॥"
+        ],
+        "linesTransliteration": [
+          "(jaishree) hit harivansh prashans-paraayan,",
+          "gaayan ali sur det madhur tar"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kaun-chatur-juvati-priya-shri-harivansh-mahaprabhu-shri-hit-chaurasi-6",
+    "collectionId": "hit-chaurasi",
+    "index": 6,
     "verseNumber": 6,
     "titleDevanagari": "कौन चतुर जुवती प्रिया - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 6) (विभास)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -303,7 +383,7 @@
   {
     "id": "aaju-nikunj-manju-mein-khelat-naval-kishor-naveel-kisori-shri-hita-harivansh-mahaprabhu-hit-chaturasi-7",
     "collectionId": "hit-chaurasi",
-    "index": 6,
+    "index": 7,
     "verseNumber": 7,
     "titleDevanagari": "आजु निकुंज मंजु में खेलत - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 7) (विभास)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -427,7 +507,7 @@
   {
     "id": "ati-hi-arun-tere-nayan-nalin-ri-shri-harivansh-mahaprabhu-shri-hit-chaurasi-8",
     "collectionId": "hit-chaurasi",
-    "index": 7,
+    "index": 8,
     "verseNumber": 8,
     "titleDevanagari": "अति ही अरुण तेरे नैंन नलिन री - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 8) (बिलावल)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -483,7 +563,7 @@
   {
     "id": "bani-shri-radha-mohan-ki-jori-shri-hita-harivansh-mahaprabhu-from-hit-chaturasi-09",
     "collectionId": "hit-chaurasi",
-    "index": 8,
+    "index": 9,
     "verseNumber": 9,
     "titleDevanagari": "बनी श्रीराधा मोहन (जू) की जोरी - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 9) (बिलावल)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -561,7 +641,7 @@
   {
     "id": "aaju-naagari-kisor-bhaanvti-vichitra-jor-shri-hit-harivansh-mahaprabhu-shri-hit-chaurasi-10",
     "collectionId": "hit-chaurasi",
-    "index": 9,
+    "index": 10,
     "verseNumber": 10,
     "titleDevanagari": "आजु नागरी-किशोर भाँवती विचित्र जोर - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 10) (सारंग)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -619,7 +699,7 @@
   {
     "id": "mohan-laal-ke-rang-raanchi",
     "collectionId": "hit-chaurasi",
-    "index": 10,
+    "index": 11,
     "verseNumber": 11,
     "titleDevanagari": "मंजुल कल कुंज देश राधा हरि विशद वेश - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 11) (सारंग)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -699,7 +779,7 @@
   {
     "id": "khelat-raas-rasik-brajmandan",
     "collectionId": "hit-chaurasi",
-    "index": 11,
+    "index": 12,
     "verseNumber": 12,
     "titleDevanagari": "चलहि राधिके सुजान तेरे हित सुख निधान - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 12) (सारंग)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -779,7 +859,7 @@
   {
     "id": "haun-apne-motin-lar-povati-shri-harivansh-mahaprabhu-shri-hit-chaurasi-13",
     "collectionId": "hit-chaurasi",
-    "index": 12,
+    "index": 13,
     "verseNumber": 13,
     "titleDevanagari": "नन्द के लाल हरयौ मन मोर - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 13) (सारंग)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -857,7 +937,7 @@
   {
     "id": "adhar-arun-tere-kaise-kai-duraoon-shri-hita-harivansh-mahaprabhu-shri-hit-chaurasi-14",
     "collectionId": "hit-chaurasi",
-    "index": 13,
+    "index": 14,
     "verseNumber": 14,
     "titleDevanagari": "अधर अरुण तेरे कैसे कै दुराऊँ - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 14) (सारंग)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -935,7 +1015,7 @@
   {
     "id": "surat-ant-chhabi-barani-na-jaai",
     "collectionId": "hit-chaurasi",
-    "index": 14,
+    "index": 15,
     "verseNumber": 15,
     "titleDevanagari": "अपनी बात मोसौं कहि री भामिनी - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 15) (सारंग)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -1015,7 +1095,7 @@
   {
     "id": "aaju-dekhiyat-hai-ho-pyari-rang-bhari",
     "collectionId": "hit-chaurasi",
-    "index": 15,
+    "index": 16,
     "verseNumber": 16,
     "titleDevanagari": "आजु मेरे कहे चलौ मृगनैंनी - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 16) (सारंग)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -1093,7 +1173,7 @@
   {
     "id": "aaju-dekhi-vraj-sundari-mohan-bani-keli-shri-hit-harivansh-mahaprabhu-shri-hit-chaurasi-17",
     "collectionId": "hit-chaurasi",
-    "index": 16,
+    "index": 17,
     "verseNumber": 17,
     "titleDevanagari": "आजु देखि ब्रजसुन्दरी मोहन बनी केलि - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 17) (टोड़ी)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -1149,7 +1229,7 @@
   {
     "id": "jhoolain-dou-bhare-saneh",
     "collectionId": "hit-chaurasi",
-    "index": 17,
+    "index": 18,
     "verseNumber": 18,
     "titleDevanagari": "सुनि मेरौ बचन छबीली राधा - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 18) (टोड़ी)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -1218,7 +1298,7 @@
   {
     "id": "jhulat-dou-naval-kishor",
     "collectionId": "hit-chaurasi",
-    "index": 18,
+    "index": 19,
     "verseNumber": 19,
     "titleDevanagari": "खेलत रास रसिक ब्रज-मण्डन - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 19) (टोड़ी)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -1309,7 +1389,7 @@
   {
     "id": "mohanlal-ke-rasmaati-shri-hita-harivansh-mahaprabhu-shri-hit-chaurasi-20",
     "collectionId": "hit-chaurasi",
-    "index": 19,
+    "index": 20,
     "verseNumber": 20,
     "titleDevanagari": "मोहनलाल के रसमाती - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 20) (धनाश्री)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -1409,7 +1489,7 @@
   {
     "id": "tere-nainn-karat-dou-chaari-shri-hita-harivansh-mahaprabhu-shri-hit-chaurasi-21",
     "collectionId": "hit-chaurasi",
-    "index": 20,
+    "index": 21,
     "verseNumber": 21,
     "titleDevanagari": "तेरे नैंन करत दोऊ चारी - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 21) (धनाश्री)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -1487,7 +1567,7 @@
   {
     "id": "nainani-par-varaun-kotik-khanjan-shri-harivansh-mahaprabhu-shri-hit-chaurasi-22",
     "collectionId": "hit-chaurasi",
-    "index": 21,
+    "index": 22,
     "verseNumber": 22,
     "titleDevanagari": "नैंनन पर वारौं कोटिक खंजन - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 22) (धनाश्री)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -1543,7 +1623,7 @@
   {
     "id": "radha-pyari-tere-nain-salol-shri-hita-harivansh-mahaprabhu-shri-hit-chaurasi-23",
     "collectionId": "hit-chaurasi",
-    "index": 22,
+    "index": 23,
     "verseNumber": 23,
     "titleDevanagari": "राधा प्यारी तेरे नैंन सलोल - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 23) (धनाश्री)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -1621,7 +1701,7 @@
   {
     "id": "aaju-gopal-raas-ras-khelat-shri-hita-harivansh-mahaprabhu-shri-hit-chaurasi-24",
     "collectionId": "hit-chaurasi",
-    "index": 23,
+    "index": 24,
     "verseNumber": 24,
     "titleDevanagari": "आजु गोपाल रास रस खेलत - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 24) (धनाश्री)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -1701,7 +1781,7 @@
   {
     "id": "aaj-niki-bani-shri-radhika-nagri-shri-hita-harivansh-mahaprabhu-from-hita-chaurasi-25",
     "collectionId": "hit-chaurasi",
-    "index": 24,
+    "index": 25,
     "verseNumber": 25,
     "titleDevanagari": "आजु नीकी बनी (श्री) राधिका नागरी - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 25) (धनाश्री)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -1757,7 +1837,7 @@
   {
     "id": "mohani-madan-gopal-ki-bansuri",
     "collectionId": "hit-chaurasi",
-    "index": 25,
+    "index": 26,
     "verseNumber": 26,
     "titleDevanagari": "मोहनी मदन गोपाल की बाँसुरी - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 26) (धनाश्री)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -1835,7 +1915,7 @@
   {
     "id": "haun-bali-jaoon-naagri-shyam-27",
     "collectionId": "hit-chaurasi",
-    "index": 26,
+    "index": 27,
     "verseNumber": 27,
     "titleDevanagari": "मधुऋतु वृन्दावन आनन्द न थोर - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 27) (धनाश्री)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -1948,7 +2028,7 @@
   {
     "id": "radhe-dekhi-van-ki-baat-shri-hit-harivansh-mahaprabhu-hit-chaurasi-28",
     "collectionId": "hit-chaurasi",
-    "index": 27,
+    "index": 28,
     "verseNumber": 28,
     "titleDevanagari": "राधे देखि वन की बात - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 28) (धनाश्री)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -1995,7 +2075,7 @@
   {
     "id": "braj-nav-taruni-kadamb-mukut-mani-syama-aaju-bani",
     "collectionId": "hit-chaurasi",
-    "index": 28,
+    "index": 29,
     "verseNumber": 29,
     "titleDevanagari": "ब्रज नव तरुणि-कदम्ब मुकुटमणि श्यामा आजु बनी - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 29) (धनाश्री)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -2108,7 +2188,7 @@
   {
     "id": "madhuritu-vrindavan-aanand-na-thor",
     "collectionId": "hit-chaurasi",
-    "index": 29,
+    "index": 30,
     "verseNumber": 30,
     "titleDevanagari": "देखत नवनिकुंज सुनि सजनी लागत है अति चारु - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 30) (बसंत)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -2221,7 +2301,7 @@
   {
     "id": "aaju-ati-rajat-dampati-bhor",
     "collectionId": "hit-chaurasi",
-    "index": 30,
+    "index": 31,
     "verseNumber": 31,
     "titleDevanagari": "आज अति राजत दम्पति भोर - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 31) (बसंत)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -2279,7 +2359,7 @@
   {
     "id": "aaju-ban-kridat-syama-syam",
     "collectionId": "hit-chaurasi",
-    "index": 31,
+    "index": 32,
     "verseNumber": 32,
     "titleDevanagari": "आजु वन क्रीड़त श्यामा-श्याम - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 32) (बसंत)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -2337,7 +2417,7 @@
   {
     "id": "aaju-ban-rajat-jugal-kishor-shri-harivansh-mahaprabhu-shri-hit-chaurasi-33",
     "collectionId": "hit-chaurasi",
-    "index": 32,
+    "index": 33,
     "verseNumber": 33,
     "titleDevanagari": "आजु वन राजत जुगल किशोर - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 33) (बसंत)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -2384,7 +2464,7 @@
   {
     "id": "mohan-madan-tribhangi-mohan-muni-man-rangi",
     "collectionId": "hit-chaurasi",
-    "index": 33,
+    "index": 34,
     "verseNumber": 34,
     "titleDevanagari": "वन की कुंजन-कुंजन डोलन - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 34) (बसंत)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -2462,7 +2542,7 @@
   {
     "id": "aaju-ban-neekau-raas-banayau",
     "collectionId": "hit-chaurasi",
-    "index": 34,
+    "index": 35,
     "verseNumber": 35,
     "titleDevanagari": "झूलत दोऊ नवल किशोर - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 35) (बसंत)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -2531,7 +2611,7 @@
   {
     "id": "vegi-chalahi-uthi-gaharu-karati-kat",
     "collectionId": "hit-chaurasi",
-    "index": 35,
+    "index": 36,
     "verseNumber": 36,
     "titleDevanagari": "आज वन नीकौ रास बनायौ - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 36) (बसंत)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -2611,7 +2691,7 @@
   {
     "id": "khelyo-laal-chaahat-ravan",
     "collectionId": "hit-chaurasi",
-    "index": 36,
+    "index": 37,
     "verseNumber": 37,
     "titleDevanagari": "चलहि किन मानिनि कुंज कुटीर - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 37) (बसंत)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -2669,7 +2749,7 @@
   {
     "id": "aaju-tau-juvati-tero-vadan-aanand-bharyau",
     "collectionId": "hit-chaurasi",
-    "index": 37,
+    "index": 38,
     "verseNumber": 38,
     "titleDevanagari": "बेगि चलहि उठि गहर करत कत निकुंज बुलावत लाल - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 38) (बसंत)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -2716,7 +2796,7 @@
   {
     "id": "aaju-sakhi-ban-mein-ju-bane-prabhu-nachat-hain-braj-mandan",
     "collectionId": "hit-chaurasi",
-    "index": 38,
+    "index": 39,
     "verseNumber": 39,
     "titleDevanagari": "खेल्यौ लाल चाहत रवन - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 39) (बसंत)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -2763,7 +2843,7 @@
   {
     "id": "baithe-laal-nikunj-bhavan-shri-hita-harivansh-mahaprabhu-shri-hit-chaurasi-40",
     "collectionId": "hit-chaurasi",
-    "index": 39,
+    "index": 40,
     "verseNumber": 40,
     "titleDevanagari": "बैठे लाल निकुंज भवन - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 40) (सारंग)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -2810,7 +2890,7 @@
   {
     "id": "preeti-ki-reeti-rangeelo-hi-jaane-shri-hita-harivansh-mahaprabhu-hit-chaturasi-41",
     "collectionId": "hit-chaurasi",
-    "index": 40,
+    "index": 41,
     "verseNumber": 41,
     "titleDevanagari": "प्रीति की रीति रँगीलौई जानै - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 41) (सारंग)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -2857,7 +2937,7 @@
   {
     "id": "priti-na-kahu-ki-kani-bicharai-shri-hita-harivansh-mahaprabhu-shri-hit-chaurasi-42",
     "collectionId": "hit-chaurasi",
-    "index": 41,
+    "index": 42,
     "verseNumber": 42,
     "titleDevanagari": "प्रीति न काहू की कानि विचारै - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 42) (सारंग)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -2904,7 +2984,7 @@
   {
     "id": "ati-nagari-vrishbhanu-kishori-shri-hita-harivansh-mahaprabhu-shri-hita-chaurasi-43",
     "collectionId": "hit-chaurasi",
-    "index": 42,
+    "index": 43,
     "verseNumber": 43,
     "titleDevanagari": "अति नागरि वृषभानु किशोरी - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 43) (सारंग)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -2982,7 +3062,7 @@
   {
     "id": "chali-sundari-boli-vrindavan-shri-hita-harivansh-mahaprabhu-shri-hit-chaurasi-44",
     "collectionId": "hit-chaurasi",
-    "index": 43,
+    "index": 44,
     "verseNumber": 44,
     "titleDevanagari": "चलि सुन्दरि बोली वृन्दावन - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 44) (सारंग)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -3060,7 +3140,7 @@
   {
     "id": "aavati-shri-vrishbhanu-dulari-shri-hita-harivansh-mahaprabhu-hit-chaurasi-45",
     "collectionId": "hit-chaurasi",
-    "index": 44,
+    "index": 45,
     "verseNumber": 45,
     "titleDevanagari": "आवत श्रीवृषभानु दुलारी - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 45) (सारंग)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -3129,7 +3209,7 @@
   {
     "id": "tere-hit-lain-aai-ban-te-syam-pathai",
     "collectionId": "hit-chaurasi",
-    "index": 45,
+    "index": 46,
     "verseNumber": 46,
     "titleDevanagari": "विपिन घन कुंज रति केलि भुज मेलि रुचि - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 46) (सारंग)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -3187,7 +3267,7 @@
   {
     "id": "van-ki-lila-lalahin-bhavai-shri-hita-harivansh-mahaprabhu-shri-hit-chaurasi-47",
     "collectionId": "hit-chaurasi",
-    "index": 46,
+    "index": 47,
     "verseNumber": 47,
     "titleDevanagari": "बन की लीला लालहि भावै - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 47) (सारंग)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -3234,7 +3314,7 @@
   {
     "id": "bani-vrishbhanu-nandini-aaju-shri-hita-harivansh-mahaprabhu-hita-chaurasi-48",
     "collectionId": "hit-chaurasi",
-    "index": 47,
+    "index": 48,
     "verseNumber": 48,
     "titleDevanagari": "बनी वृषभानु नन्दिनी आजु - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 48) (सारंग)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -3281,7 +3361,7 @@
   {
     "id": "vrishbhanu-nandini-madhur-kal-gaavai",
     "collectionId": "hit-chaurasi",
-    "index": 48,
+    "index": 49,
     "verseNumber": 49,
     "titleDevanagari": "देखि सखी राधा पिय केलि - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 49) (सारंग)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -3359,7 +3439,7 @@
   {
     "id": "dekhi-sakhi-radha-piya-keli",
     "collectionId": "hit-chaurasi",
-    "index": 49,
+    "index": 50,
     "verseNumber": 50,
     "titleDevanagari": "नवलनागरि नवल नागर किशोर मिलि - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 50) (सारंग)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -3439,7 +3519,7 @@
   {
     "id": "daan-dai-ri-naval-kisori",
     "collectionId": "hit-chaurasi",
-    "index": 50,
+    "index": 51,
     "verseNumber": 51,
     "titleDevanagari": "दान दै री नवल किशोरी - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 51) (सारंग)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -3517,7 +3597,7 @@
   {
     "id": "jai-shri-hit-harivansh-prataap-roop-gun-vay-bal-syaam-ujagar-jaaki-bhroo-vilaas-bas-pasuriv-din-vithakat-ras-saagar-shri-hita-harivansh-mahaprabhu-hit-chaturasi-52",
     "collectionId": "hit-chaurasi",
-    "index": 51,
+    "index": 52,
     "verseNumber": 52,
     "titleDevanagari": "देखौ माई सुन्दरता की सींवाँ - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 52) (मल्हार)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -3617,7 +3697,7 @@
   {
     "id": "dekho-mai-abla-ke-bal-rasi-shri-hita-harivansh-mahaprabhu-shri-hita-chaurasi-53",
     "collectionId": "hit-chaurasi",
-    "index": 52,
+    "index": 53,
     "verseNumber": 53,
     "titleDevanagari": "देखौ माई अबला कै बल-रासि - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 53) (मल्हार)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -3664,7 +3744,7 @@
   {
     "id": "nayo-neh-nava-rang-nayo-ras-shri-hita-harivansh-mahaprabhu-shri-hita-chaturasi",
     "collectionId": "hit-chaurasi",
-    "index": 53,
+    "index": 54,
     "verseNumber": 54,
     "titleDevanagari": "नयौ नेह नव रंग नयौ रस नवल श्याम वृषभानु किशोरी - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 54) (मल्हार)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -3711,7 +3791,7 @@
   {
     "id": "aju-dou-damini-mili-bahasin-shri-hit-harivansh-mahaprabhu-shri-hit-chaurasi-55",
     "collectionId": "hit-chaurasi",
-    "index": 54,
+    "index": 55,
     "verseNumber": 55,
     "titleDevanagari": "आजु दोऊ दामिनि मिलि बहसी - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 55) (मल्हार)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -3758,7 +3838,7 @@
   {
     "id": "haun-bali-jaoon-naagri-shyam-shri-hit-harivansh-mahaprabhu-hit-chaurasi-56",
     "collectionId": "hit-chaurasi",
-    "index": 55,
+    "index": 56,
     "verseNumber": 56,
     "titleDevanagari": "हौं बलिजाँऊ नागरी श्याम - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 56) (मल्हार)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -3814,7 +3894,7 @@
   {
     "id": "pratham-jathamati-pranaun-vrindavan-ati-ramya-shri-radhika-kripa-binu-sabke-manani-agamya-shri-hita-harivansh-mahaprabhu-hita-chaturasi-57",
     "collectionId": "hit-chaurasi",
-    "index": 56,
+    "index": 57,
     "verseNumber": 57,
     "titleDevanagari": "प्रथम यथामति प्रणऊँ श्रीवृन्दावन अति रम्य - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 57) (मल्हार)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -3993,7 +4073,7 @@
   {
     "id": "vallavi-su-kanak-vallari-tamaal-syam-sang",
     "collectionId": "hit-chaurasi",
-    "index": 57,
+    "index": 58,
     "verseNumber": 58,
     "titleDevanagari": "तेरे हित लैन आई वन तें श्याम पठाई - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 58) (मल्हार)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -4073,7 +4153,7 @@
   {
     "id": "yah-ju-ek-man-bahut-thaur-kari-shri-harivansh-mahaprabhu-shri-hit-chaurasi-59",
     "collectionId": "hit-chaurasi",
-    "index": 58,
+    "index": 59,
     "verseNumber": 59,
     "titleDevanagari": "यह जु एक मन बहुत ठौर करि कहि कौनें सचु पायौ - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 59) (गौरी)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -4120,7 +4200,7 @@
   {
     "id": "kaha-kaho-ina-nainan-ki-baat-shri-hita-harivansh-mahaprabhu-hita-chaurasi-61",
     "collectionId": "hit-chaurasi",
-    "index": 59,
+    "index": 60,
     "verseNumber": 60,
     "titleDevanagari": "कहा कहौं इन नैंनन की बात - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 60) (गौरी)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -4167,7 +4247,7 @@
   {
     "id": "hita-harivansh-prapanch-banch-sab-kaal-vyaal-ko-khaayo-yeh-jiya-jaani-shyam-shyama-pada-kamal-sangi-sira-naayo-shri-hita-harivansh-mahaprabhu",
     "collectionId": "hit-chaurasi",
-    "index": 60,
+    "index": 61,
     "verseNumber": 61,
     "titleDevanagari": "आजु सखी वन में जु बने प्रभु नाचत हैं ब्रजमंडन - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 61) (गौरी)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -4214,7 +4294,7 @@
   {
     "id": "mohini-mohan-range-prem-surang",
     "collectionId": "hit-chaurasi",
-    "index": 61,
+    "index": 62,
     "verseNumber": 62,
     "titleDevanagari": "खेलत रास दुलहिनी दूलहु - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 62) (गौरी)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -4314,7 +4394,7 @@
   {
     "id": "chhandidain-maanini-maan-man-dharibau",
     "collectionId": "hit-chaurasi",
-    "index": 62,
+    "index": 63,
     "verseNumber": 63,
     "titleDevanagari": "मोहन मदन त्रिभंगी मोहन मुनि-मन-रंगी - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 63) (गौरी)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -4438,7 +4518,7 @@
   {
     "id": "bainu-maai-baajai-bansivat-shri-hita-harivansh-mahaprabhu-shri-hit-chaurasi-64",
     "collectionId": "hit-chaurasi",
-    "index": 63,
+    "index": 64,
     "verseNumber": 64,
     "titleDevanagari": "बेनु माई बाजै वंशीवट - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 64) (गौरी)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -4516,7 +4596,7 @@
   {
     "id": "sundar-pulin-subhag-sukh-daaik",
     "collectionId": "hit-chaurasi",
-    "index": 64,
+    "index": 65,
     "verseNumber": 65,
     "titleDevanagari": "मदन-मथन घन निकुंज खेलत हरि - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 65) (कान्हरौ)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -4574,7 +4654,7 @@
   {
     "id": "ruchir-rajat-vadhu-kaanan-kisori",
     "collectionId": "hit-chaurasi",
-    "index": 65,
+    "index": 66,
     "verseNumber": 66,
     "titleDevanagari": "बिहरत दोऊ प्रीतम कुंज - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 66) (कान्हरौ)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -4698,7 +4778,7 @@
   {
     "id": "aaj-mere-kahain-chalau-mrignaini",
     "collectionId": "hit-chaurasi",
-    "index": 66,
+    "index": 67,
     "verseNumber": 67,
     "titleDevanagari": "रुचिर राजत वधू कानन किशोरी - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 67) (कान्हरौ)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -4798,7 +4878,7 @@
   {
     "id": "suni-mero-vachan-chhabili-radha",
     "collectionId": "hit-chaurasi",
-    "index": 67,
+    "index": 68,
     "verseNumber": 68,
     "titleDevanagari": "रास में रसिक मोहन बने भामिनी - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 68) (कान्हरौ)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -4898,7 +4978,7 @@
   {
     "id": "manjul-kunj-manohar-aangan-rang-vichitra-parag-na-thori",
     "collectionId": "hit-chaurasi",
-    "index": 68,
+    "index": 69,
     "verseNumber": 69,
     "titleDevanagari": "मोहिनी मोहन रंगे प्रेम सुरंगे - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 69) (कान्हरौ)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -4967,7 +5047,7 @@
   {
     "id": "syam-sang-radhika-raas-mandal-bani",
     "collectionId": "hit-chaurasi",
-    "index": 69,
+    "index": 70,
     "verseNumber": 70,
     "titleDevanagari": "आजु सम्हारत नाहिंन गोरी - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 70) (कान्हरौ)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -5025,7 +5105,7 @@
   {
     "id": "raas-mein-rasik-mohan-bane-bhaamini",
     "collectionId": "hit-chaurasi",
-    "index": 70,
+    "index": 71,
     "verseNumber": 71,
     "titleDevanagari": "श्याम सँग राधिका रासमण्डल बनी - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 71) (कान्हरौ)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -5103,7 +5183,7 @@
   {
     "id": "chalahi-radhike-sujaan-tere-hit-sukh-nidhan",
     "collectionId": "hit-chaurasi",
-    "index": 71,
+    "index": 72,
     "verseNumber": 72,
     "titleDevanagari": "सुन्दर पुलिन सुभग सुखदायक - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 72) (कान्हरौ)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -5247,7 +5327,7 @@
   {
     "id": "khanjan-meen-mrigaj-mad-mentat-shri-hita-harivansh-mahaprabhu-shri-hit-chaurasi-73",
     "collectionId": "hit-chaurasi",
-    "index": 72,
+    "index": 73,
     "verseNumber": 73,
     "titleDevanagari": "खंजन मीन मृगज मद मेटत - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 73) (कान्हरौ)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -5327,7 +5407,7 @@
   {
     "id": "kaahe-kaun-maan-badhaavatu-hai-shri-hit-harivansh-mahaprabhu-shri-hit-chaurasi-74",
     "collectionId": "hit-chaurasi",
-    "index": 73,
+    "index": 74,
     "verseNumber": 74,
     "titleDevanagari": "काहे कौं मान बढ़ावत है - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 74) (कान्हरौ)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -5385,7 +5465,7 @@
   {
     "id": "ye-dou-jhoolat-hain-baanha-jorain",
     "collectionId": "hit-chaurasi",
-    "index": 74,
+    "index": 75,
     "verseNumber": 75,
     "titleDevanagari": "हौं जु कहत इक बात - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 75) (कान्हरौ)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -5465,7 +5545,7 @@
   {
     "id": "aaju-sambhaarat-naanhin-gori",
     "collectionId": "hit-chaurasi",
-    "index": 75,
+    "index": 76,
     "verseNumber": 76,
     "titleDevanagari": "नागरी निकुंज ऐन किसलय दल रचित सैन - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 76) (कान्हरौ)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -5523,7 +5603,7 @@
   {
     "id": "apni-baat-mosaun-kahi-ri-bhaamini",
     "collectionId": "hit-chaurasi",
-    "index": 76,
+    "index": 77,
     "verseNumber": 77,
     "titleDevanagari": "लटकत फिरत जुवति रस फूली - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 77) (कान्हरौ)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -5601,7 +5681,7 @@
   {
     "id": "sudhang-nachat-naval-kisori-shri-hita-harivansh-mahaprabhu-shri-hit-chaurasi-78",
     "collectionId": "hit-chaurasi",
-    "index": 77,
+    "index": 78,
     "verseNumber": 78,
     "titleDevanagari": "सुधंग नाँचत नवल किशोरी - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 78) (कान्हरौ)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -5657,7 +5737,7 @@
   {
     "id": "aaj-jhooli-ri-rang-hindore-pyari-piy-ke-sang",
     "collectionId": "hit-chaurasi",
-    "index": 78,
+    "index": 79,
     "verseNumber": 79,
     "titleDevanagari": "रहसि रहसि मोहन पिय के सँग री - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 79) (कान्हरौ)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -5737,7 +5817,7 @@
   {
     "id": "latkati-phirati-juvati-ras-phooli",
     "collectionId": "hit-chaurasi",
-    "index": 79,
+    "index": 80,
     "verseNumber": 80,
     "titleDevanagari": "बल्लवी सु कनक-बल्लरी तमाल श्याम संग - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 80) (कल्याण)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -5795,7 +5875,7 @@
   {
     "id": "rahasi-rahasi-mohan-piy-ke-sang",
     "collectionId": "hit-chaurasi",
-    "index": 80,
+    "index": 81,
     "verseNumber": 81,
     "titleDevanagari": "वृषभानु नन्दिनी मधुर कल गावै - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 81) (कल्याण)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -5917,7 +5997,7 @@
   {
     "id": "nagarta-ki-raasi-kishori-pada-from-hita-chaturasi-by-murali-avtaar-shri-hita-harivansh-mahaprabhu",
     "collectionId": "hit-chaurasi",
-    "index": 81,
+    "index": 82,
     "verseNumber": 82,
     "titleDevanagari": "नागरता की राशि किशोरी - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 82) (कल्याण)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -6017,7 +6097,7 @@
   {
     "id": "albele-dou-jhoole-hindore",
     "collectionId": "hit-chaurasi",
-    "index": 82,
+    "index": 83,
     "verseNumber": 83,
     "titleDevanagari": "छाँड़ि दै मानिनी मान मन धरिबौ - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 83) (कल्याण)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -6095,7 +6175,7 @@
   {
     "id": "chalau-vrishbhanu-gop-ke-dwaar",
     "collectionId": "hit-chaurasi",
-    "index": 83,
+    "index": 84,
     "verseNumber": 84,
     "titleDevanagari": "आजुऽव देखियत है हो प्यारी रंग भरी - श्री हित हरिवंश महाप्रभु, श्री हित चौरासी (पद 84) (कल्याण)",
     "author": "श्री हित हरिवंश महाप्रभु",
@@ -6164,7 +6244,7 @@
     "id": "shri-hit-sphut-vani-1",
     "collectionId": "hit-chaurasi",
     "chapterName": "श्री हित स्फुट वाणी",
-    "index": 84,
+    "index": 85,
     "titleDevanagari": "द्वादस चन्द्र, कृतस्थल मंगल, बुद्ध विरुद्ध, सुर-गुरु बंक - श्री हित हरिवंश महाप्रभु, श्री हित स्फुट वाणी (1)",
     "author": "श्री हित हरिवंश महाप्रभु",
     "slug": "dvaadash-chandr-kritasthal-mangal-hit-harivansh-mahaprabhu-hita-sphut-vani-1",
@@ -6191,7 +6271,7 @@
     "id": "shri-hit-sphut-vani-2",
     "collectionId": "hit-chaurasi",
     "chapterName": "श्री हित स्फुट वाणी",
-    "index": 85,
+    "index": 86,
     "titleDevanagari": "भानु दसम्म, जनम्म निशापति, मंगल- बुद्ध शिवस्थल लीके - श्री हित हरिवंश महाप्रभु, श्री हित स्फुट वाणी (2)",
     "author": "श्री हित हरिवंश महाप्रभु",
     "slug": "bhanu-dasam-janmm-nisapati-shri-hit-harivansh-mahaprabhu-shri-hit-sphut-vani-2",
@@ -6218,7 +6298,7 @@
     "id": "shri-hit-sphut-vani-3",
     "collectionId": "hit-chaurasi",
     "chapterName": "श्री हित स्फुट वाणी",
-    "index": 86,
+    "index": 87,
     "titleDevanagari": "ना जानों छिन-अंत कवन बुधि घटहिं प्रकाशित - श्री हित हरिवंश महाप्रभु, श्री हित स्फुट वाणी (3)",
     "author": "श्री हित हरिवंश महाप्रभु",
     "slug": "na-janon-chhin-ant-kvn-budhi-shri-hit-sphut-vani-3",
@@ -6226,7 +6306,7 @@
       {
         "stanzaNumber": 1,
         "linesDevanagari": [
-          "ना जानों छिन-अंत कवन बुधि घटहिं प्रकाशित। छुटि चेतन जु अचेत तेऊ मुनि भये बिस-वासित ॥ पारासर सुर इन्द्र कलप कामिनि मन फंद्या। परि व देह दुख-द्वन्द कौन क्रम-काल निकंद्या ॥ इहि डरहि डरपि हरिवंश हित, जिनव भ्रमहि गुण-सलिल पर । जिहि नामन मंगल लोक तिहुँ, सु हरि-पद भजु न विलम्ब कर ॥"
+          "ना जानों छिन-अंत कवन बुधि घटहिं प्रकाशित। छुटि चेतन जु अचेत तेऊ मुनि भये बिस-वासित ।। पारासर सुर इन्द्र कलप कामिनि मन फंद्या। परि व देह दुख-द्वन्द कौन क्रम-काल निकंद्या ॥ इहि डरहि डरपि हरिवंश हित, जिनव भ्रमहि गुण-सलिल पर । जिहि नामन मंगल लोक तिहुँ, सु हरि-पद भजु न विलम्ब कर ॥"
         ]
       }
     ],
@@ -6245,7 +6325,7 @@
     "id": "shri-hit-sphut-vani-4",
     "collectionId": "hit-chaurasi",
     "chapterName": "श्री हित स्फुट वाणी",
-    "index": 87,
+    "index": 88,
     "titleDevanagari": "तू बालक नहिं भरयौ सयानप, काहे कृष्ण भजत नहिं नीके - श्री हित हरिवंश महाप्रभु, श्री हित स्फुट वाणी (4)",
     "author": "श्री हित हरिवंश महाप्रभु",
     "slug": "tu-baalak-nahin-shri-hit-harivansh-mahaprabhu-shri-hit-sphut-vani-4",
@@ -6272,7 +6352,7 @@
     "id": "shri-hit-sphut-vani-5",
     "collectionId": "hit-chaurasi",
     "chapterName": "श्री हित स्फुट वाणी",
-    "index": 88,
+    "index": 89,
     "titleDevanagari": "चकई प्राण जु घट रहैं, पिय बिछुरंत निकज्ज - श्री हित हरिवंश महाप्रभु, श्री हित स्फुट वाणी (5)",
     "author": "श्री हित हरिवंश महाप्रभु",
     "slug": "chakayi-praan-ju-ghat-rahain-shri-hit-harivansh-mahaprabhu-shri-hit-sphut-vani-05",
@@ -6299,7 +6379,7 @@
     "id": "shri-hit-sphut-vani-6",
     "collectionId": "hit-chaurasi",
     "chapterName": "श्री हित स्फुट वाणी",
-    "index": 89,
+    "index": 90,
     "titleDevanagari": "सारस सर बिछुरंत कौ, जो पल सहय शरीर - श्री हित हरिवंश महाप्रभु, श्री हित स्फुट वाणी (6)",
     "author": "श्री हित हरिवंश महाप्रभु",
     "slug": "saras-sar-bichhurant-kau-jo-shri-hit-harivansh-mahaprabhu-shri-hit-saphut-vani-6",
@@ -6326,7 +6406,7 @@
     "id": "shri-hit-sphut-vani-7",
     "collectionId": "hit-chaurasi",
     "chapterName": "श्री हित स्फुट वाणी",
-    "index": 90,
+    "index": 91,
     "titleDevanagari": "तैं भाजन कृत जटित विमल चन्दन कृत इन्धन - श्री हित हरिवंश महाप्रभु, श्री हित स्फुट वाणी (7)",
     "author": "श्री हित हरिवंश महाप्रभु",
     "slug": "tain-bhajn-krit-jtit-viml-shri-hit-sphut-vani-7",
@@ -6353,7 +6433,7 @@
     "id": "shri-hit-sphut-vani-8",
     "collectionId": "hit-chaurasi",
     "chapterName": "श्री हित स्फुट वाणी",
-    "index": 91,
+    "index": 92,
     "titleDevanagari": "तातैं भैया मेरी सौं कृष्ण- गुण संचु - श्री हित हरिवंश महाप्रभु, श्री हित स्फुट वाणी (8)",
     "author": "श्री हित हरिवंश महाप्रभु",
     "slug": "taatain-bhaiya-meri-saun-krishngun-sanchu-shri-hit-harivansh-mahaprabhu-sphut-vani-8",
@@ -6380,7 +6460,7 @@
     "id": "shri-hit-sphut-vani-9",
     "collectionId": "hit-chaurasi",
     "chapterName": "श्री हित स्फुट वाणी",
-    "index": 92,
+    "index": 93,
     "titleDevanagari": "मानुष कौ तन पाय भजौ ब्रजनाथ कौं - श्री हित हरिवंश महाप्रभु, श्री हित स्फुट वाणी (9)",
     "author": "श्री हित हरिवंश महाप्रभु",
     "slug": "manush-kau-tn-pay-bhjau-shri-hit-sphut-vani-9",
@@ -6407,7 +6487,7 @@
     "id": "shri-hit-sphut-vani-10",
     "collectionId": "hit-chaurasi",
     "chapterName": "श्री हित स्फुट वाणी",
-    "index": 93,
+    "index": 94,
     "titleDevanagari": "तू रति रंग भरी देखियत है री राधे, रहसि रमी मोहन सौं व रैन - श्री हित हरिवंश महाप्रभु, श्री हित स्फुट वाणी (10)",
     "author": "श्री हित हरिवंश महाप्रभु",
     "slug": "shri-hit-harivansh-mahaprabhu-shri-hit-sphut-vani-10",
@@ -6415,7 +6495,7 @@
       {
         "stanzaNumber": 1,
         "linesDevanagari": [
-          "तू रति रंग भरी देखियत है री राधे, रहसि रमी मोहन सौं व रैन। गति अति शिथिल, प्रगट पलटे पट, गौर अंग पर राजत एैन॥ जलज कपोल, ललित लटकत लट, भृकुटि कुटिल ज्यौं धनुष धृत मैन। सुन्दरि रहव कँहव कंचुकि कत, कनक कलश कुच बिच नख दैन॥ अधर बिंब दलमलित आरसयुत, अरु आनंद सूचत सखि नैन। (जै श्री) हित हरिवंश दुरत नहिं नागरि, नागर मधुप मथत सुख सैन॥"
+          "तू रति रंग भरी देखियत है री राधे, रहसि रमी मोहन सौं व रैन। गति अति शिथिल, प्रगट पलटे पट, गौर अंग पर राजत एैन।। जलज कपोल, ललित लटकत लट, भृकुटि कुटिल ज्यौं धनुष धृत मैन। सुन्दरि रहव कँहव कंचुकि कत, कनक कलश कुच बिच नख दैन॥ अधर बिंब दलमलित आरसयुत, अरु आनंद सूचत सखि नैन। (जै श्री) हित हरिवंश दुरत नहिं नागरि, नागर मधुप मथत सुख सैन॥"
         ]
       }
     ],
@@ -6434,7 +6514,7 @@
     "id": "shri-hit-sphut-vani-11",
     "collectionId": "hit-chaurasi",
     "chapterName": "श्री हित स्फुट वाणी",
-    "index": 94,
+    "index": 95,
     "titleDevanagari": "आनँद आजु नन्द के द्वार - श्री हित हरिवंश महाप्रभु, श्री हित स्फुट वाणी (11)",
     "author": "श्री हित हरिवंश महाप्रभु",
     "slug": "anand-aaju-nand-ke-dvar-shri-hit-harivansh-mahaprabhu-shri-hit-sphut-vani-11",
@@ -6461,7 +6541,7 @@
     "id": "shri-hit-sphut-vani-12",
     "collectionId": "hit-chaurasi",
     "chapterName": "श्री हित स्फुट वाणी",
-    "index": 95,
+    "index": 96,
     "titleDevanagari": "मोहन लाल के रंग राँची - श्री हित हरिवंश महाप्रभु, श्री हित स्फुट वाणी (12)",
     "author": "श्री हित हरिवंश महाप्रभु",
     "slug": "mohn-lal-ke-rng-ranchee-shri-hit-sphut-vani-12",
@@ -6488,7 +6568,7 @@
     "id": "shri-hit-sphut-vani-13",
     "collectionId": "hit-chaurasi",
     "chapterName": "श्री हित स्फुट वाणी",
-    "index": 96,
+    "index": 97,
     "titleDevanagari": "मैं जु मोहन सुन्यौ वेणु गोपाल कौ - श्री हित हरिवंश महाप्रभु, श्री हित स्फुट वाणी (13)",
     "author": "श्री हित हरिवंश महाप्रभु",
     "slug": "main-ju-mohan-sunyau-benu-shri-hit-harivansh-mahaprabhu-shri-hit-sphut-vani-13",
@@ -6515,7 +6595,7 @@
     "id": "shri-hit-sphut-vani-14",
     "collectionId": "hit-chaurasi",
     "chapterName": "श्री हित स्फुट वाणी",
-    "index": 97,
+    "index": 98,
     "titleDevanagari": "आज तू ग्वाल गोपाल सों खेलि री - श्री हित हरिवंश महाप्रभु, श्री हित स्फुट वाणी (14)",
     "author": "श्री हित हरिवंश महाप्रभु",
     "slug": "aaj-tu-gval-gopal-son-kheli-ri-shri-harivansh-mahaprabhu-shri-hit-sphut-vani-14",
@@ -6542,7 +6622,7 @@
     "id": "shri-hit-sphut-vani-15",
     "collectionId": "hit-chaurasi",
     "chapterName": "श्री हित स्फुट वाणी",
-    "index": 98,
+    "index": 99,
     "titleDevanagari": "वृषभानु नन्दिनी राजत हैं - श्री हित हरिवंश महाप्रभु, श्री हित स्फुट वाणी (15)",
     "author": "श्री हित हरिवंश महाप्रभु",
     "slug": "vrishbhanu-nandini-raajati-hain-shri-hit-harivansh-mahaprabhu-shri-hit-sphut-vani-15",
@@ -6569,7 +6649,7 @@
     "id": "shri-hit-sphut-vani-16",
     "collectionId": "hit-chaurasi",
     "chapterName": "श्री हित स्फुट वाणी",
-    "index": 99,
+    "index": 100,
     "titleDevanagari": "चलौ वृषभानु गोप के द्वार - श्री हित हरिवंश महाप्रभु, श्री हित स्फुट वाणी (16)",
     "author": "श्री हित हरिवंश महाप्रभु",
     "slug": "chalau-vrishbhanu-gop-ke-dvar-shri-hit-harivansh-mahaprabhu-shri-hit-sphut-vani-16",
@@ -6596,7 +6676,7 @@
     "id": "shri-hit-sphut-vani-17",
     "collectionId": "hit-chaurasi",
     "chapterName": "श्री हित स्फुट वाणी",
-    "index": 100,
+    "index": 101,
     "titleDevanagari": "तेरौई ध्यान राधिका प्यारी, गोवर्द्धन धर लालहिं - श्री हित हरिवंश महाप्रभु, श्री हित स्फुट वाणी (17)",
     "author": "श्री हित हरिवंश महाप्रभु",
     "slug": "teraui-dhyan-radhika-pyari-govardhandhar-lalahin-shri-hit-harivansh-mahaprabhu-shri-hit-sphut-vani-17",
@@ -6623,7 +6703,7 @@
     "id": "shri-hit-sphut-vani-18",
     "collectionId": "hit-chaurasi",
     "chapterName": "श्री हित स्फुट वाणी",
-    "index": 101,
+    "index": 102,
     "titleDevanagari": "आरती मदन गोपाल की कीजियै - श्री हित हरिवंश महाप्रभु, श्री हित स्फुट वाणी (18)",
     "author": "श्री हित हरिवंश महाप्रभु",
     "slug": "aarati-madan-gopal-ki-keejiyai-shri-hit-harivansh-mahaprabhu-shri-hit-sphut-vani-18",
@@ -6650,7 +6730,7 @@
     "id": "shri-hit-sphut-vani-19",
     "collectionId": "hit-chaurasi",
     "chapterName": "श्री हित स्फुट वाणी",
-    "index": 102,
+    "index": 103,
     "titleDevanagari": "आरती कीजै श्याम सुन्दर की - श्री हित हरिवंश महाप्रभु, श्री हित स्फुट वाणी (19)",
     "author": "श्री हित हरिवंश महाप्रभु",
     "slug": "aartee-keejai-shyam-sundr-kee-shri-hit-sphut-vani-19",
@@ -6677,7 +6757,7 @@
     "id": "shri-hit-sphut-vani-20",
     "collectionId": "hit-chaurasi",
     "chapterName": "श्री हित स्फुट वाणी",
-    "index": 103,
+    "index": 104,
     "titleDevanagari": "रहौ कोऊ काहू मनहिं दिये - श्री हित हरिवंश महाप्रभु, श्री हित स्फुट वाणी (20)",
     "author": "श्री हित हरिवंश महाप्रभु",
     "slug": "rhau-kooo-kahoo-mnhin-diye-shri-hit-sphut-vani-20",
@@ -6704,7 +6784,7 @@
     "id": "shri-hit-sphut-vani-21",
     "collectionId": "hit-chaurasi",
     "chapterName": "श्री हित स्फुट वाणी",
-    "index": 104,
+    "index": 105,
     "titleDevanagari": "हरि रसना राधा-राधा रट - श्री हित हरिवंश महाप्रभु, श्री हित स्फुट वाणी (21)",
     "author": "श्री हित हरिवंश महाप्रभु",
     "slug": "hri-rsna-radha-radha-rt-shri-hit-sphut-vani-21",
@@ -6731,7 +6811,7 @@
     "id": "shri-hit-sphut-vani-22",
     "collectionId": "hit-chaurasi",
     "chapterName": "श्री हित स्फुट वाणी",
-    "index": 105,
+    "index": 106,
     "titleDevanagari": "लाल की रूप माधुरी, नैंनन निरख नेकु सखी - श्री हित हरिवंश महाप्रभु, श्री हित स्फुट वाणी (22)",
     "author": "श्री हित हरिवंश महाप्रभु",
     "slug": "lal-ki-rup-madhuri-nainani-nirakhi-neku-sakhi-shri-hit-harivansh-mahaprabhu-shri-hit-sphut-vani-22",
@@ -6758,7 +6838,7 @@
     "id": "shri-hit-sphut-vani-23",
     "collectionId": "hit-chaurasi",
     "chapterName": "श्री हित स्फुट वाणी",
-    "index": 106,
+    "index": 107,
     "titleDevanagari": "दोऊ जन भींजत अटके बातन - श्री हित हरिवंश महाप्रभु, श्री हित स्फुट वाणी (23)",
     "author": "श्री हित हरिवंश महाप्रभु",
     "slug": "dooo-jn-bheenjt-atke-batn-shri-hit-sphut-vani-23",
@@ -6785,7 +6865,7 @@
     "id": "shri-hit-sphut-vani-24",
     "collectionId": "hit-chaurasi",
     "chapterName": "श्री हित स्फुट वाणी",
-    "index": 107,
+    "index": 108,
     "titleDevanagari": "सबसौं हित, निष्काम मति, वृन्दावन विश्राम - श्री हित हरिवंश महाप्रभु, श्री हित स्फुट वाणी (24)",
     "author": "श्री हित हरिवंश महाप्रभु",
     "slug": "sbsaun-hit-nishkam-mti-vrindavn-shri-hit-sphut-vani-24",
@@ -6816,7 +6896,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-1",
-    "index": 108,
+    "index": 109,
     "verseNumber": 1,
     "titleDevanagari": "यस्याः कदापि वसनाञ्चल खेलनोत्थ - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 1)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 1 — Shri Hita Harivansh Mahaprabhu",
@@ -6847,7 +6927,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-2",
-    "index": 109,
+    "index": 110,
     "verseNumber": 2,
     "titleDevanagari": "ब्रह्मेश्वरादि सुदुरूह पदारविन्द - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 2)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 2 — Shri Hita Harivansh Mahaprabhu",
@@ -6878,7 +6958,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-3",
-    "index": 110,
+    "index": 111,
     "verseNumber": 3,
     "titleDevanagari": "यो ब्रह्मरुद्रशुकनारदभीष्ममुख्यै - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 3)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 3 — Shri Hita Harivansh Mahaprabhu",
@@ -6909,7 +6989,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-4",
-    "index": 111,
+    "index": 112,
     "verseNumber": 4,
     "titleDevanagari": "आधाय मूर्द्धनि यदापुरुदारगोप्यः - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 4)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 4 — Shri Hita Harivansh Mahaprabhu",
@@ -6940,7 +7020,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-5",
-    "index": 112,
+    "index": 113,
     "verseNumber": 5,
     "titleDevanagari": "दिव्यप्रमोदरससारनिजाङ्गसङ्ग - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 5)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 5 — Shri Hita Harivansh Mahaprabhu",
@@ -6971,7 +7051,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-6",
-    "index": 113,
+    "index": 114,
     "verseNumber": 6,
     "titleDevanagari": "तन्नः प्रतिक्षण चमत्कृत चारुलीला - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 6)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 6 — Shri Hita Harivansh Mahaprabhu",
@@ -7002,7 +7082,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-7",
-    "index": 114,
+    "index": 115,
     "verseNumber": 7,
     "titleDevanagari": "यत्किंकरीषु बहुशः खलु काकुवाणी - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 7)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 7 — Shri Hita Harivansh Mahaprabhu",
@@ -7033,7 +7113,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-8",
-    "index": 115,
+    "index": 116,
     "verseNumber": 8,
     "titleDevanagari": "वृन्दानिसर्वमहतामपहाय दूराद् - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 8)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 8 — Shri Hita Harivansh Mahaprabhu",
@@ -7064,7 +7144,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-9",
-    "index": 116,
+    "index": 117,
     "verseNumber": 9,
     "titleDevanagari": "केनापि नागरवरेण पदे निपत्य - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 9)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 9 — Shri Hita Harivansh Mahaprabhu",
@@ -7095,7 +7175,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-10",
-    "index": 117,
+    "index": 118,
     "verseNumber": 10,
     "titleDevanagari": "यत्पादपद्मनखचन्द्रमणिच्छटायाः - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 10)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 10 — Shri Hita Harivansh Mahaprabhu",
@@ -7126,7 +7206,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-11",
-    "index": 118,
+    "index": 119,
     "verseNumber": 11,
     "titleDevanagari": "उज्जृम्भमाणरसवारिनिधेस्तरंगै - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 11)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 11 — Shri Hita Harivansh Mahaprabhu",
@@ -7157,7 +7237,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-12",
-    "index": 119,
+    "index": 120,
     "verseNumber": 12,
     "titleDevanagari": "वृन्दावनेश्वरि तवैव पदारविन्दं - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 12)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 12 — Shri Hita Harivansh Mahaprabhu",
@@ -7188,7 +7268,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-13",
-    "index": 120,
+    "index": 121,
     "verseNumber": 13,
     "titleDevanagari": "राधाकरावचितपल्लववल्लरीके - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 13)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 13 — Shri Hita Harivansh Mahaprabhu",
@@ -7219,7 +7299,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-14",
-    "index": 121,
+    "index": 122,
     "verseNumber": 14,
     "titleDevanagari": "कृष्णामृतं चल विगाढुमितीरिताहं - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 14)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 14 — Shri Hita Harivansh Mahaprabhu",
@@ -7250,7 +7330,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-15",
-    "index": 122,
+    "index": 123,
     "verseNumber": 15,
     "titleDevanagari": "पादांगुलीनिहितदृष्टिमपत्रपिष्णुं - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 15)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 15 — Shri Hita Harivansh Mahaprabhu",
@@ -7281,7 +7361,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-16",
-    "index": 123,
+    "index": 124,
     "verseNumber": 16,
     "titleDevanagari": "उज्जागरं रसिकनागरसंगरंगैः - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 16)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 16 — Shri Hita Harivansh Mahaprabhu",
@@ -7312,7 +7392,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-17",
-    "index": 124,
+    "index": 125,
     "verseNumber": 17,
     "titleDevanagari": "वैदग्ध्य सिन्धुरनुराग रसैक सिन्धु - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 17)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 17 — Shri Hita Harivansh Mahaprabhu",
@@ -7343,7 +7423,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-18",
-    "index": 125,
+    "index": 126,
     "verseNumber": 18,
     "titleDevanagari": "दृष्ट् वैव चम्पकलतेव चमत्कृतांगी - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 18)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 18 — Shri Hita Harivansh Mahaprabhu",
@@ -7374,7 +7454,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-19",
-    "index": 126,
+    "index": 127,
     "verseNumber": 19,
     "titleDevanagari": "श्रीराधिके सुरतरंगि नितम्ब भागे - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 19)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 19 — Shri Hita Harivansh Mahaprabhu",
@@ -7405,7 +7485,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-20",
-    "index": 127,
+    "index": 128,
     "verseNumber": 20,
     "titleDevanagari": "श्रीराधिके सुरतरंगिणि दिव्यकेलि - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 20)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 20 — Shri Hita Harivansh Mahaprabhu",
@@ -7436,7 +7516,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-21",
-    "index": 128,
+    "index": 129,
     "verseNumber": 21,
     "titleDevanagari": "सत्प्रेम सिन्धु मकरन्द रसौघ धारा - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 21)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 21 — Shri Hita Harivansh Mahaprabhu",
@@ -7467,7 +7547,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-22",
-    "index": 129,
+    "index": 130,
     "verseNumber": 22,
     "titleDevanagari": "सङ्केत कुंजमनुकुंजर मन्दगामि - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 22)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 22 — Shri Hita Harivansh Mahaprabhu",
@@ -7498,7 +7578,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-23",
-    "index": 130,
+    "index": 131,
     "verseNumber": 23,
     "titleDevanagari": "गत्वा कलिन्दतनयाविजनावतार - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 23)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 23 — Shri Hita Harivansh Mahaprabhu",
@@ -7529,7 +7609,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-24",
-    "index": 131,
+    "index": 132,
     "verseNumber": 24,
     "titleDevanagari": "सत्प्रेम राशि सरसो विकसत्सरोजं - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 24)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 24 — Shri Hita Harivansh Mahaprabhu",
@@ -7560,7 +7640,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-25",
-    "index": 132,
+    "index": 133,
     "verseNumber": 25,
     "titleDevanagari": "लावण्य सार रस सार सुखैकसारे - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 25)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 25 — Shri Hita Harivansh Mahaprabhu",
@@ -7591,7 +7671,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-26",
-    "index": 133,
+    "index": 134,
     "verseNumber": 26,
     "titleDevanagari": "चिन्तामणिः प्रणमतां व्रजनागरीणां - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 26)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 26 — Shri Hita Harivansh Mahaprabhu",
@@ -7622,7 +7702,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-27",
-    "index": 134,
+    "index": 135,
     "verseNumber": 27,
     "titleDevanagari": "मंजुस्वभाव मधिकल्पलता निकुंजं - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 27)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 27 — Shri Hita Harivansh Mahaprabhu",
@@ -7653,7 +7733,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-28",
-    "index": 135,
+    "index": 136,
     "verseNumber": 28,
     "titleDevanagari": "श्रीराधिकां निज विटेन सहालपन्तीं - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 28)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 28 — Shri Hita Harivansh Mahaprabhu",
@@ -7684,7 +7764,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-29",
-    "index": 136,
+    "index": 137,
     "verseNumber": 29,
     "titleDevanagari": "पीतारुण च्छवि मनन्त तडिल्लताभां - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 29)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 29 — Shri Hita Harivansh Mahaprabhu",
@@ -7715,7 +7795,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-30",
-    "index": 137,
+    "index": 138,
     "verseNumber": 30,
     "titleDevanagari": "निर्माय चारुमुकुटं नवचन्द्रकेण - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 30)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 30 — Shri Hita Harivansh Mahaprabhu",
@@ -7746,7 +7826,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-31",
-    "index": 138,
+    "index": 139,
     "verseNumber": 31,
     "titleDevanagari": "संकेत कुंज मनुपल्लवमास्तरीतुं - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 31)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 31 — Shri Hita Harivansh Mahaprabhu",
@@ -7777,7 +7857,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-32",
-    "index": 139,
+    "index": 140,
     "verseNumber": 32,
     "titleDevanagari": "दूरादपास्य स्वजनान्सुखमर्थ कोटिं - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 32)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 32 — Shri Hita Harivansh Mahaprabhu",
@@ -7808,7 +7888,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-33",
-    "index": 140,
+    "index": 141,
     "verseNumber": 33,
     "titleDevanagari": "वृन्दाटवी प्रकट मन्मथ कोटि मूर्त्तेः - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 33)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 33 — Shri Hita Harivansh Mahaprabhu",
@@ -7839,7 +7919,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-34",
-    "index": 141,
+    "index": 142,
     "verseNumber": 34,
     "titleDevanagari": "सान्द्रानुराग रससार सरः सरोजं - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 34)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 34 — Shri Hita Harivansh Mahaprabhu",
@@ -7870,7 +7950,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-35",
-    "index": 142,
+    "index": 143,
     "verseNumber": 35,
     "titleDevanagari": "क्रीड़ासरः कनक पंकज कुड्मलाय - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 35)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 35 — Shri Hita Harivansh Mahaprabhu",
@@ -7901,7 +7981,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-36",
-    "index": 143,
+    "index": 144,
     "verseNumber": 36,
     "titleDevanagari": "पत्रावलीं रचयितुं कुचयोः कपोले - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 36)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 36 — Shri Hita Harivansh Mahaprabhu",
@@ -7932,7 +8012,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-37",
-    "index": 144,
+    "index": 145,
     "verseNumber": 37,
     "titleDevanagari": "श्यामेति सुन्दरवरेति मनोहरेति - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 37)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 37 — Shri Hita Harivansh Mahaprabhu",
@@ -7963,7 +8043,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-38",
-    "index": 145,
+    "index": 146,
     "verseNumber": 38,
     "titleDevanagari": "वेणुः करान्निपतितः स्खलितं शिखण्डं - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 38)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 38 — Shri Hita Harivansh Mahaprabhu",
@@ -7994,7 +8074,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-39",
-    "index": 146,
+    "index": 147,
     "verseNumber": 39,
     "titleDevanagari": "तस्या अपार रस सार विलास मूर्ते - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 39)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 39 — Shri Hita Harivansh Mahaprabhu",
@@ -8025,7 +8105,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-40",
-    "index": 147,
+    "index": 148,
     "verseNumber": 40,
     "titleDevanagari": "पूर्णानुराग रसमूर्त्ति तड़िल्लताभां - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 40)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 40 — Shri Hita Harivansh Mahaprabhu",
@@ -8056,7 +8136,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-41",
-    "index": 148,
+    "index": 149,
     "verseNumber": 41,
     "titleDevanagari": "प्रेमोल्लसद्रस विलास विकास कन्दं - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 41)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 41 — Shri Hita Harivansh Mahaprabhu",
@@ -8087,7 +8167,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-42",
-    "index": 149,
+    "index": 150,
     "verseNumber": 42,
     "titleDevanagari": "संकेत कुंज निलये मृदुपल्लवेन - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 42)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 42 — Shri Hita Harivansh Mahaprabhu",
@@ -8118,7 +8198,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-43",
-    "index": 150,
+    "index": 151,
     "verseNumber": 43,
     "titleDevanagari": "सद्गन्धमाल्य नवचन्द्र लवङ्ग सङ्ग - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 43)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 43 — Shri Hita Harivansh Mahaprabhu",
@@ -8149,7 +8229,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-44",
-    "index": 151,
+    "index": 152,
     "verseNumber": 44,
     "titleDevanagari": "श्रीराधिके तव नवोद्गम चारुवृत्त - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 44)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 44 — Shri Hita Harivansh Mahaprabhu",
@@ -8180,7 +8260,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-45",
-    "index": 152,
+    "index": 153,
     "verseNumber": 45,
     "titleDevanagari": "संलापमुच्छलदनंग तरंगमाला - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 45)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 45 — Shri Hita Harivansh Mahaprabhu",
@@ -8211,7 +8291,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-46",
-    "index": 153,
+    "index": 154,
     "verseNumber": 46,
     "titleDevanagari": "अङ्कस्थितेऽपि दयिते किमपि प्रलापं - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 46)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 46 — Shri Hita Harivansh Mahaprabhu",
@@ -8242,7 +8322,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-47",
-    "index": 154,
+    "index": 155,
     "verseNumber": 47,
     "titleDevanagari": "कुंजान्तरे किमपि जातरसोत्सवायाः - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 47)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 47 — Shri Hita Harivansh Mahaprabhu",
@@ -8273,7 +8353,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-48",
-    "index": 155,
+    "index": 156,
     "verseNumber": 48,
     "titleDevanagari": "वीणां करे मधुमतीं मधुर स्वरांता - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 48)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 48 — Shri Hita Harivansh Mahaprabhu",
@@ -8304,7 +8384,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-49",
-    "index": 156,
+    "index": 157,
     "verseNumber": 49,
     "titleDevanagari": "अन्योन्यहास परिहास विलास केलि - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 49)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 49 — Shri Hita Harivansh Mahaprabhu",
@@ -8335,7 +8415,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-50",
-    "index": 157,
+    "index": 158,
     "verseNumber": 50,
     "titleDevanagari": "महाप्रेमोन्मीलन्नव रस सुधा सिन्धु लहरी - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 50)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 50 — Shri Hita Harivansh Mahaprabhu",
@@ -8366,7 +8446,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-51",
-    "index": 158,
+    "index": 159,
     "verseNumber": 51,
     "titleDevanagari": "अमन्द प्रेमाङ्कश्लथ सकल निर्बन्धहृदयं - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 51)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 51 — Shri Hita Harivansh Mahaprabhu",
@@ -8397,7 +8477,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-52",
-    "index": 159,
+    "index": 160,
     "verseNumber": 52,
     "titleDevanagari": "दुकूलं बिम्राणामथ कुचतटे कंचुकपटं - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 52)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 52 — Shri Hita Harivansh Mahaprabhu",
@@ -8428,7 +8508,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-53",
-    "index": 160,
+    "index": 161,
     "verseNumber": 53,
     "titleDevanagari": "विचिन्वन्ती केशान् क्वचन करजैः कंचुकपटं - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 53)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 53 — Shri Hita Harivansh Mahaprabhu",
@@ -8459,7 +8539,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-54",
-    "index": 161,
+    "index": 162,
     "verseNumber": 54,
     "titleDevanagari": "अतिस्नेहादुच्चैरपि च हरिनामानि गृणत - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 54)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 54 — Shri Hita Harivansh Mahaprabhu",
@@ -8490,7 +8570,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-55",
-    "index": 162,
+    "index": 163,
     "verseNumber": 55,
     "titleDevanagari": "निजप्राणेश्वर्या यदपि दयनीयेयमिति मां - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 55)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 55 — Shri Hita Harivansh Mahaprabhu",
@@ -8521,7 +8601,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-56",
-    "index": 163,
+    "index": 164,
     "verseNumber": 56,
     "titleDevanagari": "प्रीतिं कामपि नाम मात्र जनित प्रोद्दामरोमोद्गमाम् - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 56)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 56 — Shri Hita Harivansh Mahaprabhu",
@@ -8552,7 +8632,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-57",
-    "index": 164,
+    "index": 165,
     "verseNumber": 57,
     "titleDevanagari": "विपञ्चित सुपञ्चमं रुचिर वेणुना गायता - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 57)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 57 — Shri Hita Harivansh Mahaprabhu",
@@ -8583,7 +8663,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-58",
-    "index": 165,
+    "index": 166,
     "verseNumber": 58,
     "titleDevanagari": "सहासवर मोहनाद्भुत विलास रासोत्सवे - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 58)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 58 — Shri Hita Harivansh Mahaprabhu",
@@ -8614,7 +8694,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-59",
-    "index": 166,
+    "index": 167,
     "verseNumber": 59,
     "titleDevanagari": "वृन्दारण्य निकुंज मंजुल गृहेष्वात्मेश्वरीं मार्गयन् - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 59)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 59 — Shri Hita Harivansh Mahaprabhu",
@@ -8645,7 +8725,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-60",
-    "index": 167,
+    "index": 168,
     "verseNumber": 60,
     "titleDevanagari": "पादस्पर्श रसोत्सवं प्रणतिभिर्गोविन्द मिन्दीवर - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 60)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 60 — Shri Hita Harivansh Mahaprabhu",
@@ -8676,7 +8756,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-61",
-    "index": 168,
+    "index": 169,
     "verseNumber": 61,
     "titleDevanagari": "लावण्यामृतवार्त्तया जगदिदं संप्लावयंती शरद् - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 61)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 61 — Shri Hita Harivansh Mahaprabhu",
@@ -8692,7 +8772,7 @@
           "लावण्यामृतवार्त्तया जगदिदं संप्लावयंती शरद्",
           "राका चन्द्रमनंतमेव वदन ज्योत्स्नाभिरातन्वती।",
           "श्री वृन्दावन कुंज मंजु गृहिणी काप्यस्ति तुच्छामहो",
-          "कुर्वाणाखिलसाध्य साधनकथां दत्त्वा स्वदास्योत्सवम्॥"
+          "कुर्वाणाखिलसाध्य साधनकथां दत्त्वा स्वदास्योत्सवम्।।"
         ],
         "linesTransliteration": [
           "lavanyamrutvarttaya jagadidam samplavayanti sharad",
@@ -8707,7 +8787,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-62",
-    "index": 169,
+    "index": 170,
     "verseNumber": 62,
     "titleDevanagari": "दिष्ट्या यत्र क्वचन विहिताम्रेडने नन्दसूनोः - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 62)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 62 — Shri Hita Harivansh Mahaprabhu",
@@ -8738,7 +8818,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-63",
-    "index": 170,
+    "index": 171,
     "verseNumber": 63,
     "titleDevanagari": "सा भ्रूनर्तन चातुरी निरुपमा सा चारुनेत्राञ्चले - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 63)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 63 — Shri Hita Harivansh Mahaprabhu",
@@ -8769,7 +8849,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-64",
-    "index": 171,
+    "index": 172,
     "verseNumber": 64,
     "titleDevanagari": "उन्मीलन्मिथुनानुराग गरिमोदार स्फुरन्माधुरी - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 64)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 64 — Shri Hita Harivansh Mahaprabhu",
@@ -8800,7 +8880,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-65",
-    "index": 172,
+    "index": 173,
     "verseNumber": 65,
     "titleDevanagari": "कदा वा खेलन्तौ व्रजनगरवीथीषु हृदयं - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 65)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 65 — Shri Hita Harivansh Mahaprabhu",
@@ -8831,7 +8911,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-66",
-    "index": 173,
+    "index": 174,
     "verseNumber": 66,
     "titleDevanagari": "धम्मिल्लं ते नव परिमलैरुल्लसत्फुल्ल मल्ली - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 66)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 66 — Shri Hita Harivansh Mahaprabhu",
@@ -8862,7 +8942,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-67",
-    "index": 174,
+    "index": 175,
     "verseNumber": 67,
     "titleDevanagari": "लक्ष्मीकोटिविलक्षलक्षणलसल्लीला किशोरीशतै - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 67)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 67 — Shri Hita Harivansh Mahaprabhu",
@@ -8893,7 +8973,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-68",
-    "index": 175,
+    "index": 176,
     "verseNumber": 68,
     "titleDevanagari": "तज्जीयान्नव यौवनोदय महालावण्य लीलामयं - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 68)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 68 — Shri Hita Harivansh Mahaprabhu",
@@ -8924,7 +9004,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-69",
-    "index": 176,
+    "index": 177,
     "verseNumber": 69,
     "titleDevanagari": "प्रेमानन्दरसैक वारिधि महा कल्लोलमालाकुला - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 69)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 69 — Shri Hita Harivansh Mahaprabhu",
@@ -8955,7 +9035,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-70",
-    "index": 177,
+    "index": 178,
     "verseNumber": 70,
     "titleDevanagari": "वृन्दारण्य निकुञ्ज सीमनि नव प्रेमानुभावभ्रमद् - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 70)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 70 — Shri Hita Harivansh Mahaprabhu",
@@ -8986,7 +9066,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-71",
-    "index": 178,
+    "index": 179,
     "verseNumber": 71,
     "titleDevanagari": "लीला पाङ्गतरंगितैरुदभवन्नेकैकशः कोटिशः - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 71)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 71 — Shri Hita Harivansh Mahaprabhu",
@@ -9017,7 +9097,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-72",
-    "index": 179,
+    "index": 180,
     "verseNumber": 72,
     "titleDevanagari": "यत्पादाम्बुरुहैक रेणु कणिकां मूर्ध्ना निधातुं नहि - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 72)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 72 — Shri Hita Harivansh Mahaprabhu",
@@ -9048,7 +9128,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-73",
-    "index": 180,
+    "index": 181,
     "verseNumber": 73,
     "titleDevanagari": "दूरे स्निग्धपरम्परा विजयतां दूरे सुहृन्मण्डली - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 73)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 73 — Shri Hita Harivansh Mahaprabhu",
@@ -9079,7 +9159,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-74",
-    "index": 181,
+    "index": 182,
     "verseNumber": 74,
     "titleDevanagari": "गौराङ्गे म्रदिमा स्मिते मधुरिमा नेत्रांचले द्राघिमा - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 74)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 74 — Shri Hita Harivansh Mahaprabhu",
@@ -9110,7 +9190,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-75",
-    "index": 182,
+    "index": 183,
     "verseNumber": 75,
     "titleDevanagari": "प्रातः पीतपटं कदा व्यपनयाम्यन्यांशु कस्यार्पणात् - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 75)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 75 — Shri Hita Harivansh Mahaprabhu",
@@ -9141,7 +9221,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-76",
-    "index": 183,
+    "index": 184,
     "verseNumber": 76,
     "titleDevanagari": "यद् वृन्दावन मात्र गोचरमहो यन्न श्रुतीकं - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 76)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 76 — Shri Hita Harivansh Mahaprabhu",
@@ -9172,7 +9252,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-77",
-    "index": 184,
+    "index": 185,
     "verseNumber": 77,
     "titleDevanagari": "धर्माद्यर्थ चतुष्टयं विजयतां किं तद्वृथावार्तया - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 77)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 77 — Shri Hita Harivansh Mahaprabhu",
@@ -9203,7 +9283,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-78",
-    "index": 185,
+    "index": 186,
     "verseNumber": 78,
     "titleDevanagari": "प्रेम्णः सन्मधुरोज्ज्वलस्य हृदयं शृंगारलीलाकला - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 78)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 78 — Shri Hita Harivansh Mahaprabhu",
@@ -9234,7 +9314,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-79",
-    "index": 186,
+    "index": 187,
     "verseNumber": 79,
     "titleDevanagari": "राधादास्यमपास्य यः प्रयतते गोविन्दसंगाशया - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 79)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 79 — Shri Hita Harivansh Mahaprabhu",
@@ -9265,7 +9345,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-80",
-    "index": 187,
+    "index": 188,
     "verseNumber": 80,
     "titleDevanagari": "कैशोराद्भुत माधुरीभर धुरीणाङ्गच्छविं राधिकां - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 80)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 80 — Shri Hita Harivansh Mahaprabhu",
@@ -9296,7 +9376,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-81",
-    "index": 188,
+    "index": 189,
     "verseNumber": 81,
     "titleDevanagari": "लिखन्ति भुजमूलतो न खलु शंखचक्रादिकं - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 81)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 81 — Shri Hita Harivansh Mahaprabhu",
@@ -9327,7 +9407,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-82",
-    "index": 189,
+    "index": 190,
     "verseNumber": 82,
     "titleDevanagari": "कर्माणि श्रुतिबोधितानि नितरां कुर्वन्तु-कुर्वन्तु मा - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 82)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 82 — Shri Hita Harivansh Mahaprabhu",
@@ -9358,7 +9438,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-83",
-    "index": 190,
+    "index": 191,
     "verseNumber": 83,
     "titleDevanagari": "अलं विषयवार्त्तया नरक कोटि बीभत्सया - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 83)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 83 — Shri Hita Harivansh Mahaprabhu",
@@ -9389,7 +9469,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-84",
-    "index": 191,
+    "index": 192,
     "verseNumber": 84,
     "titleDevanagari": "तत्सौन्दर्यं स च नववयो यौवनश्री प्रवेशः - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 84)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 84 — Shri Hita Harivansh Mahaprabhu",
@@ -9420,7 +9500,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-85",
-    "index": 192,
+    "index": 193,
     "verseNumber": 85,
     "titleDevanagari": "यल्लक्ष्मी शुक नारदादि परमाश्चर्यानुरागोत्सवैः - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 85)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 85 — Shri Hita Harivansh Mahaprabhu",
@@ -9451,7 +9531,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-86",
-    "index": 193,
+    "index": 194,
     "verseNumber": 86,
     "titleDevanagari": "लब्ध्वा दास्यं तदतिकृपया मोहनास्वादितेन - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 86)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 86 — Shri Hita Harivansh Mahaprabhu",
@@ -9482,7 +9562,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-87",
-    "index": 194,
+    "index": 195,
     "verseNumber": 87,
     "titleDevanagari": "यदि स्नेहाद्राधे दिशसि रति लाम्पट्य पदवीं - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 87)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 87 — Shri Hita Harivansh Mahaprabhu",
@@ -9513,7 +9593,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-88",
-    "index": 195,
+    "index": 196,
     "verseNumber": 88,
     "titleDevanagari": "कृष्णः पक्षो नवकुवलयं कृष्ण सारस्तमालो - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 88)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 88 — Shri Hita Harivansh Mahaprabhu",
@@ -9544,7 +9624,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-89",
-    "index": 196,
+    "index": 197,
     "verseNumber": 89,
     "titleDevanagari": "लीलापाङ्गतरङ्गितैरिव दिशो नीलोत्पल श्यामला - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 89)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 89 — Shri Hita Harivansh Mahaprabhu",
@@ -9575,7 +9655,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-90",
-    "index": 197,
+    "index": 198,
     "verseNumber": 90,
     "titleDevanagari": "दृशौ त्वयि रसाम्बुधौ मधुर मीनवद्भ्राम्यतः - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 90)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 90 — Shri Hita Harivansh Mahaprabhu",
@@ -9606,7 +9686,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-91",
-    "index": 198,
+    "index": 199,
     "verseNumber": 91,
     "titleDevanagari": "कान्ताढ्याश्चर्यकान्ताकुलमणिकमलाकोटिकाम्यैकपादा - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 91)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 91 — Shri Hita Harivansh Mahaprabhu",
@@ -9637,7 +9717,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-92",
-    "index": 199,
+    "index": 200,
     "verseNumber": 92,
     "titleDevanagari": "कलिन्द गिरि नन्दिनी पुलिन मालती मन्दिरे - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 92)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 92 — Shri Hita Harivansh Mahaprabhu",
@@ -9668,7 +9748,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-93",
-    "index": 200,
+    "index": 201,
     "verseNumber": 93,
     "titleDevanagari": "यस्यास्ते बत किंकरीषु बहुशश्चाटूनि वृन्दाटवी - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 93)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 93 — Shri Hita Harivansh Mahaprabhu",
@@ -9699,7 +9779,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-94",
-    "index": 201,
+    "index": 202,
     "verseNumber": 94,
     "titleDevanagari": "यज्जापः सकृदेव गोकुलपतेराकर्षकस्तत्क्षणा - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 94)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 94 — Shri Hita Harivansh Mahaprabhu",
@@ -9730,7 +9810,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-95",
-    "index": 202,
+    "index": 203,
     "verseNumber": 95,
     "titleDevanagari": "कालिन्दी तट कुञ्ज मंदिरगतो योगीन्द्र वद्यत्पद - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 95)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 95 — Shri Hita Harivansh Mahaprabhu",
@@ -9761,7 +9841,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-96",
-    "index": 203,
+    "index": 204,
     "verseNumber": 96,
     "titleDevanagari": "देवानामथ भक्त मुक्त सुहृदामत्यन्त दूरं च - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 96)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 96 — Shri Hita Harivansh Mahaprabhu",
@@ -9792,7 +9872,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-97",
-    "index": 204,
+    "index": 205,
     "verseNumber": 97,
     "titleDevanagari": "या वाराधयति प्रियं व्रजमणिं प्रौढ़ानुरागोत्सवैः - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 97)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 97 — Shri Hita Harivansh Mahaprabhu",
@@ -9823,7 +9903,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-98",
-    "index": 205,
+    "index": 206,
     "verseNumber": 98,
     "titleDevanagari": "गात्रे कोटि तड़िच्छवि प्रविततानन्दच्छवि श्रीमुखे - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 98)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 98 — Shri Hita Harivansh Mahaprabhu",
@@ -9854,7 +9934,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-99",
-    "index": 206,
+    "index": 207,
     "verseNumber": 99,
     "titleDevanagari": "मुक्तापङ्क्ति प्रतिमदशना चारुविम्बाधरोष्ठी - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 99)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 99 — Shri Hita Harivansh Mahaprabhu",
@@ -9885,7 +9965,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-100",
-    "index": 207,
+    "index": 208,
     "verseNumber": 100,
     "titleDevanagari": "स्निग्धाकुंचित नीलकेशि विदलद् बिम्बोष्ठि चन्द्रानने - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 100)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 100 — Shri Hita Harivansh Mahaprabhu",
@@ -9916,7 +9996,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-101",
-    "index": 208,
+    "index": 209,
     "verseNumber": 101,
     "titleDevanagari": "लज्जान्तः पटमारचय्य रचितस्माय प्रसूनाञ्जलौ - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 101)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 101 — Shri Hita Harivansh Mahaprabhu",
@@ -9947,7 +10027,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-102",
-    "index": 209,
+    "index": 210,
     "verseNumber": 102,
     "titleDevanagari": "सा लावण्य चमत्कृतिर्नव वयो रूपं च - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 102)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 102 — Shri Hita Harivansh Mahaprabhu",
@@ -9963,7 +10043,7 @@
           "सा लावण्य चमत्कृतिर्नव वयो रूपं च तन्मोहनं",
           "तत्तत्केलि कला विलास लहरी चातुर्यमाश्चर्य भूः।",
           "नो किञ्चित्कृतमेव यत्र न नुतिर्नागो न वा सम्भ्रमो",
-          "राधामाधवयोः स कोऽपि सहजः प्रेमोत्सवः पातु वः॥"
+          "राधामाधवयोः स कोऽपि सहजः प्रेमोत्सवः पातु वः।।"
         ],
         "linesTransliteration": [
           "saa lavanya chamatkrutirnav vayo rupam ch tanmohanam",
@@ -9978,7 +10058,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-103",
-    "index": 210,
+    "index": 211,
     "verseNumber": 103,
     "titleDevanagari": "येषां प्रेक्षां वितरति नवोदार गाढ़ानुरागा - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 103)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 103 — Shri Hita Harivansh Mahaprabhu",
@@ -10009,7 +10089,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-104",
-    "index": 211,
+    "index": 212,
     "verseNumber": 104,
     "titleDevanagari": "बलान्नीत्वा तल्पं किमपि परिरभ्याधर सुधां - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 104)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 104 — Shri Hita Harivansh Mahaprabhu",
@@ -10040,7 +10120,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-105",
-    "index": 212,
+    "index": 213,
     "verseNumber": 105,
     "titleDevanagari": "करं ते पत्रालिं किमपि कुचयोः कर्त्तुमुचितं - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 105)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 105 — Shri Hita Harivansh Mahaprabhu",
@@ -10056,7 +10136,7 @@
           "करं ते पत्रालिं किमपि कुचयोः कर्त्तुमुचितं",
           "पदं ते कुञ्जेषु प्रियमभिसरंत्या अभिसृतौ।",
           "दृशौ कुञ्जच्छीद्रैस्तव निभृतकेलिं कलयितुं",
-          "यदा वीक्षे राधे तदपि भविता किं शुभदिनम्॥"
+          "यदा वीक्षे राधे तदपि भविता किं शुभदिनम्।।"
         ],
         "linesTransliteration": [
           "karam te patraalim kimapi kuchayoh karttumuchitam",
@@ -10071,7 +10151,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-106",
-    "index": 213,
+    "index": 214,
     "verseNumber": 106,
     "titleDevanagari": "रहो गोष्ठीं श्रोतुं तव निज विटेन्द्रेण - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 106)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 106 — Shri Hita Harivansh Mahaprabhu",
@@ -10102,7 +10182,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-107",
-    "index": 214,
+    "index": 215,
     "verseNumber": 107,
     "titleDevanagari": "वृन्दाटव्यां नवनव रसानन्द पुञ्जे निकुञ्जे - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 107)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 107 — Shri Hita Harivansh Mahaprabhu",
@@ -10133,7 +10213,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-108",
-    "index": 215,
+    "index": 216,
     "verseNumber": 108,
     "titleDevanagari": "रूपं शारदचन्द्र कोटि वदने धम्मिल्लमल्लीस्रजा - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 108)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 108 — Shri Hita Harivansh Mahaprabhu",
@@ -10164,7 +10244,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-109",
-    "index": 216,
+    "index": 217,
     "verseNumber": 109,
     "titleDevanagari": "इतोभयमितस्त्रपा कुलमितो यशः श्रीरितो - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 109)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 109 — Shri Hita Harivansh Mahaprabhu",
@@ -10195,7 +10275,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-110",
-    "index": 217,
+    "index": 218,
     "verseNumber": 110,
     "titleDevanagari": "श्यामेचाटुरुतानि कुर्वति सहालापान्प्रणेत्री मया - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 110)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 110 — Shri Hita Harivansh Mahaprabhu",
@@ -10226,7 +10306,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-111",
-    "index": 218,
+    "index": 219,
     "verseNumber": 111,
     "titleDevanagari": "अहो रसिकशेखरः स्फुरति कोपि वृन्दावने - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 111)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 111 — Shri Hita Harivansh Mahaprabhu",
@@ -10257,7 +10337,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-112",
-    "index": 219,
+    "index": 220,
     "verseNumber": 112,
     "titleDevanagari": "विचित्र वर भूषणोज्ज्वल दुकूल सत्कञ्चुकैः - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 112)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 112 — Shri Hita Harivansh Mahaprabhu",
@@ -10288,7 +10368,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-113",
-    "index": 220,
+    "index": 221,
     "verseNumber": 113,
     "titleDevanagari": "कदा सुमणि किङ्किणी वलय नूपुर प्रोल्लसन् - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 113)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 113 — Shri Hita Harivansh Mahaprabhu",
@@ -10319,7 +10399,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-114",
-    "index": 221,
+    "index": 222,
     "verseNumber": 114,
     "titleDevanagari": "यद् गोविन्द कथा सुधारसह्रदे चेतो मया - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 114)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 114 — Shri Hita Harivansh Mahaprabhu",
@@ -10335,7 +10415,7 @@
           "यद् गोविन्द कथा सुधारसह्रदे चेतो मया जृम्भितं",
           "यद्वा तद्गुण कीर्त्तनार्चन विभूषाद्यैर्दिनं प्रापितम्।",
           "यद्यत्प्रीतिरकारि तत्प्रिय जने ष्वात्यन्तिकी तेन मे",
-          "गोपेन्द्रात्मज जीवन प्रणयिनी श्रीराधिका तुष्यतु॥"
+          "गोपेन्द्रात्मज जीवन प्रणयिनी श्रीराधिका तुष्यतु।।"
         ],
         "linesTransliteration": [
           "yad govind katha sudharasahrade cheto maya jubbhitam",
@@ -10350,7 +10430,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-115",
-    "index": 222,
+    "index": 223,
     "verseNumber": 115,
     "titleDevanagari": "रहो दास्यं तस्याः किमपि वृषभानोर्व्रजवरी - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 115)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 115 — Shri Hita Harivansh Mahaprabhu",
@@ -10381,7 +10461,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-116",
-    "index": 223,
+    "index": 224,
     "verseNumber": 116,
     "titleDevanagari": "चन्द्रास्ये हरिणाक्षि देवि सुनसे शोणाधरे सुस्मिते - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 116)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 116 — Shri Hita Harivansh Mahaprabhu",
@@ -10412,7 +10492,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-117",
-    "index": 224,
+    "index": 225,
     "verseNumber": 117,
     "titleDevanagari": "राधापादसरोज भक्तिमचलामुद्वीक्ष्य निष्कैतवां - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 117)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 117 — Shri Hita Harivansh Mahaprabhu",
@@ -10428,7 +10508,7 @@
           "राधापादसरोज भक्तिमचलामुद्वीक्ष्य निष्कैतवां",
           "प्रीतः स्वं भजतोपि निर्भरमहाप्रेम्णाधिकं सर्वशः।",
           "आलिंगत्यथ चुम्बति स्ववदनात्ताम्बूलमास्येर्पयेत्",
-          "कण्ठे स्वां वनमालिकामपि मम न्यस्येत्कदा मोहनः॥"
+          "कण्ठे स्वां वनमालिकामपि मम न्यस्येत्कदा मोहनः।।"
         ],
         "linesTransliteration": [
           "radhapadasaroj bhaktimachalaamudvikshya nishkaitavaam",
@@ -10443,7 +10523,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-118",
-    "index": 225,
+    "index": 226,
     "verseNumber": 118,
     "titleDevanagari": "लावण्यं परमाद्भुतं रतिकला चातुर्यमत्यद्भुतं - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 118)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 118 — Shri Hita Harivansh Mahaprabhu",
@@ -10474,7 +10554,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-119",
-    "index": 226,
+    "index": 227,
     "verseNumber": 119,
     "titleDevanagari": "भ्रमद्भृकुटि सुन्दरं स्फुरितचारुबिम्बाधरं - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 119)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 119 — Shri Hita Harivansh Mahaprabhu",
@@ -10505,7 +10585,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-120",
-    "index": 227,
+    "index": 228,
     "verseNumber": 120,
     "titleDevanagari": "उन्मीलन्मुकुटच्छटा परिलसद्दिक्चक्र वालं स्फुरत् - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 120)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 120 — Shri Hita Harivansh Mahaprabhu",
@@ -10536,7 +10616,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-121",
-    "index": 228,
+    "index": 229,
     "verseNumber": 121,
     "titleDevanagari": "श्यामा मण्डल मौलि मण्डन मणिः श्यामानुरागस्फुर - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 121)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 121 — Shri Hita Harivansh Mahaprabhu",
@@ -10567,7 +10647,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-122",
-    "index": 229,
+    "index": 230,
     "verseNumber": 122,
     "titleDevanagari": "उपास्य चरणाम्बुजे व्रजभृतां किशोरीगणै - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 122)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 122 — Shri Hita Harivansh Mahaprabhu",
@@ -10598,7 +10678,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-123",
-    "index": 230,
+    "index": 231,
     "verseNumber": 123,
     "titleDevanagari": "आनम्रानन चन्द्रमीरित दृगापाङ्गच्छटा मन्थरं - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 123)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 123 — Shri Hita Harivansh Mahaprabhu",
@@ -10629,7 +10709,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-124",
-    "index": 231,
+    "index": 232,
     "verseNumber": 124,
     "titleDevanagari": "राकाचन्द्रो वराको यदनुपम रसानन्द कन्दाननेन्दो - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 124)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 124 — Shri Hita Harivansh Mahaprabhu",
@@ -10660,7 +10740,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-125",
-    "index": 232,
+    "index": 233,
     "verseNumber": 125,
     "titleDevanagari": "राकानेक विचित्र चन्द्र उदितः प्रेमामृत ज्योतिषां - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 125)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 125 — Shri Hita Harivansh Mahaprabhu",
@@ -10691,7 +10771,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-126",
-    "index": 233,
+    "index": 234,
     "verseNumber": 126,
     "titleDevanagari": "कालिन्दी कूलकल्पद्रुमतल निलय प्रोल्लसत्केलिकन्दा - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 126)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 126 — Shri Hita Harivansh Mahaprabhu",
@@ -10707,7 +10787,7 @@
           "कालिन्दी कूलकल्पद्रुमतल निलय प्रोल्लसत्केलिकन्दा",
           "वृन्दाटव्यां सदैव प्रकटतर रहो वल्लवी भाव भव्या।",
           "भक्तानां हृत्सरोजे मधुर रससुधास्यंदि पादारविन्दा",
-          "सान्द्रानन्दा कृतिर्नः स्फुरतु नव नव प्रेमलक्ष्मीरमन्दा॥"
+          "सान्द्रानन्दा कृतिर्नः स्फुरतु नव नव प्रेमलक्ष्मीरमन्दा।।"
         ],
         "linesTransliteration": [
           "kalindi kulakalpadrumatal nilaya prollasatkelikanda",
@@ -10722,7 +10802,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-127",
-    "index": 234,
+    "index": 235,
     "verseNumber": 127,
     "titleDevanagari": "शुद्ध प्रेमैकलीला निधिरहह महातङ्कमङ्क स्थिते च - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 127)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 127 — Shri Hita Harivansh Mahaprabhu",
@@ -10753,7 +10833,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-128",
-    "index": 235,
+    "index": 236,
     "verseNumber": 128,
     "titleDevanagari": "वृन्दारण्य निकुंजसीमसु सदा स्वानङ्ग रंगोत्सवै - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 128)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 128 — Shri Hita Harivansh Mahaprabhu",
@@ -10769,7 +10849,7 @@
           "वृन्दारण्य निकुंजसीमसु सदा स्वानङ्ग रंगोत्सवै-",
           "र्माद्यत्यद्भुत माधवाधर सुधा माध्वीक संस्वादनै:।",
           "गोविन्द प्रिय वर्ग दुर्गम सखी वृन्दैरनालक्षिता",
-          "दास्यं दास्यति मे कदा नु कृपया वृन्दावनाधीश्वरी॥"
+          "दास्यं दास्यति मे कदा नु कृपया वृन्दावनाधीश्वरी।।"
         ],
         "linesTransliteration": [
           "vrundaranya nikunjasimsu sada svanang rangotsavai-",
@@ -10784,7 +10864,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-129",
-    "index": 236,
+    "index": 237,
     "verseNumber": 129,
     "titleDevanagari": "मल्लीदाम निबद्ध चारु कबरं सिन्दूर रेखोल्लस - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 129)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 129 — Shri Hita Harivansh Mahaprabhu",
@@ -10815,7 +10895,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-130",
-    "index": 237,
+    "index": 238,
     "verseNumber": 130,
     "titleDevanagari": "प्रेमोल्लासैकसीमा परम रस चमत्कार वैचित्र्य सीमा - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 130)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 130 — Shri Hita Harivansh Mahaprabhu",
@@ -10846,7 +10926,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-131",
-    "index": 238,
+    "index": 239,
     "verseNumber": 131,
     "titleDevanagari": "यस्यास्तत्सुकुमार सुन्दर पदोन्मीलन्नखेन्दुच्छटा - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 131)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 131 — Shri Hita Harivansh Mahaprabhu",
@@ -10877,7 +10957,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-132",
-    "index": 239,
+    "index": 240,
     "verseNumber": 132,
     "titleDevanagari": "कलिन्द गिरि नन्दिनी सलिल बिन्दु सन्दोहभृन् - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 132)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 132 — Shri Hita Harivansh Mahaprabhu",
@@ -10908,7 +10988,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-133",
-    "index": 240,
+    "index": 241,
     "verseNumber": 133,
     "titleDevanagari": "व्याकोशेन्दीवर विकसिता मन्द हेमारविन्द - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 133)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 133 — Shri Hita Harivansh Mahaprabhu",
@@ -10939,7 +11019,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-134",
-    "index": 241,
+    "index": 242,
     "verseNumber": 134,
     "titleDevanagari": "ताम्बूलं क्वचिदर्पयामि चरणौ संवाहयामि क्वचिन् - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 134)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 134 — Shri Hita Harivansh Mahaprabhu",
@@ -10970,7 +11050,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-135",
-    "index": 242,
+    "index": 243,
     "verseNumber": 135,
     "titleDevanagari": "प्रत्यङ्गोच्छलदुज्ज्वलामृत रस प्रेमैक पूर्णाम्बुधि - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 135)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 135 — Shri Hita Harivansh Mahaprabhu",
@@ -10986,7 +11066,7 @@
           "प्रत्यङ्गोच्छलदुज्ज्वलामृत रस प्रेमैक पूर्णाम्बुधि-",
           "र्लावण्यैक सुधानिधिः पुरुकृपा वात्सल्यसाराम्बुधिः।",
           "तारुण्यप्रथमप्रवेश विलसन्माधुर्य साम्राज्यभू-",
-          "र्गुप्तः कोपि महानिधिर्विजयते राधा रसैकावधिः॥"
+          "र्गुप्तः कोपि महानिधिर्विजयते राधा रसैकावधिः।।"
         ],
         "linesTransliteration": [
           "pratyangocchhaldujjvalaamrut ras premaik purnambudhi-",
@@ -11001,7 +11081,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-136",
-    "index": 243,
+    "index": 244,
     "verseNumber": 136,
     "titleDevanagari": "यस्याः स्फूर्जत्पद नखमणि ज्योतिरेकच्छटायाः - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 136)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 136 — Shri Hita Harivansh Mahaprabhu",
@@ -11032,7 +11112,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-137",
-    "index": 244,
+    "index": 245,
     "verseNumber": 137,
     "titleDevanagari": "कदा वृन्दारण्ये मधुर मधुरानन्द रसदे - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 137)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 137 — Shri Hita Harivansh Mahaprabhu",
@@ -11063,7 +11143,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-138",
-    "index": 245,
+    "index": 246,
     "verseNumber": 138,
     "titleDevanagari": "राधाकेलिनिकुञ्ज वीथिषु चरन् राधाभिधामुच्चरन् - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 138)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 138 — Shri Hita Harivansh Mahaprabhu",
@@ -11094,7 +11174,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-139",
-    "index": 246,
+    "index": 247,
     "verseNumber": 139,
     "titleDevanagari": "यातायातशतेन सङ्गमितयोरन्योन्य वक्त्रोल्लस - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 139)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 139 — Shri Hita Harivansh Mahaprabhu",
@@ -11125,7 +11205,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-140",
-    "index": 247,
+    "index": 248,
     "verseNumber": 140,
     "titleDevanagari": "अहो भुवन मोहनं मधुर माधवी मण्डपे - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 140)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 140 — Shri Hita Harivansh Mahaprabhu",
@@ -11156,7 +11236,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-141",
-    "index": 248,
+    "index": 249,
     "verseNumber": 141,
     "titleDevanagari": "राधानाम सुधारसं रसयितुं जिह्वास्तुमे विह्वला - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 141)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 141 — Shri Hita Harivansh Mahaprabhu",
@@ -11187,7 +11267,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-142",
-    "index": 249,
+    "index": 250,
     "verseNumber": 142,
     "titleDevanagari": "मन्दीकृत्य मुकुन्द सुन्दर पद द्वन्द्वारविन्दामल - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 142)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 142 — Shri Hita Harivansh Mahaprabhu",
@@ -11218,7 +11298,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-143",
-    "index": 250,
+    "index": 251,
     "verseNumber": 143,
     "titleDevanagari": "राधानामैव कार्यं ह्यनुदिन मिलितं साधनाधीश कोटि - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 143)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 143 — Shri Hita Harivansh Mahaprabhu",
@@ -11249,7 +11329,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-144",
-    "index": 251,
+    "index": 252,
     "verseNumber": 144,
     "titleDevanagari": "मिथो भङ्गी कोटि प्रवहदनुरागामृत रसो - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 144)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 144 — Shri Hita Harivansh Mahaprabhu",
@@ -11280,7 +11360,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-145",
-    "index": 252,
+    "index": 253,
     "verseNumber": 145,
     "titleDevanagari": "काचिद् वृन्दावन नवलता मन्दिरे नन्दसूनो - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 145)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 145 — Shri Hita Harivansh Mahaprabhu",
@@ -11311,7 +11391,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-146",
-    "index": 253,
+    "index": 254,
     "verseNumber": 146,
     "titleDevanagari": "न जानीते लोकं न च निगमजातं - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 146)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 146 — Shri Hita Harivansh Mahaprabhu",
@@ -11327,7 +11407,7 @@
           "न जानीते लोकं न च निगमजातं कुल परं-",
           "परां वा नो जानात्यहह न सतां चापि चरितम्।",
           "रसं राधायामाभजति किल भावं व्रजमणौ",
-          "रहस्ये तद्यस्यस्थितिरपि न साधारण गतिः॥"
+          "रहस्ये तद्यस्यस्थितिरपि न साधारण गतिः।।"
         ],
         "linesTransliteration": [
           "na janite lokam na ch nigamajatam kul param-",
@@ -11342,7 +11422,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-147",
-    "index": 254,
+    "index": 255,
     "verseNumber": 147,
     "titleDevanagari": "ब्रह्मानन्दैकवादाः कतिचन भगवद्वन्दनानन्दमत्ताः - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 147)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 147 — Shri Hita Harivansh Mahaprabhu",
@@ -11358,7 +11438,7 @@
           "ब्रह्मानन्दैकवादाः कतिचन भगवद्वन्दनानन्दमत्ताः",
           "केचिद् गोविन्द सख्याद्यनुपम परमानन्दमन्ये स्वदन्ते।",
           "श्रीराधाकिङ्करीणां त्वखिल सुख चमत्कार सारैकसीमा",
-          "तत्पादाम्भोजराजन्नखमणि विलसज्ज्योतिरेकच्छटापि॥"
+          "तत्पादाम्भोजराजन्नखमणि विलसज्ज्योतिरेकच्छटापि।।"
         ],
         "linesTransliteration": [
           "bramanandaikvadah katichan bhagavadvandananandamattah",
@@ -11373,7 +11453,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-148",
-    "index": 255,
+    "index": 256,
     "verseNumber": 148,
     "titleDevanagari": "न देवैर्ब्रह्माद्यैर्न खलु हरिभक्तैर्न सुहृदा - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 148)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 148 — Shri Hita Harivansh Mahaprabhu",
@@ -11389,7 +11469,7 @@
           "न देवैर्ब्रह्माद्यैर्न खलु हरिभक्तैर्न सुहृदा",
           "दिभिर्यद्वै राधा मधुपति रहस्यं सुविदितम्।",
           "तयोर्दासीभूत्वा तदुपचित केली रसमये",
-          "दुरन्ता: प्रत्याशा हरहर दृशोर्गोचरयितुम्॥"
+          "दुरन्ता: प्रत्याशा हरहर दृशोर्गोचरयितुम्।।"
         ],
         "linesTransliteration": [
           "na devairbramadyairn khalu haribhaktairn suhruda",
@@ -11404,7 +11484,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-149",
-    "index": 256,
+    "index": 257,
     "verseNumber": 149,
     "titleDevanagari": "त्वयि श्यामे नित्ये प्रणयिनि विदग्धे रसनिधौ - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 149)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 149 — Shri Hita Harivansh Mahaprabhu",
@@ -11420,7 +11500,7 @@
           "त्वयि श्यामे नित्ये प्रणयिनि विदग्धे रसनिधौ",
           "प्रिये भूयोभूयः सुदृढ़मतिरागो भवतु मे।",
           "इति प्रेष्ठेनोक्ता रमण मम चित्ते तव वचो",
-          "वदन्तीति स्मेरा मम मनसि राधा विलसतु॥"
+          "वदन्तीति स्मेरा मम मनसि राधा विलसतु।।"
         ],
         "linesTransliteration": [
           "tvayi shyame nitye pranayini vidagdhe rasanidhau",
@@ -11435,7 +11515,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-150",
-    "index": 257,
+    "index": 258,
     "verseNumber": 150,
     "titleDevanagari": "सदानन्दं वृन्दावन नवलता मन्दिरवरे - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 150)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 150 — Shri Hita Harivansh Mahaprabhu",
@@ -11451,7 +11531,7 @@
           "सदानन्दं वृन्दावन नवलता मन्दिरवरे",
           "ष्वमन्दैः कन्दर्पोन्मद रतिकला कौतुक रसम्।",
           "किशोरं तज्ज्योतिर्युगल मतिघोरं मम भवं",
-          "ज्वलज्ज्वालं शीतैः स्वपद मकरन्दैः शमयतु॥"
+          "ज्वलज्ज्वालं शीतैः स्वपद मकरन्दैः शमयतु।।"
         ],
         "linesTransliteration": [
           "sadanandam vrundavan navalta mandiravare",
@@ -11466,7 +11546,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-151",
-    "index": 258,
+    "index": 259,
     "verseNumber": 151,
     "titleDevanagari": "उन्मीलन्नव मल्लिदाम विलसद्धम्मिल्लभारे बृह - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 151)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 151 — Shri Hita Harivansh Mahaprabhu",
@@ -11482,7 +11562,7 @@
           "उन्मीलन्नव मल्लिदाम विलसद्धम्मिल्लभारे बृह-",
           "च्छ्रोणी मण्डल मेखला कलरवे शिञ्जत्सुमंजीरिणी।",
           "केयूराङ्गद कङ्कणावलिलसद्दोर्वल्लि दीप्तिच्छटे",
-          "हेमाम्भोरुह कुड्मलस्तनि कदा राधे दृशा पीयसे॥"
+          "हेमाम्भोरुह कुड्मलस्तनि कदा राधे दृशा पीयसे।।"
         ],
         "linesTransliteration": [
           "unmilannav mallidam vilasaddhammillabhare brih-",
@@ -11497,7 +11577,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-152",
-    "index": 259,
+    "index": 260,
     "verseNumber": 152,
     "titleDevanagari": "अमर्यादोन्मीलत्सुरत रस पीयूष जलधे - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 152)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 152 — Shri Hita Harivansh Mahaprabhu",
@@ -11513,7 +11593,7 @@
           "अमर्यादोन्मीलत्सुरत रस पीयूष जलधे-",
           "स्तरंङ्गैरुत्तुङ्गैरिव किमपि दोलायिततनुः।",
           "स्फुरन्ती प्रेयोङ्के स्फुट कनक पङ्केरुहमुखी",
-          "सखीनां नो राधे नयन सुखमाधास्यसि कदा॥"
+          "सखीनां नो राधे नयन सुखमाधास्यसि कदा।।"
         ],
         "linesTransliteration": [
           "amaryadonmilatsurat ras piyush jaldhe-",
@@ -11528,7 +11608,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-153",
-    "index": 260,
+    "index": 261,
     "verseNumber": 153,
     "titleDevanagari": "क्षरन्तीव प्रत्यक्षरमनुपम प्रेम जलधिं - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 153)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 153 — Shri Hita Harivansh Mahaprabhu",
@@ -11544,7 +11624,7 @@
           "क्षरन्तीव प्रत्यक्षरमनुपम प्रेम जलधिं",
           "सुधाधारा वृष्टीरिव विदधती श्रोत्रपुटयोः।",
           "रसार्द्रा सन्मृद्वी परम सुखदा शीतलतरा",
-          "भवित्री किं राधे तव सह मया कापि सुकथा॥"
+          "भवित्री किं राधे तव सह मया कापि सुकथा।।"
         ],
         "linesTransliteration": [
           "ksharantiv pratyaksharamanupam prem jaldhim",
@@ -11559,7 +11639,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-154",
-    "index": 261,
+    "index": 262,
     "verseNumber": 154,
     "titleDevanagari": "अनुल्लिख्यानन्तानपि तदपराधान्मधुपति - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 154)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 154 — Shri Hita Harivansh Mahaprabhu",
@@ -11575,7 +11655,7 @@
           "अनुल्लिख्यानन्तानपि तदपराधान्मधुपति-",
           "र्महाप्रेमाविष्टस्तव परमदेयं विमृशति।",
           "तवैकं श्रीराधे गृणत इह नामामृत रसं",
-          "महिम्नः कः सीमां स्पृशति तव दास्यैक मनसाम्॥"
+          "महिम्नः कः सीमां स्पृशति तव दास्यैक मनसाम्।।"
         ],
         "linesTransliteration": [
           "anullikhyanantanapi tadaparadhanmadhupati-",
@@ -11590,7 +11670,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-155",
-    "index": 262,
+    "index": 263,
     "verseNumber": 155,
     "titleDevanagari": "लुलित नव लवङ्गोदार कर्पूरपूरं - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 155)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 155 — Shri Hita Harivansh Mahaprabhu",
@@ -11606,7 +11686,7 @@
           "लुलित नव लवङ्गोदार कर्पूरपूरं",
           "प्रियतम मुख चन्द्रोद्गीर्ण ताम्बूल खण्डम्।",
           "घनपुलक कपोला स्वादयन्ती मदास्ये-",
-          "र्पयतु किमपि दासी वत्सला कर्हि राधा॥"
+          "र्पयतु किमपि दासी वत्सला कर्हि राधा।।"
         ],
         "linesTransliteration": [
           "lulit nav lavangodar karpurapuram",
@@ -11621,7 +11701,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-156",
-    "index": 263,
+    "index": 264,
     "verseNumber": 156,
     "titleDevanagari": "सौन्दर्यामृत राशिरद्भुत महालावण्य लीला कला - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 156)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 156 — Shri Hita Harivansh Mahaprabhu",
@@ -11652,7 +11732,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-157",
-    "index": 264,
+    "index": 265,
     "verseNumber": 157,
     "titleDevanagari": "दुकूलमति कोमलं कलयदेव कौसुम्भकं - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 157)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 157 — Shri Hita Harivansh Mahaprabhu",
@@ -11683,7 +11763,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-158",
-    "index": 265,
+    "index": 266,
     "verseNumber": 158,
     "titleDevanagari": "कदा रासे प्रेमोन्मद रस विलासेद्भुतमये - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 158)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 158 — Shri Hita Harivansh Mahaprabhu",
@@ -11714,7 +11794,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-159",
-    "index": 266,
+    "index": 267,
     "verseNumber": 159,
     "titleDevanagari": "प्रसृमरपट वासे प्रेम सीमा विकासे - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 159)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 159 — Shri Hita Harivansh Mahaprabhu",
@@ -11745,7 +11825,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-160",
-    "index": 267,
+    "index": 268,
     "verseNumber": 160,
     "titleDevanagari": "यदि कनक सरोजं कोटि चन्द्रांशु पूर्णं - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 160)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 160 — Shri Hita Harivansh Mahaprabhu",
@@ -11776,7 +11856,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-161",
-    "index": 268,
+    "index": 269,
     "verseNumber": 161,
     "titleDevanagari": "सुधाकरमुधाकरं प्रतिपदस्फुरन्माधुरी - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 161)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 161 — Shri Hita Harivansh Mahaprabhu",
@@ -11807,7 +11887,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-162",
-    "index": 269,
+    "index": 270,
     "verseNumber": 162,
     "titleDevanagari": "अङ्ग प्रत्यङ्ग रिङ्गन्मधुरतर महाकीर्ति पीयूष सिन्धो - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 162)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 162 — Shri Hita Harivansh Mahaprabhu",
@@ -11838,7 +11918,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-163",
-    "index": 270,
+    "index": 271,
     "verseNumber": 163,
     "titleDevanagari": "मत्कण्ठे किं नखरशिखया दैत्यराजोस्मि नाहं - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 163)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 163 — Shri Hita Harivansh Mahaprabhu",
@@ -11869,7 +11949,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-164",
-    "index": 271,
+    "index": 272,
     "verseNumber": 164,
     "titleDevanagari": "जाग्रत् स्वप्न सुषुप्तिषु स्फुरतु मे राधापदाब्जच्छटा - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 164)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 164 — Shri Hita Harivansh Mahaprabhu",
@@ -11885,7 +11965,7 @@
           "जाग्रत् स्वप्न सुषुप्तिषु स्फुरतु मे राधापदाब्जच्छटा",
           "वैकुण्ठे नरकेथवा मम गतिर्नान्यास्तु राधां बिना।",
           "राधा केलि कथा सुधाम्बुधि महावीचीभिरान्दोलितं",
-          "कालिन्दी तट कुञ्ज मन्दिर वरालिन्दे मनो विन्दतु॥"
+          "कालिन्दी तट कुञ्ज मन्दिर वरालिन्दे मनो विन्दतु।।"
         ],
         "linesTransliteration": [
           "jagrat svapn sushuptishu sphuratu me radhapadabjacchhata",
@@ -11900,7 +11980,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-165",
-    "index": 272,
+    "index": 273,
     "verseNumber": 165,
     "titleDevanagari": "अलिन्दे कालिन्दी तट नवलता मन्दिरगते - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 165)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 165 — Shri Hita Harivansh Mahaprabhu",
@@ -11916,7 +11996,7 @@
           "अलिन्दे कालिन्दी तट नवलता मन्दिरगते",
           "रतामर्दोद्भूतश्रमजल भरापूर्णवपुषोः।",
           "सुखस्पर्शेनामीलित नयनयोः शीतमतुलं",
-          "कदा कुर्यां संवीजन महह राधा मुरभिदोः॥"
+          "कदा कुर्यां संवीजन महह राधा मुरभिदोः।।"
         ],
         "linesTransliteration": [
           "alinde kalindi tat navalta mandiragate",
@@ -11931,7 +12011,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-166",
-    "index": 273,
+    "index": 274,
     "verseNumber": 166,
     "titleDevanagari": "क्षणं मधुर गानतः क्षणं मन्दहिन्दोलतः - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 166)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 166 — Shri Hita Harivansh Mahaprabhu",
@@ -11947,7 +12027,7 @@
           "क्षणं मधुर गानतः क्षणं मन्दहिन्दोलतः",
           "क्षणं कुसुम वायुतः सुरतकेलिशिल्पैः क्षणम्।",
           "अहो मधुरसद्रस प्रणय केलि वृन्दावने",
-          "विदग्ध वर नागरी रसिक शेखरौ खेलतः॥"
+          "विदग्ध वर नागरी रसिक शेखरौ खेलतः।।"
         ],
         "linesTransliteration": [
           "kshanam madhur ganatah kshanam mandahindolatah",
@@ -11962,7 +12042,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-167",
-    "index": 274,
+    "index": 275,
     "verseNumber": 167,
     "titleDevanagari": "अद्यश्यामकिशोर मौलिरहह प्राप्तो रजन्यामुखे - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 167)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 167 — Shri Hita Harivansh Mahaprabhu",
@@ -11978,7 +12058,7 @@
           "अद्यश्यामकिशोर मौलिरहह प्राप्तो रजन्यामुखे",
           "नीत्वा तां करयोः प्रगृह्य सहसा नीपाटवीं प्राविशत्।",
           "श्रोष्ये तल्प मिलन्महा रतिभरे प्राप्तेपि शीत्कारितं",
-          "तद्वीची सुख तर्जनं किमु हरेः स्वश्रोत्ररन्ध्राश्रितम्॥"
+          "तद्वीची सुख तर्जनं किमु हरेः स्वश्रोत्ररन्ध्राश्रितम्।।"
         ],
         "linesTransliteration": [
           "adyashyamakishor maulirahah prapto rajanyamukhe",
@@ -11993,7 +12073,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-168",
-    "index": 275,
+    "index": 276,
     "verseNumber": 168,
     "titleDevanagari": "श्रीमद्राधे त्वमथ मधुरं श्रीयशोदाकुमारे - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 168)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 168 — Shri Hita Harivansh Mahaprabhu",
@@ -12009,7 +12089,7 @@
           "श्रीमद्राधे त्वमथ मधुरं श्रीयशोदाकुमारे",
           "प्राप्ते कैशोरकमतिरसाद्वल्गसे साधु योगम्।",
           "इत्थं बाले महसि कथया नित्यलीलावयः श्री",
-          "जातावेशाप्रकट सहजा किन्नु दृश्या किशोरी॥"
+          "जातावेशाप्रकट सहजा किन्नु दृश्या किशोरी।।"
         ],
         "linesTransliteration": [
           "shrimadradhe tvamath madhuram shriyashodakumare",
@@ -12024,7 +12104,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-169",
-    "index": 276,
+    "index": 277,
     "verseNumber": 169,
     "titleDevanagari": "एकं काञ्चन चम्पकच्छवि परं नीलाम्बुद श्यामलं - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 169)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 169 — Shri Hita Harivansh Mahaprabhu",
@@ -12055,7 +12135,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-170",
-    "index": 277,
+    "index": 278,
     "verseNumber": 170,
     "titleDevanagari": "विचित्र रति विक्रमं दधदनुक्रमादाकुलं - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 170)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 170 — Shri Hita Harivansh Mahaprabhu",
@@ -12086,7 +12166,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-171",
-    "index": 278,
+    "index": 279,
     "verseNumber": 171,
     "titleDevanagari": "करे कमलमद्भुतं भ्रमयतोर्मिथोंसार्पित - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 171)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 171 — Shri Hita Harivansh Mahaprabhu",
@@ -12102,7 +12182,7 @@
           "करे कमलमद्भुतं भ्रमयतोर्मिथोंसार्पित",
           "स्फुरत्पुलक दोर्लता युगलयोः स्मरोन्मत्तयोः।",
           "सहासरस पेशलं मदकरीन्द्र भङ्गी शतै-",
-          "र्गतिं रसिकयोर्द्वयोः स्मरत चारुवृन्दावने॥"
+          "र्गतिं रसिकयोर्द्वयोः स्मरत चारुवृन्दावने।।"
         ],
         "linesTransliteration": [
           "kare kamalamadbhutam bhramayatormithonsarpit",
@@ -12117,7 +12197,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-172",
-    "index": 279,
+    "index": 280,
     "verseNumber": 172,
     "titleDevanagari": "खेलन्मुग्धाक्षिमीन स्फुरदधरमणी विद्रुमश्रोणिभार - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 172)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 172 — Shri Hita Harivansh Mahaprabhu",
@@ -12148,7 +12228,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-173",
-    "index": 280,
+    "index": 281,
     "verseNumber": 173,
     "titleDevanagari": "विच्छेदाभास मानादहह निमिषतो गात्रविस्रंसनादौ - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 173)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 173 — Shri Hita Harivansh Mahaprabhu",
@@ -12179,7 +12259,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-174",
-    "index": 281,
+    "index": 282,
     "verseNumber": 174,
     "titleDevanagari": "कदा रत्युन्मुक्तं कचभरमहं संयमयिता - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 174)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 174 — Shri Hita Harivansh Mahaprabhu",
@@ -12210,7 +12290,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-175",
-    "index": 282,
+    "index": 283,
     "verseNumber": 175,
     "titleDevanagari": "किं ब्रूमोन्यत्र कुण्ठीकृतकजनपदे धाम्न्यपि श्रीविकुण्ठे - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 175)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 175 — Shri Hita Harivansh Mahaprabhu",
@@ -12241,7 +12321,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-176",
-    "index": 283,
+    "index": 284,
     "verseNumber": 176,
     "titleDevanagari": "लसद्वदन पङ्कजा नव गंभीर नाभि भ्रमा - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 176)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 176 — Shri Hita Harivansh Mahaprabhu",
@@ -12272,7 +12352,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-177",
-    "index": 284,
+    "index": 285,
     "verseNumber": 177,
     "titleDevanagari": "अनङ्ग नव रङ्गिणी रस तरङ्गिणी सङ्गतां - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 177)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 177 — Shri Hita Harivansh Mahaprabhu",
@@ -12303,7 +12383,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-178",
-    "index": 285,
+    "index": 286,
     "verseNumber": 178,
     "titleDevanagari": "रोमालीमिहिरात्मजा सुललिते बन्धूक बन्धु प्रभा - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 178)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 178 — Shri Hita Harivansh Mahaprabhu",
@@ -12334,7 +12414,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-179",
-    "index": 286,
+    "index": 287,
     "verseNumber": 179,
     "titleDevanagari": "राधामाधवयोर्विचित्र सुरतारम्भे निकुञ्जोदर - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 179)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 179 — Shri Hita Harivansh Mahaprabhu",
@@ -12365,7 +12445,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-180",
-    "index": 287,
+    "index": 288,
     "verseNumber": 180,
     "titleDevanagari": "श्लोकान्प्रेष्ठयशोङ्कितान्गृहशुका नध्यापयेत्कर्हिचिद् - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 180)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 180 — Shri Hita Harivansh Mahaprabhu",
@@ -12396,7 +12476,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-181",
-    "index": 288,
+    "index": 289,
     "verseNumber": 181,
     "titleDevanagari": "प्रेयः सङ्ग सुधा सदानुभविनी भूयो भवद्भाविनी - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 181)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 181 — Shri Hita Harivansh Mahaprabhu",
@@ -12427,7 +12507,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-182",
-    "index": 289,
+    "index": 290,
     "verseNumber": 182,
     "titleDevanagari": "कोटीन्दुच्छवि हासिनी नव सुधा सम्भार सम्भाषिणी - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 182)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 182 — Shri Hita Harivansh Mahaprabhu",
@@ -12458,7 +12538,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-183",
-    "index": 290,
+    "index": 291,
     "verseNumber": 183,
     "titleDevanagari": "कदा गोविन्दाराधन ललित ताम्बूल शकलं - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 183)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 183 — Shri Hita Harivansh Mahaprabhu",
@@ -12489,7 +12569,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-184",
-    "index": 291,
+    "index": 292,
     "verseNumber": 184,
     "titleDevanagari": "लसद्दशन मौक्तिक प्रवर कान्ति पूरस्फुरन् - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 184)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 184 — Shri Hita Harivansh Mahaprabhu",
@@ -12520,7 +12600,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-185",
-    "index": 292,
+    "index": 293,
     "verseNumber": 185,
     "titleDevanagari": "चलत्कुटिल कुन्तलं तिलक शोभि भालस्थलं - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 185)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 185 — Shri Hita Harivansh Mahaprabhu",
@@ -12551,7 +12631,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-186",
-    "index": 293,
+    "index": 294,
     "verseNumber": 186,
     "titleDevanagari": "पूर्ण प्रेमामृतरस समुल्लास सौभाग्यसारं - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 186)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 186 — Shri Hita Harivansh Mahaprabhu",
@@ -12582,7 +12662,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-187",
-    "index": 294,
+    "index": 295,
     "verseNumber": 187,
     "titleDevanagari": "ययोन्मीलत्केली विलसित कटाक्षैक कलया - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 187)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 187 — Shri Hita Harivansh Mahaprabhu",
@@ -12598,7 +12678,7 @@
           "ययोन्मीलत्केली विलसित कटाक्षैक कलया",
           "कृतो वन्दी वृन्दाविपिन कलभेन्द्रो मदकलः।",
           "जड़ीभूतः क्रीड़ामृग इव यदाज्ञा लव कृते",
-          "कृती न: सा राधा शिथिलयतु साधारण गतिम्॥"
+          "कृती न: सा राधा शिथिलयतु साधारण गतिम्।।"
         ],
         "linesTransliteration": [
           "yayonmilatkeli vilasit katakshaik kalaya",
@@ -12613,7 +12693,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-188",
-    "index": 295,
+    "index": 296,
     "verseNumber": 188,
     "titleDevanagari": "श्रीगोपेन्द्र कुमार मोहन महाविद्ये स्फुरन्माधुरी - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 188)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 188 — Shri Hita Harivansh Mahaprabhu",
@@ -12644,7 +12724,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-189",
-    "index": 296,
+    "index": 297,
     "verseNumber": 189,
     "titleDevanagari": "ओष्ठ प्रान्तोच्छलित दयितोद्गीर्ण ताम्बूल रागा - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 189)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 189 — Shri Hita Harivansh Mahaprabhu",
@@ -12675,7 +12755,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-190",
-    "index": 297,
+    "index": 298,
     "verseNumber": 190,
     "titleDevanagari": "किं रे धूर्त्त प्रवर निकटं यासि - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 190)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 190 — Shri Hita Harivansh Mahaprabhu",
@@ -12691,7 +12771,7 @@
           "किं रे धूर्त्त प्रवर निकटं यासि नः प्राण सख्या",
           "नूनं बाला कुच तट कर स्पर्श मात्राद्वि मुह्येत्।",
           "इत्थं राधे पथि पथि रसान्नागरं तेऽनुलग्नं",
-          "क्षिप्त्वा भङ्गया हृदयमुभयोः कर्हि सम्मोहयिष्ये॥"
+          "क्षिप्त्वा भङ्गया हृदयमुभयोः कर्हि सम्मोहयिष्ये।।"
         ],
         "linesTransliteration": [
           "kim re dhurtt pravar nikatam yasi nah pran sakhya",
@@ -12706,7 +12786,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-191",
-    "index": 298,
+    "index": 299,
     "verseNumber": 191,
     "titleDevanagari": "कदा वा राधायाः पदकमलमायोज्य हृदये - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 191)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 191 — Shri Hita Harivansh Mahaprabhu",
@@ -12737,7 +12817,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-192",
-    "index": 299,
+    "index": 300,
     "verseNumber": 192,
     "titleDevanagari": "कदा वा प्रोद्दाम स्मर समर संरम्भरभस - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 192)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 192 — Shri Hita Harivansh Mahaprabhu",
@@ -12768,7 +12848,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-193",
-    "index": 300,
+    "index": 301,
     "verseNumber": 193,
     "titleDevanagari": "मिथः प्रेमावेशाद् घन पुलक दोर्वल्लिरचित - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 193)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 193 — Shri Hita Harivansh Mahaprabhu",
@@ -12799,7 +12879,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-194",
-    "index": 301,
+    "index": 302,
     "verseNumber": 194,
     "titleDevanagari": "मदारुण विलोचनं कनक दर्पकामोचनं - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 194)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 194 — Shri Hita Harivansh Mahaprabhu",
@@ -12830,7 +12910,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-195",
-    "index": 302,
+    "index": 303,
     "verseNumber": 195,
     "titleDevanagari": "मदाघूर्णन्नेत्रं नवरति रसावेश विवशो - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 195)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 195 — Shri Hita Harivansh Mahaprabhu",
@@ -12861,7 +12941,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-196",
-    "index": 303,
+    "index": 304,
     "verseNumber": 196,
     "titleDevanagari": "परस्परं प्रेम रसे निमग्नमशेष संमोहन रूपकेलि - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 196)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 196 — Shri Hita Harivansh Mahaprabhu",
@@ -12888,7 +12968,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-197",
-    "index": 304,
+    "index": 305,
     "verseNumber": 197,
     "titleDevanagari": "आशास्य दास्यं वृषभानुजाया - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 197)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 197 — Shri Hita Harivansh Mahaprabhu",
@@ -12919,7 +12999,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-198",
-    "index": 305,
+    "index": 306,
     "verseNumber": 198,
     "titleDevanagari": "कालिन्दी तट कुञ्जे पुञ्जीभूतं रसामृतं किमपि - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 198)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 198 — Shri Hita Harivansh Mahaprabhu",
@@ -12933,7 +13013,7 @@
         "stanzaNumber": 1,
         "linesDevanagari": [
           "कालिन्दी तट कुञ्जे पुञ्जीभूतं रसामृतं किमपि।",
-          "अद्भुत केलि निधानं निरवधि राधाभिधानमुल्लसति॥"
+          "अद्भुत केलि निधानं निरवधि राधाभिधानमुल्लसति।।"
         ],
         "linesTransliteration": [
           "kalindi tat kunje punjibhutam rasamrutam kimapi",
@@ -12946,7 +13026,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-199",
-    "index": 306,
+    "index": 307,
     "verseNumber": 199,
     "titleDevanagari": "प्रीतिरिव मूर्तिमती रससिन्धोः सारसम्पदिव विमला - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 199)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 199 — Shri Hita Harivansh Mahaprabhu",
@@ -12960,7 +13040,7 @@
         "stanzaNumber": 1,
         "linesDevanagari": [
           "प्रीतिरिव मूर्तिमती रससिन्धोः सारसम्पदिव विमला।",
-          "वैदग्धीनां हृदयं काचन वृन्दावनाधिकारिणी जयति॥"
+          "वैदग्धीनां हृदयं काचन वृन्दावनाधिकारिणी जयति।।"
         ],
         "linesTransliteration": [
           "pritiriv murtimati rasasindhoh sarasampadiv vimala",
@@ -12973,7 +13053,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-200",
-    "index": 307,
+    "index": 308,
     "verseNumber": 200,
     "titleDevanagari": "रसघन मोहन मूर्तिं विचित्रकेलि महोत्सवोल्लसितम् - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 200)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 200 — Shri Hita Harivansh Mahaprabhu",
@@ -12987,7 +13067,7 @@
         "stanzaNumber": 1,
         "linesDevanagari": [
           "रसघन मोहन मूर्तिं विचित्रकेलि महोत्सवोल्लसितम्।",
-          "राधाचरणविलोडित रुचिर शिखण्डं हरिं वन्दे॥"
+          "राधाचरणविलोडित रुचिर शिखण्डं हरिं वन्दे।।"
         ],
         "linesTransliteration": [
           "rasaghan mohan murtim vichitrakeli mahotsavollasitam",
@@ -13000,7 +13080,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-201",
-    "index": 308,
+    "index": 309,
     "verseNumber": 201,
     "titleDevanagari": "कदा गायं गायं मधुर मधुरीत्या मधुभिद - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 201)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 201 — Shri Hita Harivansh Mahaprabhu",
@@ -13031,7 +13111,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-202",
-    "index": 309,
+    "index": 310,
     "verseNumber": 202,
     "titleDevanagari": "उदंचद्रोमाञ्च प्रचय खचितां वेपथुमतीं - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 202)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 202 — Shri Hita Harivansh Mahaprabhu",
@@ -13062,7 +13142,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-203",
-    "index": 310,
+    "index": 311,
     "verseNumber": 203,
     "titleDevanagari": "क्षणं सीत्कुर्वन्ती क्षणमथ महावेपथुमती - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 203)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 203 — Shri Hita Harivansh Mahaprabhu",
@@ -13093,7 +13173,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-204",
-    "index": 311,
+    "index": 312,
     "verseNumber": 204,
     "titleDevanagari": "यस्याः प्रेमघनाकृतेः पद नख ज्योत्स्ना भरस्नापित - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 204)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 204 — Shri Hita Harivansh Mahaprabhu",
@@ -13124,7 +13204,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-205",
-    "index": 312,
+    "index": 313,
     "verseNumber": 205,
     "titleDevanagari": "कामं तूलिकया करेण हरिणा यालक्तकैरङ्किता - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 205)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 205 — Shri Hita Harivansh Mahaprabhu",
@@ -13155,7 +13235,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-206",
-    "index": 313,
+    "index": 314,
     "verseNumber": 206,
     "titleDevanagari": "सान्द्र प्रेम रसौघ वर्षिणि नवोन्मीलन्महामाधुरी - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 206)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 206 — Shri Hita Harivansh Mahaprabhu",
@@ -13171,7 +13251,7 @@
           "सान्द्र प्रेम रसौघ वर्षिणि नवोन्मीलन्महामाधुरी",
           "साम्राज्यैक धुरीण केलि विभवत्कारुण्य कल्लोलिनि।",
           "श्रीवृन्दावनचन्द्र चित्तहरिणी बन्ध स्फुरद्वागुरे",
-          "श्रीराधे नव कुञ्ज नागरि तव क्रीतास्मि दास्योत्सवैः॥"
+          "श्रीराधे नव कुञ्ज नागरि तव क्रीतास्मि दास्योत्सवैः।।"
         ],
         "linesTransliteration": [
           "saandra prem rasaugha varshini navonmilanmahamadhuri",
@@ -13186,7 +13266,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-207",
-    "index": 314,
+    "index": 315,
     "verseNumber": 207,
     "titleDevanagari": "स्वेदापूरः कुसुम चयनैर्दूरतः कण्टकाङ्को - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 207)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 207 — Shri Hita Harivansh Mahaprabhu",
@@ -13217,7 +13297,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-208",
-    "index": 315,
+    "index": 316,
     "verseNumber": 208,
     "titleDevanagari": "पातं पातं पद कमलयोः कृष्णभृङ्गेण तस्याः - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 208)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 208 — Shri Hita Harivansh Mahaprabhu",
@@ -13248,7 +13328,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-209",
-    "index": 316,
+    "index": 317,
     "verseNumber": 209,
     "titleDevanagari": "अहो तेऽमी कुञ्जास्तदनुपम रासस्थलमिदं - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 209)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 209 — Shri Hita Harivansh Mahaprabhu",
@@ -13279,7 +13359,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-210",
-    "index": 317,
+    "index": 318,
     "verseNumber": 210,
     "titleDevanagari": "इहैवाभूत्कुञ्जे नव रति कला मोहन तनो - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 210)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 210 — Shri Hita Harivansh Mahaprabhu",
@@ -13310,7 +13390,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-211",
-    "index": 318,
+    "index": 319,
     "verseNumber": 211,
     "titleDevanagari": "श्रीमद् बिम्बाधरे ते स्फुरति नवसुधा माधुरीसिन्धुकोटि - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 211)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 211 — Shri Hita Harivansh Mahaprabhu",
@@ -13341,7 +13421,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-212",
-    "index": 319,
+    "index": 320,
     "verseNumber": 212,
     "titleDevanagari": "सान्द्रानन्दोन्मद रसघन प्रेम पीयूष मूर्तेः - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 212)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 212 — Shri Hita Harivansh Mahaprabhu",
@@ -13372,7 +13452,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-213",
-    "index": 320,
+    "index": 321,
     "verseNumber": 213,
     "titleDevanagari": "राधा पादारविन्दोच्छलित नव रस प्रेम पीयूष - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 213)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 213 — Shri Hita Harivansh Mahaprabhu",
@@ -13403,7 +13483,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-214",
-    "index": 321,
+    "index": 322,
     "verseNumber": 214,
     "titleDevanagari": "अदृष्ट् वा राधाङ्के निमिषमपि तं नागरमणिं - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 214)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 214 — Shri Hita Harivansh Mahaprabhu",
@@ -13434,7 +13514,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-215",
-    "index": 322,
+    "index": 323,
     "verseNumber": 215,
     "titleDevanagari": "भूयो भूयः कमलनयने किं मुधा वार्यतेसौ - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 215)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 215 — Shri Hita Harivansh Mahaprabhu",
@@ -13465,7 +13545,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-216",
-    "index": 323,
+    "index": 324,
     "verseNumber": 216,
     "titleDevanagari": "किं वा नस्तैः सुशास्त्रैः किमथ तदुदितैर्वर्त्मभिः - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 216)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 216 — Shri Hita Harivansh Mahaprabhu",
@@ -13496,7 +13576,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-217",
-    "index": 324,
+    "index": 325,
     "verseNumber": 217,
     "titleDevanagari": "श्याम श्यामेत्यनुपम रसापूर्ण वर्णैर्जपन्ती - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 217)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 217 — Shri Hita Harivansh Mahaprabhu",
@@ -13527,7 +13607,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-218",
-    "index": 325,
+    "index": 326,
     "verseNumber": 218,
     "titleDevanagari": "तादृङ् मूर्तिः व्रजपति सुतः पादयोर्मे पतित्वा - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 218)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 218 — Shri Hita Harivansh Mahaprabhu",
@@ -13558,7 +13638,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-219",
-    "index": 326,
+    "index": 327,
     "verseNumber": 219,
     "titleDevanagari": "चलल्लीलागत्या क्वचिदनु चल्द्धंस मिथुनं - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 219)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 219 — Shri Hita Harivansh Mahaprabhu",
@@ -13589,7 +13669,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-220",
-    "index": 327,
+    "index": 328,
     "verseNumber": 220,
     "titleDevanagari": "व्याकोशेन्दीवराष्टा पदकमलरुचा हारि कान्त्या स्वया यत् - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 220)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 220 — Shri Hita Harivansh Mahaprabhu",
@@ -13620,7 +13700,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-221",
-    "index": 328,
+    "index": 329,
     "verseNumber": 221,
     "titleDevanagari": "कदा मधुर सारिकाः स्वरस पद्यमध्यापयत् - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 221)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 221 — Shri Hita Harivansh Mahaprabhu",
@@ -13636,7 +13716,7 @@
           "कदा मधुर सारिकाः स्वरस पद्यमध्यापयत्",
           "प्रदायकरतालिकाः क्वचन नर्तयत्केकिनम्।",
           "क्वचित् कनक वल्लरीवृत तमाल लीलाधनं",
-          "विदग्ध मिथुनं तदद्भुतमुदेति वृन्दावने॥"
+          "विदग्ध मिथुनं तदद्भुतमुदेति वृन्दावने।।"
         ],
         "linesTransliteration": [
           "kada madhur sarikah svaras padyamadhyapayat",
@@ -13651,7 +13731,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-222",
-    "index": 329,
+    "index": 330,
     "verseNumber": 222,
     "titleDevanagari": "पत्रालीं ललितां कपोल फलके नेत्राम्बुजे कज्जलं - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 222)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 222 — Shri Hita Harivansh Mahaprabhu",
@@ -13682,7 +13762,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-223",
-    "index": 330,
+    "index": 331,
     "verseNumber": 223,
     "titleDevanagari": "श्रीगोवर्धन एक एव भवता पाणौ प्रयत्नाद्धृतो - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 223)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 223 — Shri Hita Harivansh Mahaprabhu",
@@ -13713,7 +13793,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-224",
-    "index": 331,
+    "index": 332,
     "verseNumber": 224,
     "titleDevanagari": "अनंग जयमंगल ध्वनित किंकिणी डिण्डिमः - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 224)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 224 — Shri Hita Harivansh Mahaprabhu",
@@ -13744,7 +13824,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-225",
-    "index": 332,
+    "index": 333,
     "verseNumber": 225,
     "titleDevanagari": "यूनोर्वीक्ष्य दरत्रपा नटकला मादीक्षयन्ती दृशोर् - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 225)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 225 — Shri Hita Harivansh Mahaprabhu",
@@ -13775,7 +13855,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-226",
-    "index": 333,
+    "index": 334,
     "verseNumber": 226,
     "titleDevanagari": "ज्योतिः पुञ्जद्वयमिदमहो मण्डलाकारमस्याः - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 226)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 226 — Shri Hita Harivansh Mahaprabhu",
@@ -13806,7 +13886,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-227",
-    "index": 334,
+    "index": 335,
     "verseNumber": 227,
     "titleDevanagari": "भोः श्रीदामन्सुबल वृषभस्तोक कृष्णार्जुनाद्याः - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 227)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 227 — Shri Hita Harivansh Mahaprabhu",
@@ -13837,7 +13917,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-228",
-    "index": 335,
+    "index": 336,
     "verseNumber": 228,
     "titleDevanagari": "गता दूरे गावो दिनमपि तुरीयांशमभज - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 228)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 228 — Shri Hita Harivansh Mahaprabhu",
@@ -13868,7 +13948,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-229",
-    "index": 336,
+    "index": 337,
     "verseNumber": 229,
     "titleDevanagari": "नासाग्रे नव मौक्तिकं सुरुचिरं स्वर्णोज्ज्वलं बिभ्रती - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 229)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 229 — Shri Hita Harivansh Mahaprabhu",
@@ -13899,7 +13979,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-230",
-    "index": 337,
+    "index": 338,
     "verseNumber": 230,
     "titleDevanagari": "अप्रेक्षे कृत निश्चयापि सुचिरं वीक्षेत दृक्कोणतो - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 230)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 230 — Shri Hita Harivansh Mahaprabhu",
@@ -13930,7 +14010,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-231",
-    "index": 338,
+    "index": 339,
     "verseNumber": 231,
     "titleDevanagari": "रसागाधे राधा हृदि सरसि हंसः करतले - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 231)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 231 — Shri Hita Harivansh Mahaprabhu",
@@ -13961,7 +14041,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-232",
-    "index": 339,
+    "index": 340,
     "verseNumber": 232,
     "titleDevanagari": "अकस्मात्कस्याश्चिन्नव वसनमाकर्षति परं - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 232)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 232 — Shri Hita Harivansh Mahaprabhu",
@@ -13992,7 +14072,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-233",
-    "index": 340,
+    "index": 341,
     "verseNumber": 233,
     "titleDevanagari": "एकस्या रतिचौर एव चकितं चान्यास्तनान्ते करं - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 233)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 233 — Shri Hita Harivansh Mahaprabhu",
@@ -14023,7 +14103,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-234",
-    "index": 341,
+    "index": 342,
     "verseNumber": 234,
     "titleDevanagari": "प्रियांसे निक्षिप्तोत्पुलक भुजदण्डः क्वचिदपि - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 234)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 234 — Shri Hita Harivansh Mahaprabhu",
@@ -14054,7 +14134,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-235",
-    "index": 342,
+    "index": 343,
     "verseNumber": 235,
     "titleDevanagari": "दूरे सृष्ट्यादिवार्त्ता न कलयति मनाङ्नारदादीन्स्वभक्ता - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 235)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 235 — Shri Hita Harivansh Mahaprabhu",
@@ -14070,7 +14150,7 @@
           "दूरे सृष्ट्यादिवार्त्ता न कलयति मनाङ्नारदादीन्स्वभक्ता-",
           "ञ्छ्रीदामाद्यैः सुहृद्भिर्न मिलति हरति स्नेह वृद्धिं स्वपित्रोः।",
           "किन्तु प्रेमैकसीमां मधुर रससुधासिन्धु सारैरगाधां",
-          "श्रीराधामेव जानन्मधुपतिरनिशं कुंजवीथीमुपास्ते॥"
+          "श्रीराधामेव जानन्मधुपतिरनिशं कुंजवीथीमुपास्ते।।"
         ],
         "linesTransliteration": [
           "dure srishtyadivartta na kalayati manaannaradadinsvabhakta-",
@@ -14085,7 +14165,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-236",
-    "index": 343,
+    "index": 344,
     "verseNumber": 236,
     "titleDevanagari": "सुस्वादु सुरस तुन्दिलमिन्दीवर वृन्द सुन्दरं किमपि - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 236)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 236 — Shri Hita Harivansh Mahaprabhu",
@@ -14112,7 +14192,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-237",
-    "index": 344,
+    "index": 345,
     "verseNumber": 237,
     "titleDevanagari": "कान्तिः कापि परोज्ज्वला नवमिलच्छ्री चन्द्रिकोद्भासिनी - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 237)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 237 — Shri Hita Harivansh Mahaprabhu",
@@ -14143,7 +14223,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-238",
-    "index": 345,
+    "index": 346,
     "verseNumber": 238,
     "titleDevanagari": "यन्नारदाजेश शुकैरगम्यं वृन्दावने वञ्जुल मञ्जु कुञ्जे - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 238)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 238 — Shri Hita Harivansh Mahaprabhu",
@@ -14170,7 +14250,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-239",
-    "index": 346,
+    "index": 347,
     "verseNumber": 239,
     "titleDevanagari": "लक्ष्म्या यश्च न गोचरी भवति यन्नापुः - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 239)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 239 — Shri Hita Harivansh Mahaprabhu",
@@ -14201,7 +14281,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-240",
-    "index": 347,
+    "index": 348,
     "verseNumber": 240,
     "titleDevanagari": "उच्छिष्टामृत भुक्तवैव चरितं शृण्वंस्तवैव स्मरन् - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 240)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 240 — Shri Hita Harivansh Mahaprabhu",
@@ -14232,7 +14312,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-241",
-    "index": 348,
+    "index": 349,
     "verseNumber": 241,
     "titleDevanagari": "क्रीड़न्मीनद्वयाक्ष्याः स्फुरदधरमणी विद्रुमश्रोणिभार - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 241)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 241 — Shri Hita Harivansh Mahaprabhu",
@@ -14263,7 +14343,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-242",
-    "index": 349,
+    "index": 350,
     "verseNumber": 242,
     "titleDevanagari": "मालाग्रन्थन शिक्षया मृदु मृदु श्रीखण्ड निर्घर्षणा - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 242)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 242 — Shri Hita Harivansh Mahaprabhu",
@@ -14294,7 +14374,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-243",
-    "index": 350,
+    "index": 351,
     "verseNumber": 243,
     "titleDevanagari": "प्रेमाम्भोधि रसोल्लसत्तरुणिमारम्भेण गम्भीर दृग् - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 243)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 243 — Shri Hita Harivansh Mahaprabhu",
@@ -14325,7 +14405,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-244",
-    "index": 351,
+    "index": 352,
     "verseNumber": 244,
     "titleDevanagari": "शुद्ध प्रेमविलास वैभव निधिः कैशोर शोभानिधि - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 244)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 244 — Shri Hita Harivansh Mahaprabhu",
@@ -14356,7 +14436,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-245",
-    "index": 352,
+    "index": 353,
     "verseNumber": 245,
     "titleDevanagari": "नीलेन्दीवरवृन्द कान्ति लहरी चौरं किशोर द्वयं - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 245)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 245 — Shri Hita Harivansh Mahaprabhu",
@@ -14387,7 +14467,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-246",
-    "index": 353,
+    "index": 354,
     "verseNumber": 246,
     "titleDevanagari": "सङ्गत्यापि महोत्सवेन मधुराकारां हृदि प्रेयसः - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 246)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 246 — Shri Hita Harivansh Mahaprabhu",
@@ -14418,7 +14498,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-247",
-    "index": 354,
+    "index": 355,
     "verseNumber": 247,
     "titleDevanagari": "महामणि वरस्रजं कुसुम सञ्चयैरञ्चितं - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 247)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 247 — Shri Hita Harivansh Mahaprabhu",
@@ -14449,7 +14529,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-248",
-    "index": 355,
+    "index": 356,
     "verseNumber": 248,
     "titleDevanagari": "मध्ये मध्ये कुसुमखचितं रत्न दाम्ना निबद्धं - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 248)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 248 — Shri Hita Harivansh Mahaprabhu",
@@ -14480,7 +14560,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-249",
-    "index": 356,
+    "index": 357,
     "verseNumber": 249,
     "titleDevanagari": "विचित्राभिर्भङ्गी विततिभिरहो चेतसि परं - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 249)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 249 — Shri Hita Harivansh Mahaprabhu",
@@ -14511,7 +14591,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-250",
-    "index": 357,
+    "index": 358,
     "verseNumber": 250,
     "titleDevanagari": "अहो द्वैधी कर्तुं कृतिभिरनुरागामृत रस - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 250)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 250 — Shri Hita Harivansh Mahaprabhu",
@@ -14542,7 +14622,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-251",
-    "index": 358,
+    "index": 359,
     "verseNumber": 251,
     "titleDevanagari": "चकोरस्ते वक्त्रामृत किरण बिम्बे मधुकर - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 251)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 251 — Shri Hita Harivansh Mahaprabhu",
@@ -14573,7 +14653,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-252",
-    "index": 359,
+    "index": 360,
     "verseNumber": 252,
     "titleDevanagari": "स्पृष्ट्वा स्पृष्ट्वा मृदु करतलेनाङ्गमङ्गं सुशीतं - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 252)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 252 — Shri Hita Harivansh Mahaprabhu",
@@ -14604,7 +14684,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-253",
-    "index": 360,
+    "index": 361,
     "verseNumber": 253,
     "titleDevanagari": "सदा गायं गायं मधुरतर राधा प्रिय - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 253)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 253 — Shri Hita Harivansh Mahaprabhu",
@@ -14635,7 +14715,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-254",
-    "index": 361,
+    "index": 362,
     "verseNumber": 254,
     "titleDevanagari": "श्याम श्यामेत्यमृत रस संस्रावि वर्णाञ्जपन्ती - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 254)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 254 — Shri Hita Harivansh Mahaprabhu",
@@ -14666,7 +14746,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-255",
-    "index": 362,
+    "index": 363,
     "verseNumber": 255,
     "titleDevanagari": "कदाचिद् गायन्ती प्रियरति कला वैभव गतिं - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 255)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 255 — Shri Hita Harivansh Mahaprabhu",
@@ -14697,7 +14777,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-256",
-    "index": 363,
+    "index": 364,
     "verseNumber": 256,
     "titleDevanagari": "श्रीगोविन्द ! व्रजवरवधू वृन्द चूड़ा मणिस्ते - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 256)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 256 — Shri Hita Harivansh Mahaprabhu",
@@ -14728,7 +14808,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-257",
-    "index": 364,
+    "index": 365,
     "verseNumber": 257,
     "titleDevanagari": "अनेन प्रीतामे दिशतु निज कैङ्कर्य पदवीं - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 257)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 257 — Shri Hita Harivansh Mahaprabhu",
@@ -14759,7 +14839,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-258",
-    "index": 365,
+    "index": 366,
     "verseNumber": 258,
     "titleDevanagari": "ध्यायंस्तं शिखिपिच्छ मौलिमनिशं तन्नाम सङ्कीर्तयन् - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 258)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 258 — Shri Hita Harivansh Mahaprabhu",
@@ -14790,7 +14870,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-259",
-    "index": 366,
+    "index": 367,
     "verseNumber": 259,
     "titleDevanagari": "श्रीराधे ! रसिकेन्द्ररूपगुणवद्गीतानि संश्रावयन् - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 259)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 259 — Shri Hita Harivansh Mahaprabhu",
@@ -14821,7 +14901,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-260",
-    "index": 367,
+    "index": 368,
     "verseNumber": 260,
     "titleDevanagari": "क्वासौ राधा निगमपदवी दुरगा कुत्र चासौ - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 260)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 260 — Shri Hita Harivansh Mahaprabhu",
@@ -14852,7 +14932,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-261",
-    "index": 368,
+    "index": 369,
     "verseNumber": 261,
     "titleDevanagari": "वृन्दारण्ये नवरसकला कोमल प्रेम मूर्त्तेः - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 261)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 261 — Shri Hita Harivansh Mahaprabhu",
@@ -14883,7 +14963,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-262",
-    "index": 369,
+    "index": 370,
     "verseNumber": 262,
     "titleDevanagari": "हा कालिन्दि त्वयि मम निधिः प्रेयसा - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 262)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 262 — Shri Hita Harivansh Mahaprabhu",
@@ -14914,7 +14994,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-263",
-    "index": 370,
+    "index": 371,
     "verseNumber": 263,
     "titleDevanagari": "वहन्ती राधायाः कुच कलश काश्मीरजमहो - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 263)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 263 — Shri Hita Harivansh Mahaprabhu",
@@ -14945,7 +15025,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-264",
-    "index": 371,
+    "index": 372,
     "verseNumber": 264,
     "titleDevanagari": "सद्योगीन्द्र सुद्दश्य सान्द्र रसदानन्दैक सन्मूर्तयः - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 264)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 264 — Shri Hita Harivansh Mahaprabhu",
@@ -14976,7 +15056,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-265",
-    "index": 372,
+    "index": 373,
     "verseNumber": 265,
     "titleDevanagari": "यद्राधापद किंकरीकृत हृदां सम्यग्भवेद्गोचरं - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 265)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 265 — Shri Hita Harivansh Mahaprabhu",
@@ -14992,7 +15072,7 @@
           "यद्राधापद किंकरीकृत हृदां सम्यग्भवेद्गोचरं",
           "ध्येयं नैव कदापि यद् धृदिविना तस्याः कृपास्पर्शतः।",
           "यत्प्रेमामृत सिन्धुसाररसदं पापैक भाजामपि",
-          "तद् वृन्दावन दुष्प्रवेश महिमाश्चर्यं हृदि स्फुर्जतु॥"
+          "तद् वृन्दावन दुष्प्रवेश महिमाश्चर्यं हृदि स्फुर्जतु।।"
         ],
         "linesTransliteration": [
           "yadradhapad kinkarikrut hrudam samyagbhavedgocharam",
@@ -15007,7 +15087,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-266",
-    "index": 373,
+    "index": 374,
     "verseNumber": 266,
     "titleDevanagari": "राधाकेलि कलासु साक्षिणि कदा वृन्दावने पावने - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 266)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 266 — Shri Hita Harivansh Mahaprabhu",
@@ -15038,7 +15118,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-267",
-    "index": 374,
+    "index": 375,
     "verseNumber": 267,
     "titleDevanagari": "यत्र यत्र मम जन्म कर्मभिर्नारकेथ परमेपदेऽथवा - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 267)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 267 — Shri Hita Harivansh Mahaprabhu",
@@ -15065,7 +15145,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-268",
-    "index": 375,
+    "index": 376,
     "verseNumber": 268,
     "titleDevanagari": "क्वाहं मूढ़मतिः क्व नाम परमानन्दैकसारं रसं - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 268)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 268 — Shri Hita Harivansh Mahaprabhu",
@@ -15081,7 +15161,7 @@
           "क्वाहं मूढ़मतिः क्व नाम परमानन्दैकसारं रसं",
           "श्रीराधाचरनानुभावकथया निस्यंदमाना गिरः।",
           "लग्नाः कोमलकुंज पुंज विलसद् वृंदाटवी मण्डले",
-          "क्रीड़च्छ्रीवृषभानुजा पदनखज्योतिश्छटाः प्रायशः॥"
+          "क्रीड़च्छ्रीवृषभानुजा पदनखज्योतिश्छटाः प्रायशः।।"
         ],
         "linesTransliteration": [
           "kvaham mudhamatih kva nam paramanandaikasaram rasam",
@@ -15096,7 +15176,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-269",
-    "index": 376,
+    "index": 377,
     "verseNumber": 269,
     "titleDevanagari": "श्रीराधे श्रुतिभिर्बुधैर्भगवताप्यामृग्य सद्वैभवे - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 269)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 269 — Shri Hita Harivansh Mahaprabhu",
@@ -15127,7 +15207,7 @@
   },
   {
     "id": "radha-sudha-nidhi-shloka-270",
-    "index": 377,
+    "index": 378,
     "verseNumber": 270,
     "titleDevanagari": "अद्भुतानन्द लोभश्चेन्नाम्ना रस सुधा निधिः - श्री हित हरिवंश महाप्रभु, श्री राधा सुधा निधि (श्लोक 270)",
     "titleEnglish": "Shri Radha Sudha Nidhi Shloka 270 — Shri Hita Harivansh Mahaprabhu",
@@ -15155,7 +15235,7 @@
   {
     "id": "jo-kahau-shreeharivansh-ras-biralo-samajhan-haar-ek-doe-jo-paiye-khojiye-sab-sansaar-dhruvdas-quote",
     "collectionId": "hit-chaurasi",
-    "index": 378,
+    "index": 379,
     "titleDevanagari": "जो कह्यौ श्री हरिवंश रस बिरलौ समुझनहार - श्री ध्रुवदास, बयालीस लीला, रहस्य लता (1)",
     "author": "श्री हित ध्रुवदास जी",
     "slug": "jo-kahau-shreeharivansh-ras-biralo-samajhan-haar-ek-doe-jo-paiye-khojiye-sab-sansaar-dhruvdas-quote",
@@ -15175,7 +15255,7 @@
   {
     "id": "pratham-naam-harivansh-hit-shri-dhruvdas-vrindavan-shat-leela-1",
     "collectionId": "hit-chaurasi",
-    "index": 379,
+    "index": 380,
     "titleDevanagari": "प्रथम नाम हरिवंश हित - श्री ध्रुवदास, बयालीस लीला, वृन्दावन शत लीला (1)",
     "author": "श्री हित ध्रुवदास जी",
     "slug": "pratham-naam-harivansh-hit-shri-dhruvdas-vrindavan-shat-leela-1",
@@ -15195,7 +15275,7 @@
   {
     "id": "shri-hita-harivansh-gusai-binu-shri-kishori-ali-ji-maanjh-1",
     "collectionId": "hit-chaurasi",
-    "index": 380,
+    "index": 381,
     "titleDevanagari": "श्री हित हरिवंश गुसाईं बिनु - श्री किशोरी अलि जी, माँझ (01)",
     "author": "श्री किशोरी अलि जी",
     "slug": "shri-hita-harivansh-gusai-binu-shri-kishori-ali-ji-maanjh-1",
@@ -15221,7 +15301,7 @@
   {
     "id": "charan-saran-harivansh-ki-jab-lagi-aayo-naahin-shri-dhruvdas-ji-vrindavan-shat-leela-2",
     "collectionId": "hit-chaurasi",
-    "index": 381,
+    "index": 382,
     "titleDevanagari": "चरन सरन हरिवंश की - श्री ध्रुवदास जी, बयालीस लीला, वृन्दावन शत लीला (2)",
     "author": "श्री हित ध्रुवदास जी",
     "slug": "charan-saran-harivansh-ki-jab-lagi-aayo-naahin-shri-dhruvdas-ji-vrindavan-shat-leela-2",
@@ -15241,7 +15321,7 @@
   {
     "id": "vyas-aas-harivansh-ki-tinhin-kau-badhbhag-shri-hariram-vyas-vyas-vani-siddhant-ki-saakhi-2",
     "collectionId": "hit-chaurasi",
-    "index": 382,
+    "index": 383,
     "titleDevanagari": "व्यास आस हरिवंश की - श्री हरिराम व्यास, व्यास वाणी, सिद्धांत की साखी (2)",
     "author": "श्री हरिराम व्यास जी",
     "slug": "vyas-aas-harivansh-ki-tinhin-kau-badhbhag-shri-hariram-vyas-vyas-vani-siddhant-ki-saakhi-2",
@@ -15261,7 +15341,7 @@
   {
     "id": "harivansh-charan-ur-dharani-dhari-shri-dhruvdas-vrindavan-shat-leela-8",
     "collectionId": "hit-chaurasi",
-    "index": 383,
+    "index": 384,
     "titleDevanagari": "हरिवंश चरण उर धरनि धरि - श्री ध्रुवदास, बयालीस लीला, वृन्दावन शत लीला (8)",
     "author": "श्री हित ध्रुवदास जी",
     "slug": "harivansh-charan-ur-dharani-dhari-shri-dhruvdas-vrindavan-shat-leela-8",
@@ -15281,7 +15361,7 @@
   {
     "id": "hita-harivansh-kripa-bina-shri-hariram-vyas-vyas-vani-saakhi-09",
     "collectionId": "hit-chaurasi",
-    "index": 384,
+    "index": 385,
     "titleDevanagari": "हित हरिवंश कृपा बिना - श्री हरिराम व्यास, व्यास वाणी, सिद्धांत की साखी (09)",
     "author": "श्री हरिराम व्यास जी",
     "slug": "hita-harivansh-kripa-bina-shri-hariram-vyas-vyas-vani-saakhi-09",
@@ -15301,7 +15381,7 @@
   {
     "id": "shri-lalita-harivansh-vapu-shri-vanshi-ali-hriday-sarvasv-16",
     "collectionId": "hit-chaurasi",
-    "index": 385,
+    "index": 386,
     "titleDevanagari": "श्री ललिता हरिवंश वपु - श्री वंशी अलि, हृदय सर्वस्व (16)",
     "author": "श्री वंशी अलि जी",
     "slug": "shri-lalita-harivansh-vapu-shri-vanshi-ali-hriday-sarvasv-16",
@@ -15321,7 +15401,7 @@
   {
     "id": "sun-mero-vachan-chabeeli-radha-tein-payo-ras-sindhu-agadha-jo-ras-neti-neti-shruti-bakhyo-tako-tain-adhar-sudharas-chakhyo-shri-hita-harivansh-mahaprabhu",
     "collectionId": "hit-chaurasi",
-    "index": 386,
+    "index": 387,
     "titleDevanagari": "सुन मेरो वचन छबीली राधा, तें पायो रस सिंधु अगाधा - श्री हित हरिवंश महाप्रभु - श्री हित चतुरासी (18)",
     "author": "श्री हित हरिवंश महाप्रभु",
     "slug": "sun-mero-vachan-chabeeli-radha-tein-payo-ras-sindhu-agadha-jo-ras-neti-neti-shruti-bakhyo-tako-tain-adhar-sudharas-chakhyo-shri-hita-harivansh-mahaprabhu",
@@ -15341,7 +15421,7 @@
   {
     "id": "shri-harivansh-swaroop-hain-shriharidas-udaar-shri-vanshi-ali-hriday-sarvasv-18",
     "collectionId": "hit-chaurasi",
-    "index": 387,
+    "index": 388,
     "titleDevanagari": "श्री हरिवंश स्वरूप हैं श्रीहरिदास उदार - श्री वंशी अलि, हृदय सर्वस्व (18)",
     "author": "श्री वंशी अलि जी",
     "slug": "shri-harivansh-swaroop-hain-shriharidas-udaar-shri-vanshi-ali-hriday-sarvasv-18",
@@ -15361,7 +15441,7 @@
   {
     "id": "harivansh-haridasi-jahan-vyas-aas-kari-vaas-shri-hita-roop-lal-shri-vrindavan-samaran-41",
     "collectionId": "hit-chaurasi",
-    "index": 388,
+    "index": 389,
     "titleDevanagari": "हरिवंशी हरिदासी जहां व्यास - श्री हित रूप लाल, श्री वृंदावन स्मरण (41)",
     "author": "श्री हित रूपलाल जी",
     "slug": "harivansh-haridasi-jahan-vyas-aas-kari-vaas-shri-hita-roop-lal-shri-vrindavan-samaran-41",
@@ -15381,7 +15461,7 @@
   {
     "id": "bado-raas-mandal-ihan-sewit-hit-harivansh-shri-hita-roop-lal-shri-vrindavan-samaran-42",
     "collectionId": "hit-chaurasi",
-    "index": 389,
+    "index": 390,
     "titleDevanagari": "बडौ रास मंडल इहां सेवित हित हरिवंश - श्री हित रूप लाल, श्री वृंदावन स्मरण (42)",
     "author": "श्री हित रूपलाल जी",
     "slug": "bado-raas-mandal-ihan-sewit-hit-harivansh-shri-hita-roop-lal-shri-vrindavan-samaran-42",
@@ -15401,7 +15481,7 @@
   {
     "id": "aasu-kau-haridas-rasik-harivansh-shri-hariram-vyas-vyas-vani-purvardh-80",
     "collectionId": "hit-chaurasi",
-    "index": 390,
+    "index": 391,
     "titleDevanagari": "आसू कौ हरिदास रसिक हरिवंश - श्री हरिराम व्यास, व्यास वाणी, पूर्वार्ध (80)",
     "author": "श्री हरिराम व्यास जी",
     "slug": "aasu-kau-haridas-rasik-harivansh-shri-hariram-vyas-vyas-vani-purvardh-80",
@@ -15421,7 +15501,7 @@
   {
     "id": "suni-mero-vachan-chabeeli-radha-shri-hita-harivansh-mahaprabhu-shri-hita-chaturasi-18",
     "collectionId": "hit-chaurasi",
-    "index": 391,
+    "index": 392,
     "titleDevanagari": "सुनि मेरो वचन छबीली राधा, तैं पायो रस सिंधु अगाधा - श्री हित हरिवंश महाप्रभु - श्री हित चतुरासी (98)",
     "author": "श्री हित हरिवंश महाप्रभु",
     "slug": "suni-mero-vachan-chabeeli-radha-shri-hita-harivansh-mahaprabhu-shri-hita-chaturasi-18",
@@ -15446,7 +15526,7 @@
   {
     "id": "shri-harivansh-sarana-je-aye-sri-neh-nagridas-ji-ki-vani-siddhant-136",
     "collectionId": "hit-chaurasi",
-    "index": 392,
+    "index": 393,
     "titleDevanagari": "श्री हरिवंश सरन जे आये - श्री नेह नागरी दास जी की वाणी, सिद्धांत (136)",
     "author": "श्री नेह नागरीदास जी",
     "slug": "shri-harivansh-sarana-je-aye-sri-neh-nagridas-ji-ki-vani-siddhant-136",
@@ -15469,7 +15549,7 @@
   {
     "id": "aacharaj-harivansh-ko-shrivrindavan-dham-shri-hita-parmanand-das",
     "collectionId": "hit-chaurasi",
-    "index": 393,
+    "index": 394,
     "titleDevanagari": "आचारज हरिवंश कौ श्रीवृन्दावन धाम - श्री हित परमानंद दास जी",
     "author": "श्री हित परमानंद दास जी",
     "slug": "aacharaj-harivansh-ko-shrivrindavan-dham-shri-hita-parmanand-das",
@@ -15490,7 +15570,7 @@
   {
     "id": "jinke-shri-harivansh-sahayak-sri-neh-nagridas-ji-ki-vani",
     "collectionId": "hit-chaurasi",
-    "index": 394,
+    "index": 395,
     "titleDevanagari": "जिनके श्रीहरिवंश सहायक - श्री नेह नागरी दास जी की वाणी",
     "author": "श्री नेह नागरीदास जी",
     "slug": "jinke-shri-harivansh-sahayak-sri-neh-nagridas-ji-ki-vani",
@@ -15515,7 +15595,7 @@
   {
     "id": "haha-he-harivansh-prabhu-shri-magan-ali",
     "collectionId": "hit-chaurasi",
-    "index": 395,
+    "index": 396,
     "titleDevanagari": "हा-हा हे हरिवंश प्रभु शरण गही है आय - श्री मगल अलि",
     "author": "श्री मगल अलि",
     "slug": "haha-he-harivansh-prabhu-shri-magan-ali",
@@ -15535,7 +15615,7 @@
   {
     "id": "vyas-suvan-harivansh-ju-guru-shri-radha-keen-shri-hita-parmanand-das",
     "collectionId": "hit-chaurasi",
-    "index": 396,
+    "index": 397,
     "titleDevanagari": "व्याससुवन हरिवंश जू गुरु श्री राधा कीन - श्री हित परमानंद दास जी",
     "author": "श्री हित परमानंद दास जी",
     "slug": "vyas-suvan-harivansh-ju-guru-shri-radha-keen-shri-hita-parmanand-das",
@@ -15555,7 +15635,7 @@
   {
     "id": "shriharivansh-su-reeti-sunaoon-shri-damodardas-sevak-ji-shri-sevak-vani-47",
     "collectionId": "hit-chaurasi",
-    "index": 397,
+    "index": 398,
     "titleDevanagari": "श्रीहरिवंश सु रीति सुनाऊँ - श्री दामोदरदास (सेवक जी), श्री सेवक वाणी (4.7)",
     "author": "श्री सेवक जी (दामोदर दास)",
     "slug": "shriharivansh-su-reeti-sunaoon-shri-damodardas-sevak-ji-shri-sevak-vani-47",
@@ -15578,7 +15658,7 @@
   {
     "id": "gosvami-harivavsha-ju-bachan-kahyau-pad-manhi-shri-kishori-ali",
     "collectionId": "hit-chaurasi",
-    "index": 398,
+    "index": 399,
     "titleDevanagari": "गोस्वामि हरिवंश जू बचन कह्यौ पद माँहि - श्री किशोरी अलि",
     "author": "श्री किशोरी अलि जी",
     "slug": "gosvami-harivavsha-ju-bachan-kahyau-pad-manhi-shri-kishori-ali",
@@ -15598,7 +15678,7 @@
   {
     "id": "chandra-mite-dinkar-mite-mite-trigun-vistaar-pai-drid-vrat-shri-harivansh-kou-mite-na-nitya-vihar-murali-avtar-shri-hita-harivansh-mahaprabhu",
     "collectionId": "hit-chaurasi",
-    "index": 399,
+    "index": 400,
     "titleDevanagari": "चन्द्र मिटै दिनकर मिटै - मुरली अवतार श्री हित हरिवंश महाप्रभु",
     "author": "श्री हित हरिवंश महाप्रभु",
     "slug": "chandra-mite-dinkar-mite-mite-trigun-vistaar-pai-drid-vrat-shri-harivansh-kou-mite-na-nitya-vihar-murali-avtar-shri-hita-harivansh-mahaprabhu",

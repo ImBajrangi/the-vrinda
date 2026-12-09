@@ -8,7 +8,7 @@
   "deity": "Goddess Durga",
   "deityDevanagari": "माँ दुर्गा भवानी",
   "author": "सनातन उपासना परंपरा",
-  "totalVerses": 14,
+  "totalVerses": 15,
   "durationMinutes": 5,
   "stanzas": [
     {
@@ -125,6 +125,12 @@
       "textDevanagari": [
         "मैं दास बनूँ तेरा,",
         "अब जैसे मर्जी तेरी ॥"
+      ]
+    },
+    {
+      "stanzaNumber": 15,
+      "textDevanagari": [
+        "दुर्गा चालीसा | आरती: जय अम्बे गौरी, मैया जय श्यामा गौरी | आरती: अम्बे तू है जगदम्बे काली | महिषासुरमर्दिनि स्तोत्रम् | माता के भजन"
       ]
     }
   ],

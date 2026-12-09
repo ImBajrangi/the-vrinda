@@ -8,7 +8,7 @@
   "deity": "Sanatana Deities",
   "deityDevanagari": "सनातन आराध्य",
   "author": "सनातन उपासना परंपरा",
-  "totalVerses": 12,
+  "totalVerses": 13,
   "durationMinutes": 4,
   "stanzas": [
     {
@@ -114,6 +114,12 @@
       "textDevanagari": [
         "म्हारा कीर्तन में रस बरसाओ,",
         "आओ जी गजानन आओ ॥"
+      ]
+    },
+    {
+      "stanzaNumber": 13,
+      "textDevanagari": [
+        "आरती गणपती की | आओ जी गजानन आओ | श्री सिद्धिविनायक तेरी आरती गाऊं | गणपती बप्पा मोरया | श्री सिद्धिविनायक नमः"
       ]
     }
   ],

@@ -8,7 +8,7 @@
   "deity": "Lord Vishnu",
   "deityDevanagari": "भगवान श्री विष्णु",
   "author": "सनातन उपासना परंपरा",
-  "totalVerses": 11,
+  "totalVerses": 12,
   "durationMinutes": 4,
   "stanzas": [
     {
@@ -99,6 +99,12 @@
       "textDevanagari": [
         "म्हारी झुँझण वाली माँ,",
         "पधारो कीर्तन में ॥"
+      ]
+    },
+    {
+      "stanzaNumber": 12,
+      "textDevanagari": [
+        "दुर्गा चालीसा | आरती: जय अम्बे गौरी, मैया जय श्यामा गौरी | आरती: अम्बे तू है जगदम्बे काली | महिषासुरमर्दिनि स्तोत्रम् | माता के भजन"
       ]
     }
   ],

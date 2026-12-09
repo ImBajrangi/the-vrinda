@@ -8,7 +8,7 @@
   "deity": "Navagraha Deities",
   "deityDevanagari": "नवग्रह देव",
   "author": "सनातन उपासना परंपरा",
-  "totalVerses": 15,
+  "totalVerses": 16,
   "durationMinutes": 5,
   "stanzas": [
     {
@@ -128,6 +128,12 @@
       "textDevanagari": [
         "सब बोलो विष्णु भगवान की जय ।",
         "बोलो वृहस्पतिदेव भगवान की जय ॥"
+      ]
+    },
+    {
+      "stanzaNumber": 16,
+      "textDevanagari": [
+        "लक्ष्मी माता की आरती | ॐ जय जगदीश हरे आरती | अथ श्री बृहस्पतिवार व्रत कथा"
       ]
     }
   ],

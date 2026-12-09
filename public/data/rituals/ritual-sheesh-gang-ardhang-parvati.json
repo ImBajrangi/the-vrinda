@@ -8,7 +8,7 @@
   "deity": "Goddess Durga",
   "deityDevanagari": "माँ दुर्गा भवानी",
   "author": "सनातन उपासना परंपरा",
-  "totalVerses": 11,
+  "totalVerses": 12,
   "durationMinutes": 4,
   "stanzas": [
     {
@@ -107,6 +107,12 @@
         "सदा विराजत कैलासी ।",
         "नंदी भृंगी नृत्य करत हैं,",
         "धरत ध्यान सुर सुखरासी ॥"
+      ]
+    },
+    {
+      "stanzaNumber": 12,
+      "textDevanagari": [
+        "श्री शिव पंचाक्षर स्तोत्र | शिव चालीसा | आरती: श्री शिव, शंकर, भोलेनाथ"
       ]
     }
   ],
