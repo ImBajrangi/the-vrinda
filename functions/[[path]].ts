@@ -58,6 +58,7 @@ import {
   type EdgeEnv,
 } from './apiHandlers';
 import { handleMusicApi } from './musicApiHandlers';
+import { handlePosterAndEmbedRequest } from './seoPosterAndEmbed';
 import {
   handleAgentMcpRequest,
   shouldServeMarkdown,
@@ -1358,6 +1359,18 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
   if (agentResponse) {
     return agentResponse;
   }
+  const posterEmbedRes = handlePosterAndEmbedRequest(request, {
+    padaSnippets: padaSnippetsObj,
+    padaAliases: padaAliasesObj,
+    celebratedSlugs: CELEBRATED_PAD_SLUGS,
+    granthasMap: GRANTHAS_MAP,
+    resolveDarshanPlate: (opts) => resolveDarshanChoicesForContent(opts).recommended,
+    formatSlug,
+    baseDomain: bhavCanonicalDomain,
+  });
+  if (posterEmbedRes) {
+    return posterEmbedRes;
+  }
   if (pathname === '/admin/music' || pathname.startsWith('/admin/music/')) {
     const assetRes = await context.next();
     const headers = new Headers(assetRes.headers);
@@ -2300,18 +2313,37 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
       hasPrerenderedStaticRoot = true;
     }
 
+    const padPosterUrl = `${bhavCanonicalDomain}/poster/pad/${encodeURIComponent(canonicalPadSlug)}`;
+    const padPosterImageObject = {
+      '@type': 'ImageObject',
+      'url': padPosterUrl,
+      'contentUrl': padPosterUrl,
+      'width': 1200,
+      'height': 800,
+      'encodingFormat': 'image/svg+xml',
+      'name': `${titleClean} — ${padAuthor} (${granthaLabel}) देवनागरी पद चित्र`,
+      'caption': `${titleClean} • ${padAuthor} (${granthaLabel})${ragName ? ` • राग ${ragName}` : ''} — ${firstLinePreview} | bhav.vrindopnishad.in`,
+      'representativeOfPage': true,
+      'creditText': 'वृन्दोपनिषद् 2.0 (Vrindopnishad)',
+      'copyrightNotice': '© वृन्दोपनिषद् 2.0 (Vrindopnishad)',
+      'license': 'https://bhav.vrindopnishad.in/about',
+    };
+
     entitySchema = {
       '@type': 'CreativeWork',
       '@id': `${canonicalUrl}#creativework`,
       'headline': titleClean,
       'name': padTitle,
       'alternativeHeadline': `${romanTitle} Lyrics in Hindi & Braj Bhasha`,
-      'image': buildSchemaImageObjects(
-        padVariations,
-        bhavCanonicalDomain,
-        titleClean,
-        `${padAuthor} • ${granthaLabel}`
-      ),
+      'image': [
+        padPosterImageObject,
+        ...buildSchemaImageObjects(
+          padVariations,
+          bhavCanonicalDomain,
+          titleClean,
+          `${padAuthor} • ${granthaLabel}`
+        ),
+      ],
       'author': {
         '@type': 'Person',
         'name': padAuthor,
@@ -2453,6 +2485,11 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
         </header>
 
         ${buildSsrDarshanGalleryHtml(padVariations, titleClean, `${padAuthor} • ${granthaLabel}`)}
+
+        <figure class="sanctuary-ssr-verse-poster" style="margin: 0 0 1.5rem 0; overflow: hidden; border-radius: 1rem; border: 1px solid #fde68a; background: #fffdf8;">
+          <img src="/poster/pad/${encodeURIComponent(canonicalPadSlug)}" alt="${escapeHtml(`${titleClean} — ${padAuthor} (${granthaLabel})${ragName ? ` राग ${ragName}` : ''} देवनागरी पद चित्र | ${firstLinePreview}`)}" width="1200" height="800" loading="lazy" style="width: 100%; height: auto; display: block;" />
+          <figcaption style="padding: 0.55rem 0.9rem; font-size: 0.78rem; color: #785A3A; border-top: 1px solid #fef3c7;">${escapeHtml(`${titleClean} — ${padAuthor} • ${granthaLabel} (bhav.vrindopnishad.in)`)}</figcaption>
+        </figure>
 
         <!-- Sequential Crawl Navigation (Bidirectional Mesh) -->
         ${(prevSlug || nextSlug) ? `

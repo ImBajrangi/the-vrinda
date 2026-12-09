@@ -21,6 +21,7 @@ import {
   Share2,
   Sparkles,
   User,
+  Code2,
 } from 'lucide-react';
 import { SacredPad } from '../../types/devotional';
 import { SacredDatabase } from '../../services/sacredDatabase';
@@ -53,6 +54,10 @@ import type { SacredSharePayload } from '../../utils/sacredShareRenderer';
 
 const LazySacredShareStudioModal = lazy(() =>
   import('../common/SacredShareStudioModal').then((m) => ({ default: m.SacredShareStudioModal }))
+);
+import type { CiteAndEmbedPayload } from '../common/CiteAndEmbedModal';
+const LazyCiteAndEmbedModal = lazy(() =>
+  import('../common/CiteAndEmbedModal').then((m) => ({ default: m.CiteAndEmbedModal }))
 );
 import {
   getAudioEngineSnapshot,
@@ -532,6 +537,27 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
   };
 
   const [sharePayload, setSharePayload] = useState<SacredSharePayload | null>(null);
+  const [citeEmbedPayload, setCiteEmbedPayload] = useState<CiteAndEmbedPayload | null>(null);
+
+  const handleOpenCiteAndEmbed = () => {
+    if (!pad) return;
+    const effectiveSlug = pad.slug || padSlug;
+    const origin = getCanonicalOrigin();
+    const lines =
+      pad.verses?.[0]?.linesDevanagari?.length
+        ? pad.verses[0].linesDevanagari
+        : fullVerseText.split('\n').filter(Boolean).slice(0, 8);
+    setCiteEmbedPayload({
+      slug: effectiveSlug,
+      title: parsedTitle.title,
+      author: pad.author || 'रसिक संत',
+      granthaLabel,
+      raga: pad.rag,
+      verseLines: lines.length > 0 ? lines : [parsedTitle.title],
+      canonicalUrl: `${origin}/pad/${encodeURIComponent(effectiveSlug)}`,
+      posterUrl: `/poster/pad/${encodeURIComponent(effectiveSlug)}`,
+    });
+  };
 
   const handleWhatsAppShare = () => {
     if (!pad) return;
@@ -1013,6 +1039,17 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
 
                 <button
                   type="button"
+                  onClick={handleOpenCiteAndEmbed}
+                  title="उद्धरण, वेबसाइट विजेट व पद चित्र"
+                  aria-label="उद्धरण और विजेट"
+                  className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 rounded-[8px] bg-white hover:bg-[#F5EFE3] text-xs font-serif font-semibold text-neutral-700 cursor-pointer shadow-[0_1px_2px_rgba(24,24,27,0.03)] transition-colors"
+                >
+                  <Code2 className="w-3.5 h-3.5" />
+                  <span className="hidden sm:inline">Cite / Embed</span>
+                </button>
+
+                <button
+                  type="button"
                   onClick={() => setIsZenMode((z) => !z)}
                   aria-label="Toggle Zen Reading Mode"
                   title={isZenMode ? 'ध्यान मोड बंद करें' : 'ध्यान पठन मोड'}
@@ -1368,6 +1405,35 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
           />
         )}
 
+        {/* 7.5 Illustrated Devanagari Verse Poster Card (Google Images & Easy WebP/Embed) */}
+        {!isZenMode && pad && (
+          <figure
+            className="mt-6 rounded-[20px] overflow-hidden border border-amber-200/70 dark:border-amber-800/40 bg-[#FFFDF9] dark:bg-[#1C140D]"
+          >
+            <img
+              src={`/poster/pad/${encodeURIComponent(pad.slug || padSlug)}`}
+              alt={`${parsedTitle.title} — ${pad.author || 'रसिक संत'} (${granthaLabel})${pad.rag ? ` राग ${pad.rag}` : ''} देवनागरी पद चित्र`}
+              width={1200}
+              height={800}
+              loading="lazy"
+              className="w-full h-auto block"
+            />
+            <figcaption className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-t border-amber-100 dark:border-amber-900/40 text-xs text-neutral-700 dark:text-neutral-300 font-serif">
+              <span>
+                {parsedTitle.title} • {pad.author || 'रसिक संत'} ({granthaLabel}) — वृन्दोपनिषद् पद चित्र
+              </span>
+              <button
+                type="button"
+                onClick={handleOpenCiteAndEmbed}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#1C140D] text-[#FEF08A] dark:bg-[#FEF08A] dark:text-[#1C140D] cursor-pointer"
+              >
+                <Code2 className="w-3.5 h-3.5" />
+                <span>Cite / Embed / WebP</span>
+              </button>
+            </figcaption>
+          </figure>
+        )}
+
         {/* 8. Related Discovery Bento Shelf */}
         {!isZenMode && (
           <SacredDiscoveryShelf
@@ -1384,6 +1450,17 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
             isOpen={Boolean(sharePayload)}
             onClose={() => setSharePayload(null)}
             payload={sharePayload}
+          />
+        </Suspense>
+      )}
+
+      {/* Cite This Verse, Embed Widget & Illustrated Poster Modal */}
+      {citeEmbedPayload && (
+        <Suspense fallback={null}>
+          <LazyCiteAndEmbedModal
+            isOpen={Boolean(citeEmbedPayload)}
+            onClose={() => setCiteEmbedPayload(null)}
+            payload={citeEmbedPayload}
           />
         </Suspense>
       )}

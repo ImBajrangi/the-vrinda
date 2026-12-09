@@ -423,6 +423,32 @@ function buildImageSitemap(baseUrl, prefix = '') {
     }
   }
 
+  // Append top 150 illustrated Devanagari Verse Poster Cards (/poster/pad/:slug) to sitemap-images.xml for Google Images
+  const edgeSnippetsPath = path.resolve(projectRoot, 'src/data/padaSnippetsEdge.json');
+  if (fs.existsSync(edgeSnippetsPath)) {
+    try {
+      const edgeSnippets = JSON.parse(fs.readFileSync(edgeSnippetsPath, 'utf-8'));
+      const featuredEntries = Object.entries(edgeSnippets)
+        .filter(([, tuple]) => Array.isArray(tuple) && (tuple[2] === 'hit-chaurasi' || tuple[2] === 'kelimal' || tuple[6]))
+        .slice(0, 150);
+      for (const [pSlug, tuple] of featuredEntries) {
+        const title = tuple[0] || pSlug;
+        const author = tuple[1] || 'रसिक संत';
+        const raga = tuple[6] ? ` • राग ${tuple[6]}` : '';
+        const preview = (tuple[3] || '').split('\n')[0].trim().slice(0, 110);
+        images.push({
+          page: `${baseUrl}/pad/${encodeURIComponent(pSlug)}`,
+          loc: `${baseUrl}/poster/pad/${encodeURIComponent(pSlug)}`,
+          title: `${title} — ${author}${raga} | वृन्दोपनिषद् देवनागरी पद चित्र`,
+          caption: `${title} (${author})${raga} — ${preview} | bhav.vrindopnishad.in`,
+          geo: 'Vrindavan, Mathura, Uttar Pradesh, India',
+        });
+      }
+    } catch {
+      // ignore optional poster sitemap enrichment errors
+    }
+  }
+
   const lines = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',

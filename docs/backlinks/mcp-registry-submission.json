@@ -1,0 +1,26 @@
+{
+  "name": "io.github.imbajrangi/vrindopnishad",
+  "title": "Vrindopnishad Sacred Texts & Braj Rasik Corpus MCP",
+  "description": "Remote Model Context Protocol (MCP) server for searching and reading authentic Braj Bhasha Rasik Padas, Ragas, Saints (bhav.vrindopnishad.in), and 5 Sanatan Epics with 781 chapters (path.vrindopnishad.in).",
+  "version": "2.0.0",
+  "homepage": "https://bhav.vrindopnishad.in",
+  "repository": {
+    "url": "https://github.com/ImBajrangi/the-vrinda",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "transport_type": "streamable-http",
+      "url": "https://bhav.vrindopnishad.in/mcp"
+    }
+  ],
+  "tools": [
+    "search_sacred_texts",
+    "get_pad",
+    "get_grantha_chapter",
+    "get_daily_pad",
+    "list_ragas_and_saints"
+  ],
+  "documentation": "https://bhav.vrindopnishad.in/llms.txt",
+  "openapi": "https://bhav.vrindopnishad.in/openapi.json"
+}
