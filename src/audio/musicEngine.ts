@@ -28,6 +28,7 @@ import {
 } from './sharedAudioContext';
 import { getSharedReverbSendBus } from './reverbBus';
 import {
+  buildEqualPowerFadeOutCurve,
   createDeckGainChain,
   disconnectDeckGainChain,
   scheduleAudioClockCompletion,
@@ -140,10 +141,13 @@ interface RetiringDeckRuntime {
 
 const DEFAULT_SLEEP_TIMER: SleepTimerSnapshot = {
   active: false,
+  paused: false,
   mode: 'off',
   totalMinutes: 0,
   remainingSec: 0,
+  remainingMs: 0,
   endsAt: null,
+  fadeSec: 12,
   fadingOut: false,
 };
 
@@ -248,6 +252,8 @@ class VrindopnishadMusicEngine {
 
   private sleepTimer: SleepTimerSnapshot = { ...DEFAULT_SLEEP_TIMER };
   private sleepFadeMultiplier = 1;
+  private sleepTimerFadeCompletion: AudioClockTimerHandle | null = null;
+  private sleepFadeToken = 0;
   private pinkNoiseSource: AudioBufferSourceNode | null = null;
   private pinkNoiseGain: GainNode | null = null;
 
@@ -1203,13 +1209,11 @@ class VrindopnishadMusicEngine {
         }
       }
 
-      const prevSleepRem = this.sleepTimer.remainingSec;
       this.tickSleepTimer();
 
-      // Throttle full React snapshot emission to 1 Hz (or whenever sleep timer seconds change)
-      // — cuts idle playback main-thread React reconciliations by 75% while keeping timers exact.
+      // Throttle full React snapshot emission to 1 Hz (never force extra React ticks from timer countdowns)
       const wholeSec = Math.floor(this.currentTime);
-      if (wholeSec !== this.lastEmittedSecond || this.sleepTimer.remainingSec !== prevSleepRem) {
+      if (wholeSec !== this.lastEmittedSecond) {
         this.lastEmittedSecond = wholeSec;
         this.emit();
       }
@@ -1217,39 +1221,101 @@ class VrindopnishadMusicEngine {
     (this.clockTimer as unknown as { unref?: () => void })?.unref?.();
   }
 
+  private cancelScheduledSleepFade(): void {
+    this.sleepFadeToken += 1;
+    if (this.sleepTimerFadeCompletion) {
+      this.sleepTimerFadeCompletion.cancel();
+      this.sleepTimerFadeCompletion = null;
+    }
+    const ctx = sharedAudioContext.ensureContext();
+    if (ctx && this.sleepGain) {
+      try {
+        this.sleepGain.gain.cancelScheduledValues(ctx.currentTime);
+      } catch {}
+    }
+  }
+
+  /**
+   * Schedules an end-of-session equal-power fade to exact `0` directly on `AudioContext.currentTime`
+   * + silent ConstantSourceNode completion so background-throttled tabs still fade cleanly and pause.
+   */
+  private scheduleAudioClockSleepFade(remainingMs: number, fadeSec: number): void {
+    this.cancelScheduledSleepFade();
+    const fadeTok = this.sleepFadeToken;
+    const ctx = sharedAudioContext.ensureContext();
+    if (!ctx || !this.sleepGain || remainingMs <= 0) return;
+
+    const remSec = Math.max(0.08, remainingMs / 1000);
+    const isLongSleepFade = this.prefs.soundProfile === 'sleep' && this.sleepTimer.totalMinutes >= 20;
+    const clampedFadeSec = isLongSleepFade
+      ? remSec * 0.75
+      : Math.max(8, Math.min(20, fadeSec));
+    const effectiveFadeSec = Math.min(remSec - 0.01, Math.max(0.05, clampedFadeSec));
+    const now = ctx.currentTime;
+    const startFadeAt = now + Math.max(0.004, remSec - effectiveFadeSec);
+    const actualFadeDur = Math.max(0.05, now + remSec - startFadeAt);
+
+    try {
+      const p = this.sleepGain.gain;
+      const anchorVal = Number.isFinite(this.sleepFadeMultiplier) ? Math.max(0, Math.min(1, this.sleepFadeMultiplier)) : 1;
+      p.cancelScheduledValues(now);
+      p.setValueAtTime(anchorVal, now);
+      if (startFadeAt > now + 0.004) {
+        p.setValueAtTime(anchorVal, startFadeAt);
+      }
+      const curve = buildEqualPowerFadeOutCurve(65);
+      p.setValueCurveAtTime(curve, startFadeAt, actualFadeDur);
+    } catch {
+      // Fallback handled in tickSleepTimer if setValueCurveAtTime unsupported
+    }
+
+    this.sleepTimerFadeCompletion = scheduleAudioClockCompletion(ctx, remSec, () => {
+      if (fadeTok !== this.sleepFadeToken) return;
+      this.sleepTimerFadeCompletion = null;
+      this.sleepTimer = { ...DEFAULT_SLEEP_TIMER, fadeSec };
+      this.sleepFadeMultiplier = 0;
+      this.applySleepFadeMultiplier(0);
+      this.stopPinkNoiseLayer();
+      this.pause({ softFadeSec: 0.05 });
+    });
+  }
+
   private tickSleepTimer(): void {
-    if (!this.sleepTimer.active || this.sleepTimer.mode !== 'minutes' || !this.sleepTimer.endsAt) return;
+    if (!this.sleepTimer.active || this.sleepTimer.mode !== 'minutes' || this.sleepTimer.paused || !this.sleepTimer.endsAt) return;
     const remainingMs = Math.max(0, this.sleepTimer.endsAt - Date.now());
     const remainingSec = Math.ceil(remainingMs / 1000);
 
     // Sleep mode uses a gradual 20-40 minute fade-out (experimental slow wind-down)
-    // Regular sleep timers use a smooth 15-second tail fade
+    // Regular focus/sleep timers use configured 8-20s audio-clock fade (default 12s)
     const totalMs = Math.max(10_000, (this.sleepTimer.totalMinutes || 1) * 60 * 1000);
     const isLongSleepFade = this.prefs.soundProfile === 'sleep' && this.sleepTimer.totalMinutes >= 20;
-    const fadeWindowMs = isLongSleepFade ? totalMs * 0.75 : 15_000;
+    const configuredFadeMs = Math.max(8, Math.min(20, this.sleepTimer.fadeSec ?? 12)) * 1000;
+    const fadeWindowMs = isLongSleepFade ? totalMs * 0.75 : configuredFadeMs;
 
     if (remainingMs <= fadeWindowMs && remainingMs > 0) {
-      const ratio = remainingMs / fadeWindowMs;
-      // Smooth equal-power / logarithmic wind-down toward exact silence (0)
-      this.sleepFadeMultiplier = Math.max(0, Math.pow(ratio, isLongSleepFade ? 1.8 : 2.0));
-      this.applySleepFadeMultiplier(this.sleepFadeMultiplier);
+      if (!this.sleepTimerFadeCompletion) {
+        const ratio = remainingMs / fadeWindowMs;
+        this.sleepFadeMultiplier = Math.max(0, Math.pow(ratio, isLongSleepFade ? 1.8 : 2.0));
+        this.applySleepFadeMultiplier(this.sleepFadeMultiplier);
+      }
       if (isLongSleepFade && this.warmFilter && sharedAudioContext.ensureContext()) {
-        const cutoff = Math.max(320, 4200 * ratio);
+        const cutoff = Math.max(320, 4200 * (remainingMs / fadeWindowMs));
         try {
           this.warmFilter.frequency.setTargetAtTime(cutoff, sharedAudioContext.ensureContext()!.currentTime, 0.5);
         } catch {}
       }
-      this.sleepTimer = { ...this.sleepTimer, remainingSec, fadingOut: true };
+      this.sleepTimer = { ...this.sleepTimer, remainingSec, remainingMs, fadingOut: true };
     } else if (remainingMs === 0) {
       // Phase 1f FIX: keep `sleepGain` at EXACT 0 until the active deck finishes pausing!
       // (Previously resetting `sleepGain` back to 1.0 before `pause()` caused a +31.7 dB surge pop!)
-      this.sleepTimer = { ...DEFAULT_SLEEP_TIMER };
+      this.cancelScheduledSleepFade();
+      this.sleepTimer = { ...DEFAULT_SLEEP_TIMER, fadeSec: this.sleepTimer.fadeSec };
       this.sleepFadeMultiplier = 0;
       this.applySleepFadeMultiplier(0);
       this.stopPinkNoiseLayer();
       this.pause({ softFadeSec: 0.08 });
     } else {
-      this.sleepTimer = { ...this.sleepTimer, remainingSec, fadingOut: false };
+      this.sleepTimer = { ...this.sleepTimer, remainingSec, remainingMs, fadingOut: false };
     }
   }
 
@@ -1981,10 +2047,11 @@ class VrindopnishadMusicEngine {
       this.retireDeckSmoothly(this.decks.A, 0.065);
       this.retireDeckSmoothly(this.decks.B, 0.065);
     }
+    this.cancelScheduledSleepFade();
     this.state = 'STOPPED';
     this.currentTime = 0;
     this.duration = 0;
-    this.sleepTimer = { ...DEFAULT_SLEEP_TIMER };
+    this.sleepTimer = { ...DEFAULT_SLEEP_TIMER, fadeSec: this.sleepTimer.fadeSec };
     this.syncMediaSession();
     this.emit();
   }
@@ -2037,33 +2104,127 @@ class VrindopnishadMusicEngine {
     });
   }
 
-  public setSleepTimer(mode: 'off' | 'minutes' | 'end-of-track', minutes = 15): void {
+  public setSleepTimer(
+    mode: 'off' | 'minutes' | 'end-of-track',
+    minutes = 15,
+    options?: { fadeSec?: number; startPaused?: boolean }
+  ): void {
+    this.cancelScheduledSleepFade();
     this.sleepFadeMultiplier = 1;
     this.applySleepFadeMultiplier(1);
+    const fadeSec = Math.max(8, Math.min(20, Math.round(options?.fadeSec ?? this.sleepTimer.fadeSec ?? 12)));
+
     if (mode === 'off') {
-      this.sleepTimer = { ...DEFAULT_SLEEP_TIMER };
+      this.sleepTimer = { ...DEFAULT_SLEEP_TIMER, fadeSec };
       this.stopPinkNoiseLayer();
     } else if (mode === 'end-of-track') {
       this.sleepTimer = {
         active: true,
+        paused: false,
         mode: 'end-of-track',
         totalMinutes: 0,
         remainingSec: Math.max(0, Math.round(this.duration - this.currentTime)),
+        remainingMs: Math.max(0, Math.round((this.duration - this.currentTime) * 1000)),
         endsAt: null,
+        fadeSec,
         fadingOut: false,
       };
       this.stopPinkNoiseLayer();
     } else {
       const mins = Math.max(1, Math.min(180, Math.round(minutes)));
+      const remainingMs = mins * 60 * 1000;
+      const startPaused = Boolean(options?.startPaused);
       this.sleepTimer = {
         active: true,
+        paused: startPaused,
         mode: 'minutes',
         totalMinutes: mins,
         remainingSec: mins * 60,
-        endsAt: Date.now() + mins * 60 * 1000,
+        remainingMs,
+        endsAt: startPaused ? null : Date.now() + remainingMs,
+        fadeSec,
         fadingOut: false,
       };
+      if (!startPaused) {
+        this.scheduleAudioClockSleepFade(remainingMs, fadeSec);
+      }
       this.syncPinkNoiseLayer();
+    }
+    this.emit();
+  }
+
+  public pauseSleepTimer(): void {
+    if (!this.sleepTimer.active || this.sleepTimer.mode !== 'minutes' || this.sleepTimer.paused) return;
+    const remainingMs = this.sleepTimer.endsAt !== null
+      ? Math.max(0, this.sleepTimer.endsAt - Date.now())
+      : (this.sleepTimer.remainingMs ?? this.sleepTimer.remainingSec * 1000);
+    this.cancelScheduledSleepFade();
+    this.sleepFadeMultiplier = 1;
+    this.applySleepFadeMultiplier(1);
+    this.sleepTimer = {
+      ...this.sleepTimer,
+      paused: true,
+      endsAt: null,
+      remainingMs,
+      remainingSec: Math.ceil(remainingMs / 1000),
+      fadingOut: false,
+    };
+    this.stopPinkNoiseLayer();
+    this.emit();
+  }
+
+  public resumeSleepTimer(): void {
+    if (!this.sleepTimer.active || this.sleepTimer.mode !== 'minutes' || !this.sleepTimer.paused) return;
+    const remMs = Math.max(1000, this.sleepTimer.remainingMs ?? this.sleepTimer.remainingSec * 1000);
+    const fadeSec = Math.max(8, Math.min(20, this.sleepTimer.fadeSec ?? 12));
+    this.sleepFadeMultiplier = 1;
+    this.applySleepFadeMultiplier(1);
+    this.sleepTimer = {
+      ...this.sleepTimer,
+      paused: false,
+      remainingMs: remMs,
+      remainingSec: Math.ceil(remMs / 1000),
+      endsAt: Date.now() + remMs,
+      fadeSec,
+      fadingOut: false,
+    };
+    this.scheduleAudioClockSleepFade(remMs, fadeSec);
+    this.syncPinkNoiseLayer();
+    this.emit();
+  }
+
+  public extendSleepTimer(addMinutes = 5): void {
+    if (!this.sleepTimer.active || this.sleepTimer.mode !== 'minutes') return;
+    const addMs = Math.max(1, Math.round(addMinutes)) * 60 * 1000;
+    const curRemMs =
+      !this.sleepTimer.paused && this.sleepTimer.endsAt !== null
+        ? Math.max(0, this.sleepTimer.endsAt - Date.now())
+        : Math.max(0, this.sleepTimer.remainingMs ?? this.sleepTimer.remainingSec * 1000);
+    const nextRemMs = curRemMs + addMs;
+    const fadeSec = Math.max(8, Math.min(20, this.sleepTimer.fadeSec ?? 12));
+    this.sleepFadeMultiplier = 1;
+    this.applySleepFadeMultiplier(1);
+    this.sleepTimer = {
+      ...this.sleepTimer,
+      totalMinutes: this.sleepTimer.totalMinutes + Math.round(addMinutes),
+      remainingMs: nextRemMs,
+      remainingSec: Math.ceil(nextRemMs / 1000),
+      endsAt: this.sleepTimer.paused ? null : Date.now() + nextRemMs,
+      fadeSec,
+      fadingOut: false,
+    };
+    if (!this.sleepTimer.paused) {
+      this.scheduleAudioClockSleepFade(nextRemMs, fadeSec);
+    }
+    this.emit();
+  }
+
+  public setSleepTimerFadeSec(fadeSec: number): void {
+    const clean = Math.max(8, Math.min(20, Math.round(fadeSec)));
+    this.sleepTimer = { ...this.sleepTimer, fadeSec: clean };
+    if (this.sleepTimer.active && this.sleepTimer.mode === 'minutes' && !this.sleepTimer.paused && this.sleepTimer.endsAt) {
+      const remMs = Math.max(0, this.sleepTimer.endsAt - Date.now());
+      this.scheduleAudioClockSleepFade(remMs, clean);
     }
     this.emit();
   }

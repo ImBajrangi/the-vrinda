@@ -344,10 +344,13 @@ export type MusicEngineState =
 
 export interface SleepTimerSnapshot {
   active: boolean;
+  paused?: boolean;
   mode: 'off' | 'minutes' | 'end-of-track';
   totalMinutes: number;
   remainingSec: number;
+  remainingMs?: number;
   endsAt: number | null;
+  fadeSec?: number;
   fadingOut: boolean;
 }
 

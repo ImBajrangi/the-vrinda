@@ -548,3 +548,34 @@ test('8. Phase 2a Dhyana Honest Metrics & Local Calendar-Day Streak', async () =
     2
   );
 });
+
+test('9. Phase 2c Unified Timestamp Timer, Pause/Resume/Extend & Audio-Clock End Fade', async () => {
+  const { musicEngine } = await loadTSModule('src/audio/musicEngine.ts');
+  const { loadPersistedFocusSettings } = await loadTSModule('src/audio/generativeFocusEngine.ts');
+  assert.equal(loadPersistedFocusSettings().visualizerEnabled, false, 'Visualizer must default OFF');
+
+  musicEngine.setSleepTimer('minutes', 25, { fadeSec: 12 });
+  let st = musicEngine.getSnapshot().sleepTimer;
+  assert.equal(st.active, true);
+  assert.equal(st.fadeSec, 12);
+  assert.equal(st.paused, false);
+  const firstEndsAt = st.endsAt;
+
+  musicEngine.pauseSleepTimer();
+  st = musicEngine.getSnapshot().sleepTimer;
+  assert.equal(st.paused, true);
+  assert.equal(st.endsAt, null);
+  assert.ok((st.remainingMs || 0) > 24 * 60 * 1000);
+
+  musicEngine.extendSleepTimer(5);
+  st = musicEngine.getSnapshot().sleepTimer;
+  assert.equal(st.totalMinutes, 30);
+
+  musicEngine.resumeSleepTimer();
+  st = musicEngine.getSnapshot().sleepTimer;
+  assert.equal(st.paused, false);
+  assert.ok((st.endsAt || 0) >= (firstEndsAt || 0) + 4 * 60 * 1000);
+
+  musicEngine.setSleepTimer('off');
+  musicEngine.dispose();
+});

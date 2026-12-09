@@ -64,13 +64,10 @@ export const FocusSanctuaryView: React.FC<FocusSanctuaryViewProps> = ({
   );
   const [reducedMotion, setReducedMotion] = useState(false);
 
-  // Session timer state (timestamp-driven + audio-clock end fade finalized in Step 2c)
+  // Unified Session Timer wired onto musicEngine.sleepTimer / sleepGain (single timer system, audio-clock fade)
   const [timerPreset, setTimerPreset] = useState<TimerPresetKind>(() => loadPersistedFocusSettings().timerMode || '25');
   const [customMinutes, setCustomMinutes] = useState<number>(() => loadPersistedFocusSettings().pomodoroWorkMin || 25);
-  const [timerPhase, setTimerPhase] = useState<'focus' | 'break'>('focus');
-  const [timerRunning, setTimerRunning] = useState(false);
-  const timerEndsAtRef = useRef<number | null>(null);
-  const timerRemainingMsRef = useRef<number>((loadPersistedFocusSettings().pomodoroWorkMin || 25) * 60_000);
+  const [fadeSec, setFadeSec] = useState<number>(() => loadPersistedFocusSettings().timerFadeSec || 12);
   const timerDisplayRef = useRef<HTMLSpanElement | null>(null);
 
   // Direct DOM refs for 0-React-re-render drag readouts & optional low-motion visualizer
@@ -153,43 +150,32 @@ export const FocusSanctuaryView: React.FC<FocusSanctuaryViewProps> = ({
     };
   }, [visualizerEnabled, reducedMotion, genSnap.active, musicSnap.isPlaying]);
 
-  // Keep DOM countdown text synced at <= 1 Hz without React re-renders
+  // DOM-ref countdown at <= 1 Hz + visibilitychange sync (0 React state ticks per second!)
   useEffect(() => {
+    const sleep = musicSnap.sleepTimer;
     const renderRemaining = () => {
       if (!timerDisplayRef.current) return;
-      if (timerPreset === 'open') {
-        timerDisplayRef.current.textContent = 'Open';
+      if (timerPreset === 'open' || !sleep.active) {
+        timerDisplayRef.current.textContent = timerPreset === 'open' ? 'Open' : formatCountdown(customMinutes * 60);
         return;
       }
-      const remMs = timerRunning && timerEndsAtRef.current !== null
-        ? Math.max(0, timerEndsAtRef.current - Date.now())
-        : timerRemainingMsRef.current;
+      const remMs = !sleep.paused && sleep.endsAt !== null
+        ? Math.max(0, sleep.endsAt - Date.now())
+        : Math.max(0, sleep.remainingMs ?? sleep.remainingSec * 1000);
       timerDisplayRef.current.textContent = formatCountdown(Math.ceil(remMs / 1000));
     };
     renderRemaining();
-    if (!timerRunning || timerPreset === 'open') return;
-    const iv = setInterval(() => {
-      const remMs = timerEndsAtRef.current !== null ? Math.max(0, timerEndsAtRef.current - Date.now()) : 0;
-      timerRemainingMsRef.current = remMs;
-      renderRemaining();
-      if (remMs <= 0) {
-        if (timerPhase === 'focus') {
-          if (musicEngine.getSnapshot().isPlaying) {
-            musicEngine.pause({ softFadeSec: 4.0 });
-          }
-          const breakMins = timerPreset === '50' ? 10 : 5;
-          setTimerPhase('break');
-          timerRemainingMsRef.current = breakMins * 60_000;
-        } else {
-          setTimerPhase('focus');
-          timerRemainingMsRef.current = customMinutes * 60_000;
-        }
-        timerEndsAtRef.current = null;
-        setTimerRunning(false);
-      }
-    }, 1000);
-    return () => clearInterval(iv);
-  }, [timerRunning, timerPreset, timerPhase, customMinutes]);
+    const onVis = () => renderRemaining();
+    document.addEventListener('visibilitychange', onVis);
+    if (sleep.active && sleep.mode === 'minutes' && !sleep.paused) {
+      const iv = setInterval(renderRemaining, 1000);
+      return () => {
+        document.removeEventListener('visibilitychange', onVis);
+        clearInterval(iv);
+      };
+    }
+    return () => document.removeEventListener('visibilitychange', onVis);
+  }, [musicSnap.sleepTimer.active, musicSnap.sleepTimer.paused, musicSnap.sleepTimer.endsAt, musicSnap.sleepTimer.remainingMs, timerPreset, customMinutes]);
 
   const activePreset = FOCUS_PRESETS_BY_ID[genSnap.modeId] || FOCUS_MODE_PRESETS[0];
   const isPlayingFocus = genSnap.active && musicSnap.isPlaying;
@@ -263,35 +249,35 @@ export const FocusSanctuaryView: React.FC<FocusSanctuaryViewProps> = ({
 
   const applyTimerPreset = (preset: TimerPresetKind, mins: number) => {
     setTimerPreset(preset);
-    setTimerRunning(false);
-    timerEndsAtRef.current = null;
     if (preset === 'open') {
-      timerRemainingMsRef.current = 0;
+      musicEngine.setSleepTimer('off');
       savePersistedFocusSettings({ timerMode: 'open' });
+      if (timerDisplayRef.current) timerDisplayRef.current.textContent = 'Open';
     } else {
       setCustomMinutes(mins);
-      setTimerPhase('focus');
-      timerRemainingMsRef.current = mins * 60_000;
+      musicEngine.setSleepTimer('minutes', mins, { fadeSec, startPaused: true });
       savePersistedFocusSettings({ timerMode: preset, pomodoroWorkMin: mins });
-    }
-    if (timerDisplayRef.current) {
-      timerDisplayRef.current.textContent = preset === 'open' ? 'Open' : formatCountdown(mins * 60);
+      if (timerDisplayRef.current) timerDisplayRef.current.textContent = formatCountdown(mins * 60);
     }
   };
 
   const handleToggleTimerRun = () => {
     if (timerPreset === 'open') return;
-    if (timerRunning) {
-      timerRemainingMsRef.current =
-        timerEndsAtRef.current !== null ? Math.max(0, timerEndsAtRef.current - Date.now()) : timerRemainingMsRef.current;
-      timerEndsAtRef.current = null;
-      setTimerRunning(false);
+    const sleep = musicEngine.getSnapshot().sleepTimer;
+    if (!sleep.active || sleep.mode !== 'minutes') {
+      musicEngine.setSleepTimer('minutes', customMinutes, { fadeSec });
+    } else if (sleep.paused) {
+      musicEngine.resumeSleepTimer();
     } else {
-      const baseMs = timerRemainingMsRef.current > 0 ? timerRemainingMsRef.current : customMinutes * 60_000;
-      timerRemainingMsRef.current = baseMs;
-      timerEndsAtRef.current = Date.now() + baseMs;
-      setTimerRunning(true);
+      musicEngine.pauseSleepTimer();
     }
+  };
+
+  const handleFadeSecChange = (nextFade: number) => {
+    const clean = Math.max(8, Math.min(20, Math.round(nextFade)));
+    setFadeSec(clean);
+    savePersistedFocusSettings({ timerFadeSec: clean });
+    musicEngine.setSleepTimerFadeSec(clean);
   };
 
   const layerSliders: Array<{ key: keyof FocusLayerMix; label: string; sub: string }> = [
@@ -589,13 +575,13 @@ export const FocusSanctuaryView: React.FC<FocusSanctuaryViewProps> = ({
         </div>
       </div>
 
-      {/* 5. Session Timer (Pomodoro / Custom / Open-ended) */}
+      {/* 5. Timestamp Session Timer (Pomodoro / Custom / Open-Ended + Pre-Scheduled Audio-Clock Fade) */}
       <div className="rounded-[20px] bg-white dark:bg-[#191410] border border-amber-900/10 dark:border-[#3A3024] p-3.5 space-y-2.5">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-1.5">
             <Timer className="w-3.5 h-3.5 text-amber-700 dark:text-[#FACC15]" />
             <span className="text-xs font-serif font-bold text-[#1C140D] dark:text-[#F5EFE6]">
-              Session Timer ({timerPreset === 'open' ? 'Open-Ended' : timerPhase === 'focus' ? 'Focus Block' : 'Calm Break'})
+              Session Timer ({timerPreset === 'open' ? 'Open-Ended' : `${fadeSec}s End Fade`})
             </span>
           </div>
           <span
@@ -650,8 +636,18 @@ export const FocusSanctuaryView: React.FC<FocusSanctuaryViewProps> = ({
                 onClick={handleToggleTimerRun}
                 className="min-h-[44px] px-3.5 rounded-full bg-[#FEF08A] text-[#422006] vrind-on-gold text-[11px] font-serif font-bold cursor-pointer"
               >
-                {timerRunning ? 'Pause Timer' : 'Start Timer'}
+                {musicSnap.sleepTimer.active && !musicSnap.sleepTimer.paused ? 'Pause Timer' : 'Start Timer'}
               </button>
+              {musicSnap.sleepTimer.active && (
+                <button
+                  type="button"
+                  data-testid="focus-timer-extend-btn"
+                  onClick={() => musicEngine.extendSleepTimer(5)}
+                  className="min-h-[44px] px-3 rounded-full bg-[#FAF6EE] dark:bg-[#221B14] border border-amber-900/10 dark:border-[#3A3024] text-[11px] font-mono text-[#5C4B3B] dark:text-[#FEF08A] cursor-pointer"
+                >
+                  +5m
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() => applyTimerPreset(timerPreset, customMinutes)}
@@ -663,6 +659,28 @@ export const FocusSanctuaryView: React.FC<FocusSanctuaryViewProps> = ({
             </>
           )}
         </div>
+
+        {timerPreset !== 'open' && (
+          <div className="flex items-center justify-between gap-2 pt-1">
+            <span className="text-[10.5px] font-serif text-[#5C4B3B] dark:text-[#B8AE9F]">End fade out:</span>
+            <div className="flex items-center gap-1">
+              {[8, 12, 20].map((sec) => (
+                <button
+                  key={sec}
+                  type="button"
+                  onClick={() => handleFadeSecChange(sec)}
+                  className={`min-h-[36px] px-2.5 rounded-full text-[10.5px] font-mono cursor-pointer ${
+                    fadeSec === sec
+                      ? 'bg-[#1C140D] text-[#FEF08A] dark:bg-[#FEF08A] dark:text-[#422006] font-bold'
+                      : 'bg-[#FAF6EE] dark:bg-[#221B14] text-[#5C4B3B] dark:text-[#C4B9A8]'
+                  }`}
+                >
+                  {sec}s
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );
