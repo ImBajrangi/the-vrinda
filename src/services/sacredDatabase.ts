@@ -697,8 +697,10 @@ export const SacredDatabase = {
         // Step 1: Instant Local Hydration (0ms local retrieval, 0 bytes network bandwidth)
         del('vrind_canonical_padas_v2').catch(() => {});
         del('vrind_manifest_v2').catch(() => {});
+        del('vrind_canonical_padas_v3').catch(() => {});
+        del('vrind_manifest_v3').catch(() => {});
 
-        // Purge legacy/corrupted epic cache keys from IndexedDB (v1-v6) without blocking pad render
+        // Purge legacy/corrupted epic & unhashed grantha cache keys from IndexedDB without blocking pad render
         keys()
           .then((allKeys) => {
             for (const k of allKeys) {
@@ -707,16 +709,18 @@ export const SacredDatabase = {
                   del(k).catch(() => {});
                 } else if (k.startsWith('vrind_epic_index_v') && !k.startsWith('vrind_epic_index_v7_')) {
                   del(k).catch(() => {});
+                } else if (k.startsWith('vrind_grantha_') && !/_[a-f0-9]{12}$/.test(k)) {
+                  del(k).catch(() => {});
                 }
               }
             }
           })
           .catch(() => {});
 
-        const cachedManifest = await get<any>('vrind_manifest_v3');
+        const cachedManifest = await get<any>('vrind_manifest_v4');
         if (cachedManifest) activeManifest = cachedManifest;
 
-        const cachedPadas = await get<any[]>('vrind_canonical_padas_v3');
+        const cachedPadas = await get<any[]>('vrind_canonical_padas_v4');
         if (cachedPadas && Array.isArray(cachedPadas) && cachedPadas.length > 50) {
           SacredDatabase.loadPadas(cachedPadas);
         }
@@ -746,7 +750,7 @@ export const SacredDatabase = {
                 }
               }
               activeManifest = freshManifest;
-              await set('vrind_manifest_v3', freshManifest);
+              await set('vrind_manifest_v4', freshManifest);
             }
           } catch {}
         };
@@ -837,7 +841,7 @@ export const SacredDatabase = {
   async getManifestAsync(): Promise<any> {
     if (activeManifest) return activeManifest;
     try {
-      const cached = await get<any>('vrind_manifest_v3');
+      const cached = await get<any>('vrind_manifest_v4');
       if (cached) {
         activeManifest = cached;
         return cached;
@@ -845,7 +849,7 @@ export const SacredDatabase = {
       const res = await fetchWithTimeoutRetry('/data/manifest.json', { timeoutMs: 6500 });
       if (res.ok) {
         activeManifest = await res.json();
-        await set('vrind_manifest_v3', activeManifest);
+        await set('vrind_manifest_v4', activeManifest);
         return activeManifest;
       }
     } catch {}
@@ -882,7 +886,7 @@ export const SacredDatabase = {
 
       if (allChunks.length > 0) {
         this.loadPadas(allChunks);
-        await set('vrind_canonical_padas_v3', allChunks).catch(() => {});
+        await set('vrind_canonical_padas_v4', allChunks).catch(() => {});
         return true;
       }
     } catch (err) {

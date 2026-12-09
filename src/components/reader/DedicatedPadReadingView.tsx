@@ -25,7 +25,7 @@ import {
 import { SacredPad } from '../../types/devotional';
 import { SacredDatabase } from '../../services/sacredDatabase';
 import { extractPurePadaTitle } from '../../utils/padaTitle';
-import { transliterateDevanagari, toAsciiSlug } from '../../utils/transliterate';
+import { transliterateDevanagari, toAsciiSlug, cleanVerseDisplayLines } from '../../utils/transliterate';
 import { BrajWordStudyPanel } from './BrajWordStudyPanel';
 import { SacredDiscoveryShelf } from '../common/SacredDiscoveryShelf';
 import { FloatingEkalPaathBar } from './FloatingEkalPaathBar';
@@ -1047,10 +1047,11 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
               const totalStanzas = pad.verses.length;
 
               return pad.verses.map((stanza, idx) => {
+                const displayDevanagari = cleanVerseDisplayLines(stanza.linesDevanagari);
                 const romanLines =
                   stanza.linesTransliteration && stanza.linesTransliteration.length > 0
-                    ? stanza.linesTransliteration
-                    : stanza.linesDevanagari.map((l) => transliterateDevanagari(l));
+                    ? cleanVerseDisplayLines(stanza.linesTransliteration)
+                    : displayDevanagari.map((l) => transliterateDevanagari(l));
                 const isLiveStanza = activeStanzaIdx === idx;
 
                 return (
@@ -1089,7 +1090,7 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
                     )}
 
                     <div className={`font-laila font-medium text-[#18181B] space-y-1.5 leading-[1.95] ${verseSizeClass}`}>
-                      {stanza.linesDevanagari.map((line, lIdx) => (
+                      {displayDevanagari.map((line, lIdx) => (
                         <p key={lIdx} className="m-0">
                           {line}
                         </p>

@@ -450,6 +450,7 @@ export const getThemeArtworkVariations = (
 ): DarshanVisualChoice[] => {
   return resolveDarshanVariations(
     {
+      themeSlug: theme.slug,
       subtitle: theme.nameDevanagari,
       textSnippet: `${theme.nameDevanagari} ${theme.nameEnglish || ''} ${theme.description || ''}`,
       verseSeed: `theme_${theme.slug}`,

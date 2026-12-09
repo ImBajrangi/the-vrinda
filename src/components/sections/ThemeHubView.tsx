@@ -226,7 +226,7 @@ export const ThemeHubView: React.FC<ThemeHubViewProps> = ({
               return (
                 <div
                   key={`${pSlug}-${idx}`}
-                  className="rounded-[16px] bg-[#FAF8F4] hover:bg-[#F5EFE3] p-4 flex items-center justify-between gap-3 transition-colors"
+                  className="rounded-[16px] bg-[#FAF8F4] hover:bg-[#F5EFE3] dark:bg-[#221D18] dark:hover:bg-[#2A231C] p-4 flex items-center justify-between gap-3 transition-colors"
                 >
                   <a
                     href={`/pad/${encodeURIComponent(pSlug)}`}
@@ -238,7 +238,7 @@ export const ThemeHubView: React.FC<ThemeHubViewProps> = ({
                     }}
                     className="flex items-start gap-3 min-w-0 flex-1 no-underline"
                   >
-                    <span className="w-8 h-8 rounded-[8px] bg-[#FEF08A] text-[#78350F] font-mono text-xs font-bold flex items-center justify-center shrink-0">
+                    <span className="w-8 h-8 rounded-full bg-[#FAF6EE] border border-[#E7DEC8]/80 dark:bg-amber-950/60 dark:border-amber-800/40 text-[#78350F] dark:text-amber-300 font-mono text-xs font-bold flex items-center justify-center shrink-0">
                       {globalNum}
                     </span>
                     <div className="min-w-0">
@@ -344,10 +344,10 @@ export const ThemeHubView: React.FC<ThemeHubViewProps> = ({
               key={t.slug}
               href={`/theme/${encodeURIComponent(t.slug)}`}
               onClick={(e) => handleOpenTheme(e, t.slug)}
-              className="rounded-[24px] bg-white hover:bg-[#FEFCE8] p-3.5 shadow-[0_2px_14px_rgba(24,24,27,0.025)] flex flex-col justify-between gap-3.5 no-underline transition-colors"
+              className="rounded-[24px] bg-white hover:bg-[#FEFCE8] dark:bg-[#1C1814] dark:hover:bg-[#241F19] p-3.5 shadow-[0_2px_14px_rgba(24,24,27,0.025)] flex flex-col justify-between gap-3.5 no-underline transition-colors"
             >
               {themeThumb && (
-                <div className="w-full aspect-[16/9] rounded-[14px] overflow-hidden bg-[#EFE7D8]">
+                <div className="w-full aspect-[16/9] rounded-[10px] overflow-hidden bg-[#EFE7D8] dark:bg-[#2A231B]">
                   <img
                     src={toThumbAssetUrl(themeThumb.src)}
                     alt={`${t.nameDevanagari} — ${themeThumb.label}`}
@@ -361,24 +361,24 @@ export const ThemeHubView: React.FC<ThemeHubViewProps> = ({
                 </div>
               )}
               <div className="space-y-2.5 px-1.5 pb-1">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAF8F4] text-[#78350F] text-[11px] font-mono font-bold">
-                    <CalendarHeart className="w-3.5 h-3.5 text-amber-700" />
-                    <span>{t.nameEnglish}</span>
+                <div className="flex items-center justify-between gap-2 min-w-0">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAF8F4] dark:bg-[#2A231B] text-[#78350F] dark:text-amber-300 text-[11px] font-mono font-bold min-w-0 max-w-full truncate">
+                    <CalendarHeart className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400 shrink-0" />
+                    <span className="truncate">{t.nameEnglish}</span>
                   </span>
-                  <span className="text-xs font-mono font-bold text-amber-800">
+                  <span className="text-xs font-mono font-bold text-amber-800 dark:text-amber-300 whitespace-nowrap shrink-0">
                     {formatDevanagariNumerals(t.padas.length)} पद
                   </span>
               </div>
-              <h2 className="font-rozha text-xl text-[#18181B] leading-snug">
+              <h2 className="font-rozha text-xl text-[#18181B] dark:text-amber-50 leading-snug">
                 {t.nameDevanagari}
               </h2>
-              <p className="text-xs sm:text-sm text-neutral-600 font-laila leading-relaxed line-clamp-3">
+              <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 font-laila leading-relaxed line-clamp-3">
                 {t.description}
               </p>
             </div>
 
-              <div className="flex items-center justify-between text-xs font-serif font-bold text-[#78350F] pt-1 px-1.5">
+              <div className="flex items-center justify-between text-xs font-serif font-bold text-[#78350F] dark:text-amber-300 pt-1 px-1.5">
                 <span>प्रसंग के पद पढ़ें</span>
                 <ChevronRight className="w-4 h-4" />
               </div>

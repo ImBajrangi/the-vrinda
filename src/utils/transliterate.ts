@@ -1,7 +1,8 @@
 /**
  * Fast client-side Devanagari to Hinglish / Roman Transliteration Utility.
- * Adapted from @sant-vaani/frontend transliteration engine for zero-network instant script toggling
- * across Mahagranth shlokas, Aarti/Chalisa verses, and Padavali compositions.
+ * Preserves inherent 'a' vowels before anusvara (ं), visarga (ः), and chandrabindu (ँ),
+ * applies schwa-deletion strictly on vowel matras/halant/word-ends, and exposes shared
+ * display-hygiene filters for verse & transliteration rendering.
  */
 
 const DEVANAGARI_TO_HINGLISH: Record<string, string> = {
@@ -16,10 +17,10 @@ const DEVANAGARI_TO_HINGLISH: Record<string, string> = {
   'स': 'sa', 'ह': 'ha', 'ळ': 'la', 'क्ष': 'ksha', 'त्र': 'tra', 'ज्ञ': 'gya',
   'ा': 'a', 'ि': 'i', 'ी': 'i', 'ु': 'u', 'ू': 'u', 'ृ': 'ri',
   'े': 'e', 'ै': 'ai', 'ो': 'o', 'ौ': 'au', 'ं': 'n', 'ः': 'h', 'ँ': 'n',
-  'ॅ': 'e', 'ॉ': 'o',
+  'ॅ': 'e', 'ॉ': 'o', 'ऽ': "'",
   'क़': 'qa', 'ख़': 'kha', 'ग़': 'gha', 'ज़': 'za', 'फ़': 'fa', 'ड़': 'da', 'ढ़': 'dha',
   '०': '0', '१': '1', '२': '2', '३': '3', '४': '4', '५': '5', '६': '6', '७': '7', '८': '8', '९': '9',
-  '।': '.', '॥': '॥'
+  '।': '|', '॥': '||'
 };
 
 const CONSONANTS = new Set([
@@ -30,9 +31,34 @@ const CONSONANTS = new Set([
   'क़', 'ख़', 'ग़', 'ज़', 'फ़', 'ड़', 'ढ़'
 ]);
 
-const MATRAS = new Set([
-  'ा', 'ि', 'ी', 'ु', 'ू', 'ृ', 'े', 'ै', 'ो', 'ौ', 'ं', 'ः', 'ँ', 'ॅ', 'ॉ'
+/** Only true vowel signs replace the inherent consonant 'a'; ं / ः / ँ keep it intact. */
+const VOWEL_MATRAS = new Set([
+  'ा', 'ि', 'ी', 'ु', 'ू', 'ृ', 'े', 'ै', 'ो', 'ौ', 'ॅ', 'ॉ'
 ]);
+
+const MODIFIERS = new Set(['ं', 'ः', 'ँ']);
+const LABIALS = new Set(['प', 'फ', 'ब', 'भ', 'म']);
+
+function isPunctOrSpaceBoundary(ch: string): boolean {
+  return (
+    ch === '' ||
+    ch === ' ' ||
+    ch === '\n' ||
+    ch === '\t' ||
+    ch === '।' ||
+    ch === '॥' ||
+    ch === ',' ||
+    ch === '.' ||
+    ch === ';' ||
+    ch === ':' ||
+    ch === '?' ||
+    ch === '!' ||
+    ch === '"' ||
+    ch === "'" ||
+    ch === ')' ||
+    ch === ']'
+  );
+}
 
 export function transliterateDevanagari(text: string): string {
   if (!text) return '';
@@ -57,21 +83,34 @@ export function transliterateDevanagari(text: string): string {
       continue;
     }
 
+    if (char === 'ं') {
+      // Anusvara at word end or before labials renders as 'm' (पुण्यं -> punyam, संशयः -> sanshayah)
+      result += isPunctOrSpaceBoundary(nextChar) || LABIALS.has(nextChar) ? 'm' : 'n';
+      continue;
+    }
+
+    if (MODIFIERS.has(char)) {
+      result += DEVANAGARI_TO_HINGLISH[char];
+      continue;
+    }
+
     const mapped = DEVANAGARI_TO_HINGLISH[char];
     if (mapped !== undefined) {
+      if (char === '।' || char === '॥') {
+        result += (result.endsWith(' ') || result.length === 0 ? '' : ' ') + mapped + ' ';
+        continue;
+      }
       result += mapped;
 
       if (CONSONANTS.has(char)) {
-        const nextHasMatra = MATRAS.has(nextChar);
+        const nextHasVowelMatra = VOWEL_MATRAS.has(nextChar);
         const nextIsHalant = nextChar === '्';
-        const nextIsWordBoundary =
-          nextChar === ' ' || nextChar === '\n' || nextChar === '\t' ||
-          nextChar === '।' || nextChar === '॥' || nextChar === ',' ||
-          nextChar === '.' || nextChar === '?' || nextChar === '!' ||
-          nextChar === '"' || nextChar === '\'' || nextChar === '' ||
-          nextChar === ')' || nextChar === ']';
+        const nextIsWordEnd = isPunctOrSpaceBoundary(nextChar);
+        const prevChar = i > 0 ? chars[i - 1] : '';
+        const prevWasHalant = prevChar === '्';
 
-        if (nextHasMatra || nextIsHalant || nextIsWordBoundary) {
+        // Strip trailing inherent 'a' on non-Sanskrit word-final consonants (except conjunct tails like मद्भक्त or standalone single syllables)
+        if (nextHasVowelMatra || nextIsHalant || (nextIsWordEnd && !prevWasHalant && result.length > 2)) {
           if (result.endsWith('a')) {
             result = result.slice(0, -1);
           }
@@ -87,6 +126,36 @@ export function transliterateDevanagari(text: string): string {
     .trim();
 }
 
+const SCRAPED_GLOSSARY_LINE_RE = /\([A-Za-z0-9.~]+\)\s*=|^\s*[;:,.\-=]+\s*$/;
+
+/** Returns true when a line is a raw scraped SanskritDocuments ITRANS dictionary gloss or stray semicolon stub. */
+export function isScrapedGlossaryNoise(line: string): boolean {
+  const s = String(line || '').trim();
+  if (!s) return true;
+  if (SCRAPED_GLOSSARY_LINE_RE.test(s)) return true;
+  if (/^अर्थ\s*:\s*$/i.test(s)) return true;
+  return false;
+}
+
+/** Filters scraped dictionary/footnote residue from verse lines at render time as defense-in-depth. */
+export function cleanVerseDisplayLines(lines: string[]): string[] {
+  if (!Array.isArray(lines) || lines.length === 0) return [];
+  const filtered: string[] = [];
+  for (const raw of lines) {
+    let s = String(raw || '').trim();
+    if (!s || isScrapedGlossaryNoise(s)) continue;
+    s = s
+      .replace(/(?:॥|।)\s*\[([0-9०-९]+)\]\s*$/u, ' ॥$1॥')
+      .replace(/\s*\[[0-9०-९]+\]\s*$/u, '')
+      .replace(/\s*अर्थ\s*:\s*$/u, '')
+      .trim();
+    if (s && !isScrapedGlossaryNoise(s)) {
+      filtered.push(s);
+    }
+  }
+  return filtered.length > 0 ? filtered : lines;
+}
+
 import { safeDecodeDeep, stripSaintHonorifics, compactSaintKey } from './saintSlug';
 export { safeDecodeDeep, stripSaintHonorifics, compactSaintKey };
 
@@ -99,7 +168,7 @@ export function toAsciiSlug(text: string): string {
   const asciiSource = /[\u0900-\u097F]/.test(decoded) ? transliterateDevanagari(decoded) : decoded;
   const slug = asciiSource
     .toLowerCase()
-    .replace(/['’"`.,।॥]+/g, '')
+    .replace(/['’"`.,।॥|]+/g, '')
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
   return slug || 'rasik-sant';

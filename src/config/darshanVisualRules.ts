@@ -20,6 +20,7 @@ export interface DarshanVisualChoice {
 
 export interface DarshanContextQuery {
   granthaId?: string;
+  themeSlug?: string;
   category?: string;
   author?: string;
   raga?: string;
@@ -526,6 +527,125 @@ export const DARSHAN_RULES_BY_GRANTHA: Record<string, string[]> = {
   ],
 };
 
+export const DARSHAN_RULES_BY_THEME: Record<string, string[]> = {
+  'holi-fag': [
+    'r2-braj-rangotsav-holi-gulal-krishna-celebration',
+    'phoolbangla',
+    'barsana-ladili',
+    'barsana-mandap',
+    'r2-sunlit-pushpa-nikunj-krishna-madhuri',
+  ],
+  radhashtami: [
+    'barsana-ladili',
+    'barsana-kishori',
+    'barsana-mandap',
+    'r2-kamal-sarovar-lajja-smita-ushakala-shyam',
+    'r2-sunlit-pushpa-nikunj-krishna-madhuri',
+  ],
+  jhulan: [
+    'r2-pavas-varsha-swagat-anand-krishna-malhar',
+    'r2-vrindavan-van-varsha-snata-bihari-darshan',
+    'r2-varsha-bhiga-mor-pankh-karuna-krishna',
+    'r2-nikunj-lata-jhanki-darshan-bihari-ji',
+    'phoolbangla',
+  ],
+  'sharad-purnima-maharaas': [
+    'r2-sharad-chandrika-jal-pratibimba-krishna',
+    'r2-bansivat-prabhat-murali-naad-krishna',
+    'r2-nikunj-nishant-khadyot-jyoti-shyam',
+    'radharaman-yugal',
+    'r2-sharad-rajani-jugnu-prakash-bal-krishna',
+  ],
+  'ashtayama-aarti': [
+    'panch-aarti',
+    'mandapa-aarti',
+    'r2-sandhya-dipotsav-jyoti-darshan-krishna',
+    'r2-laddu-gopala-swarna-modak-bhog-darshan',
+    'radharaman-rajat',
+  ],
+  ekadashi: [
+    'r2-panchajanya-divya-shankha-jyoti-krishna',
+    'r2-sandhya-dipotsav-jyoti-darshan-krishna',
+    'mandapa-aarti',
+    'r2-prabhat-ashirvad-karuna-drishti-krishna',
+  ],
+  'radha-naam-mahima': [
+    'barsana-kishori',
+    'barsana-ladili',
+    'radhavallabh-peacock',
+    'radharaman-yugal',
+    'r2-sunlit-pushpa-nikunj-krishna-madhuri',
+  ],
+  'vrindavan-dham-mahima': [
+    'barsana-nikunj',
+    'r2-vrindavan-van-varsha-snata-bihari-darshan',
+    'r2-shri-giriraj-govardhan-dharan-leela-vrindavan',
+    'r2-kalindi-yamuna-arunodaya-krishna-darshan',
+    'radhavallabh-peacock',
+  ],
+  'nikunj-seva-padas': [
+    'radharaman-yugal',
+    'r2-nikunj-lata-jhanki-darshan-bihari-ji',
+    'barsana-nikunj',
+    'r2-sunlit-pushpa-nikunj-krishna-madhuri',
+    'phoolbangla',
+  ],
+  'virah-prem-padas': [
+    'r2-pavas-gavaksh-prema-chinha-shyam-sundar',
+    'r2-prema-gavaksh-anand-darshan-kanhaiya',
+    'r2-swarna-kiran-hridaya-mudra-prema-shyam',
+    'r2-madhukar-bhramar-kautuk-krishna-vrindavan',
+  ],
+  'prabhati-mangala-padas': [
+    'r2-prabhat-ashirvad-karuna-drishti-krishna',
+    'r2-arunodaya-madhur-smita-mukharavind-krishna',
+    'r2-brahma-muhurta-kamal-dala-krishna-ushakala',
+    'r2-ushakala-bihag-sparrow-sneha-bal-krishna',
+  ],
+  'shayan-aarti-padas': [
+    'r2-sandhya-dipotsav-jyoti-darshan-krishna',
+    'panch-aarti',
+    'r2-godhuli-swarna-astachal-krishna-vrindavan',
+    'r2-sharad-rajani-jugnu-prakash-bal-krishna',
+  ],
+  'sharanagati-vinay-padas': [
+    'r2-prabhat-ashirvad-karuna-drishti-krishna',
+    'radharaman-mukharavind',
+    'barsana-kishori',
+    'r2-giridhar-govardhan-brajwasi-raksha-darshan',
+  ],
+  'guru-vandana-padas': [
+    'sant-darbar',
+    'sant-samvad',
+    'radhavallabh-peacock',
+    'mandapa-aarti',
+  ],
+  'yamuna-stuti-padas': [
+    'r2-kalindi-yamuna-arunodaya-krishna-darshan',
+    'r2-yamuna-tira-swarna-sandhya-krishna-darshan',
+    'r2-padma-sarovar-komal-darshan-shyam-sundar',
+    'r2-bansivat-prabhat-murali-naad-krishna',
+  ],
+  'barsana-nandgaon-padas': [
+    'barsana-mandap',
+    'barsana-ladili',
+    'r2-haveli-kashtha-dwar-jhanki-bal-krishna',
+    'r2-shri-giriraj-govardhan-dharan-leela-vrindavan',
+  ],
+  'banke-bihari-stuti': [
+    'r2-nikunj-lata-jhanki-darshan-bihari-ji',
+    'radhavallabh-peacock',
+    'radharaman-yugal',
+    'r2-swarna-nikunj-vatika-bal-bihari-darshan',
+  ],
+  'murali-bansivat-padas': [
+    'r2-bansivat-prabhat-murali-naad-krishna',
+    'r2-venu-madhuri-bihag-prabhat-shyam-sundar',
+    'r2-swarna-bansuri-kamal-mayur-pankh-emblem',
+    'radharaman-murali',
+  ],
+};
+
 export const DARSHAN_RULES_BY_CATEGORY: Record<string, string[]> = {
   महाग्रंथ: [
     'r2-panchajanya-divya-shankha-jyoti-krishna',
@@ -731,6 +851,13 @@ export function resolveDarshanChoicesForContent(context: DarshanContextQuery): {
 
   const matchedIds: string[] = [];
   let matchedRuleLabel = 'नित्य संदर्शन';
+  const themeKey = (context.themeSlug || '').toLowerCase().trim();
+
+  // 0. Explicit Curated Theme Hub Pool (keeps exact primary theme imagery intact at index 0)
+  if (themeKey && DARSHAN_RULES_BY_THEME[themeKey]) {
+    matchedIds.push(...DARSHAN_RULES_BY_THEME[themeKey]);
+    matchedRuleLabel = 'प्रसंग-विशेष दर्शन';
+  }
 
   // 1. Developer Grantha Overrides
   if (granthaKey && overrides?.byGranthaId) {
@@ -742,15 +869,31 @@ export function resolveDarshanChoicesForContent(context: DarshanContextQuery): {
     }
   }
 
-  // 2. Semantic Keyword / Tag Matches FIRST when specific leela motifs appear in title/text/raga/author
+  // 2. Semantic Keyword / Tag Matches ranked by specificity & bounded token hits
   const combinedTagMap = { ...DARSHAN_RULES_BY_TAG, ...(overrides?.byTag || {}) };
   if (searchSpace) {
+    const idScores = new Map<string, number>();
+    const normalizedSearch = ` ${searchSpace} `;
     for (const [tag, ids] of Object.entries(combinedTagMap)) {
-      if (tag.length >= 2 && searchSpace.includes(tag.toLowerCase())) {
-        matchedIds.push(...ids);
-        if (matchedRuleLabel === 'नित्य संदर्शन') matchedRuleLabel = `${tag} दर्शन`;
+      const tLow = tag.toLowerCase().trim();
+      if (tLow.length < 3) continue;
+      // Avoid generic low-signal tags hijacking curated themes or unrelated texts
+      if (tLow === 'ब्रज' || tLow === 'लीला' || tLow === 'कृष्ण' || tLow === 'braj' || tLow === 'krishna') continue;
+      const escaped = tLow.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const boundaryHit = new RegExp(`(?:^|[\\s,।॥'"()\\-])${escaped}(?=$|[\\s,।॥'"()\\-])`, 'i').test(normalizedSearch);
+      const substringHit = tLow.length >= 5 && normalizedSearch.includes(tLow);
+      if (!boundaryHit && !substringHit) continue;
+      const weight = boundaryHit ? tLow.length + 4 : tLow.length;
+      for (let idx = 0; idx < ids.length; idx++) {
+        const id = ids[idx];
+        idScores.set(id, (idScores.get(id) || 0) + weight + Math.max(0, 3 - idx));
       }
+      if (matchedRuleLabel === 'नित्य संदर्शन') matchedRuleLabel = `${tag} दर्शन`;
     }
+    const rankedTagIds = Array.from(idScores.entries())
+      .sort((a, b) => b[1] - a[1])
+      .map(([id]) => id);
+    matchedIds.push(...rankedTagIds);
   }
 
   // 3. Built-in Grantha / Scripture Rules
@@ -796,17 +939,27 @@ export function resolveDarshanChoicesForContent(context: DarshanContextQuery): {
   const activePoolIds = uniqueMatched.length >= 4 ? uniqueMatched : [...uniqueMatched, ...fallbackKeys];
   const poolLen = activePoolIds.length;
 
-  // Select 4 distinct, non-repeating contextual picture variations strided cleanly by prime step
+  // When a curated themeSlug pool matches, preserve exact ordered priority (no cosmic/generic scatter!)
   const variations: DarshanVisualChoice[] = [];
   const usedVar = new Set<string>();
-  const windowSize = uniqueMatched.length >= 4 ? uniqueMatched.length : Math.min(28, poolLen);
-  const startIdx = seed % Math.max(1, windowSize);
-  const step = 3; // co-prime rotation for rich variation spread
-  for (let i = 0; i < windowSize && variations.length < 4; i++) {
-    const id = activePoolIds[(startIdx + i * step) % windowSize];
-    if (id && !usedVar.has(id) && MASTER_DARSHAN_PLATES[id]) {
-      usedVar.add(id);
-      variations.push(MASTER_DARSHAN_PLATES[id]);
+  if (themeKey && DARSHAN_RULES_BY_THEME[themeKey]) {
+    for (const id of activePoolIds) {
+      if (variations.length >= 4) break;
+      if (!usedVar.has(id) && MASTER_DARSHAN_PLATES[id]) {
+        usedVar.add(id);
+        variations.push(MASTER_DARSHAN_PLATES[id]);
+      }
+    }
+  } else {
+    const windowSize = uniqueMatched.length >= 4 ? Math.min(8, uniqueMatched.length) : Math.min(24, poolLen);
+    const startIdx = seed % Math.max(1, windowSize);
+    const step = 3; // co-prime rotation inside top-relevant window only
+    for (let i = 0; i < windowSize && variations.length < 4; i++) {
+      const id = activePoolIds[(startIdx + i * step) % windowSize];
+      if (id && !usedVar.has(id) && MASTER_DARSHAN_PLATES[id]) {
+        usedVar.add(id);
+        variations.push(MASTER_DARSHAN_PLATES[id]);
+      }
     }
   }
   for (const id of activePoolIds) {

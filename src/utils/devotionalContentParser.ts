@@ -1,4 +1,5 @@
 import { sanitizeSacredText } from '../services/sacredDatabase';
+import { isScrapedGlossaryNoise } from './transliterate';
 
 export interface VerseMeaningUnit {
   type: 'verse_pair';
@@ -95,11 +96,12 @@ export function parseDevotionalContent(rawLines: string[]): ParsedSacredPadaCont
       line = line.replace(/\s+([।॥])(?=(?:\s*[\d०-९]+\s*[।॥]*)?$)/gu, '$1');
     }
 
-    // Discard empty bullet/dashes/scraper dividers like *, –*–*–, ***
-    if (/^(\*|\-|\–|\—|\s)+$/.test(line)) continue;
+    // Discard empty bullet/dashes/scraper dividers & scraped word-for-word ITRANS glossaries
+    if (/^(\*|\-|\–|\—|\s|;|:|,|=)+$/.test(line)) continue;
+    if (isScrapedGlossaryNoise(line)) continue;
 
-    // Discard empty scraper tags like "भावार्थ:-", "भावार्थ :"
-    if (/^भावार्थ\s*[:：\-—]*\s*$/.test(line)) continue;
+    // Discard empty scraper tags like "भावार्थ:-", "भावार्थ :", "अर्थ :"
+    if (/^(?:भावार्थ|अर्थ)\s*[:：\-—]*\s*$/.test(line)) continue;
 
     // Discard stray isolated header/footer artifacts like single words 'अयोध्या', 'बालकाण्ड'
     if (/^(अयोध्या|बालकाण्ड|उत्तरकाण्ड|किष्किन्धाकाण्ड|किष्किंधाकाण्ड|अरण्यकाण्ड|सुन्दरकाण्ड|युद्धकाण्ड)$/.test(line)) {

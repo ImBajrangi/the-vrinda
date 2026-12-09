@@ -66,7 +66,7 @@ import { ReaderAppearanceControls } from './ReaderAppearanceControls';
 import { MobileScriptureDrawer } from './MobileScriptureDrawer';
 import { useScrollDirection } from '../../hooks/useScrollDirection';
 import { SacredDiscoveryShelf } from '../common/SacredDiscoveryShelf';
-import { transliterateDevanagari } from '../../utils/transliterate';
+import { transliterateDevanagari, cleanVerseDisplayLines } from '../../utils/transliterate';
 import { matchesBilingualSearch } from '../../utils/searchPhonetics';
 import {
   formatPadSeoTitle,
@@ -3180,10 +3180,10 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
         chapterTitle={
           currentChapter
             ? currentChapter.name
-            : activeHeaderPad?.verseNumber
-            ? `पद ${activeHeaderPad.verseNumber}`
             : activeHeaderIdx >= 0
             ? `पद ${activeHeaderIdx + 1}`
+            : activeHeaderPad?.verseNumber
+            ? `पद ${activeHeaderPad.verseNumber}`
             : undefined
         }
         progressLabel={
@@ -4444,7 +4444,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                                 }`}
                               >
                                 <DevotionalVersePresenter
-                                  lines={v.linesDevanagari}
+                                  lines={cleanVerseDisplayLines(v.linesDevanagari || [])}
                                   fontClass={fontClass}
                                   fontSize={fontSize}
                                   textAlignClass={textAlignClass}
@@ -4454,8 +4454,8 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                                 {showTransliteration && (v.linesDevanagari?.length ?? 0) > 0 && (
                                   <div className={`space-y-1 pt-2 mt-2 ${textAlignClass}`}>
                                     {((v.linesTransliteration?.length ?? 0) > 0
-                                      ? v.linesTransliteration!
-                                      : v.linesDevanagari.map((l) => transliterateDevanagari(l))
+                                      ? cleanVerseDisplayLines(v.linesTransliteration!)
+                                      : cleanVerseDisplayLines(v.linesDevanagari).map((l) => transliterateDevanagari(l))
                                     ).map((tl, tlIdx) => (
                                       <p key={tlIdx} className={`${fontClass} italic text-xs sm:text-sm ${currentTheme.translitColor} leading-relaxed`}>
                                         {sanitizeSacredText(tl)}
@@ -4934,7 +4934,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                           }`}
                         >
                           <DevotionalVersePresenter
-                            lines={verse.linesDevanagari || []}
+                            lines={cleanVerseDisplayLines(verse.linesDevanagari || [])}
                             fontClass={fontClass}
                             fontSize={fontSize}
                             textAlignClass={textAlignClass}
@@ -4954,8 +4954,8 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                         {showTransliteration && ((verse.linesTransliteration?.length ?? 0) > 0 || (verse.linesDevanagari?.length ?? 0) > 0) && (
                           <div className={`space-y-1 pt-2 border-t ${currentTheme.borderColor} mt-2.5 ${textAlignClass}`}>
                             {((verse.linesTransliteration?.length ?? 0) > 0
-                              ? verse.linesTransliteration!
-                              : (verse.linesDevanagari || []).map((l) => transliterateDevanagari(l))
+                              ? cleanVerseDisplayLines(verse.linesTransliteration!)
+                              : cleanVerseDisplayLines(verse.linesDevanagari || []).map((l) => transliterateDevanagari(l))
                             ).map((line, lIdx) => (
                               <p key={lIdx} className={`${fontClass} italic ${currentTheme.translitColor} ${textAlignClass} ${fontSize === 'sm'
                                   ? 'text-[11px] sm:text-xs leading-relaxed'
