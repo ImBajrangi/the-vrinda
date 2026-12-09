@@ -58,6 +58,11 @@ import {
   type EdgeEnv,
 } from './apiHandlers';
 import { handleMusicApi } from './musicApiHandlers';
+import {
+  handleAgentMcpRequest,
+  shouldServeMarkdown,
+  buildMarkdownForRoute,
+} from './agentMcpHandlers';
 import { computePanchangForDate } from '../src/services/panchangService';
 import { buildShlokaSeoMeta } from '../src/utils/shlokaMeta';
 
@@ -1141,6 +1146,7 @@ export const onRequest: PagesFunction<Env> = async (context) => {
   const isStagingHost = hostLower.endsWith('.pages.dev') || hostLower.includes('vercel.app');
   const isCacheableMethod = request.method === 'GET' || request.method === 'HEAD';
 
+  const wantsMarkdown = shouldServeMarkdown(request);
   let edgeCache: any = null;
   let cacheKey: Request | null = null;
   if (isCacheableMethod && !isStagingHost && typeof caches !== 'undefined' && (caches as any).default) {
@@ -1152,6 +1158,7 @@ export const onRequest: PagesFunction<Env> = async (context) => {
           cacheUrl.searchParams.delete(key);
         }
       }
+      if (wantsMarkdown) cacheUrl.searchParams.set('_fmt', 'md');
       cacheUrl.searchParams.set('_ecv', EDGE_CACHE_VERSION);
       cacheKey = new Request(cacheUrl.toString(), { method: 'GET' });
       const cachedHit: Response | undefined = await edgeCache.match(cacheKey);
@@ -1332,6 +1339,25 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
   if (pathname.startsWith('/api/music') || pathname.startsWith('/api/admin/music')) {
     return handleMusicApi(request, context.env, context);
   }
+
+  const agentCtx = {
+    pathname,
+    origin: canonicalBaseDomain,
+    isPathDomain,
+    requestUrl: request.url,
+    env: context.env,
+    epicsMeta: EPICS_META,
+    granthasList,
+    saintsList,
+    padaSnippets: padaSnippetsObj,
+    padaAliases: padaAliasesObj,
+    chapterSnippets: CHAPTER_SNIPPETS,
+    recoverMissingPadSlug,
+  };
+  const agentResponse = await handleAgentMcpRequest(request, agentCtx);
+  if (agentResponse) {
+    return agentResponse;
+  }
   if (pathname === '/admin/music' || pathname.startsWith('/admin/music/')) {
     const assetRes = await context.next();
     const headers = new Headers(assetRes.headers);
@@ -1425,15 +1451,29 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
 
     const robotsBody = [
       '# https://www.robotstxt.org/robotstxt.html',
-      '# Vrindopnisad 2.0 - Universal Search & AI Retrieval Directives',
+      '# Vrindopnisad 2.0 - Universal Search, Meta AI, MCP & AI Agent Retrieval Directives',
       '',
       'User-agent: *',
       'Allow: /',
-      'Disallow: /api/',
+      'Allow: /api/search',
+      'Allow: /api/pad',
+      'Allow: /mcp',
+      'Allow: /openapi.json',
+      'Allow: /llms.txt',
+      'Allow: /llms-full.txt',
+      'Allow: /.well-known/',
+      'Disallow: /api/tts',
+      'Disallow: /api/music/',
+      'Disallow: /api/admin/',
+      'Disallow: /api/bot-chat',
       'Disallow: /admin/',
+      'Content-Signal: search=yes, ai-input=yes, ai-train=yes',
       '',
       '# Explicit permissions for Primary Search Engines',
       'User-agent: Googlebot',
+      'Allow: /',
+      '',
+      'User-agent: Googlebot-Image',
       'Allow: /',
       '',
       'User-agent: Bingbot',
@@ -1451,14 +1491,29 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
       'User-agent: Applebot',
       'Allow: /',
       '',
-      '# Generative Engine Optimization (GEO) & AI Retrieval Crawlers',
+      '# Generative Engine Optimization (GEO), Meta AI, MCP & AI Retrieval Crawlers',
+      'User-agent: Meta-ExternalAgent',
+      'Allow: /',
+      '',
+      'User-agent: Meta-ExternalFetcher',
+      'Allow: /',
+      '',
+      'User-agent: FacebookBot',
+      'Allow: /',
+      '',
       'User-agent: GPTBot',
       'Allow: /',
       '',
       'User-agent: ChatGPT-User',
       'Allow: /',
       '',
+      'User-agent: OAI-SearchBot',
+      'Allow: /',
+      '',
       'User-agent: PerplexityBot',
+      'Allow: /',
+      '',
+      'User-agent: Perplexity-User',
       'Allow: /',
       '',
       'User-agent: ClaudeBot',
@@ -1467,19 +1522,31 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
       'User-agent: Claude-Web',
       'Allow: /',
       '',
+      'User-agent: Anthropic-AI',
+      'Allow: /',
+      '',
       'User-agent: Google-Extended',
+      'Allow: /',
+      '',
+      'User-agent: Applebot-Extended',
+      'Allow: /',
+      '',
+      'User-agent: DuckAssistBot',
+      'Allow: /',
+      '',
+      'User-agent: MistralAI-User',
       'Allow: /',
       '',
       'User-agent: Amazonbot',
       'Allow: /',
       '',
-      'User-agent: OAI-SearchBot',
-      'Allow: /',
-      '',
       'User-agent: cohere-ai',
       'Allow: /',
       '',
-      '# Sitemaps & High-Frequency RSS Stream',
+      'User-agent: CCBot',
+      'Allow: /',
+      '',
+      '# Sitemaps, LLM Feeds & Agent Discovery',
       ...(isBhavHost
         ? [
           'Sitemap: https://bhav.vrindopnishad.in/sitemap.xml',
@@ -1494,6 +1561,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
           'Sitemap: https://path.vrindopnishad.in/sitemap.xml',
           'Sitemap: https://path.vrindopnishad.in/sitemap-path-images.xml',
           'Sitemap: https://path.vrindopnishad.in/feed-path.xml',
+          'Sitemap: https://bhav.vrindopnishad.in/sitemap.xml',
           '',
           'Host: https://path.vrindopnishad.in',
         ]),
@@ -1744,6 +1812,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     pathname.startsWith('/media/') ||
     pathname.startsWith('/audio/') ||
     pathname.startsWith('/data/') ||
+    pathname.startsWith('/.well-known/') ||
     staticExtensions.some((ext) => pathname.endsWith(ext))
   ) {
     // Serve R2-offloaded media (/media/*) and audio (/audio/*) directly from Cloudflare R2 (`vrindopnishad-media`)
@@ -1783,6 +1852,19 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
         status: 404,
         headers: {
           'Content-Type': 'text/plain; charset=UTF-8',
+          'X-Robots-Tag': 'noindex, nofollow',
+          'Cache-Control': 'public, max-age=60',
+        },
+      });
+    }
+    if (
+      (pathname.endsWith('.json') || pathname.endsWith('.webmanifest') || pathname.startsWith('/.well-known/')) &&
+      (res.headers.get('content-type') || '').includes('text/html')
+    ) {
+      return new Response(JSON.stringify({ error: 'Not Found', path: pathname }), {
+        status: 404,
+        headers: {
+          'Content-Type': 'application/json; charset=UTF-8',
           'X-Robots-Tag': 'noindex, nofollow',
           'Cache-Control': 'public, max-age=60',
         },
@@ -2040,6 +2122,14 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     activeTab = 'feed';
   } else if (pathname === '/milestones') {
     activeTab = 'milestones';
+  }
+
+  // Markdown Content Negotiation for AI Web Fetchers sending explicit Accept: text/markdown
+  if (shouldServeMarkdown(request)) {
+    const mdResponse = buildMarkdownForRoute(url, agentCtx);
+    if (mdResponse) {
+      return mdResponse;
+    }
   }
 
   // 5. Fetch HTML response from Pages CDN
@@ -4424,25 +4514,45 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
         title = isPathRoot
           ? 'सनातन महाग्रंथ पारायण पीठ • संपूर्ण वाल्मीकि रामायण, भागवत, रामचरितमानस, भगवद्गीता | वृन्दोपनिषद्'
           : 'Sanatan Mahagranth Parayana • संपूर्ण वाल्मीकि रामायण (७ काण्ड), भागवत, गीता | वृन्दोपनिषद् 2.0';
-        description = 'सनातन महाग्रंथ पारायण पीठ (path.vrindopnishad.in)। महर्षि वाल्मीकि रामायण (६४८ सर्ग), श्रीमद्भागवत महापुराण (३३४ अध्याय), श्री रामचरितमानस (७ काण्ड), श्रीमद्भगवद्गीता एवं श्री दुर्गा सप्तशती के ३५,९५५ प्रामाणिक श्लोकों का संपूर्ण मूल पाठ व अर्थ।';
+        description = 'सनातन महाग्रंथ पारायण पीठ (path.vrindopnishad.in)। महर्षि वाल्मीकि रामायण (६४८ सर्ग), श्रीमद्भागवत महापुराण (३३५ अध्याय), श्री रामचरितमानस (७ काण्ड), श्रीमद्भगवद्गीता एवं श्री दुर्गा सप्तशती के ३९,२३८ प्रामाणिक श्लोकों का संपूर्ण मूल पाठ व अर्थ।';
         canonicalUrl = isPathRoot ? 'https://path.vrindopnishad.in/' : 'https://path.vrindopnishad.in/granthas';
         hasPrerenderedStaticRoot = false;
         customKeywords = 'Valmiki Ramayana, Shrimad Bhagavatam, Ramcharitmanas, Bhagavad Gita, Durga Saptashati, Sanatan Mahagranth Parayana, Sanskrit Shlokas Hindi Meaning';
         entitySchema = {
           '@type': 'CollectionPage',
           '@id': `${canonicalUrl}#collection`,
-          'name': 'सनातन महाग्रंथ पारायण पीठ • ५ अमर महाकाव्य एवं ३५,९५५ प्रामाणिक श्लोक',
+          'name': 'सनातन महाग्रंथ पारायण पीठ • ५ अमर महाकाव्य एवं ३९,२३८ प्रामाणिक श्लोक',
           'url': canonicalUrl,
           'description': description,
-          'inLanguage': ['sa', 'hi'],
+          'inLanguage': ['sa', 'hi', 'en'],
           'isPartOf': { '@id': `${canonicalBaseDomain}/#website` },
+          'relatedLink': [
+            'https://bhav.vrindopnishad.in/',
+            'https://path.vrindopnishad.in/llms.txt',
+            'https://path.vrindopnishad.in/.well-known/mcp/server-card.json',
+          ],
+          'mainEntity': {
+            '@type': 'ItemList',
+            'itemListElement': Object.entries(EPICS_META).map(([id, meta], idx) => ({
+              '@type': 'ListItem',
+              'position': idx + 1,
+              'name': meta.name,
+              'url': `https://path.vrindopnishad.in/grantha/${id}`,
+            })),
+          },
         };
         dynamicRootHtml = `
           <article class="sanctuary-ssr-content" style="max-width: 860px; margin: 0 auto; padding: 2.5rem 1.25rem; font-family: 'Laila', 'Noto Serif Devanagari', serif; line-height: 1.8;">
             <header style="margin-bottom: 2rem; border-bottom: 2px solid #fef3c7; padding-bottom: 1.5rem;">
-              <span style="display: inline-block; padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 600; background-color: #fef3c7; color: #92400e; margin-bottom: 0.75rem;">सनातन महाग्रंथ पारायण पीठ • ३५,९५५ श्लोक व १,०२१ अध्याय</span>
+              <span style="display: inline-block; padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 600; background-color: #fef3c7; color: #92400e; margin-bottom: 0.75rem;">सनातन महाग्रंथ पारायण पीठ • ३९,२३८ श्लोक व १,०२१ अध्याय</span>
               <h1 style="font-size: 2.25rem; font-weight: 700; color: #1c1917; margin: 0 0 0.5rem 0;">५ अमर सनातन महाकाव्य एवं अखंड शास्त्र पारायण पीठ</h1>
-              <p style="font-size: 1.05rem; color: #78716c; margin: 0;">श्रीमद् वाल्मीकि रामायण (७ काण्ड), श्रीमद्भागवत महापुराण (१२ स्कन्ध), श्री रामचरितमानस, श्रीमद्भगवद्गीता एवं श्री दुर्गा सप्तशती • प्रामाणिक मूल पाठ व अनुक्रमणिका</p>
+              <p style="font-size: 1.05rem; color: #57534e; margin: 0;">श्रीमद् वाल्मीकि रामायण (७ काण्ड), श्रीमद्भागवत महापुराण (१२ स्कन्ध), श्री रामचरितमानस, श्रीमद्भगवद्गीता एवं श्री दुर्गा सप्तशती • प्रामाणिक मूल पाठ व अनुक्रमणिका</p>
+              <nav aria-label="Vrindopnisad Cross-Portal Navigation" style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; font-size: 0.85rem;">
+                <a href="https://bhav.vrindopnishad.in/" style="color: #78350f; background: #fef3c7; padding: 0.3rem 0.75rem; border-radius: 9999px; text-decoration: none; font-weight: 600;">ब्रज रसिक वाणी (bhav.vrindopnishad.in)</a>
+                <a href="https://path.vrindopnishad.in/sitemap.xml" style="color: #57534e; padding: 0.3rem 0.65rem; border: 1px solid #e7e5e4; border-radius: 9999px; text-decoration: none;">Sitemap Index</a>
+                <a href="https://path.vrindopnishad.in/llms.txt" style="color: #57534e; padding: 0.3rem 0.65rem; border: 1px solid #e7e5e4; border-radius: 9999px; text-decoration: none;">AI Context (llms.txt)</a>
+                <a href="https://path.vrindopnishad.in/.well-known/mcp/server-card.json" style="color: #57534e; padding: 0.3rem 0.65rem; border: 1px solid #e7e5e4; border-radius: 9999px; text-decoration: none;">MCP Server</a>
+              </nav>
             </header>
             <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem;">
               ${Object.entries(EPICS_META).map(([id, meta]) => `
@@ -4466,15 +4576,15 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
                 <a href="/grantha/bhagavad-gita/adhyay-18" style="display: block; padding: 0.45rem 0.75rem; background: #fff; border: 1px solid #e7e5e4; border-radius: 0.45rem; color: #78350f; text-decoration: none; font-size: 0.9rem;">भगवद्गीता — अध्याय १८ (मोक्षसंन्यासयोग)</a>
                 <a href="/grantha/durga-saptashati/adhyay-1" style="display: block; padding: 0.45rem 0.75rem; background: #fff; border: 1px solid #e7e5e4; border-radius: 0.45rem; color: #78350f; text-decoration: none; font-size: 0.9rem;">दुर्गा सप्तशती — प्रथम अध्याय</a>
               </div>
-              <p style="margin: 1.25rem 0 0 0; font-size: 0.9rem; color: #78716c;">ब्रज रसिक वाणी, १५,२१३ पद व १३१ संत चरित्र हेतु: <a href="https://bhav.vrindopnishad.in/" style="color: #b45309; font-weight: 600;">bhav.vrindopnishad.in</a></p>
+              <p style="margin: 1.25rem 0 0 0; font-size: 0.9rem; color: #57534e;">ब्रज रसिक वाणी, १४,०७७ पद व १२८ संत चरित्र हेतु: <a href="https://bhav.vrindopnishad.in/" style="color: #b45309; font-weight: 600;">bhav.vrindopnishad.in</a> • ब्रज ८४ कोस यात्रा जानकारी हेतु: <a href="https://to.vrindopnishad.in/" style="color: #57534e;">to.vrindopnishad.in</a></p>
             </section>
           </article>
         `;
         break;
       }
       case 'padavali':
-        title = 'Braj Ras Padavali Repository • १५,२१३ पावन रसिक वाणी पद व २४ संकलन | वृन्दोपनिषद् 2.0';
-        description = 'श्री हित चौरासी, केलिमाल, राधा सुधा निधि, सूरसागर, मीरा पदावली, बयालीस लीला सहित २४ प्रामाणिक ब्रज रसिक वाणी ग्रंथ व १३१ रसिक संतों के १५,२१३ पदों का अखंड संग्रह।';
+        title = 'Braj Ras Padavali Repository • १४,०७७ पावन रसिक वाणी पद व २४ संकलन | वृन्दोपनिषद् 2.0';
+        description = 'श्री हित चौरासी, केलिमाल, राधा सुधा निधि, सूरसागर, मीरा पदावली, बयालीस लीला सहित २४ प्रामाणिक ब्रज रसिक वाणी ग्रंथ व १२८ रसिक संतों के १४,०७७ पदों का अखंड संग्रह।';
         canonicalUrl = `${canonicalBaseDomain}/padavali`;
         break;
       case 'feed':
@@ -4489,7 +4599,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
         break;
       default:
         title = 'वृन्दोपनिषद् 2.0 • Sacred Vrindavan Braj Ras Sanctuary, Sant Padavali & Daily Seva';
-        description = 'श्री धाम वृन्दावन रसिक वाणी (हित चौरासी, केलिमाल, राधा सुधा निधि), २४ रसिक ग्रंथों के १५,२१३ ब्रज पद, १३१ संत चरित्र, नित्य पंचांग एवं अष्टयाम सेवा का प्रामाणिक डिजिटल आश्रम।';
+        description = 'श्री धाम वृन्दावन रसिक वाणी (हित चौरासी, केलिमाल, राधा सुधा निधि), २४ रसिक ग्रंथों के १४,०७७ ब्रज पद, १२८ संत चरित्र, नित्य पंचांग एवं अष्टयाम सेवा का प्रामाणिक डिजिटल आश्रम।';
         canonicalUrl = `${canonicalBaseDomain}/`;
         break;
     }
@@ -4620,6 +4730,12 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
 
   const resHeaders = new Headers(response.headers);
   resHeaders.set('Content-Type', 'text/html; charset=UTF-8');
+  if (!isStaging) {
+    resHeaders.append('Link', `</llms.txt>; rel="alternate"; type="text/plain"; title="LLMs Context"`);
+    resHeaders.append('Link', `</openapi.json>; rel="service-desc"; type="application/openapi+json"`);
+    resHeaders.append('Link', `</.well-known/mcp/server-card.json>; rel="mcp-server"; type="application/json"`);
+    resHeaders.set('Vary', 'Accept');
+  }
   if (isStaging) {
     resHeaders.set('X-Robots-Tag', 'noindex, nofollow');
   } else if (pathname === '/') {

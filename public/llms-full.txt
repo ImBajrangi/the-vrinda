@@ -1,6 +1,6 @@
 # Vrindopnisad 2.0 (वृन्दोपनिषद्) - Complete Canonical Knowledge Graph
 
-> Comprehensive canonical index of 53,730 authenticated verses across 24 Braj Ras collections (bhav.vrindopnishad.in, 14,492 padas), 128 canonical saints, and 5 Sanatan Mahagranths (path.vrindopnishad.in, 1,021 chapters, 39,238 verses).
+> Comprehensive canonical index of 53,315 authenticated verses across 24 Braj Ras collections (bhav.vrindopnishad.in, 14,077 padas), 128 canonical saints, and 5 Sanatan Mahagranths (path.vrindopnishad.in, 1,021 chapters, 39,238 verses). `to.vrindopnishad.in` is the separate Brij 84 Kos Yatra portal and should not be conflated with `path.vrindopnishad.in` (Sanatan Epics Parayana).
 
 ## Complete Scripture & Collection Manifest
 
@@ -37,6 +37,10 @@
 - Path Sitemap Index: https://path.vrindopnishad.in/sitemap.xml
 - Image Sitemap: https://bhav.vrindopnishad.in/sitemap-images.xml
 - Epics Parayana Sitemap: https://path.vrindopnishad.in/sitemap-path.xml
-- Robots Directives: https://bhav.vrindopnishad.in/robots.txt
+- Robots Directives: https://bhav.vrindopnishad.in/robots.txt (and https://path.vrindopnishad.in/robots.txt)
+- MCP Server Endpoint (JSON-RPC 2.0): https://bhav.vrindopnishad.in/mcp & https://path.vrindopnishad.in/mcp
+- MCP Server Card: https://bhav.vrindopnishad.in/.well-known/mcp/server-card.json
+- OpenAPI 3.1 Spec: https://bhav.vrindopnishad.in/openapi.json
+- Hybrid Search API: https://bhav.vrindopnishad.in/api/search?q=radha
 - OpenSearch Description: https://bhav.vrindopnishad.in/opensearch.xml
 - IndexNow Verification: https://bhav.vrindopnishad.in/e3d4891bca7f4a0889c2510b14798e94.txt

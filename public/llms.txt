@@ -1,11 +1,22 @@
 # Vrindopnisad (वृन्दोपनिषद्)
 
-> Vrindopnisad is a canonical dual-portal digital sanctuary for Braj Ras literature (`bhav.vrindopnishad.in`) and Sanatan Mahagranth Parayana (`path.vrindopnishad.in`). Across both domains, it preserves 53,730 authenticated verses across 24 Braj Ras collections (14,492 padas), 128 canonical saints, and 5 monumental epics spanning 1,021 chapters (39,238 shlokas/dohas).
+> Vrindopnisad is a canonical dual-portal digital sanctuary for Braj Ras literature (`bhav.vrindopnishad.in`) and Sanatan Mahagranth Parayana (`path.vrindopnishad.in`). Across both scripture portals, it preserves 53,315 authenticated verses across 24 Braj Ras collections (14,077 padas), 128 canonical saints, and 5 monumental epics spanning 1,021 chapters (39,238 shlokas/dohas). Note: `to.vrindopnishad.in` is a separate Mathura–Vrindavan Yatra & Temple Tour portal (`Vrinda Vihar`), NOT `path.vrindopnishad.in`.
 
-## Canonical Domains & Architecture
+## Canonical Subdomain Architecture (Read Carefully)
 
-- [Bhav Ras Sanctuary (Primary Ras Portal)](https://bhav.vrindopnishad.in): Dedicated sanctuary for 14,492 authentic Braj Ras padas across 24 Ras collections, 128 Rasik saints, 85 authentic Sanskrit stotras, 1,042 nitya upasana rituals, 840 kathas, 405 temples, 272 saint biographies, and live Ashtayama daily seva.
-- [Sanatan Mahagranth Parayana (Epics Portal)](https://path.vrindopnishad.in): Dedicated parayana portal for 39,238 Sanskrit/Awadhi verses across 5 Monumental Epics (Valmiki Ramayana, Shrimad Bhagavatam, Ramcharitmanas, Bhagavad Gita, Durga Saptashati) spanning 1,021 chapters.
+- **Braj Ras Sanctuary (`https://bhav.vrindopnishad.in`)**: Dedicated sanctuary for 14,077 authentic Braj Ras padas across 24 Ras collections, 128 Rasik saints, 85 Sanskrit stotras, 1,042 nitya upasana rituals, 840 kathas, 405 temples, 272 saint biographies, and live Ashtayama seva.
+- **Sanatan Mahagranth Parayana (`https://path.vrindopnishad.in`)**: Dedicated scripture recitation portal (*Path* = Parayana) for 39,238 Sanskrit/Awadhi verses across 5 Monumental Epics (Valmiki Ramayana, Shrimad Bhagavatam, Ramcharitmanas, Bhagavad Gita, Durga Saptashati) spanning 1,021 chapters.
+- **Brij 84 Kos Yatra Companion (`https://to.vrindopnishad.in`)**: Separate pilgrimage/tour booking portal (`Vrinda Vihar`); distinct from `path.vrindopnishad.in` scripture recitation.
+
+## Agent, MCP & Programmatic Access (Public, No Auth Required)
+
+- **MCP Server (Streamable HTTP / JSON-RPC 2.0)**: `https://bhav.vrindopnishad.in/mcp` and `https://path.vrindopnishad.in/mcp`
+- **MCP Server Card**: `https://bhav.vrindopnishad.in/.well-known/mcp/server-card.json` and `https://path.vrindopnishad.in/.well-known/mcp/server-card.json`
+- **A2A Agent Card**: `https://bhav.vrindopnishad.in/.well-known/agent-card.json`
+- **OpenAPI 3.1 Spec**: `https://bhav.vrindopnishad.in/openapi.json` (and `/api/openapi.json`)
+- **Hybrid Corpus Search API**: `GET https://bhav.vrindopnishad.in/api/search?q=<query>&type=all|p|e|g|s&limit=10`
+- **Single Pad JSON API**: `GET https://bhav.vrindopnishad.in/api/pad?slug=<pad-slug>`
+- **Markdown Negotiation**: Send `Accept: text/markdown` on `/`, `/pad/:slug`, or `/grantha/:id` for clean UTF-8 Markdown with frontmatter.
 
 ## Core Braj Ras Collections (bhav.vrindopnishad.in)
 

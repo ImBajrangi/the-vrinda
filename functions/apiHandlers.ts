@@ -574,12 +574,41 @@ export async function handleHybridSearchApi(
       if (hit) {
         const hdr = new Headers(hit.headers);
         Object.entries(cors).forEach(([k, v]) => hdr.set(k, v));
+        hdr.set('Access-Control-Allow-Origin', '*');
         hdr.set('X-Search-Cache', 'EDGE-HIT');
         return new Response(hit.body, { status: 200, headers: hdr });
       }
     } catch {}
   }
 
+  const searchPayload = await executeHybridSearch(rawQuery, scope, limit, request.url, env);
+  const mode = searchPayload.mode;
+
+  const response = Response.json(searchPayload, {
+    status: 200,
+    headers: {
+      ...cors,
+      'Access-Control-Allow-Origin': '*',
+      'Cache-Control': 'public, max-age=1800, s-maxage=3600',
+      'X-Search-Mode': mode,
+    },
+  });
+
+  if (cacheStorage && searchPayload.results.length > 0) {
+    ctx.waitUntil(cacheStorage.put(edgeCacheReq, response.clone()).catch(() => {}));
+  }
+
+  return response;
+}
+
+/** Execute hybrid Vectorize semantic + 256-shard lexical corpus search directly. */
+export async function executeHybridSearch(
+  rawQuery: string,
+  scope: string,
+  limit: number,
+  requestUrl: string,
+  env: EdgeEnv
+): Promise<{ query: string; scope: string; total: number; mode: string; results: HybridSearchHit[] }> {
   const tokens = extractSearchTokens(rawQuery, { isQuery: true, maxTokens: 28 });
   const shardHexSet = Array.from(new Set(tokens.map((t) => fnv1aHex(t, 256)))).slice(0, 12);
 
@@ -599,7 +628,7 @@ export async function handleHybridSearchApi(
 
   const lexicalTask = (async () => {
     if (shardHexSet.length === 0) return [];
-    const shardPayloads = await Promise.all(shardHexSet.map((h) => loadShard(h, request.url, env)));
+    const shardPayloads = await Promise.all(shardHexSet.map((h) => loadShard(h, requestUrl, env)));
     const docScores = new Map<number, { score: number; titleHits: number; exactHits: number; tokenHits: Set<string> }>();
 
     for (const tok of tokens) {
@@ -652,7 +681,7 @@ export async function handleHybridSearchApi(
     const loadedChunks = new Map<number, CompactDocTuple[]>();
     await Promise.all(
       chunkIndices.map(async (ci) => {
-        const c = await loadDocChunk(ci, request.url, env);
+        const c = await loadDocChunk(ci, requestUrl, env);
         if (c) loadedChunks.set(ci, c);
       })
     );
@@ -800,27 +829,11 @@ export async function handleHybridSearchApi(
       ? 'semantic-vector'
       : 'whole-text-lexical';
 
-  const response = Response.json(
-    {
-      query: rawQuery,
-      scope,
-      total: finalResults.length,
-      mode,
-      results: finalResults,
-    },
-    {
-      status: 200,
-      headers: {
-        ...cors,
-        'Cache-Control': 'public, max-age=1800, s-maxage=3600',
-        'X-Search-Mode': mode,
-      },
-    }
-  );
-
-  if (cacheStorage && finalResults.length > 0) {
-    ctx.waitUntil(cacheStorage.put(edgeCacheReq, response.clone()).catch(() => {}));
-  }
-
-  return response;
+  return {
+    query: rawQuery,
+    scope,
+    total: finalResults.length,
+    mode,
+    results: finalResults,
+  };
 }

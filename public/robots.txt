@@ -1,13 +1,27 @@
 # https://www.robotstxt.org/robotstxt.html
-# Vrindopnisad 2.0 - Universal Search & AI Retrieval Directives
+# Vrindopnisad 2.0 - Universal Search, Meta AI, MCP & AI Retrieval Directives
 
 User-agent: *
 Allow: /
-Disallow: /api/
+Allow: /api/search
+Allow: /api/pad
+Allow: /mcp
+Allow: /openapi.json
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /.well-known/
+Disallow: /api/tts
+Disallow: /api/music/
+Disallow: /api/admin/
+Disallow: /api/bot-chat
 Disallow: /admin/
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
-# Explicit permissions for Primary Search Engines
+# Primary Search Engines
 User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
 Allow: /
 
 User-agent: Bingbot
@@ -25,14 +39,29 @@ Allow: /
 User-agent: Applebot
 Allow: /
 
-# Generative Engine Optimization (GEO) & AI Retrieval Crawlers
+# Meta AI, OpenAI, Anthropic, Perplexity & AI Retrieval Crawlers
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: Meta-ExternalFetcher
+Allow: /
+
+User-agent: FacebookBot
+Allow: /
+
 User-agent: GPTBot
 Allow: /
 
 User-agent: ChatGPT-User
 Allow: /
 
+User-agent: OAI-SearchBot
+Allow: /
+
 User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
 Allow: /
 
 User-agent: ClaudeBot
@@ -41,22 +70,37 @@ Allow: /
 User-agent: Claude-Web
 Allow: /
 
+User-agent: Anthropic-AI
+Allow: /
+
 User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: MistralAI-User
 Allow: /
 
 User-agent: Amazonbot
 Allow: /
 
-User-agent: OAI-SearchBot
-Allow: /
-
 User-agent: cohere-ai
 Allow: /
 
-# Sitemaps & High-Frequency RSS Stream
+User-agent: CCBot
+Allow: /
+
+# Sitemaps & High-Frequency RSS Streams
 Sitemap: https://bhav.vrindopnishad.in/sitemap.xml
+Sitemap: https://bhav.vrindopnishad.in/sitemap-books.xml
 Sitemap: https://bhav.vrindopnishad.in/sitemap-images.xml
 Sitemap: https://bhav.vrindopnishad.in/feed.xml
-Sitemap: https://path.vrindopnishad.in/sitemap-path.xml
+Sitemap: https://path.vrindopnishad.in/sitemap.xml
+Sitemap: https://path.vrindopnishad.in/sitemap-path-images.xml
+Sitemap: https://path.vrindopnishad.in/feed-path.xml
 
 Host: https://bhav.vrindopnishad.in
