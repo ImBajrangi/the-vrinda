@@ -21,6 +21,9 @@ import json
 import os
 import re
 import glob
+import gzip
+import hashlib
+from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -73,8 +76,6 @@ def clean_line_common(line: str) -> str:
     s = s.replace("Tehal lahai samipya, at", "").strip()
     s = re.sub(r"\|\|\s*([0-9०-९]+)\s*\|\|", r" ॥\1॥", s)
     s = s.replace("||", "॥")
-    s = re.sub(r"।।\s*([0-9०-९]*)\s*।।", lambda m: f" ॥{m.group(1)}॥" if m.group(1) else " ॥", s)
-    s = s.replace("।।", "॥")
     s = re.sub(r"(?:॥|।)\s*\[([0-9०-९]+)\]\s*$", r" ॥\1॥", s)
     s = FOOTNOTE_RE.sub(" ", s)
     s = re.sub(r"\s*अर्थ\s*:\s*$", "", s)
@@ -246,29 +247,32 @@ def process_granthas():
                     charitra_additions.append(item)
                     stats["moved_bio"] += 1
                     continue
-                if any(h in slug_l for h in PLACE_SLUG_HINTS):
-                    item["collectionId"] = "braj-dham-mahatmya"
-                    item["chapterId"] = "ch-ब्रज धाम व तीर्थ परिचय"
-                    item["chapterName"] = "ब्रज धाम व तीर्थ परिचय"
-                    dham_additions.append(item)
-                    stats["moved_dham"] += 1
-                    continue
+                if gid not in SERIALIZED_PROTECTED and any(h in slug_l for h in PLACE_SLUG_HINTS):
+                    raw_body_text = "\n".join(str(ln) for v in (item.get("verses") or []) for ln in (v.get("linesDevanagari") or []))
+                    if is_prose_explanation_line(raw_body_text) or SLOP_RE.search(raw_body_text) or len(raw_body_text) > 160:
+                        item["collectionId"] = "braj-dham-mahatmya"
+                        item["chapterId"] = "ch-ब्रज धाम व तीर्थ परिचय"
+                        item["chapterName"] = "ब्रज धाम व तीर्थ परिचय"
+                        dham_additions.append(item)
+                        stats["moved_dham"] += 1
+                        continue
 
-            # Clean verses & transliteration formatting on ALL collections
+            # Clean verses & transliteration formatting (preserve exact legacy markers on serialized Padavali/Leela collections)
             verses = item.get("verses") or []
-            for v in verses:
-                dl = v.get("linesDevanagari") or []
-                cleaned_dl = []
-                for ln in dl:
-                    cl = clean_line_common(ln)
-                    if cl != str(ln).strip():
-                        stats["lines_cleaned"] += 1
-                    if cl:
-                        cleaned_dl.append(cl)
-                v["linesDevanagari"] = cleaned_dl
-                tl = v.get("linesTransliteration") or []
-                if tl:
-                    v["linesTransliteration"] = [clean_translit_line(t) for t in tl if str(t).strip()]
+            if gid not in SERIALIZED_PROTECTED or gid == "stotras":
+                for v in verses:
+                    dl = v.get("linesDevanagari") or []
+                    cleaned_dl = []
+                    for ln in dl:
+                        cl = clean_line_common(ln)
+                        if cl != str(ln).strip():
+                            stats["lines_cleaned"] += 1
+                        if cl:
+                            cleaned_dl.append(cl)
+                    v["linesDevanagari"] = cleaned_dl
+                    tl = v.get("linesTransliteration") or []
+                    if tl:
+                        v["linesTransliteration"] = [clean_translit_line(t) for t in tl if str(t).strip()]
 
             # Skip deeper rewriting on protected canonical collections except recovering explicit broken entries (like shriban-dham in stotras)
             if gid in EPICS:
@@ -407,17 +411,24 @@ def process_granthas():
             granthas["rasik-charitra-katha"].append(b_item)
             existing_bio.add(b_item.get("id"))
 
-    # Write all modified granthas cleanly with sequential indexes
+    # Write all modified granthas cleanly with sequential indexes & ensure zero collision with legacyRedirects
+    active_slugs = set()
     for gid, items in granthas.items():
         if gid not in EPICS:
             for idx, it in enumerate(items, start=1):
                 it["index"] = idx
+        for it in items:
+            s = str(it.get("slug") or it.get("id") or "")
+            if s:
+                active_slugs.add(s)
         out_path = GRANTHAS_DIR / f"{gid}.json"
         out_path.write_text(
             json.dumps(items, ensure_ascii=False) if len(items) > 400 else json.dumps(items, ensure_ascii=False, indent=2),
             encoding="utf-8",
         )
 
+    for act in active_slugs:
+        legacy_redirects.pop(act, None)
     LEGACY_REDIRECTS_PATH.write_text(json.dumps(legacy_redirects, ensure_ascii=False, indent=2), encoding="utf-8")
     print("✓ Grantha repairs:", stats)
     return stats
@@ -426,7 +437,7 @@ def repair_gopi_geet_from_bhagavatam(ritual_path: Path):
     sb = json.loads((GRANTHAS_DIR / "shrimad-bhagavatam.json").read_text(encoding="utf-8"))
     gopi_shlokas = [
         p for p in sb
-        if p.get("chapterId") == "shrimad-bhagwat-skandh-10-adhyay-31"
+        if str(p.get("chapterId") or "") in ("skandh-10-adhyay-31", "shrimad-bhagwat-skandh-10-adhyay-31")
     ]
     gopi_shlokas.sort(key=lambda x: int(x.get("verseNumber") or x.get("index") or 0))
     if len(gopi_shlokas) != 19:
@@ -513,7 +524,17 @@ def process_rituals():
                         .replace("रावणारिम ", "रावणारिम् ")
                         .replace("रावणारिम", "रावणारिम्")
                     )
-                # Split inline "मंत्र का अर्थ:" / "श्री राम नवमी..." prefix/suffix cleanly
+                # Split inline "मंत्र का अर्थ:" / "हिन्दी भावार्थ:" cleanly into meaningHindi
+                m_bhav = re.search(r"(?:हिन्दी|हिंदी)?\s*भावार्थ\s*:", ln)
+                if m_bhav:
+                    left = ln[:m_bhav.start()].strip()
+                    right = ln[m_bhav.end():].strip()
+                    if left:
+                        clean_lines.append(left)
+                    if right:
+                        extracted_meanings.append(right)
+                    r_stats["cleaned_intros"] += 1
+                    continue
                 if "मंत्र का अर्थ:" in ln:
                     parts = ln.split("मंत्र का अर्थ:")
                     left = re.sub(r"(?:श्री शिव रुद्र गायत्री|गायत्री)\s*$", "", parts[0]).strip()
@@ -561,6 +582,102 @@ def process_rituals():
     SECTION_REDIRECTS_PATH.write_text(json.dumps(sec_redirects, ensure_ascii=False, indent=2), encoding="utf-8")
     print("✓ Ritual repairs:", r_stats, "valid rituals:", len(filtered_items))
 
+def sync_metadata_manifests():
+    """Updates manifest.json hashes, canonicalGranthas.json counts, scripture-hierarchy.json, and canonicalPadas.json."""
+    manifest_path = ROOT / "public" / "data" / "manifest.json"
+    hierarchy_path = ROOT / "public" / "data" / "scripture-hierarchy.json"
+    canon_granthas_path = ROOT / "src" / "data" / "canonicalGranthas.json"
+    canon_padas_path = ROOT / "src" / "data" / "canonicalPadas.json"
+    legacy_redirects = json.loads(LEGACY_REDIRECTS_PATH.read_text(encoding="utf-8"))
+
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    hierarchy = json.loads(hierarchy_path.read_text(encoding="utf-8"))
+    manifest_granthas = {}
+    total_verses_all = 0
+    total_chapters_all = 0
+    author_counter = Counter()
+    ras_author_counter = Counter()
+    author_granthas = defaultdict(set)
+    updated_by_slug = {}
+
+    for gid, old_meta in manifest.get("granthas", {}).items():
+        gfile = GRANTHAS_DIR / f"{gid}.json"
+        if not gfile.exists():
+            continue
+        raw_bytes = gfile.read_bytes()
+        items = json.loads(raw_bytes.decode("utf-8"))
+        file_hash = hashlib.sha256(raw_bytes).hexdigest()[:12]
+        manifest_granthas[gid] = {
+            "count": len(items),
+            "hash": file_hash,
+            "file": f"{gid}.json",
+            "rawBytes": len(raw_bytes),
+            "gzBytes": len(gzip.compress(raw_bytes)),
+        }
+        ch_dict = {}
+        for p in items:
+            sl = str(p.get("slug") or p.get("id") or "").strip()
+            if sl:
+                updated_by_slug[sl] = p
+            auth = str(p.get("author") or "विविध रसिक संत").strip()
+            author_counter[auth] += 1
+            if gid not in EPICS:
+                ras_author_counter[auth] += 1
+            author_granthas[auth].add(gid)
+            cid = str(p.get("chapterId") or "ch-saamaanya").strip()
+            cname = str(p.get("chapterName") or "सामान्य पद").strip()
+            if cid not in ch_dict:
+                ch_dict[cid] = {"id": cid, "name": cname, "count": 0}
+            ch_dict[cid]["count"] += 1
+        ch_list = list(ch_dict.values())
+        hierarchy["granthas"][gid] = {"id": gid, "verseCount": len(items), "chaptersCount": len(ch_list), "chapters": ch_list}
+        total_verses_all += len(items)
+        total_chapters_all += len(ch_list)
+
+    hierarchy["stats"]["totalVerses"] = total_verses_all
+    hierarchy["stats"]["totalChapters"] = total_chapters_all
+    hierarchy["authors"] = {}
+    for auth, cnt in author_counter.most_common():
+        hierarchy["authors"][auth] = {
+            "name": auth,
+            "verseCount": cnt,
+            "rasVerseCount": ras_author_counter.get(auth, 0),
+            "granthas": sorted(list(author_granthas[auth])),
+        }
+    hierarchy["stats"]["totalAuthors"] = len(hierarchy["authors"])
+    hierarchy_path.write_text(json.dumps(hierarchy, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    manifest["totalPadas"] = total_verses_all
+    manifest["granthas"] = manifest_granthas
+    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    if canon_granthas_path.exists():
+        cg = json.loads(canon_granthas_path.read_text(encoding="utf-8"))
+        for g in cg:
+            if g["id"] in manifest_granthas:
+                g["count"] = manifest_granthas[g["id"]]["count"]
+        canon_granthas_path.write_text(json.dumps(cg, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    if canon_padas_path.exists():
+        cp = json.loads(canon_padas_path.read_text(encoding="utf-8"))
+        new_cp = []
+        for item in cp:
+            sl = str(item.get("slug") or item.get("id") or "").strip()
+            if sl in legacy_redirects and sl not in updated_by_slug:
+                continue
+            if sl in updated_by_slug:
+                upd = updated_by_slug[sl]
+                item["author"] = upd.get("author", item.get("author"))
+                item["chapterId"] = upd.get("chapterId", item.get("chapterId"))
+                item["chapterName"] = upd.get("chapterName", item.get("chapterName"))
+                item["titleDevanagari"] = upd.get("titleDevanagari", item.get("titleDevanagari"))
+                item["verses"] = upd.get("verses", item.get("verses"))
+            new_cp.append(item)
+        canon_padas_path.write_text(json.dumps(new_cp, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    print(f"✓ Synced manifest ({total_verses_all} padas, {total_chapters_all} chapters), canonicalGranthas & canonicalPadas")
+
 if __name__ == "__main__":
     process_granthas()
     process_rituals()
+    sync_metadata_manifests()

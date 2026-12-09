@@ -1582,29 +1582,9 @@
     "verseNumber": 37
   },
   {
-    "id": "achaman-karat-kishor-kishori",
-    "collectionId": "paramanand-sagar",
-    "index": 68,
-    "titleDevanagari": "अचमन करत किशोर किशोरी।",
-    "author": "श्री परमानन्ददास जी",
-    "slug": "achaman-karat-kishor-kishori",
-    "verses": [
-      {
-        "stanzaNumber": 1,
-        "linesDevanagari": [
-          "अचमन करत किशोर किशोरी।अचमन कर चौकी पर बैठे, भली ये विराजत जोरी॥खिरचा देत रंग देवी जू, अलबेली बपु बहर झकोरी॥श्रीहित सखी हरि हाथ अगौछत, हरि प्रिय करत किलोरी॥सेवा सखिंया युगल छवि निरखत, दरपन लै इक ओरी॥दूलह श्री घनश्याम लाडले, दुलहिन राधा गोरी॥परमानन्द दास ठाकुर को, बीडी देत कर जोरी॥",
-          "- परमानन्ददास"
-        ]
-      }
-    ],
-    "chapterId": "ch-सामान्य पद",
-    "chapterName": "सामान्य पद",
-    "verseNumber": 38
-  },
-  {
     "id": "phre-pvitra-baithe-hindore-dooo-nirkht-nen-sirane",
     "collectionId": "paramanand-sagar",
-    "index": 69,
+    "index": 68,
     "titleDevanagari": "पहरे पवित्रा बैठे हिंडोरे दोऊ निरखत नेन सिराने",
     "author": "श्री परमानन्ददास जी",
     "slug": "phre-pvitra-baithe-hindore-dooo-nirkht-nen-sirane",
@@ -1626,7 +1606,7 @@
   {
     "id": "mngl-madho-nam-uchar",
     "collectionId": "paramanand-sagar",
-    "index": 70,
+    "index": 69,
     "titleDevanagari": "मंगल माधो नाम उचार",
     "author": "श्री परमानन्ददास जी",
     "slug": "mngl-madho-nam-uchar",
@@ -1654,7 +1634,7 @@
   {
     "id": "gwalin-kyon-thadi-nand-pouri",
     "collectionId": "paramanand-sagar",
-    "index": 71,
+    "index": 70,
     "titleDevanagari": "ग्वालिन क्यों ठाढी नंद पौरी ।",
     "author": "श्री परमानन्ददास जी",
     "slug": "gwalin-kyon-thadi-nand-pouri",
@@ -1681,7 +1661,7 @@
   {
     "id": "jago-mere-jagat-ujiyare",
     "collectionId": "paramanand-sagar",
-    "index": 72,
+    "index": 71,
     "titleDevanagari": "जागो मेरे लाल जगत उजियारे ।",
     "author": "श्री परमानन्ददास जी",
     "slug": "jago-mere-jagat-ujiyare",
@@ -1702,29 +1682,9 @@
     "verseNumber": 43
   },
   {
-    "id": "lal-ko-mukh-dekhan-ho-aai",
-    "collectionId": "paramanand-sagar",
-    "index": 73,
-    "titleDevanagari": "लाल को मुख देखन हों आई।",
-    "author": "श्री परमानन्ददास जी",
-    "slug": "lal-ko-mukh-dekhan-ho-aai",
-    "verses": [
-      {
-        "stanzaNumber": 1,
-        "linesDevanagari": [
-          "हो लालको मुख देखन आई। कल्ह मुख देख गई दधि बेचनजातहि गयो बिकाई ॥ दिनसो दूनो लाभ भयो घर काजरबछिया जाई । आई हो धाय थमाय संग की मोहन देह जगाई ॥इतनी सुनत विहसि उठ बैठे नागरि निकट बुलाई । सूरदास प्रभु चतुर ग्वालिनी सैन संकेत बताई ॥",
-          "- परमानन्ददास"
-        ]
-      }
-    ],
-    "chapterId": "ch-सामान्य पद",
-    "chapterName": "सामान्य पद",
-    "verseNumber": 45
-  },
-  {
     "id": "gnga-tin-lok-uddhark",
     "collectionId": "paramanand-sagar",
-    "index": 74,
+    "index": 72,
     "titleDevanagari": "गंगा तीन लोक उद्धारक।",
     "author": "श्री परमानन्ददास जी",
     "slug": "gnga-tin-lok-uddhark",
@@ -1746,7 +1706,7 @@
   {
     "id": "yah-lo-nek-nand-rani-ju",
     "collectionId": "paramanand-sagar",
-    "index": 75,
+    "index": 73,
     "titleDevanagari": "यहां लौ नेक चली नंदरानी जू",
     "author": "श्री परमानन्ददास जी",
     "slug": "yah-lo-nek-nand-rani-ju",
@@ -1771,7 +1731,7 @@
   {
     "id": "aarti-yugal-kishor-ki-kije",
     "collectionId": "paramanand-sagar",
-    "index": 76,
+    "index": 74,
     "titleDevanagari": "आरति युगल किशोर कि कीजै",
     "author": "श्री परमानन्ददास जी",
     "slug": "aarti-yugal-kishor-ki-kije",
@@ -1796,29 +1756,9 @@
     "verseNumber": 48
   },
   {
-    "id": "apne-lal-ko-vyah-karugi-bade-gop-ki-beti-so",
-    "collectionId": "paramanand-sagar",
-    "index": 77,
-    "titleDevanagari": "अपने लाल को ब्याह करूँगी,बड़े गोप की बेटी सों",
-    "author": "श्री परमानन्ददास जी",
-    "slug": "apne-lal-ko-vyah-karugi-bade-gop-ki-beti-so",
-    "verses": [
-      {
-        "stanzaNumber": 1,
-        "linesDevanagari": [
-          "अपने लाल को ब्याह करूँगी,बड़े गोप की बेटी सोंयासों हम सों यतिया चारों भोजन भेंटों भेंटीमात यशोदा लाड़ लड़ावे अंग शुंगार करावेकस्तूरी को तिलक बनावे चन्दन पीत चढ़ावेकहे री मैया कब लावेगी मोको दुल्हनिया नीकीपरोस परोस के मोहि खवावे रोटी चुपड़ी घी कीये सब सखा बरात चलेंगें मैं चढूूॅंगौ घोरीजन परमानन्द पान खवावें बीडा भर-भर झोरी",
-          "- परमानन्ददास"
-        ]
-      }
-    ],
-    "chapterId": "ch-सामान्य पद",
-    "chapterName": "सामान्य पद",
-    "verseNumber": 49
-  },
-  {
     "id": "basant-aagam-sundar-nand-nandan-jo-pau",
     "collectionId": "paramanand-sagar",
-    "index": 78,
+    "index": 75,
     "titleDevanagari": "वसंत आगम सुन्दर नंद नंदन जो पाऊ ।",
     "author": "श्री परमानन्ददास जी",
     "slug": "basant-aagam-sundar-nand-nandan-jo-pau",
@@ -1841,7 +1781,7 @@
   {
     "id": "phuln-ke-ur-har-hmel-liyen-kr-pnkj-phul-phiravai",
     "collectionId": "paramanand-sagar",
-    "index": 79,
+    "index": 76,
     "titleDevanagari": "फूलन के उर हार हमेल लियें कर पंकज फूल फिरावै",
     "author": "श्री परमानन्ददास जी",
     "slug": "phuln-ke-ur-har-hmel-liyen-kr-pnkj-phul-phiravai",
@@ -1867,7 +1807,7 @@
   {
     "id": "prphullit-vn-vividh-rng-jhlkt-ymuna-trng",
     "collectionId": "paramanand-sagar",
-    "index": 80,
+    "index": 77,
     "titleDevanagari": "प्रफुल्लित वन विविध रंग झलकत यमुना तरंग",
     "author": "श्री परमानन्ददास जी",
     "slug": "prphullit-vn-vividh-rng-jhlkt-ymuna-trng",
@@ -1893,7 +1833,7 @@
   {
     "id": "chhanh-ghani-ramani-van-beli-bani-vidhi-so-kahi-upama-na",
     "collectionId": "paramanand-sagar",
-    "index": 81,
+    "index": 78,
     "titleDevanagari": "छाँह घनी रमनी वन बेलि, बनी विधि सौं कहि ऊपमु ना |",
     "author": "श्री परमानन्ददास जी",
     "slug": "chhanh-ghani-ramani-van-beli-bani-vidhi-so-kahi-upama-na",
@@ -1916,7 +1856,7 @@
   {
     "id": "nirakh-mukh-thadi-haveju-hanse",
     "collectionId": "paramanand-sagar",
-    "index": 82,
+    "index": 79,
     "titleDevanagari": "निरख मुख ठाढी हवेजु हँसें ।",
     "author": "श्री परमानन्ददास जी",
     "slug": "nirakh-mukh-thadi-haveju-hanse",
@@ -1941,7 +1881,7 @@
   {
     "id": "sari-meri-bhijat-hai-ju-nai",
     "collectionId": "paramanand-sagar",
-    "index": 83,
+    "index": 80,
     "titleDevanagari": "साड़ी मेरी भीजत है जु नई ।",
     "author": "श्री परमानन्ददास जी",
     "slug": "sari-meri-bhijat-hai-ju-nai",
@@ -1966,7 +1906,7 @@
   {
     "id": "manavat-haar-pari-meri-maai",
     "collectionId": "paramanand-sagar",
-    "index": 84,
+    "index": 81,
     "titleDevanagari": "मनावत हार परी मेरी माई",
     "author": "श्री परमानन्ददास जी",
     "slug": "manavat-haar-pari-meri-maai",
@@ -2003,7 +1943,7 @@
   {
     "id": "ho-pyari-lage-brij-ki-dagar",
     "collectionId": "paramanand-sagar",
-    "index": 85,
+    "index": 82,
     "titleDevanagari": "हो प्यारी लागे ब्रजकी डगर",
     "author": "श्री परमानन्ददास जी",
     "slug": "ho-pyari-lage-brij-ki-dagar",
@@ -2026,7 +1966,7 @@
   {
     "id": "aaj-ekadashi-devdiwari-tajo-nidra-utho-giridhari",
     "collectionId": "paramanand-sagar",
-    "index": 86,
+    "index": 83,
     "titleDevanagari": "आज एकादशी देवदिवारी तजो निद्रा उठो गिरिधारी।",
     "author": "श्री परमानन्ददास जी",
     "slug": "aaj-ekadashi-devdiwari-tajo-nidra-utho-giridhari",
@@ -2049,7 +1989,7 @@
   {
     "id": "yh-dhn-dhrm-hi-ten-payo",
     "collectionId": "paramanand-sagar",
-    "index": 87,
+    "index": 84,
     "titleDevanagari": "यह धन धर्म ही तें पायो।",
     "author": "श्री परमानन्ददास जी",
     "slug": "yh-dhn-dhrm-hi-ten-payo",
@@ -2073,7 +2013,7 @@
   {
     "id": "mahabal-kino-ho-brijnath",
     "collectionId": "paramanand-sagar",
-    "index": 88,
+    "index": 85,
     "titleDevanagari": "महाबल कीनो हो व्रजनाथ l",
     "author": "श्री परमानन्ददास जी",
     "slug": "mahabal-kino-ho-brijnath",
@@ -2098,7 +2038,7 @@
   {
     "id": "dekho-ri-yh-kaiso-balk-rani-yshomti-jayo-hai",
     "collectionId": "paramanand-sagar",
-    "index": 89,
+    "index": 86,
     "titleDevanagari": "देखो री यह कैसो बालक रानी यशोमति जायो है",
     "author": "श्री परमानन्ददास जी",
     "slug": "dekho-ri-yh-kaiso-balk-rani-yshomti-jayo-hai",
@@ -2131,7 +2071,7 @@
   {
     "id": "soht-shyam-mnohr-gat",
     "collectionId": "paramanand-sagar",
-    "index": 90,
+    "index": 87,
     "titleDevanagari": "सोहत श्याम मनोहर गात",
     "author": "श्री परमानन्ददास जी",
     "slug": "soht-shyam-mnohr-gat",
@@ -2153,7 +2093,7 @@
   {
     "id": "ptng-ki-gudi-udavn-lage-vrjbal",
     "collectionId": "paramanand-sagar",
-    "index": 91,
+    "index": 88,
     "titleDevanagari": "पतंग की गुडी उडावन लागे व्रजबाल॥",
     "author": "श्री परमानन्ददास जी",
     "slug": "ptng-ki-gudi-udavn-lage-vrjbal",
@@ -2177,7 +2117,7 @@
   {
     "id": "kapar-dhota-nayan-nachavat-ko-hai-tihare-baba-ki-cheri",
     "collectionId": "paramanand-sagar",
-    "index": 92,
+    "index": 89,
     "titleDevanagari": "कापर ढोटा नयन नचावत,को हे तिहारे बाबा की चेरी।",
     "author": "श्री परमानन्ददास जी",
     "slug": "kapar-dhota-nayan-nachavat-ko-hai-tihare-baba-ki-cheri",
@@ -2200,29 +2140,9 @@
     "verseNumber": 65
   },
   {
-    "id": "maiya-mohi-aisi-dulhani-bhave",
-    "collectionId": "paramanand-sagar",
-    "index": 93,
-    "titleDevanagari": "मैया मोहि ऐसी दुल्हनि भावै ।",
-    "author": "श्री परमानन्ददास जी",
-    "slug": "maiya-mohi-aisi-dulhani-bhave",
-    "verses": [
-      {
-        "stanzaNumber": 1,
-        "linesDevanagari": [
-          "मैया मोहि ऐसी दुल्हनि भावै ।जैसी ये काहूकी डिठोनिया रुनक झुनक घर आवे ॥१॥करकर पाक रसाल रसोई अपने कर ले मोहि जिमावे ।कर अंचल पट ओट बाबाको ठाढ़ी ब्यार ढुरावे ॥२॥मोहि उठाय गोद बैठारे कर मनुहार मनावे ।अहो मेरे लाल कहो बावासों तेरो ब्याह करावे ॥३॥नंदराय नंदरानी हिलमिल सुख समुद्र बढावे ।परमानन्द प्रभुकी बातें सुन आनंद उर न समावे ॥४॥",
-          "- परमानन्ददास"
-        ]
-      }
-    ],
-    "chapterId": "ch-सामान्य पद",
-    "chapterName": "सामान्य पद",
-    "verseNumber": 67
-  },
-  {
     "id": "aaj-ddhi-mitho-mdn-gopal",
     "collectionId": "paramanand-sagar",
-    "index": 94,
+    "index": 90,
     "titleDevanagari": "आज दधि मीठो मदन गोपाल",
     "author": "श्री परमानन्ददास जी",
     "slug": "aaj-ddhi-mitho-mdn-gopal",
@@ -2248,7 +2168,7 @@
   {
     "id": "aaj-dhri-girdhr-piy-dhoti",
     "collectionId": "paramanand-sagar",
-    "index": 95,
+    "index": 91,
     "titleDevanagari": "आज धरी गिरधर पिय धोती",
     "author": "श्री परमानन्ददास जी",
     "slug": "aaj-dhri-girdhr-piy-dhoti",
@@ -2270,7 +2190,7 @@
   {
     "id": "dev-diwari-shubh-ekadashi-hari-prabodh-kijeho-aaj",
     "collectionId": "paramanand-sagar",
-    "index": 96,
+    "index": 92,
     "titleDevanagari": "देव दिवारी शुभ एकादशी हरि प्रबोध किजेहो आज ।",
     "author": "श्री परमानन्ददास जी",
     "slug": "dev-diwari-shubh-ekadashi-hari-prabodh-kijeho-aaj",
@@ -2290,7 +2210,7 @@
   {
     "id": "maiya-main-to-gaay-charavan-jaiho",
     "collectionId": "paramanand-sagar",
-    "index": 97,
+    "index": 93,
     "titleDevanagari": "मैया मैं गाय चरावन जैहो",
     "author": "श्री परमानन्ददास जी",
     "slug": "maiya-main-to-gaay-charavan-jaiho",
@@ -2315,7 +2235,7 @@
   {
     "id": "prthm-gocharn-chle-knhai",
     "collectionId": "paramanand-sagar",
-    "index": 98,
+    "index": 94,
     "titleDevanagari": "प्रथम गोचारण चले कन्हाइ",
     "author": "श्री परमानन्ददास जी",
     "slug": "prthm-gocharn-chle-knhai",
@@ -2339,7 +2259,7 @@
   {
     "id": "baah-dulabati-aavati-radha",
     "collectionId": "paramanand-sagar",
-    "index": 99,
+    "index": 95,
     "titleDevanagari": "बाँह डुलाबति आवति राधा",
     "author": "श्री परमानन्ददास जी",
     "slug": "baah-dulabati-aavati-radha",
@@ -2364,7 +2284,7 @@
   {
     "id": "kundan-so-rang-rangi-dulhi-din-dulah-nil-mani-chhabi-bhari",
     "collectionId": "paramanand-sagar",
-    "index": 100,
+    "index": 96,
     "titleDevanagari": "कुंदन सो रंग रंगी दुलही, दिन दूल्ह नील मणि छवि भारी ।",
     "author": "श्री परमानन्ददास जी",
     "slug": "kundan-so-rang-rangi-dulhi-din-dulah-nil-mani-chhabi-bhari",
@@ -2387,7 +2307,7 @@
   {
     "id": "brij-mein-foole-firat-ahir",
     "collectionId": "paramanand-sagar",
-    "index": 101,
+    "index": 97,
     "titleDevanagari": "ब्रज में फूले फिरत अहीर।",
     "author": "श्री परमानन्ददास जी",
     "slug": "brij-mein-foole-firat-ahir",
@@ -2412,7 +2332,7 @@
   {
     "id": "laln-sng-kheln-chli",
     "collectionId": "paramanand-sagar",
-    "index": 102,
+    "index": 98,
     "titleDevanagari": "लालन संग खेलन चली,",
     "author": "श्री परमानन्ददास जी",
     "slug": "laln-sng-kheln-chli",
@@ -2449,7 +2369,7 @@
   {
     "id": "prakat-bhaye-hari-shri-gokul-mein",
     "collectionId": "paramanand-sagar",
-    "index": 103,
+    "index": 99,
     "titleDevanagari": "प्रकट भये हरि श्रीगोकुल में",
     "author": "श्री परमानन्ददास जी",
     "slug": "prakat-bhaye-hari-shri-gokul-mein",
@@ -2472,7 +2392,7 @@
   {
     "id": "radhe-banari-bani-chhavi-albeli-chatur-sujan",
     "collectionId": "paramanand-sagar",
-    "index": 104,
+    "index": 100,
     "titleDevanagari": "राधे बनरी बनी छवि , अलबेली चतुर सुजान ।",
     "author": "श्री परमानन्ददास जी",
     "slug": "radhe-banari-bani-chhavi-albeli-chatur-sujan",
@@ -2495,7 +2415,7 @@
   {
     "id": "skhiri-lobhi-mere-nyn",
     "collectionId": "paramanand-sagar",
-    "index": 105,
+    "index": 101,
     "titleDevanagari": "सखीरी लोभी मेरे नयन",
     "author": "श्री परमानन्ददास जी",
     "slug": "skhiri-lobhi-mere-nyn",
@@ -2519,7 +2439,7 @@
   {
     "id": "sajni-ri-gao-mangal-char-sajni-gao-mangal-char",
     "collectionId": "paramanand-sagar",
-    "index": 106,
+    "index": 102,
     "titleDevanagari": "सजनी री गाओ मंगल चार, सजनी गावो मंगल चार ।",
     "author": "श्री परमानन्ददास जी",
     "slug": "sajni-ri-gao-mangal-char-sajni-gao-mangal-char",
@@ -2546,7 +2466,7 @@
   {
     "id": "jage-jagjivan-jagnayak",
     "collectionId": "paramanand-sagar",
-    "index": 107,
+    "index": 103,
     "titleDevanagari": "जागे जगजीवन जगनायक।",
     "author": "श्री परमानन्ददास जी",
     "slug": "jage-jagjivan-jagnayak",
@@ -2571,7 +2491,7 @@
   {
     "id": "dhani-yah-radhika-ke-charan",
     "collectionId": "paramanand-sagar",
-    "index": 108,
+    "index": 104,
     "titleDevanagari": "धनि यह राधिका के चरण।",
     "author": "श्री परमानन्ददास जी",
     "slug": "dhani-yah-radhika-ke-charan",
@@ -2594,7 +2514,7 @@
   {
     "id": "yugal-karat-brijnaar-aarti",
     "collectionId": "paramanand-sagar",
-    "index": 109,
+    "index": 105,
     "titleDevanagari": "युगल करत बृजनार आरती।",
     "author": "श्री परमानन्ददास जी",
     "slug": "yugal-karat-brijnaar-aarti",
@@ -2614,7 +2534,7 @@
   {
     "id": "preeti-tau-ekahin-thaur-bhali",
     "collectionId": "paramanand-sagar",
-    "index": 110,
+    "index": 106,
     "titleDevanagari": "प्रीति तौ एकहिं ठौर भली",
     "author": "श्री परमानन्ददास जी",
     "slug": "preeti-tau-ekahin-thaur-bhali",
@@ -2639,7 +2559,7 @@
   {
     "id": "halro-hularve-mata-bali-bali-jau-ghosh-sukh-data",
     "collectionId": "paramanand-sagar",
-    "index": 111,
+    "index": 107,
     "titleDevanagari": "हालरो हुलारवे माता, बलि बलि जाऊ घोष सुख दाता।",
     "author": "श्री परमानन्ददास जी",
     "slug": "halro-hularve-mata-bali-bali-jau-ghosh-sukh-data",
@@ -2657,29 +2577,9 @@
     "verseNumber": 87
   },
   {
-    "id": "maiya-mohe-aisi-dulhan-bhave",
-    "collectionId": "paramanand-sagar",
-    "index": 112,
-    "titleDevanagari": "मैया मोहे ऐसी दुल्हन भावे।",
-    "author": "श्री परमानन्ददास जी",
-    "slug": "maiya-mohe-aisi-dulhan-bhave",
-    "verses": [
-      {
-        "stanzaNumber": 1,
-        "linesDevanagari": [
-          "मैया मोहे ऐसी दुल्हन भावे।का गोप की तनक ढोठिनियां, रूनक झुनक चली आवै ॥कर कर पाक रसाल आपने कर, मोहि परस जिमावै ।करन अंचल पट औट बाबा तें, ठाड़ी ब्यार दुरावै ॥मोहि उठाए गोद बैठारे , करी मनुहार मनावे ।अहो मेरे लाल कहों बाबा ते, तेर ब्याह करावै॥नंदराय नंदरानी दोऊ मिल ,मोद समुद्र बढ़ावै ।परमानंददास को ठाकुर ,वेद विमल जस गावें ॥",
-          "- परमानन्ददास"
-        ]
-      }
-    ],
-    "chapterId": "ch-सामान्य पद",
-    "chapterName": "सामान्य पद",
-    "verseNumber": 88
-  },
-  {
     "id": "jnm-suno-meri-maee",
     "collectionId": "paramanand-sagar",
-    "index": 113,
+    "index": 108,
     "titleDevanagari": "जनम सुनो मेरी माई,",
     "author": "श्री परमानन्ददास जी",
     "slug": "jnm-suno-meri-maee",
@@ -2705,7 +2605,7 @@
   {
     "id": "shri-yamune-piya-ko-bas-tumju-keene",
     "collectionId": "paramanand-sagar",
-    "index": 114,
+    "index": 109,
     "titleDevanagari": "श्री यमुने पिय को बस तुमजु कीने ।",
     "author": "श्री परमानन्ददास जी",
     "slug": "shri-yamune-piya-ko-bas-tumju-keene",
@@ -2728,7 +2628,7 @@
   {
     "id": "rani-tero-bhagy-sbn-tai-nyaro",
     "collectionId": "paramanand-sagar",
-    "index": 115,
+    "index": 110,
     "titleDevanagari": "रानी तेरो भाग्य सबन तै न्यारो",
     "author": "श्री परमानन्ददास जी",
     "slug": "rani-tero-bhagy-sbn-tai-nyaro",
@@ -2750,7 +2650,7 @@
   {
     "id": "bhagya-sabante-nyaro-rani-tero",
     "collectionId": "paramanand-sagar",
-    "index": 116,
+    "index": 111,
     "titleDevanagari": "भाग्य सबनते न्यारो रानी तेरो।",
     "author": "श्री परमानन्ददास जी",
     "slug": "bhagya-sabante-nyaro-rani-tero",
@@ -2773,7 +2673,7 @@
   {
     "id": "chanchal-nainan-anjan-de-man-ranjan-hai-muskan-tihari",
     "collectionId": "paramanand-sagar",
-    "index": 117,
+    "index": 112,
     "titleDevanagari": "चंचल नैनन अंजन दे, मन रंजन है मुस्कान तिहारी ।",
     "author": "श्री परमानन्ददास जी",
     "slug": "chanchal-nainan-anjan-de-man-ranjan-hai-muskan-tihari",
@@ -2796,7 +2696,7 @@
   {
     "id": "brindavn-kyon-n-bhe-hm-mor",
     "collectionId": "paramanand-sagar",
-    "index": 118,
+    "index": 113,
     "titleDevanagari": "बृंदावन क्यों न भए हम मोर",
     "author": "श्री परमानन्ददास जी",
     "slug": "brindavn-kyon-n-bhe-hm-mor",
@@ -2820,7 +2720,7 @@
   {
     "id": "anand-sindhu-badhyau-hari-tan-mein",
     "collectionId": "paramanand-sagar",
-    "index": 119,
+    "index": 114,
     "titleDevanagari": "आनंद सिंधु बढ्यौ हरि तन में",
     "author": "श्री परमानन्ददास जी",
     "slug": "anand-sindhu-badhyau-hari-tan-mein",
@@ -2845,7 +2745,7 @@
   {
     "id": "jsoda-tere-bhagy-ki-khi-n-jaee",
     "collectionId": "paramanand-sagar",
-    "index": 120,
+    "index": 115,
     "titleDevanagari": "जसोदा तेरे भाग्य की कही न जाई",
     "author": "श्री परमानन्ददास जी",
     "slug": "jsoda-tere-bhagy-ki-khi-n-jaee",
@@ -2870,7 +2770,7 @@
   {
     "id": "ghr-ghr-gval-det-hain-heri",
     "collectionId": "paramanand-sagar",
-    "index": 121,
+    "index": 116,
     "titleDevanagari": "घर घर ग्वाल देत हैं हेरी",
     "author": "श्री परमानन्ददास जी",
     "slug": "ghr-ghr-gval-det-hain-heri",
@@ -2894,7 +2794,7 @@
   {
     "id": "bhushan-apne-leri-maiya-morki-chandrika",
     "collectionId": "paramanand-sagar",
-    "index": 122,
+    "index": 117,
     "titleDevanagari": "भूषण अपने लेरी मैया मोरकि चंद्रिका",
     "author": "श्री परमानन्ददास जी",
     "slug": "bhushan-apne-leri-maiya-morki-chandrika",
@@ -2923,7 +2823,7 @@
   {
     "id": "chl-skhi-dekhn-nnd-kishor",
     "collectionId": "paramanand-sagar",
-    "index": 123,
+    "index": 118,
     "titleDevanagari": "चल सखी देखन नंद किशोर",
     "author": "श्री परमानन्ददास जी",
     "slug": "chl-skhi-dekhn-nnd-kishor",
@@ -2947,7 +2847,7 @@
   {
     "id": "dev-jgavt-yshoda-rani",
     "collectionId": "paramanand-sagar",
-    "index": 124,
+    "index": 119,
     "titleDevanagari": "देव जगावत यशोदा रानी",
     "author": "श्री परमानन्ददास जी",
     "slug": "dev-jgavt-yshoda-rani",
@@ -2971,7 +2871,7 @@
   {
     "id": "vrindavan-kyon-na-bhaye-ham-mor",
     "collectionId": "paramanand-sagar",
-    "index": 125,
+    "index": 120,
     "titleDevanagari": "वृंदावन क्यों न भये हम मोर।",
     "author": "श्री परमानन्ददास जी",
     "slug": "vrindavan-kyon-na-bhaye-ham-mor",
@@ -2996,7 +2896,7 @@
   {
     "id": "yah-tan-naval-kunwar-par-varon-shri-parmanand-das-ji",
     "collectionId": "paramanand-sagar",
-    "index": 126,
+    "index": 121,
     "titleDevanagari": "यह तन नवल कुँवर पर वारौं - श्री परमानन्द दास जी",
     "author": "श्री परमानन्ददास जी",
     "slug": "yah-tan-naval-kunwar-par-varon-shri-parmanand-das-ji",
@@ -3019,7 +2919,7 @@
   {
     "id": "madan-gupal-hamare-ram",
     "collectionId": "paramanand-sagar",
-    "index": 127,
+    "index": 122,
     "titleDevanagari": "मदन गुपाल हमारे राम ।",
     "author": "श्री परमानन्ददास जी",
     "slug": "madan-gupal-hamare-ram",
@@ -3042,31 +2942,9 @@
     "verseNumber": 103
   },
   {
-    "id": "aaj-divari-mngl-char",
-    "collectionId": "paramanand-sagar",
-    "index": 128,
-    "titleDevanagari": "आज दिवारी मंगल चार",
-    "author": "श्री परमानन्ददास जी",
-    "slug": "aaj-divari-mngl-char",
-    "verses": [
-      {
-        "stanzaNumber": 1,
-        "linesDevanagari": [
-          "आज दिवारी मंगल चार।",
-          "ब्रज जुवतिजन मंगल गावत, चौक पुरावत नंद कुमार॥",
-          "मधु मेवा पकवान मिठाई भरि भरि लीने कंचन थार।",
-          "परमानंददास को ठाकुर पहिरे आभूषन सिंगार॥"
-        ]
-      }
-    ],
-    "chapterId": "ch-सामान्य पद",
-    "chapterName": "सामान्य पद",
-    "verseNumber": 104
-  },
-  {
     "id": "godhan-puje-godhan-gave",
     "collectionId": "paramanand-sagar",
-    "index": 129,
+    "index": 123,
     "titleDevanagari": "गोधन पूजें गोधन गावें ।",
     "author": "श्री परमानन्ददास जी",
     "slug": "godhan-puje-godhan-gave",
@@ -3091,7 +2969,7 @@
   {
     "id": "padam-dharyo-jan-taap-nivaran",
     "collectionId": "paramanand-sagar",
-    "index": 130,
+    "index": 124,
     "titleDevanagari": "पद्म धर्यो जन ताप निवारण।",
     "author": "श्री परमानन्ददास जी",
     "slug": "padam-dharyo-jan-taap-nivaran",
@@ -3116,7 +2994,7 @@
   {
     "id": "gopi-prem-ki-dhuja",
     "collectionId": "paramanand-sagar",
-    "index": 131,
+    "index": 125,
     "titleDevanagari": "गोपी प्रेमकी धुुजा ।",
     "author": "श्री परमानन्ददास जी",
     "slug": "gopi-prem-ki-dhuja",
@@ -3141,7 +3019,7 @@
   {
     "id": "braj-mein-hot-kulahal-bhaari",
     "collectionId": "paramanand-sagar",
-    "index": 132,
+    "index": 126,
     "titleDevanagari": "ब्रज में होत कुलाहल भारी",
     "author": "श्री परमानन्ददास जी",
     "slug": "braj-mein-hot-kulahal-bhaari",
@@ -3164,7 +3042,7 @@
   {
     "id": "yaha-lo-naik-chalo-nandrani-ju",
     "collectionId": "paramanand-sagar",
-    "index": 133,
+    "index": 127,
     "titleDevanagari": "यहां लो नेक चलौ नन्दरानी जू।",
     "author": "श्री परमानन्ददास जी",
     "slug": "yaha-lo-naik-chalo-nandrani-ju",
@@ -3189,7 +3067,7 @@
   {
     "id": "braj-vanita-madhya-rasik-radhika-bani-sharad-ki-rati-ho",
     "collectionId": "paramanand-sagar",
-    "index": 134,
+    "index": 128,
     "titleDevanagari": "ब्रज वनिता मध्य रसिक राधिका बनी शरद की राति हो ।",
     "author": "श्री परमानन्ददास जी",
     "slug": "braj-vanita-madhya-rasik-radhika-bani-sharad-ki-rati-ho",
@@ -3214,7 +3092,7 @@
   {
     "id": "hamaro-dev-goverdhan-rano",
     "collectionId": "paramanand-sagar",
-    "index": 135,
+    "index": 129,
     "titleDevanagari": "हमारो देव गोवर्धन रानो।",
     "author": "श्री परमानन्ददास जी",
     "slug": "hamaro-dev-goverdhan-rano",
@@ -3239,7 +3117,7 @@
   {
     "id": "radha-pyari-baat-suno-ik-mori",
     "collectionId": "paramanand-sagar",
-    "index": 136,
+    "index": 130,
     "titleDevanagari": "राधा प्यारी बात सुनो इक मोरी",
     "author": "श्री परमानन्ददास जी",
     "slug": "radha-pyari-baat-suno-ik-mori",
@@ -3262,7 +3140,7 @@
   {
     "id": "ari-in-morn-ki-bhant-dekh-nacht-gopala",
     "collectionId": "paramanand-sagar",
-    "index": 137,
+    "index": 131,
     "titleDevanagari": "अरी इन मोरन की भांत देख नाचत गोपाला",
     "author": "श्री परमानन्ददास जी",
     "slug": "ari-in-morn-ki-bhant-dekh-nacht-gopala",
@@ -3288,7 +3166,7 @@
   {
     "id": "aisi-dhupan-mein-piya-jane-na-deungi",
     "collectionId": "paramanand-sagar",
-    "index": 138,
+    "index": 132,
     "titleDevanagari": "ऐसी धुपन में पिय जाने न देउँगी।",
     "author": "श्री परमानन्ददास जी",
     "slug": "aisi-dhupan-mein-piya-jane-na-deungi",
@@ -3311,7 +3189,7 @@
   {
     "id": "pragat-bhaye-hai-ram-maai",
     "collectionId": "paramanand-sagar",
-    "index": 139,
+    "index": 133,
     "titleDevanagari": "प्रगट भए है राम माई।",
     "author": "श्री परमानन्ददास जी",
     "slug": "pragat-bhaye-hai-ram-maai",
@@ -3336,7 +3214,7 @@
   {
     "id": "dhni-dhni-lali-ke-chrn",
     "collectionId": "paramanand-sagar",
-    "index": 140,
+    "index": 134,
     "titleDevanagari": "धनि धनि लाड़ली के चरन",
     "author": "श्री परमानन्ददास जी",
     "slug": "dhni-dhni-lali-ke-chrn",
@@ -3360,7 +3238,7 @@
   {
     "id": "heri-hai-bhaiya-ho-gopi-ho-gwal-ho",
     "collectionId": "paramanand-sagar",
-    "index": 141,
+    "index": 135,
     "titleDevanagari": "हेरी है भैया हो गोपी हो ग्वाल हो,",
     "author": "श्री परमानन्ददास जी",
     "slug": "heri-hai-bhaiya-ho-gopi-ho-gwal-ho",
@@ -3409,7 +3287,7 @@
   {
     "id": "chali-radha-tokau-syam-bulavai",
     "collectionId": "paramanand-sagar",
-    "index": 142,
+    "index": 136,
     "titleDevanagari": "चलि राधा! तोकौं स्याम बुलावै",
     "author": "श्री परमानन्ददास जी",
     "slug": "chali-radha-tokau-syam-bulavai",
@@ -3434,7 +3312,7 @@
   {
     "id": "mngl-divs-chhti-ko-aayo",
     "collectionId": "paramanand-sagar",
-    "index": 143,
+    "index": 137,
     "titleDevanagari": "मंगल दिवस छटी को आयो।",
     "author": "श्री परमानन्ददास जी",
     "slug": "mngl-divs-chhti-ko-aayo",
@@ -3456,7 +3334,7 @@
   {
     "id": "govind-ladilo-ldbora",
     "collectionId": "paramanand-sagar",
-    "index": 144,
+    "index": 138,
     "titleDevanagari": "गोविंद लाडिलो लडबोरा",
     "author": "श्री परमानन्ददास जी",
     "slug": "govind-ladilo-ldbora",
@@ -3480,7 +3358,7 @@
   {
     "id": "aaj-lln-ki-hot-sgaee",
     "collectionId": "paramanand-sagar",
-    "index": 145,
+    "index": 139,
     "titleDevanagari": "आज ललन की होत सगाई ।",
     "author": "श्री परमानन्ददास जी",
     "slug": "aaj-lln-ki-hot-sgaee",
@@ -3510,7 +3388,7 @@
   {
     "id": "sohat-lal-lakuti-kar-rati",
     "collectionId": "paramanand-sagar",
-    "index": 146,
+    "index": 140,
     "titleDevanagari": "सोहत लाल लकुटी कर राती l",
     "author": "श्री परमानन्ददास जी",
     "slug": "sohat-lal-lakuti-kar-rati",

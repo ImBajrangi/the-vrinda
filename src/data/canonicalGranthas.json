@@ -60,7 +60,7 @@
     "slug": "kelimal",
     "category": "rasik-vani",
     "description": "निधिवन राज के नित्य केलि रस एवं रस-रीति का गूढ़ प्राकट्य।",
-    "count": 164
+    "count": 163
   },
   {
     "id": "sur-sagar",
@@ -69,7 +69,7 @@
     "slug": "sur-sagar",
     "category": "rasik-vani",
     "description": "वात्सल्य एवं माधुर्य रस के सम्राट सूरदास जी के अमर पद।",
-    "count": 467
+    "count": 436
   },
   {
     "id": "vyas-vani",
@@ -78,7 +78,7 @@
     "slug": "vyas-vani",
     "category": "rasik-vani",
     "description": "किशोर-किशोरी के नित्य विहार रस एवं अनन्य निष्ठा का अगाध संग्रह।",
-    "count": 254
+    "count": 241
   },
   {
     "id": "bayalees-leela",
@@ -96,7 +96,7 @@
     "slug": "bhakti-shatak",
     "category": "rasik-vani",
     "description": "दिव्य रागात्मिका भक्ति, प्रेमरस एवं रूप-ध्यान का दार्शनिक सिद्धांत संग्रह।",
-    "count": 415
+    "count": 403
   },
   {
     "id": "raskhan-padavali",
@@ -105,7 +105,7 @@
     "slug": "raskhan-padavali",
     "category": "rasik-vani",
     "description": "प्रेम वाटिका एवं सुजान रसखान के अनन्य कृष्ण प्रेम सवैये व दोहे।",
-    "count": 251
+    "count": 250
   },
   {
     "id": "lalit-kishori-vani",
@@ -114,7 +114,7 @@
     "slug": "lalit-kishori-vani",
     "category": "rasik-vani",
     "description": "हरिदासी परंपरा की परम पावन निकुंज रस धारा।",
-    "count": 310
+    "count": 296
   },
   {
     "id": "biharin-dev-vani",
@@ -123,7 +123,7 @@
     "slug": "biharin-dev-vani",
     "category": "rasik-vani",
     "description": "स्वामी हरिदास जी के पट्टशिष्य बिहारिन देव जी के दिव्य सिद्धांत पद।",
-    "count": 161
+    "count": 156
   },
   {
     "id": "narayan-swami-vani",
@@ -159,7 +159,7 @@
     "slug": "paramanand-sagar",
     "category": "rasik-vani",
     "description": "अष्टछाप के महाकवि परमानन्ददास जी के दिव्य बाललीला व युगल पद।",
-    "count": 146
+    "count": 140
   },
   {
     "id": "nagaridas-vani",
@@ -168,7 +168,7 @@
     "slug": "nagaridas-vani",
     "category": "rasik-vani",
     "description": "महाराजा सावंत सिंह (नागरीदास जी) के अनुपम भक्ति पद।",
-    "count": 122
+    "count": 116
   },
   {
     "id": "meera-padavali",
@@ -177,7 +177,7 @@
     "slug": "meera-padavali",
     "category": "rasik-vani",
     "description": "गिरधर गोपाल के अनन्य विरह एवं प्रेम रस के अमर पद।",
-    "count": 47
+    "count": 42
   },
   {
     "id": "rasik-vani-sangrah",
@@ -186,7 +186,7 @@
     "slug": "rasik-vani-sangrah",
     "category": "rasik-vani",
     "description": "श्री वृन्दावन के अनन्य रसिक आचार्यों के दिव्य पदों का वृहद संग्रह।",
-    "count": 6712
+    "count": 6362
   },
   {
     "id": "braj-dohe",
@@ -231,7 +231,7 @@
     "slug": "braj-bhajan",
     "category": "kavya",
     "description": "ब्रज के मंदिरों एवं संतों की कीर्तन परंपरा के पारंपरिक भजन।",
-    "count": 29
+    "count": 27
   },
   {
     "id": "stotras",
@@ -249,7 +249,7 @@
     "slug": "braj-dham-mahatmya",
     "category": "dham-leela",
     "description": "चौरासी कोस ब्रज मंडल के प्रमुख तीर्थ, कुण्ड, वन व लीला स्थल।",
-    "count": 495
+    "count": 524
   },
   {
     "id": "rasik-charitra-katha",
@@ -258,6 +258,6 @@
     "slug": "rasik-charitra-katha",
     "category": "dham-leela",
     "description": "परम रसिक आचार्यों के पावन जीवन प्रसंग एवं प्रेमामृत लीलाएं।",
-    "count": 68
+    "count": 70
   }
 ]

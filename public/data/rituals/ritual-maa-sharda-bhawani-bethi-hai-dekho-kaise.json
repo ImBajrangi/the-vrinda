@@ -8,7 +8,7 @@
   "deity": "Goddess Saraswati",
   "deityDevanagari": "माँ सरस्वती",
   "author": "सनातन उपासना परंपरा",
-  "totalVerses": 13,
+  "totalVerses": 12,
   "durationMinutes": 4,
   "stanzas": [
     {
@@ -110,12 +110,6 @@
       "textDevanagari": [
         "मां शारदा भवानी,",
         "बैठी है देखो कैसे ॥"
-      ]
-    },
-    {
-      "stanzaNumber": 13,
-      "textDevanagari": [
-        "दुर्गा चालीसा | आरती: जय अम्बे गौरी, मैया जय श्यामा गौरी | आरती: अम्बे तू है जगदम्बे काली | महिषासुरमर्दिनि स्तोत्रम् | माता के भजन"
       ]
     }
   ],

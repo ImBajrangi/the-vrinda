@@ -1,7 +1,7 @@
 {
   "version": "2026.11.08.1",
   "generatedAt": "2026-12-08T15:01:50Z",
-  "totalPadas": 53730,
+  "totalPadas": 53315,
   "totalGranthas": 29,
   "catalog": {
     "file": "catalog.json",
@@ -12,38 +12,38 @@
   "granthas": {
     "bayalees-leela": {
       "count": 3389,
-      "hash": "ce546a814c69",
+      "hash": "b3b336ba3fab",
       "file": "bayalees-leela.json",
-      "rawBytes": 5930023,
-      "gzBytes": 458998
+      "rawBytes": 5318731,
+      "gzBytes": 446546
     },
     "bhagavad-gita": {
       "count": 701,
-      "hash": "4d058a9fd389",
+      "hash": "e8f81a3fb718",
       "file": "bhagavad-gita.json",
-      "rawBytes": 1029841,
-      "gzBytes": 205201
+      "rawBytes": 1031243,
+      "gzBytes": 205288
     },
     "bhakti-shatak": {
-      "count": 415,
-      "hash": "5ce6bb257380",
+      "count": 403,
+      "hash": "dadb61329569",
       "file": "bhakti-shatak.json",
-      "rawBytes": 565662,
-      "gzBytes": 68487
+      "rawBytes": 470680,
+      "gzBytes": 61317
     },
     "biharin-dev-vani": {
-      "count": 161,
-      "hash": "5befa574d8ae",
+      "count": 156,
+      "hash": "eec601939c83",
       "file": "biharin-dev-vani.json",
-      "rawBytes": 190401,
-      "gzBytes": 24933
+      "rawBytes": 185436,
+      "gzBytes": 24417
     },
     "braj-bhajan": {
-      "count": 29,
-      "hash": "38afeb0a557e",
+      "count": 27,
+      "hash": "51826d1901ee",
       "file": "braj-bhajan.json",
-      "rawBytes": 42425,
-      "gzBytes": 7967
+      "rawBytes": 34379,
+      "gzBytes": 6458
     },
     "braj-binod": {
       "count": 103,
@@ -53,18 +53,18 @@
       "gzBytes": 19285
     },
     "braj-dham-mahatmya": {
-      "count": 495,
-      "hash": "7e1f1504032b",
+      "count": 524,
+      "hash": "1b3982f5358d",
       "file": "braj-dham-mahatmya.json",
-      "rawBytes": 826621,
-      "gzBytes": 133542
+      "rawBytes": 839841,
+      "gzBytes": 146036
     },
     "braj-dohe": {
       "count": 284,
-      "hash": "df9765ada213",
+      "hash": "9ee9f33d2d23",
       "file": "braj-dohe.json",
-      "rawBytes": 268583,
-      "gzBytes": 32842
+      "rawBytes": 268599,
+      "gzBytes": 32855
     },
     "braj-kavitta": {
       "count": 16,
@@ -96,10 +96,10 @@
     },
     "durga-saptashati": {
       "count": 656,
-      "hash": "0fd0942f2092",
+      "hash": "c4b969cfbcd9",
       "file": "durga-saptashati.json",
-      "rawBytes": 586276,
-      "gzBytes": 84557
+      "rawBytes": 586932,
+      "gzBytes": 84567
     },
     "hit-chaurasi": {
       "count": 400,
@@ -109,74 +109,74 @@
       "gzBytes": 176233
     },
     "kelimal": {
-      "count": 164,
-      "hash": "e93b27d74702",
+      "count": 163,
+      "hash": "0807a2a8bfa7",
       "file": "kelimal.json",
-      "rawBytes": 263284,
-      "gzBytes": 34235
+      "rawBytes": 246290,
+      "gzBytes": 30968
     },
     "lalit-kishori-vani": {
-      "count": 310,
-      "hash": "7aee0e96e231",
+      "count": 296,
+      "hash": "8b579dc5e468",
       "file": "lalit-kishori-vani.json",
-      "rawBytes": 362452,
-      "gzBytes": 44423
+      "rawBytes": 347307,
+      "gzBytes": 42377
     },
     "meera-padavali": {
-      "count": 47,
-      "hash": "92d9f946c3e5",
+      "count": 42,
+      "hash": "7ea3b22e0547",
       "file": "meera-padavali.json",
-      "rawBytes": 74495,
-      "gzBytes": 13401
+      "rawBytes": 58610,
+      "gzBytes": 10111
     },
     "nagaridas-vani": {
-      "count": 122,
-      "hash": "252f6da00f41",
+      "count": 116,
+      "hash": "d989d4d484c3",
       "file": "nagaridas-vani.json",
-      "rawBytes": 162163,
-      "gzBytes": 24873
+      "rawBytes": 154737,
+      "gzBytes": 23753
     },
     "narayan-swami-vani": {
       "count": 197,
-      "hash": "187fd6d3c0b0",
+      "hash": "96830e96a17d",
       "file": "narayan-swami-vani.json",
-      "rawBytes": 223224,
-      "gzBytes": 30192
+      "rawBytes": 222166,
+      "gzBytes": 30059
     },
     "paramanand-sagar": {
-      "count": 146,
-      "hash": "8658795eef06",
+      "count": 140,
+      "hash": "b1f3f7c2d04b",
       "file": "paramanand-sagar.json",
-      "rawBytes": 192088,
-      "gzBytes": 30697
+      "rawBytes": 184165,
+      "gzBytes": 29431
     },
     "ramcharitmanas": {
       "count": 2269,
-      "hash": "e7f97dd6b2ca",
+      "hash": "e9bfb65db492",
       "file": "ramcharitmanas.json",
-      "rawBytes": 3119657,
-      "gzBytes": 432218
+      "rawBytes": 2763547,
+      "gzBytes": 422407
     },
     "rasik-charitra-katha": {
-      "count": 68,
-      "hash": "38e01e25b8e1",
+      "count": 70,
+      "hash": "e2ad49ac6949",
       "file": "rasik-charitra-katha.json",
-      "rawBytes": 537457,
-      "gzBytes": 99524
+      "rawBytes": 557429,
+      "gzBytes": 103117
     },
     "rasik-vani-sangrah": {
-      "count": 6712,
-      "hash": "c4f1df621355",
+      "count": 6362,
+      "hash": "b05f3f75facf",
       "file": "rasik-vani-sangrah.json",
-      "rawBytes": 9749870,
-      "gzBytes": 1676872
+      "rawBytes": 7932530,
+      "gzBytes": 1477990
     },
     "raskhan-padavali": {
-      "count": 251,
-      "hash": "44fefcc4a9c8",
+      "count": 250,
+      "hash": "0ad34c34f9a1",
       "file": "raskhan-padavali.json",
-      "rawBytes": 320057,
-      "gzBytes": 44764
+      "rawBytes": 317121,
+      "gzBytes": 44087
     },
     "shrimad-bhagavatam": {
       "count": 14092,
@@ -187,31 +187,31 @@
     },
     "stotras": {
       "count": 85,
-      "hash": "54287d3dacc4",
+      "hash": "3e893644479c",
       "file": "stotras.json",
-      "rawBytes": 146182,
-      "gzBytes": 25164
+      "rawBytes": 145829,
+      "gzBytes": 25285
     },
     "sur-sagar": {
-      "count": 467,
-      "hash": "5eb644661b37",
+      "count": 436,
+      "hash": "e6551ca75225",
       "file": "sur-sagar.json",
-      "rawBytes": 640634,
-      "gzBytes": 112742
+      "rawBytes": 527771,
+      "gzBytes": 102218
     },
     "valmiki-ramayana": {
       "count": 21520,
-      "hash": "a735612a4470",
+      "hash": "0d590e6eb89b",
       "file": "valmiki-ramayana.json",
-      "rawBytes": 25512336,
-      "gzBytes": 4829130
+      "rawBytes": 25526444,
+      "gzBytes": 4829426
     },
     "vyas-vani": {
-      "count": 254,
-      "hash": "b19f12e80fc7",
+      "count": 241,
+      "hash": "b2b1d16eae17",
       "file": "vyas-vani.json",
-      "rawBytes": 314131,
-      "gzBytes": 43463
+      "rawBytes": 297559,
+      "gzBytes": 40776
     }
   }
 }

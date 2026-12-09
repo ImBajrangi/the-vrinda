@@ -5162,31 +5162,9 @@
     "verseNumber": 30
   },
   {
-    "id": "vnraj-hmare-pyare-hain",
-    "collectionId": "lalit-kishori-vani",
-    "index": 243,
-    "titleDevanagari": "वनराज हमारे प्यारे हैं",
-    "author": "श्री ललित किशोरी देव जी",
-    "slug": "vnraj-hmare-pyare-hain",
-    "verses": [
-      {
-        "stanzaNumber": 1,
-        "linesDevanagari": [
-          "वनराज हमारे प्यारे हैं।",
-          "नित्य सदा भू-तल पर राजत, महा प्रेम रस भारे हैं॥",
-          "जो कछु रूचै करैं ये सोई, तन मन अति हितकारे हैं।",
-          "श्री कुंजविहारी कौ निजु जीवन, छिन हूँ होत न न्यारे हैं॥"
-        ]
-      }
-    ],
-    "chapterId": "ch-सामान्य पद",
-    "chapterName": "सामान्य पद",
-    "verseNumber": 33
-  },
-  {
     "id": "koi-fulva-lehuri-fulva",
     "collectionId": "lalit-kishori-vani",
-    "index": 244,
+    "index": 243,
     "titleDevanagari": "कोइ फुलवा लेहुरी फुलवा ।",
     "author": "श्री ललित किशोरी देव जी",
     "slug": "koi-fulva-lehuri-fulva",
@@ -5209,7 +5187,7 @@
   {
     "id": "aaj-dou-jhulat-rangbhare",
     "collectionId": "lalit-kishori-vani",
-    "index": 245,
+    "index": 244,
     "titleDevanagari": "आज दोउ झूलत रंगभरे ।",
     "author": "श्री ललित किशोरी देव जी",
     "slug": "aaj-dou-jhulat-rangbhare",
@@ -5234,7 +5212,7 @@
   {
     "id": "milna-ve-mahboob-bihari",
     "collectionId": "lalit-kishori-vani",
-    "index": 246,
+    "index": 245,
     "titleDevanagari": "मिलना वे महबूब बिहारी ।",
     "author": "श्री ललित किशोरी देव जी",
     "slug": "milna-ve-mahboob-bihari",
@@ -5255,31 +5233,9 @@
     "verseNumber": 44
   },
   {
-    "id": "sukh-rasi-hmari-pyari-ju",
-    "collectionId": "lalit-kishori-vani",
-    "index": 247,
-    "titleDevanagari": "सुख रासि हमारी प्यारी जू",
-    "author": "श्री ललित किशोरी देव जी",
-    "slug": "sukh-rasi-hmari-pyari-ju",
-    "verses": [
-      {
-        "stanzaNumber": 1,
-        "linesDevanagari": [
-          "सुख रासि हमारी प्यारी जू ।",
-          "अति आनन्द भरी रस माती, रोम रोम हितकारी जू ॥",
-          "छिन छिन प्रीति नई नई उपजति, जीवनि जीय जियारी जू ।",
-          "श्री ललितकिसोरी के हित विहरत, छिन हूँ होत न न्यारी जू ॥"
-        ]
-      }
-    ],
-    "chapterId": "ch-सामान्य पद",
-    "chapterName": "सामान्य पद",
-    "verseNumber": 48
-  },
-  {
     "id": "milna-ve-dildar-savare",
     "collectionId": "lalit-kishori-vani",
-    "index": 248,
+    "index": 246,
     "titleDevanagari": "मिलना वे दिलदार सॉंवरे ।",
     "author": "श्री ललित किशोरी देव जी",
     "slug": "milna-ve-dildar-savare",
@@ -5302,7 +5258,7 @@
   {
     "id": "moson-nahin-kachhuk-baniaayi",
     "collectionId": "lalit-kishori-vani",
-    "index": 249,
+    "index": 247,
     "titleDevanagari": "मोसों नाहिं कछुक बनिआई",
     "author": "श्री ललित किशोरी देव जी",
     "slug": "moson-nahin-kachhuk-baniaayi",
@@ -5325,7 +5281,7 @@
   {
     "id": "aaju-skhi-aaye-meh-suhaye",
     "collectionId": "lalit-kishori-vani",
-    "index": 250,
+    "index": 248,
     "titleDevanagari": "आजु सखी आये मेह सुहाये",
     "author": "श्री ललित किशोरी देव जी",
     "slug": "aaju-skhi-aaye-meh-suhaye",
@@ -5347,7 +5303,7 @@
   {
     "id": "chalo-piya-vahi-kadam-tare-jhule",
     "collectionId": "lalit-kishori-vani",
-    "index": 251,
+    "index": 249,
     "titleDevanagari": "चलो पिया वाही कदम तरे झूलें ।",
     "author": "श्री ललित किशोरी देव जी",
     "slug": "chalo-piya-vahi-kadam-tare-jhule",
@@ -5370,7 +5326,7 @@
   {
     "id": "chhail-rng-dar-gyo-meri-bir",
     "collectionId": "lalit-kishori-vani",
-    "index": 252,
+    "index": 250,
     "titleDevanagari": "छैल रंग डार गयो मेरी बीर ।।",
     "author": "श्री ललित किशोरी देव जी",
     "slug": "chhail-rng-dar-gyo-meri-bir",
@@ -5392,7 +5348,7 @@
   {
     "id": "har-ek-taraf-chaman-mein-kaisi-bahar-chhai",
     "collectionId": "lalit-kishori-vani",
-    "index": 253,
+    "index": 251,
     "titleDevanagari": "हर इक तरफ चमन में कैसी बहार छाई।",
     "author": "श्री ललित किशोरी देव जी",
     "slug": "har-ek-taraf-chaman-mein-kaisi-bahar-chhai",
@@ -5419,7 +5375,7 @@
   {
     "id": "radha-naam-ko-aaradh",
     "collectionId": "lalit-kishori-vani",
-    "index": 254,
+    "index": 252,
     "titleDevanagari": "राधा नाम को आराध - श्री ललित किशोरी",
     "author": "श्री ललित किशोरी देव जी",
     "slug": "radha-naam-ko-aaradh",
@@ -5439,7 +5395,7 @@
   {
     "id": "jhulat-shyam-shyama-sang",
     "collectionId": "lalit-kishori-vani",
-    "index": 255,
+    "index": 253,
     "titleDevanagari": "झूलत श्याम श्यामा संग ।",
     "author": "श्री ललित किशोरी देव जी",
     "slug": "jhulat-shyam-shyama-sang",
@@ -5462,7 +5418,7 @@
   {
     "id": "chakori-cakh-hamare-hai-tihare-chand-se-mukh-par",
     "collectionId": "lalit-kishori-vani",
-    "index": 256,
+    "index": 254,
     "titleDevanagari": "चकोरी चख हमारे हैं तिहारे चांद से मुख पर ।",
     "author": "श्री ललित किशोरी देव जी",
     "slug": "chakori-cakh-hamare-hai-tihare-chand-se-mukh-par",
@@ -5489,7 +5445,7 @@
   {
     "id": "yamuna-pulin-kunj-gahvar-ki",
     "collectionId": "lalit-kishori-vani",
-    "index": 257,
+    "index": 255,
     "titleDevanagari": "यमुना पुलिन कुञ्ज गहवरकी",
     "author": "श्री ललित किशोरी देव जी",
     "slug": "yamuna-pulin-kunj-gahvar-ki",
@@ -5512,7 +5468,7 @@
   {
     "id": "skhi-sundr-syam-slauna",
     "collectionId": "lalit-kishori-vani",
-    "index": 258,
+    "index": 256,
     "titleDevanagari": "सखि सुन्दर स्याम सलौना",
     "author": "श्री ललित किशोरी देव जी",
     "slug": "skhi-sundr-syam-slauna",
@@ -5534,7 +5490,7 @@
   {
     "id": "shri-vrindavan-vaas-dijiye",
     "collectionId": "lalit-kishori-vani",
-    "index": 259,
+    "index": 257,
     "titleDevanagari": "श्रीवृन्दावन वास दीजिए",
     "author": "श्री ललित किशोरी देव जी",
     "slug": "shri-vrindavan-vaas-dijiye",
@@ -5557,7 +5513,7 @@
   {
     "id": "dekho-ri-yeh-nand-ka-chhora-barachi-maare-jata-hai-shri-lalit-kishori",
     "collectionId": "lalit-kishori-vani",
-    "index": 260,
+    "index": 258,
     "titleDevanagari": "देखो री यह नन्द का छोरा बरछी मारे जाता है - श्री ललित किशोरी",
     "author": "श्री ललित किशोरी देव जी",
     "slug": "dekho-ri-yeh-nand-ka-chhora-barachi-maare-jata-hai-shri-lalit-kishori",
@@ -5579,7 +5535,7 @@
   {
     "id": "mere-mn-sb-bhanti-bigari",
     "collectionId": "lalit-kishori-vani",
-    "index": 261,
+    "index": 259,
     "titleDevanagari": "मेरे मन सब भाँति बिगारी",
     "author": "श्री ललित किशोरी देव जी",
     "slug": "mere-mn-sb-bhanti-bigari",
@@ -5601,7 +5557,7 @@
   {
     "id": "jovan-jor-maror-bhounh-ki-lalit-kishori-vari-hai",
     "collectionId": "lalit-kishori-vani",
-    "index": 262,
+    "index": 260,
     "titleDevanagari": "जोवन जोर मरोर भौंह की, ललित किशोरी वारी हैं।",
     "author": "श्री ललित किशोरी देव जी",
     "slug": "jovan-jor-maror-bhounh-ki-lalit-kishori-vari-hai",
@@ -5622,7 +5578,7 @@
   {
     "id": "ab-bilamb-jin-karo-ladili-kripa-drishti-tuk-hero",
     "collectionId": "lalit-kishori-vani",
-    "index": 263,
+    "index": 261,
     "titleDevanagari": "अब बिलंब जिन करो लाडिली कृपादृष्टि टुक हेरो",
     "author": "श्री ललित किशोरी देव जी",
     "slug": "ab-bilamb-jin-karo-ladili-kripa-drishti-tuk-hero",
@@ -5645,7 +5601,7 @@
   {
     "id": "niko-lge-radhavr-pyaro",
     "collectionId": "lalit-kishori-vani",
-    "index": 264,
+    "index": 262,
     "titleDevanagari": "नीको लगे राधावर प्यारो ।",
     "author": "श्री ललित किशोरी देव जी",
     "slug": "niko-lge-radhavr-pyaro",
@@ -5667,7 +5623,7 @@
   {
     "id": "hori-khelo-to-kunjn-chlo-gori",
     "collectionId": "lalit-kishori-vani",
-    "index": 265,
+    "index": 263,
     "titleDevanagari": "होरी खेलो तो कुँजन चलो गोरी ।।",
     "author": "श्री ललित किशोरी देव जी",
     "slug": "hori-khelo-to-kunjn-chlo-gori",
@@ -5689,7 +5645,7 @@
   {
     "id": "yugal-chhabi-aaj-anup-bani",
     "collectionId": "lalit-kishori-vani",
-    "index": 266,
+    "index": 264,
     "titleDevanagari": "युगलछवि आज अनूप बनी",
     "author": "श्री ललित किशोरी देव जी",
     "slug": "yugal-chhabi-aaj-anup-bani",
@@ -5710,31 +5666,9 @@
     "verseNumber": 144
   },
   {
-    "id": "ldaiti-ju-ki-sahibi-atl-bni",
-    "collectionId": "lalit-kishori-vani",
-    "index": 267,
-    "titleDevanagari": "लड़ैती जू की साहिबी अटल बनी",
-    "author": "श्री ललित किशोरी देव जी",
-    "slug": "ldaiti-ju-ki-sahibi-atl-bni",
-    "verses": [
-      {
-        "stanzaNumber": 1,
-        "linesDevanagari": [
-          "लड़ैती जू की साहिबी अटल बनी ।",
-          "याही के सुख में सुख पावत, सुंदर स्याम धनी ॥",
-          "छिन छिन नई नई प्रीति करत अति, कापै परत गनी ।",
-          "श्री हरिदासी के संग विलसत, कुंज केलि अपनी ॥"
-        ]
-      }
-    ],
-    "chapterId": "ch-सामान्य पद",
-    "chapterName": "सामान्य पद",
-    "verseNumber": 145
-  },
-  {
     "id": "shribiharibiharin-ki-ri-mopai-shri-lalit-kishori-dev-ju-ki-vani",
     "collectionId": "lalit-kishori-vani",
-    "index": 268,
+    "index": 265,
     "titleDevanagari": "श्रीबिहारीबिहारिन की री मोपै यह छबि बरनी न जाइ - श्री ललित किशोरी देव जू की वाणी",
     "author": "श्री ललित किशोरी देव जी",
     "slug": "shribiharibiharin-ki-ri-mopai-shri-lalit-kishori-dev-ju-ki-vani",
@@ -5755,28 +5689,9 @@
     "verseNumber": 151
   },
   {
-    "id": "lalit-kishori-itt-utt-radhey-jit-dekhun-tit-radhey-hi-radhey",
-    "collectionId": "lalit-kishori-vani",
-    "index": 269,
-    "titleDevanagari": "ललित किशोरी इत-उत राधे जित देखौं मैं तित तित राधे",
-    "author": "श्री ललित किशोरी देव जी",
-    "slug": "lalit-kishori-itt-utt-radhey-jit-dekhun-tit-radhey-hi-radhey",
-    "verses": [
-      {
-        "stanzaNumber": 1,
-        "linesDevanagari": [
-          "ललित किशोरी इत-उत राधे जित देखौं मैं तित तित राधे॥"
-        ]
-      }
-    ],
-    "chapterId": "ch-सामान्य पद",
-    "chapterName": "सामान्य पद",
-    "verseNumber": 154
-  },
-  {
     "id": "jhota-dijo-smhar-ke-meri-sari-n-atke",
     "collectionId": "lalit-kishori-vani",
-    "index": 270,
+    "index": 266,
     "titleDevanagari": "झोटा दीजो सम्हार के, मेरी सारी न अटके",
     "author": "श्री ललित किशोरी देव जी",
     "slug": "jhota-dijo-smhar-ke-meri-sari-n-atke",
@@ -5799,7 +5714,7 @@
   {
     "id": "haun-na-bhayi-van-mridul-latari",
     "collectionId": "lalit-kishori-vani",
-    "index": 271,
+    "index": 267,
     "titleDevanagari": "हों न भई वन मृदुल लतारी",
     "author": "श्री ललित किशोरी देव जी",
     "slug": "haun-na-bhayi-van-mridul-latari",
@@ -5822,7 +5737,7 @@
   {
     "id": "yah-abhilash-ladeti-mori",
     "collectionId": "lalit-kishori-vani",
-    "index": 272,
+    "index": 268,
     "titleDevanagari": "यह अभिलाष लडैती मोरी,",
     "author": "श्री ललित किशोरी देव जी",
     "slug": "yah-abhilash-ladeti-mori",
@@ -5845,7 +5760,7 @@
   {
     "id": "shrivrinda-vipun-agaadh-shri-lalit-kishori-shri-lalit-kishori-dev-ju-ki-vani-siddhant-ki-saakhi-169",
     "collectionId": "lalit-kishori-vani",
-    "index": 273,
+    "index": 269,
     "titleDevanagari": "श्रीवृन्दा विपुन अगाध रस- श्री ललित किशोरी देव जू की वाणी, सिद्धांत की साखी (169)",
     "author": "श्री ललित किशोरी देव जी",
     "slug": "shrivrinda-vipun-agaadh-shri-lalit-kishori-shri-lalit-kishori-dev-ju-ki-vani-siddhant-ki-saakhi-169",
@@ -5864,7 +5779,7 @@
   {
     "id": "man-moh-liya-shaym-ne-bansi-ko-baja-ke",
     "collectionId": "lalit-kishori-vani",
-    "index": 274,
+    "index": 270,
     "titleDevanagari": "मन मोह लिया श्यामने बंसीको बजाके ।",
     "author": "श्री ललित किशोरी देव जी",
     "slug": "man-moh-liya-shaym-ne-bansi-ko-baja-ke",
@@ -5889,31 +5804,9 @@
     "verseNumber": 169
   },
   {
-    "id": "biharini-tereee-rng-rngi",
-    "collectionId": "lalit-kishori-vani",
-    "index": 275,
-    "titleDevanagari": "बिहारिनि तेरेई रंग रंगी",
-    "author": "श्री ललित किशोरी देव जी",
-    "slug": "biharini-tereee-rng-rngi",
-    "verses": [
-      {
-        "stanzaNumber": 1,
-        "linesDevanagari": [
-          "बिहारिनि तेरेई रंग रंगी ।",
-          "तेरेई हित में नित्य लडैति, तेरेई प्रेम पगी ॥",
-          "तेरे सुख में सुख पावत, तेरेई काम जगी।",
-          "तेरेई कृपा ते ललित किसोरी, हँसि हँसि कंठ लगी ॥"
-        ]
-      }
-    ],
-    "chapterId": "ch-सामान्य पद",
-    "chapterName": "सामान्य पद",
-    "verseNumber": 173
-  },
-  {
     "id": "swamini-houn-patitan-shirataj",
     "collectionId": "lalit-kishori-vani",
-    "index": 276,
+    "index": 271,
     "titleDevanagari": "स्वामिनि हौं पतितन शिरताज",
     "author": "श्री ललित किशोरी देव जी",
     "slug": "swamini-houn-patitan-shirataj",
@@ -5936,7 +5829,7 @@
   {
     "id": "dampati-darpan-hath-liye",
     "collectionId": "lalit-kishori-vani",
-    "index": 277,
+    "index": 272,
     "titleDevanagari": "दम्पति दर्पण हाथ लिये ।",
     "author": "श्री ललित किशोरी देव जी",
     "slug": "dampati-darpan-hath-liye",
@@ -5959,7 +5852,7 @@
   {
     "id": "vrindavan-avni-ali-karo-radhika-sor",
     "collectionId": "lalit-kishori-vani",
-    "index": 278,
+    "index": 273,
     "titleDevanagari": "वृन्दावन अवनी अली करो राधिका सोर",
     "author": "श्री ललित किशोरी देव जी",
     "slug": "vrindavan-avni-ali-karo-radhika-sor",
@@ -5982,31 +5875,9 @@
     "verseNumber": 183
   },
   {
-    "id": "biharini-ladili-rs-mati",
-    "collectionId": "lalit-kishori-vani",
-    "index": 279,
-    "titleDevanagari": "बिहारिनि लाडिली रस माती",
-    "author": "श्री ललित किशोरी देव जी",
-    "slug": "biharini-ladili-rs-mati",
-    "verses": [
-      {
-        "stanzaNumber": 1,
-        "linesDevanagari": [
-          "बिहारिनि लाडिली रस माती।",
-          "अति आनन्द भरी सुखरासी, मंद मंद मुसकाती॥",
-          "अद्भुत रूप कहत नहिं आवै, प्रीतम सँग किलकाती।",
-          "ललितकेलि तनमन मिलि विहरत, छिन छिन प्रति हुलसाती॥"
-        ]
-      }
-    ],
-    "chapterId": "ch-सामान्य पद",
-    "chapterName": "सामान्य पद",
-    "verseNumber": 184
-  },
-  {
     "id": "aisi-kripa-kachhu-karo-kishori",
     "collectionId": "lalit-kishori-vani",
-    "index": 280,
+    "index": 274,
     "titleDevanagari": "ऐसी कृपा कछु करो किशोरी",
     "author": "श्री ललित किशोरी देव जी",
     "slug": "aisi-kripa-kachhu-karo-kishori",
@@ -6029,7 +5900,7 @@
   {
     "id": "jhulan-yugal-kishor-ki-dil-mein-mere-basi-1",
     "collectionId": "lalit-kishori-vani",
-    "index": 281,
+    "index": 275,
     "titleDevanagari": "झूलन युगल किशोर की दिल में मेरे बसी।",
     "author": "श्री ललित किशोरी देव जी",
     "slug": "jhulan-yugal-kishor-ki-dil-mein-mere-basi-1",
@@ -6056,7 +5927,7 @@
   {
     "id": "mero-chhand-de-ancharava-main-to-nyari-jhulongi",
     "collectionId": "lalit-kishori-vani",
-    "index": 282,
+    "index": 276,
     "titleDevanagari": "मेरो छांडदे अंचरवा मैं तो न्यारी झुलोंगी।",
     "author": "श्री ललित किशोरी देव जी",
     "slug": "mero-chhand-de-ancharava-main-to-nyari-jhulongi",
@@ -6079,7 +5950,7 @@
   {
     "id": "bolau-ban-radhe-sukharasi",
     "collectionId": "lalit-kishori-vani",
-    "index": 283,
+    "index": 277,
     "titleDevanagari": "बोलौ बन राधे सुखरासी",
     "author": "श्री ललित किशोरी देव जी",
     "slug": "bolau-ban-radhe-sukharasi",
@@ -6102,7 +5973,7 @@
   {
     "id": "sda-bsai-vrindabipin-tje-n-kbhun-khet",
     "collectionId": "lalit-kishori-vani",
-    "index": 284,
+    "index": 278,
     "titleDevanagari": "सदा बसै वृन्दाबिपिन तजे न कबहूँ खेत",
     "author": "श्री ललित किशोरी देव जी",
     "slug": "sda-bsai-vrindabipin-tje-n-kbhun-khet",
@@ -6122,7 +5993,7 @@
   {
     "id": "radharaman-manohar-sundar-tinke-sang-nit-rahte-hai",
     "collectionId": "lalit-kishori-vani",
-    "index": 285,
+    "index": 279,
     "titleDevanagari": "राधारमण मनोहर सुन्दर तिनके संग नित रहते है ।",
     "author": "श्री ललित किशोरी देव जी",
     "slug": "radharaman-manohar-sundar-tinke-sang-nit-rahte-hai",
@@ -6145,7 +6016,7 @@
   {
     "id": "jugl-ang-rng-rngi-meri-ankhiyan",
     "collectionId": "lalit-kishori-vani",
-    "index": 286,
+    "index": 280,
     "titleDevanagari": "जुगल अंग रंग रंगी मेरी अँखियाँ।",
     "author": "श्री ललित किशोरी देव जी",
     "slug": "jugl-ang-rng-rngi-meri-ankhiyan",
@@ -6167,7 +6038,7 @@
   {
     "id": "tanman-hamaro-so-to-sabahi-ladaitiju-ko",
     "collectionId": "lalit-kishori-vani",
-    "index": 287,
+    "index": 281,
     "titleDevanagari": "तनमन हमारो सो तो सबही लडैतीजू को",
     "author": "श्री ललित किशोरी देव जी",
     "slug": "tanman-hamaro-so-to-sabahi-ladaitiju-ko",
@@ -6175,19 +6046,22 @@
       {
         "stanzaNumber": 1,
         "linesDevanagari": [
-          "तनमन हमारो सो तो सबही लडैतीजू को,जीवन हमारो वृषभानुजा दुलारी हैं। अधर अमृत पान रसना ललचाई,हाथ हू हमारे पद सेवा अधिकारी हैं॥ कोऊ पर ब्रह्म जगव्यापि निराकार कहो,ललित किशोरी वन कुंजन विहारी हैं। नैना हूँ हमारे मृगछौना हैं खिलौना वीर,पलकैं हमारी मग प्यारी की बुहारी हैं॥",
-          "- ललित किशोरी देव"
+          "तनमन हमारो सो तो सबही लडैतीजू को,"
+        ],
+        "linesTransliteration": [
+          "Tanman Hamaro So To Sabahi Ladaitiju Ko,"
         ]
       }
     ],
     "chapterId": "ch-सामान्य पद",
     "chapterName": "सामान्य पद",
-    "verseNumber": 220
+    "verseNumber": 220,
+    "hindiMeaning": "तनमन हमारो सो तो सबही लडैतीजू को,जीवन हमारो वृषभानुजा दुलारी हैं। अधर अमृत पान रसना ललचाई,हाथ हू हमारे पद सेवा अधिकारी हैं॥ कोऊ पर ब्रह्म जगव्यापि निराकार कहो,ललित किशोरी वन कुंजन विहारी हैं। नैना हूँ हमारे मृगछौना हैं खिलौना वीर,पलकैं हमारी मग प्यारी की बुहारी हैं॥"
   },
   {
     "id": "yugal-var-jhulat-de-galbahin",
     "collectionId": "lalit-kishori-vani",
-    "index": 288,
+    "index": 282,
     "titleDevanagari": "युगल वर झूलत दे गलबाहीं ।",
     "author": "श्री ललित किशोरी देव जी",
     "slug": "yugal-var-jhulat-de-galbahin",
@@ -6208,54 +6082,9 @@
     "verseNumber": 223
   },
   {
-    "id": "ldaiti-ju-teri-rngg-bhri-musikyani",
-    "collectionId": "lalit-kishori-vani",
-    "index": 289,
-    "titleDevanagari": "लडैती जू तेरी रङ्ग भरी मुसिक्यानि",
-    "author": "श्री ललित किशोरी देव जी",
-    "slug": "ldaiti-ju-teri-rngg-bhri-musikyani",
-    "verses": [
-      {
-        "stanzaNumber": 1,
-        "linesDevanagari": [
-          "लडैती जू तेरी रङ्ग भरी मुसिक्यानि।",
-          "तन मन अति आनंद बढावति, अद्भुत सुख की खानि॥",
-          "परम प्रवीन किसोरी राधे, अति जाननिमनि जानि।",
-          "श्रीरसिक सिरोमनि की निजु जीवनि, कुंजबिहारिनि रानि॥"
-        ]
-      }
-    ],
-    "chapterId": "ch-सामान्य पद",
-    "chapterName": "सामान्य पद",
-    "verseNumber": 228
-  },
-  {
-    "id": "shri-radharani-shrivan-drig-darsavo",
-    "collectionId": "lalit-kishori-vani",
-    "index": 290,
-    "titleDevanagari": "श्रीराधारानी श्रीवन दृग दरसावौ",
-    "author": "श्री ललित किशोरी देव जी",
-    "slug": "shri-radharani-shrivan-drig-darsavo",
-    "verses": [
-      {
-        "stanzaNumber": 1,
-        "linesDevanagari": [
-          "श्रीराधारानी श्रीवन दृग दरसावौ।",
-          "अंकित पग मग धूरि विपिनकी, मम अंगन परसावौ॥",
-          "ललित किशोरी रसिक लाल संग, सुरतिरंग बरसावौ।",
-          "उमहीं घटा विजुरिया लौंकत, जीरा जिनि तरसावौ॥",
-          "- ललित किशोरी देव"
-        ]
-      }
-    ],
-    "chapterId": "ch-सामान्य पद",
-    "chapterName": "सामान्य पद",
-    "verseNumber": 232
-  },
-  {
     "id": "pyari-mein-to-tihari-maliniyan",
     "collectionId": "lalit-kishori-vani",
-    "index": 291,
+    "index": 283,
     "titleDevanagari": "प्यारी मैं तो तिहारी मालिनियां",
     "author": "श्री ललित किशोरी देव जी",
     "slug": "pyari-mein-to-tihari-maliniyan",
@@ -6278,7 +6107,7 @@
   {
     "id": "shesha-o-suresha-tyon-ganesha",
     "collectionId": "lalit-kishori-vani",
-    "index": 292,
+    "index": 284,
     "titleDevanagari": "शेष ओ सुरेश त्यों गणेश ईश आदि देव",
     "author": "श्री ललित किशोरी देव जी",
     "slug": "shesha-o-suresha-tyon-ganesha",
@@ -6299,31 +6128,9 @@
     "verseNumber": 238
   },
   {
-    "id": "mere-pran-jivn-dhn-radhe",
-    "collectionId": "lalit-kishori-vani",
-    "index": 293,
-    "titleDevanagari": "मेरे प्रान जीवन धन राधे",
-    "author": "श्री ललित किशोरी देव जी",
-    "slug": "mere-pran-jivn-dhn-radhe",
-    "verses": [
-      {
-        "stanzaNumber": 1,
-        "linesDevanagari": [
-          "मेरे प्रान जीवन धन राधे ।",
-          "महा रंग रस रासि रसिकवर, अद्भुत रूप अगाधे ॥",
-          "ललित लाल कौ अति सुख दैनि, सब ही पुजवत साधे ।",
-          "श्रीहरिदास परम बडभागी, सहज सनेही लाधे ॥"
-        ]
-      }
-    ],
-    "chapterId": "ch-सामान्य पद",
-    "chapterName": "सामान्य पद",
-    "verseNumber": 240
-  },
-  {
     "id": "dekho-ri-yah-nand-ka-chhora-barchhi-mare-jata-hai",
     "collectionId": "lalit-kishori-vani",
-    "index": 294,
+    "index": 285,
     "titleDevanagari": "देखो री यह नंदका छोरा बरछी मारे जाता है।",
     "author": "श्री ललित किशोरी देव जी",
     "slug": "dekho-ri-yah-nand-ka-chhora-barchhi-mare-jata-hai",
@@ -6346,7 +6153,7 @@
   {
     "id": "bihari-kai-dai-meri-krkt-aankh-gulal",
     "collectionId": "lalit-kishori-vani",
-    "index": 295,
+    "index": 286,
     "titleDevanagari": "बिहारी काढ़ि दै मेरी (बेदरदी) करकत आँख गुलाल ।।",
     "author": "श्री ललित किशोरी देव जी",
     "slug": "bihari-kai-dai-meri-krkt-aankh-gulal",
@@ -6368,7 +6175,7 @@
   {
     "id": "bihari-kadhi-dai-meri-bedardi-kasakat-aankh-gulal",
     "collectionId": "lalit-kishori-vani",
-    "index": 296,
+    "index": 287,
     "titleDevanagari": "बिहारी काढ़ी दै मेरी (बेदरदी) कसकत आँख गुलाल",
     "author": "श्री ललित किशोरी देव जी",
     "slug": "bihari-kadhi-dai-meri-bedardi-kasakat-aankh-gulal",
@@ -6389,31 +6196,9 @@
     "verseNumber": 251
   },
   {
-    "id": "meri-biharini-meri-meri",
-    "collectionId": "lalit-kishori-vani",
-    "index": 297,
-    "titleDevanagari": "मेरी बिहारिनि मेरी मेरी",
-    "author": "श्री ललित किशोरी देव जी",
-    "slug": "meri-biharini-meri-meri",
-    "verses": [
-      {
-        "stanzaNumber": 1,
-        "linesDevanagari": [
-          "मेरी बिहारिनि मेरी मेरी ।",
-          "तन मन, मिलि विहरत रस माती, हँसि हँसि छिन छिन मो तन हेरी ॥",
-          "हित की जानि करै रुचि सोई, सदाई रहत प्रान सों भेरी ।",
-          "श्रीललितकिसोरी रसिक सिरोमनि, याही सुख में रहत अनेरी ॥"
-        ]
-      }
-    ],
-    "chapterId": "ch-सामान्य पद",
-    "chapterName": "सामान्य पद",
-    "verseNumber": 253
-  },
-  {
     "id": "koi-delbar-ki-dagar-bataye-de-re",
     "collectionId": "lalit-kishori-vani",
-    "index": 298,
+    "index": 288,
     "titleDevanagari": "कोई दिलबर की डगर बताय दे रे ।",
     "author": "श्री ललित किशोरी देव जी",
     "slug": "koi-delbar-ki-dagar-bataye-de-re",
@@ -6436,7 +6221,7 @@
   {
     "id": "chalo-piya-bahi-kadam-tere-jhule",
     "collectionId": "lalit-kishori-vani",
-    "index": 299,
+    "index": 289,
     "titleDevanagari": "चलो पिया बाही कदम तेरे झूलै।",
     "author": "श्री ललित किशोरी देव जी",
     "slug": "chalo-piya-bahi-kadam-tere-jhule",
@@ -6459,7 +6244,7 @@
   {
     "id": "jugul-rsik-ke-drs-ko-naina-ati-aturat",
     "collectionId": "lalit-kishori-vani",
-    "index": 300,
+    "index": 290,
     "titleDevanagari": "जुगुल रसिक के दरस को,नैना अति अतुरात",
     "author": "श्री ललित किशोरी देव जी",
     "slug": "jugul-rsik-ke-drs-ko-naina-ati-aturat",
@@ -6487,7 +6272,7 @@
   {
     "id": "gori-tere-naina-be-rsile",
     "collectionId": "lalit-kishori-vani",
-    "index": 301,
+    "index": 291,
     "titleDevanagari": "गोरी तेरे नैना बड़े रसीले ।।",
     "author": "श्री ललित किशोरी देव जी",
     "slug": "gori-tere-naina-be-rsile",
@@ -6507,32 +6292,9 @@
     "verseNumber": 271
   },
   {
-    "id": "yeho-swamini-gajgamini-manbhamini",
-    "collectionId": "lalit-kishori-vani",
-    "index": 302,
-    "titleDevanagari": "येहो स्वामिनि गजगामिनि मनभामिनि",
-    "author": "श्री ललित किशोरी देव जी",
-    "slug": "yeho-swamini-gajgamini-manbhamini",
-    "verses": [
-      {
-        "stanzaNumber": 1,
-        "linesDevanagari": [
-          "येहो स्वामिनि गजगामिनि मनभामिनि, रसिया लाल तिहारो।",
-          "करुनादीठ नीठ अवलोको, दीनदसा मेरी निरवारो॥",
-          "ललितकिशोरी श्रीवनवीथिन, रेनु बनाय सीस पग धारो।",
-          "तरसतहै ब्रज देखनको दृग, याते दुख और कह भारो॥",
-          "- ललित किशोरी देव"
-        ]
-      }
-    ],
-    "chapterId": "ch-सामान्य पद",
-    "chapterName": "सामान्य पद",
-    "verseNumber": 273
-  },
-  {
     "id": "tn-mn-vchnni-ladili-meri-jivn-pran",
     "collectionId": "lalit-kishori-vani",
-    "index": 303,
+    "index": 292,
     "titleDevanagari": "तन मन वचननि लाड़िली मेरी जीवन प्रान",
     "author": "श्री ललित किशोरी देव जी",
     "slug": "tn-mn-vchnni-ladili-meri-jivn-pran",
@@ -6552,7 +6314,7 @@
   {
     "id": "yugal-chhavi-aaj-anoop-bani",
     "collectionId": "lalit-kishori-vani",
-    "index": 304,
+    "index": 293,
     "titleDevanagari": "युगल छवि आज अनूप बनी",
     "author": "श्री ललित किशोरी देव जी",
     "slug": "yugal-chhavi-aaj-anoop-bani",
@@ -6573,31 +6335,9 @@
     "verseNumber": 286
   },
   {
-    "id": "dekho-ri-yh-nnd-ka-chhora-brchhi-mare-jata-hai",
-    "collectionId": "lalit-kishori-vani",
-    "index": 305,
-    "titleDevanagari": "देखो री यह नन्द का छोरा बरछी मारे जाता है ।",
-    "author": "श्री ललित किशोरी देव जी",
-    "slug": "dekho-ri-yh-nnd-ka-chhora-brchhi-mare-jata-hai",
-    "verses": [
-      {
-        "stanzaNumber": 1,
-        "linesDevanagari": [
-          "देखो री यह नन्द का छोरा बरछी मारे जाता है ।",
-          "बरछी सी तिरछी चितवन की पैनी छुरी चलाता है ॥",
-          "हमको घायल देख बेदरदी मन्द मन्द मुस्काता है ।",
-          "‘ललित किशोरी' जख्म जिगर पर नोनपुरी बुरकाता है ॥"
-        ]
-      }
-    ],
-    "chapterId": "ch-सामान्य पद",
-    "chapterName": "सामान्य पद",
-    "verseNumber": 290
-  },
-  {
     "id": "gour-shyam-badnarvind-par-jisko-veer-machalte-dekha",
     "collectionId": "lalit-kishori-vani",
-    "index": 306,
+    "index": 294,
     "titleDevanagari": "गौर श्याम बदनारविंद पर जिसको वीर मचलते देखा।",
     "author": "श्री ललित किशोरी देव जी",
     "slug": "gour-shyam-badnarvind-par-jisko-veer-machalte-dekha",
@@ -6620,7 +6360,7 @@
   {
     "id": "jhoka-dijo-samhar-ke-meri-sari-na-latke",
     "collectionId": "lalit-kishori-vani",
-    "index": 307,
+    "index": 295,
     "titleDevanagari": "झोका दीजो सम्हार के मेरी सारी न लटके ।",
     "author": "श्री ललित किशोरी देव जी",
     "slug": "jhoka-dijo-samhar-ke-meri-sari-na-latke",
@@ -6640,7 +6380,7 @@
   {
     "id": "chail-rang-dar-gayo-mori-beer",
     "collectionId": "lalit-kishori-vani",
-    "index": 308,
+    "index": 296,
     "titleDevanagari": "छैल रंग डार गयो मोरी बीर ।",
     "author": "श्री ललित किशोरी देव जी",
     "slug": "chail-rang-dar-gayo-mori-beer",
@@ -6659,55 +6399,5 @@
     "chapterId": "ch-सामान्य पद",
     "chapterName": "सामान्य पद",
     "verseNumber": 300
-  },
-  {
-    "id": "mere-manhin-hulas-swamini-shrivan-surakh-lahonngi",
-    "collectionId": "lalit-kishori-vani",
-    "index": 309,
-    "titleDevanagari": "मेरे मनहिं हुलास स्वामिनी श्रीवन सुरख लहोंगी",
-    "author": "श्री ललित किशोरी देव जी",
-    "slug": "mere-manhin-hulas-swamini-shrivan-surakh-lahonngi",
-    "verses": [
-      {
-        "stanzaNumber": 1,
-        "linesDevanagari": [
-          "मेरे मनहिं हुलास स्वामिनी, श्रीवन सुरख लहोंगी ।",
-          "कोर कटाक्ष विहारिनि तेरे, निधुवन कोन गहोंगी ॥",
-          "कवहुँक सेवाकुंज कदमतर, राधा नाम कहोंगी।",
-          "फिरिफिरि श्रीवन ललितकिशोरी, अलि अरविंद रहोंगी ॥",
-          "- ललित किशोरी देव"
-        ]
-      }
-    ],
-    "chapterId": "ch-सामान्य पद",
-    "chapterName": "सामान्य पद",
-    "verseNumber": 301
-  },
-  {
-    "id": "jhulan-yugal-kishor-ki-dil-mein-mere-basi",
-    "collectionId": "lalit-kishori-vani",
-    "index": 310,
-    "titleDevanagari": "झूलन युगल किशोरकी दिल में मेरे बसी ।",
-    "author": "श्री ललित किशोरी देव जी",
-    "slug": "jhulan-yugal-kishor-ki-dil-mein-mere-basi",
-    "verses": [
-      {
-        "stanzaNumber": 1,
-        "linesDevanagari": [
-          "झूलन युगल किशोरकी दिल में मेरे बसी ।",
-          "बैठे है रंग हिडोरना करते हैं रसमसी ॥",
-          "फहरात पीत पटुका दुपटा जो छोरदार।",
-          "शिर पै सुरंग सारी प्यारीके क्या लसी ॥",
-          "बेसर बुलाक बेनी बेदीजो भाल पे ।",
-          "हीरोका हार पर पै कटि काछनी कसी ॥",
-          "जोवनकेजोर शोरसो रमकें बढावती ।",
-          "ललिता किशोरी श्यामकी छविदेखके हँसी ॥",
-          "- ललित किशोरी देव"
-        ]
-      }
-    ],
-    "chapterId": "ch-सामान्य पद",
-    "chapterName": "सामान्य पद",
-    "verseNumber": 302
   }
 ]

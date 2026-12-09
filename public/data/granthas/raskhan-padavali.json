@@ -5342,32 +5342,9 @@
     "verseNumber": 204
   },
   {
-    "id": "biography-of-raskhan",
-    "collectionId": "raskhan-padavali",
-    "index": 224,
-    "titleDevanagari": "श्री रसखान की जीवनी",
-    "author": "श्री रसखान जी",
-    "slug": "biography-of-raskhan",
-    "verses": [
-      {
-        "stanzaNumber": 1,
-        "linesDevanagari": [
-          "जन्म और बाल्यकाल :",
-          "रसखान का जन्म सन् 1548 में हुआ माना जाता है। उनका मूल नाम सैयद इब्राहिम खान था और वे दिल्ली के आस-पास के रहने वाले थे। इनका परिवार भी भगवतभक्त था। रसखान को माता पिता के स्नेह के साथ साथ सुख ऐश्वर्य भी मिले। घर में कोई अभाव नही था।",
-          "चूँकि परिवार भर में भगवत भक्ति के संस्कार थे ,इस कारण रसखान को भी बचपन में धार्मिक जिज्ञासा विरासत में मिली थी। बृज के ठाकुर नटवरनागर नन्द किशोर भगवान कृष्ण पर इनकी अगाध श्रद्धा थी।",
-          "‘प्रेमवाटिका' के निम्नांकित दोहे -",
-          "जन्म और बचपन: माना जाता है कि रसखान का जन्म 1548 में हुआ था। उनका मूल नाम सैयद इब्राहिम खान था और वह दिल्ली के आसपास के रहने वाले थे। उनका परिवार भी भगवान का भक्त था। रसखान को माता-पिता के प्रेम के साथ-साथ सुख-समृद्धि भी प्राप्त हुई। घर में कोई कमी नहीं थी. चंकी परिवार में ईश्वर भक्ति के संस्कार थे इसलिए रसखान को भी बचपन में धार्मिक जिज्ञासा विरासत में मिली। बृज के ठाकुर नटवरनागर नंद किशोर की भगवान कृष्ण में अगाध आस्था थी। 'प्रेमवाटिका' के निर्माण पर दोहे -"
-        ]
-      }
-    ],
-    "chapterId": "ch-सामान्य पद",
-    "chapterName": "सामान्य पद",
-    "verseNumber": 206
-  },
-  {
     "id": "sun-ri-piy-mohan-ki-batiyan-ati-dhith-bhayo-nahin-kan-karai",
     "collectionId": "raskhan-padavali",
-    "index": 225,
+    "index": 224,
     "titleDevanagari": "सुनरी पिय मोहन की बतियां अति ढीठ भयो नहिं कान करै",
     "author": "श्री रसखान जी",
     "slug": "sun-ri-piy-mohan-ki-batiyan-ati-dhith-bhayo-nahin-kan-karai",
@@ -5390,7 +5367,7 @@
   {
     "id": "ladli-lal-lrtri-lkhisai-ali-punjni-kunjni-men-chhvi-gadhi",
     "collectionId": "raskhan-padavali",
-    "index": 226,
+    "index": 225,
     "titleDevanagari": "लाडली लाल लर्तृ लखिसै अलि, पुन्जनि कुन्जनी में छवि गाढ़ी",
     "author": "श्री रसखान जी",
     "slug": "ladli-lal-lrtri-lkhisai-ali-punjni-kunjni-men-chhvi-gadhi",
@@ -5412,7 +5389,7 @@
   {
     "id": "kshir-ju-chahat-cheer-gahe",
     "collectionId": "raskhan-padavali",
-    "index": 227,
+    "index": 226,
     "titleDevanagari": "क्षीर जु चाहत चीर गहे",
     "author": "श्री रसखान जी",
     "slug": "kshir-ju-chahat-cheer-gahe",
@@ -5435,7 +5412,7 @@
   {
     "id": "kaha-raskhan-sukh-sampati-sumar",
     "collectionId": "raskhan-padavali",
-    "index": 228,
+    "index": 227,
     "titleDevanagari": "कहा रसखान सुख संपति सुमार",
     "author": "श्री रसखान जी",
     "slug": "kaha-raskhan-sukh-sampati-sumar",
@@ -5458,7 +5435,7 @@
   {
     "id": "mor-ke-chndn-mor-bnyau-din-dulh-he-ali-nnd-ko-nnd",
     "collectionId": "raskhan-padavali",
-    "index": 229,
+    "index": 228,
     "titleDevanagari": "मोर के चंदन मोर बन्यौ दिन दूलह हे अली नंद को नंद",
     "author": "श्री रसखान जी",
     "slug": "mor-ke-chndn-mor-bnyau-din-dulh-he-ali-nnd-ko-nnd",
@@ -5480,7 +5457,7 @@
   {
     "id": "adhr-lgai-rs-pyai-bansuri-bjaee",
     "collectionId": "raskhan-padavali",
-    "index": 230,
+    "index": 229,
     "titleDevanagari": "अधर लगाइ रस प्याइ बाँसुरी बजाई",
     "author": "श्री रसखान जी",
     "slug": "adhr-lgai-rs-pyai-bansuri-bjaee",
@@ -5502,7 +5479,7 @@
   {
     "id": "ya-lakuti-aru-kamariya-par-raj-tihun-pur-ko-taji-daraun-shri-raskhan",
     "collectionId": "raskhan-padavali",
-    "index": 231,
+    "index": 230,
     "titleDevanagari": "या लकुटी अरु कामरिया पर राज तिहूँ पुर को तजि डारौं - श्री रसखान",
     "author": "श्री रसखान जी",
     "slug": "ya-lakuti-aru-kamariya-par-raj-tihun-pur-ko-taji-daraun-shri-raskhan",
@@ -5525,7 +5502,7 @@
   {
     "id": "aayo-huto-niyre-rskhani-kha-khun-tu-n-gee-vhi-thaiyan",
     "collectionId": "raskhan-padavali",
-    "index": 232,
+    "index": 231,
     "titleDevanagari": "आयो हुतो नियरे रसखानि कहा कहुं तू न गई वहि ठैयाँ",
     "author": "श्री रसखान जी",
     "slug": "aayo-huto-niyre-rskhani-kha-khun-tu-n-gee-vhi-thaiyan",
@@ -5547,7 +5524,7 @@
   {
     "id": "vairin-ten-ten-barji-na-rahe-abahin-ghar-bahar-vair-badhaigo",
     "collectionId": "raskhan-padavali",
-    "index": 233,
+    "index": 232,
     "titleDevanagari": "वैरिन तें तें बरजी न रहे अबहीं घर बाहर वैर बढैगो",
     "author": "श्री रसखान जी",
     "slug": "vairin-ten-ten-barji-na-rahe-abahin-ghar-bahar-vair-badhaigo",
@@ -5570,7 +5547,7 @@
   {
     "id": "lok-ki-laj-taji-tabahin",
     "collectionId": "raskhan-padavali",
-    "index": 234,
+    "index": 233,
     "titleDevanagari": "लोक कि लाज तजी तबहीं",
     "author": "श्री रसखान जी",
     "slug": "lok-ki-laj-taji-tabahin",
@@ -5593,7 +5570,7 @@
   {
     "id": "manush-hohun-vahi-raskhani",
     "collectionId": "raskhan-padavali",
-    "index": 235,
+    "index": 234,
     "titleDevanagari": "मानुष होहुँ वही रसखानि",
     "author": "श्री रसखान जी",
     "slug": "manush-hohun-vahi-raskhani",
@@ -5616,7 +5593,7 @@
   {
     "id": "mohan-ke-manbhay-gayo-ik",
     "collectionId": "raskhan-padavali",
-    "index": 236,
+    "index": 235,
     "titleDevanagari": "मोहन के मनभाय गयो इक",
     "author": "श्री रसखान जी",
     "slug": "mohan-ke-manbhay-gayo-ik",
@@ -5639,7 +5616,7 @@
   {
     "id": "sundar-shyam-siromani-mohan-shri-raskhan-raskhan-ratnavali",
     "collectionId": "raskhan-padavali",
-    "index": 237,
+    "index": 236,
     "titleDevanagari": "भटू सुन्दर स्याम सिरोमनि मोहन - श्री रसखान",
     "author": "श्री रसखान जी",
     "slug": "sundar-shyam-siromani-mohan-shri-raskhan-raskhan-ratnavali",
@@ -5661,7 +5638,7 @@
   {
     "id": "sampati-son-sakuchavai-kuberahi",
     "collectionId": "raskhan-padavali",
-    "index": 238,
+    "index": 237,
     "titleDevanagari": "संपति सों सकुचावै कुबेरहि",
     "author": "श्री रसखान जी",
     "slug": "sampati-son-sakuchavai-kuberahi",
@@ -5684,7 +5661,7 @@
   {
     "id": "kanh-bhay-bas-bansuri-ke-ab-kon-sakhi-hamko-chahihai",
     "collectionId": "raskhan-padavali",
-    "index": 239,
+    "index": 238,
     "titleDevanagari": "कान्ह भये बस बांसुरी के, अब कौन सखी, हमकौं चहिहै।",
     "author": "श्री रसखान जी",
     "slug": "kanh-bhay-bas-bansuri-ke-ab-kon-sakhi-hamko-chahihai",
@@ -5707,7 +5684,7 @@
   {
     "id": "jab-kanh-bhaye-bas-bansuri-ke-ab-kaun-sakhi-hamko-chahi-hai",
     "collectionId": "raskhan-padavali",
-    "index": 240,
+    "index": 239,
     "titleDevanagari": "जब कान्ह भये बश बांसुरीके अब कौन सखी हमको चहि है",
     "author": "श्री रसखान जी",
     "slug": "jab-kanh-bhaye-bas-bansuri-ke-ab-kaun-sakhi-hamko-chahi-hai",
@@ -5730,7 +5707,7 @@
   {
     "id": "kaisa-hai-yh-desh-nigora-jgt-hori-brj-hora",
     "collectionId": "raskhan-padavali",
-    "index": 241,
+    "index": 240,
     "titleDevanagari": "कैसा है यह देश निगोरा, जगत होरी ब्रज होरा ।।",
     "author": "श्री रसखान जी",
     "slug": "kaisa-hai-yh-desh-nigora-jgt-hori-brj-hora",
@@ -5757,7 +5734,7 @@
   {
     "id": "bipul-biharinidasi-tain-ab-chhin-chhin-man-anand",
     "collectionId": "raskhan-padavali",
-    "index": 242,
+    "index": 241,
     "titleDevanagari": "बिपुल बिहारिनिदासि तैं अब छिन छिन मन आनंद",
     "author": "श्री रसखान जी",
     "slug": "bipul-biharinidasi-tain-ab-chhin-chhin-man-anand",
@@ -5780,7 +5757,7 @@
   {
     "id": "khelt-phag-suhag-bhri-anuraghin-laln-ke-dhri-kai",
     "collectionId": "raskhan-padavali",
-    "index": 243,
+    "index": 242,
     "titleDevanagari": "खेलत फाग सुहाग भरी, अनुरागहिं लालन के धरि कै",
     "author": "श्री रसखान जी",
     "slug": "khelt-phag-suhag-bhri-anuraghin-laln-ke-dhri-kai",
@@ -5802,7 +5779,7 @@
   {
     "id": "ko-rijhwarin-so-raskhan",
     "collectionId": "raskhan-padavali",
-    "index": 244,
+    "index": 243,
     "titleDevanagari": "को रिझवारिन सो रसखान",
     "author": "श्री रसखान जी",
     "slug": "ko-rijhwarin-so-raskhan",
@@ -5825,7 +5802,7 @@
   {
     "id": "kaun-thagori-kari-hari-aaj-bajay-ke-bansuriya-ras-bheeni",
     "collectionId": "raskhan-padavali",
-    "index": 245,
+    "index": 244,
     "titleDevanagari": "कौन ठगोरी करी हरि आज बजायके बांसुरिया रस भीनी",
     "author": "श्री रसखान जी",
     "slug": "kaun-thagori-kari-hari-aaj-bajay-ke-bansuriya-ras-bheeni",
@@ -5848,7 +5825,7 @@
   {
     "id": "ladili-lal-lasain-lakhiye",
     "collectionId": "raskhan-padavali",
-    "index": 246,
+    "index": 245,
     "titleDevanagari": "लाडिली लाल लसैं लखिये",
     "author": "श्री रसखान जी",
     "slug": "ladili-lal-lasain-lakhiye",
@@ -5871,7 +5848,7 @@
   {
     "id": "ek-dina-murali-dhun-mein-raskhan-liye-un-naam-hamaro",
     "collectionId": "raskhan-padavali",
-    "index": 247,
+    "index": 246,
     "titleDevanagari": "एक दिना मुरली धुन में रसखान लिये उन नाम हमारौ ।",
     "author": "श्री रसखान जी",
     "slug": "ek-dina-murali-dhun-mein-raskhan-liye-un-naam-hamaro",
@@ -5894,7 +5871,7 @@
   {
     "id": "main-manohar-bain-bade-sakhi-shri-raskhan",
     "collectionId": "raskhan-padavali",
-    "index": 248,
+    "index": 247,
     "titleDevanagari": "मैन मनोहर बैन बड़े सखि - श्री रसखान",
     "author": "श्री रसखान जी",
     "slug": "main-manohar-bain-bade-sakhi-shri-raskhan",
@@ -5916,7 +5893,7 @@
   {
     "id": "gunj-garen-sir-morpakha",
     "collectionId": "raskhan-padavali",
-    "index": 249,
+    "index": 248,
     "titleDevanagari": "गुञ्ज गरें सिर मोरपखा",
     "author": "श्री रसखान जी",
     "slug": "gunj-garen-sir-morpakha",
@@ -5939,7 +5916,7 @@
   {
     "id": "vaa-muskaan-pai-praan-diyo",
     "collectionId": "raskhan-padavali",
-    "index": 250,
+    "index": 249,
     "titleDevanagari": "वा मुसकान पै प्रान दियौ",
     "author": "श्री रसखान जी",
     "slug": "vaa-muskaan-pai-praan-diyo",
@@ -5962,7 +5939,7 @@
   {
     "id": "morpkha-murli-bnmal-lkhyau-hiy-mai-hiyra-umhyo-ri",
     "collectionId": "raskhan-padavali",
-    "index": 251,
+    "index": 250,
     "titleDevanagari": "मोरपखा मुरली बनमाल, लख्यौ हिय मै हियरा उमह्यो री",
     "author": "श्री रसखान जी",
     "slug": "morpkha-murli-bnmal-lkhyau-hiy-mai-hiyra-umhyo-ri",

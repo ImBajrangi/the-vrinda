@@ -8,7 +8,7 @@
   "deity": "Sanatana Deities",
   "deityDevanagari": "सनातन आराध्य",
   "author": "सनातन उपासना परंपरा",
-  "totalVerses": 9,
+  "totalVerses": 8,
   "durationMinutes": 3,
   "stanzas": [
     {
@@ -77,12 +77,6 @@
       "textDevanagari": [
         "म्हारे सर पर है मैया जी रो हाथ,",
         "कोई तो म्हारो कई करसी ॥"
-      ]
-    },
-    {
-      "stanzaNumber": 9,
-      "textDevanagari": [
-        "दुर्गा चालीसा | आरती: जय अम्बे गौरी, मैया जय श्यामा गौरी | आरती: अम्बे तू है जगदम्बे काली | महिषासुरमर्दिनि स्तोत्रम् | माता के भजन"
       ]
     }
   ],
