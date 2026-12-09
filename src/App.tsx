@@ -890,6 +890,7 @@ export function App({
     });
   }, []);
 
+  const resolvedInitialPadKeyRef = useRef<string | null>(null);
   useEffect(() => {
     const padIdToFind =
       initialPadId ||
@@ -898,13 +899,17 @@ export function App({
         ? new URLSearchParams(window.location.search).get('pad') || undefined
         : undefined);
     let foundPad: ReturnType<typeof SacredDatabase.getPadById>;
-    if (padIdToFind) {
+    if (padIdToFind && resolvedInitialPadKeyRef.current !== padIdToFind) {
       foundPad = SacredDatabase.getPadById(padIdToFind);
-      if (foundPad) setCurrentPad(foundPad);
+      if (foundPad) {
+        resolvedInitialPadKeyRef.current = padIdToFind;
+        setCurrentPad(foundPad);
+      }
     }
     if (typeof window !== 'undefined') {
       const targetReady =
         !padIdToFind ||
+        resolvedInitialPadKeyRef.current === padIdToFind ||
         Boolean(foundPad) ||
         (currentPad && (currentPad.id === padIdToFind || currentPad.slug === padIdToFind));
       if (targetReady) {

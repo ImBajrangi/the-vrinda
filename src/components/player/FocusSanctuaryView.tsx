@@ -58,6 +58,7 @@ export const FocusSanctuaryView: React.FC<FocusSanctuaryViewProps> = ({
   musicSnap,
   layerMixer = generativeFocusEngine,
 }) => {
+  if (typeof window !== 'undefined') (window as unknown as { __vrindTrackRender?: (k: string) => void }).__vrindTrackRender?.('FocusSanctuaryView');
   const [genSnap, setGenSnap] = useState<GenerativeFocusSnapshot>(() => generativeFocusEngine.getSnapshot());
   const [pendingModeReq, setPendingModeReq] = useState(0);
   const modeReqCounterRef = useRef(0);
@@ -502,7 +503,7 @@ export const FocusSanctuaryView: React.FC<FocusSanctuaryViewProps> = ({
       tabIndex={-1}
       onKeyDown={handleSanctuaryKeyDown}
       data-testid="focus-sanctuary-view"
-      className="space-y-3 max-h-[380px] overflow-y-auto pr-0.5 focus:outline-none"
+      className="space-y-3 focus:outline-none"
     >
       {/* 1. State Pill (debounced aria-live polite) + 2. One Big Play/Pause + 6. Visualizer Toggle */}
       <div className="rounded-[20px] bg-white dark:bg-[#191410] border border-amber-900/10 dark:border-[#3A3024] p-3.5 space-y-3">
@@ -751,13 +752,13 @@ export const FocusSanctuaryView: React.FC<FocusSanctuaryViewProps> = ({
               onClick={toggleWakeLock}
               aria-pressed={wakeLockEnabled}
               title="Keep screen awake while playing"
-              className={`min-h-[36px] px-2.5 rounded-full text-[10.5px] font-serif inline-flex items-center gap-1 cursor-pointer border ${
+              className={`min-h-[36px] px-2.5 rounded-full text-[10.5px] font-serif inline-flex items-center gap-1 cursor-pointer border whitespace-nowrap shrink-0 ${
                 wakeLockEnabled
                   ? 'bg-[#FEF08A] text-[#422006] vrind-on-gold border-amber-400 font-semibold'
                   : 'bg-[#FAF6EE] dark:bg-[#221B14] text-[#5C4B3B] dark:text-[#C4B9A8] border-amber-900/10 dark:border-[#3A3024]'
               }`}
             >
-              <Sun className="w-3 h-3" />
+              <Sun className="w-3 h-3 shrink-0" />
               <span>Keep screen on</span>
             </button>
             <span

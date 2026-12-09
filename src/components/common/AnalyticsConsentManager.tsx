@@ -62,7 +62,7 @@ export function AnalyticsConsentManager({
   return (
     <aside
       aria-label="Analytics privacy choices"
-      className={`fixed inset-x-0 ${mobileBottomClass} md:left-5 md:right-auto z-[55] px-2.5 max-w-md w-full mx-auto md:w-auto md:max-w-[390px] md:px-0 pointer-events-none transition-[bottom] duration-[340ms] ease-[cubic-bezier(0.22,1,0.36,1)]`}
+      className={`fixed inset-x-0 ${mobileBottomClass} md:left-5 md:right-auto z-[40] px-2.5 max-w-md w-full mx-auto md:w-auto md:max-w-[390px] md:px-0 pointer-events-none transition-[bottom] duration-[340ms] ease-[cubic-bezier(0.22,1,0.36,1)]`}
     >
       {/* Concentric geometry: outer rounded-[24px], padding p-3 -> inner pill actions rounded-full, zero heavy shadows */}
       <div className="pointer-events-auto w-full max-w-[368px] mx-auto md:max-w-none rounded-[24px] border border-amber-900/12 dark:border-[#3A3024] bg-[#FFFDF9] dark:bg-[#171310] p-3 sm:p-3.5">

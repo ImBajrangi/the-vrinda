@@ -102,6 +102,7 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
   onOpenAuthModal,
   onOpenAdminCms,
 }) => {
+  if (typeof window !== 'undefined') (window as unknown as { __vrindTrackRender?: (k: string) => void }).__vrindTrackRender?.('FloatingAudioPlayer');
   const [isClosing, setIsClosing] = useState(false);
   const [isQueueOpen, setIsQueueOpen] = useState(false);
   const [sheetView, setSheetView] = useState<'recitation' | 'music'>(initialSheetView);
@@ -363,24 +364,26 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
   const activeTransportBuffering = isAmbientPrimaryMode ? musicSnap.isBuffering : isBuffering;
 
   const hideCollapsedForKeyboard = isKeyboardOpen && !isQueueOpen;
+  const dockBottomClass =
+    isNavVisible && !isKeyboardOpen
+      ? 'bottom-[76px] md:bottom-5'
+      : 'bottom-2.5 min-[380px]:bottom-3.5 md:bottom-5';
   const effectiveDockOffsetClass = hideCollapsedForKeyboard
     ? 'translate-y-[calc(100%+28px)] opacity-0 md:translate-y-0 md:opacity-100 duration-[220ms] ease-[cubic-bezier(0.4,0,0.2,1)]'
-    : isNavVisible && !isKeyboardOpen
-      ? '-translate-y-[72px] md:translate-y-0 opacity-100 duration-[320ms] ease-[cubic-bezier(0.22,1,0.36,1)]'
-      : 'translate-y-0 opacity-100 duration-[260ms] ease-[cubic-bezier(0.22,1,0.36,1)]';
+    : 'translate-y-0 opacity-100 duration-[260ms] ease-[cubic-bezier(0.22,1,0.36,1)]';
 
   return (
-    // Relative GPU anchor: 10px gap above FloatingNavbar when visible, hides or drops flush when mobile keyboard opens
+    // Relative GPU anchor: clean vertical clearance above FloatingNavbar so bottom primary transport bar is never clipped off-screen
     <aside
       aria-label="Floating Audio Player"
       data-nosnippet="true"
       data-nav-visible={isNavVisible && !isKeyboardOpen ? 'true' : 'false'}
       data-audio-src={audioSrc || (isSpeechMode ? 'speech:hi-IN' : '')}
-      className={`fixed bottom-2.5 min-[380px]:bottom-3.5 md:bottom-5 left-3 right-3 sm:left-4 sm:right-4 md:left-auto md:right-5 max-w-[366px] md:max-w-[396px] md:w-[396px] mx-auto md:mx-0 z-[45] pointer-events-none transform-gpu will-change-transform ${effectiveDockOffsetClass} transition-[transform,opacity]`}
+      className={`fixed ${dockBottomClass} left-3 right-3 sm:left-4 sm:right-4 md:left-auto md:right-5 max-w-[366px] md:max-w-[396px] md:w-[396px] mx-auto md:mx-0 z-[45] pointer-events-none transform-gpu will-change-transform ${effectiveDockOffsetClass} transition-[bottom,transform,opacity]`}
     >
       <div
         className={`${hideCollapsedForKeyboard ? 'pointer-events-none md:pointer-events-auto' : 'pointer-events-auto'} relative bg-white border border-neutral-900/[0.06] shadow-[0_8px_28px_rgba(24,24,27,0.10),0_2px_6px_rgba(0,0,0,0.03)] text-[#18181B] overflow-hidden p-[6px] ${
-          isQueueOpen ? 'rounded-[28px] max-h-[calc(100dvh-148px)] md:max-h-[min(72dvh,540px)] flex flex-col' : 'rounded-full'
+          isQueueOpen ? 'rounded-[28px] max-h-[calc(100dvh-100px)] md:max-h-[min(78dvh,560px)] flex flex-col' : 'rounded-full'
         } ${isClosing ? 'apple-view-exit' : 'apple-view-enter'}`}
       >
         {/* Soft Cylindrical / Circular Warm Sanctuary Queue & Controls Sheet */}
@@ -804,8 +807,8 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
           </div>
         )}
 
-        {/* Calm Primary Cylindrical Bar (Exact 56px sibling to bottom nav dock) */}
-        <div className="flex items-center justify-between gap-2 h-[44px] shrink-0">
+        {/* Calm Primary Cylindrical Bar (Exact 56px sibling to bottom nav dock, always pinned & accessible) */}
+        <div className="flex items-center justify-between gap-2 min-h-[44px] pt-0.5 shrink-0 relative z-20">
           {/* Material 3 Circular Progress Track Framing Inner Sunlit Coin -> Tap opens Full Pad Lyrics */}
           <button
             type="button"
@@ -865,8 +868,9 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
           <button
             type="button"
             onClick={() => setIsQueueOpen((prev) => !prev)}
+            aria-expanded={isQueueOpen}
+            title={isQueueOpen ? 'Collapse queue' : 'Expand queue'}
             className="flex flex-col flex-1 min-w-0 pr-0.5 text-left cursor-pointer select-none"
-            aria-label={isQueueOpen ? 'Collapse queue' : 'Expand Shri Hit Chaurasi queue'}
           >
             <div className="flex items-center gap-1.5 min-w-0">
               <span className="text-[10px] font-bold tracking-wide text-[#B45309] truncate tabular-nums">

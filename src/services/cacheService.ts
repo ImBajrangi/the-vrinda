@@ -217,6 +217,16 @@ function reconcileReaderState(parsed: unknown): ReaderState {
       typeof obj.selectedTradition === 'string'
         ? obj.selectedTradition
         : defaultReaderState.selectedTradition,
+    selectedCategory:
+      typeof obj.selectedCategory === 'string'
+        ? obj.selectedCategory
+        : undefined,
+    selectedAuthor:
+      typeof obj.selectedAuthor === 'string'
+        ? obj.selectedAuthor
+        : obj.selectedAuthor === null
+          ? null
+          : undefined,
   };
 }
 

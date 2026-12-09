@@ -100,6 +100,8 @@ export interface ReaderState {
   showTransliteration?: boolean;
   bookmarkedPadIds?: string[];
   selectedTradition?: string;
+  selectedCategory?: string;
+  selectedAuthor?: string | null;
 }
 
 export interface UserPreferences {

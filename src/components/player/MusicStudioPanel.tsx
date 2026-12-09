@@ -121,6 +121,7 @@ export const MusicStudioPanel: React.FC<MusicStudioPanelProps> = ({
   onOpenAuthModal,
   onOpenAdminCms,
 }) => {
+  if (typeof window !== 'undefined') (window as unknown as { __vrindTrackRender?: (k: string) => void }).__vrindTrackRender?.('MusicStudioPanel');
   const [activeTab, setActiveTab] = useState<StudioTab>('focus');
   const [moodFilter, setMoodFilter] = useState<'all' | MusicMood>('all');
   const [busyId, setBusyId] = useState<string | null>(null);
@@ -213,9 +214,9 @@ export const MusicStudioPanel: React.FC<MusicStudioPanelProps> = ({
   const prefs = musicSnap.preferences;
 
   return (
-    <div data-testid="music-studio-panel" className="space-y-3 pt-1">
+    <div data-testid="music-studio-panel" className="flex flex-col flex-1 min-h-0 gap-2 pt-0.5">
       {/* Now Playing Ambient Strip + Quick Transport & Voice-Only Switch */}
-      <div className="rounded-[18px] bg-[#FAF6EE] dark:bg-[#221B14] border border-amber-900/10 dark:border-[#3A3024] p-3 space-y-2.5">
+      <div className="shrink-0 rounded-[18px] bg-[#FAF6EE] dark:bg-[#221B14] border border-amber-900/10 dark:border-[#3A3024] p-3 space-y-2.5">
         <div className="flex items-center justify-between gap-2.5">
           <div className="flex items-center gap-2.5 min-w-0 flex-1">
             <div className="w-10 h-10 rounded-[10px] overflow-hidden bg-[#EFE6D5] dark:bg-[#2E251B] shrink-0">
@@ -349,7 +350,7 @@ export const MusicStudioPanel: React.FC<MusicStudioPanelProps> = ({
             onClick={() =>
               void updateMusicPreferences({ loopMode: prefs.loopMode === 'track' ? 'playlist' : 'track' })
             }
-            aria-label={prefs.loopMode === 'track' ? 'एकल ट्रैक आवृत्ति सक्रिय' : 'सूची आवृत्ति सक्रिय'}
+            aria-label={prefs.loopMode === 'track' ? 'एकल लूप (Repeat One Track)' : 'सूची लूप (Loop Playlist)'}
             className={`h-7 px-2.5 rounded-full text-[11px] font-serif font-semibold inline-flex items-center gap-1 cursor-pointer border border-amber-900/10 dark:border-[#3A3024] ${
               prefs.loopMode === 'track'
                 ? 'bg-[#FEF08A] text-[#422006] vrind-on-gold'
@@ -395,7 +396,7 @@ export const MusicStudioPanel: React.FC<MusicStudioPanelProps> = ({
         ref={tabBarRef}
         role="tablist"
         aria-label="संगीत स्टूडियो अनुभाग"
-        className="relative flex p-1 rounded-full bg-[#FAF6EE] dark:bg-[#221B14] border border-amber-900/10 dark:border-[#3A3024]"
+        className="relative shrink-0 flex p-1 rounded-full bg-[#FAF6EE] dark:bg-[#221B14] border border-amber-900/10 dark:border-[#3A3024]"
       >
         {tabPill.ready && (
           <span
@@ -434,6 +435,8 @@ export const MusicStudioPanel: React.FC<MusicStudioPanelProps> = ({
         ))}
       </div>
 
+      {/* Single Unified Scrollable Viewport above pinned bottom audio transport bar */}
+      <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain pr-0.5 custom-scroll">
       {/* Tab 0: Calm Focus Sanctuary (Generative 4-Layer Engine + Pomodoro Timer + Low-Motion Visualizer) */}
       {activeTab === 'focus' && (
         <Suspense
@@ -449,7 +452,7 @@ export const MusicStudioPanel: React.FC<MusicStudioPanelProps> = ({
 
       {/* Tab 1: Curated Ambient Library + Mood Filter + Favorites + Recently Played */}
       {activeTab === 'tracks' && (
-        <div className="space-y-2.5 max-h-[260px] overflow-y-auto pr-0.5 custom-scroll">
+        <div className="space-y-2.5">
           <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
             {MOOD_FILTERS.map((m) => (
               <button
@@ -1166,6 +1169,7 @@ export const MusicStudioPanel: React.FC<MusicStudioPanelProps> = ({
           <LazyExperimentalSoundLabSection musicSnap={musicSnap} />
         </Suspense>
       )}
+      </div>
     </div>
   );
 };

@@ -290,16 +290,33 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
     if (initialPendingRestore?.granthaId && !SacredDatabase.isEpicGrantha(initialPendingRestore.granthaId)) {
       return initialPendingRestore.granthaId;
     }
+    if (initialPadId && initialResolvedTargetPad?.collectionId && !SacredDatabase.isEpicGrantha(initialResolvedTargetPad.collectionId)) {
+      return initialResolvedTargetPad.collectionId;
+    }
+    const savedState = getReaderStateSync();
+    if (savedState.selectedCategory === 'authors' || savedState.selectedTradition === 'all') {
+      return 'all';
+    }
+    if (savedState.selectedTradition) {
+      return savedState.selectedTradition;
+    }
     if (initialResolvedTargetPad?.collectionId && !SacredDatabase.isEpicGrantha(initialResolvedTargetPad.collectionId)) {
       return initialResolvedTargetPad.collectionId;
     }
-    const saved = getReaderStateSync().selectedTradition;
-    return saved && saved !== 'all' ? saved : 'hit-chaurasi';
+    return 'hit-chaurasi';
   });
   type GranthaCategory = 'all' | 'rasik-vani' | 'kavya' | 'dham-leela' | 'authors';
   const [granthaCategory, setGranthaCategory] = useState<GranthaCategory>(() => {
     if (selectedAuthorProp) return 'authors';
-    const saved = getReaderStateSync().selectedTradition;
+    const savedState = getReaderStateSync();
+    if (
+      savedState.selectedCategory &&
+      ['all', 'rasik-vani', 'kavya', 'dham-leela', 'authors'].includes(savedState.selectedCategory) &&
+      (!selectedGranthaId || selectedGranthaId === 'all') &&
+      !initialPadId
+    ) {
+      return savedState.selectedCategory as GranthaCategory;
+    }
     const initialGId =
       selectedGranthaId && selectedGranthaId !== 'all'
         ? selectedGranthaId
@@ -307,7 +324,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
           ? initialPendingRestore.granthaId
           : initialResolvedTargetPad?.collectionId
             ? initialResolvedTargetPad.collectionId
-            : (saved && saved !== 'all' ? saved : 'hit-chaurasi');
+            : savedState.selectedTradition || 'hit-chaurasi';
     if (initialGId && initialGId !== 'all') {
       const g = SacredDatabase.getGranthaById(initialGId);
       if (g?.category) return g.category as GranthaCategory;
@@ -315,9 +332,14 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
     return 'all';
   });
 
-  const [selectedAuthor, setSelectedAuthor] = useState<string | null>(
-    selectedAuthorProp !== undefined ? selectedAuthorProp : null
-  );
+  const [selectedAuthor, setSelectedAuthor] = useState<string | null>(() => {
+    if (selectedAuthorProp !== undefined) return selectedAuthorProp;
+    const savedState = getReaderStateSync();
+    if (savedState.selectedCategory === 'authors' && savedState.selectedAuthor) {
+      return savedState.selectedAuthor;
+    }
+    return null;
+  });
   const [selectedChapter, setSelectedChapter] = useState<string>(() => {
     const targetPad = initialResolvedTargetPad;
     const candidateCh = initialPendingRestore?.chapterId || targetPad?.chapterId;
@@ -767,6 +789,8 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
   const lastFetchedAuthorKeyRef = useRef<string | null>(null);
   const authorFetchSeqRef = useRef(0);
   const granthaFetchSeqRef = useRef(0);
+  const lastSectionSwitchMsRef = useRef(0);
+  const manualGranthaHandledSeqRef = useRef<string | null>(null);
 
   useEffect(() => {
     let isCancelled = false;
@@ -1075,6 +1099,10 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
     }
 
     if ((isInitialMount && hasExplicitDeepLinkPad) || isExternalChange) {
+      const recentManualSwitch = Date.now() - lastSectionSwitchMsRef.current < 1600;
+      if (isExternalChange && recentManualSwitch) {
+        return;
+      }
       const p = SacredDatabase.getPadById(targetId);
       if (p) {
         initialAppliedRef.current = true;
@@ -1085,7 +1113,9 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
           setSelectedPad(p);
           setActiveScrollerVerseId(p.id);
         }
-        if (p.collectionId && p.collectionId !== selectedGrantha) {
+        // Only jump category/grantha when explicitly opening an initial deep link or switching external track outside 'all' / 'authors'
+        const preserveBroadView = !isInitialMount && (selectedGrantha === 'all' || granthaCategory === 'authors');
+        if (!preserveBroadView && p.collectionId && p.collectionId !== selectedGrantha) {
           setSelectedGrantha(p.collectionId);
           const g = SacredDatabase.getGranthaById(p.collectionId);
           if (g?.category) {
@@ -1922,9 +1952,18 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
   ) => {
     handoffStabilizeIdRef.current = null;
     pendingScrollPadIdRef.current = null;
+    lastSectionSwitchMsRef.current = Date.now();
+    manualGranthaHandledSeqRef.current = granthaId;
+    initialAppliedRef.current = true;
     const effectiveCategory = options?.categoryOverride ?? granthaCategory;
     const seq = ++granthaFetchSeqRef.current;
     lastExplicitGranthaIdRef.current = granthaId;
+
+    isProgrammaticScrollRef.current = true;
+    if (scrollTimeoutRef.current) clearTimeout(scrollTimeoutRef.current);
+    scrollTimeoutRef.current = setTimeout(() => {
+      isProgrammaticScrollRef.current = false;
+    }, 800);
 
     if (
       !options?.forceReload &&
@@ -1951,7 +1990,11 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
     setVisibleCount(30);
     setStreamStart(0);
     setStreamLimit(20);
-    saveReaderState({ selectedTradition: granthaId });
+    saveReaderState({
+      selectedTradition: granthaId,
+      selectedCategory: effectiveCategory,
+      selectedAuthor: effectiveCategory === 'authors' ? selectedAuthor : null,
+    });
 
     const commitOpeningPad = (pad: SacredPad | undefined) => {
       if (!pad) return;
@@ -2011,8 +2054,12 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
     }
   };
 
-  // Ensure grantha padas are loaded whenever selectedGrantha changes
+  // Ensure grantha padas are loaded whenever selectedGrantha changes externally/initially
   useEffect(() => {
+    if (manualGranthaHandledSeqRef.current === selectedGrantha) {
+      manualGranthaHandledSeqRef.current = null;
+      return;
+    }
     let isCancelled = false;
     if (selectedGrantha !== 'all') {
       const existing = SacredDatabase.getPadasByGrantha(selectedGrantha);
@@ -2122,6 +2169,14 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
   const handleSelectCategory = (catId: GranthaCategory) => {
     handoffStabilizeIdRef.current = null;
     pendingScrollPadIdRef.current = null;
+    lastSectionSwitchMsRef.current = Date.now();
+    initialAppliedRef.current = true;
+    isProgrammaticScrollRef.current = true;
+    if (scrollTimeoutRef.current) clearTimeout(scrollTimeoutRef.current);
+    scrollTimeoutRef.current = setTimeout(() => {
+      isProgrammaticScrollRef.current = false;
+    }, 800);
+
     setGranthaCategory(catId);
     setSelectedAuthor(null);
     lastFetchedAuthorKeyRef.current = null;
@@ -2136,8 +2191,10 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
     } else if (catId === 'authors') {
       granthaFetchSeqRef.current++;
       lastExplicitGranthaIdRef.current = 'all';
+      manualGranthaHandledSeqRef.current = 'all';
       setSelectedGrantha('all');
       onSelectGranthaId?.('all');
+      saveReaderState({ selectedCategory: 'authors', selectedTradition: 'all', selectedAuthor: null });
       setLoadingGranthaId(null);
       navigationProgress.start();
       requestAnimationFrame(() => navigationProgress.done());
@@ -2157,6 +2214,12 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
   };
 
   const handleSelectAuthor = async (authorName: string | null) => {
+    lastSectionSwitchMsRef.current = Date.now();
+    isProgrammaticScrollRef.current = true;
+    if (scrollTimeoutRef.current) clearTimeout(scrollTimeoutRef.current);
+    scrollTimeoutRef.current = setTimeout(() => {
+      isProgrammaticScrollRef.current = false;
+    }, 800);
     navigationProgress.start();
     const cleanAuthor = authorName ? safeDecodeDeep(authorName).trim() : null;
     const authorKey = cleanAuthor ? (compactSaintKey(cleanAuthor) || cleanAuthor.toLowerCase()) : null;
@@ -2165,10 +2228,14 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
 
     setSelectedAuthor(cleanAuthor);
     onSelectAuthorPropRef.current?.(cleanAuthor);
+    manualGranthaHandledSeqRef.current = 'all';
     setSelectedGrantha('all');
+    saveReaderState({ selectedCategory: 'authors', selectedTradition: 'all', selectedAuthor: cleanAuthor });
     setSelectedChapter('all');
     setSelectedRaga('all');
     setVisibleCount(30);
+    setStreamStart(0);
+    setStreamLimit(20);
     if (cleanAuthor) {
       setLoadingAuthor(true);
       try {

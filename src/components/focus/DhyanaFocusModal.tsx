@@ -542,7 +542,7 @@ export const DhyanaFocusModal: React.FC<DhyanaFocusModalProps> = ({
               className={`relative z-10 min-h-[44px] py-2 px-3 rounded-full text-xs font-bold transition-colors duration-200 flex items-center justify-center gap-1.5 cursor-pointer leading-[1.6] ${
                 activeTab === 'sanctuary'
                   ? 'text-[#422006] vrind-on-gold'
-                  : 'text-[#71717A] dark:text-[#B8AE9F] hover:text-[#18181B]'
+                  : 'text-[#52525B] dark:text-[#D6CBB8] hover:text-[#18181B]'
               }`}
             >
               <Wind className="w-3.5 h-3.5" />
@@ -554,7 +554,7 @@ export const DhyanaFocusModal: React.FC<DhyanaFocusModalProps> = ({
               className={`relative z-10 min-h-[44px] py-2 px-3 rounded-full text-xs font-bold transition-colors duration-200 flex items-center justify-center gap-1.5 cursor-pointer leading-[1.6] ${
                 activeTab === 'impact'
                   ? 'text-[#422006] vrind-on-gold'
-                  : 'text-[#71717A] dark:text-[#B8AE9F] hover:text-[#18181B]'
+                  : 'text-[#52525B] dark:text-[#D6CBB8] hover:text-[#18181B]'
               }`}
             >
               <Brain className="w-3.5 h-3.5" />
@@ -595,7 +595,7 @@ export const DhyanaFocusModal: React.FC<DhyanaFocusModalProps> = ({
                 <button
                   type="button"
                   onClick={incrementChant}
-                  aria-label="Tap or press Space to count one chant"
+                  title="Tap or press Space to count one chant"
                   className="relative z-10 w-36 h-36 sm:w-40 sm:h-40 rounded-full bg-white dark:bg-[#221B14] border border-neutral-200/90 dark:border-[#3A3024] shadow-[0_12px_36px_rgba(0,0,0,0.06)] flex flex-col items-center justify-center cursor-pointer active:scale-95 transition-transform select-none p-2"
                 >
                   <span className="text-[11px] text-amber-700 dark:text-[#FACC15] font-bold tracking-wider uppercase">
