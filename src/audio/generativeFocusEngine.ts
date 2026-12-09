@@ -31,7 +31,6 @@ import {
 import { createFocusTextureLayer, type FocusTextureKind } from './focusTextures';
 import { musicEngine, type ProceduralDeckHandle } from './musicEngine';
 import { adaptiveStemsEngine } from './adaptiveStemsEngine';
-import { getSharedReverbSendBus } from './reverbBus';
 import { startAdaptiveLookaheadScheduler, VoiceLifecycleTracker } from './lookaheadScheduler';
 import { sharedAudioContext } from './sharedAudioContext';
 import type { LayerMixer, LayerMixerKey } from './layerMixer';
@@ -692,7 +691,9 @@ class GenerativeFocusEngineController implements LayerMixer {
     const now = ctx.currentTime;
     const rand = createSeededRng(seed ^ (preset.rootMidi * 997));
     const scale = CONSONANT_SCALES[preset.scale];
-    const reverbSend = getSharedReverbSendBus();
+    // Shared stereo reverb is applied post-fader on musicEngine's sleepGain bus so deck
+    // crossfades, retire ramps, volume, and ducking cleanly govern both dry and wet reverb.
+    const reverbSend: AudioNode | null = null;
 
     // Master deck envelope & 6.8 kHz psychoacoustic spectral ceiling (low spectral centroid)
     const deckMaster = ctx.createGain();

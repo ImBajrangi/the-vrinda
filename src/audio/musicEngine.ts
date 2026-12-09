@@ -626,6 +626,16 @@ class VrindopnishadMusicEngine {
       duckGain.connect(sleepGain);
       sleepGain.connect(musicBus);
 
+      // Post-fader shared stereo sanctuary reverb: inherits deck crossfade, retire ramp,
+      // master volume slider, narration ducking, and sleep fade cleanly with zero t=0 slams.
+      const reverbSend = getSharedReverbSendBus();
+      if (reverbSend && reverbSend !== musicBus) {
+        const masterReverbSend = ctx.createGain();
+        masterReverbSend.gain.setValueAtTime(0.24, ctx.currentTime);
+        sleepGain.connect(masterReverbSend);
+        masterReverbSend.connect(reverbSend);
+      }
+
       this.channelGain = channelGain;
       this.warmFilter = warmFilter;
       this.duckGain = duckGain;
@@ -999,19 +1009,8 @@ class VrindopnishadMusicEngine {
     warmth.connect(deckGain);
     deckGain.connect(outputNode);
 
-    // Subtle stereo reverb send (shared single ConvolverNode from reverbBus.ts)
-    const reverbSend = getSharedReverbSendBus();
-    let deckReverbGain: GainNode | null = null;
-    if (reverbSend && reverbSend !== outputNode) {
-      deckReverbGain = ctx.createGain();
-      deckReverbGain.gain.setValueAtTime(0.22, now);
-      deckGain.connect(deckReverbGain);
-      deckReverbGain.connect(reverbSend);
-    }
-
     const oscs: OscillatorNode[] = [];
     const nodes: AudioNode[] = [deckGain, warmth];
-    if (deckReverbGain) nodes.push(deckReverbGain);
 
     // Scale base pitch cleanly by user's 432 Hz / 440 Hz tuning preference (no healing claims)
     const sa = preset.baseHz * (this.prefs.tuningHz / 440);
@@ -1219,7 +1218,7 @@ class VrindopnishadMusicEngine {
         this.lastEmittedSecond = wholeSec;
         this.emit();
       }
-    }, 250);
+    }, 500);
     (this.clockTimer as unknown as { unref?: () => void })?.unref?.();
   }
 

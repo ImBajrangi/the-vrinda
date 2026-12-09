@@ -12,10 +12,18 @@
  * Note: Real iOS hardware lock-screen behavior must still be verified on physical iPhone/iPad.
  */
 
-// 0.25 s 8kHz mono 8-bit silent WAV (valid RIFF header + 0x80 mid-rail unsigned PCM samples)
-const SILENT_KEEPALIVE_WAV_URI = (() => {
-  if (typeof btoa !== 'function') return '';
-  const sampleCount = 2000;
+// 4.0 s 8kHz mono 8-bit silent WAV (valid RIFF header + 0x80 mid-rail unsigned PCM samples)
+// Long 4 s buffer avoids high-frequency loop restarts; ONLY used on iOS/iPadOS WebKit (never
+// on Android Chrome where a concurrent looping <audio> causes AudioTrack resampler jitter).
+let cachedSilentWavUri: string | null = null;
+
+function getSilentKeepAliveWavUri(): string {
+  if (cachedSilentWavUri !== null) return cachedSilentWavUri;
+  if (typeof btoa !== 'function') {
+    cachedSilentWavUri = '';
+    return '';
+  }
+  const sampleCount = 32000; // 4.0 s @ 8 kHz
   const totalBytes = 44 + sampleCount;
   const buf = new Uint8Array(totalBytes);
   const view = new DataView(buf.buffer);
@@ -35,21 +43,33 @@ const SILENT_KEEPALIVE_WAV_URI = (() => {
   writeStr(36, 'data');
   view.setUint32(40, sampleCount, true);
   buf.fill(0x80, 44);
-  let bin = '';
-  for (let i = 0; i < buf.length; i++) bin += String.fromCharCode(buf[i]);
-  return `data:audio/wav;base64,${btoa(bin)}`;
-})();
+  const chunks: string[] = [];
+  for (let i = 0; i < buf.length; i += 4096) {
+    chunks.push(String.fromCharCode(...buf.subarray(i, Math.min(i + 4096, buf.length))));
+  }
+  cachedSilentWavUri = `data:audio/wav;base64,${btoa(chunks.join(''))}`;
+  return cachedSilentWavUri;
+}
+
+function isIOSWebKitPlatform(): boolean {
+  if (typeof navigator === 'undefined') return false;
+  const ua = navigator.userAgent || '';
+  if (/Android/i.test(ua)) return false;
+  return /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+}
 
 let keepAliveEl: HTMLAudioElement | null = null;
 
 function ensureKeepAliveEl(): HTMLAudioElement | null {
-  if (typeof document === 'undefined' || !SILENT_KEEPALIVE_WAV_URI) return null;
+  if (typeof document === 'undefined' || !isIOSWebKitPlatform()) return null;
+  const uri = getSilentKeepAliveWavUri();
+  if (!uri) return null;
   if (keepAliveEl) return keepAliveEl;
   try {
     const el = document.createElement('audio');
-    el.src = SILENT_KEEPALIVE_WAV_URI;
+    el.src = uri;
     el.loop = true;
-    el.volume = 0.01;
+    el.volume = 0.001;
     el.setAttribute('playsinline', 'true');
     el.setAttribute('aria-hidden', 'true');
     keepAliveEl = el;

@@ -27,15 +27,27 @@ interface ReverbRig {
 
 const reverbByContext = new WeakMap<AudioContext, ReverbRig>();
 
+function isMobileOrConstrainedDevice(): boolean {
+  if (typeof navigator === 'undefined') return false;
+  const ua = navigator.userAgent || '';
+  const isMobileUa = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+  const cores = typeof navigator.hardwareConcurrency === 'number' ? navigator.hardwareConcurrency : 8;
+  const mem = (navigator as Navigator & { deviceMemory?: number }).deviceMemory;
+  return isMobileUa || cores <= 4 || (typeof mem === 'number' && mem <= 4);
+}
+
 /**
  * Procedurally synthesizes a warm, stereo-decorrelated, mono-compatible impulse response.
+ * Uses fast multiplicative exponential decay instead of per-sample Math.pow() so first-tap
+ * IR generation finishes in < 2 ms even on entry-level Android phones.
  */
 export function buildStereoSanctuaryIR(
   ctx: AudioContext,
   options?: { durationSec?: number; preDelaySec?: number; dampAlpha?: number }
 ): AudioBuffer {
   const sampleRate = ctx.sampleRate || 44100;
-  const durationSec = Math.max(1.5, Math.min(3.5, options?.durationSec ?? 2.4));
+  const defaultDuration = isMobileOrConstrainedDevice() ? 1.5 : 2.4;
+  const durationSec = Math.max(1.2, Math.min(3.5, options?.durationSec ?? defaultDuration));
   const preDelaySec = Math.max(0.008, Math.min(0.04, options?.preDelaySec ?? 0.018));
   const alpha = Math.max(0.12, Math.min(0.45, options?.dampAlpha ?? 0.24));
 
@@ -45,28 +57,28 @@ export function buildStereoSanctuaryIR(
 
   // Distinct deterministic seeds per channel -> true stereo decorrelation & mono safety (~0.707 fold-down)
   const channelSeeds = [0x5f3759df, 0x9e3779b9];
+  const tailLen = Math.max(1, length - preDelaySamples);
+  // RT60 (-60 dB = 0.001) exponential decay multiplier per sample + gentle 15 ms attack ramp
+  const decayStep = Math.exp(-6.907755 / tailLen);
+  const attackSamples = Math.max(1, Math.floor(sampleRate * 0.015));
 
   for (let ch = 0; ch < 2; ch++) {
     const data = ir.getChannelData(ch);
     let seed = channelSeeds[ch] >>> 0;
-    const nextRand = () => {
-      seed = (seed * 1664525 + 1013904223) >>> 0;
-      return (seed / 0xffffffff) * 2 - 1;
-    };
     let lpState = 0;
-    const tailLen = Math.max(1, length - preDelaySamples);
+    let env = 0.62;
     for (let i = 0; i < length; i++) {
       if (i < preDelaySamples) {
         data[i] = 0;
         continue;
       }
       const pos = i - preDelaySamples;
-      const t = pos / tailLen;
-      const attack = 1 - Math.exp(-pos / (sampleRate * 0.015));
-      const env = Math.pow(1 - t, 2.75) * attack;
-      const white = nextRand();
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      const white = (seed / 0xffffffff) * 2 - 1;
       lpState += alpha * (white - lpState);
-      data[i] = lpState * env * 0.62;
+      const attack = pos < attackSamples ? pos / attackSamples : 1;
+      data[i] = lpState * env * attack;
+      env *= decayStep;
     }
   }
 

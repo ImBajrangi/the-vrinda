@@ -78,7 +78,15 @@ class SharedAudioContextManager {
     if (!AudioCtxClass) return null;
 
     try {
-      const ctx = new AudioCtxClass();
+      // Request 'playback' latencyHint so Android AAudio/OpenSL ES & iOS CoreAudio allocate a
+      // smooth continuous-playback render buffer (~40-100ms) instead of tiny 3-5ms interactive
+      // buffers that underrun/crackle during mobile touch scrolling and UI transitions.
+      let ctx: AudioContext;
+      try {
+        ctx = new AudioCtxClass({ latencyHint: 'playback' });
+      } catch {
+        ctx = new AudioCtxClass();
+      }
       this.ctx = ctx;
 
       // Master 20 Hz DC-offset & subsonic blocking HPF before limiter (protects speakers & eliminates DC clicks)

@@ -326,8 +326,8 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
   };
 
   const isAmbientPrimaryMode =
-    (!currentPad || (!isPlaying && engineSnap.mode === 'idle')) &&
-    Boolean(musicSnap.isPlaying || musicSnap.currentTrack);
+    (sheetView === 'music' && !isPlaying) ||
+    ((!currentPad || !isPlaying) && Boolean(musicSnap.isPlaying || (musicSnap.currentTrack && !currentPad)));
 
   if (!currentPad && !musicSnap.currentTrack) return null;
 
@@ -366,71 +366,85 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
   const hideCollapsedForKeyboard = isKeyboardOpen && !isQueueOpen;
   const dockBottomClass =
     isNavVisible && !isKeyboardOpen
-      ? 'bottom-[76px] md:bottom-5'
+      ? 'bottom-[74px] md:bottom-5'
       : 'bottom-2.5 min-[380px]:bottom-3.5 md:bottom-5';
+  const expandedSheetHeightClass =
+    isNavVisible && !isKeyboardOpen
+      ? 'max-h-[min(560px,calc(100dvh-154px))]'
+      : 'max-h-[min(590px,calc(100dvh-92px))]';
   const effectiveDockOffsetClass = hideCollapsedForKeyboard
     ? 'translate-y-[calc(100%+28px)] opacity-0 md:translate-y-0 md:opacity-100 duration-[220ms] ease-[cubic-bezier(0.4,0,0.2,1)]'
     : 'translate-y-0 opacity-100 duration-[260ms] ease-[cubic-bezier(0.22,1,0.36,1)]';
 
   return (
-    // Relative GPU anchor: clean vertical clearance above FloatingNavbar so bottom primary transport bar is never clipped off-screen
+    // Relative GPU anchor: strict top-navbar (68px+) & bottom-dock (74px) clearance so expanded sheet NEVER clips at top
     <aside
       aria-label="Floating Audio Player"
       data-nosnippet="true"
       data-nav-visible={isNavVisible && !isKeyboardOpen ? 'true' : 'false'}
       data-audio-src={audioSrc || (isSpeechMode ? 'speech:hi-IN' : '')}
-      className={`fixed ${dockBottomClass} left-3 right-3 sm:left-4 sm:right-4 md:left-auto md:right-5 max-w-[366px] md:max-w-[396px] md:w-[396px] mx-auto md:mx-0 z-[45] pointer-events-none transform-gpu will-change-transform ${effectiveDockOffsetClass} transition-[bottom,transform,opacity]`}
+      className={`fixed ${dockBottomClass} left-2.5 right-2.5 sm:left-4 sm:right-4 md:left-auto md:right-5 max-w-[388px] md:max-w-[404px] md:w-[404px] mx-auto md:mx-0 z-[45] pointer-events-none transform-gpu will-change-transform ${effectiveDockOffsetClass} transition-[bottom,transform,opacity]`}
     >
       <div
-        className={`${hideCollapsedForKeyboard ? 'pointer-events-none md:pointer-events-auto' : 'pointer-events-auto'} relative bg-white border border-neutral-900/[0.06] shadow-[0_8px_28px_rgba(24,24,27,0.10),0_2px_6px_rgba(0,0,0,0.03)] text-[#18181B] overflow-hidden p-[6px] ${
-          isQueueOpen ? 'rounded-[28px] max-h-[calc(100dvh-100px)] md:max-h-[min(78dvh,560px)] flex flex-col' : 'rounded-full'
+        className={`${hideCollapsedForKeyboard ? 'pointer-events-none md:pointer-events-auto' : 'pointer-events-auto'} relative bg-white border border-neutral-900/[0.08] shadow-[0_12px_34px_rgba(24,24,27,0.14),0_2px_8px_rgba(0,0,0,0.04)] text-[#18181B] overflow-hidden p-[6px] ${
+          isQueueOpen ? `rounded-[26px] ${expandedSheetHeightClass} md:max-h-[min(78dvh,580px)] flex flex-col` : 'rounded-full'
         } ${isClosing ? 'apple-view-exit' : 'apple-view-enter'}`}
       >
-        {/* Soft Cylindrical / Circular Warm Sanctuary Queue & Controls Sheet */}
+        {/* Soft Concentric Warm Sanctuary Queue & Music Studio Sheet (R_inner = 26 - 6 = 20px) */}
         {isQueueOpen && (
-          <div className="mb-1.5 rounded-[22px] bg-[#FAF8F4] border border-amber-900/[0.07] p-2.5 space-y-2 flex flex-col min-h-0 flex-1 overflow-hidden">
-            {/* Sliding Sheet Mode Switcher: Recitation Queue vs In-House Music & Mixer Studio */}
-            <div
-              ref={sheetTabRef}
-              role="tablist"
-              aria-label="ऑडियो पैनल चुनें"
-              className="relative flex p-0.5 rounded-full bg-white border border-amber-900/[0.08] shrink-0"
-            >
-              {sheetPillStyle.ready && (
-                <span
-                  aria-hidden="true"
-                  className="absolute top-0.5 bottom-0.5 left-0 rounded-full bg-[#FEF08A] pointer-events-none transition-[transform,width] duration-[280ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
-                  style={{
-                    width: `${sheetPillStyle.width}px`,
-                    transform: `translate3d(${sheetPillStyle.left}px, 0, 0)`,
-                  }}
-                />
-              )}
-              <button
-                ref={setSheetTabRef('recitation')}
-                type="button"
-                role="tab"
-                aria-selected={sheetView === 'recitation'}
-                onClick={() => setSheetView('recitation')}
-                className={`relative z-10 flex-1 py-1 rounded-full text-[11px] font-serif font-semibold cursor-pointer ${
-                  sheetView === 'recitation' ? 'text-[#422006] font-bold vrind-on-gold' : 'text-[#5C4B3B]'
-                }`}
+          <div className="mb-1.5 rounded-[20px] bg-[#FAF8F4] border border-amber-900/[0.08] p-2.5 space-y-2 flex flex-col min-h-0 flex-1 overflow-hidden">
+            {/* Compact Top Header: Sliding Mode Switcher + Single-Tap Collapse Handle */}
+            <div className="flex items-center gap-1.5 shrink-0">
+              <div
+                ref={sheetTabRef}
+                role="tablist"
+                aria-label="ऑडियो पैनल चुनें"
+                className="relative flex flex-1 min-w-0 p-0.5 rounded-full bg-white border border-amber-900/[0.08]"
               >
-                स्वर पाठ व क्रम
-              </button>
+                {sheetPillStyle.ready && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-0.5 bottom-0.5 left-0 rounded-full bg-[#FEF08A] pointer-events-none transition-[transform,width] duration-[280ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+                    style={{
+                      width: `${sheetPillStyle.width}px`,
+                      transform: `translate3d(${sheetPillStyle.left}px, 0, 0)`,
+                    }}
+                  />
+                )}
+                <button
+                  ref={setSheetTabRef('recitation')}
+                  type="button"
+                  role="tab"
+                  aria-selected={sheetView === 'recitation'}
+                  onClick={() => setSheetView('recitation')}
+                  className={`relative z-10 flex-1 py-1.5 px-2 rounded-full text-[11.5px] font-serif font-semibold cursor-pointer truncate ${
+                    sheetView === 'recitation' ? 'text-[#422006] font-bold vrind-on-gold' : 'text-[#5C4B3B]'
+                  }`}
+                >
+                  स्वर पाठ व क्रम
+                </button>
+                <button
+                  ref={setSheetTabRef('music')}
+                  type="button"
+                  role="tab"
+                  aria-selected={sheetView === 'music'}
+                  onClick={() => setSheetView('music')}
+                  className={`relative z-10 flex-1 py-1.5 px-2 rounded-full text-[11px] font-serif font-semibold inline-flex items-center justify-center gap-1 cursor-pointer truncate ${
+                    sheetView === 'music' ? 'text-[#422006] font-bold vrind-on-gold' : 'text-[#5C4B3B]'
+                  }`}
+                >
+                  <Music2 className="w-3 h-3 shrink-0" />
+                  <span className="truncate">पठन संगीत व मिक्सर</span>
+                  {musicSnap.isPlaying && <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 shrink-0" />}
+                </button>
+              </div>
               <button
-                ref={setSheetTabRef('music')}
                 type="button"
-                role="tab"
-                aria-selected={sheetView === 'music'}
-                onClick={() => setSheetView('music')}
-                className={`relative z-10 flex-1 py-1 rounded-full text-[11px] font-serif font-semibold inline-flex items-center justify-center gap-1 cursor-pointer ${
-                  sheetView === 'music' ? 'text-[#422006] font-bold vrind-on-gold' : 'text-[#5C4B3B]'
-                }`}
+                onClick={() => setIsQueueOpen(false)}
+                aria-label="ऑडियो पैनल संक्षिप्त करें"
+                className="w-8 h-8 rounded-full bg-white border border-amber-900/[0.08] text-[#5C4B3B] flex items-center justify-center shrink-0 cursor-pointer active:scale-95 transition-transform"
               >
-                <Music2 className="w-3 h-3" />
-                <span>पठन संगीत व मिक्सर</span>
-                {musicSnap.isPlaying && <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />}
+                <ChevronDown className="w-4 h-4" />
               </button>
             </div>
 

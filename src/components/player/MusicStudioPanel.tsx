@@ -28,8 +28,6 @@ import {
   Repeat,
   Repeat1,
   ShieldCheck,
-  SkipBack,
-  SkipForward,
   Sliders,
   Sparkles,
   Trash2,
@@ -137,6 +135,12 @@ export const MusicStudioPanel: React.FC<MusicStudioPanelProps> = ({
     [musicSnap.queueTrackIds.length]
   );
 
+  const {
+    containerRef: moodBarRef,
+    setItemRef: setMoodRef,
+    pillStyle: moodPill,
+  } = useSlidingIndicator<'all' | MusicMood>(moodFilter, [activeTab]);
+
   useEffect(() => {
     const unsubNaad = naadAcoustics.subscribe((s) => setTanpuraRunning(s.tanpuraActive));
     const refreshOffline = () => {
@@ -215,103 +219,67 @@ export const MusicStudioPanel: React.FC<MusicStudioPanelProps> = ({
 
   return (
     <div data-testid="music-studio-panel" className="flex flex-col flex-1 min-h-0 gap-2 pt-0.5">
-      {/* Now Playing Ambient Strip + Quick Transport & Voice-Only Switch */}
-      <div className="shrink-0 rounded-[18px] bg-[#FAF6EE] dark:bg-[#221B14] border border-amber-900/10 dark:border-[#3A3024] p-3 space-y-2.5">
-        <div className="flex items-center justify-between gap-2.5">
-          <div className="flex items-center gap-2.5 min-w-0 flex-1">
-            <div className="w-10 h-10 rounded-[10px] overflow-hidden bg-[#EFE6D5] dark:bg-[#2E251B] shrink-0">
-              <img
-                src={musicSnap.currentTrack?.coverArtUrl || '/assets/darshan/radhavallabh-phool.webp'}
-                alt={musicSnap.currentTrack?.titleDevanagari || 'वृन्दोपनिषद् शांत संगीत'}
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-1.5">
-                <p className="font-serif font-bold text-[13px] text-[#1C140D] dark:text-[#F5EFE6] truncate">
-                  {musicSnap.currentTrack?.titleDevanagari || 'शांत पृष्ठभूमि संगीत चुनें'}
-                </p>
-                {musicSnap.state === 'CROSSFADING' && (
-                  <span className="px-1.5 py-0.5 rounded-full bg-[#FEF08A] text-[#422006] vrind-on-gold text-[9.5px] font-mono font-bold shrink-0">
-                    Fading
-                  </span>
-                )}
-                {musicSnap.isDucked && (
-                  <span className="px-1.5 py-0.5 rounded-full bg-[#FEF08A] text-[#422006] vrind-on-gold text-[9.5px] font-mono font-bold shrink-0">
-                    -{Math.abs(Math.round(musicSnap.effectiveLoudnessSeparationLu))} LU · 1–4kHz Carve
-                  </span>
-                )}
-              </div>
-              <p className="text-[11px] text-[#6B5B4B] dark:text-[#B8AE9F] truncate">
-                {musicSnap.isSilentContext
-                  ? 'मौन पाठ क्षेत्र सक्रिय'
-                  : musicSnap.currentTrack
-                    ? `${musicSnap.currentTrack.raga ? `राग ${musicSnap.currentTrack.raga} • ` : ''}${musicSnap.currentTrack.artist}`
-                    : 'पठन एवं श्रवण हेतु शांत राग-आधारित पृष्ठभूमि वाद्य'}
-              </p>
-            </div>
-          </div>
-
-          {/* Ambient Transport Controls (generous touch sizing >= 36–44 px) */}
-          <div className="flex items-center gap-1 shrink-0">
-            <button
-              type="button"
-              onClick={() => void musicEngine.previousTrack()}
-              aria-label="पिछला संगीत ट्रैक"
-              className="w-9 h-9 rounded-full bg-white dark:bg-[#191410] text-[#1C140D] dark:text-[#F5EFE6] border border-amber-900/10 dark:border-[#3A3024] flex items-center justify-center cursor-pointer"
-            >
-              <SkipBack className="w-3.5 h-3.5" />
-            </button>
-            <button
-              type="button"
-              disabled={musicSnap.isBuffering || busyId === 'transport'}
-              aria-busy={musicSnap.isBuffering || busyId === 'transport'}
-              aria-label={musicSnap.isPlaying ? 'पृष्ठभूमि संगीत रोकें' : 'पृष्ठभूमि संगीत चलाएँ'}
-              onClick={async () => {
-                setBusyId('transport');
-                try {
-                  if (musicSnap.isPlaying) musicEngine.pause();
-                  else await musicEngine.enableReadingAmbienceFromGesture();
-                } finally {
-                  setBusyId(null);
+      {/* Compact Now-Playing Ambient Card (Single unified transport lives in bottom dock — zero duplicate playbars) */}
+      <div className="shrink-0 rounded-[16px] bg-white dark:bg-[#221B14] border border-amber-900/10 dark:border-[#3A3024] p-2.5 space-y-2">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <div className="w-10 h-10 rounded-[10px] overflow-hidden bg-[#EFE6D5] dark:bg-[#2E251B] border border-amber-900/10 dark:border-[#3A3024] shrink-0">
+            <img
+              src={musicSnap.currentTrack?.coverArtUrl || '/assets/darshan/radharaman-venu.webp'}
+              alt={musicSnap.currentTrack?.titleDevanagari || 'वृन्दोपनिषद् शांत संगीत'}
+              onError={(e) => {
+                const img = e.currentTarget as HTMLImageElement;
+                if (!img.dataset.fallbackApplied) {
+                  img.dataset.fallbackApplied = '1';
+                  img.src = '/assets/darshan/radharaman-venu.webp';
                 }
               }}
-              className="w-11 h-11 rounded-full bg-[#1C140D] text-[#FEF08A] dark:bg-[#FEF08A] dark:text-[#422006] flex items-center justify-center cursor-pointer disabled:opacity-60"
-            >
-              {musicSnap.isBuffering || busyId === 'transport' ? (
-                <IOSSpinner size="xs" theme="current" />
+              className="w-full h-full object-cover"
+            />
+          </div>
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center justify-between gap-1.5">
+              <p className="font-serif font-bold text-[13.5px] text-[#1C140D] dark:text-[#F5EFE6] truncate leading-snug">
+                {musicSnap.currentTrack?.titleDevanagari || 'शांत पृष्ठभूमि संगीत चुनें'}
+              </p>
+              {musicSnap.state === 'CROSSFADING' ? (
+                <span className="px-1.5 py-0.5 rounded-full bg-[#FEF08A] text-[#422006] vrind-on-gold text-[9.5px] font-mono font-bold shrink-0">
+                  Fading
+                </span>
+              ) : musicSnap.isDucked ? (
+                <span className="px-1.5 py-0.5 rounded-full bg-[#FEF08A] text-[#422006] vrind-on-gold text-[9.5px] font-mono font-bold shrink-0">
+                  -{Math.abs(Math.round(musicSnap.effectiveLoudnessSeparationLu))} LU
+                </span>
               ) : musicSnap.isPlaying ? (
-                <Pause className="w-4 h-4 fill-current" />
-              ) : (
-                <Play className="w-4 h-4 fill-current ml-0.5" />
-              )}
-            </button>
-            <button
-              type="button"
-              onClick={() => void musicEngine.nextTrack()}
-              aria-label="अगला संगीत ट्रैक"
-              className="w-9 h-9 rounded-full bg-white dark:bg-[#191410] text-[#1C140D] dark:text-[#F5EFE6] border border-amber-900/10 dark:border-[#3A3024] flex items-center justify-center cursor-pointer"
-            >
-              <SkipForward className="w-3.5 h-3.5" />
-            </button>
+                <span className="px-1.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 text-[9.5px] font-mono font-semibold shrink-0">
+                  Live
+                </span>
+              ) : null}
+            </div>
+            <p className="text-[11px] text-[#6B5B4B] dark:text-[#B8AE9F] truncate">
+              {musicSnap.isSilentContext
+                ? 'मौन पाठ क्षेत्र सक्रिय'
+                : musicSnap.currentTrack
+                  ? `${musicSnap.currentTrack.raga ? `राग ${musicSnap.currentTrack.raga} · ` : ''}${musicSnap.currentTrack.artist}`
+                  : 'पठन एवं श्रवण हेतु शांत राग-आधारित वाद्य'}
+            </p>
           </div>
         </div>
 
-        {/* Quick Voice-Only + Clear Voice (>=20 dB WCAG 1.4.7) + Breath Pacer + Sleep Countdown */}
-        <div className="flex items-center gap-1.5 flex-wrap">
+        {/* Single-Row Scrollable Quick Action Strip (saves vertical space on phones, zero clunky wrapping) */}
+        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar flex-nowrap pr-2">
           <button
             type="button"
             data-testid="voice-only-toggle"
             aria-pressed={prefs.voiceOnly}
             onClick={() => void musicEngine.setVoiceOnly(!prefs.voiceOnly)}
-            className={`h-7 px-2.5 rounded-full text-[11px] font-serif font-bold inline-flex items-center gap-1 cursor-pointer transition-colors ${
+            className={`h-7 px-2.5 rounded-full text-[11px] font-serif font-bold inline-flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
               prefs.voiceOnly
                 ? 'bg-[#1C140D] text-[#FEF08A] dark:bg-[#FEF08A] dark:text-[#422006] dark:vrind-on-gold'
-                : 'bg-white dark:bg-[#191410] text-[#5C4B3B] dark:text-[#C4B9A8] border border-amber-900/10 dark:border-[#3A3024]'
+                : 'bg-[#FAF6EE] dark:bg-[#191410] text-[#5C4B3B] dark:text-[#C4B9A8] border border-amber-900/10 dark:border-[#3A3024]'
             }`}
           >
-            {prefs.voiceOnly ? <VolumeX className="w-3 h-3" /> : <Volume2 className="w-3 h-3" />}
-            <span>{prefs.voiceOnly ? 'केवल स्वर सक्रिय' : 'केवल स्वर (Music Off)'}</span>
+            {prefs.voiceOnly ? <VolumeX className="w-3 h-3 shrink-0" /> : <Volume2 className="w-3 h-3 shrink-0" />}
+            <span>{prefs.voiceOnly ? 'केवल स्वर सक्रिय' : 'केवल स्वर'}</span>
           </button>
 
           <button
@@ -320,13 +288,13 @@ export const MusicStudioPanel: React.FC<MusicStudioPanelProps> = ({
             aria-pressed={prefs.clearVoiceMode}
             title="WCAG 1.4.7 Clear Voice: keeps narration at least 20 dB clearer than background sound"
             onClick={() => void musicEngine.setClearVoiceMode(!prefs.clearVoiceMode)}
-            className={`h-7 px-2.5 rounded-full text-[11px] font-serif font-bold inline-flex items-center gap-1 cursor-pointer transition-colors ${
+            className={`h-7 px-2.5 rounded-full text-[11px] font-serif font-bold inline-flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
               prefs.clearVoiceMode
                 ? 'bg-[#1C140D] text-[#FEF08A] dark:bg-[#FEF08A] dark:text-[#422006] dark:vrind-on-gold'
-                : 'bg-white dark:bg-[#191410] text-[#5C4B3B] dark:text-[#C4B9A8] border border-amber-900/10 dark:border-[#3A3024]'
+                : 'bg-[#FAF6EE] dark:bg-[#191410] text-[#5C4B3B] dark:text-[#C4B9A8] border border-amber-900/10 dark:border-[#3A3024]'
             }`}
           >
-            <Ear className="w-3 h-3" />
+            <Ear className="w-3 h-3 shrink-0" />
             <span>Clear Voice (20 dB)</span>
           </button>
 
@@ -335,13 +303,13 @@ export const MusicStudioPanel: React.FC<MusicStudioPanelProps> = ({
             data-testid="breath-pacer-toggle"
             aria-pressed={prefs.breathPacerEnabled}
             onClick={() => void updateMusicPreferences({ breathPacerEnabled: !prefs.breathPacerEnabled })}
-            className={`h-7 px-2.5 rounded-full text-[11px] font-serif font-semibold inline-flex items-center gap-1 cursor-pointer border border-amber-900/10 dark:border-[#3A3024] ${
+            className={`h-7 px-2.5 rounded-full text-[11px] font-serif font-semibold inline-flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer border border-amber-900/10 dark:border-[#3A3024] ${
               prefs.breathPacerEnabled
                 ? 'bg-[#FEF08A] text-[#422006] vrind-on-gold font-bold'
-                : 'bg-white dark:bg-[#191410] text-[#5C4B3B] dark:text-[#C4B9A8]'
+                : 'bg-[#FAF6EE] dark:bg-[#191410] text-[#5C4B3B] dark:text-[#C4B9A8]'
             }`}
           >
-            <Wind className="w-3 h-3" />
+            <Wind className="w-3 h-3 shrink-0" />
             <span>श्वास-लय ({prefs.breathBpm} bpm)</span>
           </button>
 
@@ -351,22 +319,22 @@ export const MusicStudioPanel: React.FC<MusicStudioPanelProps> = ({
               void updateMusicPreferences({ loopMode: prefs.loopMode === 'track' ? 'playlist' : 'track' })
             }
             aria-label={prefs.loopMode === 'track' ? 'एकल लूप (Repeat One Track)' : 'सूची लूप (Loop Playlist)'}
-            className={`h-7 px-2.5 rounded-full text-[11px] font-serif font-semibold inline-flex items-center gap-1 cursor-pointer border border-amber-900/10 dark:border-[#3A3024] ${
+            className={`h-7 px-2.5 rounded-full text-[11px] font-serif font-semibold inline-flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer border border-amber-900/10 dark:border-[#3A3024] ${
               prefs.loopMode === 'track'
                 ? 'bg-[#FEF08A] text-[#422006] vrind-on-gold'
-                : 'bg-white dark:bg-[#191410] text-[#5C4B3B] dark:text-[#C4B9A8]'
+                : 'bg-[#FAF6EE] dark:bg-[#191410] text-[#5C4B3B] dark:text-[#C4B9A8]'
             }`}
           >
-            {prefs.loopMode === 'track' ? <Repeat1 className="w-3 h-3" /> : <Repeat className="w-3 h-3" />}
+            {prefs.loopMode === 'track' ? <Repeat1 className="w-3 h-3 shrink-0" /> : <Repeat className="w-3 h-3 shrink-0" />}
             <span>{prefs.loopMode === 'track' ? 'एकल लूप' : 'सूची लूप'}</span>
           </button>
 
           {musicSnap.sleepTimer.active && (
             <span
               data-testid="sleep-timer-badge"
-              className="h-7 px-2.5 rounded-full bg-amber-100 dark:bg-amber-950/50 text-amber-900 dark:text-[#FACC15] text-[11px] font-mono font-bold inline-flex items-center gap-1"
+              className="h-7 px-2.5 rounded-full bg-amber-100 dark:bg-amber-950/50 text-amber-900 dark:text-[#FACC15] text-[11px] font-mono font-bold inline-flex items-center gap-1 whitespace-nowrap shrink-0"
             >
-              <Moon className="w-3 h-3" />
+              <Moon className="w-3 h-3 shrink-0" />
               <span>
                 {musicSnap.sleepTimer.mode === 'end-of-track'
                   ? 'ट्रैक समाप्ति'
@@ -374,13 +342,13 @@ export const MusicStudioPanel: React.FC<MusicStudioPanelProps> = ({
               </span>
             </span>
           )}
-
-          {musicSnap.errorMessage && (
-            <span role="alert" className="text-[11px] font-serif text-rose-700 dark:text-rose-300">
-              {musicSnap.errorMessage}
-            </span>
-          )}
         </div>
+
+        {musicSnap.errorMessage && (
+          <p role="alert" className="text-[11px] font-serif text-rose-700 dark:text-rose-300 px-0.5">
+            {musicSnap.errorMessage}
+          </p>
+        )}
 
         {/* Inline Breath-Paced Chanting Relaxation Guide (~0.1 Hz / 5-7 bpm) */}
         <BreathPacerOverlay
@@ -391,12 +359,12 @@ export const MusicStudioPanel: React.FC<MusicStudioPanelProps> = ({
         />
       </div>
 
-      {/* Sliding Matte Studio Tabs */}
+      {/* Sliding Matte Studio Tabs (horizontally scrollable on narrow screens, zero crowding) */}
       <div
         ref={tabBarRef}
         role="tablist"
         aria-label="संगीत स्टूडियो अनुभाग"
-        className="relative shrink-0 flex p-1 rounded-full bg-[#FAF6EE] dark:bg-[#221B14] border border-amber-900/10 dark:border-[#3A3024]"
+        className="relative shrink-0 flex items-center p-1 rounded-full bg-white dark:bg-[#221B14] border border-amber-900/10 dark:border-[#3A3024] overflow-x-auto no-scrollbar"
       >
         {tabPill.ready && (
           <span
@@ -425,11 +393,11 @@ export const MusicStudioPanel: React.FC<MusicStudioPanelProps> = ({
             role="tab"
             aria-selected={activeTab === id}
             onClick={() => setActiveTab(id)}
-            className={`relative z-10 flex-1 min-h-[34px] py-1.5 px-1.5 rounded-full text-[11px] font-serif font-semibold inline-flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap ${
+            className={`relative z-10 flex-1 min-h-[32px] py-1.5 px-1.5 rounded-full text-[10.5px] font-serif font-semibold inline-flex items-center justify-center gap-0.5 cursor-pointer whitespace-nowrap ${
               activeTab === id ? 'text-[#422006] font-bold vrind-on-gold' : 'text-[#5C4B3B] dark:text-[#B8AE9F]'
             }`}
           >
-            <Icon className="w-3 h-3 shrink-0" />
+            <Icon className="w-3 h-3 shrink-0 hidden min-[350px]:inline-block" />
             <span>{label}</span>
           </button>
         ))}
@@ -450,19 +418,38 @@ export const MusicStudioPanel: React.FC<MusicStudioPanelProps> = ({
         </Suspense>
       )}
 
-      {/* Tab 1: Curated Ambient Library + Mood Filter + Favorites + Recently Played */}
+      {/* Tab 1: Curated Ambient Library + Sliding Mood Filter + Clean Track Rows */}
       {activeTab === 'tracks' && (
-        <div className="space-y-2.5">
-          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+        <div className="space-y-2.5 pb-1">
+          {/* Mandatory Sliding Active Background Capsule for Mood Filter Strip */}
+          <div
+            ref={moodBarRef}
+            role="tablist"
+            aria-label="संगीत भाव श्रेणी"
+            className="relative flex items-center gap-1 p-1 pr-3 rounded-full bg-white dark:bg-[#221B14] border border-amber-900/10 dark:border-[#3A3024] overflow-x-auto no-scrollbar"
+          >
+            {moodPill.ready && (
+              <span
+                aria-hidden="true"
+                className="absolute top-1 bottom-1 left-0 rounded-full bg-[#1C140D] dark:bg-[#FEF08A] pointer-events-none transition-[transform,width] duration-[280ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+                style={{
+                  width: `${moodPill.width}px`,
+                  transform: `translate3d(${moodPill.left}px, 0, 0)`,
+                }}
+              />
+            )}
             {MOOD_FILTERS.map((m) => (
               <button
                 key={m.id}
+                ref={setMoodRef(m.id)}
                 type="button"
+                role="tab"
+                aria-selected={moodFilter === m.id}
                 onClick={() => setMoodFilter(m.id)}
-                className={`px-2.5 py-1 rounded-full text-[11px] font-serif whitespace-nowrap cursor-pointer transition-colors ${
+                className={`relative z-10 px-3 py-1 rounded-full text-[11px] font-serif whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
                   moodFilter === m.id
-                    ? 'bg-[#1C140D] text-[#FEF08A] dark:bg-[#FEF08A] dark:text-[#422006] dark:vrind-on-gold font-bold'
-                    : 'bg-[#FAF6EE] dark:bg-[#221B14] text-[#5C4B3B] dark:text-[#C4B9A8]'
+                    ? 'text-[#FEF08A] dark:text-[#422006] dark:vrind-on-gold font-bold'
+                    : 'text-[#5C4B3B] dark:text-[#C4B9A8]'
                 }`}
               >
                 {m.label}
@@ -472,16 +459,16 @@ export const MusicStudioPanel: React.FC<MusicStudioPanelProps> = ({
 
           {recentTracks.length > 0 && moodFilter === 'all' && (
             <div className="space-y-1">
-              <p className="text-[10.5px] font-mono uppercase tracking-wider text-amber-900/70 dark:text-[#FACC15]/80 px-1">
-                हाल में सुना गया (Recently Played)
+              <p className="text-[10px] font-mono uppercase tracking-wider text-amber-900/75 dark:text-[#FACC15]/80 px-1">
+                हाल में सुना गया · Recently Played
               </p>
-              <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+              <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 pr-2">
                 {recentTracks.map((rt) => (
                   <button
                     key={rt.id}
                     type="button"
                     onClick={() => void handlePlayTrack(rt.id)}
-                    className="px-2.5 py-1 rounded-full bg-[#FAF8F4] dark:bg-[#221B14] border border-amber-900/10 dark:border-[#3A3024] text-[11px] font-serif text-[#1C140D] dark:text-[#F5EFE6] whitespace-nowrap cursor-pointer"
+                    className="px-2.5 py-1 rounded-full bg-white dark:bg-[#221B14] border border-amber-900/10 dark:border-[#3A3024] text-[11px] font-serif text-[#1C140D] dark:text-[#F5EFE6] whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     {rt.titleDevanagari}
                   </button>
@@ -502,10 +489,10 @@ export const MusicStudioPanel: React.FC<MusicStudioPanelProps> = ({
                 <div
                   key={track.id}
                   data-testid={`music-track-${track.id}`}
-                  className={`rounded-[14px] px-2.5 py-2 flex items-center justify-between gap-2 border transition-colors ${
+                  className={`rounded-[16px] px-2.5 py-2.5 flex items-center justify-between gap-2 border transition-colors ${
                     isCurrent
-                      ? 'bg-[#FEF9C3]/70 dark:bg-[#2C2316] border-amber-500/40'
-                      : 'bg-[#FAF8F4] dark:bg-[#1E1812] border-amber-900/10 dark:border-[#322920]'
+                      ? 'bg-[#FEF9C3]/75 dark:bg-[#2C2316] border-amber-500/45'
+                      : 'bg-white dark:bg-[#1E1812] border-amber-900/10 dark:border-[#322920]'
                   } ${lockedInReading ? 'opacity-65' : ''}`}
                 >
                   <button
@@ -516,7 +503,13 @@ export const MusicStudioPanel: React.FC<MusicStudioPanelProps> = ({
                     onClick={() => void handlePlayTrack(track.id)}
                     className="flex items-center gap-2.5 min-w-0 flex-1 text-left cursor-pointer disabled:cursor-not-allowed"
                   >
-                    <span className="w-8 h-8 rounded-full bg-white dark:bg-[#14100C] border border-amber-900/10 flex items-center justify-center shrink-0 text-[#78350F] dark:text-[#FEF08A]">
+                    <span
+                      className={`w-9 h-9 rounded-full border flex items-center justify-center shrink-0 transition-colors ${
+                        isCurrent && musicSnap.isPlaying
+                          ? 'bg-[#FEF08A] text-[#422006] vrind-on-gold border-amber-400/60'
+                          : 'bg-[#FAF6EE] dark:bg-[#14100C] border-amber-900/10 text-[#78350F] dark:text-[#FEF08A]'
+                      }`}
+                    >
                       {busyId === `play:${track.id}` ? (
                         <IOSSpinner size="xs" theme="current" />
                       ) : isCurrent && musicSnap.isPlaying ? (
@@ -525,32 +518,32 @@ export const MusicStudioPanel: React.FC<MusicStudioPanelProps> = ({
                         <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
                       )}
                     </span>
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-1.5">
-                        <p className="font-serif font-bold text-[12.5px] text-[#1C140D] dark:text-[#F5EFE6] truncate">
-                          {track.titleDevanagari}
-                        </p>
-                        <span className="px-1.5 py-0.2 rounded-full bg-white dark:bg-[#14100C] border border-amber-900/10 text-[9px] font-mono text-[#6B5B4B] dark:text-[#C4B9A8] shrink-0">
+                    <div className="min-w-0 flex-1 space-y-0.5">
+                      <p className="font-serif font-bold text-[13px] text-[#1C140D] dark:text-[#F5EFE6] truncate leading-snug">
+                        {track.titleDevanagari}
+                      </p>
+                      <div className="flex items-center gap-1.5 min-w-0">
+                        <span className="text-[10.5px] text-[#6B5B4B] dark:text-[#B8AE9F] truncate">
+                          {track.raga ? `राग ${track.raga}` : track.mood} · {track.instruments.slice(0, 2).join(', ')}
+                        </span>
+                        <span
+                          title={`License: ${track.licenseType} (${track.rightsHolder})`}
+                          className="px-1.5 py-0.5 rounded-full bg-[#FAF6EE] dark:bg-[#14100C] border border-amber-900/10 text-[9px] font-mono text-[#5C4B3B] dark:text-[#C4B9A8] shrink-0"
+                        >
                           {lockedInReading ? 'Listening only' : tagInfo.en}
                         </span>
                       </div>
-                      <p className="text-[10.5px] text-[#6B5B4B] dark:text-[#B8AE9F] truncate">
-                        {track.raga ? `राग ${track.raga}` : track.mood} • {track.instruments.slice(0, 2).join(', ')} •{' '}
-                        <span title={`License: ${track.licenseType} (${track.rightsHolder})`}>
-                          {track.licenseType === 'original' ? 'Original' : track.licenseType.toUpperCase()}
-                        </span>
-                      </p>
                     </div>
                   </button>
 
-                  <div className="flex items-center gap-1 shrink-0">
+                  <div className="flex items-center gap-0.5 shrink-0">
                     <button
                       type="button"
                       onClick={() => void toggleFavoriteTrack(track.id)}
                       aria-label={isFav ? `पसंदीदा से हटाएँ: ${track.title}` : `पसंदीदा में जोड़ें: ${track.title}`}
                       aria-pressed={isFav}
-                      className={`w-7 h-7 rounded-full flex items-center justify-center cursor-pointer ${
-                        isFav ? 'text-rose-600 bg-rose-50 dark:bg-rose-950/40' : 'text-neutral-400 hover:text-rose-500'
+                      className={`w-8 h-8 rounded-full flex items-center justify-center cursor-pointer ${
+                        isFav ? 'text-rose-600 bg-rose-50 dark:bg-rose-950/40' : 'text-neutral-500 hover:text-rose-500'
                       }`}
                     >
                       <Heart className={`w-3.5 h-3.5 ${isFav ? 'fill-current' : ''}`} />
@@ -561,10 +554,10 @@ export const MusicStudioPanel: React.FC<MusicStudioPanelProps> = ({
                       aria-busy={busyId === `off:${track.id}`}
                       onClick={() => void handleToggleOfflineTrack(track.id)}
                       aria-label={isOff ? `ऑफ़लाइन से हटाएँ: ${track.title}` : `ऑफ़लाइन सहेजें: ${track.title}`}
-                      className={`w-7 h-7 rounded-full flex items-center justify-center cursor-pointer ${
+                      className={`w-8 h-8 rounded-full flex items-center justify-center cursor-pointer ${
                         isOff
                           ? 'text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40'
-                          : 'text-neutral-400 hover:text-amber-700'
+                          : 'text-neutral-500 hover:text-amber-700'
                       }`}
                     >
                       {busyId === `off:${track.id}` ? (
