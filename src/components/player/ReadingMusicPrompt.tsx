@@ -119,7 +119,7 @@ export const ReadingMusicPrompt: React.FC<ReadingMusicPromptProps> = ({
             setIsBusy(false);
           }
         }}
-        className="px-2.5 py-0.5 rounded-full bg-[#1C140D] text-[#FEF08A] dark:bg-[#FEF08A] dark:text-[#422006] vrind-on-gold font-bold text-[11px] cursor-pointer disabled:opacity-60 inline-flex items-center gap-1 transition-colors"
+        className="px-2.5 py-0.5 rounded-full bg-[#1C140D] text-[#FEF08A] dark:bg-[#FEF08A] dark:text-[#422006] dark:vrind-on-gold font-bold text-[11px] cursor-pointer disabled:opacity-60 inline-flex items-center gap-1 transition-colors"
       >
         {isBusy && <IOSSpinner size="xs" theme="current" />}
         <span>आरम्भ करें</span>

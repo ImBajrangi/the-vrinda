@@ -517,13 +517,11 @@ def process_rituals():
                     ln = ln.replace("विद्यामहे", "विद्महे")
                     r_stats["cleaned_typos"] += 1
                 if slug in ("shri-ram-raksha-stotram", "ramraksha-stotram"):
-                    ln = (
-                        ln.replace("जपन नित्यं", "जपन्नित्यं")
-                        .replace("पीतवाससम ", "पीतवाससम् ")
-                        .replace("धार्मिकम ", "धार्मिकम् ")
-                        .replace("रावणारिम ", "रावणारिम् ")
-                        .replace("रावणारिम", "रावणारिम्")
-                    )
+                    ln = re.sub(r"जपन\s+नित्यं", "जपन्नित्यं", ln)
+                    ln = re.sub(r"पीतवाससम(?!्)", "पीतवाससम्", ln)
+                    ln = re.sub(r"धार्मिकम(?!्)", "धार्मिकम्", ln)
+                    ln = re.sub(r"रावणारिम(?!्)", "रावणारिम्", ln)
+                    ln = re.sub(r"्{2,}", "्", ln)
                 # Split inline "मंत्र का अर्थ:" / "हिन्दी भावार्थ:" cleanly into meaningHindi
                 m_bhav = re.search(r"(?:हिन्दी|हिंदी)?\s*भावार्थ\s*:", ln)
                 if m_bhav:

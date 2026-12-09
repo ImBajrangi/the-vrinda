@@ -1691,9 +1691,10 @@ html.dark .vrind-on-obsidian {
   color: #FEF08A !important;
 }
 
-/* Sunlit Gold Pills & Opposite-Polarity Self-Reset (Specificity <= 0,3,1; nested gold beats outer obsidian!) */
-.vrind-on-gold,
-html.dark .vrind-on-gold,
+/* Sunlit Gold Pills & Opposite-Polarity Self-Reset (never force dark ink onto light-mode dark #1C140D surfaces!) */
+.vrind-on-gold:not(.bg-\[\#1C140D\]),
+html.dark .vrind-on-gold.dark\:bg-\[\#FEF08A\],
+html.dark .vrind-on-gold:not(.bg-\[\#1C140D\]),
 html.dark .bg-\[\#FEF08A\],
 html.dark .bg-\[\#FEF08A\]\/90,
 html.dark .bg-\[\#FEF08A\]\/85,
