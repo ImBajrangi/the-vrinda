@@ -145,7 +145,7 @@ export const BreathPacerOverlay: React.FC<BreathPacerOverlayProps> = ({
               onClick={() => onChangeBpm(clampBreathBpm(val))}
               className={`min-h-[32px] px-2.5 py-1 rounded-full text-[10.5px] font-mono cursor-pointer ${
                 Math.round(bpm) === val
-                  ? 'bg-[#1C140D] text-[#FEF08A] dark:bg-[#FEF08A] dark:text-[#422006] vrind-on-gold font-bold'
+                  ? 'bg-[#1C140D] text-[#FEF08A] dark:bg-[#FEF08A] dark:text-[#422006] font-bold'
                   : 'bg-white dark:bg-[#14100C] text-[#5C4B3B] dark:text-[#C4B9A8] border border-amber-900/10 dark:border-[#3A3024]'
               }`}
             >

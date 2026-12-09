@@ -124,12 +124,39 @@ export interface VoiceLifetimeStats {
   scheduledVoices: number;
 }
 
+export interface GlobalAudioNodeStats {
+  total: VoiceLifetimeStats;
+  byEngine: Record<string, VoiceLifetimeStats>;
+}
+
+const GLOBAL_TRACKERS_KEY = '__vrindGlobalAudioTrackersByEngine';
+
+function getGlobalTrackersMap(): Map<string, Set<VoiceLifecycleTracker>> {
+  const g = globalThis as Record<string, unknown>;
+  if (!(g[GLOBAL_TRACKERS_KEY] instanceof Map)) {
+    g[GLOBAL_TRACKERS_KEY] = new Map<string, Set<VoiceLifecycleTracker>>();
+  }
+  return g[GLOBAL_TRACKERS_KEY] as Map<string, Set<VoiceLifecycleTracker>>;
+}
+
 export class VoiceLifecycleTracker {
   private active = new Set<{ sources: AudioScheduledSourceNode[]; nodes: AudioNode[] }>();
   private createdNodes = 0;
   private disconnectedNodes = 0;
   private peakLiveNodes = 0;
   private scheduledVoices = 0;
+  public readonly engineName: string;
+
+  constructor(engineName = 'default') {
+    this.engineName = engineName;
+    const globalTrackersByEngine = getGlobalTrackersMap();
+    let bucket = globalTrackersByEngine.get(engineName);
+    if (!bucket) {
+      bucket = new Set();
+      globalTrackersByEngine.set(engineName, bucket);
+    }
+    bucket.add(this);
+  }
 
   public register(entry: { sources: AudioScheduledSourceNode[]; nodes: AudioNode[] }): () => void {
     this.active.add(entry);
@@ -175,4 +202,39 @@ export class VoiceLifecycleTracker {
       scheduledVoices: this.scheduledVoices,
     };
   }
+}
+
+export function getGlobalAudioNodeStats(): GlobalAudioNodeStats {
+  const byEngine: Record<string, VoiceLifetimeStats> = {};
+  const total: VoiceLifetimeStats = {
+    createdNodes: 0,
+    disconnectedNodes: 0,
+    liveNodes: 0,
+    peakLiveNodes: 0,
+    scheduledVoices: 0,
+  };
+  for (const [engine, trackers] of getGlobalTrackersMap().entries()) {
+    const agg: VoiceLifetimeStats = {
+      createdNodes: 0,
+      disconnectedNodes: 0,
+      liveNodes: 0,
+      peakLiveNodes: 0,
+      scheduledVoices: 0,
+    };
+    for (const tr of trackers) {
+      const s = tr.getStats();
+      agg.createdNodes += s.createdNodes;
+      agg.disconnectedNodes += s.disconnectedNodes;
+      agg.liveNodes += s.liveNodes;
+      agg.peakLiveNodes = Math.max(agg.peakLiveNodes, s.peakLiveNodes);
+      agg.scheduledVoices += s.scheduledVoices;
+    }
+    byEngine[engine] = agg;
+    total.createdNodes += agg.createdNodes;
+    total.disconnectedNodes += agg.disconnectedNodes;
+    total.liveNodes += agg.liveNodes;
+    total.peakLiveNodes += agg.peakLiveNodes;
+    total.scheduledVoices += agg.scheduledVoices;
+  }
+  return { total, byEngine };
 }

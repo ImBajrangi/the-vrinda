@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useMemo, useCallback, lazy, Suspense } fro
 import { Radio, Sun, Heart, Check, Sparkles, ExternalLink, PanelRightClose, PanelRightOpen, Maximize2 } from 'lucide-react';
 import { FloatingNavbar, NavTab } from './components/common/FloatingNavbar';
 import { useSidebarState } from './hooks/useSidebarState';
+import { useSlidingIndicator } from './hooks/useSlidingIndicator';
 import { DynamicNotchNavbar } from './components/common/DynamicNotchNavbar';
 import { TopAnnouncementMarquee } from './components/common/TopAnnouncementMarquee';
 import { SacredFooter } from './components/common/SacredFooter';
@@ -976,43 +977,19 @@ export function App({
     }
   }, [showPlayer, hitChaurasiQueue.length, ensureHitChaurasiQueueLoaded]);
 
-  // Feed Category Tabs Elastic Indicator
-  const feedTabRefs = useRef<{ [key: string]: HTMLButtonElement | null }>({});
-  const [feedPillStyle, setFeedPillStyle] = useState<{ left: number; width: number; ready: boolean }>({
-    left: 0,
-    width: 0,
-    ready: false,
-  });
+  // Feed Category Tabs Elastic Indicator (auto-remeasures when switching to 'feed' tab)
+  const {
+    containerRef: feedTabTrackRef,
+    setItemRef: setFeedTabRef,
+    pillStyle: feedPillStyle,
+  } = useSlidingIndicator<string>(activeFeedTab, [activeTab, specialView, activeGuideSlug]);
 
-  useEffect(() => {
-    const el = feedTabRefs.current[activeFeedTab];
-    if (el) {
-      setFeedPillStyle({
-        left: el.offsetLeft,
-        width: el.offsetWidth,
-        ready: true,
-      });
-    }
-  }, [activeFeedTab]);
-
-  // Temple Mandirs Filter Elastic Indicator
-  const templeFilterRefs = useRef<{ [key: string]: HTMLButtonElement | null }>({});
-  const [templePillStyle, setTemplePillStyle] = useState<{ left: number; width: number; ready: boolean }>({
-    left: 0,
-    width: 0,
-    ready: false,
-  });
-
-  useEffect(() => {
-    const el = templeFilterRefs.current[templeFilter];
-    if (el) {
-      setTemplePillStyle({
-        left: el.offsetLeft,
-        width: el.offsetWidth,
-        ready: true,
-      });
-    }
-  }, [templeFilter]);
+  // Temple Mandirs Filter Elastic Indicator (auto-remeasures when switching back to 'smaran' tab)
+  const {
+    containerRef: templeFilterTrackRef,
+    setItemRef: setTempleFilterRef,
+    pillStyle: templePillStyle,
+  } = useSlidingIndicator<string>(templeFilter, [activeTab, specialView, activeGuideSlug]);
 
   // Global Spotlight Keyboard Shortcut (Cmd+K / Ctrl+K) + Accessible Audio/Music Shortcuts
   useEffect(() => {
@@ -2540,7 +2517,10 @@ export function App({
                 />
 
                 {/* Interactive Temple Seva Filter Tabs inside Unified Concentric Pill Track */}
-                <div className="relative flex items-center gap-1 p-1 rounded-full bg-[#F5EFE6]/85 w-full sm:w-fit overflow-x-auto no-scrollbar pr-4 sm:pr-1 [mask-image:linear-gradient(to_right,black_calc(100%-18px),transparent)] sm:[mask-image:none]">
+                <div
+                  ref={templeFilterTrackRef}
+                  className="relative flex items-center gap-1 p-1 rounded-full bg-[#F5EFE6]/85 w-full sm:w-fit overflow-x-auto no-scrollbar pr-4 sm:pr-1 [mask-image:linear-gradient(to_right,black_calc(100%-18px),transparent)] sm:[mask-image:none]"
+                >
                   {/* Dynamic Elastic Sliding Indicator Pill */}
                   {templePillStyle.ready && (
                     <span
@@ -2555,14 +2535,14 @@ export function App({
                   )}
 
                   <button
-                    ref={(el) => {
-                      templeFilterRefs.current['all'] = el;
-                    }}
+                    ref={setTempleFilterRef('all')}
                     type="button"
                     onClick={() => setTempleFilter('all')}
                     className={`relative z-10 px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors duration-200 cursor-pointer select-none active:scale-95 ${
                       templeFilter === 'all'
-                        ? 'text-[#FFFDF9] font-bold vrind-on-obsidian'
+                        ? templePillStyle.ready
+                          ? 'text-[#FFFDF9] font-bold vrind-on-obsidian'
+                          : 'bg-[#1C140D] text-[#FFFDF9] font-bold vrind-on-obsidian'
                         : 'text-[#5C4B3B] hover:text-[#1C140D]'
                     }`}
                   >
@@ -2570,14 +2550,14 @@ export function App({
                     <span className="hidden sm:inline">All Mandirs (4)</span>
                   </button>
                   <button
-                    ref={(el) => {
-                      templeFilterRefs.current['open'] = el;
-                    }}
+                    ref={setTempleFilterRef('open')}
                     type="button"
                     onClick={() => setTempleFilter('open')}
                     className={`relative z-10 px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors duration-200 cursor-pointer select-none active:scale-95 ${
                       templeFilter === 'open'
-                        ? 'text-[#FFFDF9] font-bold vrind-on-obsidian'
+                        ? templePillStyle.ready
+                          ? 'text-[#FFFDF9] font-bold vrind-on-obsidian'
+                          : 'bg-[#1C140D] text-[#FFFDF9] font-bold vrind-on-obsidian'
                         : 'text-[#5C4B3B] hover:text-[#1C140D]'
                     }`}
                   >
@@ -2585,14 +2565,14 @@ export function App({
                     <span className="hidden sm:inline">Doors Open ({openMandirCount})</span>
                   </button>
                   <button
-                    ref={(el) => {
-                      templeFilterRefs.current['rajbhog'] = el;
-                    }}
+                    ref={setTempleFilterRef('rajbhog')}
                     type="button"
                     onClick={() => setTempleFilter('rajbhog')}
                     className={`relative z-10 px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors duration-200 cursor-pointer select-none active:scale-95 ${
                       templeFilter === 'rajbhog'
-                        ? 'text-[#FFFDF9] font-bold vrind-on-obsidian'
+                        ? templePillStyle.ready
+                          ? 'text-[#FFFDF9] font-bold vrind-on-obsidian'
+                          : 'bg-[#1C140D] text-[#FFFDF9] font-bold vrind-on-obsidian'
                         : 'text-[#5C4B3B] hover:text-[#1C140D]'
                     }`}
                   >
@@ -2600,14 +2580,14 @@ export function App({
                     <span className="hidden sm:inline">Rajbhog Darshan (2)</span>
                   </button>
                   <button
-                    ref={(el) => {
-                      templeFilterRefs.current['evening'] = el;
-                    }}
+                    ref={setTempleFilterRef('evening')}
                     type="button"
                     onClick={() => setTempleFilter('evening')}
                     className={`relative z-10 px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors duration-200 cursor-pointer select-none active:scale-95 ${
                       templeFilter === 'evening'
-                        ? 'text-[#FFFDF9] font-bold vrind-on-obsidian'
+                        ? templePillStyle.ready
+                          ? 'text-[#FFFDF9] font-bold vrind-on-obsidian'
+                          : 'bg-[#1C140D] text-[#FFFDF9] font-bold vrind-on-obsidian'
                         : 'text-[#5C4B3B] hover:text-[#1C140D]'
                     }`}
                   >
@@ -3146,7 +3126,10 @@ export function App({
                   </div>
 
                   {/* Horizontal Braj Filter Tabs: Smoothly scrollable with Elastic Sliding Pill */}
-                  <div className="relative flex items-center gap-1.5 overflow-x-auto no-scrollbar flex-nowrap text-[13.5px] text-[#71717A] px-2 py-1.5 mb-2 bg-[#FAF6EE] rounded-full">
+                  <div
+                    ref={feedTabTrackRef}
+                    className="relative flex items-center gap-1.5 overflow-x-auto no-scrollbar flex-nowrap text-[13.5px] text-[#71717A] px-2 py-1.5 mb-2 bg-[#FAF6EE] rounded-full"
+                  >
                     {/* Dynamic Elastic Sliding Indicator Bar */}
                     {feedPillStyle.ready && (
                       <span
@@ -3165,14 +3148,14 @@ export function App({
                       return (
                         <button
                           key={tab.id}
-                          ref={(el) => {
-                            feedTabRefs.current[tab.id] = el;
-                          }}
+                          ref={setFeedTabRef(tab.id)}
                           type="button"
                           onClick={() => setActiveFeedTab(tab.id)}
                           className={`relative z-10 px-3 sm:px-3.5 py-1.5 rounded-full whitespace-nowrap transition-colors duration-200 cursor-pointer shrink-0 text-xs sm:text-[13px] ${
                             isActive
-                              ? 'text-[#18181B] font-bold vrind-on-gold'
+                              ? feedPillStyle.ready
+                                ? 'text-[#422006] font-bold vrind-on-gold'
+                                : 'bg-[#FEF08A] text-[#422006] font-bold vrind-on-gold'
                               : 'text-[#71717A] hover:text-[#18181B]'
                           }`}
                         >

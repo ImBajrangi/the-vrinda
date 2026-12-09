@@ -1043,7 +1043,7 @@ class VrindopnishadMusicEngine {
     let nextPhraseTime = now + 0.85;
     let phraseIdx = 0;
     let disposed = false;
-    const tracker = new VoiceLifecycleTracker();
+    const tracker = new VoiceLifecycleTracker('musicEngine');
 
     const schedulePhraseAt = (t: number) => {
       if (disposed || ctx.state !== 'running') return;

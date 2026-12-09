@@ -238,55 +238,59 @@ export const DhamTirthaSection: React.FC<DhamTirthaSectionProps> = ({
         </div>
 
         {/* Section: Darshan Timings & Aarti Schedule */}
-        <section aria-label="दर्शन समय एवं आरती सारणी" className="rounded-[24px] bg-white p-5 shadow-[0_2px_14px_rgba(24,24,27,0.03)] mb-6">
-          <div className="flex items-center gap-2 text-[#B45309] font-serif font-bold text-base sm:text-lg mb-4">
-            <Clock className="w-5 h-5 text-[#B45309]" />
-            <span>पावन दर्शन समय एवं आरती सारणी</span>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {selectedPlace.darshanTimings.morning && (
-              <div className="rounded-[14px] bg-[#FAF8F4] p-4">
-                <span className="text-[11px] font-serif font-bold uppercase tracking-wider text-[#78350F] block mb-1">
-                  प्रातः कालीन दर्शन
-                </span>
-                <div className="font-rozha font-bold text-xl sm:text-2xl text-[#18181B]">
-                  {selectedPlace.darshanTimings.morning.open} — {selectedPlace.darshanTimings.morning.close}
-                </div>
-                {selectedPlace.darshanTimings.morning.aartiName && (
-                  <div className="text-xs text-[#B45309] font-serif font-semibold mt-1.5 flex items-center gap-1">
-                    <Sparkles className="w-3 h-3 text-[#B45309]" />
-                    <span>{selectedPlace.darshanTimings.morning.aartiName}</span>
-                  </div>
-                )}
-              </div>
-            )}
-
-            {selectedPlace.darshanTimings.evening && (
-              <div className="rounded-[14px] bg-[#FAF8F4] p-4">
-                <span className="text-[11px] font-serif font-bold uppercase tracking-wider text-[#78350F] block mb-1">
-                  सायं कालीन दर्शन
-                </span>
-                <div className="font-rozha font-bold text-xl sm:text-2xl text-[#18181B]">
-                  {selectedPlace.darshanTimings.evening.open} — {selectedPlace.darshanTimings.evening.close}
-                </div>
-                {selectedPlace.darshanTimings.evening.aartiName && (
-                  <div className="text-xs text-[#B45309] font-serif font-semibold mt-1.5 flex items-center gap-1">
-                    <Sparkles className="w-3 h-3 text-[#B45309]" />
-                    <span>{selectedPlace.darshanTimings.evening.aartiName}</span>
-                  </div>
-                )}
-              </div>
-            )}
-          </div>
-
-          {selectedPlace.darshanTimings.specialNotes && (
-            <div className="mt-4 rounded-[12px] bg-[#FAF8F4] p-3 flex items-start gap-2 text-xs text-neutral-600 font-serif">
-              <Info className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
-              <span>{selectedPlace.darshanTimings.specialNotes}</span>
+        {(selectedPlace.darshanTimings?.morning ||
+          selectedPlace.darshanTimings?.evening ||
+          selectedPlace.darshanTimings?.specialNotes) && (
+          <section aria-label="दर्शन समय एवं आरती सारणी" className="rounded-[24px] bg-white p-5 shadow-[0_2px_14px_rgba(24,24,27,0.03)] mb-6">
+            <div className="flex items-center gap-2 text-[#B45309] font-serif font-bold text-base sm:text-lg mb-4">
+              <Clock className="w-5 h-5 text-[#B45309]" />
+              <span>पावन दर्शन समय एवं आरती सारणी</span>
             </div>
-          )}
-        </section>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {selectedPlace.darshanTimings?.morning && (
+                <div className="rounded-[14px] bg-[#FAF8F4] p-4">
+                  <span className="text-[11px] font-serif font-bold uppercase tracking-wider text-[#78350F] block mb-1">
+                    प्रातः कालीन दर्शन
+                  </span>
+                  <div className="font-rozha font-bold text-xl sm:text-2xl text-[#18181B]">
+                    {selectedPlace.darshanTimings.morning.open} — {selectedPlace.darshanTimings.morning.close}
+                  </div>
+                  {selectedPlace.darshanTimings.morning.aartiName && (
+                    <div className="text-xs text-[#B45309] font-serif font-semibold mt-1.5 flex items-center gap-1">
+                      <Sparkles className="w-3 h-3 text-[#B45309]" />
+                      <span>{selectedPlace.darshanTimings.morning.aartiName}</span>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {selectedPlace.darshanTimings?.evening && (
+                <div className="rounded-[14px] bg-[#FAF8F4] p-4">
+                  <span className="text-[11px] font-serif font-bold uppercase tracking-wider text-[#78350F] block mb-1">
+                    सायं कालीन दर्शन
+                  </span>
+                  <div className="font-rozha font-bold text-xl sm:text-2xl text-[#18181B]">
+                    {selectedPlace.darshanTimings.evening.open} — {selectedPlace.darshanTimings.evening.close}
+                  </div>
+                  {selectedPlace.darshanTimings.evening.aartiName && (
+                    <div className="text-xs text-[#B45309] font-serif font-semibold mt-1.5 flex items-center gap-1">
+                      <Sparkles className="w-3 h-3 text-[#B45309]" />
+                      <span>{selectedPlace.darshanTimings.evening.aartiName}</span>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+
+            {selectedPlace.darshanTimings?.specialNotes && (
+              <div className="mt-4 rounded-[12px] bg-[#FAF8F4] p-3 flex items-start gap-2 text-xs text-neutral-600 font-serif">
+                <Info className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
+                <span>{selectedPlace.darshanTimings.specialNotes}</span>
+              </div>
+            )}
+          </section>
+        )}
 
         {/* Section: Associated Leelas */}
         {selectedPlace.associatedLeelas && selectedPlace.associatedLeelas.length > 0 && (

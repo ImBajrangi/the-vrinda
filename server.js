@@ -147,13 +147,22 @@ async function startServer() {
     const parsedUrl = new URL(reqUrl, `http://${req.headers.host || 'localhost'}`);
     const pathname = parsedUrl.pathname;
 
-    // 0. API Endpoint for Canonical Database Padas
+    // 0. API Endpoints
     if (pathname === '/api/padas') {
       const padasFile = path.join(DIST_DIR, 'data', 'canonicalPadas.json');
       if (fs.existsSync(padasFile)) {
         serveStaticFile(req, res, padasFile, 'application/json; charset=utf-8', true);
         return;
       }
+    }
+    if (pathname.startsWith('/api/music/') || pathname.startsWith('/api/admin/music')) {
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+      if (pathname === '/api/music/catalog') {
+        res.end(JSON.stringify({ tracks: [], playlists: [], mappings: [], version: 'local-ssr' }));
+        return;
+      }
+      res.end(JSON.stringify({ ok: true, accepted: true }));
+      return;
     }
 
     // 1. Check for Static Files in dist/

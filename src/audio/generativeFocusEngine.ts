@@ -667,7 +667,7 @@ class GenerativeFocusEngineController {
     const noiseHandle = createFocusTextureLayer(ctx, noiseGain, preset.noiseKind, 0.56);
 
     // Node-lifetime instrumented tracker (proves created - disconnected stays flat over 2+ hours)
-    const lifecycle = new VoiceLifecycleTracker();
+    const lifecycle = new VoiceLifecycleTracker('generativeFocus');
     const tracker: VoiceTracker = {
       register: (entry) => lifecycle.register(entry),
     };

@@ -6,7 +6,12 @@ import {
   extractMainSpeakableVerseLines,
   extractMainSpeakableVerseText,
 } from './gnaniTtsHelper';
-import { naadAcoustics } from './naadAcoustics';
+import {
+  getLoadedNaadAcoustics,
+  preloadNaadAcousticsNow,
+  subscribeNaadAcousticsLazy,
+  withNaadAcoustics,
+} from './naadAcousticsLoader';
 import { sharedAudioContext } from '../audio/sharedAudioContext';
 import {
   computeLatencyCompensatedTime,
@@ -100,15 +105,24 @@ export function getSacredBluetoothOffsetMs(): number {
 }
 
 // Live cadence sync: adjust active audio speed ONLY when user changes speechSpeed in naadAcoustics
-let prevNaadSpeechSpeed = naadAcoustics.getSnapshot().speechSpeed;
-naadAcoustics.subscribe((ns) => {
-  if (ns.speechSpeed !== prevNaadSpeechSpeed) {
-    prevNaadSpeechSpeed = ns.speechSpeed;
-    if (activeAudioIsTts && state.mode === 'audio') {
-      setAudioPlaybackRate(ns.speechSpeed);
+let prevNaadSpeechSpeed: number | null = null;
+let naadSpeedBound = false;
+function ensureNaadSpeedSyncBound(): void {
+  if (naadSpeedBound || typeof window === 'undefined') return;
+  naadSpeedBound = true;
+  subscribeNaadAcousticsLazy((ns) => {
+    if (prevNaadSpeechSpeed === null) {
+      prevNaadSpeechSpeed = ns.speechSpeed;
+      return;
     }
-  }
-});
+    if (ns.speechSpeed !== prevNaadSpeechSpeed) {
+      prevNaadSpeechSpeed = ns.speechSpeed;
+      if (activeAudioIsTts && state.mode === 'audio') {
+        setAudioPlaybackRate(ns.speechSpeed);
+      }
+    }
+  });
+}
 
 function pickBestHindiVoice(): SpeechSynthesisVoice | null {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return null;
@@ -160,7 +174,9 @@ function syncAudioClockTick() {
   const nextDur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : state.duration;
   // Only subtract Web Audio baseLatency + outputLatency when the narration <audio> element
   // is actually routed through sharedAudioContext (same-origin MP3s & TTS blobs).
-  const routedThroughSharedContext = naadAcoustics.isElementAttachedToSharedContext(audio);
+  const routedThroughSharedContext =
+    sharedAudioContext.isNarrationElementAttached(audio) ||
+    Boolean(getLoadedNaadAcoustics()?.isElementAttachedToSharedContext(audio));
   const hwLatencySec = routedThroughSharedContext ? sharedAudioContext.getHardwareOutputLatencySec() : 0;
   const compensatedTime = computeLatencyCompensatedTime(
     rawTime,
@@ -353,7 +369,7 @@ function getOrCreateAudio(): HTMLAudioElement | null {
     });
     startAudioClockLoop();
     if (activeAudioIsTts) {
-      naadAcoustics.setVoiceDucking(true);
+      withNaadAcoustics((n) => n.setVoiceDucking(true));
     }
   });
 
@@ -366,7 +382,7 @@ function getOrCreateAudio(): HTMLAudioElement | null {
         isBuffering: false,
         currentTime: Number.isFinite(audio.currentTime) ? audio.currentTime : state.currentTime,
       });
-      naadAcoustics.setVoiceDucking(false);
+      getLoadedNaadAcoustics()?.setVoiceDucking(false);
     }
   });
 
@@ -376,7 +392,7 @@ function getOrCreateAudio(): HTMLAudioElement | null {
       stopAudioClockOnly();
       pendingSeekSeconds = null;
       setState({ isPlaying: false, isBuffering: false, previewTime: null, error: true });
-      naadAcoustics.stopTtsAmbienceBed();
+      getLoadedNaadAcoustics()?.stopTtsAmbienceBed();
     }
   });
 
@@ -394,9 +410,11 @@ function getOrCreateAudio(): HTMLAudioElement | null {
       return;
     }
     if (activeAudioIsTts) {
-      naadAcoustics.setVoiceDucking(false);
-      naadAcoustics.playStanzaTransitionCue(speechRagaRef, 0, 'complete');
-      naadAcoustics.stopTtsAmbienceBed();
+      withNaadAcoustics((n) => {
+        n.setVoiceDucking(false);
+        n.playStanzaTransitionCue(speechRagaRef, 0, 'complete');
+        n.stopTtsAmbienceBed();
+      });
     }
     setState({ previewTime: null });
     if (onTrackEndedCallback) {
@@ -469,9 +487,11 @@ function speakNextLine(token: number, padId: string) {
       speakNextLine(token, padId);
       return;
     }
-    naadAcoustics.setVoiceDucking(false);
-    naadAcoustics.playStanzaTransitionCue(speechRagaRef, 0, 'complete');
-    naadAcoustics.stopTtsAmbienceBed();
+    withNaadAcoustics((n) => {
+      n.setVoiceDucking(false);
+      n.playStanzaTransitionCue(speechRagaRef, 0, 'complete');
+      n.stopTtsAmbienceBed();
+    });
     speechLineIdx = 0;
     setState({ isPlaying: false, isBuffering: false, currentTime: 0 });
     if (onTrackEndedCallback) onTrackEndedCallback();
@@ -485,12 +505,13 @@ function speakNextLine(token: number, padId: string) {
     utterance.voice = preferredVoice;
   }
   utterance.lang = 'hi-IN';
-  utterance.rate = Math.min(2.0, Math.max(0.5, state.playbackRate || naadAcoustics.getSnapshot().speechSpeed || 1.0));
+  const naadSpeed = getLoadedNaadAcoustics()?.getSnapshot().speechSpeed ?? 1.0;
+  utterance.rate = Math.min(2.0, Math.max(0.5, state.playbackRate || naadSpeed || 1.0));
   utterance.pitch = 0.98;
 
   utterance.onstart = () => {
     if (token !== speechRunToken) return;
-    naadAcoustics.setVoiceDucking(true);
+    withNaadAcoustics((n) => n.setVoiceDucking(true));
   };
 
   utterance.onend = () => {
@@ -505,27 +526,29 @@ function speakNextLine(token: number, padId: string) {
     }
 
     // Unduck BGM briefly + whisper Kartal & Raga breath pause between verses (scaled with speed)
-    naadAcoustics.setVoiceDucking(false);
-    naadAcoustics.playStanzaTransitionCue(speechRagaRef, completedIdx, 'bridge');
+    withNaadAcoustics((n) => {
+      n.setVoiceDucking(false);
+      n.playStanzaTransitionCue(speechRagaRef, completedIdx, 'bridge');
+    });
     const bridgeMs = Math.max(160, Math.round(420 / Math.max(0.5, state.playbackRate || 1.0)));
     speechBridgeTimer = window.setTimeout(() => {
       speechBridgeTimer = null;
       if (token !== speechRunToken) return;
-      naadAcoustics.setVoiceDucking(true);
+      withNaadAcoustics((n) => n.setVoiceDucking(true));
       speakNextLine(token, padId);
     }, bridgeMs);
   };
 
   utterance.onerror = () => {
     if (token !== speechRunToken) return;
-    naadAcoustics.stopTtsAmbienceBed();
+    getLoadedNaadAcoustics()?.stopTtsAmbienceBed();
     setState({ isPlaying: false, isBuffering: false, error: true });
   };
 
   try {
     window.speechSynthesis.speak(utterance);
   } catch {
-    naadAcoustics.stopTtsAmbienceBed();
+    getLoadedNaadAcoustics()?.stopTtsAmbienceBed();
     setState({ isPlaying: false, isBuffering: false, error: true });
   }
 }
@@ -533,7 +556,7 @@ function speakNextLine(token: number, padId: string) {
 function startBrowserSpeechFallback(pad: SacredPad): void {
   const lines = extractMainSpeakableVerseLines(pad);
   if (lines.length === 0 || typeof window === 'undefined' || !('speechSynthesis' in window)) {
-    naadAcoustics.stopTtsAmbienceBed();
+    getLoadedNaadAcoustics()?.stopTtsAmbienceBed();
     setState({
       mode: 'idle',
       padId: pad.id,
@@ -556,7 +579,7 @@ function startBrowserSpeechFallback(pad: SacredPad): void {
   if (!isResumingSame) {
     speechLineIdx = 0;
   }
-  naadAcoustics.startTtsAmbienceBed(pad.rag, { introChime: !isResumingSame, duck: true });
+  withNaadAcoustics((n) => n.startTtsAmbienceBed(pad.rag, { introChime: !isResumingSame, duck: true }));
   const token = speechRunToken;
   setState({
     mode: 'speech',
@@ -652,7 +675,16 @@ function playResolvedUrlOnAudioElement(
 
   if (isSameOriginMediaSrc(src)) {
     void sharedAudioContext.unlock();
-    naadAcoustics.attachVoiceMasteringChain(audio, { passthroughClean: !isTts });
+    const loaded = getLoadedNaadAcoustics();
+    if (!isTts) {
+      // Synchronous clean routing onto sharedAudioContext narrationBus (0 ms extra delay for MP3 sync!)
+      sharedAudioContext.attachCleanNarrationElement(audio);
+    } else if (loaded) {
+      loaded.attachVoiceMasteringChain(audio, { passthroughClean: false });
+    } else {
+      sharedAudioContext.attachCleanNarrationElement(audio);
+      preloadNaadAcousticsNow();
+    }
   }
 
   const isSameSrc = state.padId === padId && state.src === src && state.mode === 'audio';
@@ -677,7 +709,7 @@ function playResolvedUrlOnAudioElement(
   } catch {}
 
   if (isTts) {
-    naadAcoustics.setVoiceDucking(true);
+    withNaadAcoustics((n) => n.setVoiceDucking(true));
   }
 
   setState({
@@ -702,7 +734,7 @@ function playResolvedUrlOnAudioElement(
     p.catch((err: any) => {
       if (state.padId !== targetPadId) return;
       if (err?.name === 'AbortError') return;
-      if (isTts) naadAcoustics.stopTtsAmbienceBed();
+      if (isTts) getLoadedNaadAcoustics()?.stopTtsAmbienceBed();
       setState({
         isPlaying: false,
         isBuffering: false,
@@ -722,7 +754,9 @@ export function playPadNow(pad: SacredPad): void {
   activePadRef = pad;
   if (pad.id) saveStoredLastAudioPadId(pad.id);
   speechRagaRef = pad.rag;
-  naadAcoustics.updateTuning(pad.rag);
+  ensureNaadSpeedSyncBound();
+  preloadNaadAcousticsNow();
+  getLoadedNaadAcoustics()?.updateTuning(pad.rag);
   stopAudioClockOnly();
   stopNaadLoopOnly();
 
@@ -735,7 +769,7 @@ export function playPadNow(pad: SacredPad): void {
   // 1. Free Static CDN Audio (Hit Chaurasi 1..84 — already recorded acoustically, no synth BGM overlap)
   if (staticSrc && audio) {
     cancelSpeechOnly();
-    naadAcoustics.stopTtsAmbienceBed();
+    getLoadedNaadAcoustics()?.stopTtsAmbienceBed();
     playResolvedUrlOnAudioElement(audio, pad.id, staticSrc, { isVoiceTts: false });
     return;
   }
@@ -743,7 +777,7 @@ export function playPadNow(pad: SacredPad): void {
   // 2. Existing synthesized Gnani audio already attached for this Pad -> resume synchronously with studio BGM
   if (audio && state.mode === 'audio' && state.padId === pad.id && state.src && state.src.startsWith('blob:')) {
     cancelSpeechOnly();
-    naadAcoustics.startTtsAmbienceBed(pad.rag, { introChime: false, duck: true });
+    withNaadAcoustics((n) => n.startTtsAmbienceBed(pad.rag, { introChime: false, duck: true }));
     playResolvedUrlOnAudioElement(audio, pad.id, state.src, { isVoiceTts: true });
     return;
   }
@@ -788,7 +822,7 @@ export function playPadNow(pad: SacredPad): void {
   }
   primeSpeechSynthesisGesture();
   activeAudioIsTts = true;
-  naadAcoustics.startTtsAmbienceBed(pad.rag, { introChime: true, duck: true });
+  withNaadAcoustics((n) => n.startTtsAmbienceBed(pad.rag, { introChime: true, duck: true }));
 
   // Put UI immediately in deterministic loading/playing state with double-click lock
   cancelSpeechOnly();
@@ -832,7 +866,7 @@ export function startNaadMeditation(pad: SacredPad): void {
   asyncAudioRequestToken += 1;
   pendingSeekSeconds = null;
   cancelSpeechOnly();
-  naadAcoustics.stopTtsAmbienceBed();
+  getLoadedNaadAcoustics()?.stopTtsAmbienceBed();
   stopAudioClockOnly();
   stopNaadLoopOnly();
   activeAudioIsTts = false;
@@ -843,7 +877,8 @@ export function startNaadMeditation(pad: SacredPad): void {
     } catch {}
   }
 
-  naadAcoustics.startTanpura(pad.rag);
+  preloadNaadAcousticsNow();
+  withNaadAcoustics((n) => n.startTanpura(pad.rag));
 
   const stanzaCount = Math.max(1, pad.verses?.length || 4);
   const targetDuration = Math.max(32, stanzaCount * 8);
@@ -867,7 +902,7 @@ export function startNaadMeditation(pad: SacredPad): void {
     error: false,
   });
 
-  naadAcoustics.playBansuriNote(pad.rag, NAAD_RAGA_MOTIF[naadStepIdx]);
+  withNaadAcoustics((n) => n.playBansuriNote(pad.rag, NAAD_RAGA_MOTIF[naadStepIdx]));
 
   naadClockTimer = window.setInterval(() => {
     if (state.mode !== 'naad' || !state.isPlaying) {
@@ -884,7 +919,7 @@ export function startNaadMeditation(pad: SacredPad): void {
     if (naadBansuriAccumSec >= 2.5) {
       naadBansuriAccumSec = naadBansuriAccumSec % 2.5;
       naadStepIdx = (naadStepIdx + 1) % NAAD_RAGA_MOTIF.length;
-      naadAcoustics.playBansuriNote(pad.rag, NAAD_RAGA_MOTIF[naadStepIdx]);
+      withNaadAcoustics((n) => n.playBansuriNote(pad.rag, NAAD_RAGA_MOTIF[naadStepIdx]));
     }
 
     const next = state.currentTime + scaledDelta;
@@ -915,7 +950,7 @@ export function pauseAudioNow(): void {
   }
   cancelSpeechOnly();
   stopNaadLoopOnly();
-  naadAcoustics.stopTtsAmbienceBed();
+  getLoadedNaadAcoustics()?.stopTtsAmbienceBed();
   setState({ isPlaying: false, isBuffering: false, previewTime: null });
 }
 

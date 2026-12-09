@@ -1,9 +1,15 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Music, Radio } from 'lucide-react';
+import { useSlidingIndicator } from '../../hooks/useSlidingIndicator';
 import { computeAshtayamaPhase } from '../../services/cacheService';
 import { getInitialSsrNow } from '../../services/panchangService';
 import { SacredDatabase, AshtayamaPeriod } from '../../services/sacredDatabase';
-import { naadAcoustics } from '../../utils/naadAcoustics';
+import {
+  getLoadedNaadAcoustics,
+  preloadNaadAcousticsNow,
+  subscribeNaadAcousticsLazy,
+  withNaadAcoustics,
+} from '../../utils/naadAcousticsLoader';
 
 const ASHTAYAMA_ARTWORKS: Record<string, string> = {
   mangala: '/assets/darshan/radharaman-panch-aarti.webp',
@@ -35,8 +41,7 @@ export const AshtayamaTimelineDeck: React.FC<AshtayamaTimelineDeckProps> = ({ on
   const [tanpuraOn, setTanpuraOn] = useState(false);
 
   useEffect(() => {
-    setTanpuraOn(naadAcoustics.getSnapshot().tanpuraActive);
-    const unsub = naadAcoustics.subscribe((ns) => setTanpuraOn(ns.tanpuraActive));
+    const unsub = subscribeNaadAcousticsLazy((ns) => setTanpuraOn(ns.tanpuraActive));
     const live = computeAshtayamaPhase();
     setCurrentActive(live);
     const liveMatch = periods.find(
@@ -48,27 +53,15 @@ export const AshtayamaTimelineDeck: React.FC<AshtayamaTimelineDeckProps> = ({ on
 
   useEffect(() => {
     if (selectedPeriod?.raga) {
-      naadAcoustics.updateTuning(selectedPeriod.raga);
+      getLoadedNaadAcoustics()?.updateTuning(selectedPeriod.raga);
     }
   }, [selectedPeriod?.raga]);
 
-  const periodRefs = useRef<{ [key: string]: HTMLButtonElement | null }>({});
-  const [pillStyle, setPillStyle] = useState<{ left: number; width: number; ready: boolean }>({
-    left: 0,
-    width: 0,
-    ready: false,
-  });
-
-  useEffect(() => {
-    const el = periodRefs.current[selectedPeriod.id];
-    if (el) {
-      setPillStyle({
-        left: el.offsetLeft,
-        width: el.offsetWidth,
-        ready: true,
-      });
-    }
-  }, [selectedPeriod.id]);
+  const {
+    containerRef: pillTrackRef,
+    setItemRef: setPeriodRef,
+    pillStyle,
+  } = useSlidingIndicator<string>(selectedPeriod.id);
 
   return (
     <div className="w-full bg-white rounded-[32px] p-6 sm:p-7 space-y-4">
@@ -95,7 +88,10 @@ export const AshtayamaTimelineDeck: React.FC<AshtayamaTimelineDeckProps> = ({ on
       </div>
 
       {/* 8-Pahar Horizontal Interactive Pill Strip with Elastic Sliding Card */}
-      <div className="relative w-full flex items-center gap-1 p-1 bg-[#FAF6EE] rounded-full overflow-x-auto no-scrollbar">
+      <div
+        ref={pillTrackRef}
+        className="relative w-full flex items-center gap-1 p-1 bg-[#FAF6EE] rounded-full overflow-x-auto no-scrollbar"
+      >
         {/* Dynamic Elastic Sliding Watch Indicator Pill */}
         {pillStyle.ready && (
           <span
@@ -119,14 +115,14 @@ export const AshtayamaTimelineDeck: React.FC<AshtayamaTimelineDeckProps> = ({ on
           return (
             <button
               key={period.id}
-              ref={(el) => {
-                periodRefs.current[period.id] = el;
-              }}
+              ref={setPeriodRef(period.id)}
               type="button"
               onClick={() => setSelectedPeriod(period)}
               className={`relative z-10 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors duration-200 flex items-center gap-1.5 shrink-0 cursor-pointer select-none ${
                 isSelected
-                  ? 'text-[#18181B] font-bold vrind-on-gold'
+                  ? pillStyle.ready
+                    ? 'text-[#422006] font-bold vrind-on-gold'
+                    : 'bg-[#FEF08A] text-[#422006] font-bold vrind-on-gold'
                   : 'text-[#71717A] hover:text-[#18181B]'
               }`}
             >
@@ -190,7 +186,9 @@ export const AshtayamaTimelineDeck: React.FC<AshtayamaTimelineDeckProps> = ({ on
               <button
                 type="button"
                 aria-pressed={tanpuraOn}
-                onClick={() => naadAcoustics.toggleTanpura(selectedPeriod.raga)}
+                onPointerEnter={() => preloadNaadAcousticsNow()}
+                onFocus={() => preloadNaadAcousticsNow()}
+                onClick={() => withNaadAcoustics((n) => n.toggleTanpura(selectedPeriod.raga))}
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-serif font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                   tanpuraOn
                     ? 'bg-[#1C140D] text-[#FEF08A]'

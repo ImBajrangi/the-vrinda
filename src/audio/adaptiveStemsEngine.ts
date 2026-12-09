@@ -14,6 +14,7 @@
  */
 
 import { rampGainSmoothly, sharedAudioContext } from './sharedAudioContext';
+import { VoiceLifecycleTracker } from './lookaheadScheduler';
 import type {
   AshtayamaPraharSlot,
   ContentMoodVector,
@@ -140,6 +141,8 @@ class AdaptiveStemsRuntime {
   private masterGain: GainNode | null = null;
   private oscs: OscillatorNode[] = [];
   private nodes: AudioNode[] = [];
+  private tracker = new VoiceLifecycleTracker('adaptiveStems');
+  private releaseActiveRig: (() => void) | null = null;
 
   public isActive(): boolean {
     return this.active;
@@ -203,6 +206,7 @@ class AdaptiveStemsRuntime {
     createStemChannel('soft_melody', [sa * 2.25], 'sine', 850);
     createStemChannel('pulse', [sa * 0.5], 'triangle', 220);
 
+    this.releaseActiveRig = this.tracker.register({ sources: [...this.oscs], nodes: [...this.nodes] });
     this.active = true;
     return true;
   }
@@ -232,10 +236,12 @@ class AdaptiveStemsRuntime {
     const oscsToStop = this.oscs;
     const nodesToDisconnect = this.nodes;
     const master = this.masterGain;
+    const releaseRig = this.releaseActiveRig;
     this.oscs = [];
     this.nodes = [];
     this.stemGains = {};
     this.masterGain = null;
+    this.releaseActiveRig = null;
 
     const disposeNow = () => {
       for (const o of oscsToStop) {
@@ -248,6 +254,7 @@ class AdaptiveStemsRuntime {
           n.disconnect();
         } catch {}
       }
+      releaseRig?.();
     };
 
     const ctx = sharedAudioContext.ensureContext();

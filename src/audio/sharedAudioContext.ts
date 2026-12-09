@@ -23,6 +23,7 @@ class SharedAudioContextManager {
   private speechCarveFilter: BiquadFilterNode | null = null;
   private narrationBus: GainNode | null = null;
   private effectsBus: GainNode | null = null;
+  private attachedNarrationElements = new WeakSet<HTMLMediaElement>();
   private isUnlocked = false;
   private gestureUnlockBound = false;
   private listeners = new Set<InterruptionListener>();
@@ -223,6 +224,37 @@ class SharedAudioContextManager {
   public getNarrationBus(): GainNode | null {
     this.ensureContext();
     return this.narrationBus;
+  }
+
+  public isNarrationElementAttached(el: HTMLMediaElement | null | undefined): boolean {
+    if (!el) return false;
+    return this.attachedNarrationElements.has(el);
+  }
+
+  public markNarrationElementAttached(el: HTMLMediaElement): void {
+    this.attachedNarrationElements.add(el);
+  }
+
+  /**
+   * Synchronously routes a clean narration <audio> element (e.g. recorded Hit Chaurasi MP3)
+   * directly into `narrationBus` without needing `naadAcoustics` loaded yet, so Web Audio
+   * hardware output latency (`baseLatency + outputLatency`) applies from millisecond 0.
+   */
+  public attachCleanNarrationElement(audioEl: HTMLMediaElement): boolean {
+    if (typeof window === 'undefined' || this.attachedNarrationElements.has(audioEl)) {
+      return this.attachedNarrationElements.has(audioEl);
+    }
+    const ctx = this.ensureContext();
+    if (!ctx) return false;
+    try {
+      const source = ctx.createMediaElementSource(audioEl);
+      this.attachedNarrationElements.add(audioEl);
+      const narOut = this.narrationBus || ctx.destination;
+      source.connect(narOut);
+      return true;
+    } catch {
+      return false;
+    }
   }
 
   public getEffectsBus(): GainNode | null {

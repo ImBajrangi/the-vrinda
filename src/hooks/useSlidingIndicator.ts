@@ -70,18 +70,27 @@ export function useSlidingIndicator<K extends string | number>(
   useEffect(() => {
     const container = containerRef.current;
     const target = activeKey !== null && activeKey !== undefined ? itemRefs.current.get(activeKey) : null;
-    if ((!container && !target) || typeof ResizeObserver === 'undefined') return;
+    if (!container && !target) return;
     let rafId = 0;
     const scheduleMeasure = () => {
       cancelAnimationFrame(rafId);
       rafId = requestAnimationFrame(() => measure());
     };
-    const ro = new ResizeObserver(scheduleMeasure);
-    if (container) ro.observe(container);
-    if (target) ro.observe(target);
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(scheduleMeasure) : null;
+    if (ro) {
+      if (container) ro.observe(container);
+      if (target) ro.observe(target);
+    }
+    const io = typeof IntersectionObserver !== 'undefined'
+      ? new IntersectionObserver((entries) => {
+          if (entries.some((e) => e.isIntersecting)) scheduleMeasure();
+        })
+      : null;
+    if (io && container) io.observe(container);
     return () => {
       cancelAnimationFrame(rafId);
-      ro.disconnect();
+      ro?.disconnect();
+      io?.disconnect();
     };
   }, [measure, activeKey]);
 

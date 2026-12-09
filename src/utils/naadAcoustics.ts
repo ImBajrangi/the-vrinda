@@ -1,6 +1,7 @@
 // NaadAcoustics — Classical Raga Tanpura, Swaramandal & Breath-Sculpted Venu Engine
 // SSR-safe, zero external audio downloads, unified shared AudioContext inside user gesture, zero idle timers.
 import { sharedAudioContext } from '../audio/sharedAudioContext';
+import { VoiceLifecycleTracker } from '../audio/lookaheadScheduler';
 import type { ChromaticSaKey, ReferencePitchHz } from '../types/music';
 
 export type NaadPitchKey = ChromaticSaKey;
@@ -112,6 +113,9 @@ class NaadAcousticsEngine {
   private reverbWetGain: GainNode | null = null;
   private attachedElements = new WeakSet<HTMLMediaElement>();
   private listeners = new Set<NaadListener>();
+  private tracker = new VoiceLifecycleTracker('naadAcoustics');
+  private releaseTanpuraRig: (() => void) | null = null;
+  private releaseBedRig: (() => void) | null = null;
   private snap: NaadAcousticsSnapshot = {
     tanpuraActive: false,
     ttsBedActive: false,
@@ -206,15 +210,19 @@ class NaadAcousticsEngine {
     this.activeOscs = [];
     this.activeNodes = [];
     this.masterGain = null;
+    this.releaseTanpuraRig?.();
+    this.releaseTanpuraRig = null;
   }
 
   private retireActiveTanpuraSmoothly(fadeSec = 0.065) {
     const oscs = this.activeOscs;
     const nodes = this.activeNodes;
     const master = this.masterGain;
+    const releaseRig = this.releaseTanpuraRig;
     this.activeOscs = [];
     this.activeNodes = [];
     this.masterGain = null;
+    this.releaseTanpuraRig = null;
 
     if (oscs.length === 0 && nodes.length === 0) return;
 
@@ -233,6 +241,7 @@ class NaadAcousticsEngine {
           // Already disconnected
         }
       }
+      releaseRig?.();
     };
 
     if (this.ctx && master && fadeSec > 0) {
@@ -318,6 +327,7 @@ class NaadAcousticsEngine {
     this.masterGain = master;
     this.activeOscs = oscs;
     this.activeNodes = nodes;
+    this.releaseTanpuraRig = this.tracker.register({ sources: oscs, nodes });
     this.snap.tanpuraActive = true;
     this.emit();
     return true;
@@ -337,14 +347,16 @@ class NaadAcousticsEngine {
     const master = this.masterGain;
     const oscs = [...this.activeOscs];
     const nodes = [...this.activeNodes];
+    const releaseRig = this.releaseTanpuraRig;
     this.masterGain = null;
     this.activeOscs = [];
     this.activeNodes = [];
+    this.releaseTanpuraRig = null;
 
     try {
       master.gain.cancelScheduledValues(now);
-      master.gain.setValueAtTime(Math.max(0.0001, master.gain.value), now);
-      master.gain.exponentialRampToValueAtTime(0.0001, now + 0.32);
+      master.gain.setValueAtTime(Math.max(0, master.gain.value), now);
+      master.gain.linearRampToValueAtTime(0, now + 0.32);
       window.setTimeout(() => {
         for (const o of oscs) {
           try {
@@ -356,9 +368,10 @@ class NaadAcousticsEngine {
             n.disconnect();
           } catch {}
         }
+        releaseRig?.();
       }, 360);
     } catch {
-      // Fallback cleanup
+      releaseRig?.();
     }
   }
 
@@ -477,6 +490,16 @@ class NaadAcousticsEngine {
     filter.connect(env);
     env.connect(ctx.destination);
 
+    const voiceNodes: AudioNode[] = [osc1, osc2, filter, harmonic, env];
+    const release = this.tracker.register({ sources: [osc1, osc2], nodes: voiceNodes });
+    osc1.onended = () => {
+      for (const n of voiceNodes) {
+        try {
+          n.disconnect();
+        } catch {}
+      }
+      release();
+    };
     osc1.start(now);
     osc2.start(now);
     osc1.stop(now + 1.1);
@@ -529,6 +552,16 @@ class NaadAcousticsEngine {
     filter.connect(env);
     env.connect(ctx.destination);
 
+    const voiceNodes: AudioNode[] = [osc, sub, vib, vibDepth, filter, subGain, env];
+    const release = this.tracker.register({ sources: [osc, sub, vib], nodes: voiceNodes });
+    osc.onended = () => {
+      for (const n of voiceNodes) {
+        try {
+          n.disconnect();
+        } catch {}
+      }
+      release();
+    };
     osc.start(now);
     sub.start(now);
     vib.start(now);
@@ -586,6 +619,16 @@ class NaadAcousticsEngine {
       g.gain.exponentialRampToValueAtTime(0.0001, now + decay);
       osc.connect(g);
       g.connect(ctx.destination);
+      const pNodes: AudioNode[] = [osc, g];
+      const release = this.tracker.register({ sources: [osc], nodes: pNodes });
+      osc.onended = () => {
+        for (const n of pNodes) {
+          try {
+            n.disconnect();
+          } catch {}
+        }
+        release();
+      };
       osc.start(now);
       osc.stop(now + decay + 0.08);
     }
@@ -617,6 +660,16 @@ class NaadAcousticsEngine {
         g.gain.exponentialRampToValueAtTime(0.0001, start + 1.4);
         osc.connect(g);
         g.connect(ctx.destination);
+        const sNodes: AudioNode[] = [osc, g];
+        const release = this.tracker.register({ sources: [osc], nodes: sNodes });
+        osc.onended = () => {
+          for (const n of sNodes) {
+            try {
+              n.disconnect();
+            } catch {}
+          }
+          release();
+        };
         osc.start(start);
         osc.stop(start + 1.45);
       });
@@ -635,6 +688,8 @@ class NaadAcousticsEngine {
     hp.connect(kartalEnv);
     kartalEnv.connect(ctx.destination);
 
+    const kOscs: OscillatorNode[] = [];
+    const kNodes: AudioNode[] = [hp, kartalEnv];
     for (const freq of [2340, 3520]) {
       const kOsc = ctx.createOscillator();
       kOsc.type = 'triangle';
@@ -642,6 +697,19 @@ class NaadAcousticsEngine {
       kOsc.connect(hp);
       kOsc.start(now);
       kOsc.stop(now + 0.22);
+      kOscs.push(kOsc);
+      kNodes.push(kOsc);
+    }
+    const releaseKartal = this.tracker.register({ sources: kOscs, nodes: kNodes });
+    if (kOscs[0]) {
+      kOscs[0].onended = () => {
+        for (const n of kNodes) {
+          try {
+            n.disconnect();
+          } catch {}
+        }
+        releaseKartal();
+      };
     }
 
     this.playBansuriNote(ragaRaw, lineIdx);
@@ -662,6 +730,8 @@ class NaadAcousticsEngine {
     this.bedNodes = [];
     this.bedMasterGain = null;
     this.bedFilterNode = null;
+    this.releaseBedRig?.();
+    this.releaseBedRig = null;
   }
 
   public startTtsAmbienceBed(ragaRaw?: string, options?: { introChime?: boolean; duck?: boolean }): void {
@@ -744,6 +814,7 @@ class NaadAcousticsEngine {
     this.bedFilterNode = warmthFilter;
     this.bedOscs = oscs;
     this.bedNodes = nodes;
+    this.releaseBedRig = this.tracker.register({ sources: oscs, nodes });
     this.snap.ttsBedActive = true;
     this.snap.duckingActive = isDucked;
     this.emit();
@@ -777,15 +848,17 @@ class NaadAcousticsEngine {
     const master = this.bedMasterGain;
     const oscs = [...this.bedOscs];
     const nodes = [...this.bedNodes];
+    const releaseBed = this.releaseBedRig;
     this.bedMasterGain = null;
     this.bedFilterNode = null;
     this.bedOscs = [];
     this.bedNodes = [];
+    this.releaseBedRig = null;
 
     try {
       master.gain.cancelScheduledValues(now);
-      master.gain.setValueAtTime(Math.max(0.0001, master.gain.value), now);
-      master.gain.exponentialRampToValueAtTime(0.0001, now + 0.42);
+      master.gain.setValueAtTime(Math.max(0, master.gain.value), now);
+      master.gain.linearRampToValueAtTime(0, now + 0.42);
       window.setTimeout(() => {
         for (const o of oscs) {
           try {
@@ -797,8 +870,11 @@ class NaadAcousticsEngine {
             n.disconnect();
           } catch {}
         }
+        releaseBed?.();
       }, 460);
-    } catch {}
+    } catch {
+      releaseBed?.();
+    }
   }
 
   private buildMandirImpulse(ctx: AudioContext): AudioBuffer {
@@ -820,7 +896,7 @@ class NaadAcousticsEngine {
 
   public isElementAttachedToSharedContext(audioEl: HTMLMediaElement | null | undefined): boolean {
     if (!audioEl) return false;
-    return this.attachedElements.has(audioEl);
+    return this.attachedElements.has(audioEl) || sharedAudioContext.isNarrationElementAttached(audioEl);
   }
 
   /**
@@ -829,13 +905,20 @@ class NaadAcousticsEngine {
    * exact same Web Audio output clock (`baseLatency + outputLatency`) and master soft limiter.
    */
   public attachVoiceMasteringChain(audioEl: HTMLAudioElement, options?: { passthroughClean?: boolean }): void {
-    if (typeof window === 'undefined' || this.attachedElements.has(audioEl)) return;
+    if (
+      typeof window === 'undefined' ||
+      this.attachedElements.has(audioEl) ||
+      sharedAudioContext.isNarrationElementAttached(audioEl)
+    ) {
+      return;
+    }
     const ctx = this.ensureContext();
     if (!ctx) return;
 
     try {
       const source = ctx.createMediaElementSource(audioEl);
       this.attachedElements.add(audioEl);
+      sharedAudioContext.markNarrationElementAttached(audioEl);
 
       const narOut = sharedAudioContext.getNarrationBus() || ctx.destination;
       if (options?.passthroughClean) {

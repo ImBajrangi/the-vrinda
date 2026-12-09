@@ -61,7 +61,13 @@ import {
   subscribeAudioEngine,
 } from '../../utils/sacredAudioEngine';
 import { useAudioStanzaAutoScroll } from '../../hooks/useAudioStanzaAutoScroll';
-import { naadAcoustics, type NaadAcousticsSnapshot } from '../../utils/naadAcoustics';
+import type { NaadAcousticsSnapshot } from '../../utils/naadAcoustics';
+import {
+  preloadNaadAcousticsNow,
+  preloadNaadAcousticsOnIdle,
+  subscribeNaadAcousticsLazy,
+  withNaadAcoustics,
+} from '../../utils/naadAcousticsLoader';
 import { seo, getCanonicalOrigin } from '../../services/seoService';
 import {
   formatPadSeoTitle,
@@ -182,9 +188,9 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
   const stanzaElemRefs = useRef<Record<number, HTMLDivElement | null>>({});
 
   useEffect(() => {
-    setNaadSnap(naadAcoustics.getSnapshot());
+    preloadNaadAcousticsOnIdle();
     const unsubAudio = subscribeAudioEngine(setAudioSnap);
-    const unsubNaad = naadAcoustics.subscribe(setNaadSnap);
+    const unsubNaad = subscribeNaadAcousticsLazy(setNaadSnap);
     const unsubLib = subscribeSanctuaryLibrary(() => setBookmarkRecords(getBookmarksSync()));
     getBookmarksAsync().then(setBookmarkRecords).catch(() => {});
     const unsub = SacredDatabase.subscribe(() => setDbVersion((v) => v + 1));
@@ -945,7 +951,9 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
                 <button
                   type="button"
                   aria-pressed={naadSnap.tanpuraActive}
-                  onClick={() => naadAcoustics.toggleTanpura(pad.rag)}
+                  onPointerEnter={() => preloadNaadAcousticsNow()}
+                  onFocus={() => preloadNaadAcousticsNow()}
+                  onClick={() => withNaadAcoustics((n) => n.toggleTanpura(pad.rag))}
                   className={`inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-[8px] text-xs font-serif font-semibold cursor-pointer transition-colors ${
                     naadSnap.tanpuraActive
                       ? 'bg-[#1C140D] text-[#FEF08A]'
@@ -1054,7 +1062,7 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
                     }}
                     onClick={() => {
                       if (typeof window !== 'undefined' && window.getSelection()?.toString()) return;
-                      naadAcoustics.playSwaraForLine(pad.rag, idx);
+                      withNaadAcoustics((n) => n.playSwaraForLine(pad.rag, idx));
                       if (audioSnap.padId === pad.id && audioSnap.mode !== 'idle') {
                         seekPadToStanza(pad, idx, totalStanzas);
                       }

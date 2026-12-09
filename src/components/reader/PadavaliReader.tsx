@@ -83,7 +83,7 @@ import {
   subscribeAudioEngine,
 } from '../../utils/sacredAudioEngine';
 import { playbackPaceToRate } from '../../utils/audioSync';
-import { naadAcoustics } from '../../utils/naadAcoustics';
+import { preloadNaadAcousticsOnIdle, withNaadAcoustics } from '../../utils/naadAcousticsLoader';
 
 const LazyBrajWordStudyPanel = lazy(() =>
   import('./BrajWordStudyPanel').then((m) => ({ default: m.BrajWordStudyPanel }))
@@ -255,6 +255,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
 
   // Subscribe to dynamic sacred database hydration (IndexedDB / CDN) and audio buffering state
   useEffect(() => {
+    preloadNaadAcousticsOnIdle();
     const unsubAudio = subscribeAudioEngine(setAudioSnap);
     const unsubDb = SacredDatabase.subscribe(() => {
       setAllPadas([...SacredDatabase.getAllPadas()]);
@@ -4365,7 +4366,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                                 id={`pad-${pad.id}-stanza-${vIdx}`}
                                 onClick={() => {
                                   if (typeof window !== 'undefined' && window.getSelection()?.toString()) return;
-                                  naadAcoustics.playSwaraForLine(pad.rag, vIdx);
+                                  withNaadAcoustics((n) => n.playSwaraForLine(pad.rag, vIdx));
                                   if (audioSnap.padId === pad.id && audioSnap.mode !== 'idle') {
                                     seekPadToStanza(pad, vIdx, totalStanzas);
                                   }
@@ -4854,7 +4855,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                           onClick={(e) => {
                             e.stopPropagation();
                             if (typeof window !== 'undefined' && window.getSelection()?.toString()) return;
-                            naadAcoustics.playSwaraForLine(selectedPad.rag, vIdx);
+                            withNaadAcoustics((n) => n.playSwaraForLine(selectedPad.rag, vIdx));
                             setActiveStanzaIndex(vIdx);
                             if (audioSnap.padId === selectedPad.id && audioSnap.mode !== 'idle') {
                               seekPadToStanza(selectedPad, vIdx, totalStanzas);

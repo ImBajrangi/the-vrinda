@@ -1267,26 +1267,25 @@ html.dark .tulsi-bead-pending {
   border-color: rgba(254, 240, 138, 0.34) !important;
 }
 
+html.dark .bg-white:not([data-preserve-light="true"]),
 html.dark .luxury-card,
 html.dark .glass-panel,
 html.dark .glass-pill {
+  --vrind-surface-ink: initial;
   background: #171411;
+  background-color: #171411 !important;
   border-color: rgba(254, 240, 138, 0.11);
   color: #F4EFE6;
   box-shadow: 0 10px 28px -6px rgba(0, 0, 0, 0.48);
 }
 
 /* Core Light Surfaces -> Obsidian Warm Dark Surfaces */
-html.dark .bg-white:not([data-preserve-light="true"]) {
-  background-color: #171411 !important;
-  border-color: rgba(254, 240, 138, 0.1) !important;
-}
-
 html.dark .bg-\[\#FFFDF9\],
 html.dark .bg-\[\#FAF8F5\],
 html.dark .bg-\[\#FAF8F4\],
 html.dark .bg-\[\#F8F7F3\],
 html.dark .bg-\[\#FAF6EE\] {
+  --vrind-surface-ink: initial;
   background-color: #1D1914 !important;
 }
 
@@ -1294,24 +1293,18 @@ html.dark .bg-\[\#F4EBD7\],
 html.dark .bg-\[\#F4EBD6\],
 html.dark .bg-\[\#F3EDE2\],
 html.dark .bg-\[\#EFE7D8\] {
+  --vrind-surface-ink: initial;
   background-color: #211C15 !important;
 }
 
-html.dark .bg-\[\#1C140D\]:not(.dark\:bg-\[\#FEF08A\]):not(.dark\:bg-\[\#FACC15\]) {
+/* Surface Polarity Variable:
+ * Base text rules read var(--vrind-surface-ink, default) so nested opposite-polarity surfaces
+ * (Gold pill inside Obsidian nav, or Obsidian badge inside Gold list row) NEVER clash at ANY depth! */
+html.dark .bg-\[\#1C140D\]:where(:not(.dark\:bg-\[\#FEF08A\]):not(.dark\:bg-\[\#FACC15\])) {
+  --vrind-surface-ink: #FEF08A;
   background-color: #2A2218 !important;
-  border: 1px solid rgba(254, 240, 138, 0.18);
-}
-
-/* Preserve readable dark ink inside sunlit amber/gold pills */
-html.dark .bg-\[\#FEF08A\],
-html.dark .bg-\[\#FEF08A\]\/90,
-html.dark .bg-\[\#FEF08A\]\/70,
-html.dark .bg-\[\#FACC15\] {
-  color: #422006 !important;
-}
-html.dark .bg-\[\#FEF08A\] *,
-html.dark .bg-\[\#FACC15\] * {
-  color: inherit;
+  border: 1px solid rgba(254, 240, 138, 0.22);
+  color: #FEF08A !important;
 }
 
 /* Ink & Typography Contrast Harmonization */
@@ -1320,19 +1313,19 @@ html.dark .text-\[\#1C140D\],
 html.dark .text-neutral-950,
 html.dark .text-neutral-900,
 html.dark .text-neutral-800 {
-  color: #F4EFE6 !important;
+  color: var(--vrind-surface-ink, #F4EFE6) !important;
 }
 
 html.dark .text-neutral-700,
 html.dark .text-neutral-600,
 html.dark .text-\[\#52525B\] {
-  color: #D6CCBA !important;
+  color: var(--vrind-surface-ink, #D6CCBA) !important;
 }
 
 html.dark .text-neutral-500,
 html.dark .text-\[\#71717A\],
 html.dark .text-\[\#78716C\] {
-  color: #B4A894 !important;
+  color: var(--vrind-surface-ink, #B4A894) !important;
 }
 
 /* Comprehensive Sanctuary Surface, Typography & Sunlit Pill Dark-Mode Harmony */
@@ -1341,6 +1334,7 @@ html.dark .md\:bg-white:not([data-preserve-light="true"]),
 html.dark [class^="bg-white/"]:not([data-preserve-light="true"]),
 html.dark [class*=" bg-white/"]:not([data-preserve-light="true"]),
 html.dark .bg-white:not([data-preserve-light="true"]) {
+  --vrind-surface-ink: initial;
   background-color: #171411 !important;
   border-color: rgba(254, 240, 138, 0.12) !important;
 }
@@ -1395,6 +1389,7 @@ html.dark [class*=" bg-amber-100"]:not([data-preserve-light="true"]),
 html.dark [class^="bg-[#FEF9C3]"]:not([data-preserve-light="true"]),
 html.dark [class*=" bg-[#FEF9C3]"]:not([data-preserve-light="true"]),
 html.dark .bg-\[\#FEFCE8\]:not([data-preserve-light="true"]) {
+  --vrind-surface-ink: initial;
   background-color: #211C17 !important;
   border-color: rgba(254, 240, 138, 0.14) !important;
 }
@@ -1489,6 +1484,9 @@ html.dark [class*="hover:bg-amber-50/"]:hover {
   background-color: rgba(254, 240, 138, 0.08) !important;
 }
 
+/* Surface-Aware Polarity Engine (--vrind-surface-ink):
+ * Guarantees high contrast at ANY arbitrary nesting depth (e.g. Gold pill inside Obsidian pill,
+ * OR Obsidian badge inside Gold list row) with equal flat specificity and zero * cascade leaks! */
 html.dark .hover\:bg-\[\#FEF08A\]:hover,
 html.dark [class*="hover:bg-[#FEF08A]/"]:hover,
 html.dark .hover\:bg-\[\#FDE047\]:hover,
@@ -1496,21 +1494,14 @@ html.dark .hover\:bg-amber-300:hover,
 html.dark .active\:bg-amber-300\/90:active,
 html.dark .group:hover .group-hover\:bg-\[\#FEF08A\],
 html.dark .group:hover .group-hover\:bg-\[\#FDE047\] {
+  --vrind-surface-ink: #422006;
   background-color: #FEF08A !important;
-  color: #422006 !important;
-}
-
-html.dark .hover\:bg-\[\#FEF08A\]:hover *,
-html.dark [class*="hover:bg-[#FEF08A]/"]:hover *,
-html.dark .hover\:bg-\[\#FDE047\]:hover *,
-html.dark .hover\:bg-amber-300:hover *,
-html.dark .group:hover .group-hover\:bg-\[\#FEF08A\] *,
-html.dark .group:hover .group-hover\:bg-\[\#FDE047\] * {
   color: #422006 !important;
 }
 
 html.dark .group:hover .group-hover\:bg-amber-100,
 html.dark .group:hover .group-hover\:bg-rose-100 {
+  --vrind-surface-ink: #FDE68A;
   background-color: #2F251B !important;
   color: #FDE68A !important;
 }
@@ -1539,7 +1530,7 @@ html.dark .text-stone-800,
 html.dark .text-zinc-900,
 html.dark .text-neutral-900,
 html.dark .text-neutral-800 {
-  color: #F4EFE6 !important;
+  color: var(--vrind-surface-ink, #F4EFE6) !important;
 }
 
 html.dark .text-neutral-700,
@@ -1570,15 +1561,15 @@ html.dark .text-\[\#78685A\],
 html.dark .text-\[\#8B7B6B\],
 html.dark .text-\[\#451A03\],
 html.dark .text-\[\#71717A\] {
-  color: #C7BBAE !important;
+  color: var(--vrind-surface-ink, #C7BBAE) !important;
 }
 
 html.dark .text-\[\#B84A28\] {
-  color: #FDBA74 !important;
+  color: var(--vrind-surface-ink, #FDBA74) !important;
 }
 
 html.dark .text-\[\#3B82F6\] {
-  color: #93C5FD !important;
+  color: var(--vrind-surface-ink, #93C5FD) !important;
 }
 
 html.dark .placeholder\:text-neutral-400::placeholder,
@@ -1610,7 +1601,7 @@ html.dark .hover\:text-amber-950:hover,
 html.dark .hover\:text-amber-900:hover,
 html.dark .hover\:text-amber-800:hover,
 html.dark .hover\:text-\[\#78350F\]:hover {
-  color: #FCD34D !important;
+  color: var(--vrind-surface-ink, #FCD34D) !important;
 }
 
 html.dark .text-stone-850,
@@ -1618,7 +1609,7 @@ html.dark .hover\:text-neutral-950:hover,
 html.dark .hover\:text-neutral-900:hover,
 html.dark .hover\:text-stone-900:hover,
 html.dark .hover\:text-\[\#0F172A\]:hover {
-  color: #F4EFE6 !important;
+  color: var(--vrind-surface-ink, #F4EFE6) !important;
 }
 
 html.dark .border-neutral-100,
@@ -1655,61 +1646,73 @@ html.dark .pad-stream-card[data-active="true"] {
   box-shadow: 0 2px 14px rgba(0, 0, 0, 0.28) !important;
 }
 
-/* Obsidian & Espresso Pill Ink Rules (Placed BEFORE .vrind-on-gold so nested gold badges win cleanly) */
-html.dark .bg-\[\#1C140D\]:not(.dark\:bg-\[\#FEF08A\]):not(.dark\:bg-\[\#FACC15\]),
-html.dark .bg-\[\#241910\]:not(.dark\:bg-\[\#FEF08A\]):not(.dark\:bg-\[\#FACC15\]) {
-  border: 1px solid rgba(254, 240, 138, 0.26) !important;
-}
-
-.vrind-on-obsidian,
-.vrind-on-obsidian * {
+/* Solid Accent / Brand Surfaces (Light ink on solid dark amber/emerald/rose/obsidian) */
+.vrind-on-brand,
+html.dark .vrind-on-brand,
+html.dark .bg-\[\#B45309\],
+html.dark .bg-\[\#D97706\],
+html.dark .bg-amber-600,
+html.dark .bg-amber-700,
+html.dark .bg-amber-800,
+html.dark .bg-emerald-600,
+html.dark .bg-rose-600 {
+  --vrind-surface-ink: #FFFDF9;
   color: #FFFDF9 !important;
 }
 
-html.dark .bg-\[\#1C140D\]:not(.dark\:bg-\[\#FEF08A\]):not(.dark\:bg-\[\#FACC15\]) *,
-html.dark .bg-\[\#241910\]:not(.dark\:bg-\[\#FEF08A\]):not(.dark\:bg-\[\#FACC15\]) * {
+/* Obsidian & Espresso Pill Ink Rules (Placed at equal specificity with :where so nested gold/brand wins) */
+.vrind-on-obsidian {
+  --vrind-surface-ink: #FFFDF9;
+  color: #FFFDF9 !important;
+}
+
+html.dark .bg-\[\#1C140D\]:where(:not(.dark\:bg-\[\#FEF08A\]):not(.dark\:bg-\[\#FACC15\])),
+html.dark .bg-\[\#241910\]:where(:not(.dark\:bg-\[\#FEF08A\]):not(.dark\:bg-\[\#FACC15\])),
+html.dark .vrind-on-obsidian {
+  --vrind-surface-ink: #FEF08A;
+  background-color: #2A2218 !important;
+  border: 1px solid rgba(254, 240, 138, 0.26) !important;
   color: #FEF08A !important;
+}
+
+/* Sunlit Gold Pills & Opposite-Polarity Self-Reset (Specificity <= 0,3,1; nested gold beats outer obsidian!) */
+.vrind-on-gold,
+html.dark .vrind-on-gold,
+html.dark .bg-\[\#FEF08A\],
+html.dark .bg-\[\#FEF08A\]\/90,
+html.dark .bg-\[\#FEF08A\]\/85,
+html.dark .bg-\[\#FEF08A\]\/70,
+html.dark .bg-\[\#FACC15\],
+html.dark .bg-\[\#FDE047\],
+html.dark .bg-amber-200,
+html.dark [class*="bg-amber-200/"]:not([class*="hover:bg-"]),
+html.dark .dark\:bg-\[\#FEF08A\],
+html.dark .dark\:text-\[\#422006\],
+html.dark .bg-\[\#1C140D\] .bg-\[\#FEF08A\],
+html.dark .bg-\[\#1C140D\] .bg-\[\#FACC15\],
+html.dark [role="tab"][aria-selected="true"].vrind-on-gold {
+  --vrind-surface-ink: #422006;
+  color: #422006 !important;
 }
 
 html.dark .dark\:bg-\[\#FEF08A\] {
   background-color: #FEF08A !important;
-  color: #422006 !important;
 }
 
-html.dark .dark\:text-\[\#422006\],
-html.dark .dark\:text-\[\#422006\] * {
-  color: #422006 !important;
+/* Restore Obsidian ink when a dark badge sits INSIDE a Sunlit Gold container (e.g. pad #1 badge) */
+html.dark .bg-\[\#FEF08A\] .bg-\[\#1C140D\]:where(:not(.dark\:bg-\[\#FEF08A\])),
+html.dark .vrind-on-gold .bg-\[\#1C140D\]:where(:not(.dark\:bg-\[\#FEF08A\])),
+html.dark .bg-\[\#FEF08A\] .bg-\[\#241910\] {
+  --vrind-surface-ink: #FEF08A;
+  background-color: #2A2218 !important;
+  color: #FEF08A !important;
 }
 
-/* Highest-precedence Sunlit Yellow Pills: exact classes only (never substring-match hover:bg-[#FEF08A]) */
-.vrind-on-gold,
-.vrind-on-gold *,
-html.dark .bg-\[\#FEF08A\],
-html.dark .bg-\[\#FEF08A\] *,
-html.dark .bg-\[\#FEF08A\] [class*="text-"],
-html.dark .bg-\[\#FEF08A\].text-\[\#78350F\],
-html.dark .bg-\[\#FEF08A\].text-amber-900,
-html.dark .bg-\[\#FEF08A\]\/90,
-html.dark .bg-\[\#FEF08A\]\/90 *,
-html.dark .bg-\[\#FEF08A\]\/70,
-html.dark .bg-\[\#FEF08A\]\/70 *,
-html.dark .bg-\[\#FACC15\],
-html.dark .bg-\[\#FACC15\] *,
-html.dark .bg-\[\#FACC15\] [class*="text-"],
-html.dark .bg-\[\#FDE047\],
-html.dark .bg-\[\#FDE047\] *,
-html.dark .bg-amber-200,
-html.dark .bg-amber-200 *,
-html.dark [class*="bg-amber-200/"],
-html.dark [class*="bg-amber-200/"] *,
-html.dark .vrind-on-gold,
-html.dark .vrind-on-gold *,
-html.dark .vrind-on-gold [class*="text-"],
-html.dark .dark\:bg-\[\#FEF08A\],
-html.dark .dark\:bg-\[\#FEF08A\] *,
-html.dark [role="tab"][aria-selected="true"].vrind-on-gold,
-html.dark [role="tab"][aria-selected="true"].vrind-on-gold * {
-  color: #422006 !important;
+/* Unclassed inline text/icons inside Brand / Gold pills inherit crisp surface ink */
+.vrind-on-brand > :where(:not([class*="bg-"])),
+html.dark .bg-\[\#B45309\] > :where(:not([class*="bg-"])),
+html.dark .vrind-on-obsidian > :where(:not([class*="bg-"])) {
+  color: inherit;
 }
 
 html.dark .bg-\[\#FEF08A\] [class*="bg-white/"],
@@ -1718,13 +1721,6 @@ html.dark .vrind-on-gold [class*="bg-white/"],
 html.dark .vrind-on-gold .bg-black\/5 {
   background-color: rgba(66, 32, 6, 0.14) !important;
   color: #422006 !important;
-}
-
-.vrind-on-brand,
-.vrind-on-brand *,
-html.dark .vrind-on-brand,
-html.dark .vrind-on-brand * {
-  color: #FFFDF9 !important;
 }
 
 /* Interactive Borders & Dividers */

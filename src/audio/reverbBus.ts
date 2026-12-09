@@ -13,6 +13,9 @@
  */
 
 import { sharedAudioContext } from './sharedAudioContext';
+import { VoiceLifecycleTracker } from './lookaheadScheduler';
+
+const reverbTracker = new VoiceLifecycleTracker('reverbBus');
 
 interface ReverbRig {
   ctx: AudioContext;
@@ -106,6 +109,7 @@ export function getSharedReverbSendBus(): GainNode | null {
     wetReturn.connect(musicBus);
 
     reverbByContext.set(ctx, { ctx, sendBus, convolver, tailLpf, wetReturn });
+    reverbTracker.register({ sources: [], nodes: [sendBus, convolver, tailLpf, wetReturn] });
     return sendBus;
   } catch {
     return musicBus;

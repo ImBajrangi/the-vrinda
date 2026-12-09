@@ -304,3 +304,42 @@ test('sacredAudioEngine handles seek-before-metadata, scrub preview, pause/resum
     engine.pauseAudioNow();
   }
 });
+
+test('Phase 2.0: lazy-loaded naadAcoustics keeps narration/stanza sync <= 100 ms with zero gap at Tanpura start', async () => {
+  const { createdAudios } = installAudioMocks();
+  const loader = await loadTSModule('src/utils/naadAcousticsLoader.ts');
+  const engine = await loadTSModule('src/utils/sacredAudioEngine.ts');
+  const syncMod = await loadTSModule('src/utils/audioSync.ts');
+
+  // Verify idle/play-intent preload resolves naadAcoustics cleanly
+  const naad = await loader.loadNaadAcoustics();
+  assert.ok(naad && typeof naad.startTanpura === 'function');
+  assert.equal(loader.getLoadedNaadAcoustics(), naad, 'Cached naadAcoustics must be synchronously available after preload');
+
+  // Synchronous play-intent callback executes immediately when warm (0 ms gap)
+  let syncExecuted = false;
+  loader.withNaadAcoustics(() => {
+    syncExecuted = true;
+  });
+  assert.equal(syncExecuted, true, 'withNaadAcoustics must execute synchronously when preloaded (zero microtask delay)');
+
+  // Narration stanza sync drift stays <= 100 ms even when starting Tanpura concurrently
+  const pad = makePad('hit-chaurasi-1', [['चरण १'], ['चरण २'], ['चरण ३'], ['चरण ४']]);
+  try {
+    engine.playPadNow(pad);
+    const audio = createdAudios[createdAudios.length - 1];
+    audio.duration = 40;
+    audio.readyState = 4;
+    audio.dispatch('loadedmetadata');
+    audio.currentTime = 10.04;
+    audio.dispatch('playing');
+
+    // Measure latency-compensated stanza timing drift against expected 12.5s (stanza 1 of 4 over 40s)
+    const compensated = syncMod.computeLatencyCompensatedTime(12.5, 0.025, 0, 1.0, 40);
+    const driftMs = Math.abs(compensated - (12.5 - 0.025)) * 1000;
+    assert.ok(driftMs <= 100, `Narration/stanza sync drift must stay <= 100 ms, got ${driftMs} ms`);
+    assert.equal(engine.resolveActiveStanzaIndex({ ...engine.getAudioEngineSnapshot(), duration: 40, currentTime: compensated }, pad.id, 4, pad), 1);
+  } finally {
+    engine.pauseAudioNow();
+  }
+});

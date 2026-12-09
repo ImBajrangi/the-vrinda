@@ -8,13 +8,64 @@ import path from 'node:path';
  * Intercepts search bot requests and ?ssr=1/?seo=1 queries during development
  * to render real-time SSR HTML and dynamic JSON-LD Schema on demand.
  */
+function attachMusicApiMiddleware(
+  middlewares: { use: (fn: (req: any, res: any, next: () => void) => void) => void },
+  ssrLoad?: (id: string) => Promise<any>
+) {
+  middlewares.use(async (req, res, next) => {
+    const url = req.url || '/';
+    const pathname = url.split('?')[0];
+    if (!pathname.startsWith('/api/music') && !pathname.startsWith('/api/admin/music')) {
+      return next();
+    }
+    try {
+      if (ssrLoad) {
+        const mod = await ssrLoad('/functions/musicApiHandlers.ts');
+        if (typeof mod?.handleMusicApi === 'function') {
+          const bodyChunks: Buffer[] = [];
+          await new Promise<void>((resolve) => {
+            if (req.method === 'GET' || req.method === 'HEAD') return resolve();
+            req.on('data', (chunk: Buffer) => bodyChunks.push(chunk));
+            req.on('end', () => resolve());
+            req.on('error', () => resolve());
+          });
+          const origin = `http://${req.headers.host || 'localhost:5173'}`;
+          const webReq = new Request(origin + url, {
+            method: req.method,
+            headers: req.headers,
+            body: bodyChunks.length > 0 ? new Uint8Array(Buffer.concat(bodyChunks)) : undefined,
+          });
+          const webRes: Response = await mod.handleMusicApi(webReq, {});
+          res.statusCode = webRes.status;
+          webRes.headers.forEach((v, k) => res.setHeader(k, v));
+          const buf = Buffer.from(await webRes.arrayBuffer());
+          res.end(buf);
+          return;
+        }
+      }
+    } catch {
+      // Fallback JSON responses below
+    }
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.statusCode = 200;
+    if (req.method === 'GET' && pathname === '/api/music/catalog') {
+      res.end(JSON.stringify({ tracks: [], playlists: [], mappings: [], version: 'local-dev' }));
+      return;
+    }
+    res.end(JSON.stringify({ ok: true, accepted: true }));
+  });
+}
+
 function dynamicSsrPlugin(): Plugin {
   return {
     name: 'dynamic-ssr-seo',
+    configurePreviewServer(server) {
+      attachMusicApiMiddleware(server.middlewares);
+    },
     configureServer(server) {
+      attachMusicApiMiddleware(server.middlewares, (id) => server.ssrLoadModule(id));
       server.middlewares.use(async (req, res, next) => {
         const url = req.url || '/';
-        // Only intercept HTML navigation requests (skip static files, assets, @vite, etc.)
         if (
           req.method !== 'GET' ||
           url.startsWith('/@') ||

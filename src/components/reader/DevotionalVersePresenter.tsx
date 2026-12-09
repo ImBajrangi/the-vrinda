@@ -277,7 +277,9 @@ export const DevotionalVersePresenter: React.FC<DevotionalVersePresenterProps> =
                 type="button"
                 onClick={() => setAlignment('center')}
                 className={`relative z-10 h-6 px-2.5 rounded-full text-[10px] font-semibold flex items-center gap-1 transition-colors duration-150 cursor-pointer select-none ${alignment === 'center'
-                    ? 'text-[#18181B] font-bold vrind-on-gold'
+                    ? alignPillStyle.ready
+                      ? 'text-[#422006] font-bold vrind-on-gold'
+                      : 'bg-[#FEF08A] text-[#422006] font-bold vrind-on-gold'
                     : 'text-neutral-500 hover:text-neutral-900'
                   }`}
                 title="संकीर्तन / मध्यस्थ लय (Centered)"
@@ -292,7 +294,9 @@ export const DevotionalVersePresenter: React.FC<DevotionalVersePresenterProps> =
                 type="button"
                 onClick={() => setAlignment('left')}
                 className={`relative z-10 h-6 px-2.5 rounded-full text-[10px] font-semibold flex items-center gap-1 transition-colors duration-150 cursor-pointer select-none ${alignment === 'left'
-                    ? 'text-[#18181B] font-bold vrind-on-gold'
+                    ? alignPillStyle.ready
+                      ? 'text-[#422006] font-bold vrind-on-gold'
+                      : 'bg-[#FEF08A] text-[#422006] font-bold vrind-on-gold'
                     : 'text-neutral-500 hover:text-neutral-900'
                   }`}
                 title="शास्त्रीय / वामस्थ पाठ (Left-aligned)"

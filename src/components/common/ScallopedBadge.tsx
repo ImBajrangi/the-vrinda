@@ -10,6 +10,11 @@ interface ScallopedBadgeProps {
   onClick?: () => void;
 }
 
+/**
+ * High-Contrast Dual-Theme Scalloped Seal Badge.
+ * Avoids stacking CSS `filter: grayscale` + `drop-shadow` (which causes WebKit/Safari
+ * GPU raster tile clipping) and uses crisp high-contrast locked/unlocked SVG palettes.
+ */
 export const ScallopedBadge: React.FC<ScallopedBadgeProps> = ({
   value,
   label,
@@ -30,47 +35,47 @@ export const ScallopedBadge: React.FC<ScallopedBadgeProps> = ({
           onClick();
         }
       }}
-      className={`flex flex-col items-center select-none pressable p-1.5 sm:p-2 rounded-2xl transition-all cursor-pointer ${
-        isLocked ? 'opacity-40 grayscale' : 'hover:bg-white/40'
-      }`}
+      className="flex flex-col items-center select-none pressable p-1.5 sm:p-2 rounded-2xl transition-colors cursor-pointer hover:bg-[#FAF6EE] dark:hover:bg-[#231D16]"
     >
       <div className="relative w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center">
         {isMilestone ? (
-          // Refined White Rosette with balanced inner geometry
-          <svg
-            viewBox="0 0 100 100"
-            className="w-full h-full drop-shadow-[0_4px_12px_rgba(0,0,0,0.06)]"
-            aria-hidden="true"
-          >
+          <svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true">
             <path
               d={SCALLOP_PATH}
-              fill="#FFFFFF"
-              stroke="#E8ECE9"
-              strokeWidth="1.2"
+              className={
+                isLocked
+                  ? 'fill-[#F3F0EA] stroke-[#D4CCC0] dark:fill-[#282119] dark:stroke-[#5E5040]'
+                  : 'fill-[#FFFDF9] stroke-[#E6D7B9] dark:fill-[#2E251A] dark:stroke-[#FACC15]/70'
+              }
+              strokeWidth="1.5"
             />
-            {/* Soft inner circular accent */}
             <circle
               cx="50"
               cy="50"
               r="34"
-              fill="#FAF9F6"
-              stroke="#F3D3D3"
-              strokeWidth="1.5"
+              className={
+                isLocked
+                  ? 'fill-[#EAE5DB] stroke-[#B8AE9F] dark:fill-[#1F1A14] dark:stroke-[#78685A]'
+                  : 'fill-[#FFF7E6] stroke-[#E23B3B]/45 dark:fill-[#1D1711] dark:stroke-[#FDE047]/65'
+              }
+              strokeWidth="1.4"
               strokeDasharray="4 2"
             />
-            {/* Stars: 1 star for 1, 2 stars for >= 5 */}
             <text
               x="50"
               y="36"
               textAnchor="middle"
-              fontSize={Number(value) >= 5 ? "8" : "9"}
-              letterSpacing={Number(value) >= 5 ? "1.5" : "0"}
-              fill={isLocked ? "#9CA3AF" : "#E23B3B"}
+              fontSize={Number(value) >= 5 ? '8' : '9'}
+              letterSpacing={Number(value) >= 5 ? '1.5' : '0'}
+              className={
+                isLocked
+                  ? 'fill-[#6E675F] dark:fill-[#B8AE9F]'
+                  : 'fill-[#DC2626] dark:fill-[#FEF08A]'
+              }
               fontWeight="bold"
             >
-              {Number(value) >= 5 ? "★★" : "★"}
+              {Number(value) >= 5 ? '★★' : '★'}
             </text>
-            {/* Centered Bold Numeral */}
             <text
               x="50"
               y="62"
@@ -78,56 +83,54 @@ export const ScallopedBadge: React.FC<ScallopedBadgeProps> = ({
               fontFamily="'Doto', Inter, sans-serif"
               fontWeight="700"
               fontSize="24"
-              fill={isLocked ? "#9CA3AF" : "#E23B3B"}
+              className={
+                isLocked
+                  ? 'fill-[#4B5563] dark:fill-[#E5DDD0]'
+                  : 'fill-[#DC2626] dark:fill-[#FEF08A]'
+              }
             >
               {value}
             </text>
           </svg>
         ) : (
-          // Refined Streak Rosette with Radial Gradient
-          <svg
-            viewBox="0 0 100 100"
-            className="w-full h-full drop-shadow-[0_4px_14px_rgba(31,77,18,0.2)]"
-            aria-hidden="true"
-          >
+          <svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true">
             <defs>
-              <radialGradient id={`g_streak_${value}`} cx="40%" cy="35%" r="65%">
-                <stop offset="0%" stopColor={isLocked ? "#3D5A34" : "#2E6B1B"} />
-                <stop offset="60%" stopColor={isLocked ? "#243B1E" : "#1B4610"} />
-                <stop offset="100%" stopColor={isLocked ? "#152412" : "#102D08"} />
+              <radialGradient id={`g_streak_${value}_${isLocked ? 'lk' : 'un'}`} cx="40%" cy="35%" r="65%">
+                <stop offset="0%" stopColor={isLocked ? '#384635' : '#2E6B1B'} />
+                <stop offset="65%" stopColor={isLocked ? '#293327' : '#1B4610'} />
+                <stop offset="100%" stopColor={isLocked ? '#1E251D' : '#102D08'} />
               </radialGradient>
             </defs>
             <path
               d={SCALLOP_PATH}
-              fill={`url(#g_streak_${value})`}
-              stroke={isLocked ? "#4B6B40" : "#3E8027"}
-              strokeWidth="1.2"
+              fill={`url(#g_streak_${value}_${isLocked ? 'lk' : 'un'})`}
+              stroke={isLocked ? '#748C6D' : '#4E9A31'}
+              strokeWidth="1.6"
             />
             <circle
               cx="50"
               cy="50"
               r="34"
               fill="none"
-              stroke="#4CAF50"
-              strokeWidth="1"
+              stroke={isLocked ? '#8BA682' : '#4CAF50'}
+              strokeWidth="1.2"
               strokeDasharray="4 2"
-              opacity={isLocked ? "0.15" : "0.3"}
+              opacity={isLocked ? '0.45' : '0.4'}
             />
-            {/* Pixel Flame Icon centered */}
+            {/* Compact flame centered cleanly ABOVE the streak numeral */}
             <path
-              transform="translate(43, 25) scale(1.4)"
+              transform="translate(42, 22) scale(0.85)"
               d="M10 2h4v4h4v6h-2v4h-4v4H6v-4H4v-6h2V8h4z"
-              fill={isLocked ? "#749B6A" : "#B6FF2E"}
+              fill={isLocked ? '#D1DEC9' : '#B6FF2E'}
             />
-            {/* Bold Lime Streak Number */}
             <text
               x="50"
-              y="66"
+              y="67"
               textAnchor="middle"
               fontFamily="'Doto', Inter, sans-serif"
               fontWeight="700"
-              fontSize="24"
-              fill={isLocked ? "#749B6A" : "#B6FF2E"}
+              fontSize="23"
+              fill={isLocked ? '#E8F0E4' : '#B6FF2E'}
             >
               {value}
             </text>
@@ -135,12 +138,18 @@ export const ScallopedBadge: React.FC<ScallopedBadgeProps> = ({
         )}
       </div>
 
-      <span className="text-[11.5px] sm:text-xs font-medium text-[#444444] mt-2 text-center tracking-tight">
+      <span className="text-[11.5px] sm:text-xs font-semibold text-[#3F3F46] dark:text-[#E7E0D3] mt-2 text-center tracking-tight">
         {label}
       </span>
-      <span className={`text-[9.5px] font-semibold uppercase tracking-wider mt-0.5 ${
-        isLocked ? 'text-gray-400' : isMilestone ? 'text-[#E23B3B]' : 'text-[#2E6B1B]'
-      }`}>
+      <span
+        className={`text-[9.5px] font-semibold uppercase tracking-wider mt-0.5 ${
+          isLocked
+            ? 'text-[#6E675F] dark:text-[#B8AE9F]'
+            : isMilestone
+              ? 'text-[#DC2626] dark:text-[#FACC15]'
+              : 'text-[#15803D] dark:text-[#86EFAC]'
+        }`}
+      >
         {isLocked ? 'साधनारत' : 'सिद्ध'}
       </span>
     </div>

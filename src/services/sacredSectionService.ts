@@ -805,8 +805,8 @@ export class SacredSectionService {
       titleHonorific: b.titleHonorific,
       period: b.period,
       tradition: b.tradition,
-      samadhiPlace: b.samadhiLocation.place,
-      worksCount: b.literaryWorks.length,
+      samadhiPlace: b.samadhiLocation?.place || '',
+      worksCount: b.literaryWorks?.length || 0,
       lifeSummary: b.lifeSummary,
       tags: b.tags,
     }));

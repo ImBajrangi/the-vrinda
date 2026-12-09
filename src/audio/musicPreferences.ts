@@ -7,6 +7,7 @@
  *   (backed by Supabase `user_music_preferences` + `music_playlists` with RLS).
  */
 
+import { isMusicApiUnavailable, markMusicApiStatus } from './musicApiClient';
 import { get, set } from 'idb-keyval';
 import type {
   ChromaticSaKey,
@@ -273,13 +274,13 @@ async function getSupabaseAccessToken(): Promise<string | null> {
 }
 
 function scheduleCloudPreferenceSync(prefs: UserMusicPreferences): void {
-  if (typeof window === 'undefined' || !hasStoredSupabaseSession()) return;
+  if (typeof window === 'undefined' || !hasStoredSupabaseSession() || isMusicApiUnavailable()) return;
   if (cloudSyncTimer) clearTimeout(cloudSyncTimer);
   cloudSyncTimer = setTimeout(async () => {
     const token = await getSupabaseAccessToken();
-    if (!token) return;
+    if (!token || isMusicApiUnavailable()) return;
     try {
-      await fetch('/api/music/preferences', {
+      const res = await fetch('/api/music/preferences', {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -287,6 +288,7 @@ function scheduleCloudPreferenceSync(prefs: UserMusicPreferences): void {
         },
         body: JSON.stringify(prefs),
       });
+      markMusicApiStatus(res.status);
     } catch {}
   }, 900);
   (cloudSyncTimer as unknown as { unref?: () => void })?.unref?.();
@@ -298,12 +300,13 @@ function scheduleCloudPreferenceSync(prefs: UserMusicPreferences): void {
 export async function syncMusicPreferencesFromCloud(): Promise<UserMusicPreferences> {
   const local = await loadMusicPreferencesAsync();
   const token = await getSupabaseAccessToken();
-  if (!token) return local;
+  if (!token || isMusicApiUnavailable()) return local;
 
   try {
     const res = await fetch('/api/music/preferences', {
       headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' },
     });
+    markMusicApiStatus(res.status);
     if (!res.ok) return local;
     const remoteRaw = await res.json();
     const remote = sanitizeMusicPreferences(remoteRaw?.preferences || remoteRaw);
@@ -403,12 +406,14 @@ export async function createUserPlaylist(title: string, trackIds: string[] = [])
   await updateMusicPreferences({ userPlaylists: [playlist, ...current.userPlaylists] });
 
   const token = await getSupabaseAccessToken();
-  if (token) {
+  if (token && !isMusicApiUnavailable()) {
     fetch('/api/music/playlists', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
       body: JSON.stringify(playlist),
-    }).catch(() => {});
+    })
+      .then((res) => markMusicApiStatus(res.status))
+      .catch(() => {});
   }
   return playlist;
 }
@@ -428,11 +433,13 @@ export async function deleteUserPlaylist(playlistId: string): Promise<UserMusicP
   const userPlaylists = current.userPlaylists.filter((pl) => pl.id !== playlistId);
   const updated = await updateMusicPreferences({ userPlaylists });
   const token = await getSupabaseAccessToken();
-  if (token) {
+  if (token && !isMusicApiUnavailable()) {
     fetch(`/api/music/playlists?id=${encodeURIComponent(playlistId)}`, {
       method: 'DELETE',
       headers: { Authorization: `Bearer ${token}` },
-    }).catch(() => {});
+    })
+      .then((res) => markMusicApiStatus(res.status))
+      .catch(() => {});
   }
   return updated;
 }

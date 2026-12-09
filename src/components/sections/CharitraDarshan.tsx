@@ -329,7 +329,7 @@ export const CharitraDarshan: React.FC<CharitraDarshanProps> = ({
                 </div>
               )}
 
-              {selectedBio.lineage.seatOrPeetham && (
+              {selectedBio.lineage?.seatOrPeetham && (
                 <div className="flex items-start justify-between py-1.5 rounded-[10px] px-2.5 bg-[#FAF8F4]">
                   <span className="text-neutral-500">प्रधान पीठ / स्थली</span>
                   <span className="text-neutral-800 text-right font-medium">
@@ -338,7 +338,7 @@ export const CharitraDarshan: React.FC<CharitraDarshanProps> = ({
                 </div>
               )}
 
-              {selectedBio.lineage.prominentDisciples && selectedBio.lineage.prominentDisciples.length > 0 && (
+              {selectedBio.lineage?.prominentDisciples && selectedBio.lineage.prominentDisciples.length > 0 && (
                 <div className="pt-2">
                   <span className="text-neutral-500 text-xs block mb-1.5">प्रमुख शिष्य मण्डल</span>
                   <div className="flex flex-wrap gap-1.5">
@@ -356,37 +356,46 @@ export const CharitraDarshan: React.FC<CharitraDarshanProps> = ({
             </div>
           </section>
 
-          <section aria-label="पावन समाधि एवं धाम दर्शन" className="rounded-[24px] bg-white p-5 shadow-[0_2px_14px_rgba(24,24,27,0.03)]">
-            <div className="flex items-center gap-2 text-[#B45309] font-serif font-bold text-base mb-3">
-              <MapPin className="w-4 h-4 text-[#B45309]" />
-              <span>पावन समाधि एवं धाम दर्शन</span>
-            </div>
-
-            <div className="space-y-2.5 text-xs sm:text-sm font-serif">
-              <div className="flex items-start justify-between py-1.5 rounded-[10px] px-2.5 bg-[#FAF8F4]">
-                <span className="text-neutral-500">समाधि स्थान</span>
-                <span className="font-bold text-[#18181B] text-right">
-                  {selectedBio.samadhiLocation.place}
-                </span>
+          {(selectedBio.samadhiLocation?.place ||
+            selectedBio.samadhiLocation?.dhamOrRegion ||
+            selectedBio.samadhiLocation?.darshanSignificance ||
+            selectedBio.birthPlace) && (
+            <section aria-label="पावन समाधि एवं धाम दर्शन" className="rounded-[24px] bg-white p-5 shadow-[0_2px_14px_rgba(24,24,27,0.03)]">
+              <div className="flex items-center gap-2 text-[#B45309] font-serif font-bold text-base mb-3">
+                <MapPin className="w-4 h-4 text-[#B45309]" />
+                <span>पावन समाधि एवं धाम दर्शन</span>
               </div>
 
-              <div className="flex items-start justify-between py-1.5 rounded-[10px] px-2.5 bg-[#FAF8F4]">
-                <span className="text-neutral-500">धाम क्षेत्र</span>
-                <span className="font-bold text-[#78350F] text-right">
-                  {selectedBio.samadhiLocation.dhamOrRegion}
-                </span>
-              </div>
-
-              {selectedBio.samadhiLocation.darshanSignificance && (
-                <div className="pt-1">
-                  <span className="text-neutral-500 text-xs block mb-1.5">दर्शन महात्म्य</span>
-                  <div className="rounded-[12px] bg-[#FAF8F4] p-3 text-xs sm:text-sm text-neutral-800 leading-relaxed font-serif">
-                    {selectedBio.samadhiLocation.darshanSignificance}
+              <div className="space-y-2.5 text-xs sm:text-sm font-serif">
+                {selectedBio.samadhiLocation?.place && (
+                  <div className="flex items-start justify-between py-1.5 rounded-[10px] px-2.5 bg-[#FAF8F4]">
+                    <span className="text-neutral-500">समाधि स्थान</span>
+                    <span className="font-bold text-[#18181B] text-right">
+                      {selectedBio.samadhiLocation.place}
+                    </span>
                   </div>
-                </div>
-              )}
-            </div>
-          </section>
+                )}
+
+                {(selectedBio.samadhiLocation?.dhamOrRegion || selectedBio.birthPlace) && (
+                  <div className="flex items-start justify-between py-1.5 rounded-[10px] px-2.5 bg-[#FAF8F4]">
+                    <span className="text-neutral-500">धाम क्षेत्र</span>
+                    <span className="font-bold text-[#78350F] text-right">
+                      {selectedBio.samadhiLocation?.dhamOrRegion || selectedBio.birthPlace}
+                    </span>
+                  </div>
+                )}
+
+                {selectedBio.samadhiLocation?.darshanSignificance && (
+                  <div className="pt-1">
+                    <span className="text-neutral-500 text-xs block mb-1.5">दर्शन महात्म्य</span>
+                    <div className="rounded-[12px] bg-[#FAF8F4] p-3 text-xs sm:text-sm text-neutral-800 leading-relaxed font-serif">
+                      {selectedBio.samadhiLocation.darshanSignificance}
+                    </div>
+                  </div>
+                )}
+              </div>
+            </section>
+          )}
         </div>
 
         {/* Section 3: Literary Works */}

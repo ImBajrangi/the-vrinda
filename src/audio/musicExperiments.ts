@@ -16,6 +16,7 @@ import type {
   MusicExperimentSpec,
   UserMusicPreferences,
 } from '../types/music';
+import { isMusicApiUnavailable, markMusicApiStatus } from './musicApiClient';
 import { getMusicPreferencesSync } from './musicPreferences';
 
 const SUBJECT_STORAGE_KEY = 'vrindopnisad_music_experiment_subject_v1';
@@ -361,7 +362,7 @@ export async function recordExperimentMetric(payload: {
   surface?: string;
   readingMode?: boolean;
 }): Promise<boolean> {
-  if (typeof window === 'undefined') return false;
+  if (typeof window === 'undefined' || isMusicApiUnavailable()) return false;
   const assignment = getActiveExperimentAssignment(payload.experimentId);
   if (!assignment) return false;
   try {
@@ -375,6 +376,7 @@ export async function recordExperimentMetric(payload: {
       }),
       keepalive: true,
     });
+    markMusicApiStatus(res.status);
     return res.ok;
   } catch {
     return false;

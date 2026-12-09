@@ -204,7 +204,9 @@ export const DateStrip: React.FC<DateStripProps> = ({
               style={{ cornerShape: 'squircle' } as React.CSSProperties}
               className={`relative z-10 h-[66px] sm:h-[70px] px-0.5 sm:px-1 rounded-[16px] flex flex-col items-center justify-center gap-1 transition-all duration-150 active:scale-[0.94] cursor-pointer select-none touch-manipulation ${
                 isSelected
-                  ? 'text-[#FFFDF9]'
+                  ? pillStyle.ready
+                    ? 'text-[#FFFDF9] vrind-on-obsidian'
+                    : 'bg-[#1C140D] text-[#FFFDF9] vrind-on-obsidian'
                   : 'text-[#5C4B3B] hover:bg-white/55'
               }`}
             >

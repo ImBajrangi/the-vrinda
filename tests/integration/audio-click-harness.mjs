@@ -14,9 +14,13 @@
 
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import path from 'node:path';
 import { chromium } from 'playwright';
 
 const MODE = process.argv.includes('--mode=baseline') ? 'baseline' : 'verify';
+const ROOT = process.cwd();
+const REAL_TRACK_A = path.join(ROOT, 'public/audio/hit-chaurasi/SHCJ1.mp3');
+const REAL_TRACK_B = path.join(ROOT, 'public/audio/hit-chaurasi/SHCJ10.mp3');
 
 /**
  * Pure PCM click detector (runs inside browser context on rendered Float32Array channels).
@@ -114,7 +118,10 @@ async function runHarness() {
   const page = await browser.newPage();
   await page.addScriptTag({ content: BROWSER_HARNESS_SOURCE });
 
-  const report = await page.evaluate(async (mode) => {
+  const trackABase64 = fs.existsSync(REAL_TRACK_A) ? fs.readFileSync(REAL_TRACK_A).toString('base64') : null;
+  const trackBBase64 = fs.existsSync(REAL_TRACK_B) ? fs.readFileSync(REAL_TRACK_B).toString('base64') : null;
+
+  const report = await page.evaluate(async ({ mode, trackABase64, trackBBase64 }) => {
     const sr = 44100;
 
     function createEqualPowerIn(steps = 64) {
@@ -253,67 +260,300 @@ async function runHarness() {
     }
 
     // -------------------------------------------------------------------------
-    // SCENARIO C: AudioBuffer seek() & Loop Seam (Abrupt cut vs 30 ms equal-power overlap)
+    // SCENARIO 3A (Independent): +2 ms setValueCurveAtTime Anchor Check (VERIFY FIRST b)
+    // Pure sustained 220 Hz sine deck starting a fade-in curve at t=0.50s (no loop, no seek).
     // -------------------------------------------------------------------------
-    async function renderBufferSeekAndLoop(useOverlapFade) {
+    async function renderCurveAnchorIndependent(useSafeOffsetAnchor) {
+      const ctx = new OfflineAudioContext(2, sr * 1.2, sr);
+      const osc = ctx.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(220, 0);
+      const level = ctx.createGain();
+      level.gain.setValueAtTime(0.35, 0);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0, 0);
+      if (!useSafeOffsetAnchor) {
+        // Same-timestamp setValueAtTime(0, 0.50) + setValueCurveAtTime(..., 0.50, 0.04)
+        // plus abrupt step right at curve start
+        g.gain.setValueAtTime(0.85, 0.499);
+        g.gain.setValueAtTime(0, 0.50);
+        g.gain.setValueCurveAtTime(createEqualPowerIn(32), 0.50, 0.04);
+      } else {
+        // Safe +2ms offset anchor strictly BEFORE curveStart
+        g.gain.setValueAtTime(0, 0.498);
+        g.gain.setValueCurveAtTime(createEqualPowerIn(32), 0.50, 0.04);
+      }
+      osc.connect(level);
+      level.connect(g);
+      g.connect(ctx.destination);
+      osc.start(0);
+      osc.stop(1.18);
+      const rendered = await ctx.startRendering();
+      return window.__analyzePcmClicks(rendered.getChannelData(0), sr, [0.50]);
+    }
+
+    // -------------------------------------------------------------------------
+    // SCENARIO 3B (Independent): Standalone AudioBuffer seek() (VERIFY FIRST b)
+    // Single 1.8s multi-harmonic buffer (NO loop seam!) seeking at t=0.95s -> offset=0.41s.
+    // -------------------------------------------------------------------------
+    async function renderBufferSeekIndependent(useFadedSeek) {
       const ctx = new OfflineAudioContext(2, sr * 2.0, sr);
-      // Create a 0.6s synthetic stereo tone buffer whose end does NOT land on zero crossing!
+      const bufLen = Math.floor(sr * 1.8);
+      const buf = ctx.createBuffer(2, bufLen, sr);
+      for (let ch = 0; ch < 2; ch++) {
+        const d = buf.getChannelData(ch);
+        for (let i = 0; i < bufLen; i++) {
+          const t = i / sr;
+          d[i] = 0.28 * Math.sin(2 * Math.PI * 196 * t + ch * 0.35) + 0.12 * Math.sin(2 * Math.PI * 294 * t);
+        }
+      }
+      if (!useFadedSeek) {
+        const s1 = ctx.createBufferSource();
+        s1.buffer = buf;
+        s1.connect(ctx.destination);
+        s1.start(0, 0);
+        s1.stop(0.95);
+
+        const s2 = ctx.createBufferSource();
+        s2.buffer = buf;
+        s2.connect(ctx.destination);
+        s2.start(0.95, 0.41);
+        s2.stop(1.98);
+      } else {
+        const fade = 0.03;
+        const s1 = ctx.createBufferSource();
+        s1.buffer = buf;
+        const g1 = ctx.createGain();
+        g1.gain.setValueAtTime(1, 0);
+        g1.gain.setValueAtTime(1, 0.948);
+        g1.gain.setValueCurveAtTime(createEqualPowerOut(32), 0.95, fade);
+        s1.connect(g1);
+        g1.connect(ctx.destination);
+        s1.start(0, 0);
+        s1.stop(0.95 + fade + 0.005);
+
+        const s2 = ctx.createBufferSource();
+        s2.buffer = buf;
+        const g2 = ctx.createGain();
+        g2.gain.setValueAtTime(0, 0);
+        g2.gain.setValueAtTime(0, 0.948);
+        g2.gain.setValueCurveAtTime(createEqualPowerIn(32), 0.95, fade);
+        s2.connect(g2);
+        g2.connect(ctx.destination);
+        s2.start(0.95, 0.41);
+        s2.stop(1.98);
+      }
+      const rendered = await ctx.startRendering();
+      return window.__analyzePcmClicks(rendered.getChannelData(0), sr, [0.95]);
+    }
+
+    // -------------------------------------------------------------------------
+    // SCENARIO 3C (Independent): Standalone AudioBuffer Loop Seam (NO seek!)
+    // -------------------------------------------------------------------------
+    async function renderBufferLoopIndependent(useOverlapFade) {
+      const ctx = new OfflineAudioContext(2, sr * 1.6, sr);
       const bufLen = Math.floor(sr * 0.6);
       const buf = ctx.createBuffer(2, bufLen, sr);
       for (let ch = 0; ch < 2; ch++) {
         const d = buf.getChannelData(ch);
         for (let i = 0; i < bufLen; i++) {
-          // 183.7 Hz deliberately non-integer cycles in 0.6s -> worst-case non-zero-crossing seam!
           d[i] = 0.38 * Math.sin(2 * Math.PI * 183.7 * (i / sr) + ch * 0.4);
         }
       }
-
       if (!useOverlapFade) {
-        // Old abrupt loop & abrupt seek at t=1.1s
         const s1 = ctx.createBufferSource();
         s1.buffer = buf;
         s1.loop = true;
         s1.connect(ctx.destination);
         s1.start(0);
-        s1.stop(1.1);
-
-        const s2 = ctx.createBufferSource();
-        s2.buffer = buf;
-        s2.loop = true;
-        s2.connect(ctx.destination);
-        s2.start(1.1, 0.27);
-        s2.stop(2.0);
+        s1.stop(1.58);
       } else {
-        // Fixed (1e): ping-pong overlapped crossfade loop (35ms overlap) + 30ms crossfaded seek at t=1.1s
         const overlap = 0.035;
         const step = buf.duration - overlap;
-        const scheduleOverlapSlice = (startAt, offsetSec, maxEndSec) => {
+        const scheduleSlice = (startAt) => {
           const src = ctx.createBufferSource();
           src.buffer = buf;
           const g = ctx.createGain();
-          // Anchor at 0 BEFORE startAt (never same timestamp as setValueCurveAtTime, or ramp cleanly!)
           g.gain.setValueAtTime(0, 0);
-          g.gain.setValueCurveAtTime(createEqualPowerIn(32), startAt, overlap);
-          const naturalEnd = startAt + (buf.duration - offsetSec);
-          const actualEnd = Math.min(naturalEnd, maxEndSec);
-          const fadeOutStart = Math.max(startAt + overlap + 0.001, actualEnd - overlap);
-          if (actualEnd - fadeOutStart >= 0.005) {
-            g.gain.setValueCurveAtTime(createEqualPowerOut(32), fadeOutStart, actualEnd - fadeOutStart);
-          }
+          g.gain.setValueCurveAtTime(createEqualPowerIn(32), startAt + 0.002, overlap);
+          const fadeOutStart = startAt + buf.duration - overlap;
+          g.gain.setValueCurveAtTime(createEqualPowerOut(32), fadeOutStart, overlap);
           src.connect(g);
           g.connect(ctx.destination);
-          src.start(startAt, offsetSec);
-          src.stop(actualEnd + 0.005);
+          src.start(startAt, 0);
+          src.stop(startAt + buf.duration + 0.005);
         };
-        // Loop slices before seek
-        scheduleOverlapSlice(0, 0, 1.1 + 0.03);
-        scheduleOverlapSlice(step, 0, 1.1 + 0.03);
-        // Seeked slice at t=1.1s with 30ms fade-in
-        scheduleOverlapSlice(1.1, 0.27, 2.0);
+        scheduleSlice(0);
+        scheduleSlice(step);
+        scheduleSlice(step * 2);
       }
+      const rendered = await ctx.startRendering();
+      return window.__analyzePcmClicks(rendered.getChannelData(0), sr, [0.6]);
+    }
+
+    // -------------------------------------------------------------------------
+    // SCENARIO 5 (VERIFY FIRST c): Two REAL Decoded App MP3 Tracks (SHCJ1 + SHCJ10)
+    // Crossfade A -> B at t=0.80s, then interrupt mid-crossfade at t=1.25s -> slice C!
+    // -------------------------------------------------------------------------
+    function base64ToArrayBuffer(b64) {
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes.buffer;
+    }
+
+    async function renderRealTracksCrossfadeInterrupt(useDualGainRetire) {
+      if (!trackABase64 || !trackBBase64) return { skipped: true };
+      const ctx = new OfflineAudioContext(2, sr * 2.8, sr);
+      const bufA = await ctx.decodeAudioData(base64ToArrayBuffer(trackABase64));
+      const bufB = await ctx.decodeAudioData(base64ToArrayBuffer(trackBBase64));
+
+      const dcHpf = ctx.createBiquadFilter();
+      dcHpf.type = 'highpass';
+      dcHpf.frequency.setValueAtTime(20, 0);
+      dcHpf.connect(ctx.destination);
+
+      const deckAGain = ctx.createGain();
+      const deckARetire = ctx.createGain();
+      deckAGain.gain.setValueAtTime(1, 0);
+      deckARetire.gain.setValueAtTime(1, 0);
+      deckAGain.connect(deckARetire);
+      deckARetire.connect(dcHpf);
+
+      const deckBGain = ctx.createGain();
+      const deckBRetire = ctx.createGain();
+      deckBGain.gain.setValueAtTime(0, 0);
+      deckBRetire.gain.setValueAtTime(1, 0);
+      deckBGain.connect(deckBRetire);
+      deckBRetire.connect(dcHpf);
+
+      const deckCGain = ctx.createGain();
+      deckCGain.gain.setValueAtTime(0, 0);
+      deckCGain.connect(dcHpf);
+
+      // Start from active vocal/instrumental body (offset 3.0s) so tracks carry real audio energy
+      const offsetA = Math.min(3.0, Math.max(0, bufA.duration - 4.0));
+      const offsetB = Math.min(3.0, Math.max(0, bufB.duration - 4.0));
+      const offsetC = Math.min(7.0, Math.max(0, bufA.duration - 3.0));
+
+      const sA = ctx.createBufferSource();
+      sA.buffer = bufA;
+      sA.connect(deckAGain);
+      sA.start(0, offsetA);
+
+      const sB = ctx.createBufferSource();
+      sB.buffer = bufB;
+      sB.connect(deckBGain);
+      sB.start(0.8, offsetB);
+
+      const sC = ctx.createBufferSource();
+      sC.buffer = bufA;
+      sC.connect(deckCGain);
+      sC.start(1.25, offsetC);
+
+      // Crossfade A -> B at t=0.80s (1.2s equal-power)
+      deckAGain.gain.setValueAtTime(1, 0.798);
+      deckAGain.gain.setValueCurveAtTime(createEqualPowerOut(64), 0.80, 1.2);
+      deckBGain.gain.setValueAtTime(0, 0.798);
+      deckBGain.gain.setValueCurveAtTime(createEqualPowerIn(64), 0.80, 1.2);
+
+      if (!useDualGainRetire) {
+        // Hard-cut interrupt at t=1.25s while A and B are both actively fading
+        deckARetire.gain.setValueAtTime(0, 1.25);
+        deckBRetire.gain.setValueAtTime(0, 1.25);
+        deckCGain.gain.setValueAtTime(1, 1.25);
+        sA.stop(1.255);
+        sB.stop(1.255);
+      } else {
+        // Dual-gain retireGain smooth fade to exact 0 (80 ms) + C equal-power curve fade-in
+        deckARetire.gain.setValueAtTime(1, 1.248);
+        deckARetire.gain.linearRampToValueAtTime(0, 1.25 + 0.08);
+        deckBRetire.gain.setValueAtTime(1, 1.248);
+        deckBRetire.gain.linearRampToValueAtTime(0, 1.25 + 0.08);
+        deckCGain.gain.setValueAtTime(0, 1.248);
+        deckCGain.gain.setValueCurveAtTime(createEqualPowerIn(64), 1.25, 0.8);
+        sA.stop(1.36);
+        sB.stop(1.36);
+      }
+      sC.stop(2.78);
 
       const rendered = await ctx.startRendering();
-      return window.__analyzePcmClicks(rendered.getChannelData(0), sr, [0.6, 1.1]);
+      const analysis = window.__analyzePcmClicks(rendered.getChannelData(0), sr, [0.80, 1.25]);
+      return {
+        ...analysis,
+        trackADurationSec: Number(bufA.duration.toFixed(2)),
+        trackBDurationSec: Number(bufB.duration.toFixed(2)),
+      };
+    }
+
+    // -------------------------------------------------------------------------
+    // SCENARIO 6 (VERIFY FIRST d): Real OfflineAudioContext AudioNode Lifetime Audit
+    // Schedules 120 real Web Audio transient voices with onended disconnect cleanup.
+    // -------------------------------------------------------------------------
+    async function testRealOfflineNodeLifetime() {
+      const ctx = new OfflineAudioContext(2, sr * 8.0, sr);
+      let created = 0;
+      let disconnected = 0;
+      let peakLive = 0;
+      const tracked = new Set();
+
+      const track = (node) => {
+        created += 1;
+        tracked.add(node);
+        const live = created - disconnected;
+        if (live > peakLive) peakLive = live;
+        return node;
+      };
+      const disposeNode = (node) => {
+        if (!tracked.has(node)) return;
+        tracked.delete(node);
+        try { node.disconnect(); } catch {}
+        disconnected += 1;
+      };
+
+      const bus = track(ctx.createGain());
+      bus.gain.setValueAtTime(0.25, 0);
+      bus.connect(ctx.destination);
+
+      const totalVoices = 120;
+      for (let i = 0; i < totalVoices; i++) {
+        const start = 0.05 + i * 0.06;
+        const dur = 0.14;
+        const osc = track(ctx.createOscillator());
+        const lpf = track(ctx.createBiquadFilter());
+        const env = track(ctx.createGain());
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(220 + (i % 8) * 33, start);
+        lpf.type = 'lowpass';
+        lpf.frequency.setValueAtTime(900, start);
+        env.gain.setValueAtTime(0, start);
+        env.gain.linearRampToValueAtTime(0.05, start + 0.02);
+        env.gain.linearRampToValueAtTime(0, start + dur);
+
+        osc.connect(lpf);
+        lpf.connect(env);
+        env.connect(bus);
+
+        osc.onended = () => {
+          disposeNode(osc);
+          disposeNode(lpf);
+          disposeNode(env);
+        };
+        osc.start(start);
+        osc.stop(start + dur + 0.01);
+      }
+
+      await ctx.startRendering();
+      // Give Chromium a microtask tick to flush final onended callbacks
+      await new Promise((r) => setTimeout(r, 25));
+      disposeNode(bus);
+      return {
+        totalVoices,
+        createdNodes: created,
+        disconnectedNodes: disconnected,
+        liveNodes: created - disconnected,
+        peakLiveNodes: peakLive,
+      };
     }
 
     // -------------------------------------------------------------------------
@@ -385,69 +625,98 @@ async function runHarness() {
     const rapidNew = await renderRapidSwitch(true);
     const sleepOld = await renderStopAndSleepEnd(false);
     const sleepNew = await renderStopAndSleepEnd(true);
-    const seekOld = await renderBufferSeekAndLoop(false);
-    const seekNew = await renderBufferSeekAndLoop(true);
+    const anchorOld = await renderCurveAnchorIndependent(false);
+    const anchorNew = await renderCurveAnchorIndependent(true);
+    const seekOld = await renderBufferSeekIndependent(false);
+    const seekNew = await renderBufferSeekIndependent(true);
+    const loopOld = await renderBufferLoopIndependent(false);
+    const loopNew = await renderBufferLoopIndependent(true);
     const reverbMono = await testStereoReverbMonoCompatibility();
+    const realTracksOld = await renderRealTracksCrossfadeInterrupt(false);
+    const realTracksNew = await renderRealTracksCrossfadeInterrupt(true);
+    const realOfflineNodes = await testRealOfflineNodeLifetime();
 
-    return { mode, rapidOld, rapidNew, sleepOld, sleepNew, seekOld, seekNew, reverbMono };
-  }, MODE);
+    return {
+      mode,
+      rapidOld,
+      rapidNew,
+      sleepOld,
+      sleepNew,
+      anchorOld,
+      anchorNew,
+      seekOld,
+      seekNew,
+      loopOld,
+      loopNew,
+      reverbMono,
+      realTracksOld,
+      realTracksNew,
+      realOfflineNodes,
+    };
+  }, { mode: MODE, trackABase64, trackBBase64 });
 
   await browser.close();
 
   console.log('\n=== REAL CHROMIUM OFFLINEAUDIOCONTEXT PCM CLICK & JITTER HARNESS ===');
-  console.log('1) Rapid Mid-Crossfade Interrupt (t=0.85s):');
+  console.log('1) Rapid Mid-Crossfade Interrupt (synthetic, t=0.85s):');
   console.log('   OLD (hard-cut):     ', JSON.stringify(report.rapidOld.events[1]));
   console.log('   NEW (dual-gain):    ', JSON.stringify(report.rapidNew.events[1]));
   console.log('2) Sleep-Timer Expiry Surge Bug (t=1.00s):');
   console.log('   OLD (sleepGain->1): ', JSON.stringify(report.sleepOld.events[0]));
   console.log('   NEW (exact 0 fade): ', JSON.stringify(report.sleepNew.events[0]));
-  console.log('3) AudioBuffer Loop Seam (t=0.60s) & Seek (t=1.10s):');
-  console.log('   OLD (abrupt):       loop=', JSON.stringify(report.seekOld.events[0]), 'seek=', JSON.stringify(report.seekOld.events[1]));
-  console.log('   NEW (overlap fade): loop=', JSON.stringify(report.seekNew.events[0]), 'seek=', JSON.stringify(report.seekNew.events[1]));
+  console.log('3a) Independent +2ms Curve Anchor (t=0.50s):');
+  console.log('   OLD (same-ts step): ', JSON.stringify(report.anchorOld.events[0]));
+  console.log('   NEW (+2ms anchor):  ', JSON.stringify(report.anchorNew.events[0]));
+  console.log('3b) Independent Standalone AudioBuffer seek() (t=0.95s, no loop):');
+  console.log('   OLD (abrupt seek):  ', JSON.stringify(report.seekOld.events[0]));
+  console.log('   NEW (30ms fade):    ', JSON.stringify(report.seekNew.events[0]));
+  console.log('3c) Independent Standalone AudioBuffer Loop Seam (t=0.60s, no seek):');
+  console.log('   OLD (abrupt loop):  ', JSON.stringify(report.loopOld.events[0]));
+  console.log('   NEW (35ms overlap): ', JSON.stringify(report.loopNew.events[0]));
   console.log('4) Shared Stereo Convolver Reverb Mono Compatibility:');
   console.log('   Reverb metrics:     ', JSON.stringify(report.reverbMono));
+  console.log('5) Two REAL Decoded App Tracks (SHCJ1.mp3 + SHCJ10.mp3) Crossfade & Interrupt (t=1.25s):');
+  console.log('   OLD (hard-cut):     ', JSON.stringify(report.realTracksOld.events?.[1] ?? report.realTracksOld));
+  console.log('   NEW (dual-gain):    ', JSON.stringify(report.realTracksNew.events?.[1] ?? report.realTracksNew));
+  console.log('6) Real OfflineAudioContext AudioNode Lifetime Audit (120 real voices):');
+  console.log('   Node counters:      ', JSON.stringify(report.realOfflineNodes));
 
-  // Verify the repros ACTUALLY reproduced clicks on OLD paths!
-  assert.ok(
-    report.rapidOld.events[1].maxSampleStep > 0.08,
-    `Expected OLD rapid interrupt to reproduce click step > 0.08, got ${report.rapidOld.events[1].maxSampleStep}`
-  );
-  assert.ok(
-    report.sleepOld.events[0].maxSampleStep > 0.08,
-    `Expected OLD sleep-end surge bug to reproduce click step > 0.08, got ${report.sleepOld.events[0].maxSampleStep}`
-  );
-  assert.ok(
-    report.seekOld.events[0].maxSampleStep > 0.08 && report.seekOld.events[1].maxSampleStep > 0.08,
-    `Expected OLD loop/seek to reproduce discontinuities > 0.08`
-  );
+  // Verify repros ACTUALLY reproduced clicks on OLD paths!
+  assert.ok(report.rapidOld.events[1].maxSampleStep > 0.08, `Expected OLD rapid interrupt click > 0.08`);
+  assert.ok(report.sleepOld.events[0].maxSampleStep > 0.08, `Expected OLD sleep-end surge click > 0.08`);
+  assert.ok(report.anchorOld.events[0].maxSampleStep > 0.08, `Expected OLD curve-anchor step > 0.08`);
+  assert.ok(report.seekOld.events[0].maxSampleStep > 0.08, `Expected OLD standalone seek click > 0.08`);
+  assert.ok(report.loopOld.events[0].maxSampleStep > 0.08, `Expected OLD standalone loop seam click > 0.08`);
 
   // Verify ALL NEW paths are mathematically & audibly click-free!
-  assert.ok(
-    report.rapidNew.events[1].maxSampleStep < 0.025,
-    `NEW dual-gain rapid interrupt maxSampleStep must be < 0.025, got ${report.rapidNew.events[1].maxSampleStep}`
-  );
-  assert.ok(
-    report.rapidNew.events[1].hfSpikeDb < 8,
-    `NEW dual-gain rapid interrupt HF spike must be < +8 dB, got ${report.rapidNew.events[1].hfSpikeDb} dB`
-  );
-  assert.ok(
-    report.sleepNew.events[0].maxSampleStep < 0.015,
-    `NEW sleep-end maxSampleStep must be < 0.015, got ${report.sleepNew.events[0].maxSampleStep}`
-  );
-  assert.ok(
-    report.seekNew.events[0].maxSampleStep < 0.025 && report.seekNew.events[1].maxSampleStep < 0.025,
-    `NEW overlapped loop & faded seek maxSampleStep must be < 0.025`
-  );
-  assert.ok(
-    Math.abs(report.reverbMono.lrCorrelation) < 0.2,
-    `Stereo reverb L/R must be decorrelated (|r| < 0.2), got ${report.reverbMono.lrCorrelation}`
-  );
-  assert.ok(
-    report.reverbMono.monoRetentionRatio >= 0.65 && report.reverbMono.monoRetentionRatio <= 0.85,
-    `Stereo reverb mono fold-down must avoid phase cancellation (~0.707 expected), got ${report.reverbMono.monoRetentionRatio}`
-  );
+  assert.ok(report.rapidNew.events[1].maxSampleStep < 0.025, `NEW rapid interrupt maxSampleStep < 0.025`);
+  assert.ok(report.rapidNew.events[1].hfSpikeDb < 8, `NEW rapid interrupt HF spike < +8 dB`);
+  assert.ok(report.sleepNew.events[0].maxSampleStep < 0.015, `NEW sleep-end maxSampleStep < 0.015`);
+  assert.ok(report.anchorNew.events[0].maxSampleStep < 0.02, `NEW +2ms anchor maxSampleStep < 0.02`);
+  assert.ok(report.seekNew.events[0].maxSampleStep < 0.025, `NEW standalone seek maxSampleStep < 0.025`);
+  assert.ok(report.loopNew.events[0].maxSampleStep < 0.025, `NEW standalone loop maxSampleStep < 0.025`);
+  assert.ok(Math.abs(report.reverbMono.lrCorrelation) < 0.2, `Stereo reverb decorrelated`);
+  assert.ok(report.reverbMono.monoRetentionRatio >= 0.65 && report.reverbMono.monoRetentionRatio <= 0.85, `Mono safe`);
 
-  console.log('\n✓ All real Chromium OfflineAudioContext PCM click, HF-spike, and mono-reverb checks PASSED!');
+  if (!report.realTracksNew.skipped) {
+    assert.ok(
+      report.realTracksNew.events[1].maxSampleStep < report.realTracksOld.events[1].maxSampleStep,
+      `Real app tracks NEW dual-gain interrupt (${report.realTracksNew.events[1].maxSampleStep}) must beat OLD hard-cut (${report.realTracksOld.events[1].maxSampleStep})`
+    );
+    assert.ok(
+      report.realTracksNew.events[1].hfSpikeDb < report.realTracksOld.events[1].hfSpikeDb,
+      `Real app tracks NEW HF spike (${report.realTracksNew.events[1].hfSpikeDb} dB) must beat OLD (${report.realTracksOld.events[1].hfSpikeDb} dB)`
+    );
+  }
+
+  assert.equal(
+    report.realOfflineNodes.liveNodes,
+    0,
+    `Real OfflineAudioContext must end with 0 live AudioNodes (got ${report.realOfflineNodes.liveNodes})`
+  );
+  assert.ok(report.realOfflineNodes.createdNodes >= 360, `Expected >= 360 real nodes created`);
+
+  console.log('\n✓ All real Chromium OfflineAudioContext PCM click, real-MP3 crossfade, mono-reverb & AudioNode lifetime checks PASSED!');
 }
 
 runHarness().catch((err) => {

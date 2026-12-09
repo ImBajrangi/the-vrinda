@@ -6,6 +6,7 @@
  * Sends zero PII, zero user IDs, and zero cookies — only anonymous aggregate play/skip/duration counts.
  */
 
+import { isMusicApiUnavailable, markMusicApiStatus } from './musicApiClient';
 import { getMusicPreferencesSync } from './musicPreferences';
 
 const CONSENT_KEY = 'vrindopnishad_analytics_consent';
@@ -68,13 +69,13 @@ export function recordMusicEvent(payload: MusicTelemetryPayload): void {
 }
 
 export async function flushMusicTelemetry(): Promise<void> {
-  if (pendingQueue.length === 0 || !canEmitMusicTelemetry()) {
+  if (pendingQueue.length === 0 || !canEmitMusicTelemetry() || isMusicApiUnavailable()) {
     pendingQueue.length = 0;
     return;
   }
   const batch = pendingQueue.splice(0, 20);
   try {
-    await fetch('/api/music/events', {
+    const res = await fetch('/api/music/events', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -83,6 +84,7 @@ export async function flushMusicTelemetry(): Promise<void> {
       body: JSON.stringify({ events: batch }),
       keepalive: true,
     });
+    markMusicApiStatus(res.status);
   } catch {
     // Non-fatal; never retry telemetry loops aggressively
   }

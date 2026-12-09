@@ -10,6 +10,7 @@
  */
 
 import { get, set } from 'idb-keyval';
+import { isMusicApiUnavailable, markMusicApiStatus } from './musicApiClient';
 import {
   validateTrackForPublish,
   validateTrackLicense,
@@ -775,12 +776,17 @@ export async function loadMusicCatalog(options?: {
 
   inflightFetch = (async () => {
     try {
+      if (isMusicApiUnavailable() && !options?.forceRefresh) {
+        memoryCatalog = memoryCatalog || builtin;
+        return memoryCatalog;
+      }
       const url = previewDrafts ? '/api/music/catalog?preview=draft' : '/api/music/catalog';
       const headers: Record<string, string> = { Accept: 'application/json' };
       if (options?.authToken) {
         headers.Authorization = `Bearer ${options.authToken}`;
       }
       const res = await fetch(url, { headers });
+      markMusicApiStatus(res.status);
       if (!res.ok) {
         memoryCatalog = memoryCatalog || builtin;
         return memoryCatalog;

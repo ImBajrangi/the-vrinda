@@ -403,21 +403,23 @@ export const DynamicNotchNavbar: React.FC<DynamicNotchNavbarProps> = ({
                     }}
                     type="button"
                     onClick={() => handleSelectNav(item.id)}
-                    className={`relative z-10 flex items-center gap-1.5 px-3 lg:px-3.5 xl:px-4 py-2 rounded-full text-xs font-semibold transition-colors duration-150 cursor-pointer whitespace-nowrap ${
+                    className={`relative z-10 flex items-center gap-1.5 px-2.5 lg:px-3 2xl:px-3.5 py-2 rounded-full text-xs font-semibold transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 ${
                       isActive
-                        ? 'text-[#1C140D] font-bold vrind-on-gold'
+                        ? indicatorStyle.ready
+                          ? 'text-[#422006] font-bold vrind-on-gold'
+                          : 'bg-[#FEF08A] text-[#422006] font-bold vrind-on-gold'
                         : 'text-[#6E675F] hover:text-[#1C140D] hover:bg-[#FAF6EE]'
                     }`}
                   >
-                    <Icon className={`w-3.5 h-3.5 shrink-0 stroke-[2.1] transition-colors duration-150 ${isActive ? 'text-[#B45309]' : 'text-[#78716C]'}`} />
-                    <span aria-hidden="true" className="inline xl:hidden">{item.shortLabel}</span>
-                    <span className="hidden xl:inline">{item.label}</span>
+                    <Icon className={`w-3.5 h-3.5 shrink-0 stroke-[2.1] transition-colors duration-150 ${isActive ? 'text-[#422006]' : 'text-[#78716C]'}`} />
+                    <span aria-hidden="true" className="inline 2xl:hidden">{item.shortLabel}</span>
+                    <span className="hidden 2xl:inline">{item.label}</span>
                   </button>
                 );
               })}
 
               {/* Sangraha Dropdown Trigger inside scrollable nav */}
-              <div ref={sangrahaRef} className="relative z-10">
+              <div ref={sangrahaRef} className="relative z-10 shrink-0">
                 <button
                   type="button"
                   ref={(el) => {
@@ -427,15 +429,17 @@ export const DynamicNotchNavbar: React.FC<DynamicNotchNavbarProps> = ({
                     tabRefs.current['places'] = el;
                   }}
                   onClick={() => setIsSangrahaOpen((prev) => !prev)}
-                  className={`flex items-center gap-1 px-2.5 lg:px-3 py-1.5 rounded-full text-xs font-semibold transition-colors duration-200 cursor-pointer ${
+                  className={`flex items-center gap-1 px-2.5 lg:px-3 py-1.5 rounded-full text-xs font-semibold transition-colors duration-200 cursor-pointer whitespace-nowrap shrink-0 ${
                     isSangrahaActive
-                      ? 'text-[#18181B] font-bold vrind-on-gold'
+                      ? indicatorStyle.ready
+                        ? 'text-[#422006] font-bold vrind-on-gold'
+                        : 'bg-[#FEF08A] text-[#422006] font-bold vrind-on-gold'
                       : 'text-[#71717A] hover:text-[#18181B] hover:bg-[#FAF6EE]'
                   }`}
                   aria-expanded={isSangrahaOpen}
                   aria-haspopup="true"
                 >
-                  <BookMarked className={`w-3.5 h-3.5 shrink-0 stroke-[2.2] transition-colors duration-200 ${isSangrahaActive ? 'text-[#B45309]' : 'text-[#71717A]'}`} />
+                  <BookMarked className={`w-3.5 h-3.5 shrink-0 stroke-[2.2] transition-colors duration-200 ${isSangrahaActive ? 'text-[#422006]' : 'text-[#71717A]'}`} />
                   <span>संग्रह</span>
                   <ChevronDown className={`w-3 h-3 text-neutral-500 transition-transform duration-200 ${isSangrahaOpen ? 'rotate-180' : ''}`} />
                 </button>

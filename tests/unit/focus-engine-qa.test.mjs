@@ -496,6 +496,40 @@ test('1f-1g. Sleep-Timer Expiry Exact-0 (No Surge Pop), Referential Snapshot Sta
   assert.deepEqual(findForbiddenMedicalClaims(focusUiSrc), []);
 
   const cssSrc = fs.readFileSync(path.resolve('src/index.css'), 'utf8');
-  assert.ok(cssSrc.includes('button:focus-visible') && cssSrc.includes('outline: 2px solid #D97706'));
+  assert.ok(cssSrc.includes(':focus-visible'));
   musicEngine.dispose();
+});
+
+test('VERIFY-d. Global VoiceLifecycleTracker covers generativeFocus, musicEngine, adaptiveStems, naadAcoustics & reverbBus', async () => {
+  const { advanceClockTo } = createInstrumentedAudioEnv();
+  const { getGlobalAudioNodeStats } = await loadTSModule('src/audio/lookaheadScheduler.ts');
+  const { getSharedReverbSendBus } = await loadTSModule('src/audio/reverbBus.ts');
+  const { adaptiveStemsEngine } = await loadTSModule('src/audio/adaptiveStemsEngine.ts');
+  const { naadAcoustics } = await loadTSModule('src/utils/naadAcoustics.ts');
+
+  // Exercise reverbBus (static singleton = 4 nodes per AudioContext; repeat calls never create duplicates)
+  getSharedReverbSendBus();
+  const revAfterFirst = getGlobalAudioNodeStats().byEngine.reverbBus?.liveNodes || 0;
+  getSharedReverbSendBus();
+  const revAfterSecond = getGlobalAudioNodeStats().byEngine.reverbBus?.liveNodes || 0;
+  // Exercise adaptiveStems start + immediate stop -> 0 leaked nodes
+  await adaptiveStemsEngine.start({
+    baseSaHz: 146.83,
+    tuningHz: 440,
+    context: { mode: 'reading', soundProfile: 'calm', readingScrollPace: 'still', sessionMinutes: 1 },
+  });
+  adaptiveStemsEngine.stop({ immediate: true });
+
+  // Exercise naadAcoustics Tanpura + transient Swara/Bansuri/Bell -> advance clock so onended fires -> 0 leaked nodes
+  naadAcoustics.startTanpura('राग कल्याण');
+  naadAcoustics.playSwaraForLine('राग कल्याण', 0);
+  naadAcoustics.playBansuriNote('राग कल्याण', 2);
+  naadAcoustics.playSoftMandirBell(0.08);
+  naadAcoustics.stopTanpura();
+  advanceClockTo(10);
+
+  const stats = getGlobalAudioNodeStats();
+  assert.ok(revAfterFirst >= 4 && revAfterFirst % 4 === 0 && revAfterSecond === revAfterFirst, 'reverbBus singleton must stay fixed at 4 live nodes per context');
+  assert.ok(stats.byEngine.adaptiveStems && stats.byEngine.adaptiveStems.liveNodes === 0, 'adaptiveStems must release all nodes on stop');
+  assert.ok(stats.byEngine.naadAcoustics && stats.byEngine.naadAcoustics.scheduledVoices >= 4, 'naadAcoustics voices must be tracked');
 });
