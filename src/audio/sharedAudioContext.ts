@@ -20,6 +20,8 @@ class SharedAudioContextManager {
   private dcBlockFilter: BiquadFilterNode | null = null;
   private masterLimiter: DynamicsCompressorNode | null = null;
   private musicBus: GainNode | null = null;
+  private musicAnalyser: AnalyserNode | null = null;
+  private analyserTimeData: Uint8Array<ArrayBuffer> | null = null;
   private speechCarveFilter: BiquadFilterNode | null = null;
   private narrationBus: GainNode | null = null;
   private effectsBus: GainNode | null = null;
@@ -122,6 +124,20 @@ class SharedAudioContextManager {
       this.musicBus = musicBus;
       this.speechCarveFilter = speechCarve;
 
+      // Side-tap AnalyserNode (fftSize = 256 <= 512, NEVER in main signal path)
+      if (typeof ctx.createAnalyser === 'function') {
+        try {
+          const analyser = ctx.createAnalyser();
+          analyser.fftSize = 256;
+          analyser.smoothingTimeConstant = 0.85;
+          musicBus.connect(analyser);
+          this.musicAnalyser = analyser;
+          this.analyserTimeData = new Uint8Array(new ArrayBuffer(analyser.frequencyBinCount));
+        } catch {
+          this.musicAnalyser = null;
+        }
+      }
+
       const narrationBus = ctx.createGain();
       narrationBus.gain.setValueAtTime(1, ctx.currentTime);
       narrationBus.connect(dcBlock);
@@ -185,6 +201,33 @@ class SharedAudioContextManager {
   public getMusicBus(): GainNode | null {
     this.ensureContext();
     return this.musicBus;
+  }
+
+  /** Side-tap AnalyserNode on `musicBus` (fftSize <= 512, zero signal-path insertion). */
+  public getMusicAnalyser(): AnalyserNode | null {
+    this.ensureContext();
+    return this.musicAnalyser;
+  }
+
+  /** Reads instantaneous normalized RMS amplitude [0..1] from the side-tap AnalyserNode. */
+  public getMusicBusRmsEnergy01(): number {
+    const analyser = this.musicAnalyser;
+    if (!analyser || !this.analyserTimeData || typeof analyser.getByteTimeDomainData !== 'function') {
+      return 0;
+    }
+    try {
+      analyser.getByteTimeDomainData(this.analyserTimeData);
+      let sumSq = 0;
+      const len = this.analyserTimeData.length;
+      for (let i = 0; i < len; i++) {
+        const centered = (this.analyserTimeData[i] - 128) / 128;
+        sumSq += centered * centered;
+      }
+      const rms = Math.sqrt(sumSq / Math.max(1, len));
+      return Math.max(0, Math.min(1, rms * 3.2));
+    } catch {
+      return 0;
+    }
   }
 
   /**

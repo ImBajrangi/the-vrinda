@@ -15,6 +15,8 @@ export interface MediaSessionBindingState {
   album: string;
   artworkUrl?: string;
   isPlaying: boolean;
+  /** True ONLY for finite recorded/streaming tracks; false for procedural/generative beds. */
+  isFiniteTrack?: boolean;
   durationSec: number;
   positionSec: number;
   playbackRate: number;
@@ -71,7 +73,13 @@ export function updateMediaSessionMetadata(
 
     ms.playbackState = state.isPlaying ? 'playing' : 'paused';
 
-    if (typeof ms.setPositionState === 'function' && state.durationSec > 0 && Number.isFinite(state.durationSec)) {
+    const allowFiniteControls = Boolean(
+      state.isFiniteTrack !== false &&
+        state.durationSec > 0 &&
+        Number.isFinite(state.durationSec)
+    );
+
+    if (typeof ms.setPositionState === 'function' && allowFiniteControls) {
       const pos = Math.max(0, Math.min(state.durationSec, Number.isFinite(state.positionSec) ? state.positionSec : 0));
       const rate = state.playbackRate > 0 && Number.isFinite(state.playbackRate) ? state.playbackRate : 1;
       ms.setPositionState({
@@ -94,11 +102,18 @@ export function updateMediaSessionMetadata(
 
   safeSet('play', () => handlers.onPlay());
   safeSet('pause', () => handlers.onPause());
-  safeSet('nexttrack', () => handlers.onNext());
-  safeSet('previoustrack', () => handlers.onPrevious());
   safeSet('stop', handlers.onStop ? () => handlers.onStop?.() : null);
 
-  if (handlers.onSeekTo) {
+  const allowFinite = Boolean(state.isFiniteTrack !== false && state.durationSec > 0 && Number.isFinite(state.durationSec));
+  if (allowFinite) {
+    safeSet('nexttrack', () => handlers.onNext());
+    safeSet('previoustrack', () => handlers.onPrevious());
+  } else {
+    safeSet('nexttrack', null);
+    safeSet('previoustrack', null);
+  }
+
+  if (allowFinite && handlers.onSeekTo) {
     safeSet('seekto', (details) => {
       if (typeof details.seekTime === 'number' && Number.isFinite(details.seekTime)) {
         handlers.onSeekTo?.(Math.max(0, details.seekTime));
@@ -126,15 +141,19 @@ export function buildMusicTrackMediaState(
   currentTime: number,
   duration: number
 ): MediaSessionBindingState {
+  const isProceduralOrInfinite = Boolean(track.synthesisPreset || track.id.startsWith('focus-gen-'));
+  const resolvedDuration = duration || track.durationSec || 0;
+  const isFiniteTrack = Boolean(!isProceduralOrInfinite && resolvedDuration > 0 && Number.isFinite(resolvedDuration));
   return {
     activeChannel: 'music',
     title: track.titleDevanagari || track.title,
-    artist: track.artist,
-    album: track.album || 'Vrindopnishad Ambient Sanctuary',
+    artist: track.artist || 'Vrindopnishad',
+    album: track.album || 'Vrindopnishad Sanctuary',
     artworkUrl: track.coverArtUrl,
     isPlaying,
-    durationSec: duration || track.durationSec || 300,
-    positionSec: currentTime,
+    isFiniteTrack,
+    durationSec: isFiniteTrack ? resolvedDuration : 0,
+    positionSec: isFiniteTrack ? currentTime : 0,
     playbackRate: 1,
   };
 }

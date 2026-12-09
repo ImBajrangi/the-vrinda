@@ -66,6 +66,7 @@ import {
   updateMediaSessionMetadata,
   type MediaSessionHandlers,
 } from './mediaSessionBridge';
+import { setWebAudioSessionPlaybackMode } from './iosAudioSessionKeepAlive';
 import {
   getAudioEngineSnapshot,
   pauseAudioNow,
@@ -254,6 +255,7 @@ class VrindopnishadMusicEngine {
   private sleepFadeMultiplier = 1;
   private sleepTimerFadeCompletion: AudioClockTimerHandle | null = null;
   private sleepFadeToken = 0;
+  private mediaSessionSyncEpoch = 0;
   private pinkNoiseSource: AudioBufferSourceNode | null = null;
   private pinkNoiseGain: GainNode | null = null;
 
@@ -2361,22 +2363,37 @@ class VrindopnishadMusicEngine {
   private syncMediaSession(): void {
     const nar = getAudioEngineSnapshot();
     const narrationActive = Boolean(nar.mode !== 'idle' && (nar.isPlaying || nar.padId));
+    const epoch = ++this.mediaSessionSyncEpoch;
+    const isStale = () => epoch !== this.mediaSessionSyncEpoch;
+    const shouldKeepAlive = this.isPlayingState() && this.isOfflineTrack;
+    setWebAudioSessionPlaybackMode(shouldKeepAlive);
 
     if (narrationActive && nar.isPlaying) {
       const handlers: MediaSessionHandlers = {
-        onPlay: () => resumeAudioNow(),
-        onPause: () => pauseAudioNow(),
-        onNext: () => this.narrationHandlersOverride.onNext?.(),
-        onPrevious: () => this.narrationHandlersOverride.onPrev?.(),
-        onSeekTo: (s) => seekAudioNow(s),
+        onPlay: () => {
+          if (!isStale()) resumeAudioNow();
+        },
+        onPause: () => {
+          if (!isStale()) pauseAudioNow();
+        },
+        onNext: () => {
+          if (!isStale()) this.narrationHandlersOverride.onNext?.();
+        },
+        onPrevious: () => {
+          if (!isStale()) this.narrationHandlersOverride.onPrev?.();
+        },
+        onSeekTo: (s) => {
+          if (!isStale()) seekAudioNow(s);
+        },
       };
       updateMediaSessionMetadata(
         {
           activeChannel: 'narration',
           title: nar.padId || 'श्री हित चौरासी पद',
-          artist: 'वृन्दोपनिषद् स्वर पाठ',
+          artist: 'Vrindopnishad',
           album: 'Vrindopnishad Sacred Recitation',
           isPlaying: nar.isPlaying,
+          isFiniteTrack: Number.isFinite(nar.duration) && nar.duration > 0,
           durationSec: nar.duration,
           positionSec: nar.currentTime,
           playbackRate: nar.playbackRate,
@@ -2387,22 +2404,41 @@ class VrindopnishadMusicEngine {
     }
 
     const activeTrack = this.getActiveDeck().track;
+    const capturedToken = this.transitionToken;
+    const guardTransition = (fn: () => void) => {
+      if (isStale() || (this.state === 'CROSSFADING' && this.transitionToken !== capturedToken)) return;
+      fn();
+    };
     if (activeTrack && (this.isPlayingState() || this.state === 'PAUSED')) {
       updateMediaSessionMetadata(
         buildMusicTrackMediaState(activeTrack, this.isPlayingState(), this.currentTime, this.duration),
         {
-          onPlay: () => {
-            void this.resume();
-          },
-          onPause: () => this.pause(),
-          onNext: () => {
-            void this.nextTrack();
-          },
-          onPrevious: () => {
-            void this.previousTrack();
-          },
-          onSeekTo: (s) => this.seek(s),
-          onStop: () => this.stop(),
+          onPlay: () => guardTransition(() => { void this.resume(); }),
+          onPause: () => guardTransition(() => this.pause()),
+          onNext: () => guardTransition(() => { void this.nextTrack(); }),
+          onPrevious: () => guardTransition(() => { void this.previousTrack(); }),
+          onSeekTo: (s) => guardTransition(() => this.seek(s)),
+          onStop: () => guardTransition(() => this.stop()),
+        }
+      );
+    } else {
+      updateMediaSessionMetadata(
+        {
+          activeChannel: 'none',
+          title: '',
+          artist: 'Vrindopnishad',
+          album: '',
+          isPlaying: false,
+          isFiniteTrack: false,
+          durationSec: 0,
+          positionSec: 0,
+          playbackRate: 1,
+        },
+        {
+          onPlay: () => {},
+          onPause: () => {},
+          onNext: () => {},
+          onPrevious: () => {},
         }
       );
     }

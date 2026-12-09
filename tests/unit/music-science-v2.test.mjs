@@ -579,3 +579,128 @@ test('9. Phase 2c Unified Timestamp Timer, Pause/Resume/Extend & Audio-Clock End
   musicEngine.setSleepTimer('off');
   musicEngine.dispose();
 });
+
+test('10. Phase 2d Visualizer Side-Tap, Media Session Finite Guard, iOS Keep-Alive & Scoped Shortcuts', async () => {
+  const { updateMediaSessionMetadata, buildMusicTrackMediaState } = await loadTSModule('src/audio/mediaSessionBridge.ts');
+  const { setWebAudioSessionPlaybackMode } = await loadTSModule('src/audio/iosAudioSessionKeepAlive.ts');
+
+  const registeredActions = new Map();
+  let lastPositionState = null;
+  const origNav = globalThis.navigator;
+  Object.defineProperty(globalThis, 'navigator', {
+    configurable: true,
+    value: {
+      audioSession: { type: 'ambient' },
+      mediaSession: {
+        playbackState: 'none',
+        metadata: null,
+        setActionHandler(action, fn) {
+          registeredActions.set(action, fn);
+        },
+        setPositionState(pos) {
+          lastPositionState = pos;
+        },
+      },
+    },
+  });
+
+  try {
+    // 1. Infinite/procedural focus bed MUST NOT expose seek/next/prev or setPositionState
+    const focusMeta = buildMusicTrackMediaState(
+      {
+        id: 'focus-gen-deep-work',
+        slug: 'focus-gen-deep-work',
+        title: 'Deep Work',
+        titleDevanagari: 'गहन एकाग्रता',
+        artist: 'Vrindopnishad',
+        album: 'Focus',
+        durationSec: 3600,
+        mood: 'focus',
+        instruments: ['felt-piano'],
+        language: 'instrumental',
+        tags: [],
+        loopable: true,
+        loudnessLufs: -18,
+        audioVariants: {},
+        coverArtUrl: '',
+        licenseType: 'original',
+        licenseSource: 'in-house',
+        rightsHolder: 'Vrindopnishad',
+        status: 'published',
+      },
+      true,
+      12,
+      3600
+    );
+    assert.equal(focusMeta.isFiniteTrack, false);
+    updateMediaSessionMetadata(focusMeta, {
+      onPlay: () => {},
+      onPause: () => {},
+      onNext: () => {},
+      onPrevious: () => {},
+      onSeekTo: () => {},
+      onStop: () => {},
+    });
+    assert.equal(lastPositionState, null);
+    assert.equal(registeredActions.get('seekto'), null);
+    assert.equal(registeredActions.get('nexttrack'), null);
+
+    // 2. Finite catalog streaming track enables seekto, nexttrack, previoustrack, and setPositionState
+    const streamMeta = buildMusicTrackMediaState(
+      {
+        id: 'stream-1',
+        slug: 'stream-1',
+        title: 'Yamuna Flute',
+        titleDevanagari: 'यमुना वेणु',
+        artist: 'Vrindopnishad',
+        album: 'Morning',
+        durationSec: 240,
+        mood: 'morning',
+        instruments: ['flute'],
+        language: 'instrumental',
+        tags: [],
+        loopable: false,
+        loudnessLufs: -18,
+        audioVariants: { standard: { opus: '/audio/x.webm', kbps: 128 } },
+        coverArtUrl: '',
+        licenseType: 'original',
+        licenseSource: 'in-house',
+        rightsHolder: 'Vrindopnishad',
+        status: 'published',
+      },
+      true,
+      45,
+      240
+    );
+    assert.equal(streamMeta.isFiniteTrack, true);
+    updateMediaSessionMetadata(streamMeta, {
+      onPlay: () => {},
+      onPause: () => {},
+      onNext: () => {},
+      onPrevious: () => {},
+      onSeekTo: () => {},
+      onStop: () => {},
+    });
+    assert.ok(lastPositionState && lastPositionState.duration === 240 && lastPositionState.position === 45);
+    assert.equal(typeof registeredActions.get('seekto'), 'function');
+    assert.equal(typeof registeredActions.get('nexttrack'), 'function');
+
+    // 3. iOS navigator.audioSession toggles cleanly to 'playback' and back to 'ambient'
+    const resOn = setWebAudioSessionPlaybackMode(true);
+    assert.equal(resOn.audioSessionSupported, true);
+    assert.equal(globalThis.navigator.audioSession.type, 'playback');
+    setWebAudioSessionPlaybackMode(false);
+    assert.equal(globalThis.navigator.audioSession.type, 'ambient');
+  } finally {
+    Object.defineProperty(globalThis, 'navigator', { configurable: true, value: origNav });
+  }
+
+  // 4. Prove reader Space/Arrows are NOT hijacked in App.tsx & Sanctuary scopes Space to container/Play button
+  const appSrc = fs.readFileSync(path.resolve('src/App.tsx'), 'utf8');
+  assert.equal(appSrc.includes("e.code === 'Space'"), false, 'App.tsx must not hijack reader Space key globally');
+  assert.equal(appSrc.includes("e.key === 'm'"), false, 'App.tsx must not hijack M globally');
+  const sanctuarySrc = fs.readFileSync(path.resolve('src/components/player/FocusSanctuaryView.tsx'), 'utf8');
+  assert.ok(sanctuarySrc.includes('getMusicBusRmsEnergy01'), 'Visualizer must read side-tap AnalyserNode');
+  assert.ok(sanctuarySrc.includes('IntersectionObserver'), 'Visualizer must pause when scrolled out of view');
+  assert.ok(sanctuarySrc.includes('heroPlayBtnRef.current'), 'Space must be strictly scoped to container or Play button');
+});

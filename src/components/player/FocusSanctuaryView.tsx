@@ -6,8 +6,8 @@
  * 2. One big Play/Pause hero button (+ contrast-aware spinner)
  * 3. Five Focus Modes in a matte sliding capsule strip (sound-character descriptions only)
  * 4. Master volume + 4 live LayerMixer sliders (Bed / Texture / Melody / Noise)
- * 5. Session timer (Pomodoro / Custom / Open-ended)
- * 6. Visualizer toggle (off by default)
+ * 5. Session timer (Pomodoro / Custom / Open-ended) + optional Keep-Screen-On Wake Lock
+ * 6. Side-tap AnalyserNode visualizer toggle (off by default, <= 30 fps, visibility-gated)
  */
 
 import React, { useEffect, useRef, useState } from 'react';
@@ -18,6 +18,7 @@ import {
   Play,
   RefreshCw,
   RotateCcw,
+  Sun,
   Timer,
   Volume2,
   VolumeX,
@@ -34,6 +35,7 @@ import {
 } from '../../audio/generativeFocusEngine';
 import type { LayerMixer, LayerMixerKey } from '../../audio/layerMixer';
 import { musicEngine } from '../../audio/musicEngine';
+import { sharedAudioContext } from '../../audio/sharedAudioContext';
 import { useSlidingIndicator } from '../../hooks/useSlidingIndicator';
 import { IOSSpinner } from '../common/IOSActivityIndicator';
 import type { MusicEngineSnapshot } from '../../types/music';
@@ -62,15 +64,24 @@ export const FocusSanctuaryView: React.FC<FocusSanctuaryViewProps> = ({
   const [visualizerEnabled, setVisualizerEnabled] = useState<boolean>(
     () => loadPersistedFocusSettings().visualizerEnabled
   );
+  const [wakeLockEnabled, setWakeLockEnabled] = useState<boolean>(
+    () => loadPersistedFocusSettings().wakeLockEnabled
+  );
+  const [wakeLockHint, setWakeLockHint] = useState<string | null>(null);
   const [reducedMotion, setReducedMotion] = useState(false);
 
-  // Unified Session Timer wired onto musicEngine.sleepTimer / sleepGain (single timer system, audio-clock fade)
+  // Unified Session Timer wired onto musicEngine.sleepTimer / sleepGain
   const [timerPreset, setTimerPreset] = useState<TimerPresetKind>(() => loadPersistedFocusSettings().timerMode || '25');
   const [customMinutes, setCustomMinutes] = useState<number>(() => loadPersistedFocusSettings().pomodoroWorkMin || 25);
   const [fadeSec, setFadeSec] = useState<number>(() => loadPersistedFocusSettings().timerFadeSec || 12);
   const timerDisplayRef = useRef<HTMLSpanElement | null>(null);
 
-  // Direct DOM refs for 0-React-re-render drag readouts & optional low-motion visualizer
+  // Scoped container & Play button refs for strict keyboard shortcut scoping
+  const sanctuaryRootRef = useRef<HTMLDivElement | null>(null);
+  const heroPlayBtnRef = useRef<HTMLButtonElement | null>(null);
+  const wakeLockSentinelRef = useRef<{ release: () => Promise<void> } | null>(null);
+
+  // Direct DOM refs for 0-React-re-render drag readouts & <=30fps AnalyserNode visualizer
   const outerRingRef = useRef<HTMLDivElement | null>(null);
   const innerRingRef = useRef<HTMLDivElement | null>(null);
   const masterPctRef = useRef<HTMLSpanElement | null>(null);
@@ -108,47 +119,155 @@ export const FocusSanctuaryView: React.FC<FocusSanctuaryViewProps> = ({
     };
   }, []);
 
-  // Optional calm visualizer (off by default, disabled under reduced-motion)
+  const activePreset = FOCUS_PRESETS_BY_ID[genSnap.modeId] || FOCUS_MODE_PRESETS[0];
+  const isPlayingFocus = genSnap.active && musicSnap.isPlaying;
+  const isInterrupted = musicSnap.audioContextState === 'interrupted';
+  const isAutoplayBlocked = Boolean(musicSnap.autoplayBlocked && !musicSnap.isPlaying);
+  const isTransitioning = musicSnap.state === 'CROSSFADING' || pendingModeReq > 0;
+  const isLoading = musicSnap.state === 'LOADING' || musicSnap.state === 'BUFFERING';
+  const isError = musicSnap.state === 'ERROR';
+  const isPaused = !isPlayingFocus && !isTransitioning && !isLoading && !isError && !isInterrupted && !isAutoplayBlocked && musicSnap.state === 'PAUSED';
+
+  // Side-tap AnalyserNode visualizer (<= 30 fps, visibility & IntersectionObserver gated, transform/opacity only)
   useEffect(() => {
-    const isPlayingFocus = genSnap.active && musicSnap.isPlaying;
     if (!visualizerEnabled || reducedMotion || !isPlayingFocus) {
+      if (outerRingRef.current) {
+        outerRingRef.current.style.transform = 'scale(1)';
+        outerRingRef.current.style.opacity = visualizerEnabled ? '0.32' : '0.25';
+      }
+      if (innerRingRef.current) {
+        innerRingRef.current.style.transform = 'scale(1)';
+        innerRingRef.current.style.opacity = '0.38';
+      }
+      return;
+    }
+
+    let rafId: number | null = null;
+    let isInView = true;
+    let lastDrawMs = 0;
+
+    const resetRings = () => {
       if (outerRingRef.current) {
         outerRingRef.current.style.transform = 'scale(1)';
         outerRingRef.current.style.opacity = '0.28';
       }
       if (innerRingRef.current) {
         innerRingRef.current.style.transform = 'scale(1)';
-        innerRingRef.current.style.opacity = '0.4';
+        innerRingRef.current.style.opacity = '0.38';
       }
+    };
+
+    const tick = (nowMs: number) => {
+      rafId = null;
+      if (!isInView || (typeof document !== 'undefined' && document.hidden)) {
+        resetRings();
+        return;
+      }
+      if (nowMs - lastDrawMs >= 33) {
+        lastDrawMs = nowMs;
+        const energy = sharedAudioContext.getMusicBusRmsEnergy01();
+        if (outerRingRef.current) {
+          outerRingRef.current.style.transform = `scale(${(0.96 + energy * 0.18).toFixed(4)})`;
+          outerRingRef.current.style.opacity = (0.22 + energy * 0.36).toFixed(3);
+        }
+        if (innerRingRef.current) {
+          innerRingRef.current.style.transform = `scale(${(0.98 + energy * 0.1).toFixed(4)})`;
+          innerRingRef.current.style.opacity = (0.3 + energy * 0.3).toFixed(3);
+        }
+      }
+      if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+
+    const startLoop = () => {
+      if (rafId === null && isInView && typeof document !== 'undefined' && !document.hidden && typeof window.requestAnimationFrame === 'function') {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+    const stopLoop = () => {
+      if (rafId !== null && typeof window !== 'undefined' && typeof window.cancelAnimationFrame === 'function') {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      resetRings();
+    };
+
+    let io: IntersectionObserver | null = null;
+    if (typeof IntersectionObserver !== 'undefined' && sanctuaryRootRef.current) {
+      io = new IntersectionObserver((entries) => {
+        isInView = Boolean(entries[0]?.isIntersecting);
+        if (isInView) startLoop();
+        else stopLoop();
+      });
+      io.observe(sanctuaryRootRef.current);
+    }
+
+    const onVisChange = () => {
+      if (document.hidden) stopLoop();
+      else startLoop();
+    };
+    document.addEventListener('visibilitychange', onVisChange);
+    startLoop();
+
+    return () => {
+      stopLoop();
+      io?.disconnect();
+      document.removeEventListener('visibilitychange', onVisChange);
+    };
+  }, [visualizerEnabled, reducedMotion, isPlayingFocus]);
+
+  // Optional "Keep screen on" Wake Lock (default OFF, re-acquired on visibilitychange, released on pause/stop)
+  useEffect(() => {
+    const releaseLock = async () => {
+      const sentinel = wakeLockSentinelRef.current;
+      wakeLockSentinelRef.current = null;
+      if (sentinel) {
+        try {
+          await sentinel.release();
+        } catch {}
+      }
+    };
+
+    if (!wakeLockEnabled || !musicSnap.isPlaying) {
+      void releaseLock();
       return;
     }
 
-    let rafId: number | null = null;
-    const startMs = typeof performance !== 'undefined' ? performance.now() : Date.now();
-    const tick = () => {
-      const elapsedSec = ((typeof performance !== 'undefined' ? performance.now() : Date.now()) - startMs) / 1000;
-      const wave = 0.5 + 0.5 * Math.sin(elapsedSec * 0.628);
-      const energy = generativeFocusEngine.getSnapshot().visualPulseEnergy;
-      if (outerRingRef.current) {
-        outerRingRef.current.style.transform = `scale(${(0.96 + wave * 0.14 + energy * 0.04).toFixed(4)})`;
-        outerRingRef.current.style.opacity = (0.18 + wave * 0.24).toFixed(3);
+    const nav = typeof navigator !== 'undefined'
+      ? (navigator as Navigator & { wakeLock?: { request: (type: 'screen') => Promise<{ release: () => Promise<void> }> } })
+      : null;
+
+    if (!nav?.wakeLock || typeof nav.wakeLock.request !== 'function') {
+      setWakeLockHint('Screen wake lock unavailable in this browser.');
+      return;
+    }
+
+    let cancelled = false;
+    const acquireLock = async () => {
+      if (cancelled || (typeof document !== 'undefined' && document.hidden)) return;
+      try {
+        wakeLockSentinelRef.current = await nav.wakeLock!.request('screen');
+        if (!cancelled) setWakeLockHint(null);
+      } catch {
+        if (!cancelled) setWakeLockHint('Screen wake lock was declined by device policy.');
       }
-      if (innerRingRef.current) {
-        innerRingRef.current.style.transform = `scale(${(0.98 + wave * 0.08).toFixed(4)})`;
-        innerRingRef.current.style.opacity = (0.28 + wave * 0.22).toFixed(3);
-      }
-      rafId = window.requestAnimationFrame(tick);
     };
 
-    if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
-      rafId = window.requestAnimationFrame(tick);
-    }
-    return () => {
-      if (rafId !== null && typeof window !== 'undefined' && typeof window.cancelAnimationFrame === 'function') {
-        window.cancelAnimationFrame(rafId);
+    void acquireLock();
+    const onVis = () => {
+      if (!document.hidden && wakeLockEnabled && musicSnap.isPlaying) {
+        void acquireLock();
       }
     };
-  }, [visualizerEnabled, reducedMotion, genSnap.active, musicSnap.isPlaying]);
+    document.addEventListener('visibilitychange', onVis);
+
+    return () => {
+      cancelled = true;
+      document.removeEventListener('visibilitychange', onVis);
+      void releaseLock();
+    };
+  }, [wakeLockEnabled, musicSnap.isPlaying]);
 
   // DOM-ref countdown at <= 1 Hz + visibilitychange sync (0 React state ticks per second!)
   useEffect(() => {
@@ -176,15 +295,6 @@ export const FocusSanctuaryView: React.FC<FocusSanctuaryViewProps> = ({
     }
     return () => document.removeEventListener('visibilitychange', onVis);
   }, [musicSnap.sleepTimer.active, musicSnap.sleepTimer.paused, musicSnap.sleepTimer.endsAt, musicSnap.sleepTimer.remainingMs, timerPreset, customMinutes]);
-
-  const activePreset = FOCUS_PRESETS_BY_ID[genSnap.modeId] || FOCUS_MODE_PRESETS[0];
-  const isPlayingFocus = genSnap.active && musicSnap.isPlaying;
-  const isInterrupted = musicSnap.audioContextState === 'interrupted';
-  const isAutoplayBlocked = Boolean(musicSnap.autoplayBlocked && !musicSnap.isPlaying);
-  const isTransitioning = musicSnap.state === 'CROSSFADING' || pendingModeReq > 0;
-  const isLoading = musicSnap.state === 'LOADING' || musicSnap.state === 'BUFFERING';
-  const isError = musicSnap.state === 'ERROR';
-  const isPaused = !isPlayingFocus && !isTransitioning && !isLoading && !isError && !isInterrupted && !isAutoplayBlocked && musicSnap.state === 'PAUSED';
 
   const statusMeta = isError
     ? { label: 'Error', tone: 'bg-rose-100 dark:bg-rose-950/60 text-rose-800 dark:text-rose-200' }
@@ -247,6 +357,15 @@ export const FocusSanctuaryView: React.FC<FocusSanctuaryViewProps> = ({
     });
   };
 
+  const toggleWakeLock = () => {
+    setWakeLockEnabled((prev) => {
+      const next = !prev;
+      if (!next) setWakeLockHint(null);
+      savePersistedFocusSettings({ wakeLockEnabled: next });
+      return next;
+    });
+  };
+
   const applyTimerPreset = (preset: TimerPresetKind, mins: number) => {
     setTimerPreset(preset);
     if (preset === 'open') {
@@ -280,6 +399,41 @@ export const FocusSanctuaryView: React.FC<FocusSanctuaryViewProps> = ({
     musicEngine.setSleepTimerFadeSec(clean);
   };
 
+  const handleSanctuaryKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    const target = e.target as HTMLElement | null;
+    if (!target || !e.currentTarget.contains(target)) return;
+    if (
+      target.tagName === 'INPUT' ||
+      target.tagName === 'TEXTAREA' ||
+      target.tagName === 'SELECT' ||
+      target.isContentEditable
+    ) {
+      return;
+    }
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+    if (e.code === 'Space') {
+      if (target === e.currentTarget || target === heroPlayBtnRef.current) {
+        e.preventDefault();
+        void handlePlayPause();
+      }
+      return;
+    }
+    if (e.key >= '1' && e.key <= '5') {
+      const idx = Number(e.key) - 1;
+      const preset = FOCUS_MODE_PRESETS[idx];
+      if (preset) {
+        e.preventDefault();
+        void handleSelectMode(preset.id);
+      }
+      return;
+    }
+    if (e.key === 'm' || e.key === 'M') {
+      e.preventDefault();
+      void musicEngine.setVoiceOnly(!musicSnap.preferences.voiceOnly);
+    }
+  };
+
   const layerSliders: Array<{ key: keyof FocusLayerMix; label: string; sub: string }> = [
     { key: 'bed', label: 'Bed', sub: 'Drone & pad' },
     { key: 'texture', label: 'Texture', sub: activePreset.textureKind.replace('-', ' ') },
@@ -287,7 +441,6 @@ export const FocusSanctuaryView: React.FC<FocusSanctuaryViewProps> = ({
     { key: 'noise', label: 'Noise', sub: `${activePreset.noiseKind} masking` },
   ];
 
-  // Sync slider input values smoothly when preset resets mix
   useEffect(() => {
     layerSliders.forEach(({ key }) => {
       const val = genSnap.layerMix[key];
@@ -344,7 +497,13 @@ export const FocusSanctuaryView: React.FC<FocusSanctuaryViewProps> = ({
   };
 
   return (
-    <div data-testid="focus-sanctuary-view" className="space-y-3 max-h-[380px] overflow-y-auto pr-0.5">
+    <div
+      ref={sanctuaryRootRef}
+      tabIndex={-1}
+      onKeyDown={handleSanctuaryKeyDown}
+      data-testid="focus-sanctuary-view"
+      className="space-y-3 max-h-[380px] overflow-y-auto pr-0.5 focus:outline-none"
+    >
       {/* 1. State Pill (debounced aria-live polite) + 2. One Big Play/Pause + 6. Visualizer Toggle */}
       <div className="rounded-[20px] bg-white dark:bg-[#191410] border border-amber-900/10 dark:border-[#3A3024] p-3.5 space-y-3">
         <div className="flex items-center gap-3.5">
@@ -367,6 +526,7 @@ export const FocusSanctuaryView: React.FC<FocusSanctuaryViewProps> = ({
               </>
             )}
             <button
+              ref={heroPlayBtnRef}
               type="button"
               data-testid="focus-hero-play-btn"
               onClick={() => void handlePlayPause()}
@@ -405,14 +565,14 @@ export const FocusSanctuaryView: React.FC<FocusSanctuaryViewProps> = ({
             </p>
           </div>
 
-          {/* 6. Visualizer Toggle (off by default, >= 44x44 CSS px) */}
+          {/* 6. Side-Tap AnalyserNode Visualizer Toggle (off by default, >= 44x44 CSS px) */}
           <button
             type="button"
             data-testid="focus-visualizer-toggle"
             onClick={toggleVisualizer}
             aria-pressed={visualizerEnabled}
-            aria-label={visualizerEnabled ? 'Hide subtle visual glow' : 'Show subtle visual glow'}
-            title="Visual Glow"
+            aria-label={visualizerEnabled ? 'Hide audio visualizer' : 'Show audio visualizer'}
+            title="Audio Visualizer"
             className="w-11 h-11 rounded-full bg-[#FAF6EE] dark:bg-[#221B14] border border-amber-900/10 dark:border-[#3A3024] text-[#5C4B3B] dark:text-[#C4B9A8] flex items-center justify-center cursor-pointer shrink-0"
           >
             {visualizerEnabled ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
@@ -575,7 +735,7 @@ export const FocusSanctuaryView: React.FC<FocusSanctuaryViewProps> = ({
         </div>
       </div>
 
-      {/* 5. Timestamp Session Timer (Pomodoro / Custom / Open-Ended + Pre-Scheduled Audio-Clock Fade) */}
+      {/* 5. Timestamp Session Timer + Optional Keep-Screen-On Wake Lock */}
       <div className="rounded-[20px] bg-white dark:bg-[#191410] border border-amber-900/10 dark:border-[#3A3024] p-3.5 space-y-2.5">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-1.5">
@@ -584,13 +744,30 @@ export const FocusSanctuaryView: React.FC<FocusSanctuaryViewProps> = ({
               Session Timer ({timerPreset === 'open' ? 'Open-Ended' : `${fadeSec}s End Fade`})
             </span>
           </div>
-          <span
-            ref={timerDisplayRef}
-            data-testid="focus-timer-display"
-            className="font-mono font-bold text-sm text-[#1C140D] dark:text-[#FEF08A] tabular-nums"
-          >
-            {timerPreset === 'open' ? 'Open' : formatCountdown(customMinutes * 60)}
-          </span>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              data-testid="focus-wakelock-toggle"
+              onClick={toggleWakeLock}
+              aria-pressed={wakeLockEnabled}
+              title="Keep screen awake while playing"
+              className={`min-h-[36px] px-2.5 rounded-full text-[10.5px] font-serif inline-flex items-center gap-1 cursor-pointer border ${
+                wakeLockEnabled
+                  ? 'bg-[#FEF08A] text-[#422006] vrind-on-gold border-amber-400 font-semibold'
+                  : 'bg-[#FAF6EE] dark:bg-[#221B14] text-[#5C4B3B] dark:text-[#C4B9A8] border-amber-900/10 dark:border-[#3A3024]'
+              }`}
+            >
+              <Sun className="w-3 h-3" />
+              <span>Keep screen on</span>
+            </button>
+            <span
+              ref={timerDisplayRef}
+              data-testid="focus-timer-display"
+              className="font-mono font-bold text-sm text-[#1C140D] dark:text-[#FEF08A] tabular-nums"
+            >
+              {timerPreset === 'open' ? 'Open' : formatCountdown(customMinutes * 60)}
+            </span>
+          </div>
         </div>
 
         <div className="flex items-center gap-1.5 flex-wrap">
@@ -680,6 +857,12 @@ export const FocusSanctuaryView: React.FC<FocusSanctuaryViewProps> = ({
               ))}
             </div>
           </div>
+        )}
+
+        {wakeLockHint && (
+          <p className="text-[10px] text-[#6B5B4B] dark:text-[#9E9282] font-serif">
+            {wakeLockHint}
+          </p>
         )}
       </div>
     </div>

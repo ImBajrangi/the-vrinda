@@ -991,59 +991,17 @@ export function App({
     pillStyle: templePillStyle,
   } = useSlidingIndicator<string>(templeFilter, [activeTab, specialView, activeGuideSlug]);
 
-  // Global Spotlight Keyboard Shortcut (Cmd+K / Ctrl+K) + Accessible Audio/Music Shortcuts
+  // Global Spotlight Keyboard Shortcut (Cmd+K / Ctrl+K) — leaves Space/Arrows/1-5/M completely free for the reader
   useEffect(() => {
     const handleGlobalKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
         e.preventDefault();
         setIsSpotlightOpen((prev) => !prev);
-        return;
-      }
-
-      const target = e.target as HTMLElement | null;
-      const isTypingTarget = Boolean(
-        target &&
-          (target.tagName === 'INPUT' ||
-            target.tagName === 'TEXTAREA' ||
-            target.tagName === 'SELECT' ||
-            target.isContentEditable)
-      );
-      if (isTypingTarget || e.metaKey || e.ctrlKey || e.altKey) return;
-
-      if (e.key === 'm' || e.key === 'M') {
-        loadMusicEngine()
-          .then(({ musicEngine }) => {
-            const cur = musicEngine.getSnapshot();
-            void musicEngine.setVoiceOnly(!cur.preferences.voiceOnly);
-          })
-          .catch(() => {});
-      } else if (e.shiftKey && e.key === 'ArrowRight') {
-        e.preventDefault();
-        loadMusicEngine().then(({ musicEngine }) => musicEngine.nextTrack()).catch(() => {});
-      } else if (e.shiftKey && e.key === 'ArrowLeft') {
-        e.preventDefault();
-        loadMusicEngine().then(({ musicEngine }) => musicEngine.previousTrack()).catch(() => {});
-      } else if (
-        e.code === 'Space' &&
-        target?.tagName !== 'BUTTON' &&
-        target?.tagName !== 'A' &&
-        !isSpotlightOpen &&
-        !isAuthModalOpen &&
-        !isSavedLibraryOpen
-      ) {
-        if (showPlayer || musicSnap?.isPlaying) {
-          e.preventDefault();
-          if (isPlayingAudio) {
-            handleTogglePlay();
-          } else {
-            loadMusicEngine().then(({ musicEngine }) => musicEngine.togglePlayPause()).catch(() => {});
-          }
-        }
       }
     };
     window.addEventListener('keydown', handleGlobalKey);
     return () => window.removeEventListener('keydown', handleGlobalKey);
-  }, [isSpotlightOpen, isAuthModalOpen, isSavedLibraryOpen, showPlayer, isPlayingAudio, musicSnap?.isPlaying]);
+  }, []);
 
   // Client-only In-House Music Engine subscription (post-hydration -> 0 SSR mismatch, 0 entry bloat)
   useEffect(() => {
