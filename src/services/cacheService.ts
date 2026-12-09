@@ -54,11 +54,11 @@ export const defaultDhyanaImpactState: DhyanaImpactState = {
   metrics: {
     totalDhyanaMinutes: 0,
     todayDhyanaMinutes: 0,
-    currentFlowStage: 'shanta',
+    currentFlowStage: 'dharana',
     averageStillnessScore: 0,
-    manasiSewaLevel: 1,
-    unbrokenFocusStreakDays: 1,
-    lastSessionTimestamp: Date.now(),
+    manasiSewaLevel: 0,
+    unbrokenFocusStreakDays: 0,
+    lastSessionTimestamp: 0,
   },
   recentSessions: [],
   reflections: [],
@@ -94,32 +94,108 @@ function reconcileSadhana(parsed: unknown): SadhanaState {
   };
 }
 
+/** Formats a timestamp into YYYY-MM-DD in the user's local calendar timezone. */
+export function toLocalCalendarDateKey(timestampMs: number): string {
+  const d = new Date(timestampMs);
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+/** A practice day qualifies at >= 5 minutes (300s) OR >= 1 complete 108-chant round. */
+export function computeLocalCalendarStreakDays(
+  sessions: Array<{ timestamp: number; durationSeconds: number; japaCount: number }>,
+  referenceNowMs = Date.now()
+): number {
+  if (!Array.isArray(sessions) || sessions.length === 0) return 0;
+  const totalsByDay = new Map<string, { sec: number; japa: number }>();
+  for (const s of sessions) {
+    if (!s || typeof s.timestamp !== 'number' || !Number.isFinite(s.timestamp) || s.timestamp <= 0) continue;
+    const key = toLocalCalendarDateKey(s.timestamp);
+    const prev = totalsByDay.get(key) || { sec: 0, japa: 0 };
+    prev.sec += Math.max(0, Number(s.durationSeconds) || 0);
+    prev.japa += Math.max(0, Number(s.japaCount) || 0);
+    totalsByDay.set(key, prev);
+  }
+  const qualifies = (key: string): boolean => {
+    const t = totalsByDay.get(key);
+    return Boolean(t && (t.sec >= 300 || t.japa >= 108));
+  };
+
+  const today = new Date(referenceNowMs);
+  today.setHours(12, 0, 0, 0);
+  let cursor = new Date(today);
+  if (!qualifies(toLocalCalendarDateKey(cursor.getTime()))) {
+    cursor.setDate(cursor.getDate() - 1);
+    if (!qualifies(toLocalCalendarDateKey(cursor.getTime()))) return 0;
+  }
+
+  let streak = 0;
+  while (qualifies(toLocalCalendarDateKey(cursor.getTime()))) {
+    streak += 1;
+    cursor.setDate(cursor.getDate() - 1);
+    if (streak > 3650) break;
+  }
+  return streak;
+}
+
+function clampFiniteInt(val: unknown, min: number, max: number, fallback: number): number {
+  if (typeof val !== 'number' || !Number.isFinite(val)) return fallback;
+  return Math.max(min, Math.min(max, Math.round(val)));
+}
+
 function reconcileDhyanaImpact(parsed: unknown): DhyanaImpactState {
   if (!parsed || typeof parsed !== 'object') {
     return {
       metrics: { ...defaultDhyanaImpactState.metrics },
-      recentSessions: [...defaultDhyanaImpactState.recentSessions],
-      reflections: [...defaultDhyanaImpactState.reflections],
-      unlockedAntarangaBadges: [...defaultDhyanaImpactState.unlockedAntarangaBadges],
+      recentSessions: [],
+      reflections: [],
+      unlockedAntarangaBadges: [],
     };
   }
   const obj = parsed as Record<string, unknown>;
   const rawMetrics = (obj.metrics && typeof obj.metrics === 'object') ? (obj.metrics as Record<string, unknown>) : {};
+  const recentSessions: DhyanaSessionRecord[] = Array.isArray(obj.recentSessions)
+    ? (obj.recentSessions as unknown[])
+        .filter((s): s is Record<string, unknown> => Boolean(s && typeof s === 'object'))
+        .slice(0, 120)
+        .map((s) => ({
+          id: typeof s.id === 'string' && s.id ? s.id.slice(0, 80) : `dhyana_${Date.now()}`,
+          timestamp: clampFiniteInt(s.timestamp, 0, 9e15, 0),
+          durationSeconds: clampFiniteInt(s.durationSeconds, 0, 86400, 0),
+          japaCount: clampFiniteInt(s.japaCount, 0, 100000, 0),
+          stillnessScore: 0,
+          coherenceScore: 0,
+          flowStageReached: (s.flowStageReached as FlowStage) || 'dharana',
+          reflectionNote: typeof s.reflectionNote === 'string' ? s.reflectionNote.slice(0, 600) : undefined,
+          reflectionSentiment: s.reflectionSentiment as DhyanaSessionRecord['reflectionSentiment'],
+        }))
+        .filter((s) => s.timestamp > 0)
+    : [];
+
+  const todayKey = toLocalCalendarDateKey(Date.now());
+  const computedTodaySec = recentSessions
+    .filter((s) => toLocalCalendarDateKey(s.timestamp) === todayKey)
+    .reduce((acc, s) => acc + s.durationSeconds, 0);
+  const realStreak = computeLocalCalendarStreakDays(recentSessions);
+  const totalMins = clampFiniteInt(rawMetrics.totalDhyanaMinutes, 0, 1_000_000, 0);
+
   const metrics: ContemplativeMetrics = {
-    totalDhyanaMinutes: typeof rawMetrics.totalDhyanaMinutes === 'number' ? rawMetrics.totalDhyanaMinutes : defaultDhyanaImpactState.metrics.totalDhyanaMinutes,
-    todayDhyanaMinutes: typeof rawMetrics.todayDhyanaMinutes === 'number' ? rawMetrics.todayDhyanaMinutes : defaultDhyanaImpactState.metrics.todayDhyanaMinutes,
-    currentFlowStage: (rawMetrics.currentFlowStage as FlowStage) || defaultDhyanaImpactState.metrics.currentFlowStage,
-    averageStillnessScore: typeof rawMetrics.averageStillnessScore === 'number' ? rawMetrics.averageStillnessScore : defaultDhyanaImpactState.metrics.averageStillnessScore,
-    manasiSewaLevel: typeof rawMetrics.manasiSewaLevel === 'number' ? rawMetrics.manasiSewaLevel : defaultDhyanaImpactState.metrics.manasiSewaLevel,
-    unbrokenFocusStreakDays: typeof rawMetrics.unbrokenFocusStreakDays === 'number' ? rawMetrics.unbrokenFocusStreakDays : defaultDhyanaImpactState.metrics.unbrokenFocusStreakDays,
-    lastSessionTimestamp: typeof rawMetrics.lastSessionTimestamp === 'number' ? rawMetrics.lastSessionTimestamp : defaultDhyanaImpactState.metrics.lastSessionTimestamp,
+    totalDhyanaMinutes: totalMins,
+    todayDhyanaMinutes: recentSessions.length > 0 ? Math.round(computedTodaySec / 60) : 0,
+    currentFlowStage: recentSessions[0]?.flowStageReached || 'dharana',
+    averageStillnessScore: 0,
+    manasiSewaLevel: Math.min(5, Math.floor(totalMins / 60)),
+    unbrokenFocusStreakDays: realStreak,
+    lastSessionTimestamp: recentSessions[0]?.timestamp || 0,
   };
 
   return {
     metrics,
-    recentSessions: Array.isArray(obj.recentSessions) ? (obj.recentSessions as DhyanaSessionRecord[]) : [...defaultDhyanaImpactState.recentSessions],
-    reflections: Array.isArray(obj.reflections) ? (obj.reflections as SacredReflectionEntry[]) : [...defaultDhyanaImpactState.reflections],
-    unlockedAntarangaBadges: Array.isArray(obj.unlockedAntarangaBadges) ? (obj.unlockedAntarangaBadges as string[]) : [...defaultDhyanaImpactState.unlockedAntarangaBadges],
+    recentSessions,
+    reflections: Array.isArray(obj.reflections) ? (obj.reflections as SacredReflectionEntry[]).slice(0, 100) : [],
+    unlockedAntarangaBadges: Array.isArray(obj.unlockedAntarangaBadges) ? (obj.unlockedAntarangaBadges as string[]).slice(0, 32) : [],
   };
 }
 
@@ -1014,8 +1090,9 @@ export async function recordDhyanaSession(
   sessionInput: Omit<DhyanaSessionRecord, 'id' | 'timestamp'> | DhyanaSessionRecord
 ): Promise<DhyanaImpactState> {
   const current = loadDhyanaImpactSync();
-  const sessionDurationSec = sessionInput.durationSeconds || 0;
+  const sessionDurationSec = clampFiniteInt(sessionInput.durationSeconds, 0, 86400, 0);
   const sessionMins = Math.round(sessionDurationSec / 60);
+  const safeJapa = clampFiniteInt(sessionInput.japaCount, 0, 100000, 0);
 
   const newSession: DhyanaSessionRecord = {
     id: ('id' in sessionInput && sessionInput.id)
@@ -1025,34 +1102,38 @@ export async function recordDhyanaSession(
       ? sessionInput.timestamp
       : Date.now(),
     durationSeconds: sessionDurationSec,
-    japaCount: sessionInput.japaCount || 0,
-    stillnessScore: sessionInput.stillnessScore || computeChittaShantiScore(sessionDurationSec, sessionInput.japaCount || 0),
-    coherenceScore: sessionInput.coherenceScore || Math.min(100, Math.max(50, Math.round(75 + sessionMins * 2))),
+    japaCount: safeJapa,
+    stillnessScore: 0,
+    coherenceScore: 0,
     flowStageReached: sessionInput.flowStageReached || computeDhyanaFlowStage(sessionDurationSec),
     reflectionNote: sessionInput.reflectionNote,
     reflectionSentiment: sessionInput.reflectionSentiment,
   };
 
-  const updatedSessions = [newSession, ...(current.recentSessions || [])].slice(0, 50);
+  const updatedSessions = [newSession, ...(current.recentSessions || [])].slice(0, 120);
   const totalMins = (current.metrics.totalDhyanaMinutes || 0) + sessionMins;
-  const todayMins = (current.metrics.todayDhyanaMinutes || 0) + sessionMins;
+  const todayKey = toLocalCalendarDateKey(newSession.timestamp);
+  const todayMins = Math.round(
+    updatedSessions
+      .filter((s) => toLocalCalendarDateKey(s.timestamp) === todayKey)
+      .reduce((acc, s) => acc + s.durationSeconds, 0) / 60
+  );
+  const realStreakDays = computeLocalCalendarStreakDays(updatedSessions, newSession.timestamp);
 
   // Compute Antaranga badges unlocked
   const unlocked = new Set(current.unlockedAntarangaBadges || []);
   if (sessionMins >= 15 || totalMins >= 15) unlocked.add('15-dhyana');
   if (sessionMins >= 30 || totalMins >= 30) unlocked.add('30-dhyana');
-  if (current.metrics.unbrokenFocusStreakDays >= 7) unlocked.add('7-manasi');
+  if (realStreakDays >= 7) unlocked.add('7-manasi');
   if (updatedSessions.length >= 108) unlocked.add('108-shanti');
 
   const updatedMetrics: ContemplativeMetrics = {
     totalDhyanaMinutes: totalMins,
     todayDhyanaMinutes: todayMins,
     currentFlowStage: computeDhyanaFlowStage(sessionDurationSec),
-    averageStillnessScore: Math.round(
-      ((current.metrics.averageStillnessScore || 80) + newSession.stillnessScore) / 2
-    ),
-    manasiSewaLevel: Math.min(5, Math.max(1, Math.floor(totalMins / 60) + 1)),
-    unbrokenFocusStreakDays: current.metrics.unbrokenFocusStreakDays || 1,
+    averageStillnessScore: 0,
+    manasiSewaLevel: Math.min(5, Math.floor(totalMins / 60)),
+    unbrokenFocusStreakDays: realStreakDays,
     lastSessionTimestamp: newSession.timestamp,
   };
 

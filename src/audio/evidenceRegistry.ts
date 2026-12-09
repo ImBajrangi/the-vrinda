@@ -252,6 +252,9 @@ export const FORBIDDEN_MEDICAL_CLAIM_PATTERNS: RegExp[] = [
   /\b(anxiety|insomnia|depression|adhd|ptsd)\b/i,
   /\b(chakras?|dna\s+repairs?)\b/i,
   /\b(brainwaves?|entrains?\s+(?:your\s+)?brain)\b/i,
+  /\b(?:alpha|theta|beta|gamma|delta)[-\s]*(?:shift|waves?|sync|entrainment)\b/i,
+  /\b(neural|coherence|detox(?:ify|ifies|ification)?)\b/i,
+  /\d+\s*%\s*noise\s*reduction/i,
   /\b(guarantees?\s+(?:sleep|focus|memory|calm))\b/i,
 ];
 

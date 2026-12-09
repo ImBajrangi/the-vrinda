@@ -481,6 +481,8 @@ test('7. Tightened Evidence Tags & Expanded Implied-Claims Linter across docs & 
     'Helps with insomnia at night',
     'Balances your heart chakra',
     'Entrains brainwaves to theta',
+    'Alpha shift and theta waves for neural coherence',
+    '85% noise reduction and digital detox',
     '432 Hz healing frequency',
   ]) {
     assert.ok(
@@ -512,4 +514,37 @@ test('7. Tightened Evidence Tags & Expanded Implied-Claims Linter across docs & 
     const hits = findForbiddenMedicalClaims(raw);
     assert.deepEqual(hits, [], `Forbidden or implied claim detected in ${rel}: ${hits.join(', ')}`);
   }
+
+  const dhyanaSrc = fs.readFileSync(path.resolve('src/components/focus/DhyanaFocusModal.tsx'), 'utf8');
+  assert.equal(dhyanaSrc.includes('stillnessScore'), false, 'Fabricated stillnessScore must stay removed from DhyanaFocusModal');
+  assert.equal(dhyanaSrc.includes('coherenceScore'), false, 'Fabricated coherenceScore must stay removed from DhyanaFocusModal');
+});
+
+test('8. Phase 2a Dhyana Honest Metrics & Local Calendar-Day Streak', async () => {
+  const { defaultDhyanaImpactState, computeLocalCalendarStreakDays } = await loadTSModule('src/services/cacheService.ts');
+  assert.equal(defaultDhyanaImpactState.metrics.unbrokenFocusStreakDays, 0, 'New user streak must default to 0');
+  assert.equal(defaultDhyanaImpactState.metrics.lastSessionTimestamp, 0, 'New user lastSessionTimestamp must default to 0');
+  assert.equal(computeLocalCalendarStreakDays([]), 0, 'Empty history must yield 0 streak');
+
+  const dayMs = 24 * 60 * 60 * 1000;
+  const noonToday = new Date();
+  noonToday.setHours(12, 0, 0, 0);
+  const t0 = noonToday.getTime();
+  // Too short (<300s and <108 chants) does not qualify
+  assert.equal(
+    computeLocalCalendarStreakDays([{ timestamp: t0, durationSeconds: 120, japaCount: 20 }], t0),
+    0
+  );
+  // 2 consecutive qualifying local calendar days (today >= 300s, yesterday >= 108 chants), gap before day -2 -> streak = 2
+  assert.equal(
+    computeLocalCalendarStreakDays(
+      [
+        { timestamp: t0, durationSeconds: 320, japaCount: 0 },
+        { timestamp: t0 - dayMs, durationSeconds: 60, japaCount: 108 },
+        { timestamp: t0 - 3 * dayMs, durationSeconds: 600, japaCount: 0 },
+      ],
+      t0
+    ),
+    2
+  );
 });

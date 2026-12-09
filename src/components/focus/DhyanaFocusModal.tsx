@@ -42,17 +42,19 @@ export const DhyanaFocusModal: React.FC<DhyanaFocusModalProps> = ({
   const [japaInSession, setJapaInSession] = useState(0);
 
   // Breathing Guide State (4s Inhale, 4s Hold, 4s Exhale, 2s Rest)
-  // Smooth ring scaling is driven via direct DOM refs (0 React re-renders between phase boundaries!)
+  // Smooth ring scaling uses direct DOM refs when motion is allowed; reduced-motion uses phase opacity steps (0 rAF loop).
   const [breathPhase, setBreathPhase] = useState<BreathPhase>('inhale');
   const [reducedMotion, setReducedMotion] = useState(false);
   const outerHaloRef = useRef<HTMLDivElement | null>(null);
   const pulseRingRef = useRef<HTMLDivElement | null>(null);
+  const dialogSurfaceRef = useRef<HTMLDivElement | null>(null);
+  const triggerRestoreRef = useRef<HTMLElement | null>(null);
 
   // Unified Audio State via useSyncExternalStore selector (0 re-renders on clock ticks!)
   const isAudioEnabled = useMusicSelector((s) => s.isPlaying);
   const [isAudioBusy, setIsAudioBusy] = useState(false);
 
-  // Real persisted Dhyana history (replaces hardcoded fake streak/coherence metrics)
+  // Real persisted Dhyana history (strictly local session counts, zero fabricated biometrics)
   const [dhyanaHistory, setDhyanaHistory] = useState(() => loadDhyanaImpactSync());
 
   // Focus Metric Tab: 'sanctuary' | 'impact'
@@ -159,6 +161,10 @@ export const DhyanaFocusModal: React.FC<DhyanaFocusModalProps> = ({
       if (nextPhase !== lastPhase) {
         lastPhase = nextPhase;
         setBreathPhase(nextPhase);
+        if (reducedMotion && outerHaloRef.current) {
+          outerHaloRef.current.style.transform = 'scale(0.95)';
+          outerHaloRef.current.style.opacity = nextPhase === 'inhale' || nextPhase === 'hold' ? '0.52' : '0.26';
+        }
       }
 
       if (!reducedMotion && !isLowSpec) {
@@ -169,10 +175,16 @@ export const DhyanaFocusModal: React.FC<DhyanaFocusModalProps> = ({
         if (pulseRingRef.current) {
           pulseRingRef.current.style.transform = `scale(${(0.9 + progress01 * 0.14).toFixed(4)})`;
         }
+        rafId = window.requestAnimationFrame(tick);
       }
-
-      rafId = window.requestAnimationFrame(tick);
     };
+
+    if (reducedMotion || isLowSpec) {
+      // Reduced-motion & low-spec use discrete phase updates (no continuous rAF motion loop)
+      tick();
+      const iv = window.setInterval(tick, 500);
+      return () => window.clearInterval(iv);
+    }
 
     if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
       rafId = window.requestAnimationFrame(tick);
@@ -263,9 +275,8 @@ export const DhyanaFocusModal: React.FC<DhyanaFocusModalProps> = ({
     });
   };
 
-  // Honest Local Practice Metrics (zero fabricated biometrics or unverified claims)
+  // Honest Local Practice Metrics (zero fabricated percentages, biometrics, or unverified claims)
   const minutesPracticed = Math.floor(sessionSeconds / 60);
-  const stillnessScore = Math.min(100, Math.round(20 + minutesPracticed * 8 + (japaInSession / 108) * 15));
   const realStreakDays = dhyanaHistory.metrics.unbrokenFocusStreakDays;
   const realTotalMinutes = dhyanaHistory.metrics.totalDhyanaMinutes + minutesPracticed;
   const realSessionCount = dhyanaHistory.recentSessions.length;
@@ -278,13 +289,12 @@ export const DhyanaFocusModal: React.FC<DhyanaFocusModalProps> = ({
         timestamp: Date.now(),
         durationSeconds: sessionSeconds,
         japaCount: japaInSession,
-        stillnessScore,
-        coherenceScore: Math.min(100, Math.max(50, Math.round(75 + minutesPracticed * 2))),
         flowStageReached: computeDhyanaFlowStage(sessionSeconds),
         reflectionNote: reflectionNote.trim() || undefined,
         reflectionSentiment,
       };
-      await recordDhyanaSession(record);
+      const updatedState = await recordDhyanaSession(record);
+      setDhyanaHistory(updatedState);
       onSessionComplete?.(record);
     }
     handleDismiss();
@@ -374,24 +384,62 @@ export const DhyanaFocusModal: React.FC<DhyanaFocusModalProps> = ({
 
   const breath = getBreathLabel();
 
-  // Lock body scroll and close on Escape while dhyana focus modal is displayed
+  // Lock body scroll, trap Tab focus, handle Escape, and restore focus to trigger on close
   useEffect(() => {
-    if (isRendered) {
-      const originalOverflow = document.body.style.overflow;
-      document.body.style.overflow = 'hidden';
+    if (!isRendered || typeof document === 'undefined') return;
+    triggerRestoreRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const originalOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
 
-      const handleKeyDown = (e: KeyboardEvent) => {
-        if (e.key === 'Escape') {
-          handleDismiss();
+    const focusTimer = window.setTimeout(() => {
+      const root = dialogSurfaceRef.current;
+      if (!root) return;
+      const focusable = root.querySelectorAll<HTMLElement>(
+        'button:not([disabled]), [href], input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      );
+      if (focusable.length > 0) {
+        focusable[0].focus();
+      } else {
+        root.focus();
+      }
+    }, 10);
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        handleDismiss();
+        return;
+      }
+      if (e.key === 'Tab') {
+        const root = dialogSurfaceRef.current;
+        if (!root) return;
+        const focusable = Array.from(
+          root.querySelectorAll<HTMLElement>(
+            'button:not([disabled]), [href], input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          )
+        ).filter((el) => el.offsetParent !== null);
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
         }
-      };
-      window.addEventListener('keydown', handleKeyDown);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
 
-      return () => {
-        document.body.style.overflow = originalOverflow;
-        window.removeEventListener('keydown', handleKeyDown);
-      };
-    }
+    return () => {
+      window.clearTimeout(focusTimer);
+      document.body.style.overflow = originalOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+      if (triggerRestoreRef.current && triggerRestoreRef.current.isConnected) {
+        triggerRestoreRef.current.focus();
+      }
+    };
   }, [isRendered]);
 
   if (!isRendered) return null;
@@ -408,6 +456,8 @@ export const DhyanaFocusModal: React.FC<DhyanaFocusModalProps> = ({
       }`}
     >
       <div
+        ref={dialogSurfaceRef}
+        tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
         className={`w-full max-w-2xl bg-white dark:bg-[#171411] text-[#111111] dark:text-[#F5EFE6] border border-amber-900/10 dark:border-[#3A3024] rounded-[32px] flex flex-col max-h-[92vh] overflow-hidden ${
           isClosing ? 'modal-dialog-exit' : 'modal-dialog-enter'
@@ -489,7 +539,7 @@ export const DhyanaFocusModal: React.FC<DhyanaFocusModalProps> = ({
             <button
               type="button"
               onClick={() => setActiveTab('sanctuary')}
-              className={`relative z-10 min-h-[38px] py-1.5 px-3 rounded-full text-xs font-bold transition-colors duration-200 flex items-center justify-center gap-1.5 cursor-pointer ${
+              className={`relative z-10 min-h-[44px] py-2 px-3 rounded-full text-xs font-bold transition-colors duration-200 flex items-center justify-center gap-1.5 cursor-pointer leading-[1.6] ${
                 activeTab === 'sanctuary'
                   ? 'text-[#422006] vrind-on-gold'
                   : 'text-[#71717A] dark:text-[#B8AE9F] hover:text-[#18181B]'
@@ -501,7 +551,7 @@ export const DhyanaFocusModal: React.FC<DhyanaFocusModalProps> = ({
             <button
               type="button"
               onClick={() => setActiveTab('impact')}
-              className={`relative z-10 min-h-[38px] py-1.5 px-3 rounded-full text-xs font-bold transition-colors duration-200 flex items-center justify-center gap-1.5 cursor-pointer ${
+              className={`relative z-10 min-h-[44px] py-2 px-3 rounded-full text-xs font-bold transition-colors duration-200 flex items-center justify-center gap-1.5 cursor-pointer leading-[1.6] ${
                 activeTab === 'impact'
                   ? 'text-[#422006] vrind-on-gold'
                   : 'text-[#71717A] dark:text-[#B8AE9F] hover:text-[#18181B]'
@@ -562,23 +612,23 @@ export const DhyanaFocusModal: React.FC<DhyanaFocusModalProps> = ({
 
               {/* Breath Guidance Subtitle */}
               <div className="space-y-1">
-                <p className="text-xs sm:text-sm font-serif text-[#52525B]">
+                <p className="text-xs sm:text-sm font-serif text-[#52525B] dark:text-[#C4B9A8] leading-[1.6]">
                   {breath.sub}
                 </p>
-                <p className="text-[11px] text-[#71717A] font-mono">
-                  ४-४-४ समवृत्ति प्राणायाम (Rhythmic Balanced Respiration)
+                <p className="text-[11px] text-[#71717A] dark:text-[#B8AE9F] font-mono leading-[1.6]">
+                  ४-४-४ समवृत्ति अभ्यास · Traditional / aesthetic, not clinical
                 </p>
               </div>
 
-              {/* Session Live Controls */}
+              {/* Session Live Controls (>= 44x44 CSS px Apple HIG hit areas) */}
               <div className="flex items-center gap-3">
                 <button
                   type="button"
                   onClick={() => setIsActive(!isActive)}
-                  className={`px-5 py-2.5 rounded-full text-xs font-bold flex items-center gap-2 transition-colors cursor-pointer ${
+                  className={`min-h-[44px] px-5 py-2.5 rounded-full text-xs font-bold flex items-center gap-2 transition-colors cursor-pointer ${
                     isActive
-                      ? 'bg-amber-100 text-amber-800'
-                      : 'bg-[#FEF08A] hover:bg-[#FDE047] text-[#78350F]'
+                      ? 'bg-amber-100 dark:bg-[#2E251B] text-amber-800 dark:text-[#FEF08A]'
+                      : 'bg-[#FEF08A] hover:bg-[#FDE047] text-[#422006] vrind-on-gold'
                   }`}
                 >
                   {isActive ? (
@@ -601,33 +651,34 @@ export const DhyanaFocusModal: React.FC<DhyanaFocusModalProps> = ({
                     setSessionSeconds(0);
                     setJapaInSession(0);
                   }}
+                  aria-label="Reset session timer and chant count"
                   title="Reset Timer"
-                  className="p-2.5 rounded-full bg-neutral-100 hover:bg-neutral-200 text-[#71717A] hover:text-[#18181B] transition-colors cursor-pointer"
+                  className="w-11 h-11 rounded-full bg-neutral-100 dark:bg-[#221B14] hover:bg-neutral-200 dark:hover:bg-[#2E251B] text-[#71717A] dark:text-[#C4B9A8] hover:text-[#18181B] transition-colors cursor-pointer flex items-center justify-center"
                 >
-                  <RotateCcw className="w-3.5 h-3.5" />
+                  <RotateCcw className="w-4 h-4" />
                 </button>
               </div>
 
-              {/* Real-time Session Metrics */}
+              {/* Real-time Session Metrics (Strictly Real Local Counts) */}
               <div className="grid grid-cols-3 gap-3 w-full max-w-md pt-2">
-                <div className="p-3.5 rounded-2xl bg-white border border-neutral-200/80 shadow-2xs">
-                  <span className="text-[10px] text-[#71717A] font-medium block">समय अवधि</span>
-                  <span className="font-doto text-xl font-bold text-[#18181B] mt-0.5 block">
+                <div className="p-3.5 rounded-2xl bg-white dark:bg-[#221B14] border border-neutral-200/80 dark:border-[#3A3024] shadow-2xs">
+                  <span className="text-[10px] text-[#71717A] dark:text-[#B8AE9F] font-medium block">समय अवधि</span>
+                  <span className="font-doto text-xl font-bold text-[#18181B] dark:text-[#F5EFE6] mt-0.5 block">
                     {formatTime(sessionSeconds)}
                   </span>
                 </div>
 
-                <div className="p-3.5 rounded-2xl bg-white border border-neutral-200/80 shadow-2xs">
-                  <span className="text-[10px] text-[#71717A] font-medium block">सत्र जप संख्या</span>
-                  <span className="font-doto text-xl font-bold text-amber-700 mt-0.5 block">
+                <div className="p-3.5 rounded-2xl bg-white dark:bg-[#221B14] border border-neutral-200/80 dark:border-[#3A3024] shadow-2xs">
+                  <span className="text-[10px] text-[#71717A] dark:text-[#B8AE9F] font-medium block">सत्र जप संख्या</span>
+                  <span className="font-doto text-xl font-bold text-amber-700 dark:text-[#FACC15] mt-0.5 block">
                     {formatDevanagariNumerals(japaInSession)}
                   </span>
                 </div>
 
-                <div className="p-3.5 rounded-2xl bg-white border border-neutral-200/80 shadow-2xs">
-                  <span className="text-[10px] text-[#71717A] font-medium block">चित्त शान्ति</span>
-                  <span className="font-doto text-xl font-bold text-amber-600 mt-0.5 block">
-                    {stillnessScore}%
+                <div className="p-3.5 rounded-2xl bg-white dark:bg-[#221B14] border border-neutral-200/80 dark:border-[#3A3024] shadow-2xs">
+                  <span className="text-[10px] text-[#71717A] dark:text-[#B8AE9F] font-medium block">संचित सत्र</span>
+                  <span className="font-doto text-xl font-bold text-amber-700 dark:text-[#FEF08A] mt-0.5 block">
+                    {formatDevanagariNumerals(realSessionCount)}
                   </span>
                 </div>
               </div>
@@ -698,7 +749,7 @@ export const DhyanaFocusModal: React.FC<DhyanaFocusModalProps> = ({
                     />
                   </div>
                   <p className="text-[11px] text-[#71717A] dark:text-[#B8AE9F]">
-                    Real counted chants in this session (108 = 1 complete mala).
+                    Traditional/aesthetic cycle: 108 chants = 1 mala ({japaInSession}/108 counted).
                   </p>
                 </div>
 
@@ -716,11 +767,13 @@ export const DhyanaFocusModal: React.FC<DhyanaFocusModalProps> = ({
                   <div className="w-full bg-neutral-100 dark:bg-[#14100C] h-1.5 rounded-full overflow-hidden">
                     <div
                       className="bg-rose-500 h-full rounded-full transition-[width] duration-300"
-                      style={{ width: `${Math.min(100, Math.max(4, realSessionCount * 10))}%` }}
+                      style={{ width: `${Math.min(100, realSessionCount * 10)}%` }}
                     />
                   </div>
                   <p className="text-[11px] text-[#71717A] dark:text-[#B8AE9F]">
-                    Saved locally across {realSessionCount} completed session{realSessionCount === 1 ? '' : 's'}.
+                    {realSessionCount === 0
+                      ? 'No saved sessions yet — finish a quiet session to start your local log.'
+                      : `Saved locally across ${realSessionCount} completed session${realSessionCount === 1 ? '' : 's'}.`}
                   </p>
                 </div>
 
@@ -742,68 +795,73 @@ export const DhyanaFocusModal: React.FC<DhyanaFocusModalProps> = ({
                     />
                   </div>
                   <p className="text-[11px] text-[#71717A] dark:text-[#B8AE9F]">
-                    Recorded consecutive days stored on this device.
+                    Practice day = ≥ 5 min session or ≥ 108 chants (local calendar days, 0 if none recorded).
                   </p>
                 </div>
 
               </div>
 
               {/* Contemplative Affirmation Banner */}
-              <div className="p-3.5 rounded-2xl bg-[#FFFBF0] border border-amber-200/80 flex items-center gap-3 shadow-xs">
-                <Sparkles className="w-5 h-5 text-[#D97706] shrink-0" />
-                <p className="text-xs font-devanagari text-[#78350F]">
+              <div className="p-3.5 rounded-2xl bg-[#FFFBF0] dark:bg-[#221B14] border border-amber-200/80 dark:border-[#3A3024] flex items-center gap-3 shadow-xs">
+                <Sparkles className="w-5 h-5 text-[#B45309] dark:text-[#FACC15] shrink-0" />
+                <p className="text-xs font-devanagari text-[#78350F] dark:text-[#E5D3B3] leading-[1.6]">
                   "मन को जब संसार से हटाकर श्री राधा नाम में लगाया जाता है, तो समस्त मानसिक संताप स्वयंमेव शांत हो जाते हैं।"
                 </p>
               </div>
 
               {/* Canonical Rasik Aphorism Card */}
-              <div className="p-4 sm:p-5 rounded-2xl bg-[#FFFDF9] border border-[#E9D8B4] space-y-3 shadow-xs">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-[#92400E] flex items-center gap-1.5">
-                    <Feather className="w-4 h-4 text-[#D97706]" />
+              <div className="p-4 sm:p-5 rounded-2xl bg-[#FFFDF9] dark:bg-[#221B14] border border-[#E9D8B4] dark:border-[#3A3024] space-y-3 shadow-xs">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-bold text-[#92400E] dark:text-[#FEF08A] flex items-center gap-1.5">
+                    <Feather className="w-4 h-4 text-[#B45309] dark:text-[#FACC15]" />
                     रसिक वाणी अनुशीलन ({currentAphorism.source})
                   </span>
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex items-center gap-1">
                     {rasikAphorisms.map((_, i) => (
                       <button
                         key={i}
                         type="button"
                         onClick={() => setActiveAphorismIdx(i)}
-                        className={`w-2.5 h-2.5 rounded-full transition-colors ${
-                          activeAphorismIdx === i ? 'bg-[#D97706]' : 'bg-black/15'
-                        }`}
+                        className="w-11 h-11 rounded-full flex items-center justify-center cursor-pointer"
                         aria-label={`Aphorism ${i + 1}`}
-                      />
+                      >
+                        <span
+                          aria-hidden="true"
+                          className={`w-2.5 h-2.5 rounded-full transition-colors ${
+                            activeAphorismIdx === i ? 'bg-[#B45309] dark:bg-[#FEF08A]' : 'bg-black/20 dark:bg-white/25'
+                          }`}
+                        />
+                      </button>
                     ))}
                   </div>
                 </div>
 
-                <blockquote className="font-serif text-sm sm:text-base text-[#451A03] font-semibold italic border-l-2 border-[#D97706] pl-3 py-0.5">
+                <blockquote className="font-serif text-sm sm:text-base text-[#451A03] dark:text-[#F5EFE6] font-semibold italic border-l-2 border-[#B45309] dark:border-[#FACC15] pl-3 py-0.5 leading-[1.6]">
                   "{currentAphorism.verse}"
                 </blockquote>
-                <p className="text-xs text-[#78350F] font-devanagari leading-relaxed">
+                <p className="text-xs text-[#78350F] dark:text-[#C4B9A8] font-devanagari leading-[1.6]">
                   {currentAphorism.meaning}
                 </p>
 
                 {/* Devotional Essence Action Button */}
-                <div className="pt-2 border-t border-amber-900/10 flex items-center justify-between gap-2">
+                <div className="pt-2 border-t border-amber-900/10 dark:border-[#3A3024] flex items-center justify-between gap-2">
                   <button
                     type="button"
                     onClick={handleToggleQuoteSummary}
                     disabled={isQuoteSummaryLoading}
                     aria-busy={isQuoteSummaryLoading}
                     title="भाव संक्षेप देखें • Divine Essence Summary"
-                    className="h-8 px-3 rounded-full bg-[#FFF9EE] border border-[#E9D8B4] text-[#B84A28] flex items-center gap-1.5 shadow-xs pressable font-semibold text-xs disabled:opacity-65 cursor-pointer"
+                    className="min-h-[44px] px-4 rounded-full bg-[#FFF9EE] dark:bg-[#2E251B] border border-[#E9D8B4] dark:border-[#3A3024] text-[#92400E] dark:text-[#FEF08A] flex items-center gap-1.5 shadow-xs pressable font-semibold text-xs disabled:opacity-65 cursor-pointer"
                   >
                     {isQuoteSummaryLoading ? (
                       <IOSSpinner size="xs" theme="current" />
                     ) : (
-                      <Sparkles className="w-3.5 h-3.5 text-[#D4A359]" />
+                      <Sparkles className="w-3.5 h-3.5 text-[#D4A359] dark:text-[#FACC15]" />
                     )}
                     <span>{isQuoteSummaryLoading ? 'Loading Essence...' : 'दिव्य सार • Essence'}</span>
                   </button>
                   {isQuoteSummaryOpen && (
-                    <span className="text-[11px] text-[#92400E] font-medium">
+                    <span className="text-[11px] text-[#92400E] dark:text-[#FEF08A] font-medium">
                       ॥ दिव्य मर्म (Divine Purport) ॥
                     </span>
                   )}
@@ -811,27 +869,27 @@ export const DhyanaFocusModal: React.FC<DhyanaFocusModalProps> = ({
 
                 {/* Contemplative Quote Essence Card */}
                 {isQuoteSummaryOpen && (
-                  <div className="p-3.5 rounded-2xl bg-amber-50/50 border border-amber-200/80 shadow-2xs space-y-1.5 apple-view-enter">
-                    <div className="flex items-center justify-between pb-1 mb-1 border-b border-amber-200/60">
-                      <span className="text-[11px] font-bold text-amber-900 flex items-center gap-1">
-                        <Sparkles className="w-3 h-3 text-amber-600" />
+                  <div className="p-3.5 rounded-2xl bg-amber-50/50 dark:bg-[#171411] border border-amber-200/80 dark:border-[#3A3024] shadow-2xs space-y-1.5 apple-view-enter">
+                    <div className="flex items-center justify-between pb-1 mb-1 border-b border-amber-200/60 dark:border-[#3A3024]">
+                      <span className="text-[11px] font-bold text-amber-900 dark:text-[#FEF08A] flex items-center gap-1">
+                        <Sparkles className="w-3 h-3 text-amber-600 dark:text-[#FACC15]" />
                         <span>॥ दिव्य सार (Divine Essence) ॥</span>
                       </span>
                       <button
                         type="button"
                         onClick={() => setIsQuoteSummaryOpen(false)}
-                        className="text-[11px] text-[#6B6F6B] hover:text-[#111111] pressable font-medium"
+                        className="min-h-[44px] px-3 text-[11px] text-[#6B6F6B] dark:text-[#B8AE9F] hover:text-[#111111] dark:hover:text-[#F5EFE6] pressable font-medium cursor-pointer"
                       >
                         Dismiss ×
                       </button>
                     </div>
                     {isQuoteSummaryLoading && !quoteSummaryMap[activeAphorismIdx] ? (
-                      <div role="status" aria-busy="true" className="flex items-center gap-2 py-2 text-xs text-[#D97706] font-medium min-h-[48px]">
+                      <div role="status" aria-busy="true" className="flex items-center gap-2 py-2 text-xs text-[#B45309] dark:text-[#FACC15] font-medium min-h-[48px]">
                         <IOSSpinner size="xs" theme="amber" />
                         <span>Revealing divine essence and spiritual theme...</span>
                       </div>
                     ) : (
-                      <p className="text-xs font-devanagari text-[#451A03] leading-relaxed break-words">
+                      <p className="text-xs font-devanagari text-[#451A03] dark:text-[#E5D3B3] leading-[1.6] break-words">
                         {quoteSummaryMap[activeAphorismIdx] ||
                           getCachedDevotionalSummarySync(aphorismReq) ||
                           currentAphorism.meaning}
@@ -842,25 +900,25 @@ export const DhyanaFocusModal: React.FC<DhyanaFocusModalProps> = ({
               </div>
 
               {/* Post-Session Sacred Reflection Journal */}
-              <div className="p-4 sm:p-5 rounded-2xl bg-white border border-neutral-200/80 shadow-2xs space-y-3.5">
+              <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#221B14] border border-neutral-200/80 dark:border-[#3A3024] shadow-2xs space-y-3.5">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <BookMarked className="w-4 h-4 text-amber-700" />
-                    <h4 className="text-xs sm:text-sm font-bold text-[#18181B]">
+                    <BookMarked className="w-4 h-4 text-amber-700 dark:text-[#FACC15]" />
+                    <h4 className="text-xs sm:text-sm font-bold text-[#18181B] dark:text-[#F5EFE6] leading-[1.6]">
                       मानसी अनुभूति एवं रस विचार (Sacred Reflection Journal)
                     </h4>
                   </div>
-                  <span className="text-[10px] text-[#71717A] font-mono">
+                  <span className="text-[10px] text-[#71717A] dark:text-[#B8AE9F] font-mono">
                     १००% व्यक्तिगत व सुरक्षित
                   </span>
                 </div>
 
                 {/* Sentiment Selector with Elastic Sliding Pill */}
                 <div>
-                  <span className="text-[11px] text-[#71717A] block mb-1.5 font-medium">
+                  <span className="text-[11px] text-[#71717A] dark:text-[#B8AE9F] block mb-1.5 font-medium">
                     ध्यानोपरांत मन की स्थिति:
                   </span>
-                  <div className="relative grid grid-cols-2 sm:grid-cols-4 gap-2 p-1 bg-[#F4F4F5] rounded-2xl border border-neutral-200/60">
+                  <div className="relative grid grid-cols-2 sm:grid-cols-4 gap-2 p-1 bg-[#F4F4F5] dark:bg-[#14100C] rounded-2xl border border-neutral-200/60 dark:border-[#3A3024]">
                     {/* Dynamic Elastic Sliding Sentiment Pill */}
                     {sentimentPillStyle.ready && (
                       <span
@@ -893,10 +951,10 @@ export const DhyanaFocusModal: React.FC<DhyanaFocusModalProps> = ({
                           }}
                           type="button"
                           onClick={() => setReflectionSentiment(s.id)}
-                          className={`relative z-10 py-2 px-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors duration-200 cursor-pointer ${
+                          className={`relative z-10 min-h-[44px] py-2 px-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors duration-200 cursor-pointer ${
                             isSelected
                               ? 'text-[#422006] font-bold vrind-on-gold'
-                              : 'text-[#71717A] hover:text-[#18181B]'
+                              : 'text-[#71717A] dark:text-[#B8AE9F] hover:text-[#18181B]'
                           }`}
                         >
                           <span>{s.icon}</span>
@@ -938,7 +996,7 @@ export const DhyanaFocusModal: React.FC<DhyanaFocusModalProps> = ({
                   <button
                     type="button"
                     onClick={handleSaveReflection}
-                    className="px-4 py-1.5 rounded-full bg-[#FEF08A] hover:bg-[#FDE047] text-[#78350F] text-xs font-bold cursor-pointer transition-colors flex items-center gap-1.5"
+                    className="min-h-[44px] px-4 py-2 rounded-full bg-[#FEF08A] hover:bg-[#FDE047] text-[#422006] vrind-on-gold text-xs font-bold cursor-pointer transition-colors flex items-center gap-1.5"
                   >
                     <span>अनुभूति संचित करें</span>
                   </button>
@@ -958,7 +1016,7 @@ export const DhyanaFocusModal: React.FC<DhyanaFocusModalProps> = ({
           <button
             type="button"
             onClick={handleFinishSession}
-            className="min-h-[38px] px-4 py-1.5 rounded-full bg-[#FEF08A] hover:bg-[#FDE047] text-[#422006] vrind-on-gold font-bold transition-colors cursor-pointer"
+            className="min-h-[44px] px-4 py-2 rounded-full bg-[#FEF08A] hover:bg-[#FDE047] text-[#422006] vrind-on-gold font-bold transition-colors cursor-pointer"
           >
             पूर्ण करें (Done)
           </button>

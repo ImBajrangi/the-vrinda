@@ -143,8 +143,8 @@ export interface DhyanaSessionRecord {
   timestamp: number;
   durationSeconds: number;
   japaCount: number;
-  stillnessScore: number;       // 0 to 100
-  coherenceScore: number;       // 0 to 100
+  stillnessScore?: number;       // legacy deprecated field
+  coherenceScore?: number;       // legacy deprecated field
   flowStageReached: FlowStage;  // 'dharana' | 'shanta' | 'dhara' | 'samadhi'
   reflectionNote?: string;
   reflectionSentiment?: 'shanti' | 'bhava' | 'yugal' | 'sthirata';

@@ -125,10 +125,9 @@ body {
   opacity: 0.88;
 }
 
-/* Accessible WCAG 2.4.7 keyboard focus ring: quiet for mouse taps, unmistakable warm amber for keyboard */
-input:focus:not(:focus-visible),
+/* Accessible WCAG 1.4.11 keyboard focus ring (>= 4.3:1 on #FFFFFF / #FFFBF0 / #FAF6EE / #FEF08A).
+ * Quiet on mouse clicks for buttons/sliders only; text inputs & textareas always keep a visible focus cue. */
 button:focus:not(:focus-visible),
-textarea:focus:not(:focus-visible),
 [role="slider"]:focus:not(:focus-visible) {
   outline: none;
 }
@@ -136,21 +135,38 @@ textarea:focus:not(:focus-visible),
 input:focus-visible,
 button:focus-visible,
 textarea:focus-visible,
+select:focus-visible,
 a:focus-visible,
 [role="slider"]:focus-visible,
 [tabindex]:focus-visible {
-  outline: 2px solid #D97706 !important;
+  outline: 2px solid #B45309;
   outline-offset: 2px;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 2px solid #B45309;
+  outline-offset: 1px;
 }
 
 html.dark input:focus-visible,
 html.dark button:focus-visible,
 html.dark textarea:focus-visible,
+html.dark select:focus-visible,
 html.dark a:focus-visible,
 html.dark [role="slider"]:focus-visible,
 html.dark [tabindex]:focus-visible {
-  outline: 2px solid #FDE047 !important;
+  outline: 2px solid #FDE047;
   outline-offset: 2px;
+  box-shadow: 0 0 0 1px #171411;
+}
+
+html.dark input:focus,
+html.dark textarea:focus,
+html.dark select:focus {
+  outline: 2px solid #FDE047;
+  outline-offset: 1px;
 }
 
 @media (prefers-reduced-motion: reduce) {
