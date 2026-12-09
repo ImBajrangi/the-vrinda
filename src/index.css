@@ -1764,7 +1764,8 @@ html.dark .text-emerald-800 {
 
 /* Muted Neutral Text Floor for Light-Mode Warm Porcelain (#FAF8F4/#FAF6EE/#FCFAF7) >= 6.8:1 WCAG AA/AAA */
 html:not(.dark) .text-neutral-500,
-html:not(.dark) .text-stone-500 {
+html:not(.dark) .text-stone-500,
+html:not(.dark) .text-\[\#71717A\] {
   color: #525252 !important;
 }
 

@@ -248,7 +248,7 @@ export const SadhanaRingProgress: React.FC<SadhanaRingProgressProps> = ({
                   className="vrind-tulsi-medallion relative w-[72px] h-[72px] sm:w-[104px] sm:h-[104px] rounded-full bg-gradient-to-b from-white via-[#FCFAF5] to-[#F5EEDB] border border-amber-300/90 shadow-[0_8px_20px_rgba(217,119,6,0.12),inset_0_1px_3px_rgba(255,255,255,1)] flex flex-col items-center justify-center cursor-pointer active:scale-95 transition-transform z-20"
                 >
                   <div className="hidden sm:block absolute inset-1.5 rounded-full border border-amber-200/60 pointer-events-none" />
-                  <span className="text-[8px] sm:text-[9px] font-laila font-semibold text-amber-800/80 leading-none mb-0.5">
+                  <span className="text-[8px] sm:text-[9px] font-laila font-semibold text-amber-900 leading-none mb-0.5">
                     नित्य जप
                   </span>
                   <span
@@ -403,7 +403,7 @@ export const SadhanaRingProgress: React.FC<SadhanaRingProgressProps> = ({
                   <div className="font-serif font-bold text-xs sm:text-[13px] text-[#18181B] truncate">
                     {activePlate.caption}
                   </div>
-                  <div className="text-[11px] font-laila text-amber-800/85 truncate">
+                  <div className="text-[11px] font-laila text-amber-900 truncate">
                     {formatDevanagariNumerals(plateIndex + 1)}/{formatDevanagariNumerals(NITYA_DARSHAN_PLATES.length)} · {activePlate.mandir}
                   </div>
                 </div>

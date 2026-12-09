@@ -231,7 +231,7 @@ export const SacredSectionsBanner: React.FC<SacredSectionsBannerProps> = ({ onSe
                     <span>{saint.name}</span>
                     {isLoadingSaint && <IOSSpinner size="xs" theme="amber" />}
                   </div>
-                  <div className="text-[10px] font-laila text-amber-800/80 whitespace-nowrap">
+                  <div className="text-[10px] font-laila text-amber-900 whitespace-nowrap">
                     {saint.role}
                   </div>
                 </div>
