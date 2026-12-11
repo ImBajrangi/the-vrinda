@@ -110,18 +110,19 @@ export const DhyanaFocusModal: React.FC<DhyanaFocusModalProps> = ({
     }
   }, [isOpen]);
 
-  // Timer Effect
+  // Timer Effect (pauses background React increments when tab is hidden)
   useEffect(() => {
     let interval: ReturnType<typeof setInterval>;
     if (isActive && isOpen) {
       interval = setInterval(() => {
+        if (typeof document !== 'undefined' && document.hidden) return;
         setSessionSeconds((prev) => prev + 1);
       }, 1000);
     }
     return () => clearInterval(interval);
   }, [isActive, isOpen]);
 
-  // Zero-Jank Breathing Cycle Effect (14s loop; GPU transform/opacity via DOM refs, React setState ONLY on phase change!)
+  // Zero-Jank Breathing Cycle Effect (14s loop; <=30fps GPU transform/opacity via DOM refs, paused on hidden tab)
   useEffect(() => {
     if (!isActive || !isOpen) {
       if (outerHaloRef.current) {
@@ -137,9 +138,12 @@ export const DhyanaFocusModal: React.FC<DhyanaFocusModalProps> = ({
     let rafId: number | null = null;
     const startMs = typeof performance !== 'undefined' ? performance.now() : Date.now();
     let lastPhase: BreathPhase = 'inhale';
+    let lastDrawMs = 0;
 
-    const tick = () => {
-      const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
+    const tick = (rafNowMs?: number) => {
+      rafId = null;
+      if (typeof document !== 'undefined' && document.hidden) return;
+      const now = typeof rafNowMs === 'number' ? rafNowMs : (typeof performance !== 'undefined' ? performance.now() : Date.now());
       const cycleTime = (((now - startMs) / 1000) % 14 + 14) % 14;
       let nextPhase: BreathPhase;
       let progress01: number;
@@ -168,22 +172,41 @@ export const DhyanaFocusModal: React.FC<DhyanaFocusModalProps> = ({
       }
 
       if (!reducedMotion && !isLowSpec) {
-        if (outerHaloRef.current) {
-          outerHaloRef.current.style.transform = `scale(${(0.86 + progress01 * 0.22).toFixed(4)})`;
-          outerHaloRef.current.style.opacity = (0.28 + progress01 * 0.42).toFixed(3);
+        if (now - lastDrawMs >= 33) {
+          lastDrawMs = now;
+          if (outerHaloRef.current) {
+            outerHaloRef.current.style.transform = `scale(${(0.86 + progress01 * 0.22).toFixed(4)})`;
+            outerHaloRef.current.style.opacity = (0.28 + progress01 * 0.42).toFixed(3);
+          }
+          if (pulseRingRef.current) {
+            pulseRingRef.current.style.transform = `scale(${(0.9 + progress01 * 0.14).toFixed(4)})`;
+          }
         }
-        if (pulseRingRef.current) {
-          pulseRingRef.current.style.transform = `scale(${(0.9 + progress01 * 0.14).toFixed(4)})`;
+        if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
+          rafId = window.requestAnimationFrame(tick);
         }
-        rafId = window.requestAnimationFrame(tick);
       }
     };
 
     if (reducedMotion || isLowSpec) {
       // Reduced-motion & low-spec use discrete phase updates (no continuous rAF motion loop)
       tick();
-      const iv = window.setInterval(tick, 500);
+      const iv = window.setInterval(() => tick(), 500);
       return () => window.clearInterval(iv);
+    }
+
+    const onVisChange = () => {
+      if (document.hidden) {
+        if (rafId !== null && typeof window !== 'undefined') {
+          window.cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      } else if (rafId === null && typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+    if (typeof document !== 'undefined') {
+      document.addEventListener('visibilitychange', onVisChange);
     }
 
     if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
@@ -191,6 +214,9 @@ export const DhyanaFocusModal: React.FC<DhyanaFocusModalProps> = ({
     }
 
     return () => {
+      if (typeof document !== 'undefined') {
+        document.removeEventListener('visibilitychange', onVisChange);
+      }
       if (rafId !== null && typeof window !== 'undefined' && typeof window.cancelAnimationFrame === 'function') {
         window.cancelAnimationFrame(rafId);
       }

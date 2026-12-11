@@ -3388,11 +3388,13 @@ export function App({
               openSheetNonce={playerSheetNonce}
               onTogglePlay={handleTogglePlay}
               onClose={() => {
-                loadAudioEngine().then((m) => m.pauseAudioNow()).catch(() => {});
-                loadMusicEngine().then(({ musicEngine }) => musicEngine.pause()).catch(() => {});
-                import('./utils/naadAcoustics').then((m) => m.naadAcoustics.stopTanpura()).catch(() => {});
+                // Synchronously align UI visibility with pause so closing never flickers/remounts mid-fade
                 setIsPlayingAudio(false);
                 setShowPlayer(false);
+                setMusicSnap((prev) => (prev ? { ...prev, isPlaying: false, state: 'PAUSED' } : prev));
+                loadAudioEngine().then((m) => m.pauseAudioNow()).catch(() => {});
+                loadMusicEngine().then(({ musicEngine }) => musicEngine.pause({ softFadeSec: 0.45 })).catch(() => {});
+                import('./utils/naadAcoustics').then((m) => m.naadAcoustics.stopTanpura()).catch(() => {});
               }}
               onNext={() => handleStepAudioTrack(1)}
               onPrev={() => handleStepAudioTrack(-1)}

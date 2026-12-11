@@ -328,7 +328,8 @@ export const FocusSanctuaryView: React.FC<FocusSanctuaryViewProps> = ({
 
   const handlePlayPause = async () => {
     const reqId = ++modeReqCounterRef.current;
-    setPendingModeReq(reqId);
+    const willPauseSync = generativeFocusEngine.getSnapshot().active && musicEngine.getSnapshot().isPlaying;
+    if (!willPauseSync) setPendingModeReq(reqId);
     try {
       await generativeFocusEngine.togglePlayPause();
     } finally {
@@ -629,7 +630,7 @@ export const FocusSanctuaryView: React.FC<FocusSanctuaryViewProps> = ({
                 onClick={() => void handleSelectMode(preset.id)}
                 className={`relative z-10 min-h-[44px] px-3.5 py-2 rounded-full text-[11.5px] font-serif font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                   active
-                    ? 'text-[#FEF08A] dark:text-[#422006] font-bold'
+                    ? `${!modePill.ready ? 'bg-[#1C140D] dark:bg-[#FEF08A] ' : ''}text-[#FEF08A] dark:text-[#422006] font-bold`
                     : 'text-[#5C4B3B] dark:text-[#C4B9A8]'
                 }`}
               >

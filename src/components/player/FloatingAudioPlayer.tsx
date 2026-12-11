@@ -104,24 +104,38 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
 }) => {
   if (typeof window !== 'undefined') (window as unknown as { __vrindTrackRender?: (k: string) => void }).__vrindTrackRender?.('FloatingAudioPlayer');
   const [isClosing, setIsClosing] = useState(false);
+  const isClosingRef = useRef(false);
+  isClosingRef.current = isClosing;
   const [isQueueOpen, setIsQueueOpen] = useState(false);
   const [sheetView, setSheetView] = useState<'recitation' | 'music'>(initialSheetView);
-  // Selector-scoped useSyncExternalStore subscription: ignores 1 Hz `currentTime` ticks when collapsed!
+  // Selector-scoped useSyncExternalStore subscription:
+  // Ignore 1 Hz `currentTime` ticks completely so expanded player & Focus Studio never flicker or re-render every second!
   const musicSnap = useMusicSelector(
     (s) => s,
     (a, b) => {
-      if (isQueueOpen && sheetView === 'music') {
-        return Object.is(a, b);
+      const aSleepActive = a.sleepTimer.active && !a.sleepTimer.paused;
+      const bSleepActive = b.sleepTimer.active && !b.sleepTimer.paused;
+      if (isQueueOpen && sheetView === 'music' && (aSleepActive || bSleepActive)) {
+        if (a.sleepTimer.remainingSec !== b.sleepTimer.remainingSec) return false;
       }
       return (
         a.state === b.state &&
         a.isPlaying === b.isPlaying &&
         a.isBuffering === b.isBuffering &&
+        a.isDucked === b.isDucked &&
+        a.autoplayBlocked === b.autoplayBlocked &&
+        a.errorMessage === b.errorMessage &&
         a.audioContextState === b.audioContextState &&
         a.currentTrack?.id === b.currentTrack?.id &&
+        a.activePlaylistId === b.activePlaylistId &&
+        a.queueTrackIds.length === b.queueTrackIds.length &&
         a.duration === b.duration &&
-        a.preferences.voiceOnly === b.preferences.voiceOnly &&
-        a.preferences.musicEnabled === b.preferences.musicEnabled
+        a.effectiveLoudnessSeparationLu === b.effectiveLoudnessSeparationLu &&
+        a.sleepTimer.active === b.sleepTimer.active &&
+        a.sleepTimer.paused === b.sleepTimer.paused &&
+        a.sleepTimer.mode === b.sleepTimer.mode &&
+        a.lastResolution?.trackId === b.lastResolution?.trackId &&
+        a.preferences === b.preferences
       );
     }
   );
@@ -161,10 +175,15 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
     const unsubAudio = subscribeAudioEngine((snap) => setEngineSnap(snap));
     const unsubNaad = naadAcoustics.subscribe((ns) => setNaadSnap(ns));
     // Update ambient circular progress SVG stroke-dashoffset directly via DOM ref (0 React re-renders!)
+    let lastDashWritten = '';
     const unsubAmbientArc = musicEngine.subscribe((ms) => {
-      if (!ambientArcRef.current || !ms.duration || ms.duration <= 0) return;
+      if (!ambientArcRef.current || !ms.duration || ms.duration <= 0 || isClosingRef.current) return;
       const ratio = Math.min(100, Math.max(0, (ms.currentTime / ms.duration) * 100));
-      ambientArcRef.current.setAttribute('stroke-dashoffset', (119.38 * (1 - ratio / 100)).toFixed(2));
+      const nextDash = (119.38 * (1 - ratio / 100)).toFixed(1);
+      if (nextDash !== lastDashWritten) {
+        lastDashWritten = nextDash;
+        ambientArcRef.current.setAttribute('stroke-dashoffset', nextDash);
+      }
     });
     return () => {
       unsubAudio();
@@ -273,7 +292,7 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
     setIsClosing(true);
     window.setTimeout(() => {
       onClose();
-    }, 240);
+    }, 180);
   };
 
   const handleToggleRepeat = () => {
@@ -386,9 +405,9 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
       className={`fixed ${dockBottomClass} left-2.5 right-2.5 sm:left-4 sm:right-4 md:left-auto md:right-5 max-w-[388px] md:max-w-[404px] md:w-[404px] mx-auto md:mx-0 z-[45] pointer-events-none transform-gpu will-change-transform ${effectiveDockOffsetClass} transition-[bottom,transform,opacity]`}
     >
       <div
-        className={`${hideCollapsedForKeyboard ? 'pointer-events-none md:pointer-events-auto' : 'pointer-events-auto'} relative bg-white border border-neutral-900/[0.08] shadow-[0_12px_34px_rgba(24,24,27,0.14),0_2px_8px_rgba(0,0,0,0.04)] text-[#18181B] overflow-hidden p-[6px] ${
+        className={`${hideCollapsedForKeyboard ? 'pointer-events-none md:pointer-events-auto' : 'pointer-events-auto'} relative bg-white border border-neutral-900/[0.08] shadow-[0_12px_34px_rgba(24,24,27,0.14),0_2px_8px_rgba(0,0,0,0.04)] text-[#18181B] overflow-hidden p-[6px] transition-[opacity,transform] duration-[180ms] ease-out ${
           isQueueOpen ? `rounded-[26px] ${expandedSheetHeightClass} md:max-h-[min(78dvh,580px)] flex flex-col` : 'rounded-full'
-        } ${isClosing ? 'apple-view-exit' : 'apple-view-enter'}`}
+        } ${isClosing ? 'opacity-0 translate-y-2 pointer-events-none' : 'opacity-100 translate-y-0'}`}
       >
         {/* Soft Concentric Warm Sanctuary Queue & Music Studio Sheet (R_inner = 26 - 6 = 20px) */}
         {isQueueOpen && (
@@ -863,11 +882,7 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
             </svg>
             <span className="relative z-10 w-[32px] h-[32px] rounded-full bg-[#FEF08A] flex items-center justify-center">
               {activeTransportPlaying ? (
-                <span className="flex items-end gap-[2.5px] h-3.5" aria-hidden="true">
-                  <span className="w-[2.5px] bg-amber-800 rounded-full animate-apple-eq-1" />
-                  <span className="w-[2.5px] bg-[#D97706] rounded-full animate-apple-eq-2" />
-                  <span className="w-[2.5px] bg-amber-800 rounded-full animate-apple-eq-3" />
-                </span>
+                <Music2 className="w-3.5 h-3.5 text-[#78350F]" />
               ) : isAmbientPrimaryMode ? (
                 <Music2 className="w-3.5 h-3.5 text-[#78350F]" />
               ) : (
