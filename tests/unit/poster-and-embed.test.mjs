@@ -321,3 +321,191 @@ test('Client + Edge /api/r2-cache & /api/tts KV->R2 backfill enforce security, m
   const ttsHash = ttsRes.headers.get('X-TTS-Hash');
   assert.ok(store.has(`tts/${ttsHash}.mp3`), 'Expected KV-HIT TTS audio to backfill into VRIND_R2');
 });
+
+test('Live R2 PDF indexing, canonical deduplication, WebSub feed & <10GB priority LRU budget governor', async () => {
+  const {
+    handleR2ArtifactCacheApi,
+    tryServeFromR2,
+    renderLiveBooksSitemapXml,
+    renderLivePdfAtomFeedXml,
+    enforceR2StorageBudget,
+    handleR2QuotaStatsApi,
+  } = await loadTS('functions/apiHandlers.ts');
+
+  const store = new Map();
+  let tsCounter = 1_700_000_000_000;
+  const mockR2 = {
+    async head(key) {
+      const hit = store.get(key);
+      return hit
+        ? { size: hit.bytes.byteLength, httpMetadata: hit.httpMetadata, customMetadata: hit.customMetadata }
+        : null;
+    },
+    async get(key) {
+      const hit = store.get(key);
+      if (!hit) return null;
+      return {
+        size: hit.bytes.byteLength,
+        httpMetadata: hit.httpMetadata,
+        customMetadata: hit.customMetadata,
+        body: hit.bytes,
+        async arrayBuffer() {
+          return hit.bytes.buffer.slice(hit.bytes.byteOffset, hit.bytes.byteOffset + hit.bytes.byteLength);
+        },
+        async text() {
+          return new TextDecoder().decode(hit.bytes);
+        },
+      };
+    },
+    async put(key, val, opts) {
+      const bytes =
+        typeof val === 'string'
+          ? new TextEncoder().encode(val)
+          : val instanceof Uint8Array
+            ? val
+            : new Uint8Array(val);
+      store.set(key, {
+        bytes,
+        httpMetadata: opts?.httpMetadata || {},
+        customMetadata: opts?.customMetadata || {},
+        uploaded: new Date(tsCounter++).toISOString(),
+      });
+    },
+    async list(opts = {}) {
+      const prefix = opts.prefix || '';
+      const objs = [];
+      for (const [k, v] of store.entries()) {
+        if (prefix && !k.startsWith(prefix)) continue;
+        objs.push({
+          key: k,
+          size: v.bytes.byteLength,
+          uploaded: v.uploaded,
+          customMetadata: v.customMetadata,
+        });
+      }
+      return { objects: objs, truncated: false };
+    },
+    async delete(keys) {
+      const arr = Array.isArray(keys) ? keys : [keys];
+      for (const k of arr) store.delete(k);
+    },
+  };
+
+  // Seed protected sacred library & existing user cache
+  const validPdf = new TextEncoder().encode('%PDF-1.4\n1 0 obj\n<< /Type /Catalog >>\nendobj\n%%EOF\n'.padEnd(140, ' '));
+  const fakeWebp = new Uint8Array(90);
+  fakeWebp.set([0x52, 0x49, 0x46, 0x46, 0x40, 0x00, 0x00, 0x00, 0x57, 0x45, 0x42, 0x50], 0);
+  const fakeMp3 = new Uint8Array(100);
+  fakeMp3.set([0x49, 0x44, 0x33], 0);
+
+  await mockR2.put('books/ramcharitmanas-hindi-gitapress.pdf', new Uint8Array(400), { httpMetadata: { contentType: 'application/pdf' } });
+  await mockR2.put('books/newly-added-sacred-granth.pdf', new Uint8Array(350), { httpMetadata: { contentType: 'application/pdf' } });
+  await mockR2.put('audio/pad-1.mp3', new Uint8Array(500), { httpMetadata: { contentType: 'audio/mpeg' } });
+  await mockR2.put('media/darshan/sample.webp', new Uint8Array(450), { httpMetadata: { contentType: 'image/webp' } });
+  await mockR2.put('generated/share/pad-1/v2-old.webp', new Uint8Array(600), { httpMetadata: { contentType: 'image/webp' } });
+  await mockR2.put('tts/oldtts1234567890abcd.mp3', new Uint8Array(550), { httpMetadata: { contentType: 'audio/mpeg' } });
+
+  const env = { VRIND_R2: mockR2 };
+  const pendingHooks = [];
+  const ctx = { waitUntil: (p) => pendingHooks.push(p) };
+
+  // 1. Store primary canonical generated PDF for `hit-chaurasi-1`
+  const canonPdfKey = 'generated/pdf/hit-chaurasi-1/v2-canon0001.pdf';
+  const res1 = await handleR2ArtifactCacheApi(
+    new Request(`https://bhav.vrindopnishad.in/api/r2-cache?key=${encodeURIComponent(canonPdfKey)}`, {
+      method: 'PUT',
+      headers: {
+        Origin: 'https://bhav.vrindopnishad.in',
+        'Content-Type': 'application/pdf',
+        'X-Pdf-Title': encodeURIComponent('श्री हित चौरासी — पद १'),
+        'X-Pdf-Author': encodeURIComponent('श्री हित हरिवंश महाप्रभु'),
+        'X-Pdf-Source-Url': encodeURIComponent('https://bhav.vrindopnishad.in/pad/hit-chaurasi-1'),
+        'X-Pdf-Canonical': '1',
+      },
+      body: validPdf,
+    }),
+    env,
+    ctx
+  );
+  assert.equal(res1.status, 201);
+  const body1 = await res1.json();
+  assert.equal(body1.indexable, true);
+  assert.equal(body1.canonicalUrl, `https://bhav.vrindopnishad.in/r2/${canonPdfKey}`);
+
+  // 2. Store secondary theme variant PDF for SAME slug `hit-chaurasi-1` -> marked non-indexable, canonical points to primary!
+  const variantPdfKey = 'generated/pdf/hit-chaurasi-1/v2-darkvar2.pdf';
+  const res2 = await handleR2ArtifactCacheApi(
+    new Request(`https://bhav.vrindopnishad.in/api/r2-cache?key=${encodeURIComponent(variantPdfKey)}`, {
+      method: 'PUT',
+      headers: {
+        Origin: 'https://bhav.vrindopnishad.in',
+        'Content-Type': 'application/pdf',
+        'X-Pdf-Title': encodeURIComponent('श्री हित चौरासी — पद १'),
+      },
+      body: validPdf,
+    }),
+    env,
+    ctx
+  );
+  assert.equal(res2.status, 201);
+  const body2 = await res2.json();
+  assert.equal(body2.indexable, false);
+  assert.equal(body2.canonicalUrl, `https://bhav.vrindopnishad.in/r2/${canonPdfKey}`);
+
+  // Verify HTTP response headers on serve: canonical gets `all`, secondary gets `noindex` + Link->canonical
+  const serveCanon = await tryServeFromR2(
+    env,
+    canonPdfKey,
+    new Request(`https://bhav.vrindopnishad.in/r2/${canonPdfKey}`, { method: 'GET' })
+  );
+  assert.equal(serveCanon?.headers.get('X-Robots-Tag'), 'all');
+  assert.equal(serveCanon?.headers.get('Link'), `<https://bhav.vrindopnishad.in/r2/${canonPdfKey}>; rel="canonical"`);
+
+  const serveVariant = await tryServeFromR2(
+    env,
+    variantPdfKey,
+    new Request(`https://bhav.vrindopnishad.in/r2/${variantPdfKey}`, { method: 'GET' })
+  );
+  assert.equal(serveVariant?.headers.get('X-Robots-Tag'), 'noindex, nofollow');
+  assert.equal(serveVariant?.headers.get('Link'), `<https://bhav.vrindopnishad.in/r2/${canonPdfKey}>; rel="canonical"`);
+
+  // Internal `_sys/` ledger must never be publicly served over `/r2/_sys/...`
+  const sysBlocked = await tryServeFromR2(env, '_sys/canonical-pdfs.json', new Request('https://bhav.vrindopnishad.in/r2/_sys/canonical-pdfs.json'));
+  assert.equal(sysBlocked, null);
+
+  // 3. Verify live dynamic `/sitemap-books.xml` & `/feed-pdfs.xml` emit ALL books + canonical PDF ONLY (excluding duplicate dark variant)
+  const sitemapXml = await renderLiveBooksSitemapXml(mockR2, ['/books/ramcharitmanas-hindi-gitapress.pdf']);
+  assert.match(sitemapXml, /https:\/\/bhav\.vrindopnishad\.in\/books\/ramcharitmanas-hindi-gitapress\.pdf/);
+  assert.match(sitemapXml, /https:\/\/bhav\.vrindopnishad\.in\/books\/newly-added-sacred-granth\.pdf/);
+  assert.match(sitemapXml, new RegExp(canonPdfKey.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+  assert.equal(sitemapXml.includes(variantPdfKey), false, 'Secondary theme PDF variant must NOT duplicate in sitemap-books.xml');
+
+  const atomXml = await renderLivePdfAtomFeedXml(mockR2, ['/books/ramcharitmanas-hindi-gitapress.pdf']);
+  assert.match(atomXml, /rel="hub" href="https:\/\/pubsubhubbub\.appspot\.com\/"/);
+  assert.match(atomXml, /श्री हित चौरासी/);
+
+  // 4. Verify <10GB Priority LRU Eviction removes ephemeral/duplicate cache BEFORE canonical PDFs and NEVER deletes books/audio/media
+  const tightLimits = {
+    freeLimitBytes: 3100,
+    hardWriteLimitBytes: 2850,
+    softEvictTriggerBytes: 2550,
+    evictTargetBytes: 2250,
+    shareMaxBytes: 700,
+    ttsMaxBytes: 700,
+    pdfMaxBytes: 900,
+  };
+  const budgetRes = await enforceR2StorageBudget(mockR2, 200, tightLimits);
+  assert.equal(budgetRes.allowed, true, `Expected allowed under limit, snapshot=${JSON.stringify(budgetRes.snapshot)}`);
+  assert.ok(budgetRes.evictedKeys.includes('generated/share/pad-1/v2-old.webp'), 'Should evict ephemeral share card first');
+  assert.ok(budgetRes.evictedKeys.includes(variantPdfKey), 'Should evict secondary PDF variant before canonical');
+  assert.ok(store.has('books/ramcharitmanas-hindi-gitapress.pdf'), 'Core books MUST never be evicted');
+  assert.ok(store.has('books/newly-added-sacred-granth.pdf'), 'All books in books/ MUST never be evicted');
+  assert.ok(store.has('audio/pad-1.mp3'), 'Core audio MUST never be evicted');
+  assert.ok(store.has('media/darshan/sample.webp'), 'Core media MUST never be evicted');
+
+  // Verify `/api/r2-stats` exposes telemetry JSON cleanly
+  const statsRes = await handleR2QuotaStatsApi(new Request('https://bhav.vrindopnishad.in/api/r2-stats'), mockR2);
+  assert.equal(statsRes.status, 200);
+  const statsJson = await statsRes.json();
+  assert.equal(statsJson.freeTierLimitBytes, 10_000_000_000);
+});

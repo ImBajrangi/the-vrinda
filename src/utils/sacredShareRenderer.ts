@@ -2065,8 +2065,36 @@ export async function renderSingleShareCardJpegBlob(
 /**
  * Pure zero-dependency PDF 1.4 binary builder wrapping 120-DPI A4 JPEG pages cleanly.
  */
+function encodePdfUtf16Hex(raw: string): string {
+  const s = String(raw || '').slice(0, 320);
+  let hex = 'FEFF';
+  for (let i = 0; i < s.length; i++) {
+    hex += s.charCodeAt(i).toString(16).padStart(4, '0').toUpperCase();
+  }
+  return `<${hex}>`;
+}
+
+function sanitizePdfAsciiLiteral(raw: string): string {
+  return String(raw || '')
+    .replace(/[^\x20-\x7E]/g, ' ')
+    .replace(/\\/g, '\\\\')
+    .replace(/\(/g, '\\(')
+    .replace(/\)/g, '\\)')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 1400);
+}
+
+interface PdfMetadataInput {
+  title?: string;
+  author?: string;
+  subject?: string;
+  keywords?: string;
+}
+
 function buildPdfFromJpegs(
-  pages: Array<{ jpegBytes: Uint8Array; width: number; height: number }>
+  pages: Array<{ jpegBytes: Uint8Array; width: number; height: number; searchableText?: string }>,
+  meta?: PdfMetadataInput
 ): Blob {
   const encoder = new TextEncoder();
   const chunks: Uint8Array[] = [];
@@ -2090,9 +2118,10 @@ function buildPdfFromJpegs(
   pushStr('%PDF-1.4\n%\xFF\xFF\xFF\xFF\n');
 
   const pageCount = pages.length;
+  const firstPageObjId = 5;
   const kidRefs: string[] = [];
   for (let i = 0; i < pageCount; i++) {
-    kidRefs.push(`${3 + i * 3} 0 R`);
+    kidRefs.push(`${firstPageObjId + i * 3} 0 R`);
   }
 
   offsets[1] = bytePos;
@@ -2101,18 +2130,36 @@ function buildPdfFromJpegs(
   offsets[2] = bytePos;
   pushStr(`2 0 obj\n<< /Type /Pages /Kids [${kidRefs.join(' ')}] /Count ${pageCount} >>\nendobj\n`);
 
+  offsets[3] = bytePos;
+  pushStr('3 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>\nendobj\n');
+
+  offsets[4] = bytePos;
+  const infoFields = [
+    `/Title ${encodePdfUtf16Hex(meta?.title || 'Vrindopnishad Sacred Scripture')}`,
+    `/Author ${encodePdfUtf16Hex(meta?.author || 'Vrindopnishad 2.0')}`,
+    `/Subject ${encodePdfUtf16Hex(meta?.subject || 'Sacred Braj & Sanatan Scripture Edition — bhav.vrindopnishad.in')}`,
+    ...(meta?.keywords ? [`/Keywords ${encodePdfUtf16Hex(meta.keywords)}`] : []),
+    `/Creator ${encodePdfUtf16Hex('Vrindopnishad 2.0 (bhav.vrindopnishad.in)')}`,
+    `/Producer ${encodePdfUtf16Hex('Vrindopnishad Sacred Archive Pipeline')}`,
+  ].join(' ');
+  pushStr(`4 0 obj\n<< ${infoFields} >>\nendobj\n`);
+
   for (let i = 0; i < pageCount; i++) {
-    const pageObj = 3 + i * 3;
-    const contentObj = 4 + i * 3;
-    const imgObj = 5 + i * 3;
-    const { jpegBytes, width, height } = pages[i];
+    const pageObj = firstPageObjId + i * 3;
+    const contentObj = pageObj + 1;
+    const imgObj = pageObj + 2;
+    const { jpegBytes, width, height, searchableText } = pages[i];
 
     offsets[pageObj] = bytePos;
     pushStr(
-      `${pageObj} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${ptW} ${ptH}] /Resources << /XObject << /Im0 ${imgObj} 0 R >> >> /Contents ${contentObj} 0 R >>\nendobj\n`
+      `${pageObj} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${ptW} ${ptH}] /Resources << /Font << /F1 3 0 R >> /XObject << /Im0 ${imgObj} 0 R >> >> /Contents ${contentObj} 0 R >>\nendobj\n`
     );
 
-    const streamCmd = `q ${ptW} 0 0 ${ptH} 0 0 cm /Im0 Do Q`;
+    const hiddenAscii = sanitizePdfAsciiLiteral(searchableText || '');
+    const textLayer = hiddenAscii
+      ? `\nBT /F1 7 Tf 3 Tr 24 14 Td (${hiddenAscii}) Tj ET`
+      : '';
+    const streamCmd = `q ${ptW} 0 0 ${ptH} 0 0 cm /Im0 Do Q${textLayer}`;
     offsets[contentObj] = bytePos;
     pushStr(
       `${contentObj} 0 obj\n<< /Length ${streamCmd.length} >>\nstream\n${streamCmd}\nendstream\nendobj\n`
@@ -2126,14 +2173,14 @@ function buildPdfFromJpegs(
     pushStr('\nendstream\nendobj\n');
   }
 
-  const totalObjs = 2 + pageCount * 3 + 1;
+  const totalObjs = firstPageObjId + pageCount * 3;
   const xrefStart = bytePos;
   pushStr(`xref\n0 ${totalObjs}\n`);
   pushStr('0000000000 65535 f \n');
   for (let id = 1; id < totalObjs; id++) {
     pushStr(`${String(offsets[id]).padStart(10, '0')} 00000 n \n`);
   }
-  pushStr(`trailer\n<< /Size ${totalObjs} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF\n`);
+  pushStr(`trailer\n<< /Size ${totalObjs} /Root 1 0 R /Info 4 0 R >>\nstartxref\n${xrefStart}\n%%EOF\n`);
 
   return new Blob(chunks as BlobPart[], { type: 'application/pdf' });
 }
@@ -2550,22 +2597,22 @@ export async function renderWholeContentPdfBlob(
   workCanvas.width = PDF_W;
   workCanvas.height = PDF_H;
   const ctx = workCanvas.getContext('2d')!;
-  const jpegPages: Array<{ jpegBytes: Uint8Array; width: number; height: number }> = [];
+  const jpegPages: Array<{ jpegBytes: Uint8Array; width: number; height: number; searchableText?: string }> = [];
   let firstPageDataUrl = '';
 
-  const commitCanvasPage = async (pIdx: number) => {
+  const commitCanvasPage = async (pIdx: number, searchableText = '') => {
     if (pIdx === 0) {
-      firstPageDataUrl = workCanvas.toDataURL('image/jpeg', 0.85);
+      firstPageDataUrl = workCanvas.toDataURL('image/jpeg', 0.82);
     }
     const blob = await new Promise<Blob>((resolve, reject) => {
       workCanvas.toBlob(
         (b) => (b ? resolve(b) : reject(new Error('Failed to render PDF page'))),
         'image/jpeg',
-        0.86
+        0.81
       );
     });
     const buf = new Uint8Array(await blob.arrayBuffer());
-    jpegPages.push({ jpegBytes: buf, width: PDF_W, height: PDF_H });
+    jpegPages.push({ jpegBytes: buf, width: PDF_W, height: PDF_H, searchableText });
     options.onProgress?.(pIdx + 1, totalPages);
     if (pIdx < totalPages - 1) {
       await yieldControl();
@@ -2588,7 +2635,15 @@ export async function renderWholeContentPdfBlob(
         verses.length,
         options
       );
-      await commitCanvasPage(globalPageIndex);
+      const coverSearchText = [
+        transliterateDevanagari(docTitle),
+        transliterateDevanagari(subtitle || ''),
+        payload.scriptureName ? transliterateDevanagari(payload.scriptureName) : '',
+        payload.shareUrl,
+      ]
+        .filter(Boolean)
+        .join(' | ');
+      await commitCanvasPage(globalPageIndex, coverSearchText);
       globalPageIndex++;
     }
 
@@ -2664,12 +2719,35 @@ export async function renderWholeContentPdfBlob(
         }
       }
 
-      await commitCanvasPage(globalPageIndex);
+      const pageSearchText = poetryPagesOps[p]
+        .map((op) => {
+          if (op.type === 'verseLine' || op.type === 'meaningLine') return transliterateDevanagari(op.text);
+          if (op.type === 'romanLine') return op.text;
+          if (op.type === 'capsule') return transliterateDevanagari(op.label);
+          return '';
+        })
+        .filter(Boolean)
+        .concat(payload.shareUrl)
+        .join(' | ');
+      await commitCanvasPage(globalPageIndex, pageSearchText);
       globalPageIndex++;
     }
 
     return {
-      blob: buildPdfFromJpegs(jpegPages),
+      blob: buildPdfFromJpegs(jpegPages, {
+        title: `${docTitle}${payload.author ? ` — ${payload.author}` : ''}`,
+        author: payload.author || payload.scriptureName || 'Vrindopnishad',
+        subject: `${payload.scriptureName} • ${payload.shareUrl}`,
+        keywords: [
+          docTitle,
+          transliterateDevanagari(docTitle),
+          payload.author || '',
+          payload.raga ? `Raga ${payload.raga}` : '',
+          'Vrindopnishad',
+        ]
+          .filter(Boolean)
+          .join(', '),
+      }),
       pageCount: jpegPages.length,
       includedVerses: verses.length,
       firstPageDataUrl,

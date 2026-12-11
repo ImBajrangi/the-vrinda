@@ -11,6 +11,8 @@ Allow: /llms.txt
 Allow: /llms-full.txt
 Allow: /.well-known/
 Disallow: /api/tts
+Disallow: /api/r2-cache
+Disallow: /api/r2-stats
 Disallow: /api/music/
 Disallow: /api/admin/
 Disallow: /api/bot-chat
@@ -99,6 +101,7 @@ Sitemap: https://bhav.vrindopnishad.in/sitemap.xml
 Sitemap: https://bhav.vrindopnishad.in/sitemap-books.xml
 Sitemap: https://bhav.vrindopnishad.in/sitemap-images.xml
 Sitemap: https://bhav.vrindopnishad.in/feed.xml
+Sitemap: https://bhav.vrindopnishad.in/feed-pdfs.xml
 Sitemap: https://path.vrindopnishad.in/sitemap.xml
 Sitemap: https://path.vrindopnishad.in/sitemap-path-images.xml
 Sitemap: https://path.vrindopnishad.in/feed-path.xml

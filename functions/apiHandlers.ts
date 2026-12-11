@@ -18,6 +18,32 @@ import {
   normalizeSearchText,
   scoreCandidateTextMatch,
 } from '../src/utils/searchPhonetics';
+import {
+  DEFAULT_R2_QUOTA,
+  dispatchNewPdfIndexingHooks,
+  enforceR2StorageBudget,
+  getR2QuotaSnapshot,
+  handleR2QuotaStatsApi,
+  loadCanonicalPdfMap,
+  registerGeneratedPdfForIndexing,
+  renderLiveBooksSitemapXml,
+  renderLivePdfAtomFeedXml,
+  toPublicPdfUrl,
+  type CanonicalPdfEntry,
+  type R2ListResultLike,
+} from './r2PdfIndexAndQuota';
+
+export {
+  DEFAULT_R2_QUOTA,
+  enforceR2StorageBudget,
+  getR2QuotaSnapshot,
+  handleR2QuotaStatsApi,
+  loadCanonicalPdfMap,
+  renderLiveBooksSitemapXml,
+  renderLivePdfAtomFeedXml,
+  toPublicPdfUrl,
+  type CanonicalPdfEntry,
+};
 
 export interface EdgeExecutionContext {
   waitUntil: (promise: Promise<any>) => void;
@@ -27,6 +53,7 @@ export interface R2ObjectHeadLike {
   size?: number;
   range?: { offset: number; length: number };
   httpMetadata?: { contentType?: string; cacheControl?: string };
+  customMetadata?: Record<string, string>;
   httpEtag?: string;
 }
 
@@ -43,12 +70,15 @@ export interface R2BucketLike {
     value: ReadableStream<Uint8Array> | ArrayBuffer | ArrayBufferView | string,
     options?: { httpMetadata?: { contentType?: string; cacheControl?: string }; customMetadata?: Record<string, string> }
   ) => Promise<unknown>;
+  list?: (options?: { prefix?: string; limit?: number; cursor?: string; include?: Array<'httpMetadata' | 'customMetadata'> }) => Promise<R2ListResultLike>;
+  delete?: (keys: string | string[]) => Promise<void>;
 }
 
 export interface EdgeEnv {
   GROQ_API_KEY?: string;
   VITE_GROQ_API_KEY?: string;
   GNANI_API_KEY?: string;
+  GOOGLE_INDEXING_SA_JSON?: string;
   SUPABASE_URL?: string;
   VITE_SUPABASE_URL?: string;
   SUPABASE_ANON_KEY?: string;
@@ -465,12 +495,13 @@ const recentR2WriteTimestamps = new Map<string, number>();
  */
 export async function handleR2ArtifactCacheApi(
   request: Request,
-  env: EdgeEnv
+  env: EdgeEnv,
+  ctx?: EdgeExecutionContext
 ): Promise<Response> {
   const cors = {
     ...getAllowedOriginHeaders(request),
     'Access-Control-Allow-Methods': 'GET, HEAD, PUT, POST, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type, X-Cache-Key',
+    'Access-Control-Allow-Headers': 'Content-Type, X-Cache-Key, X-Pdf-Title, X-Pdf-Author, X-Pdf-Source-Url, X-Pdf-Canonical',
   };
 
   if (request.method === 'OPTIONS') {
@@ -618,6 +649,48 @@ export async function handleR2ArtifactCacheApi(
     );
   }
 
+  // Enforce strict < 10.00 GB monthly R2 storage ceiling BEFORE persisting new object
+  if (r2Bucket.list) {
+    const quotaCheck = await enforceR2StorageBudget(r2Bucket, buf.byteLength);
+    if (!quotaCheck.allowed) {
+      return Response.json(
+        {
+          error: 'R2 10GB free-tier budget ceiling reached; keeping core repository safe.',
+          totalBytes: quotaCheck.snapshot.totalBytes,
+          limitBytes: DEFAULT_R2_QUOTA.hardWriteLimitBytes,
+        },
+        { status: 507, headers: { ...cors, 'Cache-Control': 'no-store' } }
+      );
+    }
+  }
+
+  const decodeHeaderSafe = (raw: string | null, maxLen: number): string => {
+    const val = (raw || '').trim();
+    if (!val) return '';
+    try {
+      return decodeURIComponent(val).trim().slice(0, maxLen);
+    } catch {
+      return val.slice(0, maxLen);
+    }
+  };
+
+  let pdfIndexMeta: { indexable: boolean; canonicalKey: string; slug: string } | null = null;
+  const pdfTitle = decodeHeaderSafe(request.headers.get('X-Pdf-Title'), 180);
+  const pdfAuthor = decodeHeaderSafe(request.headers.get('X-Pdf-Author'), 120);
+  const pdfSourceUrl = decodeHeaderSafe(request.headers.get('X-Pdf-Source-Url'), 260);
+  const explicitCanonical = request.headers.get('X-Pdf-Canonical') === '1';
+
+  if (isPdf && cleanKey.startsWith('generated/pdf/')) {
+    pdfIndexMeta = await registerGeneratedPdfForIndexing(r2Bucket, {
+      key: cleanKey,
+      bytes: buf.byteLength,
+      title: pdfTitle || undefined,
+      author: pdfAuthor || undefined,
+      sourceUrl: pdfSourceUrl || undefined,
+      explicitCanonical,
+    });
+  }
+
   await r2Bucket.put(cleanKey, buf, {
     httpMetadata: {
       contentType,
@@ -626,8 +699,31 @@ export async function handleR2ArtifactCacheApi(
     customMetadata: {
       source: 'client-generated',
       cachedAt: String(now),
+      ...(pdfIndexMeta
+        ? {
+            indexable: pdfIndexMeta.indexable ? '1' : '0',
+            canonicalKey: pdfIndexMeta.canonicalKey,
+            slug: pdfIndexMeta.slug,
+            ...(pdfTitle ? { title: pdfTitle } : {}),
+            ...(pdfAuthor ? { author: pdfAuthor } : {}),
+            ...(pdfSourceUrl ? { sourceUrl: pdfSourceUrl } : {}),
+          }
+        : {}),
     },
   });
+
+  if (pdfIndexMeta?.indexable) {
+    const publicUrl = toPublicPdfUrl(cleanKey);
+    const hookPromise = dispatchNewPdfIndexingHooks(publicUrl, env);
+    if (ctx?.waitUntil) {
+      ctx.waitUntil(hookPromise);
+    } else {
+      void hookPromise;
+    }
+  } else if (r2Bucket.list) {
+    const refreshQuota = getR2QuotaSnapshot(r2Bucket, true).catch(() => {});
+    if (ctx?.waitUntil) ctx.waitUntil(refreshQuota);
+  }
 
   if (recentR2WriteTimestamps.size > 512) {
     recentR2WriteTimestamps.clear();
@@ -639,9 +735,15 @@ export async function handleR2ArtifactCacheApi(
       ok: true,
       status: 'stored',
       key: cleanKey,
-      url: `/r2/${cleanKey}`,
+      url: toPublicPdfUrl(cleanKey, ''),
       bytes: buf.byteLength,
       contentType,
+      ...(pdfIndexMeta
+        ? {
+            indexable: pdfIndexMeta.indexable,
+            canonicalUrl: toPublicPdfUrl(pdfIndexMeta.canonicalKey),
+          }
+        : {}),
     },
     { status: 201, headers: { ...cors, 'Cache-Control': 'no-store' } }
   );
@@ -660,6 +762,7 @@ export async function tryServeFromR2(
   if (!r2Bucket || !objectKey) return null;
   try {
     const cleanKey = objectKey.replace(/^\/+/, '');
+    if (cleanKey.startsWith('_sys/')) return null;
     const isHead = request?.method === 'HEAD';
     const hasRangeHeader = !isHead && Boolean(request?.headers?.get('range'));
     const obj: R2ObjectHeadLike | R2ObjectBodyLike | null = isHead && r2Bucket.head
@@ -696,13 +799,18 @@ export async function tryServeFromR2(
       const fileName = cleanKey.split('/').pop() || 'vrindopnishad-granth.pdf';
       const wantsDownload = request ? new URL(request.url).searchParams.get('download') === '1' : false;
       const origin = request ? new URL(request.url).origin : 'https://bhav.vrindopnishad.in';
-      const canonicalPdfUrl = `${origin}/${cleanKey}`;
+      const isSecondaryVariant =
+        obj.customMetadata?.indexable === '0' && Boolean(obj.customMetadata?.canonicalKey);
+      const canonicalTarget = isSecondaryVariant
+        ? String(obj.customMetadata!.canonicalKey)
+        : cleanKey;
+      const canonicalPdfUrl = toPublicPdfUrl(canonicalTarget, origin);
       headers['Content-Disposition'] = wantsDownload
         ? `attachment; filename="${fileName}"`
         : `inline; filename="${fileName}"`;
       headers['X-Content-Type-Options'] = 'nosniff';
       headers['Link'] = `<${canonicalPdfUrl}>; rel="canonical"`;
-      headers['X-Robots-Tag'] = wantsDownload ? 'noindex, nofollow' : 'all';
+      headers['X-Robots-Tag'] = wantsDownload || isSecondaryVariant ? 'noindex, nofollow' : 'all';
     } else if (ext === 'webp' || ext === 'png' || ext === 'jpg' || ext === 'jpeg') {
       const origin = request ? new URL(request.url).origin : 'https://bhav.vrindopnishad.in';
       headers['X-Content-Type-Options'] = 'nosniff';

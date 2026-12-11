@@ -133,7 +133,12 @@ async function resolveOrGeneratePdfBook(
     onProgress: options.onProgress,
   });
   if (pdfKey) {
-    void uploadGeneratedArtifactToR2(pdfKey, built.blob);
+    void uploadGeneratedArtifactToR2(pdfKey, built.blob, {
+      pdfTitle: activePayload.fullDocumentTitle || activePayload.title || activePayload.scriptureName,
+      pdfAuthor: activePayload.author || activePayload.scriptureName,
+      pdfSourceUrl: activePayload.shareUrl,
+      pdfCanonical: options.theme === 'parchment' && options.includeMeaning && !options.includeRoman && !options.backgroundImageUrl,
+    });
   }
   return built;
 }

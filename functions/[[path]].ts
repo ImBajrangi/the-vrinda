@@ -55,9 +55,16 @@ import {
   handleTtsApi,
   handleHybridSearchApi,
   handleR2ArtifactCacheApi,
+  handleR2QuotaStatsApi,
+  loadCanonicalPdfMap,
+  renderLiveBooksSitemapXml,
+  renderLivePdfAtomFeedXml,
+  toPublicPdfUrl,
   tryServeFromR2,
+  type CanonicalPdfEntry,
   type EdgeEnv,
 } from './apiHandlers';
+import { PUSTAKALAYA_BOOKS } from '../src/data/pustakalayaCatalog';
 import { handleMusicApi } from './musicApiHandlers';
 import { handlePosterAndEmbedRequest } from './seoPosterAndEmbed';
 import {
@@ -1336,7 +1343,10 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     return handleTtsApi(request, context.env, context);
   }
   if (pathname === '/api/r2-cache') {
-    return handleR2ArtifactCacheApi(request, context.env);
+    return handleR2ArtifactCacheApi(request, context.env, context);
+  }
+  if (pathname === '/api/r2-stats') {
+    return handleR2QuotaStatsApi(request, context.env.VRIND_R2 || context.env.vrindopnishad_media);
   }
   if (pathname === '/api/search') {
     return handleHybridSearchApi(request, context.env, context, EDGE_CACHE_VERSION);
@@ -1480,6 +1490,8 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
       'Allow: /llms-full.txt',
       'Allow: /.well-known/',
       'Disallow: /api/tts',
+      'Disallow: /api/r2-cache',
+      'Disallow: /api/r2-stats',
       'Disallow: /api/music/',
       'Disallow: /api/admin/',
       'Disallow: /api/bot-chat',
@@ -1570,6 +1582,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
           'Sitemap: https://bhav.vrindopnishad.in/sitemap-books.xml',
           'Sitemap: https://bhav.vrindopnishad.in/sitemap-images.xml',
           'Sitemap: https://bhav.vrindopnishad.in/feed.xml',
+          'Sitemap: https://bhav.vrindopnishad.in/feed-pdfs.xml',
           'Sitemap: https://path.vrindopnishad.in/sitemap-path.xml',
           '',
           'Host: https://bhav.vrindopnishad.in',
@@ -1592,6 +1605,41 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
         'Cache-Control': 'public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400',
       },
     });
+  }
+
+  // Live Dynamic R2 Books & User-Generated Canonical PDF Sitemap + WebSub Atom Feed
+  if (pathname === '/sitemap-books.xml' || pathname === '/feed-pdfs.xml') {
+    const r2Bucket = context.env.VRIND_R2 || context.env.vrindopnishad_media;
+    const isFeed = pathname === '/feed-pdfs.xml';
+    const staticPdfPaths = PUSTAKALAYA_BOOKS.flatMap((b) => b.volumes.map((v) => v.pdfPath));
+    const popCache =
+      request.method === 'GET' && typeof caches !== 'undefined' && (caches as any).default
+        ? ((caches as any).default as Cache)
+        : null;
+    const popKey = new Request(`https://bhav.vrindopnishad.in${pathname}`, { method: 'GET' });
+    if (popCache) {
+      try {
+        const hit = await popCache.match(popKey);
+        if (hit) return hit;
+      } catch {}
+    }
+
+    const xml = isFeed
+      ? await renderLivePdfAtomFeedXml(r2Bucket, staticPdfPaths)
+      : await renderLiveBooksSitemapXml(r2Bucket, staticPdfPaths);
+
+    const xmlRes = new Response(request.method === 'HEAD' ? null : xml, {
+      status: 200,
+      headers: {
+        'Content-Type': isFeed ? 'application/atom+xml; charset=UTF-8' : 'application/xml; charset=UTF-8',
+        'Cache-Control': 'public, max-age=1800, s-maxage=1800, stale-while-revalidate=3600',
+        'X-Robots-Tag': 'noindex, follow',
+      },
+    });
+    if (popCache && request.method === 'GET') {
+      context.waitUntil(popCache.put(popKey, xmlRes.clone()).catch(() => {}));
+    }
+    return xmlRes;
   }
 
   // 3. Intelligent Sitemap Routing & Fix for .xml.gz encoding error
@@ -2340,6 +2388,14 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
       hasPrerenderedStaticRoot = true;
     }
 
+    const r2PdfMap: Record<string, CanonicalPdfEntry> = await loadCanonicalPdfMap(
+      context.env.VRIND_R2 || context.env.vrindopnishad_media
+    ).catch((): Record<string, CanonicalPdfEntry> => ({}));
+    const r2PadPdfEntry =
+      r2PdfMap[canonicalPadSlug] ||
+      r2PdfMap[cleanPadId] ||
+      r2PdfMap[effectiveSlug];
+
     const padPosterUrl = `${bhavCanonicalDomain}/poster/pad/${encodeURIComponent(canonicalPadSlug)}`;
     const padPosterImageObject = {
       '@type': 'ImageObject',
@@ -2555,6 +2611,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
           <a href="#pad-bhavarth" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; background: #fff; border: 1px solid #fde68a; color: #78350f; border-radius: 9999px; text-decoration: none; font-size: 0.85rem; font-weight: 600;">
             <span>भावार्थ व साधना</span>
           </a>
+          ${r2PadPdfEntry ? `<a href="${escapeHtml(toPublicPdfUrl(r2PadPdfEntry.key, canonicalBaseDomain))}" type="application/pdf" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; background: #fff; border: 1px solid #d97706; color: #92400e; border-radius: 9999px; text-decoration: none; font-size: 0.85rem; font-weight: 600;"><span>पावन PDF पुस्तक पढ़ें</span></a>` : ''}
         </div>
 
         <!-- Spiritual Essence Card (Dynamically Derived from Verse, Saint Tradition, Theme & Grantha) -->

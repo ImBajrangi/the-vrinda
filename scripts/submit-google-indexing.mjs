@@ -19,14 +19,19 @@ const projectRoot = path.resolve(__dirname, '..');
 
 const HUB_URL = 'https://pubsubhubbub.appspot.com/';
 const BHAV_FEED_URL = 'https://bhav.vrindopnishad.in/feed.xml';
+const BHAV_PDF_FEED_URL = 'https://bhav.vrindopnishad.in/feed-pdfs.xml';
 const PATH_FEED_URL = 'https://path.vrindopnishad.in/feed-path.xml';
 
 /**
- * 1. Ping Google's PubSubHubbub / WebSub Live Hub for both domains
+ * 1. Ping Google's PubSubHubbub / WebSub Live Hub for both domains (HTML + Live R2 PDF feed)
  */
 async function pingGoogleWebSub() {
   console.log('⚡ Pinging Google PubSubHubbub Hub with live feed URLs...');
-  for (const [domain, feedUrl] of [['bhav.vrindopnishad.in', BHAV_FEED_URL], ['path.vrindopnishad.in', PATH_FEED_URL]]) {
+  for (const [domain, feedUrl] of [
+    ['bhav.vrindopnishad.in', BHAV_FEED_URL],
+    ['bhav.vrindopnishad.in (PDFs)', BHAV_PDF_FEED_URL],
+    ['path.vrindopnishad.in', PATH_FEED_URL],
+  ]) {
     try {
       const params = new URLSearchParams();
       params.append('hub.mode', 'publish');
@@ -201,7 +206,18 @@ async function main() {
       'https://path.vrindopnishad.in/grantha/durga-saptashati',
     ]);
 
-    // Priority: Submit all 11 Cloudflare R2 PDFs directly for Googlebot Indexing
+    // Priority: Fetch ALL live R2 PDFs from /sitemap-books.xml (books/* + new generated canonical PDFs)
+    try {
+      const liveRes = await fetch('https://bhav.vrindopnishad.in/sitemap-books.xml');
+      if (liveRes.ok) {
+        const xml = await liveRes.text();
+        for (const m of xml.matchAll(/<loc>(https:\/\/bhav\.vrindopnishad\.in\/(?:books|r2\/generated\/pdf)\/[^<]+\.pdf)<\/loc>/g)) {
+          targetSet.add(m[1].replace(/&amp;/g, '&'));
+        }
+      }
+    } catch {}
+
+    // Local fallback: Submit all 11 curated Cloudflare R2 PDFs from catalog
     const pustakalayaFile = path.resolve(projectRoot, 'src/data/pustakalayaCatalog.ts');
     if (fs.existsSync(pustakalayaFile)) {
       const catSrc = fs.readFileSync(pustakalayaFile, 'utf-8');

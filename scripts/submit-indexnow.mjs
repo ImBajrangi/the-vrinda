@@ -67,7 +67,26 @@ export async function runIndexNowSubmission() {
     return fs.existsSync(p) ? extractUrls(p) : [];
   };
 
+  const fetchLiveUrls = async (url) => {
+    try {
+      const res = await fetch(url);
+      if (!res.ok) return [];
+      const xml = await res.text();
+      const out = [];
+      const regex = /<loc>(https:\/\/[^<]+)<\/loc>/g;
+      let m;
+      while ((m = regex.exec(xml)) !== null) {
+        out.push(m[1].replace(/&amp;/g, '&'));
+      }
+      return out;
+    } catch {
+      return [];
+    }
+  };
+
+  const liveBooksUrls = await fetchLiveUrls('https://bhav.vrindopnishad.in/sitemap-books.xml');
   const bhavUrls = [
+    ...liveBooksUrls,
     ...safeUrls('public/sitemap-books.xml'),
     ...safeUrls('public/sitemap-main.xml'),
     ...safeUrls('public/sitemap-granthas.xml'),

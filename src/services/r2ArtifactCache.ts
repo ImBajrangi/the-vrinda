@@ -188,7 +188,18 @@ export async function headR2Artifact(r2Key: string): Promise<boolean> {
   }
 }
 
-export function uploadGeneratedArtifactToR2(r2Key: string | null, blob: Blob): Promise<boolean> {
+export interface ArtifactUploadMetadata {
+  pdfTitle?: string;
+  pdfAuthor?: string;
+  pdfSourceUrl?: string;
+  pdfCanonical?: boolean;
+}
+
+export function uploadGeneratedArtifactToR2(
+  r2Key: string | null,
+  blob: Blob,
+  meta?: ArtifactUploadMetadata
+): Promise<boolean> {
   if (typeof window === 'undefined' || !r2Key || !blob || blob.size < 64) {
     return Promise.resolve(false);
   }
@@ -206,6 +217,12 @@ export function uploadGeneratedArtifactToR2(r2Key: string | null, blob: Blob): P
   const existing = sessionInFlightUploads.get(r2Key);
   if (existing) return existing;
 
+  const extraHeaders: Record<string, string> = {};
+  if (meta?.pdfTitle) extraHeaders['X-Pdf-Title'] = encodeURIComponent(meta.pdfTitle.slice(0, 180));
+  if (meta?.pdfAuthor) extraHeaders['X-Pdf-Author'] = encodeURIComponent(meta.pdfAuthor.slice(0, 120));
+  if (meta?.pdfSourceUrl) extraHeaders['X-Pdf-Source-Url'] = encodeURIComponent(meta.pdfSourceUrl.slice(0, 260));
+  if (meta?.pdfCanonical) extraHeaders['X-Pdf-Canonical'] = '1';
+
   const task = (async () => {
     try {
       const res = await fetch(`/api/r2-cache?key=${encodeURIComponent(r2Key)}`, {
@@ -214,6 +231,7 @@ export function uploadGeneratedArtifactToR2(r2Key: string | null, blob: Blob): P
         headers: {
           'Content-Type': blob.type || 'application/octet-stream',
           'X-Cache-Key': r2Key,
+          ...extraHeaders,
         },
         body: blob,
       });
@@ -223,7 +241,7 @@ export function uploadGeneratedArtifactToR2(r2Key: string | null, blob: Blob): P
         r2WriteEndpointUnavailable = true;
         return false;
       }
-      if (!res.ok) return false;
+      if (res.status === 507 || !res.ok) return false;
 
       const ctype = (res.headers.get('Content-Type') || '').toLowerCase();
       if (!ctype.includes('application/json')) {
