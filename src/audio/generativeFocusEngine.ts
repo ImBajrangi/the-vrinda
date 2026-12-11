@@ -119,16 +119,16 @@ export const FOCUS_MODE_PRESETS: readonly FocusModePreset[] = [
     pulseBpm: null,
     bedCutoffHz: 980,
     maxMelodyDensity01: 0.62,
-    defaultMix: { bed: 0.44, texture: 0.22, melody: 0.72, noise: 0.14 },
+    defaultMix: { bed: 0.26, texture: 0.22, melody: 0.78, noise: 0.08 },
     readingSafe: true,
   },
   {
     id: 'creative',
     title: 'Creative',
     titleHi: 'सृजन प्रवाह',
-    tagline: 'Kaherva 8 groove, nylon guitar arpeggios, bass & Bansuri Bandish flow',
+    tagline: 'Courtyard rain, sparse acoustic fingerpicking, moving bass & Bansuri breath',
     evidenceTag: 'EXPERIMENTAL',
-    evidenceNote: 'Composed Sthayi-Antara-Taan-Tihai phrasing with moving bass and Kaherva rhythm for creative energy.',
+    evidenceNote: 'Spacious Sthayi-Antara phrasing with 4-bar Viram breaths, warm Kaherva pulse and physical rain.',
     scale: 'lydian-soft',
     rootMidi: 53, // F3
     chordDegrees: [
@@ -137,17 +137,17 @@ export const FOCUS_MODE_PRESETS: readonly FocusModePreset[] = [
       [3, 5, 1, 2], // Cmaj9
       [4, 0, 2, 3], // Dm9
     ],
-    chordCycleSec: 12,
+    chordCycleSec: 14,
     primaryInstrument: 'nylon-guitar',
     secondaryInstrument: 'harp',
     accentInstrument: 'flute-ney',
     textureKind: 'soft-rain',
-    noiseKind: 'pink',
-    pulseBpm: 74,
+    noiseKind: 'brown',
+    pulseBpm: 60,
     taalId: 'kaherva-8',
-    bedCutoffHz: 1320,
-    maxMelodyDensity01: 0.78,
-    defaultMix: { bed: 0.24, texture: 0.12, melody: 0.86, noise: 0.04 },
+    bedCutoffHz: 1120,
+    maxMelodyDensity01: 0.68,
+    defaultMix: { bed: 0.16, texture: 0.28, melody: 0.86, noise: 0.04 },
     readingSafe: false,
   },
   {
@@ -197,11 +197,11 @@ export const FOCUS_MODE_PRESETS: readonly FocusModePreset[] = [
     secondaryInstrument: 'marimba',
     accentInstrument: 'singing-bowl',
     textureKind: 'soft-rain',
-    noiseKind: 'pink',
+    noiseKind: 'brown',
     pulseBpm: null,
-    bedCutoffHz: 860,
+    bedCutoffHz: 820,
     maxMelodyDensity01: 0.56,
-    defaultMix: { bed: 0.44, texture: 0.34, melody: 0.70, noise: 0.10 },
+    defaultMix: { bed: 0.22, texture: 0.48, melody: 0.76, noise: 0.03 },
     readingSafe: true,
   },
   {
@@ -757,6 +757,50 @@ class GenerativeFocusEngineController implements LayerMixer {
     melodyGain.connect(spectralCeiling);
     noiseGain.connect(spectralCeiling);
 
+    // Wide stereo diffusion tail for Focus melodies (L: 310ms, R: 465ms, warm 1.2 kHz rolloff)
+    const spaceNodes: AudioNode[] = [];
+    if (typeof ctx.createDelay === 'function') {
+      const dL = ctx.createDelay(1.0);
+      dL.delayTime.setValueAtTime(0.31, now);
+      const dR = ctx.createDelay(1.0);
+      dR.delayTime.setValueAtTime(0.465, now);
+      const spaceLpf = ctx.createBiquadFilter();
+      spaceLpf.type = 'lowpass';
+      spaceLpf.frequency.setValueAtTime(1220, now);
+      spaceLpf.Q.setValueAtTime(0.55, now);
+      const wL = ctx.createGain();
+      wL.gain.setValueAtTime(0.28, now);
+      const wR = ctx.createGain();
+      wR.gain.setValueAtTime(0.24, now);
+      const fb = ctx.createGain();
+      fb.gain.setValueAtTime(0.22, now);
+
+      melodyGain.connect(dL);
+      melodyGain.connect(dR);
+      dL.connect(spaceLpf);
+      spaceLpf.connect(wL);
+      spaceLpf.connect(fb);
+      fb.connect(dR);
+
+      if (typeof ctx.createStereoPanner === 'function') {
+        const pL = ctx.createStereoPanner();
+        pL.pan.setValueAtTime(-0.64, now);
+        const pR = ctx.createStereoPanner();
+        pR.pan.setValueAtTime(0.64, now);
+        wL.connect(pL);
+        pL.connect(spectralCeiling);
+        dR.connect(wR);
+        wR.connect(pR);
+        pR.connect(spectralCeiling);
+        spaceNodes.push(pL, pR);
+      } else {
+        wL.connect(spectralCeiling);
+        dR.connect(wR);
+        wR.connect(spectralCeiling);
+      }
+      spaceNodes.push(dL, dR, spaceLpf, wL, wR, fb);
+    }
+
     this.activeLayerGains = { bed: bedGain, texture: textureGain, melody: melodyGain, noise: noiseGain };
 
     // 1. Harmonic Pad & Tonic/Fifth Drone Bed (pure Just-Intonation ratios anchored to tonicHz)
@@ -867,16 +911,35 @@ class GenerativeFocusEngineController implements LayerMixer {
       const evo = computeSessionEvolution(elapsedMin, this.state.evolveOverTime);
       const effDensity = preset.maxMelodyDensity01 * evo.densityMultiplier;
 
-      // Wake-from-sleep guard: never burst-catch-up dozens of missed notes
-      if (nextPrimaryMotifTime < nowSec - 1.0) nextPrimaryMotifTime = nowSec + 0.12;
-      if (nextColorPluckTime < nowSec - 1.0) nextColorPluckTime = nowSec + 0.45;
-      if (nextAccentTime < nowSec - 1.0) nextAccentTime = nowSec + 0.9;
-      if (nextChordTime < nowSec - 1.0) nextChordTime = nowSec + 1.5;
-      if (nextGridStepTime < nowSec - 0.8) nextGridStepTime = nowSec + 0.06;
+      const skipStaleClock = (nextTime: number, stride: number): number => {
+        if (nextTime >= nowSec - 0.035) return nextTime;
+        const missed = Math.max(1, Math.ceil((nowSec + 0.04 - nextTime) / Math.max(0.05, stride)));
+        return nextTime + missed * stride;
+      };
+
+      // Wake-from-sleep & visibility-change anti-clutter guard: skip overdue events instead of bursting!
+      nextChordTime = skipStaleClock(nextChordTime, preset.chordCycleSec);
+      const primaryStride = preset.id === 'deep-work' ? 2.4 : preset.id === 'calm-break' ? 2.8 : 17 / 3;
+      nextPrimaryMotifTime = skipStaleClock(nextPrimaryMotifTime, primaryStride);
+      const secondaryStride = preset.id === 'deep-work' ? 4.2 : 23 / 3;
+      nextColorPluckTime = skipStaleClock(nextColorPluckTime, secondaryStride);
+      nextAccentTime = skipStaleClock(nextAccentTime, 29);
 
       // RHYTHMIC AUTONOMOUS SONG PATH (`creative` with Taal Cycle: Sthayi -> Antara -> Taan -> Tihai + Guitar + Bass + Taal)
       if (taalSpec && stepSec > 0) {
-        while (nextGridStepTime < horizon) {
+        if (nextGridStepTime < nowSec - 0.035) {
+          const missed = Math.max(1, Math.ceil((nowSec + 0.04 - nextGridStepTime) / stepSec));
+          const prevBar = Math.floor(gridStepCount / totalGridSteps);
+          gridStepCount += missed;
+          nextGridStepTime += missed * stepSec;
+          const newBar = Math.floor(gridStepCount / totalGridSteps);
+          if (newBar !== prevBar) {
+            composedBar = composeNextAvartan(newBar, grammar, totalGridSteps, rand);
+          }
+        }
+        let stepsThisTick = 0;
+        while (nextGridStepTime < horizon && stepsThisTick < 12) {
+          stepsThisTick += 1;
           const barIdx = Math.floor(gridStepCount / totalGridSteps);
           const stepInBar = gridStepCount % totalGridSteps;
           if (stepInBar === 0 && gridStepCount > 0) {
@@ -897,86 +960,80 @@ class GenerativeFocusEngineController implements LayerMixer {
 
           if (activeMix.melody > 0.01 || this.state.layerMix.melody > 0.01) {
             const tStep = Math.max(ctx.currentTime + 0.01, nextGridStepTime);
-            // 1. Authentic Tabla Kaherva 8 Theka (16 eighth-note slots + pre-Sam fills)
+            const barIndex = Math.floor(gridStepCount / totalGridSteps);
+            const isBreathBar = barIndex % 4 === 3;
+            // 1. Spacious Kaherva Heartbeat (4-bar Viram rest pauses drums so open air breathes)
             const KAHERVA_TH: ReadonlyArray<{ bol: TablaStrokeKind; vel: number } | null> = [
-              { bol: 'dha', vel: 0.86 }, null,
-              { bol: 'ge', vel: 0.48 }, { bol: 'ka', vel: 0.24 },
-              { bol: 'na', vel: 0.62 }, null,
-              { bol: 'tin', vel: 0.46 }, { bol: 'ge', vel: 0.36 },
-              { bol: 'na', vel: 0.68 }, null,
-              { bol: 'ka', vel: 0.32 }, { bol: 'tir', vel: 0.26 },
-              { bol: 'dhin', vel: 0.76 }, { bol: 'kit', vel: 0.3 },
-              { bol: 'na', vel: 0.54 }, { bol: 'ge', vel: 0.42 },
+              { bol: 'dha', vel: 0.66 }, null,
+              null, null,
+              { bol: 'na', vel: 0.36 }, null,
+              null, null,
+              { bol: 'tin', vel: 0.44 }, null,
+              null, null,
+              { bol: 'dhin', vel: 0.52 }, null,
+              null, { bol: 'ge', vel: 0.28 },
             ];
-            const kHit = KAHERVA_TH[stepInBar];
+            const kHit = isBreathBar ? null : KAHERVA_TH[stepInBar];
             if (kHit && evo.densityMultiplier > 0.4) {
               scheduledNotes += 1;
               triggerRealTablaStroke(ctx, melodyGain, {
-                startTime: tStep + (stepInBar % 2 === 1 ? 0.006 : 0),
-                velocity01: Math.min(0.88, kHit.vel * evo.densityMultiplier),
+                startTime: tStep + (stepInBar % 2 === 1 ? 0.008 : 0),
+                velocity01: Math.min(0.74, kHit.vel * evo.densityMultiplier),
                 bol: kHit.bol,
                 dayanSaHz: tonicHz * 2,
                 seed: gridStepCount * 19 + 3,
                 tracker,
               });
             }
-            for (const fill of composedBar.fillBols) {
-              if (fill.stepFraction >= stepInBar && fill.stepFraction < stepInBar + 1) {
-                scheduledNotes += 1;
-                triggerRealTablaStroke(ctx, melodyGain, {
-                  startTime: tStep + (fill.stepFraction - stepInBar) * stepSec,
-                  velocity01: fill.velocity,
-                  bol: fill.bolKind as TablaStrokeKind,
-                  dayanSaHz: tonicHz * 2,
-                  seed: gridStepCount * 29 + 5,
-                  tracker,
-                });
+            if (barIndex % 4 === 2) {
+              for (const fill of composedBar.fillBols) {
+                if (fill.stepFraction >= stepInBar && fill.stepFraction < stepInBar + 1) {
+                  scheduledNotes += 1;
+                  triggerRealTablaStroke(ctx, melodyGain, {
+                    startTime: tStep + (fill.stepFraction - stepInBar) * stepSec,
+                    velocity01: fill.velocity * 0.65,
+                    bol: fill.bolKind as TablaStrokeKind,
+                    dayanSaHz: tonicHz * 2,
+                    seed: gridStepCount * 29 + 5,
+                    tracker,
+                  });
+                }
               }
             }
-            // 2. Moving Warm Bassline + Staggered Real Acoustic Guitar Strums & Arpeggios
+            // 2. Warm Moving Bassline + Open Fingerstyle Guitar Arpeggio (lets strings ring naturally)
             for (const bEv of composedBar.bass) {
-              if (bEv.stepOffset === stepInBar) {
-                scheduleVoice('felt-piano', degreeToFreq(bEv.degree, bEv.octaveOffset), tStep, bEv.durationSteps * stepSec, bEv.velocity * 0.72, 0, -0.04);
+              if (bEv.stepOffset === stepInBar && (!isBreathBar || stepInBar === 0)) {
+                scheduleVoice('felt-piano', degreeToFreq(bEv.degree, bEv.octaveOffset), tStep, bEv.durationSteps * stepSec * 1.2, bEv.velocity * 0.68, 0, -0.04);
               }
             }
-            if (stepInBar === 0 || stepInBar === 8) {
-              [0, 3].forEach((off, idx) => {
-                scheduledNotes += 1;
-                triggerRealAcousticGuitar(ctx, melodyGain, {
-                  freqHz: degreeToFreq(composedBar.chordRootDeg + off, idx === 0 ? 0 : 1),
-                  startTime: tStep + idx * 0.018,
-                  durationSec: Math.min(1.4, stepSec * 3.0),
-                  velocity01: (stepInBar === 0 ? 0.58 : 0.5) * (0.95 - idx * 0.08),
-                  pan: -0.18 + idx * 0.34,
-                  brightAttack: idx === 1,
-                  seed: gridStepCount * 37 + idx,
-                  tracker,
-                });
-              });
-            } else if (stepInBar === 3 || stepInBar === 6 || stepInBar === 11 || stepInBar === 14) {
-              const arpDeg = composedBar.chordRootDeg + (stepInBar % 3 === 0 ? 2 : 3);
+            const fingerMap: Record<number, { off: number; oct: number; vel: number }> = isBreathBar
+              ? { 0: { off: 0, oct: 0, vel: 0.46 }, 6: { off: 3, oct: 1, vel: 0.36 } }
+              : { 0: { off: 0, oct: 0, vel: 0.50 }, 5: { off: 2, oct: 1, vel: 0.38 }, 10: { off: 3, oct: 1, vel: 0.36 } };
+            const fg = fingerMap[stepInBar];
+            if (fg) {
               scheduledNotes += 1;
               triggerRealAcousticGuitar(ctx, melodyGain, {
-                freqHz: degreeToFreq(arpDeg, 1),
-                startTime: tStep + 0.008,
-                durationSec: Math.min(1.05, stepSec * 2.2),
-                velocity01: 0.44,
-                pan: -0.18 + (stepInBar % 4) * 0.09,
+                freqHz: degreeToFreq(composedBar.chordRootDeg + fg.off, fg.oct),
+                startTime: tStep + (rand() - 0.5) * 0.012,
+                durationSec: Math.min(2.6, stepSec * 4.8),
+                velocity01: fg.vel,
+                pan: stepInBar === 0 ? -0.18 : stepInBar === 10 ? 0.22 : 0.04,
+                brightAttack: false,
                 seed: gridStepCount * 41,
                 tracker,
               });
             }
-            // 3. Lead Bandish / Taan / Tihai Melody with Meend
+            // 3. Lead Bandish / Bansuri Call-and-Response with Meend & Viram Space
             for (const mEv of composedBar.melody) {
-              if (mEv.stepOffset === stepInBar) {
+              if (mEv.stepOffset === stepInBar && (!isBreathBar || stepInBar <= 4)) {
                 const targetHz = degreeToFreq(mEv.degree, mEv.octaveOffset);
                 const leadKind = composedBar.section === 'antara' || composedBar.section === 'tihai'
                   ? preset.accentInstrument
                   : preset.secondaryInstrument;
-                scheduleVoice(leadKind, targetHz, tStep, Math.max(0.75, mEv.durationSteps * stepSec * 1.1), 0.58 * mEv.velocityMul, 0, 0.14, {
+                scheduleVoice(leadKind, targetHz, tStep, Math.max(0.9, mEv.durationSteps * stepSec * 1.3), 0.56 * mEv.velocityMul, 0, 0.14, {
                   prevFreqHz: mEv.useMeend ? prevPrimaryFreqHz : undefined,
-                  glideSec: mEv.useMeend ? 0.11 : undefined,
-                  octaveDropStrike: rand() < 0.25,
+                  glideSec: mEv.useMeend ? 0.14 : undefined,
+                  octaveDropStrike: rand() < 0.2,
                 });
                 prevPrimaryFreqHz = targetHz;
               }
@@ -1074,7 +1131,7 @@ class GenerativeFocusEngineController implements LayerMixer {
       runScheduler(horizonSec);
     });
 
-    const staticNodes: AudioNode[] = [deckMaster, spectralCeiling, bedGain, textureGain, melodyGain, noiseGain];
+    const staticNodes: AudioNode[] = [deckMaster, spectralCeiling, bedGain, textureGain, melodyGain, noiseGain, ...spaceNodes];
 
     return {
       gainNode: deckMaster,

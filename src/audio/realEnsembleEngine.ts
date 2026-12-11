@@ -112,60 +112,60 @@ interface ThekaSubStep {
   microSec: number;
 }
 
-// 16 eighth-note slots = 8 beats of Kaherva (sparse ghost taps between beats keep genuine laya momentum!)
+// 16 eighth-note slots = 8 beats of Kaherva (spacious Sufi/Devotional heartbeat pocket — never machine clatter!)
 const TABLA_KAHERVA_16: ReadonlyArray<ThekaSubStep | null> = [
-  { bol: 'dha', vel: 0.86, microSec: 0 },      // 1 (Sam)
+  { bol: 'dha', vel: 0.74, microSec: 0 },       // 1 (Sam - warm downbeat)
   null,
-  { bol: 'ge', vel: 0.48, microSec: 0.006 },   // 2
-  { bol: 'ka', vel: 0.24, microSec: 0.008 },   // 2&
-  { bol: 'na', vel: 0.60, microSec: -0.002 },  // 3
   null,
-  { bol: 'tin', vel: 0.44, microSec: 0.004 },  // 4
-  { bol: 'ge', vel: 0.36, microSec: 0.007 },   // 4&
-  { bol: 'na', vel: 0.68, microSec: 0.002 },   // 5 (Khali lift - zero bass!)
   null,
-  { bol: 'ka', vel: 0.34, microSec: 0.006 },   // 6
-  { bol: 'tir', vel: 0.26, microSec: 0.008 },  // 6&
-  { bol: 'dhin', vel: 0.74, microSec: -0.002 },// 7 (bayan returns)
-  { bol: 'kit', vel: 0.30, microSec: 0.006 },  // 7&
-  { bol: 'na', vel: 0.56, microSec: 0.003 },   // 8
-  { bol: 'ge', vel: 0.42, microSec: 0.007 },   // 8& pickup into Sam!
+  { bol: 'na', vel: 0.42, microSec: 0.008 },    // 3 (soft finger breath)
+  null,
+  { bol: 'ge', vel: 0.28, microSec: 0.012 },    // 4 (muted bayan ghost)
+  null,
+  { bol: 'tin', vel: 0.48, microSec: 0.004 },   // 5 (Khali open breath - zero bass)
+  null,
+  null,
+  null,
+  { bol: 'dhin', vel: 0.56, microSec: -0.004 }, // 7 (soft bayan return)
+  null,
+  null,
+  { bol: 'ge', vel: 0.3, microSec: 0.01 },      // 8& soft pickup into Sam
 ];
 
-// 12 eighth-note slots = 6 beats of Dadra (swaying 3+3 groove)
+// 12 eighth-note slots = 6 beats of Dadra (slow swaying 3+3 breathing pulse)
 const TABLA_DADRA_12: ReadonlyArray<ThekaSubStep | null> = [
-  { bol: 'dha', vel: 0.84, microSec: 0 },      // 1 (Sam)
+  { bol: 'dha', vel: 0.72, microSec: 0 },       // 1 (Sam)
   null,
-  { bol: 'dhin', vel: 0.56, microSec: 0.005 }, // 2
-  { bol: 'ka', vel: 0.26, microSec: 0.008 },   // 2&
-  { bol: 'na', vel: 0.54, microSec: 0.002 },   // 3
   null,
-  { bol: 'tin', vel: 0.64, microSec: 0.002 },  // 4 (Khali)
   null,
-  { bol: 'tun', vel: 0.48, microSec: 0.006 },  // 5
-  { bol: 'tir', vel: 0.28, microSec: 0.009 },  // 5&
-  { bol: 'na', vel: 0.56, microSec: -0.001 },  // 6
-  { bol: 'ge', vel: 0.38, microSec: 0.006 },   // 6&
+  { bol: 'dhin', vel: 0.44, microSec: 0.008 },  // 3
+  null,
+  { bol: 'tin', vel: 0.48, microSec: 0.004 },   // 4 (Khali)
+  null,
+  null,
+  null,
+  { bol: 'na', vel: 0.42, microSec: 0.005 },    // 6
+  { bol: 'ge', vel: 0.28, microSec: 0.01 },     // 6&
 ];
 
-// 16 eighth-note slots = Dholak Bhajani / Kaherva Groove
+// 16 eighth-note slots = Dholak Spacious Bhajani Groove
 const DHOLAK_BHAJANI_16: ReadonlyArray<ThekaSubStep | null> = [
-  { bol: 'dha', vel: 0.88, microSec: 0 },
+  { bol: 'dha', vel: 0.74, microSec: 0 },
   null,
-  { bol: 'ge', vel: 0.52, microSec: 0.005 },
-  { bol: 'ta', vel: 0.30, microSec: 0.008 },
-  { bol: 'na', vel: 0.54, microSec: -0.002 },
-  { bol: 'ge', vel: 0.34, microSec: 0.006 },
-  { bol: 'thap', vel: 0.68, microSec: 0.003 }, // Crisp palm slap!
   null,
-  { bol: 'dhin', vel: 0.72, microSec: 0.002 },
   null,
-  { bol: 'na', vel: 0.50, microSec: 0.006 },
-  { bol: 'ta', vel: 0.32, microSec: 0.008 },
-  { bol: 'dha', vel: 0.76, microSec: -0.002 },
-  { bol: 'ge', vel: 0.38, microSec: 0.006 },
-  { bol: 'ta', vel: 0.52, microSec: 0.003 },
-  { bol: 'ge', vel: 0.44, microSec: 0.007 },
+  { bol: 'na', vel: 0.40, microSec: 0.007 },
+  null,
+  { bol: 'thap', vel: 0.46, microSec: 0.004 },
+  null,
+  { bol: 'dhin', vel: 0.52, microSec: 0.003 },
+  null,
+  null,
+  null,
+  { bol: 'dha', vel: 0.58, microSec: -0.003 },
+  null,
+  { bol: 'ge', vel: 0.32, microSec: 0.009 },
+  null,
 ];
 
 export function mountRealEnsembleDeck(
@@ -189,26 +189,80 @@ export function mountRealEnsembleDeck(
   masterLpf.frequency.setValueAtTime(Math.max(3200, Math.min(5600, preset.warmthCutoffHz * 4.2)), now);
   masterLpf.Q.setValueAtTime(0.65, now);
 
-  // Mix Balance: Quiet velvety drone BG so Beat + Bass + Guitar + Melody jump out dynamically!
+  // Mix Balance: Hushed atmospheric bed & supportive percussion heartbeat so open space shines!
   const bedBus = ctx.createGain();
-  bedBus.gain.setValueAtTime(0.2, now);
+  bedBus.gain.setValueAtTime(0.13, now);
 
   const bassBus = ctx.createGain();
-  bassBus.gain.setValueAtTime(0.68, now);
+  bassBus.gain.setValueAtTime(0.58, now);
 
   const bgAccompBus = ctx.createGain();
-  bgAccompBus.gain.setValueAtTime(0.54, now);
+  bgAccompBus.gain.setValueAtTime(0.56, now);
 
   const rhythmBus = ctx.createGain();
-  rhythmBus.gain.setValueAtTime(0.84, now);
+  rhythmBus.gain.setValueAtTime(0.46, now);
+
+  // Soft room-tone filter on percussion so drum hits feel seated in acoustic wood air, not machine clatter
+  const rhythmWarmth = ctx.createBiquadFilter();
+  rhythmWarmth.type = 'lowpass';
+  rhythmWarmth.frequency.setValueAtTime(2200, now);
+  rhythmWarmth.Q.setValueAtTime(0.6, now);
 
   const leadBus = ctx.createGain();
-  leadBus.gain.setValueAtTime(0.88, now);
+  leadBus.gain.setValueAtTime(0.92, now);
+
+  // Wide stereo courtyard echo taps (L: 280ms, R: 425ms, dark 1.25 kHz LPF so notes bloom organically in 3D space)
+  const extraSpaceNodes: AudioNode[] = [];
+  if (typeof ctx.createDelay === 'function') {
+    const delayL = ctx.createDelay(1.0);
+    delayL.delayTime.setValueAtTime(0.28, now);
+    const delayR = ctx.createDelay(1.0);
+    delayR.delayTime.setValueAtTime(0.425, now);
+
+    const echoLpf = ctx.createBiquadFilter();
+    echoLpf.type = 'lowpass';
+    echoLpf.frequency.setValueAtTime(1250, now);
+    echoLpf.Q.setValueAtTime(0.55, now);
+
+    const retL = ctx.createGain();
+    retL.gain.setValueAtTime(0.26, now);
+    const retR = ctx.createGain();
+    retR.gain.setValueAtTime(0.22, now);
+    const fb = ctx.createGain();
+    fb.gain.setValueAtTime(0.22, now);
+
+    bgAccompBus.connect(delayL);
+    leadBus.connect(delayL);
+    leadBus.connect(delayR);
+    delayL.connect(echoLpf);
+    echoLpf.connect(retL);
+    echoLpf.connect(fb);
+    fb.connect(delayR);
+
+    if (typeof ctx.createStereoPanner === 'function') {
+      const panL = ctx.createStereoPanner();
+      panL.pan.setValueAtTime(-0.62, now);
+      const panR = ctx.createStereoPanner();
+      panR.pan.setValueAtTime(0.62, now);
+      retL.connect(panL);
+      panL.connect(masterLpf);
+      delayR.connect(retR);
+      retR.connect(panR);
+      panR.connect(masterLpf);
+      extraSpaceNodes.push(panL, panR);
+    } else {
+      retL.connect(masterLpf);
+      delayR.connect(retR);
+      retR.connect(masterLpf);
+    }
+    extraSpaceNodes.push(delayL, delayR, echoLpf, retL, retR, fb);
+  }
 
   bedBus.connect(masterLpf);
   bassBus.connect(masterLpf);
   bgAccompBus.connect(masterLpf);
-  rhythmBus.connect(masterLpf);
+  rhythmBus.connect(rhythmWarmth);
+  rhythmWarmth.connect(masterLpf);
   leadBus.connect(masterLpf);
   masterLpf.connect(deckGain);
   deckGain.connect(outputNode);
@@ -239,8 +293,8 @@ export function mountRealEnsembleDeck(
   const thekaGrid = isDholak ? DHOLAK_BHAJANI_16 : isDadra ? TABLA_DADRA_12 : TABLA_KAHERVA_16;
   const totalSteps = thekaGrid.length;
 
-  const effBpm = Math.max(64, Math.min(116, tempoBpm));
-  const stepSec = 60 / effBpm / 2; // True 8th-note rhythmic grid!
+  const effBpm = Math.max(52, Math.min(68, Math.round(tempoBpm * 0.82)));
+  const stepSec = 60 / effBpm / 2; // Spacious Vilambit/Madhyalaya 8th-note grid!
 
   let disposed = false;
   let globalStep = 0;
@@ -255,9 +309,22 @@ export function mountRealEnsembleDeck(
   const runScheduler = (horizon: number) => {
     if (disposed || ctx.state !== 'running') return;
     const nowSec = ctx.currentTime;
-    if (nextStepTime < nowSec - 0.8) nextStepTime = nowSec + 0.06;
+    // Strict anti-clutter catch-up guard: if main thread/tab was paused or throttled,
+    // advance silently past stale steps instead of compressing overdue notes onto `now + 0.01`!
+    if (nextStepTime < nowSec - 0.035) {
+      const skipped = Math.max(1, Math.ceil((nowSec + 0.04 - nextStepTime) / stepSec));
+      const prevBar = Math.floor(globalStep / totalSteps);
+      globalStep += skipped;
+      nextStepTime += skipped * stepSec;
+      const newBar = Math.floor(globalStep / totalSteps);
+      if (newBar !== prevBar) {
+        activeAvartan = composeNextAvartan(newBar, grammar, totalSteps, rand);
+      }
+    }
 
-    while (nextStepTime < horizon) {
+    let stepsScheduledThisTick = 0;
+    while (nextStepTime < horizon && stepsScheduledThisTick < 12) {
+      stepsScheduledThisTick += 1;
       const barIndex = Math.floor(globalStep / totalSteps);
       const stepInBar = globalStep % totalSteps;
 
@@ -277,15 +344,27 @@ export function mountRealEnsembleDeck(
       }
 
       const tBase = Math.max(ctx.currentTime + 0.01, nextStepTime);
+      // Every 4th bar is a peaceful Viram breathing rest: drums step aside while notes blossom in silence!
+      const isBreathBar = barIndex % 4 === 3;
+      const sectionDyn =
+        activeAvartan.section === 'tihai'
+          ? 1.12
+          : activeAvartan.section === 'taan'
+            ? 1.08
+            : activeAvartan.section === 'antara'
+              ? 1.04
+              : activeAvartan.section === 'sthayi-var'
+                ? 0.96
+                : 0.88;
 
-      // 1. Percussion Theka + Pre-Sam Turnaround Fills
-      const thStep = thekaGrid[stepInBar];
+      // 1. Spacious Percussion Heartbeat (silent on every 4th Breath Bar + turnarounds only before Cycle reset)
+      const thStep = isBreathBar ? null : thekaGrid[stepInBar];
       if (thStep) {
-        const tHit = tBase + thStep.microSec;
+        const tHit = tBase + thStep.microSec + (rand() - 0.5) * 0.01;
         if (isDholak) {
           triggerRealDholakStroke(ctx, rhythmBus, {
             startTime: tHit,
-            velocity01: thStep.vel,
+            velocity01: thStep.vel * sectionDyn,
             bol: thStep.bol as DholakStrokeKind,
             seed: globalStep * 17 + 3,
             tracker,
@@ -293,7 +372,7 @@ export function mountRealEnsembleDeck(
         } else {
           triggerRealTablaStroke(ctx, rhythmBus, {
             startTime: tHit,
-            velocity01: thStep.vel,
+            velocity01: thStep.vel * sectionDyn,
             bol: thStep.bol as TablaStrokeKind,
             dayanSaHz: sa * 2,
             seed: globalStep * 23 + 7,
@@ -302,129 +381,108 @@ export function mountRealEnsembleDeck(
         }
       }
 
-      for (const fill of activeAvartan.fillBols) {
-        if (fill.stepFraction >= stepInBar && fill.stepFraction < stepInBar + 1) {
-          const fracSec = (fill.stepFraction - stepInBar) * stepSec;
-          if (isDholak) {
-            triggerRealDholakStroke(ctx, rhythmBus, {
-              startTime: tBase + fracSec,
-              velocity01: fill.velocity,
-              bol: fill.bolKind === 'ge' ? 'ge' : 'na',
-              seed: globalStep * 31 + 11,
-              tracker,
-            });
-          } else {
-            triggerRealTablaStroke(ctx, rhythmBus, {
-              startTime: tBase + fracSec,
-              velocity01: fill.velocity,
-              bol: fill.bolKind as TablaStrokeKind,
-              dayanSaHz: sa * 2,
-              seed: globalStep * 31 + 11,
-              tracker,
-            });
+      if (barIndex % 4 === 2) {
+        for (const fill of activeAvartan.fillBols) {
+          if (fill.stepFraction >= stepInBar && fill.stepFraction < stepInBar + 1) {
+            const fracSec = (fill.stepFraction - stepInBar) * stepSec;
+            if (isDholak) {
+              triggerRealDholakStroke(ctx, rhythmBus, {
+                startTime: tBase + fracSec,
+                velocity01: fill.velocity * 0.72,
+                bol: fill.bolKind === 'ge' ? 'ge' : 'na',
+                seed: globalStep * 31 + 11,
+                tracker,
+              });
+            } else {
+              triggerRealTablaStroke(ctx, rhythmBus, {
+                startTime: tBase + fracSec,
+                velocity01: fill.velocity * 0.72,
+                bol: fill.bolKind as TablaStrokeKind,
+                dayanSaHz: sa * 2,
+                seed: globalStep * 31 + 11,
+                tracker,
+              });
+            }
           }
         }
       }
 
-      // 2. Rhythmic Moving Bassline
+      // 2. Rhythmic Moving Bassline (grounded root on Sam & gentle fifth on Khali)
       for (const bEv of activeAvartan.bass) {
-        if (bEv.stepOffset === stepInBar) {
+        if (bEv.stepOffset === stepInBar && (!isBreathBar || stepInBar === 0)) {
           triggerWarmAcousticBass(ctx, bassBus, {
             freqHz: degreeToJustHz(sa, grammar.justRatios, bEv.degree, bEv.octaveOffset),
             startTime: tBase,
-            durationSec: bEv.durationSteps * stepSec,
-            velocity01: bEv.velocity,
+            durationSec: bEv.durationSteps * stepSec * 1.25,
+            velocity01: bEv.velocity * sectionDyn,
             tracker,
           });
         }
       }
 
-      // 3. Harmonic Accompaniment BG (Guitar Chord Strum/Arpeggio OR Harmonium Chord Pulses + Handpan Counter-Chime)
+      // 3. Open Fingerstyle Guitar Arpeggios / Gentle Harmonium Swell (spacious breathing, never mechanical strumming)
       const cDeg = activeAvartan.chordRootDeg;
       if (kind === 'ensemble-guitar-flute' || kind === 'ensemble-sitar-tabla') {
-        // Acoustic Guitar arpeggio comping pattern across beat subdivisions
-        const guitarPattern: Record<number, { offset: number; oct: number; vel: number; strum?: boolean }> = {
-          0: { offset: 0, oct: 0, vel: 0.62, strum: true },
-          2: { offset: 2, oct: 1, vel: 0.44 },
-          3: { offset: 3, oct: 1, vel: 0.38 },
-          4: { offset: 4, oct: 0, vel: 0.52 },
-          6: { offset: 2, oct: 1, vel: 0.42 },
-          8: { offset: 0, oct: 0, vel: 0.56, strum: true },
-          10: { offset: 3, oct: 1, vel: 0.42 },
-          11: { offset: 2, oct: 1, vel: 0.38 },
-          12: { offset: 4, oct: 0, vel: 0.48 },
-          14: { offset: 2, oct: 1, vel: 0.45 },
-        };
-        const gHit = guitarPattern[stepInBar];
+        const fingerpickSlots: Record<number, { offset: number; oct: number; vel: number }> = isBreathBar
+          ? { 0: { offset: 0, oct: 0, vel: 0.44 }, 6: { offset: 3, oct: 1, vel: 0.34 } }
+          : {
+              0: { offset: 0, oct: 0, vel: 0.48 },
+              4: { offset: 2, oct: 1, vel: 0.38 },
+              10: { offset: 3, oct: 1, vel: 0.36 },
+            };
+        const gHit = fingerpickSlots[stepInBar];
         if (gHit) {
-          const gVel = kind === 'ensemble-sitar-tabla' ? gHit.vel * 0.55 : gHit.vel;
-          if (gHit.strum) {
-            // Staggered 3-string acoustic down-strum (16ms spread) for genuine guitar lushness!
-            [0, 2, 3].forEach((sOff, idx) => {
-              triggerRealAcousticGuitar(ctx, bgAccompBus, {
-                freqHz: degreeToJustHz(sa, grammar.justRatios, cDeg + sOff, idx === 0 ? 0 : 1),
-                startTime: tBase + idx * 0.016,
-                durationSec: stepSec * 4.5,
-                velocity01: gVel * (0.95 - idx * 0.1),
-                pan: -0.18 + idx * 0.14,
-                brightAttack: idx === 2,
-                seed: globalStep * 37 + idx,
-                tracker,
-              });
-            });
-          } else {
-            triggerRealAcousticGuitar(ctx, bgAccompBus, {
-              freqHz: degreeToJustHz(sa, grammar.justRatios, cDeg + gHit.offset, gHit.oct),
-              startTime: tBase,
-              durationSec: stepSec * 3.0,
-              velocity01: gVel,
-              pan: -0.22 + (stepInBar % 4) * 0.1,
-              seed: globalStep * 41,
-              tracker,
-            });
-          }
+          const gVel = (kind === 'ensemble-sitar-tabla' ? gHit.vel * 0.65 : gHit.vel) * sectionDyn;
+          triggerRealAcousticGuitar(ctx, bgAccompBus, {
+            freqHz: degreeToJustHz(sa, grammar.justRatios, cDeg + gHit.offset, gHit.oct),
+            startTime: tBase + (rand() - 0.5) * 0.012,
+            durationSec: stepSec * 5.2,
+            velocity01: gVel,
+            pan: stepInBar === 0 ? -0.18 : stepInBar === 10 ? 0.22 : 0.04,
+            brightAttack: false,
+            seed: globalStep * 41,
+            tracker,
+          });
         }
       }
 
-      if (kind !== 'ensemble-guitar-flute' && (stepInBar === 0 || stepInBar === Math.floor(totalSteps / 2))) {
-        // Warm Harmonium bellows-breathing chord pulse & Modal Handpan on Beat 1 & Khali/Half-bar
-        const pulseVel = stepInBar === 0 ? 0.38 : 0.28;
+      if (kind !== 'ensemble-guitar-flute' && barIndex % 2 === 0 && stepInBar === 0) {
+        // Gentle Harmonium bellows breath only every 2nd bar on Sam (lingers smoothly and exits cleanly)
+        const pulseVel = 0.26 * sectionDyn;
         triggerRealHarmoniumReed(ctx, bgAccompBus, {
           freqHz: degreeToJustHz(sa, grammar.justRatios, cDeg, 0),
           startTime: tBase,
-          durationSec: stepSec * (totalSteps * 0.3),
+          durationSec: stepSec * 7.2,
           velocity01: pulseVel,
-          pan: -0.24,
+          pan: -0.22,
           tracker,
         });
         triggerRealHarmoniumReed(ctx, bgAccompBus, {
           freqHz: degreeToJustHz(sa, grammar.justRatios, cDeg + 3, 0),
-          startTime: tBase + 0.015,
-          durationSec: stepSec * (totalSteps * 0.28),
-          velocity01: pulseVel * 0.82,
+          startTime: tBase + 0.025,
+          durationSec: stepSec * 6.8,
+          velocity01: pulseVel * 0.8,
           pan: 0.22,
           tracker,
         });
-        if (stepInBar === 0) {
-          triggerHandpanModalVoice(ctx, bgAccompBus, {
-            freqHz: degreeToJustHz(sa, grammar.justRatios, cDeg + 2, 1),
-            cavityRootHz: sa * 0.5,
-            startTime: tBase,
-            durationSec: stepSec * 5.0,
-            velocity01: 0.42,
-            pan: 0.16,
-            tracker,
-          });
-        }
+        triggerHandpanModalVoice(ctx, bgAccompBus, {
+          freqHz: degreeToJustHz(sa, grammar.justRatios, cDeg + 2, 1),
+          cavityRootHz: sa * 0.5,
+          startTime: tBase + 0.04,
+          durationSec: stepSec * 6.0,
+          velocity01: 0.34,
+          pan: 0.14,
+          tracker,
+        });
       }
 
-      // 4. Expressive Composed Lead Bandish / Gat Melody (with real rhythmic durations, Meend & Tihai!)
+      // 4. Expressive Breath-Spaced Lead Bandish / Gat Melody (leaves airy silence in second half of breath bars)
       for (const mEv of activeAvartan.melody) {
-        if (mEv.stepOffset === stepInBar) {
+        if (mEv.stepOffset === stepInBar && (!isBreathBar || stepInBar <= 4)) {
           const targetHz = degreeToJustHz(sa, grammar.justRatios, mEv.degree, mEv.octaveOffset);
-          const durSec = Math.max(0.22, mEv.durationSteps * stepSec);
-          const mVel = Math.max(0.28, Math.min(0.84, 0.64 * mEv.velocityMul));
-          const tNote = tBase + (mEv.isGraceTurn ? -0.018 : 0);
+          const durSec = Math.max(0.45, mEv.durationSteps * stepSec);
+          const mVel = Math.max(0.24, Math.min(0.84, 0.58 * mEv.velocityMul * sectionDyn));
+          const tNote = tBase + (mEv.isGraceTurn ? -0.022 : 0) + (rand() - 0.5) * 0.012;
 
           const common = {
             freqHz: targetHz,
@@ -460,7 +518,17 @@ export function mountRealEnsembleDeck(
     runScheduler(horizonSec);
   });
 
-  const allStatic: AudioNode[] = [deckGain, masterLpf, bedBus, bassBus, bgAccompBus, rhythmBus, leadBus];
+  const allStatic: AudioNode[] = [
+    deckGain,
+    masterLpf,
+    bedBus,
+    bassBus,
+    bgAccompBus,
+    rhythmBus,
+    rhythmWarmth,
+    leadBus,
+    ...extraSpaceNodes,
+  ];
 
   return {
     gainNode: deckGain,

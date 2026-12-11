@@ -257,6 +257,7 @@ class VrindopnishadMusicEngine {
   private sleepFadeToken = 0;
   private mediaSessionSyncEpoch = 0;
   private pinkNoiseSource: AudioBufferSourceNode | null = null;
+  private pinkNoiseFilter: BiquadFilterNode | null = null;
   private pinkNoiseGain: GainNode | null = null;
 
   // Web Audio channel nodes under sharedAudioContext.getMusicBus()
@@ -451,6 +452,10 @@ class VrindopnishadMusicEngine {
         if (!narSnap.isPlaying) {
           this.pause({ softFadeSec: 0.6 });
         }
+      } else if (!document.hidden && this.isPlayingState()) {
+        // Reconcile display progress immediately once tab returns visible
+        this.lastEmittedSecond = -1;
+        this.emit();
       }
     });
 
@@ -829,6 +834,12 @@ class VrindopnishadMusicEngine {
       src.buffer = buf;
       src.loop = true;
 
+      // Soft warm lowpass (~1.05 kHz) so sleep masking noise feels like rain veil, not AM radio fizz
+      const lpf = ctx.createBiquadFilter();
+      lpf.type = 'lowpass';
+      lpf.frequency.setValueAtTime(1050, ctx.currentTime);
+      lpf.Q.setValueAtTime(0.55, ctx.currentTime);
+
       const gain = ctx.createGain();
       const now = ctx.currentTime;
       const cappedGain = Math.min(
@@ -838,20 +849,24 @@ class VrindopnishadMusicEngine {
       gain.gain.setValueAtTime(0.0001, now);
       gain.gain.linearRampToValueAtTime(Math.max(0.005, cappedGain), now + 2.5);
 
-      src.connect(gain);
+      src.connect(lpf);
+      lpf.connect(gain);
       gain.connect(this.sleepGain);
       src.start(now);
 
       this.pinkNoiseSource = src;
+      this.pinkNoiseFilter = lpf;
       this.pinkNoiseGain = gain;
     } catch {}
   }
 
   private stopPinkNoiseLayer(immediate = false): void {
     const src = this.pinkNoiseSource;
+    const filter = this.pinkNoiseFilter;
     const gain = this.pinkNoiseGain;
     // Clear references synchronously so `isPinkNoisePlaying()` is immediately false
     this.pinkNoiseSource = null;
+    this.pinkNoiseFilter = null;
     this.pinkNoiseGain = null;
     if (!src && !gain) return;
 
@@ -860,6 +875,11 @@ class VrindopnishadMusicEngine {
         try {
           src.stop();
           src.disconnect();
+        } catch {}
+      }
+      if (filter) {
+        try {
+          filter.disconnect();
         } catch {}
       }
       if (gain) {
@@ -1015,12 +1035,13 @@ class VrindopnishadMusicEngine {
     // Scale base pitch cleanly by user's 432 Hz / 440 Hz tuning preference (no healing claims)
     // Keep drone cushion soft so melodic Raga phrases breathe musically above it (never constant-drone domination)
     const sa = preset.baseHz * (this.prefs.tuningHz / 440);
+    // Gentle pure sine cloud cushion that swells & sighs rather than droning constantly like an engine
     const layers: Array<{ freq: number; type: OscillatorType; amp: number; lfoHz: number; depth: number }> = [
-      { freq: sa, type: 'sine', amp: 0.13, lfoHz: 0.07, depth: 0.03 },
-      { freq: sa * preset.droneRatio, type: 'triangle', amp: 0.075, lfoHz: 0.09, depth: 0.025 },
-      { freq: sa * 2.0, type: 'sine', amp: 0.09, lfoHz: 0.06, depth: 0.022 },
-      { freq: sa * 2.003, type: 'sine', amp: 0.055, lfoHz: 0.05, depth: 0.018 },
-      { freq: sa * 0.5, type: 'sine', amp: 0.065, lfoHz: 0.04, depth: 0.015 },
+      { freq: sa, type: 'sine', amp: 0.095, lfoHz: 0.041, depth: 0.045 },
+      { freq: sa * preset.droneRatio, type: 'sine', amp: 0.055, lfoHz: 0.057, depth: 0.028 },
+      { freq: sa * 2.0, type: 'sine', amp: 0.06, lfoHz: 0.033, depth: 0.03 },
+      { freq: sa * 2.0025, type: 'sine', amp: 0.038, lfoHz: 0.027, depth: 0.02 },
+      { freq: sa * 0.5, type: 'sine', amp: 0.045, lfoHz: 0.019, depth: 0.022 },
     ];
 
     for (const l of layers) {
@@ -1130,8 +1151,11 @@ class VrindopnishadMusicEngine {
 
     const scheduler = startAdaptiveLookaheadScheduler(ctx, (horizonSec) => {
       if (disposed || ctx.state !== 'running') return;
-      if (nextPhraseTime < ctx.currentTime - 0.5) {
-        nextPhraseTime = ctx.currentTime + 0.06;
+      const nowSec = ctx.currentTime;
+      if (nextPhraseTime < nowSec - 0.035) {
+        const missed = Math.max(1, Math.ceil((nowSec + 0.04 - nextPhraseTime) / baseIntervalSec));
+        phraseIdx += missed;
+        nextPhraseTime += missed * baseIntervalSec;
       }
       while (nextPhraseTime < horizonSec) {
         schedulePhraseAt(nextPhraseTime);
@@ -1231,9 +1255,10 @@ class VrindopnishadMusicEngine {
 
       this.tickSleepTimer();
 
-      // Throttle full React snapshot emission to 1 Hz (never force extra React ticks from timer countdowns)
+      // Throttle full React snapshot emission to 1 Hz — and silence background emissions when tab is hidden
+      const isTabHidden = typeof document !== 'undefined' && document.hidden;
       const wholeSec = Math.floor(this.currentTime);
-      if (wholeSec !== this.lastEmittedSecond) {
+      if (!isTabHidden && wholeSec !== this.lastEmittedSecond) {
         this.lastEmittedSecond = wholeSec;
         this.emit();
       }

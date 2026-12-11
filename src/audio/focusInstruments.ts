@@ -782,12 +782,12 @@ export function createHarmonicPadAndDroneBed(
     }
   }
 
-  // Layer A: Grounding Tonic + Fifth Drone with slow incommensurable amplitude LFOs
+  // Layer A: Grounding Tonic + Fifth Drone — pure sine harmonics with deep tidal breath waves (zero flat engine buzz)
   const droneSpec: Array<{ freq: number; type: OscillatorType; amp: number; lfoHz: number; depth: number }> = [
-    { freq: tonic, type: 'sine', amp: 0.24, lfoHz: 0.031, depth: 0.035 },
-    { freq: tonic * droneFifth, type: 'triangle', amp: 0.12, lfoHz: 0.047, depth: 0.028 },
-    { freq: tonic * 2.0, type: 'sine', amp: 0.11, lfoHz: 0.061, depth: 0.025 },
-    { freq: tonic * 0.5, type: 'sine', amp: 0.11, lfoHz: 0.023, depth: 0.02 },
+    { freq: tonic, type: 'sine', amp: 0.11, lfoHz: 0.031, depth: 0.068 },
+    { freq: tonic * droneFifth, type: 'sine', amp: 0.055, lfoHz: 0.043, depth: 0.036 },
+    { freq: tonic * 2.0, type: 'sine', amp: 0.042, lfoHz: 0.057, depth: 0.028 },
+    { freq: tonic * 0.5, type: 'sine', amp: 0.05, lfoHz: 0.023, depth: 0.032 },
   ];
 
   for (const d of droneSpec) {
@@ -811,7 +811,7 @@ export function createHarmonicPadAndDroneBed(
     nodes.push(o, g, lfo, ld);
   }
 
-  // Layer B: 4-Voice Smoothly Gliding Warm Pad (triangle + soft detuned sine pairs)
+  // Layer B: 4-Voice Breathing Warm Pad (pure sine + slow chorus detune — zero mechanical hum)
   const padVoicePairs: Array<{ a: OscillatorNode; b: OscillatorNode }> = [];
   const initFreqs = opts.initialChordHz.length >= 4
     ? opts.initialChordHz.slice(0, 4)
@@ -820,15 +820,15 @@ export function createHarmonicPadAndDroneBed(
   for (let i = 0; i < 4; i++) {
     const f = initFreqs[i] ?? tonic * 1.5;
     const oscA = ctx.createOscillator();
-    oscA.type = 'triangle';
+    oscA.type = 'sine';
     oscA.frequency.setValueAtTime(f, now);
 
     const oscB = ctx.createOscillator();
     oscB.type = 'sine';
-    oscB.frequency.setValueAtTime(f * 1.0022, now); // +3.8 cents lush chorus warmth
+    oscB.frequency.setValueAtTime(f * 1.0018, now); // +3.1 cents warm spacious shimmer
 
     const vGain = ctx.createGain();
-    vGain.gain.setValueAtTime(0.072, now);
+    vGain.gain.setValueAtTime(0.058, now);
 
     oscA.connect(vGain);
     oscB.connect(vGain);

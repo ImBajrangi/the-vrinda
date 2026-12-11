@@ -35,6 +35,37 @@ export interface MelodicAcousticOpts extends AcousticVoiceBaseOpts {
 export type TablaStrokeKind = 'dha' | 'dhin' | 'na' | 'tin' | 'tun' | 'ge' | 'ka' | 'tir' | 'kit';
 export type DholakStrokeKind = 'dha' | 'ge' | 'na' | 'thap' | 'dhin' | 'ta';
 
+type OrganicTimbreKind = 'sitar' | 'harmonium' | 'shehnai';
+const organicWaveCache = new WeakMap<AudioContext, Partial<Record<OrganicTimbreKind, PeriodicWave>>>();
+
+function applyOrganicWave(ctx: AudioContext, osc: OscillatorNode, kind: OrganicTimbreKind): void {
+  if (typeof ctx.createPeriodicWave === 'function' && typeof osc.setPeriodicWave === 'function') {
+    let map = organicWaveCache.get(ctx);
+    if (!map) {
+      map = {};
+      organicWaveCache.set(ctx, map);
+    }
+    let wave = map[kind];
+    if (!wave) {
+      const imagByKind: Record<OrganicTimbreKind, number[]> = {
+        // Warm plucked string spectrum: natural exponential rolloff with zero harsh sawtooth fizz
+        sitar: [0, 1.0, 0.68, 0.42, 0.24, 0.14, 0.08, 0.04, 0.018, 0.008],
+        // Mellow velvet pump-organ wood reed harmonics
+        harmonium: [0, 1.0, 0.54, 0.38, 0.20, 0.11, 0.05, 0.02],
+        // Expressive bamboo/conical wind partials without abrasive buzz
+        shehnai: [0, 1.0, 0.64, 0.44, 0.22, 0.11, 0.045, 0.015],
+      };
+      const imag = new Float32Array(imagByKind[kind]);
+      const real = new Float32Array(imag.length);
+      wave = ctx.createPeriodicWave(real, imag, { disableNormalization: false });
+      map[kind] = wave;
+    }
+    osc.setPeriodicWave(wave);
+    return;
+  }
+  osc.type = 'triangle';
+}
+
 function attachCleanup(
   ctx: AudioContext,
   primary: AudioScheduledSourceNode,
@@ -413,8 +444,8 @@ export function triggerRealAcousticGuitar(
 
   const lpf = ctx.createBiquadFilter();
   lpf.type = 'lowpass';
-  lpf.frequency.setValueAtTime(opts.brightAttack ? 3400 : 2600, t);
-  lpf.frequency.exponentialRampToValueAtTime(1150, t + dur * 0.7);
+  lpf.frequency.setValueAtTime(opts.brightAttack ? 2600 : 2100, t);
+  lpf.frequency.exponentialRampToValueAtTime(760, t + dur * 0.72);
   lpf.Q.setValueAtTime(0.65, t);
 
   const outGain = ctx.createGain();
@@ -449,7 +480,7 @@ export function triggerRealSitarPluck(
   const freq = Math.max(110, Math.min(880, opts.freqHz));
 
   const mainOsc = ctx.createOscillator();
-  mainOsc.type = 'sawtooth';
+  applyOrganicWave(ctx, mainOsc, 'sitar');
   const prevClamped =
     opts.prevFreqHz && Number.isFinite(opts.prevFreqHz)
       ? Math.max(freq * 0.68, Math.min(freq * 1.45, opts.prevFreqHz))
@@ -459,20 +490,20 @@ export function triggerRealSitarPluck(
   mainOsc.frequency.exponentialRampToValueAtTime(freq, t + glide);
   if (opts.detuneCents) mainOsc.detune.setValueAtTime(opts.detuneCents, t);
 
-  // Jivari Grazing Buzz Formant: measured high partials BLOOM ~60-140ms after pluck then decay!
+  // Jivari Grazing Formant: empirical 980 -> 2650 -> 1150 Hz curve over smooth PeriodicWave
   const jivariBpf = ctx.createBiquadFilter();
   jivariBpf.type = 'peaking';
   jivariBpf.frequency.setValueAtTime(980, t);
-  jivariBpf.frequency.linearRampToValueAtTime(2650, t + 0.11); // Jivari grazing crest bloom!
-  jivariBpf.frequency.exponentialRampToValueAtTime(1150, t + Math.min(dur * 0.7, 1.4));
-  jivariBpf.Q.setValueAtTime(2.8, t);
-  jivariBpf.gain.setValueAtTime(7.5, t);
+  jivariBpf.frequency.linearRampToValueAtTime(2650, t + 0.14);
+  jivariBpf.frequency.exponentialRampToValueAtTime(1150, t + Math.min(dur * 0.72, 1.5));
+  jivariBpf.Q.setValueAtTime(1.8, t);
+  jivariBpf.gain.setValueAtTime(3.6, t);
 
   const lpf = ctx.createBiquadFilter();
   lpf.type = 'lowpass';
-  lpf.frequency.setValueAtTime(3600, t);
-  lpf.frequency.exponentialRampToValueAtTime(1350, t + dur * 0.8);
-  lpf.Q.setValueAtTime(0.7, t);
+  lpf.frequency.setValueAtTime(2550, t);
+  lpf.frequency.exponentialRampToValueAtTime(840, t + dur * 0.82);
+  lpf.Q.setValueAtTime(0.68, t);
 
   const env = ctx.createGain();
   env.gain.setValueAtTime(0.0001, t);
@@ -529,38 +560,38 @@ export function triggerRealHarmoniumReed(
   const freq = Math.max(110, Math.min(880, opts.freqHz));
 
   const reedA = ctx.createOscillator();
-  reedA.type = 'sawtooth';
+  applyOrganicWave(ctx, reedA, 'harmonium');
   reedA.frequency.setValueAtTime(freq, t);
 
   const reedB = ctx.createOscillator();
-  reedB.type = 'triangle';
+  reedB.type = 'sine';
   reedB.frequency.setValueAtTime(freq, t);
-  // Characteristic warm pair beating (+5.2 cents detune) measured in dual free-reed sets
+  // Characteristic warm pair beating (+5.2 cents detune) measured in dual free-reed sets (smooth wood chamber)
   reedB.detune.setValueAtTime((opts.detuneCents ?? 0) + 5.2, t);
   if (opts.detuneCents) reedA.detune.setValueAtTime(opts.detuneCents, t);
 
-  // Measured wooden reed-chamber formants (~1.15 kHz & ~1.65 kHz peaks with warm < 3.2 kHz rolloff)
+  // Velvet wooden reed-chamber formants (1.15/1.65 kHz center with subtle gain and < 1.85 kHz lowpass)
   const boxF1 = ctx.createBiquadFilter();
   boxF1.type = 'peaking';
   boxF1.frequency.setValueAtTime(1150, t);
-  boxF1.Q.setValueAtTime(1.6, t);
-  boxF1.gain.setValueAtTime(5.0, t);
+  boxF1.Q.setValueAtTime(1.3, t);
+  boxF1.gain.setValueAtTime(2.6, t);
 
   const boxF2 = ctx.createBiquadFilter();
   boxF2.type = 'peaking';
   boxF2.frequency.setValueAtTime(1650, t);
-  boxF2.Q.setValueAtTime(2.0, t);
-  boxF2.gain.setValueAtTime(4.0, t);
+  boxF2.Q.setValueAtTime(1.6, t);
+  boxF2.gain.setValueAtTime(1.8, t);
 
   const lpf = ctx.createBiquadFilter();
   lpf.type = 'lowpass';
-  lpf.frequency.setValueAtTime(2800, t);
-  lpf.Q.setValueAtTime(0.7, t);
+  lpf.frequency.setValueAtTime(1850, t);
+  lpf.Q.setValueAtTime(0.65, t);
 
   const env = ctx.createGain();
-  const peak = 0.16 * vel;
-  const atk = Math.min(0.18, dur * 0.2);
-  const rel = Math.max(t + atk + 0.08, t + dur - 0.22);
+  const peak = 0.145 * vel;
+  const atk = Math.min(0.28, dur * 0.28);
+  const rel = Math.max(t + atk + 0.1, t + dur - 0.28);
   env.gain.setValueAtTime(0.0001, t);
   env.gain.linearRampToValueAtTime(peak, t + atk);
   env.gain.setValueAtTime(peak * 0.92, rel);
@@ -598,7 +629,7 @@ export function triggerRealShehnaiReed(
   const freq = Math.max(240, Math.min(1100, opts.freqHz));
 
   const reed = ctx.createOscillator();
-  reed.type = 'sawtooth';
+  applyOrganicWave(ctx, reed, 'shehnai');
 
   // Characteristic Kan-swar micro-dip + Meend entry into held note
   const prevClamped =
@@ -620,22 +651,22 @@ export function triggerRealShehnaiReed(
   vib.connect(vibG);
   vibG.connect(reed.detune);
 
-  // Measured conical quadruple-reed nasal formant centered ~2.05 kHz + warm top rolloff < 4.5 kHz
+  // Warm conical formant centered ~2.05 kHz (gentle +3.8 dB) + velvet top rolloff < 2.8 kHz
   const nasalPeak = ctx.createBiquadFilter();
   nasalPeak.type = 'peaking';
   nasalPeak.frequency.setValueAtTime(2050, t);
-  nasalPeak.Q.setValueAtTime(2.2, t);
-  nasalPeak.gain.setValueAtTime(7.5, t);
+  nasalPeak.Q.setValueAtTime(1.6, t);
+  nasalPeak.gain.setValueAtTime(3.8, t);
 
   const warmLpf = ctx.createBiquadFilter();
   warmLpf.type = 'lowpass';
-  warmLpf.frequency.setValueAtTime(3900, t);
-  warmLpf.Q.setValueAtTime(0.75, t);
+  warmLpf.frequency.setValueAtTime(2850, t);
+  warmLpf.Q.setValueAtTime(0.7, t);
 
   const env = ctx.createGain();
-  const peak = 0.14 * vel;
-  const atk = Math.min(0.14, dur * 0.18);
-  const rel = Math.max(t + atk + 0.1, t + dur - 0.2);
+  const peak = 0.135 * vel;
+  const atk = Math.min(0.18, dur * 0.22);
+  const rel = Math.max(t + atk + 0.1, t + dur - 0.24);
   env.gain.setValueAtTime(0.0001, t);
   env.gain.linearRampToValueAtTime(peak, t + atk);
   env.gain.setValueAtTime(peak * 0.9, rel);

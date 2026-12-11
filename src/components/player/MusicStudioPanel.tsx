@@ -284,7 +284,7 @@ export const MusicStudioPanel: React.FC<MusicStudioPanelProps> = ({
             }`}
           >
             {prefs.voiceOnly ? <VolumeX className="w-3 h-3 shrink-0" /> : <Volume2 className="w-3 h-3 shrink-0" />}
-            <span>{prefs.voiceOnly ? 'केवल स्वर सक्रिय' : 'केवल स्वर'}</span>
+            <span>{prefs.voiceOnly ? 'केवल स्वर ✓' : 'केवल स्वर'}</span>
           </button>
 
           <button
@@ -300,7 +300,7 @@ export const MusicStudioPanel: React.FC<MusicStudioPanelProps> = ({
             }`}
           >
             <Ear className="w-3 h-3 shrink-0" />
-            <span>Clear Voice (20 dB)</span>
+            <span>Clear Voice</span>
           </button>
 
           <button
@@ -315,7 +315,7 @@ export const MusicStudioPanel: React.FC<MusicStudioPanelProps> = ({
             }`}
           >
             <Wind className="w-3 h-3 shrink-0" />
-            <span>श्वास-लय ({prefs.breathBpm} bpm)</span>
+            <span>श्वास-लय</span>
           </button>
 
           <button
@@ -331,7 +331,7 @@ export const MusicStudioPanel: React.FC<MusicStudioPanelProps> = ({
             }`}
           >
             {prefs.loopMode === 'track' ? <Repeat1 className="w-3 h-3 shrink-0" /> : <Repeat className="w-3 h-3 shrink-0" />}
-            <span>{prefs.loopMode === 'track' ? 'एकल लूप' : 'सूची लूप'}</span>
+            <span>{prefs.loopMode === 'track' ? 'एकल' : 'लूप'}</span>
           </button>
 
           {musicSnap.sleepTimer.active && (
