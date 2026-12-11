@@ -1013,13 +1013,14 @@ class VrindopnishadMusicEngine {
     const nodes: AudioNode[] = [deckGain, warmth];
 
     // Scale base pitch cleanly by user's 432 Hz / 440 Hz tuning preference (no healing claims)
+    // Keep drone cushion soft so melodic Raga phrases breathe musically above it (never constant-drone domination)
     const sa = preset.baseHz * (this.prefs.tuningHz / 440);
     const layers: Array<{ freq: number; type: OscillatorType; amp: number; lfoHz: number; depth: number }> = [
-      { freq: sa, type: 'sine', amp: 0.28, lfoHz: 0.07, depth: 0.05 },
-      { freq: sa * preset.droneRatio, type: 'triangle', amp: 0.16, lfoHz: 0.09, depth: 0.04 },
-      { freq: sa * 2.0, type: 'sine', amp: 0.2, lfoHz: 0.06, depth: 0.04 },
-      { freq: sa * 2.003, type: 'sine', amp: 0.11, lfoHz: 0.05, depth: 0.03 },
-      { freq: sa * 0.5, type: 'sine', amp: 0.14, lfoHz: 0.04, depth: 0.025 },
+      { freq: sa, type: 'sine', amp: 0.13, lfoHz: 0.07, depth: 0.03 },
+      { freq: sa * preset.droneRatio, type: 'triangle', amp: 0.075, lfoHz: 0.09, depth: 0.025 },
+      { freq: sa * 2.0, type: 'sine', amp: 0.09, lfoHz: 0.06, depth: 0.022 },
+      { freq: sa * 2.003, type: 'sine', amp: 0.055, lfoHz: 0.05, depth: 0.018 },
+      { freq: sa * 0.5, type: 'sine', amp: 0.065, lfoHz: 0.04, depth: 0.015 },
     ];
 
     for (const l of layers) {
@@ -1048,35 +1049,53 @@ class VrindopnishadMusicEngine {
       nodes.push(osc, lfo, g, lfoDepth);
     }
 
-    const intervalSec = Math.max(2.5, preset.phraseIntervalSec);
-    let nextPhraseTime = now + 0.85;
+    // Musical Raga Alap contour (Call -> Lift -> Nyas Rest -> Rest) instead of static uniform 5s scale step
+    const baseIntervalSec = Math.max(1.8, Math.min(2.8, preset.phraseIntervalSec * 0.52));
+    const CONTOUR_PATTERNS = [
+      [0, 2, 3, -1, 4, 2, 1, 0], // Sa -> Ga -> Ma/Pa (breath) -> Dha -> Ga -> Re -> Sa
+      [2, 3, 4, 5, -1, 4, 3, 2], // Rise to peak (breath) -> settle to Vadi
+      [0, 1, 2, 0, -1, 3, 2, 0], // Classic Pakad motif
+    ];
+    let nextPhraseTime = now + 0.55;
     let phraseIdx = 0;
+    let prevHz = sa * 2;
     let disposed = false;
     const tracker = new VoiceLifecycleTracker('musicEngine');
 
     const schedulePhraseAt = (t: number) => {
       if (disposed || ctx.state !== 'running') return;
-      const semi = preset.semitones[phraseIdx % preset.semitones.length] ?? 0;
+      const pattern = CONTOUR_PATTERNS[Math.floor(phraseIdx / 8) % CONTOUR_PATTERNS.length];
+      const deg = pattern[phraseIdx % pattern.length];
       phraseIdx += 1;
-      const noteHz = sa * 2 * Math.pow(2, semi / 12);
+      if (deg < 0) return; // Intentional Viram breath!
+
+      const semi = preset.semitones[deg % preset.semitones.length] ?? 0;
+      const oct = deg >= preset.semitones.length ? 2 : 1;
+      const noteHz = sa * 2 * oct * Math.pow(2, semi / 12);
 
       const flute = ctx.createOscillator();
       flute.type = 'sine';
-      flute.frequency.setValueAtTime(noteHz * 0.994, t);
-      flute.frequency.linearRampToValueAtTime(noteHz, t + 0.35);
+      const entryHz = Math.max(noteHz * 0.72, Math.min(noteHz * 1.4, prevHz));
+      flute.frequency.setValueAtTime(entryHz, t);
+      flute.frequency.exponentialRampToValueAtTime(noteHz, t + 0.16);
+      prevHz = noteHz;
 
       const overtone = ctx.createOscillator();
       overtone.type = 'triangle';
-      overtone.frequency.setValueAtTime(noteHz * 2, t);
+      overtone.frequency.setValueAtTime(entryHz * 2, t);
+      overtone.frequency.exponentialRampToValueAtTime(noteHz * 2, t + 0.16);
 
       const overGain = ctx.createGain();
-      overGain.gain.setValueAtTime(0.075, t);
+      overGain.gain.setValueAtTime(0.08, t);
 
       const env = ctx.createGain();
-      const sustainEnd = t + Math.max(2.6, intervalSec * 0.85);
-      env.gain.setValueAtTime(0, t);
-      env.gain.linearRampToValueAtTime(preset.shimmerLevel, t + 0.75);
-      env.gain.linearRampToValueAtTime(0, sustainEnd);
+      const isHold = deg === 0 || (phraseIdx % 4 === 0);
+      const sustainDur = isHold ? baseIntervalSec * 1.55 : baseIntervalSec * 0.95;
+      const sustainEnd = t + sustainDur;
+      const leadAmp = Math.min(0.32, Math.max(0.22, preset.shimmerLevel * 1.9));
+      env.gain.setValueAtTime(0.0001, t);
+      env.gain.linearRampToValueAtTime(leadAmp, t + 0.24);
+      env.gain.exponentialRampToValueAtTime(0.0001, sustainEnd);
 
       flute.connect(env);
       overtone.connect(overGain);
@@ -1116,7 +1135,7 @@ class VrindopnishadMusicEngine {
       }
       while (nextPhraseTime < horizonSec) {
         schedulePhraseAt(nextPhraseTime);
-        nextPhraseTime += intervalSec;
+        nextPhraseTime += baseIntervalSec;
       }
     });
 

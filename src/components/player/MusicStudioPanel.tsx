@@ -160,8 +160,13 @@ export const MusicStudioPanel: React.FC<MusicStudioPanelProps> = ({
   const tracksById = useMemo(() => new Map(catalog.tracks.map((t) => [t.id, t])), [catalog.tracks]);
 
   const filteredTracks = useMemo(() => {
-    if (moodFilter === 'all') return catalog.tracks;
-    return catalog.tracks.filter((t) => t.mood === moodFilter);
+    const base = moodFilter === 'all' ? [...catalog.tracks] : catalog.tracks.filter((t) => t.mood === moodFilter);
+    // Surface full multi-instrument BG Ensembles (Sitar/Tabla, Harmonium/Dholak, Shehnai, Guitar) first
+    return base.sort((a, b) => {
+      const aEns = a.synthesisPreset?.kind?.startsWith('ensemble-') || a.synthesisPreset?.kind === 'kirtan-pulse' ? 1 : 0;
+      const bEns = b.synthesisPreset?.kind?.startsWith('ensemble-') || b.synthesisPreset?.kind === 'kirtan-pulse' ? 1 : 0;
+      return bEns - aEns;
+    });
   }, [catalog.tracks, moodFilter]);
 
   const recentTracks = useMemo(

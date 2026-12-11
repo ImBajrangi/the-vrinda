@@ -182,3 +182,29 @@ test('3-mode Handpan (1:2:2.993 + Helmholtz), Meend glide & Taal Bols disconnect
   }
   assert.equal(created - disconnected, 0, `Expected 0 leaked nodes, got ${created - disconnected}`);
 });
+
+test('Autonomous Bandish composer walks Sthayi -> Antara -> Taan -> Tihai over Moving Bass & Percussion Fills', async () => {
+  const { SHRUTI_SCALE_GRAMMARS } = await loadTS('src/audio/musicalGrammar.ts');
+  const { composeNextAvartan } = await loadTS('src/audio/autonomousComposer.ts');
+
+  const yaman = SHRUTI_SCALE_GRAMMARS['lydian-soft'];
+  let s = 42;
+  const rand = () => {
+    s = (s * 1664525 + 1013904223) >>> 0;
+    return s / 4294967296;
+  };
+
+  const bars = Array.from({ length: 8 }, (_, i) => composeNextAvartan(i, yaman, 16, rand));
+  assert.equal(bars[0].section, 'sthayi');
+  assert.equal(bars[4].section, 'antara');
+  assert.equal(bars[6].section, 'taan');
+  assert.equal(bars[7].section, 'tihai');
+
+  // Verify Tihai has 3 repetitions closing cleanly toward Sam & turnaround bars carry percussion fills
+  assert.ok(bars[7].melody.length >= 9, '3x Tihai contains 3 full pallas');
+  assert.ok(bars[4].melody.some((n) => n.octaveOffset === 2), 'Antara lifts cleanly into Taar Saptak octave 2');
+  assert.ok(bars[3].fillBols.length >= 2 && bars[7].fillBols.length >= 2, 'Pre-Sam bars trigger turnaround percussion fills');
+  assert.ok(new Set(bars.map((b) => b.chordRootDeg)).size >= 3, 'Song moves cleanly across distinct harmonic roots');
+  assert.ok(bars.every((b) => b.bass.length === 4), 'Every bar drives a 4-point moving bassline');
+});
+

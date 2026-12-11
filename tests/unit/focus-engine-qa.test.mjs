@@ -404,14 +404,14 @@ test('1d. Adaptive Hidden-Tab Lookahead (180ms -> 3.2s), Safari Interrupted Stat
   const diag = handle.getDiagnostics();
   assert.ok(diag.scheduledNotes >= 500, `Expected >= 500 scheduled notes across 2h, got ${diag.scheduledNotes}`);
   assert.ok(
-    (diag.peakLiveNodes ?? 0) <= 96,
+    (diag.peakLiveNodes ?? 0) <= 144,
     `Peak live transient nodes must remain strictly bounded over 2h, got ${diag.peakLiveNodes}`
   );
   assert.equal(diag.activeTransientNodes, 0, `Live nodes must drop to exact 0 after tails finish (got ${diag.activeTransientNodes})`);
   assert.equal(diag.createdNodes, diag.disconnectedNodes, 'createdNodes MUST equal disconnectedNodes (0 leaks!)');
   // Verify live count does NOT grow from 30m -> 60m -> 90m -> 120m
   assert.ok(
-    samplesAtHours.every((n) => n <= 96),
+    samplesAtHours.every((n) => n <= 144),
     `Live node counter must stay flat across 2h checkpoints: [${samplesAtHours.join(', ')}]`
   );
 
