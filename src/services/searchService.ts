@@ -172,7 +172,7 @@ async function fallbackClientShardSearch(
     const [type, id, title, sub, collection, route, excerpt] = tup;
     if (!matchesSearchScope(type, scope)) continue;
 
-    const { boost, matchedBy } = scoreCandidateTextMatch(rawQuery, title, sub, excerpt, false, true);
+    const { boost, matchedBy } = scoreCandidateTextMatch(rawQuery, title, sub, `${id.replace(/-/g, ' ')} ${excerpt}`, false, true);
 
     const titleKey = `${type}:${normalizeSearchText(title).replace(/\s+/g, '')}`;
     if (seenTitles.has(titleKey) && type !== 'e') continue;
@@ -186,7 +186,7 @@ async function fallbackClientShardSearch(
       collection,
       route,
       excerpt,
-      score: Number((cand.score * 1.4 + boost).toFixed(2)),
+      score: Number((cand.score * 0.9 + boost * 1.4).toFixed(2)),
       matchedBy,
     });
   }

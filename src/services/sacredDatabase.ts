@@ -2240,29 +2240,42 @@ export const SacredDatabase = {
         const targetText =
           item.normHaystack ||
           (item.normHaystack = normalizeSearchText(`${item.titleDevanagari} ${item.author} ${item.rag || ''}`));
+        const slugLower = item.id.toLowerCase();
 
-        let matched = tokens.every((tok) => targetText.includes(tok));
+        let matched = tokens.every((tok) => targetText.includes(tok) || (hasLatin && slugLower.includes(tok)));
         if (!matched && hasLatin && qPhon.length >= 2) {
-          // Lazily cache phonetic Latin on catalog rows so Hinglish queries scan all Ras Padas + Epics fast without stopping at 6,000
-          const phonText =
-            item.phonHaystack ||
-            (item.phonHaystack = toPhoneticLatin(targetText));
-          if (phonText.includes(qPhon)) {
-            matched = true;
-          } else if (
-            qPhonTokens.length > 0 &&
-            qPhonTokens.every((tok: string) => {
-              if (phonText.includes(tok)) return true;
+          if (item.isBulkEpic) {
+            // Avoid synchronous 35k phonetic conversion on UI thread; Edge/client shards handle full bulk Sanskrit phonetics.
+            matched = qPhonTokens.length > 0 && qPhonTokens.every((tok: string) => {
               const altB = tok.replace(/v/g, 'b');
               const altV = tok.replace(/b/g, 'v');
-              if (phonText.includes(altB) || phonText.includes(altV)) return true;
-              return matchesBilingualSearch(query, item.titleDevanagari, undefined, item.author, item.rag);
-            })
-          ) {
-            matched = true;
+              return slugLower.includes(tok) || slugLower.includes(altB) || slugLower.includes(altV);
+            });
+          } else {
+            const phonText =
+              item.phonHaystack ||
+              (item.phonHaystack = toPhoneticLatin(targetText));
+            const joinedPhon = qPhonTokens.length >= 2 ? qPhonTokens.join('') : '';
+            if (phonText.includes(qPhon) || (joinedPhon && (phonText.includes(joinedPhon) || slugLower.replace(/-/g, '').includes(joinedPhon)))) {
+              matched = true;
+            } else if (
+              qPhonTokens.length > 0 &&
+              qPhonTokens.every((tok: string) => {
+                const altB = tok.replace(/v/g, 'b');
+                const altV = tok.replace(/b/g, 'v');
+                return (
+                  phonText.includes(tok) ||
+                  phonText.includes(altB) ||
+                  phonText.includes(altV) ||
+                  slugLower.includes(tok) ||
+                  slugLower.includes(altB) ||
+                  slugLower.includes(altV)
+                );
+              })
+            ) {
+              matched = true;
+            }
           }
-        } else if (!matched) {
-          matched = matchesBilingualSearch(query, item.titleDevanagari, undefined, item.author, item.rag);
         }
 
         if (matched) {

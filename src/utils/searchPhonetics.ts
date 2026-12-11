@@ -336,7 +336,8 @@ export function extractSearchTokens(
   const compoundWords: Array<{ chars: string[]; word: string }> = [];
 
   // Pass 1: Index all whole words, stems, Roman phonetics & consonant skeletons first (memoized per word!)
-  for (const w of words) {
+  for (let wi = 0; wi < words.length; wi++) {
+    const w = words[wi];
     if (tokens.size >= maxTokens) break;
     const hasDev = /[\u0900-\u097F]/.test(w);
     const { tokens: wToks, devChars } = computeWordTokens(w, hasDev);
@@ -344,11 +345,23 @@ export function extractSearchTokens(
       tokens.add(wToks[i]);
     }
     if (isQuery && !hasDev && w.length >= 4) {
-      // Expand phonetic spelling variants for Hinglish queries (`brindavan` -> `vrindavan`, `bihari` -> `vihari`)
+      // Expand phonetic spelling variants for Hinglish queries (`brindavan` -> `vrindavan`, `karmanye` -> `karmnye`)
       for (const variant of expandQueryPhoneticVariants(w)) {
         if (tokens.size >= maxTokens) break;
         const { tokens: vToks } = computeWordTokens(variant, false);
         for (const vt of vToks) tokens.add(vt);
+      }
+      const elided = w.replace(/([a-z])a(?=[nm])/g, '$1');
+      if (elided !== w && elided.length >= 4) {
+        const { tokens: eToks } = computeWordTokens(elided, false);
+        for (const et of eToks) tokens.add(et);
+      }
+      // Join adjacent Roman words to match unsplit Sanskrit compounds (`karmanye vadhikaraste` -> `karmanyevadhikaraste`)
+      const nextW = words[wi + 1];
+      if (nextW && /^[a-z]{3,}$/.test(nextW) && /^[a-z]{3,}$/.test(w)) {
+        const joined = `${w}${nextW}`;
+        const { tokens: jToks } = computeWordTokens(joined, false);
+        for (const jt of jToks) tokens.add(jt);
       }
     }
     if (devChars) {
@@ -450,6 +463,9 @@ export function scoreCandidateTextMatch(
     matchedBy = 'phonetic';
   } else if (queryPhonWords.length >= 2 && queryPhonWords.every((pw) => hayPhon.includes(pw))) {
     boost = 58;
+    matchedBy = 'phonetic';
+  } else if (querySkel.length >= 6 && haySkel.includes(querySkel)) {
+    boost = 118;
     matchedBy = 'phonetic';
   } else if (querySkel.length >= 3 && titleSkel.includes(querySkel)) {
     boost = 54;

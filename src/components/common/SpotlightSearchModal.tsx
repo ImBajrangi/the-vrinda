@@ -134,6 +134,27 @@ function getUniversalTypeLabel(type: UniversalSearchHit['type']): string {
   }
 }
 
+function scoreDualTitleMatch(
+  q: string,
+  titlePrimary: string,
+  titleSecondary: string,
+  sub: string,
+  excerpt: string,
+  slug = ''
+): { boost: number; matchedBy: UniversalSearchHit['matchedBy'] } {
+  const s1 = scoreCandidateTextMatch(q, titlePrimary || '', sub, excerpt);
+  const s2 = titleSecondary
+    ? scoreCandidateTextMatch(q, titleSecondary, sub, excerpt)
+    : { boost: 0, matchedBy: s1.matchedBy };
+  const best = s2.boost > s1.boost ? s2 : s1;
+  const qNorm = normalizeSearchText(q);
+  const slugWords = slug ? normalizeSearchText(slug.replace(/-/g, ' ')) : '';
+  const exactSlugBonus = slugWords && slugWords === qNorm ? 30 : 0;
+  const bestTitleLen = Math.min(titlePrimary?.length || 999, titleSecondary?.length || 999);
+  const brevityBonus = Math.max(0, 12 - Math.min(12, Math.floor(bestTitleLen / 6)));
+  return { boost: best.boost + exactSlugBonus + brevityBonus, matchedBy: best.matchedBy };
+}
+
 export const SpotlightSearchModal: React.FC<SpotlightSearchModalProps> = ({
   isOpen,
   onClose,
@@ -278,6 +299,10 @@ export const SpotlightSearchModal: React.FC<SpotlightSearchModalProps> = ({
       closeTimerRef.current = setTimeout(() => {
         setIsRendered(false);
         setIsClosing(false);
+        setQuery('');
+        setDebouncedQuery('');
+        setActiveFilter('all');
+        setSelectedIdx(0);
         closeTimerRef.current = null;
       }, 220);
     }
@@ -364,7 +389,17 @@ export const SpotlightSearchModal: React.FC<SpotlightSearchModalProps> = ({
               _searchExcerpt: hit.excerpt,
               _matchedBy: hit.matchedBy,
             };
-        const { boost } = scoreCandidateTextMatch(q, padItem.titleDevanagari, padItem.author, hit.excerpt || '', true, true);
+        const { boost } = scoreCandidateTextMatch(
+          q,
+          padItem.titleDevanagari,
+          padItem.author,
+          `${padItem.id.replace(/-/g, ' ')} ${hit.excerpt || ''}`,
+          true,
+          true
+        );
+        if (boost === 0 && hit.matchedBy !== 'semantic' && hit.matchedBy !== 'hybrid' && hit.score < 32) {
+          continue;
+        }
         candidates.push({ item: padItem, rank: Math.max(boost, hit.score) + (hydrated && !hydrated.isStub ? 14 : 0) });
         seenIds.add(hit.id);
       }
@@ -399,8 +434,8 @@ export const SpotlightSearchModal: React.FC<SpotlightSearchModalProps> = ({
     const localHits = allSaints
       .filter((s) => matchesBilingualSearch(q, s.name, s.nameEng, s.tradition))
       .sort((a, b) => {
-        const sb = scoreCandidateTextMatch(q, b.name, `${b.nameEng} ${b.tradition}`, '').boost;
-        const sa = scoreCandidateTextMatch(q, a.name, `${a.nameEng} ${a.tradition}`, '').boost;
+        const sb = scoreDualTitleMatch(q, b.name, b.nameEng || '', b.tradition, '', b.slug || b.id).boost;
+        const sa = scoreDualTitleMatch(q, a.name, a.nameEng || '', a.tradition, '', a.slug || a.id).boost;
         return sb - sa;
       });
     const seen = new Set(localHits.map((s) => s.slug || s.id));
@@ -425,8 +460,8 @@ export const SpotlightSearchModal: React.FC<SpotlightSearchModalProps> = ({
     const localHits = allGranthas
       .filter((g) => matchesBilingualSearch(q, g.name, g.id, g.author, g.description))
       .sort((a, b) => {
-        const sb = scoreCandidateTextMatch(q, b.name, b.author, b.description || '').boost;
-        const sa = scoreCandidateTextMatch(q, a.name, a.author, a.description || '').boost;
+        const sb = scoreDualTitleMatch(q, b.name, b.id.replace(/-/g, ' '), b.author, b.description || '', b.id).boost;
+        const sa = scoreDualTitleMatch(q, a.name, a.id.replace(/-/g, ' '), a.author, a.description || '', a.id).boost;
         return sb - sa;
       });
     const seen = new Set(localHits.map((g) => g.id));
@@ -472,11 +507,13 @@ export const SpotlightSearchModal: React.FC<SpotlightSearchModalProps> = ({
       if (seen.has(r.slug)) continue;
       if (matchesBilingualSearch(q, r.titleDevanagari, r.title, r.slug, r.categoryHindi, r.deityDevanagari, ...(r.tags || []))) {
         seen.add(r.slug);
-        const { boost, matchedBy } = scoreCandidateTextMatch(
+        const { boost, matchedBy } = scoreDualTitleMatch(
           q,
-          `${r.titleDevanagari} ${r.title}`,
+          r.titleDevanagari,
+          r.title || '',
           `${r.categoryHindi} ${r.deityDevanagari}`,
-          r.slug.replace(/-/g, ' ')
+          r.slug.replace(/-/g, ' '),
+          r.slug
         );
         out.push({
           type: 'r',
@@ -546,7 +583,7 @@ export const SpotlightSearchModal: React.FC<SpotlightSearchModalProps> = ({
       if (seen.has(`l:${p.slug}`)) continue;
       if (matchesBilingualSearch(q, p.nameDevanagari, p.name, p.slug, p.regionNameHindi, ...(p.tags || []))) {
         seen.add(`l:${p.slug}`);
-        const { boost, matchedBy } = scoreCandidateTextMatch(q, `${p.nameDevanagari} ${p.name}`, p.regionNameHindi, p.briefSignificance || '');
+        const { boost, matchedBy } = scoreDualTitleMatch(q, p.nameDevanagari, p.name, p.regionNameHindi, p.briefSignificance || '', p.slug);
         out.push({
           type: 'l',
           id: p.slug,
@@ -564,7 +601,7 @@ export const SpotlightSearchModal: React.FC<SpotlightSearchModalProps> = ({
       if (seen.has(`k:${s.slug}`)) continue;
       if (matchesBilingualSearch(q, s.titleDevanagari, s.title, s.slug, s.categoryHindi, ...(s.tags || []))) {
         seen.add(`k:${s.slug}`);
-        const { boost, matchedBy } = scoreCandidateTextMatch(q, `${s.titleDevanagari} ${s.title}`, s.categoryHindi, s.summary || '');
+        const { boost, matchedBy } = scoreDualTitleMatch(q, s.titleDevanagari, s.title, s.categoryHindi, s.summary || '', s.slug);
         out.push({
           type: 'k',
           id: s.slug,
@@ -582,7 +619,7 @@ export const SpotlightSearchModal: React.FC<SpotlightSearchModalProps> = ({
       if (seen.has(`b:${b.slug}`)) continue;
       if (matchesBilingualSearch(q, b.nameDevanagari, b.name, b.slug, b.tradition, ...(b.tags || []))) {
         seen.add(`b:${b.slug}`);
-        const { boost, matchedBy } = scoreCandidateTextMatch(q, `${b.nameDevanagari} ${b.name}`, b.tradition, b.lifeSummary || '');
+        const { boost, matchedBy } = scoreDualTitleMatch(q, b.nameDevanagari, b.name, b.tradition, b.lifeSummary || '', b.slug);
         out.push({
           type: 'b',
           id: b.slug,
@@ -626,20 +663,23 @@ export const SpotlightSearchModal: React.FC<SpotlightSearchModalProps> = ({
       }
     }
     for (const g of searchedGranthas.slice(0, 3)) {
-      const { boost } = scoreCandidateTextMatch(q, `${g.name} ${g.id}`, g.author, g.description || '');
+      const { boost } = scoreDualTitleMatch(q, g.name, g.id.replace(/-/g, ' '), g.author, g.description || '', g.id);
       if (boost >= 82) {
         candidates.push({ item: { type: 'grantha', data: g, key: `g:${g.id}` }, score: boost + 26 });
       }
     }
     for (const s of searchedSaints.slice(0, 3)) {
-      const { boost } = scoreCandidateTextMatch(q, `${s.name} ${s.nameEng}`, s.tradition, '');
+      const { boost } = scoreDualTitleMatch(q, s.name, s.nameEng || '', s.tradition, '', s.slug || s.id);
       if (boost >= 82) {
         candidates.push({ item: { type: 'saint', data: s, key: `s:${s.slug || s.id}` }, score: boost + 22 });
       }
     }
-    for (const ep of searchedEpicHits.slice(0, 3)) {
-      if (ep.type === 'c' && ep.score >= 80) {
-        candidates.push({ item: { type: 'universal-link', hit: ep, key: `c:${ep.id}` }, score: ep.score + 18 });
+    for (const ep of searchedEpicHits.slice(0, 4)) {
+      if ((ep.type === 'c' && ep.score >= 80) || (ep.type === 'e' && ep.score >= 100)) {
+        candidates.push({
+          item: { type: 'universal-link', hit: ep, key: `${ep.type}:${ep.id}` },
+          score: ep.score + (ep.type === 'e' ? 25 : 18),
+        });
       }
     }
     for (const p of searchedPadas.slice(0, 3)) {

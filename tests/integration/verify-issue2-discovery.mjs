@@ -99,7 +99,7 @@ async function main() {
       await searchBtn.waitFor({ state: 'visible', timeout: 10000 });
       await searchBtn.click();
 
-      const searchInput = page.locator('input[type="search"], input[placeholder*="खोजें"], input[placeholder*="Search"]').first();
+      const searchInput = page.locator('[role="dialog"] input[role="combobox"]').first();
       await searchInput.waitFor({ state: 'visible', timeout: 8000 });
 
       await searchInput.fill('brindavan');
@@ -123,46 +123,66 @@ async function main() {
         page.url().includes('/ritual/'),
         `Expected direct redirect to /ritual/... for "hanuman chalisa", got ${page.url()}`
       );
-      await page.getByText('चालीसा', { exact: false }).first().waitFor({ state: 'visible', timeout: 8000 });
+      await page.locator(':text("चालीसा"):visible').first().waitFor({ state: 'visible', timeout: 8000 });
 
-      // 1c. Re-open Spotlight -> verify recent search chip saved -> exact Place redirect ("banke bihari" -> /place/...)
+      // 1c. Re-open Spotlight -> verify recent search chip saved -> exact Place redirect ("prem mandir" -> /place/prem-mandir)
       await searchBtn.click();
       await searchInput.waitFor({ state: 'visible', timeout: 8000 });
       await page.locator('[role="dialog"]').getByText('hanuman chalisa', { exact: true }).first().waitFor({ state: 'visible', timeout: 5000 });
-      await searchInput.fill('banke bihari');
+      await searchInput.fill('prem mandir');
       await page.waitForTimeout(450);
       const firstPlaceHit = page.locator('[role="dialog"] [data-search-result="section"]').first();
       await firstPlaceHit.waitFor({ state: 'visible', timeout: 8000 });
       await firstPlaceHit.click();
-      await page.waitForTimeout(500);
+      await page.waitForTimeout(600);
       assert.ok(
-        page.url().includes('/place/'),
-        `Expected direct redirect to /place/... for "banke bihari", got ${page.url()}`
+        page.url().includes('/place/prem-mandir'),
+        `Expected direct redirect to /place/prem-mandir for "prem mandir", got ${page.url()}`
       );
+      await page.locator(':text("प्रेम मंदिर"):visible').first().waitFor({ state: 'visible', timeout: 8000 });
 
       // 1d. Exact Epic Verse redirect ("karmanye vadhikaraste" -> Gita Adhyay 2 verse 47, NOT Chapter 1 Verse 1)
       await searchBtn.click();
       await searchInput.waitFor({ state: 'visible', timeout: 8000 });
       await searchInput.fill('karmanye vadhikaraste');
-      await page.waitForTimeout(600);
-      const epicOrPadHit = page.locator('[role="dialog"] [data-search-result="epic"], [role="dialog"] [data-search-result="pad"]').first();
-      await epicOrPadHit.waitFor({ state: 'visible', timeout: 8000 });
+      const epicOrPadHit = page.locator('[role="dialog"] [data-search-result="epic"]').filter({ hasText: 'अध्याय 2' }).first();
+      await epicOrPadHit.waitFor({ state: 'visible', timeout: 10000 });
       await epicOrPadHit.click();
-      await page.waitForTimeout(650);
-      await page.getByText('कर्मण्येवाधिकारस्ते', { exact: false }).first().waitFor({ state: 'visible', timeout: 10000 });
+      await page.waitForTimeout(700);
+      assert.ok(
+        page.url().includes('/grantha/bhagavad-gita/adhyay-2'),
+        `Expected direct redirect to Gita Adhyay 2, got ${page.url()}`
+      );
+      await page.locator(':text("कर्मण्येवाधिकारस्ते"):visible').first().waitFor({ state: 'visible', timeout: 10000 });
 
-      // 1e. Exact Pad redirect ("hit chaurasi")
+      // 1e. Grantha redirect ("hit chaurasi" -> श्री हित चौरासी)
       await searchBtn.click();
       await searchInput.waitFor({ state: 'visible', timeout: 8000 });
       await searchInput.fill('hit chaurasi');
-      await page.waitForTimeout(450);
       const resultItem = page.locator('[role="dialog"] [data-search-result]').first();
       await resultItem.waitFor({ state: 'visible', timeout: 8000 });
       await resultItem.click();
-      await page.waitForTimeout(300);
+      await page.waitForTimeout(450);
+      assert.ok(
+        page.url().includes('hit-chaurasi') || page.url().includes('padavali'),
+        `Expected hit-chaurasi / padavali navigation, got ${page.url()}`
+      );
       if (await searchInput.isVisible().catch(() => false)) {
         await page.keyboard.press('Escape');
       }
+
+      // 1f. Specific non-first Pada redirect via Enter ("preeti ki reeti" -> Hit Chaurasi Pad 41, NOT Pad 1!)
+      await searchBtn.click();
+      await searchInput.waitFor({ state: 'visible', timeout: 8000 });
+      await searchInput.fill('preeti ki reeti');
+      await page.locator('[role="dialog"] [data-search-result="pad"]').filter({ hasText: 'प्रीति की रीति' }).first().waitFor({ state: 'visible', timeout: 8000 });
+      await page.keyboard.press('Enter');
+      await page.waitForTimeout(550);
+      assert.ok(
+        page.url().includes('preeti-ki-reeti'),
+        `Expected Pad 41 URL, got ${page.url()}`
+      );
+      await page.locator(':text("प्रीति की रीति"):visible').first().waitFor({ state: 'visible', timeout: 8000 });
 
       // 2. BOOKMARKS & EXACT POSITION RESTORE
       console.log(`[${vp.name}] step 2: bookmarks`);
