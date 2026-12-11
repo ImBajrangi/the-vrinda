@@ -102,10 +102,15 @@ export const KathaSanctuary: React.FC<KathaSanctuaryProps> = ({
   }, [selectedStory?.id]);
 
   // Handle deep link or prop story change
+  const prevInitialStoryRef = useRef(initialStorySlug);
   useEffect(() => {
     if (initialStorySlug) {
       loadStory(initialStorySlug);
+    } else if (prevInitialStoryRef.current && initialStorySlug === '') {
+      chimeService.stop();
+      setSelectedStory(null);
     }
+    prevInitialStoryRef.current = initialStorySlug;
   }, [initialStorySlug, loadStory]);
 
   // SEO synchronization
@@ -140,6 +145,9 @@ export const KathaSanctuary: React.FC<KathaSanctuaryProps> = ({
   const handleBackToStories = () => {
     chimeService.stop();
     setSelectedStory(null);
+    if (onSelectStory) {
+      onSelectStory('');
+    }
     if (typeof window !== 'undefined') {
       try {
         window.history.pushState({}, '', '/stories');

@@ -112,6 +112,48 @@ async function main() {
       const emptyState = page.locator('[data-testid="search-empty-state"]');
       await emptyState.waitFor({ state: 'visible', timeout: 6000 });
 
+      // 1b. Exact redirect check: Ritual ("hanuman chalisa" -> /ritual/hanuman-chalisa, NOT /rituals directory)
+      await searchInput.fill('hanuman chalisa');
+      await page.waitForTimeout(450);
+      const firstRitualHit = page.locator('[role="dialog"] [data-search-result]').first();
+      await firstRitualHit.waitFor({ state: 'visible', timeout: 8000 });
+      await firstRitualHit.click();
+      await page.waitForTimeout(500);
+      assert.ok(
+        page.url().includes('/ritual/'),
+        `Expected direct redirect to /ritual/... for "hanuman chalisa", got ${page.url()}`
+      );
+      await page.getByText('चालीसा', { exact: false }).first().waitFor({ state: 'visible', timeout: 8000 });
+
+      // 1c. Re-open Spotlight -> verify recent search chip saved -> exact Place redirect ("banke bihari" -> /place/...)
+      await searchBtn.click();
+      await searchInput.waitFor({ state: 'visible', timeout: 8000 });
+      await page.locator('[role="dialog"]').getByText('hanuman chalisa', { exact: true }).first().waitFor({ state: 'visible', timeout: 5000 });
+      await searchInput.fill('banke bihari');
+      await page.waitForTimeout(450);
+      const firstPlaceHit = page.locator('[role="dialog"] [data-search-result="section"]').first();
+      await firstPlaceHit.waitFor({ state: 'visible', timeout: 8000 });
+      await firstPlaceHit.click();
+      await page.waitForTimeout(500);
+      assert.ok(
+        page.url().includes('/place/'),
+        `Expected direct redirect to /place/... for "banke bihari", got ${page.url()}`
+      );
+
+      // 1d. Exact Epic Verse redirect ("karmanye vadhikaraste" -> Gita Adhyay 2 verse 47, NOT Chapter 1 Verse 1)
+      await searchBtn.click();
+      await searchInput.waitFor({ state: 'visible', timeout: 8000 });
+      await searchInput.fill('karmanye vadhikaraste');
+      await page.waitForTimeout(600);
+      const epicOrPadHit = page.locator('[role="dialog"] [data-search-result="epic"], [role="dialog"] [data-search-result="pad"]').first();
+      await epicOrPadHit.waitFor({ state: 'visible', timeout: 8000 });
+      await epicOrPadHit.click();
+      await page.waitForTimeout(650);
+      await page.getByText('कर्मण्येवाधिकारस्ते', { exact: false }).first().waitFor({ state: 'visible', timeout: 10000 });
+
+      // 1e. Exact Pad redirect ("hit chaurasi")
+      await searchBtn.click();
+      await searchInput.waitFor({ state: 'visible', timeout: 8000 });
       await searchInput.fill('hit chaurasi');
       await page.waitForTimeout(450);
       const resultItem = page.locator('[role="dialog"] [data-search-result]').first();

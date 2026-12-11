@@ -1045,11 +1045,16 @@ export async function executeHybridSearch(
         };
       })
       .sort((a, b) => b.score - a.score)
-      .slice(0, 64);
+      .slice(0, scope === 'all' ? 88 : 140);
 
     if (topLexIds.length === 0) return [];
 
-    const chunkIndices = Array.from(new Set(topLexIds.map((x) => Math.floor(x.docId / DOC_CHUNK_SIZE)))).slice(0, 6);
+    // Prioritize chunks 0..1 (sections, rituals, places, saints, granthas, chapters) so bulk shloka hits don't starve entity types.
+    const rawChunks = Array.from(new Set(topLexIds.map((x) => Math.floor(x.docId / DOC_CHUNK_SIZE))));
+    const chunkIndices = [
+      ...rawChunks.filter((c) => c <= 1),
+      ...rawChunks.filter((c) => c > 1),
+    ].slice(0, 6);
     const loadedChunks = new Map<number, CompactDocTuple[]>();
     await Promise.all(
       chunkIndices.map(async (ci) => {

@@ -70,6 +70,7 @@ export interface SacredStoryPreview {
   coverImageWebp?: string;
   tradition: string;
   tags: string[];
+  chunkFile?: string;
 }
 
 // ==========================================
@@ -139,6 +140,7 @@ export interface SacredBiographyPreview {
   lifeSummary: string;
   avatarWebp?: string;
   tags: string[];
+  chunkFile?: string;
 }
 
 // ==========================================
@@ -217,6 +219,7 @@ export interface SacredPlacePreview {
   parikramaKm?: number;
   imageWebp?: string;
   tags: string[];
+  chunkFile?: string;
 }
 
 // ==========================================
@@ -278,6 +281,7 @@ export interface SacredRitualPreview {
   totalVerses: number;
   durationMinutes: number;
   tags: string[];
+  chunkFile?: string;
 }
 
 // ==========================================

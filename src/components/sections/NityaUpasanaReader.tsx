@@ -100,11 +100,17 @@ export const NityaUpasanaReader: React.FC<NityaUpasanaReaderProps> = ({
     resetScrollToTop();
   }, [selectedRitual?.id]);
 
-  // Handle deep link
+  // Handle deep link or explicit directory reset
+  const prevInitialRitualRef = useRef(initialRitualSlug);
   useEffect(() => {
     if (initialRitualSlug) {
       loadRitual(initialRitualSlug);
+    } else if (prevInitialRitualRef.current && initialRitualSlug === '') {
+      chimeService.stop();
+      setIsAutoScrolling(false);
+      setSelectedRitual(null);
     }
+    prevInitialRitualRef.current = initialRitualSlug;
   }, [initialRitualSlug, loadRitual]);
 
   // Synchronize SEO metadata dynamically
@@ -140,6 +146,9 @@ export const NityaUpasanaReader: React.FC<NityaUpasanaReaderProps> = ({
     chimeService.stop();
     setIsAutoScrolling(false);
     setSelectedRitual(null);
+    if (onSelectRitual) {
+      onSelectRitual('');
+    }
     if (typeof window !== 'undefined') {
       try {
         window.history.pushState({}, '', '/rituals');

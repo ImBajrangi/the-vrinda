@@ -142,16 +142,21 @@ async function fallbackClientShardSearch(
       score: st.score + st.exactHits * 4.5 + st.titleHits * 3.5 + (st.hitTokens.size >= 2 ? st.hitTokens.size * 2.5 : 0),
     }))
     .sort((a, b) => b.score - a.score)
-    .slice(0, 64);
+    .slice(0, scope === 'all' ? 96 : 160);
 
   if (topDocIds.length === 0) {
     return { query: rawQuery, scope, total: 0, mode: 'offline-shards', results: [] };
   }
 
-  const chunkIndices = Array.from(new Set(topDocIds.map((x) => Math.floor(x.docId / DOC_CHUNK_SIZE)))).slice(0, 6);
+  // Always retain chunk 0 & chunk 1 when matched so rituals/places/stories/saints/granthas are never starved by bulk verses.
+  const rawChunks = Array.from(new Set(topDocIds.map((x) => Math.floor(x.docId / DOC_CHUNK_SIZE))));
+  const prioritizedChunks = [
+    ...rawChunks.filter((c) => c <= 1),
+    ...rawChunks.filter((c) => c > 1),
+  ].slice(0, 8);
   const chunkMap = new Map<number, CompactDocTuple[]>();
   await Promise.all(
-    chunkIndices.map(async (ci) => {
+    prioritizedChunks.map(async (ci) => {
       const c = await loadClientDocChunk(ci, signal);
       if (c) chunkMap.set(ci, c);
     })

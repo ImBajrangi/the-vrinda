@@ -24,6 +24,7 @@ import {
   matchesBilingualSearch,
   normalizeSearchText,
   scoreCandidateTextMatch,
+  toPhoneticLatin,
 } from '../utils/searchPhonetics';
 import {
   cleanSacredString,
@@ -349,6 +350,9 @@ export interface CatalogIndexItem {
   author: string;
   rag?: string;
   index: number;
+  normHaystack?: string;
+  phonHaystack?: string;
+  isBulkEpic?: boolean;
 }
 
 let searchCatalogItems: CatalogIndexItem[] = [];
@@ -2184,6 +2188,8 @@ export const SacredDatabase = {
 
     const tokens = q.split(/\s+/).filter(Boolean);
     const hasLatin = /[a-z]/.test(q);
+    const qPhon = hasLatin ? toPhoneticLatin(q) : '';
+    const qPhonTokens = qPhon ? qPhon.split(/\s+/).filter(Boolean) : [];
     const candidateCap = Math.max(limit * 6, 120);
     const scored: Array<{ pad: SacredPad; rank: number; isHydrated: boolean }> = [];
     const seenIds = new Set<string>();
@@ -2224,17 +2230,41 @@ export const SacredDatabase = {
       }
     }
 
-    // 2. Search lightweight 43,000+ catalog index items (supports Hinglish & partial prefix queries too!)
-    if (scored.length < candidateCap && searchCatalogItems.length > 0) {
-      const catalogScanCap = hasLatin ? Math.min(searchCatalogItems.length, 6000) : searchCatalogItems.length;
-      for (let i = 0; i < catalogScanCap; i++) {
+    // 2. Search full 53,000+ catalog index items cleanly across Rasik Padas, Stotras, Gita, Manas & Epics
+    if (searchCatalogItems.length > 0) {
+      let catalogHits = 0;
+      for (let i = 0; i < searchCatalogItems.length; i++) {
         const item = searchCatalogItems[i];
         if (seenIds.has(item.id)) continue;
-        const targetText = normalizeSearchText(`${item.titleDevanagari} ${item.author} ${item.rag || ''}`);
-        const exactTokenHit = tokens.every((tok) => targetText.includes(tok));
-        const matched =
-          exactTokenHit ||
-          matchesBilingualSearch(query, item.titleDevanagari, undefined, item.author, item.rag);
+
+        const targetText =
+          item.normHaystack ||
+          (item.normHaystack = normalizeSearchText(`${item.titleDevanagari} ${item.author} ${item.rag || ''}`));
+
+        let matched = tokens.every((tok) => targetText.includes(tok));
+        if (!matched && hasLatin && qPhon.length >= 2) {
+          // Lazily cache phonetic Latin on catalog rows so Hinglish queries scan all Ras Padas + Epics fast without stopping at 6,000
+          const phonText =
+            item.phonHaystack ||
+            (item.phonHaystack = toPhoneticLatin(targetText));
+          if (phonText.includes(qPhon)) {
+            matched = true;
+          } else if (
+            qPhonTokens.length > 0 &&
+            qPhonTokens.every((tok: string) => {
+              if (phonText.includes(tok)) return true;
+              const altB = tok.replace(/v/g, 'b');
+              const altV = tok.replace(/b/g, 'v');
+              if (phonText.includes(altB) || phonText.includes(altV)) return true;
+              return matchesBilingualSearch(query, item.titleDevanagari, undefined, item.author, item.rag);
+            })
+          ) {
+            matched = true;
+          }
+        } else if (!matched) {
+          matched = matchesBilingualSearch(query, item.titleDevanagari, undefined, item.author, item.rag);
+        }
+
         if (matched) {
           const stubPad = normalizeCanonicalPad({
             id: item.id,
@@ -2247,7 +2277,9 @@ export const SacredDatabase = {
             isStub: true,
           });
           evaluatePad(stubPad, true);
-          if (scored.length >= candidateCap * 2) break;
+          catalogHits++;
+          // Never abort while still scanning primary Rasik Padas/Gita/Manas/Durga; cap only deep bulk Epic scan after ample hits.
+          if (item.isBulkEpic && catalogHits >= candidateCap) break;
         }
       }
     }
@@ -2278,27 +2310,53 @@ export const SacredDatabase = {
    */
   loadSearchCatalog(data: any): void {
     if (!data) return;
+    const bulkCollections = new Set(['valmiki-ramayana', 'shrimad-bhagavatam']);
+    let rawItems: CatalogIndexItem[] = [];
     if (data.items && Array.isArray(data.items)) {
       const cols = data.cols || [];
       const authors = data.authors || [];
-      searchCatalogItems = data.items.map((row: any[], idx: number) => ({
-        id: row[0],
-        titleDevanagari: row[1],
-        collectionId: cols[row[2]] || '',
-        author: authors[row[3]] || '',
-        rag: row[4] || '',
-        index: idx + 1,
-      }));
+      rawItems = data.items.map((row: any[], idx: number) => {
+        const collectionId = cols[row[2]] || '';
+        const titleDevanagari = row[1];
+        const author = authors[row[3]] || '';
+        const rag = row[4] || '';
+        return {
+          id: row[0],
+          titleDevanagari,
+          collectionId,
+          author,
+          rag,
+          index: idx + 1,
+          normHaystack: normalizeSearchText(`${titleDevanagari} ${author} ${rag}`),
+          isBulkEpic: bulkCollections.has(collectionId),
+        };
+      });
     } else if (Array.isArray(data)) {
-      searchCatalogItems = data.map((item: any, idx: number) => ({
-        id: item.id,
-        titleDevanagari: item.titleDevanagari,
-        collectionId: item.collectionId || '',
-        author: item.author || '',
-        rag: item.rag || '',
-        index: item.index || idx + 1,
-      }));
+      rawItems = data.map((item: any, idx: number) => {
+        const collectionId = item.collectionId || '';
+        const titleDevanagari = item.titleDevanagari;
+        const author = item.author || '';
+        const rag = item.rag || '';
+        return {
+          id: item.id,
+          titleDevanagari,
+          collectionId,
+          author,
+          rag,
+          index: item.index || idx + 1,
+          normHaystack: normalizeSearchText(`${titleDevanagari} ${author} ${rag}`),
+          isBulkEpic: bulkCollections.has(collectionId),
+        };
+      });
     }
+    // Scan curated Rasik Padas, Stotras, Gita, Manas & Durga BEFORE 35,600+ bulk Ramayana/Bhagavatam shlokas
+    const primary: CatalogIndexItem[] = [];
+    const bulk: CatalogIndexItem[] = [];
+    for (const item of rawItems) {
+      if (item.isBulkEpic) bulk.push(item);
+      else primary.push(item);
+    }
+    searchCatalogItems = primary.concat(bulk);
     catalogByIdMap.clear();
     for (const item of searchCatalogItems) {
       if (!item.id) continue;

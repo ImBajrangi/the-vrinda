@@ -383,6 +383,9 @@ export function getSearchTokenWeight(tok: string): number {
 export function matchesSearchScope(type: string, scope: string): boolean {
   if (scope === 'all') return true;
   if (scope === 'padas') return type === 'p';
+  if (scope === 'rituals') return type === 'r';
+  if (scope === 'places') return type === 'l';
+  if (scope === 'stories') return type === 'k';
   if (scope === 'epics') return type === 'e' || type === 'c';
   if (scope === 'saints') return type === 's' || type === 'b';
   if (scope === 'granthas') return type === 'g' || type === 'c' || type === 'e';

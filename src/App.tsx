@@ -631,6 +631,18 @@ export function App({
   const [liveNow, setLiveNow] = useState<Date>(() => getInitialSsrNow());
   const [manualSelectedDate, setManualSelectedDate] = useState<number | null>(null);
   const [isClientMounted, setIsClientMounted] = useState(false);
+  const [selectedRitualSlug, setSelectedRitualSlug] = useState<string | undefined>(
+    () => initialRitualSlug || initialRoute.ritualSlug
+  );
+  const [selectedPlaceSlug, setSelectedPlaceSlug] = useState<string | undefined>(
+    () => initialPlaceSlug || initialRoute.placeSlug
+  );
+  const [selectedStorySlug, setSelectedStorySlug] = useState<string | undefined>(
+    () => initialStorySlug || initialRoute.storySlug
+  );
+  const [selectedBioSlug, setSelectedBioSlug] = useState<string | undefined>(
+    () => initialSaintSlug || initialRoute.bioSlug
+  );
   // Keep initial SSR & client hydration identical (`null`), then populate synchronously in useEffect (prevents React #418)
   const [lastReadPad, setLastReadPad] = useState<{ slug: string; title: string } | null>(null);
   const [lastProgress, setLastProgress] = useState<ReadingProgressEntry | null>(null);
@@ -1094,7 +1106,7 @@ export function App({
                         : 'home',
       contentId:
         surface === 'ritual'
-          ? (initialRitualSlug || initialRoute.ritualSlug)
+          ? (selectedRitualSlug !== undefined ? selectedRitualSlug : (initialRitualSlug || initialRoute.ritualSlug))
           : surface === 'dedicated' && specialView?.type === 'pad-page'
             ? specialView.slug
             : currentPad?.slug || currentPad?.id,
@@ -1120,6 +1132,7 @@ export function App({
     currentPad?.collectionId,
     currentPad?.chapterId,
     currentPad?.rag,
+    selectedRitualSlug,
     initialRitualSlug,
     initialRoute.ritualSlug,
   ]);
@@ -1277,21 +1290,61 @@ export function App({
     setSpecialView(nextRoute.specialView || null);
     setEntityLanding(nextRoute.entityLanding);
     setActiveTab(nextRoute.tab);
+    setReaderSearchQuery('');
+
+    // Synchronize all sub-section slugs accurately (empty string clears reader detail back to directory when navigating to /rituals, /places, etc.)
+    setSelectedRitualSlug(nextRoute.ritualSlug ?? (nextRoute.tab === 'rituals' ? '' : undefined));
+    setSelectedPlaceSlug(nextRoute.placeSlug ?? (nextRoute.tab === 'places' ? '' : undefined));
+    setSelectedStorySlug(nextRoute.storySlug ?? (nextRoute.tab === 'stories' ? '' : undefined));
+    setSelectedBioSlug(nextRoute.bioSlug ?? (nextRoute.tab === 'biographies' ? '' : undefined));
+
     if (nextRoute.author) {
       setSelectedAuthor(nextRoute.author);
     } else if (nextRoute.specialView || nextRoute.guideSlug || nextRoute.tab !== 'padavali') {
       setSelectedAuthor(null);
     }
+
     if (nextRoute.grantha && nextRoute.grantha !== 'all') {
       if (SacredDatabase.isEpicGrantha(nextRoute.grantha)) {
         setSelectedEpicGranthaId(nextRoute.grantha);
+        setSelectedEpicChapterId(nextRoute.chapter);
+        setSelectedEpicVerseId(nextRoute.verse);
       } else {
         setSelectedPadavaliGranthaId(nextRoute.grantha);
       }
+    } else if (nextRoute.tab === 'granthas') {
+      setSelectedEpicChapterId(nextRoute.chapter);
+      setSelectedEpicVerseId(nextRoute.verse);
     }
+
     if (nextRoute.pad) {
-      const p = SacredDatabase.getPadById(nextRoute.pad);
-      if (p) setCurrentPad(p);
+      const targetPadKey = nextRoute.pad;
+      const p = SacredDatabase.getPadById(targetPadKey);
+      if (p) {
+        setCurrentPad(p);
+        if (!SacredDatabase.isEpicGrantha(p.collectionId)) {
+          setSelectedAuthor(null);
+          if (p.collectionId) setSelectedPadavaliGranthaId(p.collectionId);
+          setContinuousHandoff({ pad: p, nonce: Date.now() });
+        }
+      } else {
+        SacredDatabase.fetchPadBySlug(targetPadKey)
+          .then((enriched) => {
+            if (!enriched) return;
+            setCurrentPad(enriched);
+            if (SacredDatabase.isEpicGrantha(enriched.collectionId)) {
+              setSelectedEpicGranthaId(enriched.collectionId);
+              if (enriched.chapterId) setSelectedEpicChapterId(enriched.chapterId);
+              setSelectedEpicVerseId(enriched.slug || enriched.id);
+              setActiveTab('granthas');
+            } else {
+              setSelectedAuthor(null);
+              if (enriched.collectionId) setSelectedPadavaliGranthaId(enriched.collectionId);
+              setContinuousHandoff({ pad: enriched, nonce: Date.now() });
+            }
+          })
+          .catch(() => {});
+      }
     }
     if (!opts?.preserveScroll) {
       resetScrollToTop();
@@ -1380,19 +1433,25 @@ export function App({
       setSelectedEpicGranthaId(pad.collectionId);
       const mapped = mapPadToEpicChapter(pad.id);
       const targetCh = pad.chapterId || mapped?.chapter;
-      if (targetCh) {
-        setSelectedEpicChapterId(targetCh);
-      }
+      setSelectedEpicChapterId(targetCh);
       setSelectedEpicVerseId(cleanSlug);
       setActiveTab('granthas');
-      if (typeof window !== 'undefined' && targetCh && cleanSlug) {
+      if (typeof window !== 'undefined' && cleanSlug) {
         try {
-          window.history.pushState(
-            {},
-            '',
-            `/grantha/${encodeURIComponent(pad.collectionId)}/${encodeURIComponent(targetCh)}/${encodeURIComponent(cleanSlug)}`
-          );
+          const epicHref = targetCh
+            ? `/grantha/${encodeURIComponent(pad.collectionId)}/${encodeURIComponent(targetCh)}/${encodeURIComponent(cleanSlug)}`
+            : `/grantha/${encodeURIComponent(pad.collectionId)}/${encodeURIComponent(cleanSlug)}`;
+          window.history.pushState({}, '', epicHref);
         } catch {}
+      }
+      if (!targetCh && cleanSlug) {
+        SacredDatabase.fetchPadBySlug(cleanSlug)
+          .then((enriched) => {
+            if (!enriched) return;
+            if (enriched.chapterId) setSelectedEpicChapterId(enriched.chapterId);
+            setSelectedEpicVerseId(enriched.slug || enriched.id || cleanSlug);
+          })
+          .catch(() => {});
       }
       resetScrollToTop();
     } else {
@@ -1424,9 +1483,16 @@ export function App({
           .then((enriched) => {
             if (enriched && !enriched.isStub) {
               setCurrentPad(enriched);
+              if (enriched.collectionId && enriched.collectionId !== targetCol) {
+                setSelectedPadavaliGranthaId(enriched.collectionId);
+              }
+              const identityChanged =
+                enriched.collectionId !== targetCol ||
+                enriched.chapterId !== pad.chapterId ||
+                enriched.id !== pad.id;
               setContinuousHandoff((prev) =>
                 prev && (prev.pad.id === pad.id || (cleanSlug && prev.pad.slug === cleanSlug))
-                  ? { pad: enriched, nonce: prev.nonce }
+                  ? { pad: enriched, nonce: identityChanged ? Date.now() : prev.nonce }
                   : prev
               );
             }
@@ -1449,6 +1515,8 @@ export function App({
 
     if (SacredDatabase.isEpicGrantha(granthaId)) {
       setSelectedEpicGranthaId(granthaId);
+      setSelectedEpicChapterId(undefined);
+      setSelectedEpicVerseId(undefined);
       setEntityLanding(undefined);
       setSpecialView(null);
       setActiveGuideSlug(null);
@@ -3312,8 +3380,9 @@ export function App({
             <div className="w-full pb-4">
               <Suspense fallback={<ReaderLoadingSkeleton />}>
                 <NityaUpasanaReaderComp
-                  initialRitualSlug={initialRitualSlug || initialRoute.ritualSlug}
+                  initialRitualSlug={selectedRitualSlug !== undefined ? selectedRitualSlug : (initialRitualSlug || initialRoute.ritualSlug)}
                   initialRitual={initialRitualData}
+                  onSelectRitual={(slug: string) => setSelectedRitualSlug(slug || '')}
                 />
               </Suspense>
             </div>
@@ -3324,8 +3393,9 @@ export function App({
             <div className="w-full pb-4">
               <Suspense fallback={<ReaderLoadingSkeleton />}>
                 <KathaSanctuaryComp
-                  initialStorySlug={initialStorySlug || initialRoute.storySlug}
+                  initialStorySlug={selectedStorySlug !== undefined ? selectedStorySlug : (initialStorySlug || initialRoute.storySlug)}
                   initialStory={initialStoryData}
+                  onSelectStory={(slug: string) => setSelectedStorySlug(slug || '')}
                   onNavigateToPadavali={() => handleTabSwitch('padavali')}
                 />
               </Suspense>
@@ -3337,8 +3407,9 @@ export function App({
             <div className="w-full pb-4">
               <Suspense fallback={<ReaderLoadingSkeleton />}>
                 <CharitraDarshanComp
-                  initialSaintSlug={initialSaintSlug || initialRoute.bioSlug}
+                  initialSaintSlug={selectedBioSlug !== undefined ? selectedBioSlug : (initialSaintSlug || initialRoute.bioSlug)}
                   initialBio={initialSaintData}
+                  onSelectSaint={(slug: string) => setSelectedBioSlug(slug || '')}
                   onNavigateToPadavali={(saintName?: string) => {
                     if (saintName) {
                       handleSelectAuthor(saintName);
@@ -3356,8 +3427,9 @@ export function App({
             <div className="w-full pb-4">
               <Suspense fallback={<ReaderLoadingSkeleton />}>
                 <DhamTirthaSectionComp
-                  initialPlaceSlug={initialPlaceSlug || initialRoute.placeSlug}
+                  initialPlaceSlug={selectedPlaceSlug !== undefined ? selectedPlaceSlug : (initialPlaceSlug || initialRoute.placeSlug)}
                   initialPlace={initialPlaceData}
+                  onSelectPlace={(slug: string) => setSelectedPlaceSlug(slug || '')}
                 />
               </Suspense>
             </div>

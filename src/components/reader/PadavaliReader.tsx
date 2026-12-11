@@ -888,14 +888,14 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                      ? (selectedPadRef.current.slug || selectedPadRef.current.id)
                      : undefined) ||
                    (!initialAppliedRef.current ? (initialPadIdRef.current || selectedPadIdRef.current) : undefined));
-              const activeTargetLower = activeTargetId ? activeTargetId.toLowerCase() : '';
+              const activeTargetLower = activeTargetId ? activeTargetId.replace(/\.+$/, '').toLowerCase() : '';
               const targetPad = activeTargetId
                 ? loaded.find(
                     (p) =>
                       p.id === activeTargetId ||
                       p.slug === activeTargetId ||
-                      p.id.toLowerCase() === activeTargetLower ||
-                      (p.slug && p.slug.toLowerCase() === activeTargetLower)
+                      p.id.replace(/\.+$/, '').toLowerCase() === activeTargetLower ||
+                      (p.slug && p.slug.replace(/\.+$/, '').toLowerCase() === activeTargetLower)
                   )
                 : null;
               const chosenPad = targetPad || loaded[0];
@@ -2093,14 +2093,14 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                 (selectedPadRef.current?.collectionId === selectedGrantha
                   ? (selectedPadRef.current.slug || selectedPadRef.current.id)
                   : undefined);
-              const targetLower = targetLockKey ? targetLockKey.toLowerCase() : '';
+              const targetLower = targetLockKey ? targetLockKey.replace(/\.+$/, '').toLowerCase() : '';
               const lockedPad = targetLockKey
                 ? padas.find(
                     (p) =>
                       p.id === targetLockKey ||
                       p.slug === targetLockKey ||
-                      p.id.toLowerCase() === targetLower ||
-                      (p.slug && p.slug.toLowerCase() === targetLower)
+                      p.id.replace(/\.+$/, '').toLowerCase() === targetLower ||
+                      (p.slug && p.slug.replace(/\.+$/, '').toLowerCase() === targetLower)
                   )
                 : undefined;
 
@@ -2531,13 +2531,13 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
     }
     if (loadingGranthaId || loadingAuthor) return;
     if (handoffStabilizeIdRef.current) {
-      const targetLower = handoffStabilizeIdRef.current.toLowerCase();
+      const targetLower = handoffStabilizeIdRef.current.replace(/\.+$/, '').toLowerCase();
       const handoffMatch = filteredPads.find(
         (p) =>
           p.id === handoffStabilizeIdRef.current ||
           p.slug === handoffStabilizeIdRef.current ||
-          p.id.toLowerCase() === targetLower ||
-          (p.slug && p.slug.toLowerCase() === targetLower)
+          p.id.replace(/\.+$/, '').toLowerCase() === targetLower ||
+          (p.slug && p.slug.replace(/\.+$/, '').toLowerCase() === targetLower)
       );
       if (handoffMatch) {
         const winIdx = filteredPads.indexOf(handoffMatch);
@@ -2550,8 +2550,14 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
         setActiveScrollerVerseId(handoffMatch.id);
         return;
       }
-      // Keep holding selectedPad while large collection or fallback hydration completes
-      if (!selectedGrantha || selectedGrantha === 'all' || SacredDatabase.getPadasByGrantha(selectedGrantha).length < 5) {
+      // Keep holding selectedPad while large collection or fallback hydration completes (never snap to verse #1 prematurely)
+      if (
+        !selectedGrantha ||
+        selectedGrantha === 'all' ||
+        !SacredDatabase.isGranthaFullyHydrated(selectedGrantha) ||
+        Date.now() - handoffTimestampRef.current < 4500 ||
+        SacredDatabase.getPadasByGrantha(selectedGrantha).length < 5
+      ) {
         return;
       }
     }

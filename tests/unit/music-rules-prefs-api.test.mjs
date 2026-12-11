@@ -79,13 +79,19 @@ test('musicRulesEngine enforces exact 9-tier precedence, sacred silence, raga af
     ],
   };
 
-  // 1. Sacred silence beats everything
+  // 1. Sacred silence beats everything (both legacy alias and canonical maa-gayatri slug)
   const silent = resolveMusicForContext(
     { surface: 'ritual', contentType: 'ritual', contentId: 'gayatri-mantra' },
     catalog
   );
   assert.equal(silent.isSilent, true);
   assert.equal(silent.source, 'silent_rule');
+  const silentCanonical = resolveMusicForContext(
+    { surface: 'ritual', contentType: 'ritual', contentId: 'maa-gayatri' },
+    catalog
+  );
+  assert.equal(silentCanonical.isSilent, true);
+  assert.equal(silentCanonical.source, 'silent_rule');
 
   // 2. Stanza range (stanzaIndex=2 -> stanza 3 inside 1..5) beats Chapter rule
   const stanzaHit = resolveMusicForContext(

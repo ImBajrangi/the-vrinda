@@ -280,3 +280,35 @@ test('readingProgressService unifies aliases, saves exact bookmark & resume posi
   assert.equal(rps.getBookmarksSync().some((b) => b.id === 'shri-radha-kripa-kataksha-stotram' && b.stanzaIndex === 7), true);
   await assert.rejects(() => rps.importSanctuaryProgressBundle('bad-payload'));
 });
+
+test('Spotlight search scopes cover rituals/places/stories and SacredDatabase.search scans Hinglish past 6,000 bulk epics', async () => {
+  const { matchesSearchScope } = await loadTSModule('src/utils/searchPhonetics.ts');
+  assert.equal(matchesSearchScope('r', 'rituals'), true);
+  assert.equal(matchesSearchScope('p', 'rituals'), false);
+  assert.equal(matchesSearchScope('l', 'places'), true);
+  assert.equal(matchesSearchScope('k', 'stories'), true);
+  assert.equal(matchesSearchScope('e', 'granthas'), true);
+  assert.equal(matchesSearchScope('b', 'saints'), true);
+
+  installBrowserStorageMocks();
+  const { SacredDatabase } = await loadTSModule('src/services/sacredDatabase.ts');
+  // Simulate 7,000 bulk valmiki-ramayana items BEFORE a Rasik stotra at index 7001
+  const items = [];
+  for (let i = 0; i < 7000; i++) {
+    items.push([`valmiki-filler-${i}`, `राम कथा श्लोक ${i}`, 0, 0, '']);
+  }
+  items.push(['rasik-test-kripakataksha', 'श्री राधा कृपा कटाक्ष स्तोत्रम्', 1, 1, 'बिलावल']);
+
+  SacredDatabase.loadSearchCatalog({
+    cols: ['valmiki-ramayana', 'stotras'],
+    authors: ['महर्षि वाल्मीकि', 'भगवान श्री शिव'],
+    items,
+  });
+
+  const hits = SacredDatabase.search('radha kripa', 10);
+  assert.equal(
+    hits.some((h) => h.id === 'rasik-test-kripakataksha'),
+    true,
+    'Expected Hinglish query to find Rasik stotra placed past 7,000 bulk epic entries'
+  );
+});

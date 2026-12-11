@@ -362,6 +362,7 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
       if (vIdx >= 0) {
         setActiveVerseId(chapterPadas[vIdx].id);
         setVerseRenderLimit((prev) => Math.max(prev, vIdx + 16));
+        pendingEpicScrollIdRef.current = chapterPadas[vIdx].id;
       }
     }
   }, [initialVerseId, initialChapterId, selectedGranthaId, selectedChapterId, chapterPadas]);
@@ -672,12 +673,19 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
           if (targetKey) {
             const cleanV = decodeURIComponent(targetKey).trim().toLowerCase();
             const vIdx = cleanPadas.findIndex(
-              (p) => p.id.toLowerCase() === cleanV || (p.slug && p.slug.toLowerCase() === cleanV)
+              (p) =>
+                p.id.toLowerCase() === cleanV ||
+                (p.slug && p.slug.toLowerCase() === cleanV) ||
+                p.id.toLowerCase().includes(cleanV) ||
+                (p.verseNumber && (cleanV.endsWith(`-shlok-${p.verseNumber}`) || cleanV.endsWith(`-doha-${p.verseNumber}`)))
             );
             if (vIdx >= 0) {
               setVerseRenderLimit((prev) => Math.max(prev, vIdx + 16));
               setActiveVerseId(cleanPadas[vIdx].id);
-              if (pendingRestore) {
+              if (initialVerseId) {
+                setFocusedShlokaSlug((cleanPadas[vIdx].slug || cleanPadas[vIdx].id || cleanV).trim());
+                pendingEpicScrollIdRef.current = cleanPadas[vIdx].id;
+              } else if (pendingRestore) {
                 pendingEpicScrollIdRef.current = cleanPadas[vIdx].id;
                 consumePendingPositionRestore('epic');
               }

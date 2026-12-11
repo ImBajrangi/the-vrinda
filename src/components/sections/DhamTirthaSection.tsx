@@ -76,11 +76,15 @@ export const DhamTirthaSection: React.FC<DhamTirthaSectionProps> = ({
     resetScrollToTop();
   }, [selectedPlace?.id]);
 
-  // Handle deep link
+  // Handle deep link or explicit directory reset
+  const prevInitialPlaceRef = useRef(initialPlaceSlug);
   useEffect(() => {
     if (initialPlaceSlug) {
       loadPlace(initialPlaceSlug);
+    } else if (prevInitialPlaceRef.current && initialPlaceSlug === '') {
+      setSelectedPlace(null);
     }
+    prevInitialPlaceRef.current = initialPlaceSlug;
   }, [initialPlaceSlug, loadPlace]);
 
   // Synchronize dynamic SEO updates
@@ -114,6 +118,9 @@ export const DhamTirthaSection: React.FC<DhamTirthaSectionProps> = ({
 
   const handleBackToDirectory = () => {
     setSelectedPlace(null);
+    if (onSelectPlace) {
+      onSelectPlace('');
+    }
     if (typeof window !== 'undefined') {
       try {
         window.history.pushState({}, '', '/places');

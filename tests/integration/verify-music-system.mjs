@@ -264,9 +264,10 @@ async function main() {
         console.log(`  [${eng.label}/${vp.name}] Real MP3 frame sync jitter max=${driftCheck.maxFrameJitterMs.toFixed(1)} ms (dur=${driftCheck.duration.toFixed(1)}s)`);
         assert.ok(driftCheck.maxFrameJitterMs <= 100, `Audio clock frame drift exceeded 100 ms: ${driftCheck.maxFrameJitterMs} ms`);
 
-        // 3. Sacred Silence override on Gayatri Mantra ritual + Dark-mode class render check
+        // 3. Sacred Silence override on Gayatri Mantra ritual + ritual content render + Dark-mode class render check
         await page.goto(`${BASE_URL}/?tab=rituals&ritual=gayatri-mantra`, { waitUntil: 'networkidle' });
         await page.locator('[data-testid="music-silent-banner"]').waitFor({ state: 'visible', timeout: 10000 });
+        await page.getByText('गायत्री मंत्र', { exact: false }).first().waitFor({ state: 'visible', timeout: 10000 });
         await page.evaluate(() => document.documentElement.classList.add('dark'));
         await page.waitForTimeout(150);
         await page.evaluate(() => document.documentElement.classList.remove('dark'));
@@ -287,9 +288,7 @@ async function main() {
 
         const filteredErrors = runtimeErrors.filter(
           (e) =>
-            !e.includes('Failed to load resource') &&
             !e.includes('ERR_NAME_NOT_RESOLVED') &&
-            !e.includes('404') &&
             !e.includes('service worker') &&
             !e.includes('sw.js') &&
             !e.includes('due to access control checks')

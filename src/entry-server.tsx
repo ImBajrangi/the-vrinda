@@ -448,7 +448,8 @@ export function render(url: string = '/'): RenderResult {
     };
   } else if (ritualQuery) {
     try {
-      const p = path.resolve(process.cwd(), `public/data/rituals/ritual-${ritualQuery}.json`);
+      const resolvedRitualQuery = ritualQuery === 'gayatri-mantra' ? 'maa-gayatri' : ritualQuery;
+      const p = path.resolve(process.cwd(), `public/data/rituals/ritual-${resolvedRitualQuery}.json`);
       if (fs.existsSync(p)) {
         const r = JSON.parse(fs.readFileSync(p, 'utf-8'));
         ritualData = r;

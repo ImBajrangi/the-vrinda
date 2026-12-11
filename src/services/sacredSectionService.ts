@@ -32,6 +32,121 @@ const IDB_KEY_BIOS_INDEX = 'vrindopnisad_sec_bios_idx_v2';
 const IDB_KEY_PLACES_INDEX = 'vrindopnisad_sec_places_idx_v2';
 const IDB_KEY_RITUALS_INDEX = 'vrindopnisad_sec_rituals_idx_v2';
 
+const RITUAL_SLUG_ALIASES: Record<string, string> = {
+  'gayatri-mantra': 'maa-gayatri',
+  damodarastakam: 'damodarashtakam',
+  'shri-hanuman-chalisa': 'hanuman-chalisa',
+  'shri-durga-chalisa': 'durga-chalisa',
+  'shri-ramraksha-stotram': 'shri-ram-raksha-stotram',
+  'sankatmochan-hanuman-ashtak': 'sankat-mochan-hanumanashtak',
+  'shri-mahalakshmi-ashtakam': 'mahalakshmi-ashtakam',
+};
+
+const BIO_SLUG_ALIASES: Record<string, string> = {
+  'chaitanya-mahaprabhu': 'shri-chaitanya-mahaprabhu',
+  haridas: 'swami-haridas',
+  kabirdas: 'sant-kabir-das',
+  surdas: 'surdas-ji',
+  'tulsi-das': 'goswami-tulsidas',
+  vrindavan: 'vrindavan-das',
+};
+
+const loadedManifestSections = new Set<string>();
+const inflightIndexPromises = new Map<string, Promise<any[]>>();
+
+function resolveAliasSlug(raw: string, aliases?: Record<string, string>): string {
+  const trimmed = String(raw || '').trim();
+  if (!trimmed || !aliases) return trimmed;
+  return aliases[trimmed] || aliases[trimmed.toLowerCase()] || trimmed;
+}
+
+function storeEntityInMemory<T extends { id: string; slug: string }>(
+  memoryMap: Map<string, T>,
+  entity: T,
+  ...keys: string[]
+): void {
+  for (const k of keys) {
+    if (k) memoryMap.set(k, entity);
+  }
+  if (entity.id) memoryMap.set(entity.id, entity);
+  if (entity.slug) memoryMap.set(entity.slug, entity);
+}
+
+async function resolveSectionEntity<
+  T extends { id: string; slug: string },
+  P extends { id: string; slug: string; chunkFile?: string }
+>(opts: {
+  idOrSlug: string;
+  sectionDir: 'stories' | 'biographies' | 'places' | 'rituals';
+  chunkPrefix: 'ch' | 'bio' | 'place' | 'ritual';
+  cachePrefix: string;
+  memoryMap: Map<string, T>;
+  aliases?: Record<string, string>;
+  getIndex: () => Promise<P[]>;
+  findSeed?: (key: string) => T | undefined;
+}): Promise<T | null> {
+  const { idOrSlug, sectionDir, chunkPrefix, cachePrefix, memoryMap, aliases, getIndex, findSeed } = opts;
+  const canonical = resolveAliasSlug(idOrSlug, aliases);
+
+  const cachedMem = memoryMap.get(idOrSlug) || memoryMap.get(canonical);
+  if (cachedMem) {
+    storeEntityInMemory(memoryMap, cachedMem, idOrSlug, canonical);
+    return cachedMem;
+  }
+
+  const seed = findSeed?.(canonical) || findSeed?.(idOrSlug);
+  if (seed) {
+    storeEntityInMemory(memoryMap, seed, idOrSlug, canonical);
+    return seed;
+  }
+
+  const normalizedKey = canonical.toLowerCase();
+  const idbKey = `${cachePrefix}_${normalizedKey}`;
+  try {
+    const cached = await idbGet<T>(idbKey);
+    if (cached) {
+      storeEntityInMemory(memoryMap, cached, idOrSlug, canonical);
+      return cached;
+    }
+  } catch {
+    // Continue to manifest lookup
+  }
+
+  let items: P[] = [];
+  try {
+    items = await getIndex();
+  } catch {
+    items = [];
+  }
+
+  const hit = items.find(
+    (item) =>
+      item.slug === canonical ||
+      item.id === canonical ||
+      item.slug.toLowerCase() === normalizedKey ||
+      item.id.toLowerCase() === normalizedKey
+  );
+
+  let targetUrls: string[];
+  if (hit) {
+    const file = hit.chunkFile || `${chunkPrefix}-${hit.slug}.json`;
+    targetUrls = [`/data/${sectionDir}/${file}`];
+  } else if (loadedManifestSections.has(sectionDir)) {
+    // Manifest is loaded and confirmed no exact slug matches -> avoid speculative 404 network fetches.
+    return null;
+  } else {
+    targetUrls = [`/data/${sectionDir}/${chunkPrefix}-${canonical}.json`];
+  }
+
+  const fetched = await fetchSectionEntityWithCache<T>(cachePrefix, targetUrls, memoryMap, canonical);
+  if (fetched) {
+    storeEntityInMemory(memoryMap, fetched, idOrSlug, canonical);
+    return fetched;
+  }
+
+  return null;
+}
+
 // In-Memory cache maps
 
 async function fetchSectionJson<T>(url: string, timeoutMs = 7500): Promise<T | null> {
@@ -672,55 +787,63 @@ export class SacredSectionService {
    * Fetch Stories Index with 3-tier cache (Memory -> IDB -> Network -> Fallback)
    */
   static async getStoriesIndex(): Promise<SacredStoryPreview[]> {
-    if (cachedStoriesIndex && cachedStoriesIndex.length > 0) {
+    if (cachedStoriesIndex && cachedStoriesIndex.length > 0 && loadedManifestSections.has('stories')) {
       return cachedStoriesIndex;
     }
 
-    // Try IndexedDB
-    try {
-      const persisted = await idbGet<SacredStoryPreview[]>(IDB_KEY_STORIES_INDEX);
-      if (persisted && persisted.length > 0) {
-        cachedStoriesIndex = persisted;
-        // background sync
-        this.syncStoriesIndexFromNetwork();
-        return persisted;
-      }
-    } catch {
-      // Continue to network
-    }
+    const existing = inflightIndexPromises.get('stories');
+    if (existing) return existing as Promise<SacredStoryPreview[]>;
 
-    // Try Network
-    try {
-      const manifest = await fetchSectionJson<CorpusIndexManifest<SacredStoryPreview> | SacredStoryPreview[]>('/data/stories/index.json');
-      if (manifest) {
-        const items = Array.isArray(manifest) ? manifest : manifest.items || [];
-        if (items.length > 0) {
-          cachedStoriesIndex = items;
-          idbSet(IDB_KEY_STORIES_INDEX, items).catch(() => {});
-          return items;
+    const promise = (async () => {
+      try {
+        const persisted = await idbGet<SacredStoryPreview[]>(IDB_KEY_STORIES_INDEX);
+        if (persisted && persisted.length > 0) {
+          cachedStoriesIndex = persisted;
+          loadedManifestSections.add('stories');
+          this.syncStoriesIndexFromNetwork();
+          return persisted;
         }
+      } catch {
+        // Continue to network
       }
-    } catch {
-      // Network failed or data directory not yet generated
-    }
 
-    // Fallback to seed data previews
-    const fallbacks: SacredStoryPreview[] = SEED_STORIES.map((s) => ({
-      id: s.id,
-      slug: s.slug,
-      title: s.title,
-      titleDevanagari: s.titleDevanagari,
-      category: s.category,
-      categoryHindi: s.categoryHindi,
-      summary: s.summary,
-      readingTimeMinutes: s.readingTimeMinutes,
-      chapterCount: s.chapters.length,
-      characterCount: s.characters.length,
-      tradition: s.tradition,
-      tags: s.tags,
-    }));
-    cachedStoriesIndex = fallbacks;
-    return fallbacks;
+      try {
+        const manifest = await fetchSectionJson<CorpusIndexManifest<SacredStoryPreview> | SacredStoryPreview[]>('/data/stories/index.json');
+        if (manifest) {
+          const items = Array.isArray(manifest) ? manifest : manifest.items || [];
+          if (items.length > 0) {
+            cachedStoriesIndex = items;
+            loadedManifestSections.add('stories');
+            idbSet(IDB_KEY_STORIES_INDEX, items).catch(() => {});
+            return items;
+          }
+        }
+      } catch {
+        // Network failed or data directory not yet generated
+      }
+
+      const fallbacks: SacredStoryPreview[] = SEED_STORIES.map((s) => ({
+        id: s.id,
+        slug: s.slug,
+        title: s.title,
+        titleDevanagari: s.titleDevanagari,
+        category: s.category,
+        categoryHindi: s.categoryHindi,
+        summary: s.summary,
+        readingTimeMinutes: s.readingTimeMinutes,
+        chapterCount: s.chapters.length,
+        characterCount: s.characters.length,
+        tradition: s.tradition,
+        tags: s.tags,
+      }));
+      cachedStoriesIndex = fallbacks;
+      return fallbacks;
+    })().finally(() => {
+      inflightIndexPromises.delete('stories');
+    });
+
+    inflightIndexPromises.set('stories', promise);
+    return promise;
   }
 
   private static async syncStoriesIndexFromNetwork(): Promise<void> {
@@ -730,6 +853,7 @@ export class SacredSectionService {
         const items = Array.isArray(manifest) ? manifest : manifest.items || [];
         if (items.length > 0) {
           cachedStoriesIndex = items;
+          loadedManifestSections.add('stories');
           idbSet(IDB_KEY_STORIES_INDEX, items).catch(() => {});
         }
       }
@@ -739,79 +863,77 @@ export class SacredSectionService {
   }
 
   static async getStoryById(idOrSlug: string): Promise<SacredStory | null> {
-    if (memoryStories.has(idOrSlug)) {
-      return memoryStories.get(idOrSlug)!;
-    }
-
-    // Check seed collection first for instant 0ms resolve
-    const seedMatch = SEED_STORIES.find((s) => s.id === idOrSlug || s.slug === idOrSlug);
-    if (seedMatch) {
-      memoryStories.set(idOrSlug, seedMatch);
-      memoryStories.set(seedMatch.id, seedMatch);
-      memoryStories.set(seedMatch.slug, seedMatch);
-      return seedMatch;
-    }
-
-    // Try chunk fetch + IndexedDB item cache from public/data/stories/
-    const resolvedStory = await fetchSectionEntityWithCache<SacredStory>(
-      'vrind_sec_story_v1',
-      [`/data/stories/ch-${idOrSlug}.json`, `/data/stories/${idOrSlug}.json`],
-      memoryStories,
-      idOrSlug
-    );
-    if (resolvedStory) return resolvedStory;
-
-    return null;
+    return resolveSectionEntity<SacredStory, SacredStoryPreview>({
+      idOrSlug,
+      sectionDir: 'stories',
+      chunkPrefix: 'ch',
+      cachePrefix: 'vrind_sec_story_v1',
+      memoryMap: memoryStories,
+      getIndex: () => this.getStoriesIndex(),
+      findSeed: (k) => SEED_STORIES.find((s) => s.id === k || s.slug === k),
+    });
   }
 
   /**
    * Biographies Index
    */
   static async getBiographiesIndex(): Promise<SacredBiographyPreview[]> {
-    if (cachedBiosIndex && cachedBiosIndex.length > 0) {
+    if (cachedBiosIndex && cachedBiosIndex.length > 0 && loadedManifestSections.has('biographies')) {
       return cachedBiosIndex;
     }
 
-    try {
-      const persisted = await idbGet<SacredBiographyPreview[]>(IDB_KEY_BIOS_INDEX);
-      if (persisted && persisted.length > 0) {
-        cachedBiosIndex = persisted;
-        this.syncBiosIndexFromNetwork();
-        return persisted;
-      }
-    } catch {
-      // continue
-    }
+    const existing = inflightIndexPromises.get('biographies');
+    if (existing) return existing as Promise<SacredBiographyPreview[]>;
 
-    try {
-      const manifest = await fetchSectionJson<CorpusIndexManifest<SacredBiographyPreview> | SacredBiographyPreview[]>('/data/biographies/index.json');
-      if (manifest) {
-        const items = Array.isArray(manifest) ? manifest : manifest.items || [];
-        if (items.length > 0) {
-          cachedBiosIndex = items;
-          idbSet(IDB_KEY_BIOS_INDEX, items).catch(() => {});
-          return items;
+    const promise = (async () => {
+      try {
+        const persisted = await idbGet<SacredBiographyPreview[]>(IDB_KEY_BIOS_INDEX);
+        if (persisted && persisted.length > 0) {
+          cachedBiosIndex = persisted;
+          loadedManifestSections.add('biographies');
+          this.syncBiosIndexFromNetwork();
+          return persisted;
         }
+      } catch {
+        // continue
       }
-    } catch {
-      // continue
-    }
 
-    const fallbacks: SacredBiographyPreview[] = SEED_BIOGRAPHIES.map((b) => ({
-      id: b.id,
-      slug: b.slug,
-      name: b.name,
-      nameDevanagari: b.nameDevanagari,
-      titleHonorific: b.titleHonorific,
-      period: b.period,
-      tradition: b.tradition,
-      samadhiPlace: b.samadhiLocation?.place || '',
-      worksCount: b.literaryWorks?.length || 0,
-      lifeSummary: b.lifeSummary,
-      tags: b.tags,
-    }));
-    cachedBiosIndex = fallbacks;
-    return fallbacks;
+      try {
+        const manifest = await fetchSectionJson<CorpusIndexManifest<SacredBiographyPreview> | SacredBiographyPreview[]>('/data/biographies/index.json');
+        if (manifest) {
+          const items = Array.isArray(manifest) ? manifest : manifest.items || [];
+          if (items.length > 0) {
+            cachedBiosIndex = items;
+            loadedManifestSections.add('biographies');
+            idbSet(IDB_KEY_BIOS_INDEX, items).catch(() => {});
+            return items;
+          }
+        }
+      } catch {
+        // continue
+      }
+
+      const fallbacks: SacredBiographyPreview[] = SEED_BIOGRAPHIES.map((b) => ({
+        id: b.id,
+        slug: b.slug,
+        name: b.name,
+        nameDevanagari: b.nameDevanagari,
+        titleHonorific: b.titleHonorific,
+        period: b.period,
+        tradition: b.tradition,
+        samadhiPlace: b.samadhiLocation?.place || '',
+        worksCount: b.literaryWorks?.length || 0,
+        lifeSummary: b.lifeSummary,
+        tags: b.tags,
+      }));
+      cachedBiosIndex = fallbacks;
+      return fallbacks;
+    })().finally(() => {
+      inflightIndexPromises.delete('biographies');
+    });
+
+    inflightIndexPromises.set('biographies', promise);
+    return promise;
   }
 
   private static async syncBiosIndexFromNetwork(): Promise<void> {
@@ -821,6 +943,7 @@ export class SacredSectionService {
         const items = Array.isArray(manifest) ? manifest : manifest.items || [];
         if (items.length > 0) {
           cachedBiosIndex = items;
+          loadedManifestSections.add('biographies');
           idbSet(IDB_KEY_BIOS_INDEX, items).catch(() => {});
         }
       }
@@ -830,27 +953,19 @@ export class SacredSectionService {
   }
 
   static async getBiographyById(idOrSlug: string): Promise<SacredBiography | null> {
-    if (memoryBios.has(idOrSlug)) {
-      return memoryBios.get(idOrSlug)!;
-    }
-
-    const seedMatch = SEED_BIOGRAPHIES.find((b) => b.id === idOrSlug || b.slug === idOrSlug);
-    if (seedMatch) {
-      memoryBios.set(idOrSlug, seedMatch);
-      memoryBios.set(seedMatch.id, seedMatch);
-      memoryBios.set(seedMatch.slug, seedMatch);
-      return seedMatch;
-    }
+    const directBio = await resolveSectionEntity<SacredBiography, SacredBiographyPreview>({
+      idOrSlug,
+      sectionDir: 'biographies',
+      chunkPrefix: 'bio',
+      cachePrefix: 'vrind_sec_bio_v1',
+      memoryMap: memoryBios,
+      aliases: BIO_SLUG_ALIASES,
+      getIndex: () => this.getBiographiesIndex(),
+      findSeed: (k) => SEED_BIOGRAPHIES.find((b) => b.id === k || b.slug === k),
+    });
+    if (directBio) return directBio;
 
     try {
-      const directBio = await fetchSectionEntityWithCache<SacredBiography>(
-        'vrind_sec_bio_v1',
-        [`/data/biographies/bio-${idOrSlug}.json`, `/data/biographies/${idOrSlug}.json`],
-        memoryBios,
-        idOrSlug
-      );
-      if (directBio) return directBio;
-
       // Honorific / -ji normalized fallback (e.g. swami-haridas-ji -> swami-haridas)
       const normKey = idOrSlug
         .toLowerCase()
@@ -886,50 +1001,62 @@ export class SacredSectionService {
    * Sacred Places (Dham & Tirtha) Index
    */
   static async getPlacesIndex(): Promise<SacredPlacePreview[]> {
-    if (cachedPlacesIndex && cachedPlacesIndex.length > 0) {
+    if (cachedPlacesIndex && cachedPlacesIndex.length > 0 && loadedManifestSections.has('places')) {
       return cachedPlacesIndex;
     }
 
-    try {
-      const persisted = await idbGet<SacredPlacePreview[]>(IDB_KEY_PLACES_INDEX);
-      if (persisted && persisted.length > 0) {
-        cachedPlacesIndex = persisted;
-        this.syncPlacesIndexFromNetwork();
-        return persisted;
-      }
-    } catch {
-      // continue
-    }
+    const existing = inflightIndexPromises.get('places');
+    if (existing) return existing as Promise<SacredPlacePreview[]>;
 
-    try {
-      const manifest = await fetchSectionJson<any>('/data/places/index.json');
-      if (manifest) {
-        const items = Array.isArray(manifest) ? manifest : manifest.items || [];
-        if (items.length > 0) {
-          cachedPlacesIndex = items;
-          idbSet(IDB_KEY_PLACES_INDEX, items).catch(() => {});
-          return items;
+    const promise = (async () => {
+      try {
+        const persisted = await idbGet<SacredPlacePreview[]>(IDB_KEY_PLACES_INDEX);
+        if (persisted && persisted.length > 0) {
+          cachedPlacesIndex = persisted;
+          loadedManifestSections.add('places');
+          this.syncPlacesIndexFromNetwork();
+          return persisted;
         }
+      } catch {
+        // continue
       }
-    } catch {
-      // continue
-    }
 
-    const fallbacks: SacredPlacePreview[] = SEED_PLACES.map((p) => ({
-      id: p.id,
-      slug: p.slug,
-      name: p.name,
-      nameDevanagari: p.nameDevanagari,
-      dhamRegion: p.dhamRegion,
-      regionNameHindi: p.regionNameHindi,
-      briefSignificance: p.briefSignificance,
-      deity: p.deity,
-      deityDevanagari: p.deityDevanagari,
-      parikramaKm: p.parikramaKm,
-      tags: p.tags,
-    }));
-    cachedPlacesIndex = fallbacks;
-    return fallbacks;
+      try {
+        const manifest = await fetchSectionJson<any>('/data/places/index.json');
+        if (manifest) {
+          const items = Array.isArray(manifest) ? manifest : manifest.items || [];
+          if (items.length > 0) {
+            cachedPlacesIndex = items;
+            loadedManifestSections.add('places');
+            idbSet(IDB_KEY_PLACES_INDEX, items).catch(() => {});
+            return items;
+          }
+        }
+      } catch {
+        // continue
+      }
+
+      const fallbacks: SacredPlacePreview[] = SEED_PLACES.map((p) => ({
+        id: p.id,
+        slug: p.slug,
+        name: p.name,
+        nameDevanagari: p.nameDevanagari,
+        dhamRegion: p.dhamRegion,
+        regionNameHindi: p.regionNameHindi,
+        briefSignificance: p.briefSignificance,
+        deity: p.deity,
+        deityDevanagari: p.deityDevanagari,
+        parikramaKm: p.parikramaKm,
+        tags: p.tags,
+      }));
+      cachedPlacesIndex = fallbacks;
+      return fallbacks;
+    })().finally(() => {
+      inflightIndexPromises.delete('places');
+    });
+
+    inflightIndexPromises.set('places', promise);
+    return promise;
   }
 
   private static async syncPlacesIndexFromNetwork(): Promise<void> {
@@ -939,6 +1066,7 @@ export class SacredSectionService {
         const items = Array.isArray(manifest) ? manifest : manifest.items || [];
         if (items.length > 0) {
           cachedPlacesIndex = items;
+          loadedManifestSections.add('places');
           idbSet(IDB_KEY_PLACES_INDEX, items).catch(() => {});
         }
       }
@@ -948,77 +1076,77 @@ export class SacredSectionService {
   }
 
   static async getPlaceById(idOrSlug: string): Promise<SacredPlace | null> {
-    if (memoryPlaces.has(idOrSlug)) {
-      return memoryPlaces.get(idOrSlug)!;
-    }
-
-    const seedMatch = SEED_PLACES.find((p) => p.id === idOrSlug || p.slug === idOrSlug);
-    if (seedMatch) {
-      memoryPlaces.set(idOrSlug, seedMatch);
-      memoryPlaces.set(seedMatch.id, seedMatch);
-      memoryPlaces.set(seedMatch.slug, seedMatch);
-      return seedMatch;
-    }
-
-    const resolvedPlace = await fetchSectionEntityWithCache<SacredPlace>(
-      'vrind_sec_place_v1',
-      [`/data/places/place-${idOrSlug}.json`, `/data/places/${idOrSlug}.json`],
-      memoryPlaces,
-      idOrSlug
-    );
-    if (resolvedPlace) return resolvedPlace;
-
-    return null;
+    return resolveSectionEntity<SacredPlace, SacredPlacePreview>({
+      idOrSlug,
+      sectionDir: 'places',
+      chunkPrefix: 'place',
+      cachePrefix: 'vrind_sec_place_v1',
+      memoryMap: memoryPlaces,
+      getIndex: () => this.getPlacesIndex(),
+      findSeed: (k) => SEED_PLACES.find((p) => p.id === k || p.slug === k),
+    });
   }
 
   /**
    * Sacred Rituals Index
    */
   static async getRitualsIndex(): Promise<SacredRitualPreview[]> {
-    if (cachedRitualsIndex && cachedRitualsIndex.length > 0) {
+    if (cachedRitualsIndex && cachedRitualsIndex.length > 0 && loadedManifestSections.has('rituals')) {
       return cachedRitualsIndex;
     }
 
-    try {
-      const persisted = await idbGet<SacredRitualPreview[]>(IDB_KEY_RITUALS_INDEX);
-      if (persisted && persisted.length > 0) {
-        cachedRitualsIndex = persisted;
-        this.syncRitualsIndexFromNetwork();
-        return persisted;
-      }
-    } catch {
-      // continue
-    }
+    const existing = inflightIndexPromises.get('rituals');
+    if (existing) return existing as Promise<SacredRitualPreview[]>;
 
-    try {
-      const manifest = await fetchSectionJson<any>('/data/rituals/index.json');
-      if (manifest) {
-        const items = Array.isArray(manifest) ? manifest : manifest.items || [];
-        if (items.length > 0) {
-          cachedRitualsIndex = items;
-          idbSet(IDB_KEY_RITUALS_INDEX, items).catch(() => {});
-          return items;
+    const promise = (async () => {
+      try {
+        const persisted = await idbGet<SacredRitualPreview[]>(IDB_KEY_RITUALS_INDEX);
+        if (persisted && persisted.length > 0) {
+          cachedRitualsIndex = persisted;
+          loadedManifestSections.add('rituals');
+          this.syncRitualsIndexFromNetwork();
+          return persisted;
         }
+      } catch {
+        // continue
       }
-    } catch {
-      // continue
-    }
 
-    const fallbacks: SacredRitualPreview[] = SEED_RITUALS.map((r) => ({
-      id: r.id,
-      slug: r.slug,
-      title: r.title,
-      titleDevanagari: r.titleDevanagari,
-      category: r.category,
-      categoryHindi: r.categoryHindi,
-      deity: r.deity,
-      deityDevanagari: r.deityDevanagari,
-      totalVerses: r.totalVerses,
-      durationMinutes: r.durationMinutes,
-      tags: r.tags,
-    }));
-    cachedRitualsIndex = fallbacks;
-    return fallbacks;
+      try {
+        const manifest = await fetchSectionJson<any>('/data/rituals/index.json');
+        if (manifest) {
+          const items = Array.isArray(manifest) ? manifest : manifest.items || [];
+          if (items.length > 0) {
+            cachedRitualsIndex = items;
+            loadedManifestSections.add('rituals');
+            idbSet(IDB_KEY_RITUALS_INDEX, items).catch(() => {});
+            return items;
+          }
+        }
+      } catch {
+        // continue
+      }
+
+      const fallbacks: SacredRitualPreview[] = SEED_RITUALS.map((r) => ({
+        id: r.id,
+        slug: r.slug,
+        title: r.title,
+        titleDevanagari: r.titleDevanagari,
+        category: r.category,
+        categoryHindi: r.categoryHindi,
+        deity: r.deity,
+        deityDevanagari: r.deityDevanagari,
+        totalVerses: r.totalVerses,
+        durationMinutes: r.durationMinutes,
+        tags: r.tags,
+      }));
+      cachedRitualsIndex = fallbacks;
+      return fallbacks;
+    })().finally(() => {
+      inflightIndexPromises.delete('rituals');
+    });
+
+    inflightIndexPromises.set('rituals', promise);
+    return promise;
   }
 
   private static async syncRitualsIndexFromNetwork(): Promise<void> {
@@ -1028,6 +1156,7 @@ export class SacredSectionService {
         const items = Array.isArray(manifest) ? manifest : manifest.items || [];
         if (items.length > 0) {
           cachedRitualsIndex = items;
+          loadedManifestSections.add('rituals');
           idbSet(IDB_KEY_RITUALS_INDEX, items).catch(() => {});
         }
       }
@@ -1037,28 +1166,25 @@ export class SacredSectionService {
   }
 
   static async getRitualById(idOrSlug: string): Promise<SacredRitual | null> {
-    if (memoryRituals.has(idOrSlug)) {
-      return memoryRituals.get(idOrSlug)!;
-    }
-
-    const seedMatch = SEED_RITUALS.find((r) => r.id === idOrSlug || r.slug === idOrSlug);
-    if (seedMatch && (seedMatch.stanzas?.length || 0) >= seedMatch.totalVerses) {
-      memoryRituals.set(idOrSlug, seedMatch);
-      memoryRituals.set(seedMatch.id, seedMatch);
-      memoryRituals.set(seedMatch.slug, seedMatch);
-      return seedMatch;
-    }
-
-    const resolvedRitual = await fetchSectionEntityWithCache<SacredRitual>(
-      'vrind_sec_ritual_v1',
-      [`/data/rituals/ritual-${idOrSlug}.json`, `/data/rituals/${idOrSlug}.json`],
-      memoryRituals,
-      idOrSlug
-    );
+    const resolvedRitual = await resolveSectionEntity<SacredRitual, SacredRitualPreview>({
+      idOrSlug,
+      sectionDir: 'rituals',
+      chunkPrefix: 'ritual',
+      cachePrefix: 'vrind_sec_ritual_v1',
+      memoryMap: memoryRituals,
+      aliases: RITUAL_SLUG_ALIASES,
+      getIndex: () => this.getRitualsIndex(),
+      findSeed: (k) => {
+        const match = SEED_RITUALS.find((r) => r.id === k || r.slug === k);
+        return match && (match.stanzas?.length || 0) >= match.totalVerses ? match : undefined;
+      },
+    });
     if (resolvedRitual) return resolvedRitual;
 
+    const canonical = resolveAliasSlug(idOrSlug, RITUAL_SLUG_ALIASES);
+    const seedMatch = SEED_RITUALS.find((r) => r.id === canonical || r.slug === canonical || r.id === idOrSlug || r.slug === idOrSlug);
     if (seedMatch) {
-      memoryRituals.set(idOrSlug, seedMatch);
+      storeEntityInMemory(memoryRituals, seedMatch, idOrSlug, canonical);
       return seedMatch;
     }
 

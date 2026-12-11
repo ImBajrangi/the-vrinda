@@ -658,6 +658,17 @@ export const BUILTIN_CONTENT_MAPPINGS: ContentMusicMapping[] = [
     version: 1,
     status: 'published',
   },
+  {
+    id: 'map-silent-maa-gayatri',
+    name: 'Maa Gayatri Mantra (Canonical Slug) — Sacred Silence',
+    scopeLevel: 'content_item',
+    contentType: 'ritual',
+    contentId: 'maa-gayatri',
+    isSilent: true,
+    priority: 100,
+    version: 1,
+    status: 'published',
+  },
   // Grantha-level mappings
   {
     id: 'map-grantha-hit-chaurasi',

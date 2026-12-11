@@ -77,11 +77,15 @@ export const CharitraDarshan: React.FC<CharitraDarshanProps> = ({
     resetScrollToTop();
   }, [selectedBio?.id]);
 
-  // Handle deep link
+  // Handle deep link or explicit directory reset
+  const prevInitialSaintRef = useRef(initialSaintSlug);
   useEffect(() => {
     if (initialSaintSlug) {
       loadBiography(initialSaintSlug);
+    } else if (prevInitialSaintRef.current && initialSaintSlug === '') {
+      setSelectedBio(null);
     }
+    prevInitialSaintRef.current = initialSaintSlug;
   }, [initialSaintSlug, loadBiography]);
 
   // Synchronize SEO metadata dynamically
@@ -115,6 +119,9 @@ export const CharitraDarshan: React.FC<CharitraDarshanProps> = ({
 
   const handleBackToDirectory = () => {
     setSelectedBio(null);
+    if (onSelectSaint) {
+      onSelectSaint('');
+    }
     if (typeof window !== 'undefined') {
       try {
         window.history.pushState({}, '', '/biographies');
