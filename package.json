@@ -16,7 +16,7 @@
     "build:search": "node scripts/build-search-index.mjs",
     "validate:serial": "node scripts/validate-serial-scriptures.mjs",
     "seo:vectorize": "node scripts/index-semantic-vectorize.mjs",
-    "test": "node --test tests/unit/audio-standing-rule.test.mjs tests/unit/audio-sync.test.mjs tests/unit/discovery-bookmarks-progress.test.mjs tests/unit/music-engine.test.mjs tests/unit/music-rules-prefs-api.test.mjs tests/unit/music-science-v2.test.mjs tests/unit/focus-engine-qa.test.mjs tests/unit/content-hygiene.test.mjs && node scripts/test-seo-ssr.js && node tests/benchmark-traffic.mjs",
+    "test": "node --test tests/unit/audio-standing-rule.test.mjs tests/unit/audio-sync.test.mjs tests/unit/discovery-bookmarks-progress.test.mjs tests/unit/music-engine.test.mjs tests/unit/music-rules-prefs-api.test.mjs tests/unit/music-science-v2.test.mjs tests/unit/focus-engine-qa.test.mjs tests/unit/musical-synthesis.test.mjs tests/unit/real-acoustic-instruments.test.mjs tests/unit/poster-and-embed.test.mjs tests/unit/content-hygiene.test.mjs && node scripts/test-seo-ssr.js && node tests/benchmark-traffic.mjs",
     "test:smoke": "playwright test tests/e2e/smoke.spec.ts",
     "test:e2e": "playwright test",
     "test:e2e:browser": "playwright test",

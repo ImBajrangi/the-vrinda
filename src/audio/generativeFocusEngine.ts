@@ -24,6 +24,7 @@ import {
   triggerLegatoVoice,
   triggerSingingBowl,
   triggerSoftPulse,
+  triggerTaalBol,
   type LegatoTimbre,
   type PluckTimbre,
   type VoiceTracker,
@@ -35,15 +36,19 @@ import { startAdaptiveLookaheadScheduler, VoiceLifecycleTracker } from './lookah
 import { sharedAudioContext } from './sharedAudioContext';
 import type { LayerMixer, LayerMixerKey } from './layerMixer';
 import type { EvidenceTag, MusicTrack } from '../types/music';
+import {
+  SHRUTI_SCALE_GRAMMARS,
+  TAAL_CYCLES,
+  degreeToJustHz,
+  generateStructuredBarPhrase,
+  type ConsonantScaleId,
+  type PhraseNoteEvent,
+  type ShrutiScaleGrammar,
+  type TaalId,
+} from './musicalGrammar';
 
+export type { ConsonantScaleId, TaalId };
 export type FocusModeId = 'deep-work' | 'creative' | 'reading-study' | 'calm-break' | 'wind-down';
-
-export type ConsonantScaleId =
-  | 'major-pentatonic'
-  | 'lydian-soft'
-  | 'dorian-warm'
-  | 'mixolydian-calm'
-  | 'minor-pentatonic';
 
 export interface FocusLayerMix {
   bed: number; // 0..1 Drone & slow-attack warm pad
@@ -68,7 +73,8 @@ export interface FocusModePreset {
   accentInstrument: 'singing-bowl' | 'cello' | 'flute-ney' | 'harp';
   textureKind: FocusTextureKind;
   noiseKind: 'brown' | 'pink';
-  pulseBpm: number | null; // null = strictly beatless; 50-80 BPM soft pulse when set
+  pulseBpm: number | null; // null = strictly beatless; 50-80 BPM soft pulse / Taal cycle when set
+  taalId?: TaalId | null;
   bedCutoffHz: number;
   maxMelodyDensity01: number; // Lower for Reading/Study, moderate for Creative
   defaultMix: FocusLayerMix;
@@ -133,7 +139,8 @@ export const FOCUS_MODE_PRESETS: readonly FocusModePreset[] = [
     accentInstrument: 'flute-ney',
     textureKind: 'soft-rain',
     noiseKind: 'pink',
-    pulseBpm: 64,
+    pulseBpm: 68,
+    taalId: 'kaherva-8',
     bedCutoffHz: 1320,
     maxMelodyDensity01: 0.68,
     defaultMix: { bed: 0.66, texture: 0.34, melody: 0.56, noise: 0.14 },
@@ -241,6 +248,28 @@ export function createSeededRng(seed: number): () => number {
 
 export function midiToHz(midi: number, tuningHz = 440): number {
   return tuningHz * Math.pow(2, (midi - 69) / 12);
+}
+
+/**
+ * Converts a MIDI chord array relative to rootMidi into beatless Just-Intonation frequencies
+ * anchored to `tonicHz` using the mode's Shruti ratio table, preserving smooth voice-leading octaves.
+ */
+export function chordMidiToJustHz(
+  chordMidi: number[],
+  rootMidi: number,
+  tonicHz: number,
+  grammar: ShrutiScaleGrammar
+): number[] {
+  return chordMidi.map((m) => {
+    const semiOffset = m - rootMidi;
+    const oct = Math.floor(semiOffset / 12);
+    const semiInOct = ((semiOffset % 12) + 12) % 12;
+    const scaleIdx = grammar.semitones.indexOf(semiInOct);
+    if (scaleIdx >= 0 && grammar.justRatios[scaleIdx]) {
+      return tonicHz * grammar.justRatios[scaleIdx] * Math.pow(2, oct);
+    }
+    return tonicHz * Math.pow(2, semiOffset / 12);
+  });
 }
 
 /**
@@ -725,14 +754,17 @@ class GenerativeFocusEngineController implements LayerMixer {
 
     this.activeLayerGains = { bed: bedGain, texture: textureGain, melody: melodyGain, noise: noiseGain };
 
-    // 1. Harmonic Pad & Tonic/Fifth Drone Bed
+    // 1. Harmonic Pad & Tonic/Fifth Drone Bed (pure Just-Intonation ratios anchored to tonicHz)
+    const grammar = SHRUTI_SCALE_GRAMMARS[preset.scale] || SHRUTI_SCALE_GRAMMARS['dorian-warm'];
+    const tonicHz = midiToHz(preset.rootMidi, tuningHz);
     let chordIdx = 0;
     let currentChordMidi = voiceLeadChord([], preset.rootMidi, scale, preset.chordDegrees[0]);
     const bedHandle = createHarmonicPadAndDroneBed(ctx, bedGain, reverbSend, {
-      tonicHz: midiToHz(preset.rootMidi, tuningHz),
-      initialChordHz: currentChordMidi.map((m) => midiToHz(m, tuningHz)),
+      tonicHz,
+      initialChordHz: chordMidiToJustHz(currentChordMidi, preset.rootMidi, tonicHz, grammar),
       cutoffHz: preset.bedCutoffHz,
       padAttackSec: 3.4,
+      droneRatio: grammar.droneFifthRatio,
     });
 
     // 2. Nature Texture Layer (rain / wind / room-tone)
@@ -751,31 +783,37 @@ class GenerativeFocusEngineController implements LayerMixer {
     const mountWallMs = Date.now();
     let disposed = false;
     let scheduledNotes = 0;
-    let melodyDegree = 2;
-    let colorDegree = 4;
+    let colorDegree = grammar.samvadiDeg;
+    let prevPrimaryFreqHz = tonicHz * 2;
 
-    // Staggered asynchronous voice clocks (incommensurable primes prevent mechanical repetition)
-    let nextChordTime = now + preset.chordCycleSec;
-    let nextPrimaryMotifTime = now + 1.4; // Drives 3-note phrases within 17 s macro-cycle
-    let nextColorPluckTime = now + 5.8; // 23 s cycle / sub-events
-    let nextAccentTime = now + 11.5; // 31 s sparse bowl / legato swell cycle
+    const taalSpec = preset.taalId && TAAL_CYCLES[preset.taalId] ? TAAL_CYCLES[preset.taalId] : null;
+    const beatSec = preset.pulseBpm ? 60 / preset.pulseBpm : 0;
+    const avartanSec = taalSpec && beatSec > 0 ? beatSec * taalSpec.totalBeats : 0;
+    const barsPerChord = avartanSec > 0 ? Math.max(1, Math.round(preset.chordCycleSec / avartanSec)) : 1;
+    const effectiveChordPeriod = avartanSec > 0 ? avartanSec * barsPerChord : preset.chordCycleSec;
+
+    // Synchronized musical clocks: Avartan-aligned chords & A-A'-B-A Call-and-Response queue
+    let nextChordTime = now + effectiveChordPeriod;
+    let nextPrimaryMotifTime = avartanSec > 0 ? now + 0.8 : now + 1.4;
+    let nextColorPluckTime = avartanSec > 0 ? now + beatSec * 2 + 0.8 : now + 5.8;
+    let nextAccentTime = now + 11.5;
     let nextPulseTime = preset.pulseBpm ? now + 0.8 : Number.POSITIVE_INFINITY;
     let pulseBeatIdx = 0;
+    let phraseBarIdx = 0;
+    let barPhraseQueue: PhraseNoteEvent[] = generateStructuredBarPhrase(0, grammar, rand, preset.maxMelodyDensity01);
+    let phraseSlotCursor = 0;
+    let avartanStartTime = nextPrimaryMotifTime;
 
-    // Helper: micro-humanization (+-10 to 30 ms timing, +-12% velocity, +-3.5 cents detune)
-    const humanize = (baseTime: number, baseVel: number) => ({
-      time: Math.max(ctx.currentTime + 0.01, baseTime + (rand() * 2 - 1) * 0.022),
-      vel: Math.max(0.12, Math.min(0.82, baseVel * (0.88 + rand() * 0.24))),
-      detuneCents: (rand() * 2 - 1) * 3.5,
-      pan: (rand() * 2 - 1) * 0.36,
+    // Helper: micro-humanization (+-10 to 25 ms timing, +-12% velocity, +-3 cents detune)
+    const humanize = (baseTime: number, baseVel: number, tightPocket = false) => ({
+      time: Math.max(ctx.currentTime + 0.01, baseTime + (rand() * 2 - 1) * (tightPocket ? 0.012 : 0.022)),
+      vel: Math.max(0.12, Math.min(0.84, baseVel * (0.88 + rand() * 0.24))),
+      detuneCents: (rand() * 2 - 1) * 3.0,
+      pan: (rand() * 2 - 1) * 0.34,
     });
 
-    const degreeToFreq = (degree: number, octaveOffset = 1): number => {
-      const oct = Math.floor(degree / scale.length) + octaveOffset;
-      const idx = ((degree % scale.length) + scale.length) % scale.length;
-      const midi = preset.rootMidi + oct * 12 + (scale[idx] ?? 0);
-      return midiToHz(midi, tuningHz);
-    };
+    const degreeToFreq = (degree: number, octaveOffset = 1): number =>
+      degreeToJustHz(tonicHz, grammar.justRatios, degree, octaveOffset);
 
     const scheduleVoice = (
       kind: FocusModePreset['primaryInstrument'] | FocusModePreset['secondaryInstrument'] | FocusModePreset['accentInstrument'],
@@ -784,7 +822,8 @@ class GenerativeFocusEngineController implements LayerMixer {
       durSec: number,
       vel: number,
       detuneCents: number,
-      pan: number
+      pan: number,
+      extra?: { prevFreqHz?: number; glideSec?: number; octaveDropStrike?: boolean }
     ) => {
       scheduledNotes += 1;
       const baseOpts = {
@@ -796,6 +835,8 @@ class GenerativeFocusEngineController implements LayerMixer {
         pan,
         reverbSend,
         tracker,
+        cavityRootHz: tonicHz * 0.5,
+        ...extra,
       };
       if (kind === 'felt-piano') {
         triggerFeltPiano(ctx, melodyGain, baseOpts);
@@ -827,63 +868,52 @@ class GenerativeFocusEngineController implements LayerMixer {
       if (nextChordTime < nowSec - 1.0) nextChordTime = nowSec + 1.5;
       if (preset.pulseBpm && nextPulseTime < nowSec - 0.5) nextPulseTime = nowSec + 0.1;
 
-      // A. Slow Voice-Led Harmonic Progression (8-32 s rhythm)
+      // A. Slow Voice-Led Harmonic Progression in Just Intonation (Avartan/Sam-aligned when rhythmic)
       while (nextChordTime < horizon) {
         chordIdx = (chordIdx + 1) % preset.chordDegrees.length;
         currentChordMidi = voiceLeadChord(currentChordMidi, preset.rootMidi, scale, preset.chordDegrees[chordIdx]);
         bedHandle.glideToChord(
-          currentChordMidi.map((m) => midiToHz(m, tuningHz)),
-          Math.min(6.0, preset.chordCycleSec * 0.35)
+          chordMidiToJustHz(currentChordMidi, preset.rootMidi, tonicHz, grammar),
+          Math.min(6.0, effectiveChordPeriod * 0.35)
         );
         bedHandle.setCutoffHz(preset.bedCutoffHz * evo.brightnessMultiplier, 4.0);
         this.state.currentChordIndex = chordIdx;
-        nextChordTime += preset.chordCycleSec;
+        nextChordTime += effectiveChordPeriod;
       }
 
-      // B. Primary Markov Motif Voice (aligned to 17 s incommensurable macro-phrase)
+      // B. Structured Call-and-Response (`A - A' - B - A_resolve`) Primary Melodic Phrasing with Meend & Viram
       while (nextPrimaryMotifTime < horizon) {
-        const nextDeg = pickNextMarkovScaleDegree(melodyDegree, scale.length, rand, effDensity);
-        if (nextDeg !== null && this.state.layerMix.melody > 0.01) {
-          melodyDegree = nextDeg;
-          const h = humanize(nextPrimaryMotifTime, 0.46 * evo.densityMultiplier + 0.12);
-          scheduleVoice(
-            preset.primaryInstrument,
-            degreeToFreq(melodyDegree, 1),
-            h.time,
-            3.8 + rand() * 1.8,
-            h.vel,
-            h.detuneCents,
-            h.pan
-          );
-          // Optional gentle 2nd motif answer note (1.8-2.8 s later) ~38% of phrases
-          if (rand() < 0.38 * effDensity) {
-            const answerDeg = pickNextMarkovScaleDegree(melodyDegree, scale.length, rand, 0.85);
-            if (answerDeg !== null) {
-              melodyDegree = answerDeg;
-              const h2 = humanize(nextPrimaryMotifTime + 1.85 + rand() * 0.9, h.vel * 0.82);
-              scheduleVoice(
-                preset.primaryInstrument,
-                degreeToFreq(melodyDegree, 1),
-                h2.time,
-                3.4 + rand() * 1.4,
-                h2.vel,
-                h2.detuneCents,
-                -h.pan * 0.7
-              );
-            }
-          }
+        const slotDur = avartanSec > 0 ? avartanSec / 4 : preset.readingSafe ? 17 / 3 : 17 / 4;
+        if (phraseSlotCursor >= 4) {
+          phraseSlotCursor = 0;
+          phraseBarIdx += 1;
+          barPhraseQueue = generateStructuredBarPhrase(phraseBarIdx, grammar, rand, effDensity);
+          avartanStartTime = nextPrimaryMotifTime;
         }
-        // Step cleanly through fractional divisions of the 17 s prime period (4.25 s or 5.667 s)
-        const stride = preset.readingSafe ? 17 / 3 : 17 / 4;
-        nextPrimaryMotifTime += stride;
+        const slotEvent = barPhraseQueue.find((e) => e.slotIndex === phraseSlotCursor);
+        if (slotEvent && this.state.layerMix.melody > 0.01) {
+          const targetHz = degreeToFreq(slotEvent.degree, slotEvent.octaveOffset);
+          const slotTime = avartanSec > 0 ? avartanStartTime + phraseSlotCursor * slotDur : nextPrimaryMotifTime;
+          const h = humanize(slotTime, (0.44 * evo.densityMultiplier + 0.14) * slotEvent.velocityMul, avartanSec > 0);
+          const noteDur = avartanSec > 0 ? Math.max(1.4, slotEvent.durationBeats * beatSec) : 3.8 + rand() * 1.8;
+          scheduleVoice(preset.primaryInstrument, targetHz, h.time, noteDur, h.vel, h.detuneCents, h.pan, {
+            prevFreqHz: slotEvent.useMeend ? prevPrimaryFreqHz : undefined,
+            glideSec: slotEvent.useMeend ? 0.13 : undefined,
+            octaveDropStrike: !preset.readingSafe && rand() < 0.28,
+          });
+          prevPrimaryFreqHz = targetHz;
+        }
+        phraseSlotCursor += 1;
+        nextPrimaryMotifTime += slotDur;
       }
 
-      // C. Secondary Color / Pluck Voice (23 s incommensurable prime period)
+      // C. Secondary Color / 3-Mode Handpan / Harp Harmonized Response
       while (nextColorPluckTime < horizon) {
-        const nextDeg = pickNextMarkovScaleDegree(colorDegree, scale.length, rand, effDensity * 0.85);
-        if (nextDeg !== null && this.state.layerMix.melody > 0.01) {
-          colorDegree = nextDeg;
-          const h = humanize(nextColorPluckTime, 0.38);
+        const chordArr = preset.chordDegrees[chordIdx] || [0, 2, 4];
+        const chosenChordDeg = chordArr[(chordIdx + scheduledNotes) % chordArr.length] ?? grammar.samvadiDeg;
+        if (this.state.layerMix.melody > 0.01 && rand() < Math.min(0.88, effDensity + 0.25)) {
+          colorDegree = chosenChordDeg;
+          const h = humanize(nextColorPluckTime, 0.42, avartanSec > 0);
           scheduleVoice(
             preset.secondaryInstrument,
             degreeToFreq(colorDegree, preset.secondaryInstrument === 'singing-bowl' ? 1 : 2),
@@ -891,40 +921,64 @@ class GenerativeFocusEngineController implements LayerMixer {
             3.2 + rand() * 1.6,
             h.vel,
             h.detuneCents,
-            h.pan
+            h.pan,
+            { octaveDropStrike: !preset.readingSafe && preset.secondaryInstrument !== 'singing-bowl' && rand() < 0.3 }
           );
         }
-        nextColorPluckTime += preset.readingSafe ? 23 / 2 : 23 / 3;
+        nextColorPluckTime += avartanSec > 0 ? avartanSec * 0.5 : preset.readingSafe ? 23 / 2 : 23 / 3;
       }
 
-      // D. Sparse Atmospheric Accent Voice (31 s incommensurable prime period — singing bowl / cello / flute)
+      // D. Sparse Atmospheric Accent Voice (Bansuri Meend / Cello / Singing Bowl on phrase resolutions)
       while (nextAccentTime < horizon) {
-        if (this.state.layerMix.melody > 0.01 && rand() < 0.75) {
-          const deg = chordIdx % scale.length;
-          const h = humanize(nextAccentTime, 0.34);
+        if (this.state.layerMix.melody > 0.01 && rand() < 0.78) {
+          const deg = chordIdx % 2 === 0 ? 0 : grammar.vadiDeg;
+          const h = humanize(nextAccentTime, 0.36);
           const oct = preset.accentInstrument === 'cello' ? 0 : 1;
+          const targetHz = degreeToFreq(deg, oct);
           scheduleVoice(
             preset.accentInstrument,
-            degreeToFreq(deg, oct),
+            targetHz,
             h.time,
             preset.accentInstrument === 'singing-bowl' ? 9.5 : 5.8,
             h.vel,
             h.detuneCents,
-            h.pan * 0.65
+            h.pan * 0.65,
+            {
+              prevFreqHz: degreeToFreq(grammar.samvadiDeg, oct),
+              glideSec: 0.18,
+            }
           );
         }
         nextAccentTime += 31;
       }
 
-      // E. Optional Ultra-Gentle Felt Pulse (50-80 BPM, ONLY on presets with pulseBpm, never Reading/Study)
-      if (preset.pulseBpm && preset.pulseBpm >= 50 && preset.pulseBpm <= 80) {
-        const beatSec = 60 / preset.pulseBpm;
+      // E. Expressive Taal Cycle Engine (Kaherva 8 / Dadra 6 / Rupak 7 — never enabled in Reading/Beatless modes)
+      if (preset.pulseBpm && preset.pulseBpm >= 50 && preset.pulseBpm <= 80 && beatSec > 0) {
         while (nextPulseTime < horizon) {
-          if (this.state.layerMix.melody > 0.02 && evo.densityMultiplier > 0.55) {
-            const isDownbeat = pulseBeatIdx % 4 === 0;
-            // Play only beats 1 and 3 gently for loose, breathable non-driving rhythm
-            if (pulseBeatIdx % 2 === 0) {
-              const h = humanize(nextPulseTime, 0.32 * evo.densityMultiplier);
+          if (this.state.layerMix.melody > 0.02 && evo.densityMultiplier > 0.5) {
+            if (taalSpec) {
+              const beatInCycle = pulseBeatIdx % taalSpec.totalBeats;
+              const spec = taalSpec.beats[beatInCycle];
+              if (spec) {
+                const isGhost = spec.bol === 'ghost';
+                if (!isGhost || rand() < effDensity + 0.18) {
+                  const baseVel = 0.36 * spec.accent01 * evo.densityMultiplier;
+                  const tReal = Math.max(ctx.currentTime + 0.01, nextPulseTime + spec.microTimingSec);
+                  scheduledNotes += 1;
+                  triggerTaalBol(ctx, melodyGain, {
+                    startTime: tReal,
+                    velocity01: Math.max(0.08, Math.min(0.68, baseVel)),
+                    bol: spec.bol,
+                    hasBass: spec.hasBass,
+                    rootBassHz: Math.max(54, Math.min(90, tonicHz * 0.5)),
+                    bright01: spec.bright01,
+                    tracker,
+                  });
+                }
+              }
+            } else if (pulseBeatIdx % 2 === 0) {
+              const isDownbeat = pulseBeatIdx % 4 === 0;
+              const h = humanize(nextPulseTime, 0.32 * evo.densityMultiplier, true);
               scheduledNotes += 1;
               triggerSoftPulse(ctx, melodyGain, {
                 startTime: h.time,

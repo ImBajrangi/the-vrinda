@@ -159,7 +159,17 @@ export interface MusicAudioVariants {
  * seamless sample-accurate continuous ambient playback when no R2 audio file is attached).
  */
 export interface MusicSynthesisPreset {
-  kind: 'tanpura-bansuri' | 'tanpura-deep' | 'venu-yamuna' | 'sandhya-choir' | 'kirtan-pulse' | 'shayan-drone';
+  kind:
+    | 'tanpura-bansuri'
+    | 'tanpura-deep'
+    | 'venu-yamuna'
+    | 'sandhya-choir'
+    | 'kirtan-pulse'
+    | 'shayan-drone'
+    | 'ensemble-sitar-tabla'
+    | 'ensemble-harmonium-dholak'
+    | 'ensemble-shehnai-tabla'
+    | 'ensemble-guitar-flute';
   baseHz: number;
   ragaName: string;
   semitones: number[];

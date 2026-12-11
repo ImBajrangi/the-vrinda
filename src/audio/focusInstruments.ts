@@ -17,6 +17,8 @@
  *   and gentle stereo placement.
  */
 
+import type { TaalBolKind } from './musicalGrammar';
+
 export type PluckTimbre = 'harp' | 'kalimba' | 'handpan' | 'marimba' | 'nylon-guitar';
 export type LegatoTimbre = 'cello' | 'flute-ney';
 
@@ -34,6 +36,14 @@ export interface NoteVoiceOptions {
   reverbSend?: AudioNode | null;
   reverbAmount?: number;
   tracker?: VoiceTracker;
+  /** Previous note frequency in phrase for continuous Bansuri/Sitar Meend glide */
+  prevFreqHz?: number;
+  /** Portamento / Meend glide duration in seconds */
+  glideSec?: number;
+  /** Enable clean math-model octave-drop strike transient (~22 ms 1.95x -> 1x) */
+  octaveDropStrike?: boolean;
+  /** Optional Helmholtz Gu cavity root Hz for 3-mode Handpan chest resonance */
+  cavityRootHz?: number;
 }
 
 function createOptionalPanner(ctx: AudioContext, pan: number, startTime: number): AudioNode | null {
@@ -116,7 +126,13 @@ export function triggerFeltPiano(
 
   const osc1 = ctx.createOscillator();
   osc1.type = 'sine';
-  osc1.frequency.setValueAtTime(freq, t);
+  if (opts.octaveDropStrike) {
+    // Pure math-modeled music-box strike: clean ~22 ms decay from ~1.92x octave above
+    osc1.frequency.setValueAtTime(Math.min(2200, freq * 1.92), t);
+    osc1.frequency.exponentialRampToValueAtTime(freq, t + 0.022);
+  } else {
+    osc1.frequency.setValueAtTime(freq, t);
+  }
   osc1.detune.setValueAtTime(detune, t);
 
   const osc2 = ctx.createOscillator();
@@ -240,11 +256,120 @@ function buildKarplusStrongBuffer(
   return buf;
 }
 
+/**
+ * 2A. 3-Mode Acoustic Handpan Resonator + Helmholtz "Gu" Cavity
+ * Matches real hammered-steel FFT & decay measurements (2S6QsXbQ1b0):
+ * - Mode 1 (1.000x): soft 16ms felt bloom + 0.8% strike sag, longest singing ring
+ * - Mode 2 (2.000x): crisp octave ring, ~0.52x decay time
+ * - Mode 3 (2.993x): compound fifth mode with velocity-scaled bloom & quick transient
+ * - Helmholtz cavity thump (~75-120 Hz) on firmer strokes for physical chest warmth
+ */
+export function triggerHandpanModalVoice(
+  ctx: AudioContext,
+  dest: AudioNode,
+  opts: NoteVoiceOptions
+): void {
+  const t = Math.max(ctx.currentTime, opts.startTime);
+  const dur = Math.max(1.4, Math.min(5.5, opts.durationSec));
+  const vel = Math.max(0.08, Math.min(0.85, opts.velocity01));
+  const f0 = Math.max(98, Math.min(1050, opts.freqHz));
+  const detune = opts.detuneCents ?? 0;
+
+  const lpf = ctx.createBiquadFilter();
+  lpf.type = 'lowpass';
+  lpf.frequency.setValueAtTime(2400, t);
+  lpf.Q.setValueAtTime(0.65, t);
+
+  const outGain = ctx.createGain();
+  outGain.gain.setValueAtTime(0.26 * vel, t);
+  lpf.connect(outGain);
+
+  const sources: AudioScheduledSourceNode[] = [];
+  const nodes: AudioNode[] = [lpf, outGain];
+  const stopAt = t + dur + 0.08;
+
+  // Mode 1: Fundamental (1.000x) with subtle membrane pitch sag (1.008 -> 1.0 over 22ms)
+  const osc1 = ctx.createOscillator();
+  osc1.type = 'sine';
+  osc1.frequency.setValueAtTime(f0 * 1.008, t);
+  osc1.frequency.exponentialRampToValueAtTime(f0, t + 0.022);
+  if (detune) osc1.detune.setValueAtTime(detune, t);
+  const g1 = ctx.createGain();
+  g1.gain.setValueAtTime(0.0001, t);
+  g1.gain.linearRampToValueAtTime(0.76, t + 0.016);
+  g1.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  osc1.connect(g1);
+  g1.connect(lpf);
+  sources.push(osc1);
+  nodes.push(osc1, g1);
+
+  // Mode 2: Tuned Octave (2.000x)
+  const osc2 = ctx.createOscillator();
+  osc2.type = 'sine';
+  osc2.frequency.setValueAtTime(f0 * 2.0, t);
+  if (detune) osc2.detune.setValueAtTime(detune + 1.5, t);
+  const g2 = ctx.createGain();
+  g2.gain.setValueAtTime(0.0001, t);
+  g2.gain.linearRampToValueAtTime(0.28 + 0.14 * vel, t + 0.009);
+  g2.gain.exponentialRampToValueAtTime(0.0001, t + Math.max(0.45, dur * 0.52));
+  osc2.connect(g2);
+  g2.connect(lpf);
+  sources.push(osc2);
+  nodes.push(osc2, g2);
+
+  // Mode 3: Compound Fifth (2.993x) — blooms faster and scales with strike velocity
+  const f3 = f0 * 2.993;
+  if (f3 <= 4000) {
+    const osc3 = ctx.createOscillator();
+    osc3.type = 'sine';
+    osc3.frequency.setValueAtTime(f3, t);
+    if (detune) osc3.detune.setValueAtTime(detune, t);
+    const g3 = ctx.createGain();
+    const m3Peak = 0.09 + 0.44 * Math.pow(vel, 1.35);
+    g3.gain.setValueAtTime(0.0001, t);
+    g3.gain.linearRampToValueAtTime(m3Peak, t + 0.004);
+    g3.gain.exponentialRampToValueAtTime(0.0001, t + Math.max(0.25, dur * 0.34));
+    osc3.connect(g3);
+    g3.connect(lpf);
+    sources.push(osc3);
+    nodes.push(osc3, g3);
+  }
+
+  // Helmholtz "Gu" Air Cavity Chest Resonance (~74-122 Hz, 85ms decay) on medium/accented strikes
+  if (vel >= 0.42) {
+    const guHz = Math.max(70, Math.min(122, opts.cavityRootHz || f0 * 0.5));
+    const guOsc = ctx.createOscillator();
+    guOsc.type = 'sine';
+    guOsc.frequency.setValueAtTime(guHz * 1.12, t);
+    guOsc.frequency.exponentialRampToValueAtTime(guHz, t + 0.04);
+    const gGu = ctx.createGain();
+    gGu.gain.setValueAtTime(0.0001, t);
+    gGu.gain.linearRampToValueAtTime(0.16 * vel, t + 0.006);
+    gGu.gain.exponentialRampToValueAtTime(0.0001, t + 0.14);
+    guOsc.connect(gGu);
+    gGu.connect(lpf);
+    sources.push(guOsc);
+    nodes.push(guOsc, gGu);
+  }
+
+  routeWithPanAndReverb(ctx, outGain, dest, opts.pan ?? 0, t, opts.reverbSend, opts.reverbAmount ?? 0.34, nodes);
+
+  for (const s of sources) {
+    s.start(t);
+    s.stop(stopAt);
+  }
+  attachVoiceCleanup(ctx, sources[0], sources, nodes, stopAt, opts.tracker);
+}
+
 export function triggerKarplusPluck(
   ctx: AudioContext,
   dest: AudioNode,
   opts: NoteVoiceOptions & { timbre: PluckTimbre; seed?: number }
 ): void {
+  if (opts.timbre === 'handpan') {
+    triggerHandpanModalVoice(ctx, dest, opts);
+    return;
+  }
   const t = Math.max(ctx.currentTime, opts.startTime);
   const dur = Math.max(1.2, Math.min(5.2, opts.durationSec));
   const vel = Math.max(0.08, Math.min(0.8, opts.velocity01));
@@ -263,11 +388,9 @@ export function triggerKarplusPluck(
       ? 1450
       : opts.timbre === 'nylon-guitar'
         ? 1850
-        : opts.timbre === 'handpan'
-          ? 2200
-          : opts.timbre === 'kalimba'
-            ? 2600
-            : 2900; // harp
+        : opts.timbre === 'kalimba'
+          ? 2600
+          : 2900; // harp
   lpf.frequency.setValueAtTime(cutoff, t);
   lpf.Q.setValueAtTime(0.65, t);
 
@@ -280,8 +403,8 @@ export function triggerKarplusPluck(
   const sources: AudioScheduledSourceNode[] = [src];
   const nodes: AudioNode[] = [src, lpf, outGain];
 
-  // For handpan / marimba / kalimba, reinforce the resonant warm body harmonic
-  if (opts.timbre === 'handpan' || opts.timbre === 'marimba' || opts.timbre === 'kalimba') {
+  // For marimba / kalimba, reinforce the resonant warm body harmonic
+  if (opts.timbre === 'marimba' || opts.timbre === 'kalimba') {
     const body = ctx.createOscillator();
     body.type = 'sine';
     body.frequency.setValueAtTime(freq, t);
@@ -420,10 +543,16 @@ export function triggerLegatoVoice(
   } else {
     mainOsc.type = 'sine';
     subOsc.type = 'triangle';
-    // Gentle ney/bansuri pitch ornament into note
-    mainOsc.frequency.setValueAtTime(freq * 0.993, t);
-    mainOsc.frequency.linearRampToValueAtTime(freq, t + 0.32);
-    subOsc.frequency.setValueAtTime(freq * 2, t);
+    // True Meend: glide cleanly from previous swara in phrase when provided, else subtle ornamental scoop
+    const prevClamped =
+      opts.prevFreqHz && Number.isFinite(opts.prevFreqHz)
+        ? Math.max(freq * 0.66, Math.min(freq * 1.5, opts.prevFreqHz))
+        : freq * 0.945;
+    const glide = Math.max(0.045, Math.min(0.28, opts.glideSec ?? 0.11));
+    mainOsc.frequency.setValueAtTime(prevClamped, t);
+    mainOsc.frequency.exponentialRampToValueAtTime(freq, t + glide);
+    subOsc.frequency.setValueAtTime(prevClamped * 2, t);
+    subOsc.frequency.exponentialRampToValueAtTime(freq * 2, t + glide);
     lpf.type = 'lowpass';
     lpf.frequency.setValueAtTime(2100, t);
     lpf.Q.setValueAtTime(0.7, t);
@@ -465,41 +594,107 @@ export function triggerLegatoVoice(
 }
 
 /**
- * 5. Optional Soft Felt Pulse (50-80 BPM gentle muted frame-drum / heart-pace thump)
- * Zero snare, zero hi-hat, zero sharp transients — strictly < 260 Hz warm low pulse.
+ * 5. Expressive Taal / Beat Engine (`triggerTaalBol` + backwards-compatible `triggerSoftPulse`)
+ * Distinguishes open Bayan/Sam bass weight (132 -> rootBassHz over 115ms) from dry Khali/Na lifts
+ * (dropping low bass so Beat 1 Sam always feels grounded and satisfying), strictly < 850 Hz.
  */
+export function triggerTaalBol(
+  ctx: AudioContext,
+  dest: AudioNode,
+  opts: {
+    startTime: number;
+    velocity01: number;
+    bol: TaalBolKind;
+    hasBass: boolean;
+    rootBassHz?: number;
+    bright01?: number;
+    pan?: number;
+    tracker?: VoiceTracker;
+  }
+): void {
+  const t = Math.max(ctx.currentTime, opts.startTime);
+  const vel = Math.max(0.05, Math.min(0.7, opts.velocity01));
+  const bassRoot = Math.max(52, Math.min(92, opts.rootBassHz ?? 64));
+  const bright = Math.max(0.1, Math.min(1.0, opts.bright01 ?? 0.6));
+
+  const masterOut = ctx.createGain();
+  masterOut.gain.setValueAtTime(1.0, t);
+
+  const lpf = ctx.createBiquadFilter();
+  lpf.type = 'lowpass';
+  lpf.frequency.setValueAtTime(opts.hasBass ? 420 + bright * 280 : 520 + bright * 320, t);
+  lpf.Q.setValueAtTime(0.7, t);
+  lpf.connect(masterOut);
+
+  const sources: AudioScheduledSourceNode[] = [];
+  const nodes: AudioNode[] = [lpf, masterOut];
+
+  let stopAt = t + 0.28;
+
+  if (opts.hasBass) {
+    // Warm tuned Bayan / Sam low sweep (open chest depth without sub-mud)
+    const bassOsc = ctx.createOscillator();
+    bassOsc.type = 'sine';
+    bassOsc.frequency.setValueAtTime(opts.bol === 'sam' ? 132 : 112, t);
+    bassOsc.frequency.exponentialRampToValueAtTime(bassRoot, t + 0.115);
+
+    const bassEnv = ctx.createGain();
+    const peak = (opts.bol === 'sam' ? 0.21 : 0.15) * vel;
+    bassEnv.gain.setValueAtTime(0.0001, t);
+    bassEnv.gain.linearRampToValueAtTime(peak, t + 0.016);
+    bassEnv.gain.exponentialRampToValueAtTime(0.0001, t + 0.30);
+
+    bassOsc.connect(bassEnv);
+    bassEnv.connect(lpf);
+    bassOsc.start(t);
+    bassOsc.stop(t + 0.34);
+    sources.push(bassOsc);
+    nodes.push(bassOsc, bassEnv);
+    stopAt = Math.max(stopAt, t + 0.34);
+  }
+
+  // Dry treble wooden/tabla finger touch (carries Khali, Na & soft Ghost subdivisions cleanly)
+  if (!opts.hasBass || opts.bol === 'sam' || opts.bol === 'tali') {
+    const tapOsc = ctx.createOscillator();
+    tapOsc.type = 'triangle';
+    const startHz = opts.bol === 'khali' ? 355 : opts.bol === 'ghost' ? 205 : 295;
+    const endHz = opts.bol === 'khali' ? 265 : opts.bol === 'ghost' ? 168 : 235;
+    tapOsc.frequency.setValueAtTime(startHz, t);
+    tapOsc.frequency.exponentialRampToValueAtTime(endHz, t + 0.045);
+
+    const tapEnv = ctx.createGain();
+    const tapPeak = (opts.bol === 'khali' ? 0.14 : opts.bol === 'ghost' ? 0.055 : 0.095) * vel;
+    tapEnv.gain.setValueAtTime(0.0001, t);
+    tapEnv.gain.linearRampToValueAtTime(tapPeak, t + 0.006);
+    tapEnv.gain.exponentialRampToValueAtTime(0.0001, t + (opts.bol === 'khali' ? 0.11 : 0.075));
+
+    tapOsc.connect(tapEnv);
+    tapEnv.connect(lpf);
+    tapOsc.start(t);
+    tapOsc.stop(t + 0.16);
+    sources.push(tapOsc);
+    nodes.push(tapOsc, tapEnv);
+  }
+
+  routeWithPanAndReverb(ctx, masterOut, dest, opts.pan ?? (opts.hasBass ? -0.06 : 0.12), t, null, 0, nodes);
+  if (sources[0]) {
+    attachVoiceCleanup(ctx, sources[0], sources, nodes, stopAt, opts.tracker);
+  }
+}
+
 export function triggerSoftPulse(
   ctx: AudioContext,
   dest: AudioNode,
   opts: { startTime: number; velocity01: number; accent?: boolean; tracker?: VoiceTracker }
 ): void {
-  const t = Math.max(ctx.currentTime, opts.startTime);
-  const vel = Math.max(0.05, Math.min(0.6, opts.velocity01)) * (opts.accent ? 1.12 : 0.82);
-
-  const osc = ctx.createOscillator();
-  osc.type = 'sine';
-  osc.frequency.setValueAtTime(opts.accent ? 108 : 94, t);
-  osc.frequency.exponentialRampToValueAtTime(52, t + 0.11);
-
-  const lpf = ctx.createBiquadFilter();
-  lpf.type = 'lowpass';
-  lpf.frequency.setValueAtTime(220, t);
-  lpf.Q.setValueAtTime(0.7, t);
-
-  const env = ctx.createGain();
-  env.gain.setValueAtTime(0.0001, t);
-  env.gain.linearRampToValueAtTime(0.16 * vel, t + 0.022);
-  env.gain.exponentialRampToValueAtTime(0.0001, t + 0.28);
-
-  osc.connect(lpf);
-  lpf.connect(env);
-  env.connect(dest);
-
-  const stopAt = t + 0.34;
-  osc.start(t);
-  osc.stop(stopAt);
-
-  attachVoiceCleanup(ctx, osc, [osc], [osc, lpf, env], stopAt, opts.tracker);
+  triggerTaalBol(ctx, dest, {
+    startTime: opts.startTime,
+    velocity01: opts.velocity01,
+    bol: opts.accent ? 'sam' : 'bayan',
+    hasBass: true,
+    bright01: opts.accent ? 0.72 : 0.42,
+    tracker: opts.tracker,
+  });
 }
 
 /**

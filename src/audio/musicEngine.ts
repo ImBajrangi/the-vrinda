@@ -1582,7 +1582,25 @@ class VrindopnishadMusicEngine {
         nextDeck.mediaSource = localMediaSrc;
         nextDeck.objectUrl = localObjectUrl;
       } else if (track.synthesisPreset && hasWebAudio && ctx && nextGainChain) {
-        nextDeck.procedural = this.startProceduralDeck(ctx, track.synthesisPreset, nextGainChain.deckGain);
+        if (
+          track.synthesisPreset.kind.startsWith('ensemble-') ||
+          track.synthesisPreset.kind === 'kirtan-pulse'
+        ) {
+          const { mountRealEnsembleDeck } = await import('./realEnsembleEngine');
+          if (token !== this.transitionToken) {
+            cleanupLocalOnAbort();
+            return false;
+          }
+          nextDeck.procedural = mountRealEnsembleDeck(
+            ctx,
+            nextGainChain.deckGain,
+            track.synthesisPreset,
+            this.prefs.tuningHz,
+            track.tempoBpm || 76
+          );
+        } else {
+          nextDeck.procedural = this.startProceduralDeck(ctx, track.synthesisPreset, nextGainChain.deckGain);
+        }
         nextDeck.startEpochMs = Date.now();
         nextDeck.pausedOffsetSec = options?.seekSec || 0;
         this.isOfflineTrack = true;
