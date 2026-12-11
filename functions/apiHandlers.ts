@@ -304,6 +304,19 @@ export async function handleTtsApi(
           'X-TTS-Hash': hash,
         };
         const response = new Response(kvBuf, { status: 200, headers: respHeaders });
+        if (r2Bucket) {
+          ctx.waitUntil(
+            r2Bucket
+              .put(r2TtsKey, kvBuf, {
+                httpMetadata: {
+                  contentType: 'audio/mpeg',
+                  cacheControl: 'public, max-age=31536000, immutable',
+                },
+                customMetadata: { padId: body?.padId || '', model, voice, source: 'kv-backfill' },
+              })
+              .catch(() => {})
+          );
+        }
         if (cacheStorage) {
           ctx.waitUntil(cacheStorage.put(edgeCacheReq, response.clone()).catch(() => {}));
         }
@@ -381,6 +394,257 @@ export async function handleTtsApi(
   }
 
   return finalResp;
+}
+
+export function isAllowedGeneratedR2Key(rawKey: string): string | null {
+  const cleanKey = String(rawKey || '').trim().replace(/^\/+/, '');
+  if (!cleanKey || cleanKey.includes('..') || cleanKey.includes('//')) return null;
+  const ok =
+    /^tts\/[a-f0-9]{16,64}\.mp3$/.test(cleanKey) ||
+    /^generated\/share\/[a-z0-9._-]{1,80}\/[a-z0-9._-]{4,80}\.(webp|jpg)$/.test(cleanKey) ||
+    /^generated\/pdf\/[a-z0-9._-]{1,80}\/[a-z0-9._-]{4,80}\.pdf$/.test(cleanKey) ||
+    /^generated\/posters\/[a-z0-9._-]{1,90}\.(svg|webp)$/.test(cleanKey);
+  return ok ? cleanKey : null;
+}
+
+function validateGeneratedArtifactBytes(cleanKey: string, bytes: Uint8Array): string | null {
+  const ext = cleanKey.split('.').pop()?.toLowerCase() || '';
+  if (bytes.byteLength < 64) return null;
+
+  if (ext === 'webp') {
+    if (
+      bytes.byteLength >= 16 &&
+      bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46 &&
+      bytes[8] === 0x57 && bytes[9] === 0x45 && bytes[10] === 0x42 && bytes[11] === 0x50
+    ) {
+      return 'image/webp';
+    }
+    return null;
+  }
+
+  if (ext === 'jpg') {
+    if (bytes.byteLength >= 16 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) {
+      return 'image/jpeg';
+    }
+    return null;
+  }
+
+  if (ext === 'pdf') {
+    if (
+      bytes.byteLength >= 64 &&
+      bytes[0] === 0x25 && bytes[1] === 0x50 && bytes[2] === 0x44 && bytes[3] === 0x46 && bytes[4] === 0x2d
+    ) {
+      return 'application/pdf';
+    }
+    return null;
+  }
+
+  if (ext === 'mp3') {
+    const isId3 = bytes[0] === 0x49 && bytes[1] === 0x44 && bytes[2] === 0x33;
+    const isMpegFrame = bytes[0] === 0xff && (bytes[1] & 0xe0) === 0xe0;
+    return isId3 || isMpegFrame ? 'audio/mpeg' : null;
+  }
+
+  if (ext === 'svg') {
+    const text = new TextDecoder().decode(bytes.subarray(0, Math.min(bytes.byteLength, 2048))).trimStart();
+    if (!text.startsWith('<svg') && !text.startsWith('<?xml')) return null;
+    if (/<script\b|on\w+\s*=/i.test(text)) return null;
+    return 'image/svg+xml; charset=UTF-8';
+  }
+
+  return null;
+}
+
+const recentR2WriteTimestamps = new Map<string, number>();
+
+/**
+ * Direct Same-Origin Edge Cache Writer (`/api/r2-cache`):
+ * Allows client-generated WebP/JPG share art, compiled PDF books, and TTS audio
+ * to persist once into `VRIND_R2` after magic-byte & size validation, deduplicated
+ * via `r2Bucket.head(key)` so repeat generations globally serve at $0 CPU cost.
+ */
+export async function handleR2ArtifactCacheApi(
+  request: Request,
+  env: EdgeEnv
+): Promise<Response> {
+  const cors = {
+    ...getAllowedOriginHeaders(request),
+    'Access-Control-Allow-Methods': 'GET, HEAD, PUT, POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type, X-Cache-Key',
+  };
+
+  if (request.method === 'OPTIONS') {
+    return new Response(null, { status: 204, headers: cors });
+  }
+
+  const url = new URL(request.url);
+  const rawKey = request.headers.get('X-Cache-Key') || url.searchParams.get('key') || '';
+  const cleanKey = isAllowedGeneratedR2Key(rawKey);
+  if (!cleanKey) {
+    return Response.json(
+      { error: 'Invalid or unsupported cache key' },
+      { status: 400, headers: { ...cors, 'Cache-Control': 'no-store' } }
+    );
+  }
+
+  if (request.method === 'GET' || request.method === 'HEAD') {
+    const isProbe = url.searchParams.get('probe') === '1';
+    const popCache =
+      request.method === 'GET' && !request.headers.get('range') && typeof caches !== 'undefined' && (caches as any).default
+        ? ((caches as any).default as Cache)
+        : null;
+    const popKey = popCache ? new Request(`https://cache.vrindopnishad.internal/r2-artifact/${cleanKey}`, { method: 'GET' }) : null;
+
+    if (popCache && popKey) {
+      try {
+        const popHit = await popCache.match(popKey);
+        if (popHit) {
+          const hdr = new Headers(popHit.headers);
+          Object.entries(cors).forEach(([k, v]) => hdr.set(k, v));
+          hdr.set('X-R2-Cache', 'EDGE-HIT');
+          return new Response(popHit.body, { status: 200, headers: hdr });
+        }
+      } catch {}
+    }
+
+    const hit = await tryServeFromR2(env, cleanKey, request);
+    if (!hit) {
+      // Quiet 204/JSON probe avoids noisy 404 console errors in browsers on normal cache misses
+      if (isProbe) {
+        return new Response(null, {
+          status: 204,
+          headers: { ...cors, 'X-R2-Cache': 'MISS', 'Cache-Control': 'no-store' },
+        });
+      }
+      return Response.json(
+        { found: false },
+        { status: 404, headers: { ...cors, 'X-R2-Cache': 'MISS', 'Cache-Control': 'no-store' } }
+      );
+    }
+    const hdr = new Headers(hit.headers);
+    Object.entries(cors).forEach(([k, v]) => hdr.set(k, v));
+    hdr.set('X-R2-Cache', 'R2-HIT');
+    const outRes = new Response(hit.body, { status: hit.status, headers: hdr });
+    if (popCache && popKey && outRes.status === 200) {
+      try {
+        await popCache.put(popKey, outRes.clone());
+      } catch {}
+    }
+    return outRes;
+  }
+
+  if (request.method !== 'PUT' && request.method !== 'POST') {
+    return Response.json(
+      { error: 'Method not allowed' },
+      { status: 405, headers: { ...cors, 'Cache-Control': 'no-store' } }
+    );
+  }
+
+  if (!isTrustedCaller(request)) {
+    return Response.json(
+      { error: 'Forbidden origin' },
+      { status: 403, headers: { ...cors, 'Cache-Control': 'no-store' } }
+    );
+  }
+
+  const r2Bucket = env?.VRIND_R2 || env?.vrindopnishad_media;
+  if (!r2Bucket) {
+    return Response.json(
+      { error: 'R2 storage bucket (VRIND_R2) is unbound' },
+      { status: 503, headers: { ...cors, 'Cache-Control': 'no-store' } }
+    );
+  }
+
+  const isPdf = cleanKey.endsWith('.pdf');
+  const isAudio = cleanKey.endsWith('.mp3');
+  const maxBytes = isPdf ? 15 * 1024 * 1024 : isAudio ? 8 * 1024 * 1024 : 5 * 1024 * 1024;
+  const declaredLen = Number(request.headers.get('Content-Length') || '0');
+  if (Number.isFinite(declaredLen) && declaredLen > maxBytes) {
+    return Response.json(
+      { error: `Payload exceeds maximum ${maxBytes} bytes` },
+      { status: 413, headers: { ...cors, 'Cache-Control': 'no-store' } }
+    );
+  }
+
+  // Deduplicate rapid in-isolate writes on identical immutable keys
+  const now = Date.now();
+  const prevTs = recentR2WriteTimestamps.get(cleanKey);
+  if (prevTs && now - prevTs < 30_000) {
+    return Response.json(
+      { ok: true, status: 'already_cached', key: cleanKey, url: `/r2/${cleanKey}` },
+      { status: 200, headers: { ...cors, 'Cache-Control': 'no-store' } }
+    );
+  }
+
+  // Check authoritative R2 metadata BEFORE reading stream or rewriting
+  if (r2Bucket.head) {
+    try {
+      const existing = await r2Bucket.head(cleanKey);
+      if (existing) {
+        recentR2WriteTimestamps.set(cleanKey, now);
+        return Response.json(
+          { ok: true, status: 'already_cached', key: cleanKey, url: `/r2/${cleanKey}` },
+          { status: 200, headers: { ...cors, 'Cache-Control': 'no-store' } }
+        );
+      }
+    } catch {}
+  } else {
+    try {
+      const existing = await r2Bucket.get(cleanKey);
+      if (existing) {
+        recentR2WriteTimestamps.set(cleanKey, now);
+        return Response.json(
+          { ok: true, status: 'already_cached', key: cleanKey, url: `/r2/${cleanKey}` },
+          { status: 200, headers: { ...cors, 'Cache-Control': 'no-store' } }
+        );
+      }
+    } catch {}
+  }
+
+  const buf = await request.arrayBuffer().catch(() => null);
+  if (!buf || buf.byteLength < 64 || buf.byteLength > maxBytes) {
+    return Response.json(
+      { error: 'Invalid or oversized artifact payload' },
+      { status: buf && buf.byteLength > maxBytes ? 413 : 400, headers: { ...cors, 'Cache-Control': 'no-store' } }
+    );
+  }
+
+  const bytes = new Uint8Array(buf);
+  const contentType = validateGeneratedArtifactBytes(cleanKey, bytes);
+  if (!contentType) {
+    return Response.json(
+      { error: 'Artifact binary signature does not match key extension' },
+      { status: 422, headers: { ...cors, 'Cache-Control': 'no-store' } }
+    );
+  }
+
+  await r2Bucket.put(cleanKey, buf, {
+    httpMetadata: {
+      contentType,
+      cacheControl: 'public, max-age=31536000, immutable',
+    },
+    customMetadata: {
+      source: 'client-generated',
+      cachedAt: String(now),
+    },
+  });
+
+  if (recentR2WriteTimestamps.size > 512) {
+    recentR2WriteTimestamps.clear();
+  }
+  recentR2WriteTimestamps.set(cleanKey, now);
+
+  return Response.json(
+    {
+      ok: true,
+      status: 'stored',
+      key: cleanKey,
+      url: `/r2/${cleanKey}`,
+      bytes: buf.byteLength,
+      contentType,
+    },
+    { status: 201, headers: { ...cors, 'Cache-Control': 'no-store' } }
+  );
 }
 
 /**

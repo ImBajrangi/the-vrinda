@@ -19,11 +19,19 @@ import { useSlidingIndicator } from '../../hooks/useSlidingIndicator';
 import { resolveDarshanChoicesForContent } from '../../config/darshanVisualRules';
 import { toAsciiSlug, transliterateDevanagari } from '../../utils/transliterate';
 import {
+  blobToDataUrl,
+  buildPdfBookR2Key,
+  buildShareCardR2Key,
+  tryFetchR2Artifact,
+  uploadGeneratedArtifactToR2,
+} from '../../services/r2ArtifactCache';
+import {
   SacredSharePayload,
   ShareCardThemeId,
+  ShareLayoutStyle,
   CoverFocusMode,
   RenderedPdfResult,
-  renderSingleShareCardJpegBlob,
+  renderSingleShareCardImageBlob,
   renderWholeContentPdfBlob,
 } from '../../utils/sacredShareRenderer';
 
@@ -44,9 +52,91 @@ const FOCUS_CYCLE: Array<{ id: CoverFocusMode; label: string }> = [
 
 const THEME_SWATCHES: Array<{ id: ShareCardThemeId; fill: string; ring: string; label: string; badgeEn: string }> = [
   { id: 'parchment', fill: '#F7EFE0', ring: '#C49A2C', label: 'ब्रज सन्ध्या', badgeEn: 'Minimal Parchment' },
-  { id: 'nikunj', fill: '#0B0B0B', ring: '#D4AF37', label: 'निकुंज रात्रि', badgeEn: 'Nikunj Dark' },
+  { id: 'porcelain', fill: '#FFFDF9', ring: '#B45309', label: 'शुभ्र शारद', badgeEn: 'Gallery Ivory' },
+  { id: 'swarna', fill: '#FDF3D7', ring: '#A16207', label: 'स्वर्ण आरती', badgeEn: 'Golden Aarti' },
+  { id: 'sandhya', fill: '#220B10', ring: '#E7B963', label: 'कुंकुम सन्ध्या', badgeEn: 'Crimson Sandhya' },
   { id: 'yamuna', fill: '#091825', ring: '#0F4C5C', label: 'यमुना कृष्ण', badgeEn: 'Yamuna Krishna' },
+  { id: 'nikunj', fill: '#0B0B0B', ring: '#D4AF37', label: 'निकुंज रात्रि', badgeEn: 'Nikunj Dark' },
 ];
+
+const LAYOUT_STYLES: Array<{ id: ShareLayoutStyle; label: string; title: string }> = [
+  { id: 'atmospheric-blend', label: 'दीप्ति विलय', title: 'Luminous Seamless Merge' },
+  { id: 'editorial-folio', label: 'संदर्भ पटल', title: 'Modern Folio Split' },
+  { id: 'framed-classic', label: 'झरोखा फ्रेम', title: 'Museum Aspect Frame' },
+  { id: 'minimal-typographic', label: 'पाण्डुलिपि', title: 'Pure Calligraphy' },
+];
+
+async function extractFirstPdfJpegDataUrl(pdfBlob: Blob): Promise<string> {
+  try {
+    const slice = new Uint8Array(await pdfBlob.slice(0, 750 * 1024).arrayBuffer());
+    let start = -1;
+    for (let i = 0; i < slice.length - 3; i++) {
+      if (slice[i] === 0xff && slice[i + 1] === 0xd8 && slice[i + 2] === 0xff) {
+        start = i;
+        break;
+      }
+    }
+    if (start < 0) return '';
+    for (let j = start + 16; j < slice.length - 1; j++) {
+      if (slice[j] === 0xff && slice[j + 1] === 0xd9) {
+        return await blobToDataUrl(new Blob([slice.subarray(start, j + 2)], { type: 'image/jpeg' }));
+      }
+    }
+  } catch {}
+  return '';
+}
+
+async function resolveOrGeneratePdfBook(
+  activePayload: SacredSharePayload,
+  options: {
+    theme: ShareCardThemeId;
+    includeMeaning: boolean;
+    includeRoman: boolean;
+    backgroundImageUrl: string | null;
+    fallbackPreviewUrl: string;
+    onProgress?: (done: number, total: number) => void;
+  }
+): Promise<RenderedPdfResult> {
+  const pdfKey = await buildPdfBookR2Key({
+    shareUrl: activePayload.shareUrl,
+    fullDocumentTitle: activePayload.fullDocumentTitle,
+    scriptureName: activePayload.scriptureName,
+    title: activePayload.title,
+    theme: options.theme,
+    includeMeaning: options.includeMeaning,
+    includeRoman: options.includeRoman,
+    backgroundImageUrl: options.backgroundImageUrl,
+  });
+
+  if (pdfKey) {
+    const cachedPdfBlob = await tryFetchR2Artifact(pdfKey, 'application/pdf');
+    if (cachedPdfBlob) {
+      const headSlice = await cachedPdfBlob.slice(0, 65536).text().catch(() => '');
+      const countMatch = headSlice.match(/\/Count\s+(\d+)/);
+      const pageCount = countMatch ? Math.max(1, parseInt(countMatch[1], 10)) : 1;
+      const firstPageDataUrl =
+        (await extractFirstPdfJpegDataUrl(cachedPdfBlob)) || options.fallbackPreviewUrl;
+      return {
+        blob: cachedPdfBlob,
+        pageCount,
+        includedVerses: activePayload.fullDocumentVerses?.length || 1,
+        firstPageDataUrl,
+      };
+    }
+  }
+
+  const built = await renderWholeContentPdfBlob(activePayload, {
+    theme: options.theme,
+    includeMeaning: options.includeMeaning,
+    includeRoman: options.includeRoman,
+    backgroundImageUrl: options.backgroundImageUrl,
+    onProgress: options.onProgress,
+  });
+  if (pdfKey) {
+    void uploadGeneratedArtifactToR2(pdfKey, built.blob);
+  }
+  return built;
+}
 
 export const SacredShareStudioModal: React.FC<SacredShareStudioModalProps> = ({
   isOpen,
@@ -54,6 +144,8 @@ export const SacredShareStudioModal: React.FC<SacredShareStudioModalProps> = ({
   payload,
 }) => {
   const [mode, setMode] = useState<ShareFormatMode>('jpg');
+  const [imageMime, setImageMime] = useState<'image/webp' | 'image/jpeg'>('image/webp');
+  const [layoutStyle, setLayoutStyle] = useState<ShareLayoutStyle>('atmospheric-blend');
   const [theme, setTheme] = useState<ShareCardThemeId>(() => {
     if (typeof document !== 'undefined' && document.documentElement.classList.contains('dark')) {
       return 'nikunj';
@@ -83,6 +175,7 @@ export const SacredShareStudioModal: React.FC<SacredShareStudioModalProps> = ({
   payloadRef.current = payload;
   const completedPdfKeyRef = useRef<string>('');
   const modeIndicator = useSlidingIndicator<ShareFormatMode>(mode, [isOpen]);
+  const layoutIndicator = useSlidingIndicator<ShareLayoutStyle>(layoutStyle, [isOpen, mode]);
 
   const darshanResolution = useMemo(
     () =>
@@ -152,26 +245,61 @@ export const SacredShareStudioModal: React.FC<SacredShareStudioModalProps> = ({
     if (!isOpen || !payloadRef.current) return;
     let cancelled = false;
     setIsRenderingPreview(true);
+    const activePayload = payloadRef.current;
+    const ext = imageMime === 'image/webp' ? 'webp' : 'jpg';
 
-    renderSingleShareCardJpegBlob(payloadRef.current, {
-      theme,
-      includeMeaning,
-      includeRoman,
-      backgroundImageUrl: selectedDarshanUrl,
-      coverFocusY: selectedPlateFocusY,
-      coverFocusMode,
-    })
-      .then((res) => {
+    (async () => {
+      try {
+        const r2Key = await buildShareCardR2Key({
+          shareUrl: activePayload.shareUrl,
+          title: activePayload.title,
+          ext,
+          layout: layoutStyle,
+          theme,
+          includeMeaning,
+          includeRoman,
+          backgroundImageUrl: selectedDarshanUrl,
+          coverFocusY: selectedPlateFocusY,
+          coverFocusMode,
+        });
+
+        if (r2Key) {
+          const cachedR2Blob = await tryFetchR2Artifact(r2Key, 'image/');
+          if (cachedR2Blob && !cancelled) {
+            const dataUrl = await blobToDataUrl(cachedR2Blob);
+            if (!cancelled) {
+              setPreviewUrl(dataUrl);
+              setCachedJpgBlob(cachedR2Blob);
+              return;
+            }
+          }
+        }
+
+        const res = await renderSingleShareCardImageBlob(
+          activePayload,
+          {
+            theme,
+            layout: layoutStyle,
+            includeMeaning,
+            includeRoman,
+            backgroundImageUrl: selectedDarshanUrl,
+            coverFocusY: selectedPlateFocusY,
+            coverFocusMode,
+          },
+          imageMime
+        );
         if (cancelled) return;
         setPreviewUrl(res.dataUrl);
         setCachedJpgBlob(res.blob);
-      })
-      .catch(() => {
+        if (r2Key) {
+          void uploadGeneratedArtifactToR2(r2Key, res.blob);
+        }
+      } catch {
         if (!cancelled) setStatusNotice('चित्र निर्माण में त्रुटि हुई, पुनः प्रयास करें।');
-      })
-      .finally(() => {
+      } finally {
         if (!cancelled) setIsRenderingPreview(false);
-      });
+      }
+    })();
 
     return () => {
       cancelled = true;
@@ -181,6 +309,8 @@ export const SacredShareStudioModal: React.FC<SacredShareStudioModalProps> = ({
     payload?.title,
     payload?.shareUrl,
     theme,
+    layoutStyle,
+    imageMime,
     includeMeaning,
     includeRoman,
     selectedDarshanUrl,
@@ -238,11 +368,12 @@ export const SacredShareStudioModal: React.FC<SacredShareStudioModalProps> = ({
       }
 
       setIsPreparingPdf(true);
-      const promise = renderWholeContentPdfBlob(activePayload, {
+      const promise = resolveOrGeneratePdfBook(activePayload, {
         theme,
         includeMeaning,
         includeRoman,
         backgroundImageUrl: pdfCustomCoverUrl,
+        fallbackPreviewUrl: previewUrl,
         onProgress: (done, total) => {
           if (!cancelled) {
             setPdfProgress({ done, total });
@@ -301,11 +432,12 @@ export const SacredShareStudioModal: React.FC<SacredShareStudioModalProps> = ({
       setCachedPdfResult(res);
       return res;
     }
-    const promise = renderWholeContentPdfBlob(payload, {
+    const promise = resolveOrGeneratePdfBook(payload, {
       theme,
       includeMeaning,
       includeRoman,
       backgroundImageUrl: pdfCustomCoverUrl,
+      fallbackPreviewUrl: previewUrl,
       onProgress: (done, total) => setPdfProgress({ done, total }),
     });
     inflightPdfRef.current = { key: pdfConfigKey, promise };
@@ -366,20 +498,24 @@ export const SacredShareStudioModal: React.FC<SacredShareStudioModalProps> = ({
     setActiveAction('download-jpg');
     setStatusNotice(null);
     try {
-      const jpgBlob =
-        cachedJpgBlob ||
-        (
-          await renderSingleShareCardJpegBlob(payload, {
-            theme,
-            includeMeaning,
-            includeRoman,
-            backgroundImageUrl: selectedDarshanUrl,
-            coverFocusY: selectedPlateFocusY,
-            coverFocusMode,
-          })
-        ).blob;
-      triggerDownload(jpgBlob, `${sanitizeFilename(payload.title)}.jpg`);
-      setStatusNotice('उच्च गुणवत्ता JPG चित्र डाउनलोड हो गया।');
+      const rendered = cachedJpgBlob
+        ? { blob: cachedJpgBlob, mimeType: imageMime }
+        : await renderSingleShareCardImageBlob(
+            payload,
+            {
+              theme,
+              layout: layoutStyle,
+              includeMeaning,
+              includeRoman,
+              backgroundImageUrl: selectedDarshanUrl,
+              coverFocusY: selectedPlateFocusY,
+              coverFocusMode,
+            },
+            imageMime
+          );
+      const ext = rendered.mimeType === 'image/webp' ? 'webp' : 'jpg';
+      triggerDownload(rendered.blob, `${sanitizeFilename(payload.title)}.${ext}`);
+      setStatusNotice(`उच्च गुणवत्ता ${ext.toUpperCase()} चित्र डाउनलोड हो गया।`);
     } finally {
       setActiveAction(null);
     }
@@ -407,20 +543,24 @@ export const SacredShareStudioModal: React.FC<SacredShareStudioModalProps> = ({
     setStatusNotice(null);
     try {
       if (mode === 'jpg') {
-        const jpgBlob =
-          cachedJpgBlob ||
-          (
-            await renderSingleShareCardJpegBlob(payload, {
-              theme,
-              includeMeaning,
-              includeRoman,
-              backgroundImageUrl: selectedDarshanUrl,
-              coverFocusY: selectedPlateFocusY,
-              coverFocusMode,
-            })
-          ).blob;
-        const fileName = `${sanitizeFilename(payload.title)}.jpg`;
-        const file = new File([jpgBlob], fileName, { type: 'image/jpeg' });
+        const rendered = cachedJpgBlob
+          ? { blob: cachedJpgBlob, mimeType: imageMime }
+          : await renderSingleShareCardImageBlob(
+              payload,
+              {
+                theme,
+                layout: layoutStyle,
+                includeMeaning,
+                includeRoman,
+                backgroundImageUrl: selectedDarshanUrl,
+                coverFocusY: selectedPlateFocusY,
+                coverFocusMode,
+              },
+              imageMime
+            );
+        const ext = rendered.mimeType === 'image/webp' ? 'webp' : 'jpg';
+        const fileName = `${sanitizeFilename(payload.title)}.${ext}`;
+        const file = new File([rendered.blob], fileName, { type: rendered.mimeType });
 
         if (navigator.canShare?.({ files: [file] })) {
           await navigator.share({
@@ -430,8 +570,8 @@ export const SacredShareStudioModal: React.FC<SacredShareStudioModalProps> = ({
           });
           return;
         }
-        triggerDownload(jpgBlob, fileName);
-        setStatusNotice('डिवाइस डायरेक्ट फाइल शेयर अनुपलब्ध — JPG डाउनलोड हो गया।');
+        triggerDownload(rendered.blob, fileName);
+        setStatusNotice(`डिवाइस डायरेक्ट फाइल शेयर अनुपलब्ध — ${ext.toUpperCase()} डाउनलोड हो गया।`);
       } else {
         const { blob } = cachedPdfResult ? cachedPdfResult : await getOrBuildPdf();
         const fileName = `${sanitizeFilename(
@@ -555,7 +695,7 @@ export const SacredShareStudioModal: React.FC<SacredShareStudioModalProps> = ({
               }`}
             >
               <ImageIcon className="w-3.5 h-3.5 shrink-0" />
-              <span>एकल श्लोक / पद (JPG)</span>
+              <span>एकल श्लोक / चित्र</span>
             </button>
             <button
               ref={modeIndicator.setItemRef('pdf')}
@@ -635,7 +775,60 @@ export const SacredShareStudioModal: React.FC<SacredShareStudioModalProps> = ({
             </div>
           )}
 
-          {/* Single Calm Control Row: Two Atmospheres + Yamuna Swatches & Utility Chips */}
+          {/* Modern Artist Picture-Content Merge Style Switcher */}
+          {mode === 'jpg' && (
+            <div className="flex items-center gap-2">
+              <div
+                ref={layoutIndicator.containerRef}
+                role="tablist"
+                aria-label="चित्र-लेख संकलन शैली"
+                className="relative flex flex-1 items-center gap-0.5 p-1 rounded-full bg-[#FAF6EE] dark:bg-[#221B14] border border-amber-900/10 dark:border-[#342B22] overflow-x-auto no-scrollbar"
+              >
+                {layoutIndicator.pillStyle.ready && (
+                  <span
+                    aria-hidden="true"
+                    style={{
+                      transform: `translate3d(${layoutIndicator.pillStyle.left}px, 0, 0)`,
+                      width: `${layoutIndicator.pillStyle.width}px`,
+                    }}
+                    className="absolute left-0 top-1 bottom-1 rounded-full bg-[#1C140D] dark:bg-[#FEF08A] transition-[transform,width] duration-[280ms] ease-[cubic-bezier(0.22,1,0.36,1)] pointer-events-none"
+                  />
+                )}
+                {LAYOUT_STYLES.map((st) => {
+                  const active = layoutStyle === st.id;
+                  return (
+                    <button
+                      key={st.id}
+                      ref={layoutIndicator.setItemRef(st.id)}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      title={st.title}
+                      onClick={() => setLayoutStyle(st.id)}
+                      className={`relative z-10 flex-1 px-2.5 h-7 rounded-full font-laila text-[10.5px] whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
+                        active
+                          ? 'text-[#FEF08A] dark:text-[#422006] font-bold'
+                          : 'text-[#5C4B3B] dark:text-[#C4B9A8] font-medium'
+                      }`}
+                    >
+                      {st.label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setImageMime((m) => (m === 'image/webp' ? 'image/jpeg' : 'image/webp'))}
+                title="निर्यात फ़ाइल स्वरूप बदलें (WebP / JPG)"
+                className="h-9 px-2.5 rounded-full bg-[#FAF6EE] dark:bg-[#221B14] border border-amber-900/10 dark:border-[#342B22] text-[10.5px] font-mono font-bold text-[#78350F] dark:text-[#FEF08A] shrink-0 cursor-pointer"
+              >
+                {imageMime === 'image/webp' ? 'WEBP' : 'JPG'}
+              </button>
+            </div>
+          )}
+
+          {/* Single Calm Control Row: 6 Studio Atmospheres & Utility Chips */}
           <div className="flex flex-wrap items-center justify-between gap-2 px-0.5">
             {/* Tactile Atmosphere Swatch Dots */}
             <div className="flex items-center gap-2 min-w-0" role="group" aria-label="परिवेश चुनें">
@@ -826,7 +1019,7 @@ export const SacredShareStudioModal: React.FC<SacredShareStudioModalProps> = ({
               ) : (
                 <Download className="w-4 h-4 shrink-0" />
               )}
-              <span>{mode === 'jpg' ? 'JPG डाउनलोड करें' : 'PDF डाउनलोड करें'}</span>
+              <span>{mode === 'jpg' ? `${imageMime === 'image/webp' ? 'WEBP' : 'JPG'} डाउनलोड` : 'PDF डाउनलोड करें'}</span>
             </button>
 
             <button

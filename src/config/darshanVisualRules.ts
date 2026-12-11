@@ -295,13 +295,173 @@ const TEMPLE_DARSHAN_PLATES: Record<string, DarshanVisualChoice> = {
     label: 'मण्डप आरती',
     mandir: 'पावन आरती पारायण सेवा',
     focusY: 0.28,
-    width: 1200,
-    height: 1500,
+    width: 899,
+    height: 1599,
     tag: 'आरती',
     seoCaption: 'देवालय मण्डप में शंख-घण्टा नाद के मध्य नित्य आरती पारायण सेवा।',
     geo: 'Vrindavan, Mathura, Uttar Pradesh, India',
   },
+  'darshan-hasta-kamal': {
+    id: 'darshan-hasta-kamal',
+    src: '/assets/darshan/darshan-hasta-kamal.webp',
+    label: 'हस्त-कमल दर्शन',
+    mandir: 'श्री वृन्दावन धाम',
+    focusY: 0.35,
+    width: 895,
+    height: 1120,
+    tag: 'शृंगार',
+    seoCaption: 'पुष्प एवं सुवर्ण कंकण शोभित ठाकुर जी के कर-कमल का दिव्य दर्शन।',
+    geo: 'Vrindavan, Mathura, Uttar Pradesh, India',
+  },
+  'radharaman-neelamber': {
+    id: 'radharaman-neelamber',
+    src: '/assets/darshan/radharaman-neelamber-throne.webp',
+    label: 'नीलाम्बर सिंहासन',
+    mandir: 'श्री राधारमण मंदिर, वृन्दावन',
+    focusY: 0.25,
+    width: 960,
+    height: 1200,
+    tag: 'निकुञ्ज',
+    seoCaption: 'नीलाम्बर शृंगार एवं सिंहासन पर विराजित ठाकुर श्री राधारमण लाल।',
+    geo: 'Vrindavan, Mathura, Uttar Pradesh, India',
+  },
+  'radharaman-ratna-mukut': {
+    id: 'radharaman-ratna-mukut',
+    src: '/assets/darshan/radharaman-ratna-mukut.webp',
+    label: 'रत्न मुकुट',
+    mandir: 'श्री राधारमण देव जू',
+    focusY: 0.22,
+    width: 788,
+    height: 985,
+    tag: 'शृंगार',
+    seoCaption: 'रत्नजटित मुकुट धारण किए ठाकुर श्री राधारमण देव जू का उज्ज्वल दर्शन।',
+    geo: 'Vrindavan, Mathura, Uttar Pradesh, India',
+  },
+  'radharaman-sheet': {
+    id: 'radharaman-sheet',
+    src: '/assets/darshan/radharaman-sheet-shringar.webp',
+    label: 'शीतकालीन शृंगार',
+    mandir: 'श्री राधारमण मंदिर, वृन्दावन',
+    focusY: 0.25,
+    width: 901,
+    height: 1200,
+    tag: 'सेवा',
+    seoCaption: 'शीतकालीन राजभोग एवं गर्म वस्त्र शृंगार में श्री राधारमण लाल।',
+    geo: 'Vrindavan, Mathura, Uttar Pradesh, India',
+  },
+  'radharaman-vaishnav-mala': {
+    id: 'radharaman-vaishnav-mala',
+    src: '/assets/darshan/radharaman-vaishnav-mala.webp',
+    label: 'वैजयन्ती माल',
+    mandir: 'श्री राधारमण मंदिर, वृन्दावन',
+    focusY: 0.28,
+    width: 961,
+    height: 1200,
+    tag: 'भक्ति',
+    seoCaption: 'पुष्प-वैजयन्ती माला से अलंकृत श्री राधारमण सरकार का भव्य दर्शन।',
+    geo: 'Vrindavan, Mathura, Uttar Pradesh, India',
+  },
+  'radharaman-neel-shringar': {
+    id: 'radharaman-neel-shringar',
+    src: '/assets/darshan/radharaman-neel-shringar.webp',
+    label: 'नील-कुसुम शृंगार',
+    mandir: 'श्री राधारमण मंदिर, वृन्दावन',
+    focusY: 0.26,
+    width: 960,
+    height: 1200,
+    tag: 'शृंगार',
+    seoCaption: 'नीलवसन व रत्न-हार धारण किए श्री राधारमण जू का सन्ध्य-दर्शन।',
+    geo: 'Vrindavan, Mathura, Uttar Pradesh, India',
+  },
+  'radharaman-kesariya-venu': {
+    id: 'radharaman-kesariya-venu',
+    src: '/assets/darshan/radharaman-kesariya-venu.webp',
+    label: 'केसरिया वेणु वादन',
+    mandir: 'श्री राधारमण मंदिर, वृन्दावन',
+    focusY: 0.28,
+    width: 947,
+    height: 1183,
+    tag: 'वेणु',
+    seoCaption: 'केसरिया बागा व वंशी सहित मधुर वेणु-नाद मुद्रा में श्री राधारमण लाल।',
+    geo: 'Vrindavan, Mathura, Uttar Pradesh, India',
+  },
+  'radharaman-prachin-mandap': {
+    id: 'radharaman-prachin-mandap',
+    src: '/assets/darshan/radharaman-prachin-mandap.webp',
+    label: 'प्राचीन मण्डप सेवा',
+    mandir: 'श्री राधारमण देवस्थान',
+    focusY: 0.3,
+    width: 677,
+    height: 1200,
+    tag: 'धाम',
+    seoCaption: 'प्राचीन शिल्प-अलंकृत मण्डप में विराजित श्री राधारमण जू का दर्शन।',
+    geo: 'Vrindavan, Mathura, Uttar Pradesh, India',
+  },
+  'radharaman-neel-mandap': {
+    id: 'radharaman-neel-mandap',
+    src: '/assets/darshan/radharaman-neel-mandap.webp',
+    label: 'नील मण्डप संध्या',
+    mandir: 'श्री राधारमण मंदिर, वृन्दावन',
+    focusY: 0.28,
+    width: 959,
+    height: 1200,
+    tag: 'संध्या',
+    seoCaption: 'गोधूलि वेला में नील मण्डप झांकी में विराजमान श्री राधारमण प्रभु।',
+    geo: 'Vrindavan, Mathura, Uttar Pradesh, India',
+  },
+  'radharaman-yugal-mandap': {
+    id: 'radharaman-yugal-mandap',
+    src: '/assets/darshan/radharaman-yugal-mandap.webp',
+    label: 'युगल मण्डप',
+    mandir: 'श्री राधारमण निकुञ्ज',
+    focusY: 0.32,
+    width: 960,
+    height: 1200,
+    tag: 'निकुञ्ज',
+    seoCaption: 'राधारमण मन्दिर के युगल मण्डप में प्रिया-प्रियतम की मनोहर झांकी।',
+    geo: 'Vrindavan, Mathura, Uttar Pradesh, India',
+  },
+  'barsana-yugal-lal': {
+    id: 'barsana-yugal-lal',
+    src: '/assets/darshan/barsana-yugal-lal.webp',
+    label: 'बरसाना युगल लाल',
+    mandir: 'श्रीजी महल, बरसाना धाम',
+    focusY: 0.24,
+    width: 903,
+    height: 1200,
+    tag: 'बरसाना',
+    seoCaption: 'श्रीधाम बरसाना महल में श्री राधा-माधव युगल सरकार का मंगलमय दर्शन।',
+    geo: 'Barsana, Mathura, Uttar Pradesh, India',
+  },
+  'barsana-mandap-sewa': {
+    id: 'barsana-mandap-sewa',
+    src: '/assets/darshan/barsana-mandap-sewa.webp',
+    label: 'मण्डप राजभोग सेवा',
+    mandir: 'श्रीजी मंदिर बरसाना',
+    focusY: 0.28,
+    width: 901,
+    height: 1200,
+    tag: 'बरसाना',
+    seoCaption: 'श्रीजी महल बरसाना के राजभोग मण्डप में दिव्य शृंगार सेवा।',
+    geo: 'Barsana, Mathura, Uttar Pradesh, India',
+  },
 };
+
+/** Perceptual dHash duplicate families — never place two members in the same 4-plate carousel */
+const DUPLICATE_PLATE_GROUPS: ReadonlyArray<readonly string[]> = [
+  ['barsana-radhavallabh', 'radhavallabh-peacock'],
+  ['radharaman-jamuni', 'radharaman-simhasan'],
+  ['r2-gopi-griha-makhan-leela-natkhat-shyam', 'r2-shri-gokul-makhanchor-divya-bal-darshan'],
+  ['r2-gokul-dahi-handi-mahotsav-gopala', 'r2-swarna-sandhya-makhan-handi-utsav-gokul'],
+];
+
+const DUPLICATE_FAMILY_MAP: Record<string, string> = {};
+for (const grp of DUPLICATE_PLATE_GROUPS) {
+  const familyKey = grp[0];
+  for (const id of grp) {
+    DUPLICATE_FAMILY_MAP[id] = familyKey;
+  }
+}
 
 const R2_PLATES_MAP: Record<string, DarshanVisualChoice> = {};
 const R2_KEYWORD_INDEX: Record<string, string[]> = {};
@@ -389,11 +549,12 @@ export const DARSHAN_RULES_BY_GRANTHA: Record<string, string[]> = {
   ],
   'hit-chaurasi': [
     'radhavallabh-peacock',
+    'r2-radharaman-chauri-sakhi-pichwai-mandap',
     'r2-bansivat-prabhat-murali-naad-krishna',
     'r2-sunlit-pushpa-nikunj-krishna-madhuri',
+    'r2-radharaman-rakt-chandrika-mukut',
     'barsana-nikunj',
     'r2-swarna-bansuri-kamal-mayur-pankh-emblem',
-    'radharaman-yugal',
     'r2-nikunj-lata-jhanki-darshan-bihari-ji',
     'phoolbangla',
   ],
@@ -420,8 +581,9 @@ export const DARSHAN_RULES_BY_GRANTHA: Record<string, string[]> = {
     'radharaman-yugal',
   ],
   kelimal: [
-    'radharaman-yugal',
+    'r2-radharaman-chauri-sakhi-pichwai-mandap',
     'r2-nikunj-lata-jhanki-darshan-bihari-ji',
+    'r2-radharaman-firozi-choga-swarna-bansuri',
     'r2-sunlit-pushpa-nikunj-krishna-madhuri',
     'r2-swarna-nikunj-vatika-bal-bihari-darshan',
     'radharaman-murali',
@@ -430,13 +592,13 @@ export const DARSHAN_RULES_BY_GRANTHA: Record<string, string[]> = {
   ],
   'sur-sagar': [
     'r2-bal-krishna-makhan-leela-gwal-bal-gokul',
+    'r2-kamal-harsha-bal-gopal-vrindavan',
+    'r2-madhuvan-mayur-sakha-bal-murali',
     'r2-range-hath-makhan-chori-yashoda-kanha',
     'r2-damodar-ukhal-bandhan-yamalarjuna-leela',
     'r2-shri-giriraj-govardhan-dharan-leela-vrindavan',
-    'r2-kansya-thali-mukha-darpan-bal-krishna',
-    'r2-madhukar-bhramar-kautuk-krishna-vrindavan',
+    'r2-padma-vatika-dhyana-bal-mukund',
     'r2-go-vatsa-swarna-prabhat-gopal-vrindavan',
-    'r2-shri-gokul-makhanchor-divya-bal-darshan',
   ],
   'vyas-vani': [
     'barsana-radhavallabh',
@@ -478,7 +640,9 @@ export const DARSHAN_RULES_BY_GRANTHA: Record<string, string[]> = {
     'radhavallabh-peacock',
   ],
   'gopi-geet': [
+    'r2-sharad-nisha-jyoti-shyamsundar',
     'r2-sharad-chandrika-jal-pratibimba-krishna',
+    'r2-radhakund-venu-swar-bal-krishna',
     'r2-bansivat-prabhat-murali-naad-krishna',
     'r2-yamuna-tira-swarna-sandhya-krishna-darshan',
     'radharaman-murali',
@@ -486,6 +650,7 @@ export const DARSHAN_RULES_BY_GRANTHA: Record<string, string[]> = {
   ],
   'braj-rasiya': [
     'r2-braj-rangotsav-holi-gulal-krishna-celebration',
+    'r2-radharaman-basant-surajmukhi-firozi-mukharavind',
     'r2-gokul-dahi-handi-mahotsav-gopala',
     'phoolbangla',
     'barsana-ladili',
@@ -942,11 +1107,24 @@ export function resolveDarshanChoicesForContent(context: DarshanContextQuery): {
   // When a curated themeSlug pool matches, preserve exact ordered priority (no cosmic/generic scatter!)
   const variations: DarshanVisualChoice[] = [];
   const usedVar = new Set<string>();
+  const usedFamilies = new Set<string>();
+  const canUsePlate = (id: string): boolean => {
+    if (!MASTER_DARSHAN_PLATES[id] || usedVar.has(id)) return false;
+    const fam = DUPLICATE_FAMILY_MAP[id];
+    if (fam && usedFamilies.has(fam)) return false;
+    return true;
+  };
+  const markPlateUsed = (id: string): void => {
+    usedVar.add(id);
+    const fam = DUPLICATE_FAMILY_MAP[id];
+    if (fam) usedFamilies.add(fam);
+  };
+
   if (themeKey && DARSHAN_RULES_BY_THEME[themeKey]) {
     for (const id of activePoolIds) {
       if (variations.length >= 4) break;
-      if (!usedVar.has(id) && MASTER_DARSHAN_PLATES[id]) {
-        usedVar.add(id);
+      if (canUsePlate(id)) {
+        markPlateUsed(id);
         variations.push(MASTER_DARSHAN_PLATES[id]);
       }
     }
@@ -956,16 +1134,16 @@ export function resolveDarshanChoicesForContent(context: DarshanContextQuery): {
     const step = 3; // co-prime rotation inside top-relevant window only
     for (let i = 0; i < windowSize && variations.length < 4; i++) {
       const id = activePoolIds[(startIdx + i * step) % windowSize];
-      if (id && !usedVar.has(id) && MASTER_DARSHAN_PLATES[id]) {
-        usedVar.add(id);
+      if (id && canUsePlate(id)) {
+        markPlateUsed(id);
         variations.push(MASTER_DARSHAN_PLATES[id]);
       }
     }
   }
   for (const id of activePoolIds) {
     if (variations.length >= 4) break;
-    if (!usedVar.has(id) && MASTER_DARSHAN_PLATES[id]) {
-      usedVar.add(id);
+    if (canUsePlate(id)) {
+      markPlateUsed(id);
       variations.push(MASTER_DARSHAN_PLATES[id]);
     }
   }

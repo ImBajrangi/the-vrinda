@@ -54,6 +54,7 @@ import {
 import {
   handleTtsApi,
   handleHybridSearchApi,
+  handleR2ArtifactCacheApi,
   tryServeFromR2,
   type EdgeEnv,
 } from './apiHandlers';
@@ -1334,6 +1335,9 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
   if (pathname === '/api/tts') {
     return handleTtsApi(request, context.env, context);
   }
+  if (pathname === '/api/r2-cache') {
+    return handleR2ArtifactCacheApi(request, context.env);
+  }
   if (pathname === '/api/search') {
     return handleHybridSearchApi(request, context.env, context, EDGE_CACHE_VERSION);
   }
@@ -1675,10 +1679,33 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     return `${canonicalBaseDomain}/grantha/${encodeURIComponent(rawSlug)}`;
   };
 
-  // Serve R2-backed sacred PDFs (/books/*.pdf) & media (/r2/*) BEFORE legacy /books -> /grantha 301 rules
+  // Serve R2-backed sacred PDFs (/books/*.pdf) & cached artifacts (/r2/*) BEFORE legacy /books -> /grantha 301 rules
   if (pathname.startsWith('/r2/')) {
-    const r2Res = await tryServeFromR2(context.env, pathname.slice(4), request);
-    if (r2Res) return r2Res;
+    const objectKey = pathname.slice(4);
+    const isRangeReq = Boolean(request.headers.get('range'));
+    const edgePopCache = (typeof caches !== 'undefined' && (caches as any).default)
+      ? ((caches as any).default as Cache)
+      : null;
+    const edgeCacheKey = new Request(url.toString(), { method: 'GET' });
+    if (edgePopCache && request.method === 'GET' && !isRangeReq) {
+      const popHit = await edgePopCache.match(edgeCacheKey);
+      if (popHit) return popHit;
+    }
+    const r2Res = await tryServeFromR2(context.env, objectKey, request);
+    if (r2Res) {
+      if (edgePopCache && request.method === 'GET' && !isRangeReq && r2Res.status === 200) {
+        context.waitUntil(edgePopCache.put(edgeCacheKey, r2Res.clone()).catch(() => {}));
+      }
+      return r2Res;
+    }
+    return new Response('404 Not Found: R2 object not found.', {
+      status: 404,
+      headers: {
+        'Content-Type': 'text/plain; charset=UTF-8',
+        'X-Robots-Tag': 'noindex, nofollow',
+        'Cache-Control': 'no-store',
+      },
+    });
   }
   if (pathname.startsWith('/books/') && pathname.toLowerCase().endsWith('.pdf')) {
     const r2Res = await tryServeFromR2(context.env, pathname, request);
@@ -4432,7 +4459,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
       4
     );
     const termDarshan = termVariations[0];
-    const termImgRel = termDarshan?.src || '/assets/darshan/nikunj-darshan.webp';
+    const termImgRel = termDarshan?.src || '/assets/darshan/barsana-nikunj-lata.webp';
     customOgImage = toBhavAssetUrl(termImgRel, bhavCanonicalDomain);
     customOgImageWidth = termDarshan?.width || 1254;
     customOgImageHeight = termDarshan?.height || 1254;

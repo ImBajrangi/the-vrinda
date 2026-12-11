@@ -152,12 +152,12 @@ export function renderVersePosterSvg(meta: ResolvedPosterMeta): string {
   const verseTspans = meta.verseLines
     .map(
       (line, idx) =>
-        `<text x="372" y="${startY + idx * lineHeight}" text-anchor="middle" font-family="'Noto Serif Devanagari', 'Laila', 'Kohinoor Devanagari', serif" font-size="${fontSize}" font-weight="600" fill="#1C140D">${escapeXml(line)}</text>`
+        `<text x="360" y="${startY + idx * lineHeight}" text-anchor="middle" font-family="'Laila', 'Noto Serif Devanagari', 'Kohinoor Devanagari', serif" font-size="${fontSize}" font-weight="600" fill="#1C140D">${escapeXml(line)}</text>`
     )
     .join('\n    ');
 
   const ragaBadge = meta.ragName
-    ? `<text x="372" y="${startY - 46}" text-anchor="middle" font-family="'Noto Serif Devanagari', 'Laila', serif" font-size="22" font-weight="700" fill="#92400E">(राग ${escapeXml(meta.ragName)})</text>`
+    ? `<text x="360" y="${startY - 46}" text-anchor="middle" font-family="'Laila', 'Noto Serif Devanagari', serif" font-size="21" font-weight="700" fill="#92400E">(राग ${escapeXml(meta.ragName)})</text>`
     : '';
 
   const footerAttribution = `— ${meta.author} • ${meta.granthaLabel}`;
@@ -168,45 +168,57 @@ export function renderVersePosterSvg(meta: ResolvedPosterMeta): string {
   <desc id="vrind-poster-desc">${escapeXml(meta.verseLines.join(' '))} — ${escapeXml(meta.granthaLabel)} (${escapeXml(meta.canonicalUrl)})</desc>
   <defs>
     <linearGradient id="parchmentBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFFDF8" />
-      <stop offset="62%" stop-color="#FDF6E7" />
-      <stop offset="100%" stop-color="#F6E8CC" />
+      <stop offset="0%" stop-color="#FFFDF9" />
+      <stop offset="60%" stop-color="#FAF4E6" />
+      <stop offset="100%" stop-color="#F2E2C4" />
     </linearGradient>
+    <radialGradient id="sanctumAura" cx="30%" cy="52%" r="45%">
+      <stop offset="0%" stop-color="#FFFBF0" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#FAF4E6" stop-opacity="0" />
+    </radialGradient>
     <linearGradient id="featherFade" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#FDF6E7" stop-opacity="1" />
-      <stop offset="35%" stop-color="#FDF6E7" stop-opacity="0.88" />
-      <stop offset="72%" stop-color="#FDF6E7" stop-opacity="0.22" />
-      <stop offset="100%" stop-color="#FDF6E7" stop-opacity="0" />
+      <stop offset="0%" stop-color="#F7EFE0" stop-opacity="1" />
+      <stop offset="28%" stop-color="#F7EFE0" stop-opacity="0.92" />
+      <stop offset="65%" stop-color="#F7EFE0" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#F7EFE0" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="topBottomSoft" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F7EFE0" stop-opacity="0.62" />
+      <stop offset="14%" stop-color="#F7EFE0" stop-opacity="0" />
+      <stop offset="86%" stop-color="#F7EFE0" stop-opacity="0" />
+      <stop offset="100%" stop-color="#F2E2C4" stop-opacity="0.68" />
     </linearGradient>
     <linearGradient id="goldRule" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#C99A2E" stop-opacity="0.1" />
-      <stop offset="50%" stop-color="#C99A2E" stop-opacity="0.85" />
-      <stop offset="100%" stop-color="#C99A2E" stop-opacity="0.1" />
+      <stop offset="0%" stop-color="#C99A2E" stop-opacity="0.08" />
+      <stop offset="50%" stop-color="#C99A2E" stop-opacity="0.82" />
+      <stop offset="100%" stop-color="#C99A2E" stop-opacity="0.08" />
     </linearGradient>
     <clipPath id="artClip">
-      <rect x="690" y="18" width="492" height="764" rx="22" />
+      <rect x="668" y="20" width="512" height="760" rx="20" />
     </clipPath>
   </defs>
 
   <rect width="1200" height="800" fill="url(#parchmentBg)" />
+  <rect width="740" height="800" fill="url(#sanctumAura)" />
 
-  <!-- Right-side Darshan Artwork with soft left feather -->
+  <!-- Right-side Darshan Artwork with multi-edge feather melt -->
   <g clip-path="url(#artClip)">
-    <image href="${escapeXml(meta.darshanUrl)}" x="690" y="18" width="492" height="764" preserveAspectRatio="xMidYMid slice" />
-    <rect x="690" y="18" width="170" height="764" fill="url(#featherFade)" />
+    <image href="${escapeXml(meta.darshanUrl)}" x="668" y="20" width="512" height="760" preserveAspectRatio="xMidYMin slice" />
+    <rect x="668" y="20" width="225" height="760" fill="url(#featherFade)" />
+    <rect x="668" y="20" width="512" height="760" fill="url(#topBottomSoft)" />
   </g>
 
-  <!-- Outer Sacred Frame -->
-  <rect x="18" y="18" width="1164" height="764" rx="22" fill="none" stroke="#D4AF37" stroke-opacity="0.48" stroke-width="2" />
-  <rect x="28" y="28" width="1144" height="744" rx="16" fill="none" stroke="#B45309" stroke-opacity="0.16" stroke-width="1" />
+  <!-- Concentric Museum Outer Frame (outer r=22, p=10 -> inner r=12) -->
+  <rect x="18" y="18" width="1164" height="764" rx="22" fill="none" stroke="#D4AF37" stroke-opacity="0.45" stroke-width="1.75" />
+  <rect x="28" y="28" width="1144" height="744" rx="12" fill="none" stroke="#B45309" stroke-opacity="0.14" stroke-width="1" />
 
-  <!-- Top Brand Pill & Romanized Heading -->
-  <rect x="46" y="44" width="214" height="42" rx="21" fill="#1C140D" />
-  <text x="153" y="71" text-anchor="middle" font-family="'Noto Serif Devanagari', Georgia, serif" font-size="17" font-weight="700" fill="#FEF08A" letter-spacing="0.5">वृन्दोपनिषद् • VRIND</text>
+  <!-- Top Brand Pill & Editorial Heading -->
+  <rect x="48" y="46" width="212" height="40" rx="20" fill="#1C140D" />
+  <text x="154" y="71" text-anchor="middle" font-family="'Laila', 'Noto Serif Devanagari', Georgia, serif" font-size="16" font-weight="700" fill="#FEF08A" letter-spacing="0.4">वृन्दोपनिषद् • VRIND</text>
 
-  <text x="372" y="120" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="700" fill="#442D16">"${escapeXml(meta.romanTitle.slice(0, 56))}"</text>
-  <text x="372" y="148" text-anchor="middle" font-family="'Noto Serif Devanagari', Georgia, serif" font-size="16" font-weight="500" fill="#785A3A">${escapeXml(meta.author)} • ${escapeXml(meta.granthaLabel)}</text>
-  <rect x="152" y="166" width="440" height="1.5" fill="url(#goldRule)" />
+  <text x="360" y="122" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="21" font-style="italic" font-weight="600" fill="#442D16">${escapeXml(meta.romanTitle.slice(0, 56))}</text>
+  <text x="360" y="149" text-anchor="middle" font-family="'Laila', 'Noto Serif Devanagari', Georgia, serif" font-size="15.5" font-weight="500" fill="#785A3A">${escapeXml(meta.author)} • ${escapeXml(meta.granthaLabel)}</text>
+  <rect x="140" y="168" width="440" height="1.5" fill="url(#goldRule)" />
 
   <!-- Main Devanagari Verse Block -->
   <g>
@@ -215,9 +227,9 @@ export function renderVersePosterSvg(meta: ResolvedPosterMeta): string {
   </g>
 
   <!-- Bottom Attribution & Watermark -->
-  <rect x="152" y="672" width="440" height="1.5" fill="url(#goldRule)" />
-  <text x="372" y="706" text-anchor="middle" font-family="'Noto Serif Devanagari', 'Laila', serif" font-size="19" font-weight="700" fill="#7C2D12">${escapeXml(footerAttribution.slice(0, 62))}</text>
-  <text x="372" y="736" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" letter-spacing="1.6" fill="#92400E">BHAV.VRINDOPNISHAD.IN</text>
+  <rect x="140" y="672" width="440" height="1.5" fill="url(#goldRule)" />
+  <text x="360" y="706" text-anchor="middle" font-family="'Laila', 'Noto Serif Devanagari', serif" font-size="18.5" font-weight="700" fill="#7C2D12">${escapeXml(footerAttribution.slice(0, 62))}</text>
+  <text x="360" y="736" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" letter-spacing="1.8" fill="#92400E">BHAV.VRINDOPNISHAD.IN</text>
 </svg>`;
 }
 

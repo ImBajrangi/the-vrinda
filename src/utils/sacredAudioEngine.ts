@@ -595,9 +595,20 @@ function startBrowserSpeechFallback(pad: SacredPad): void {
   speakNextLine(token, pad.id);
 }
 
+const syncedTtsR2Keys = new Set<string>();
+
 async function resolveOrSynthesizeGnaniAudio(pad: SacredPad, cleanVerseText: string): Promise<string | null> {
   const cacheHash = await computeTtsCacheHash(`gnani:v1:${cleanVerseText}`);
   const idbKey = `vrind_gnani_tts_v1_${cacheHash}`;
+  const edgeText = cleanVerseText
+    .replace(/[\r\n]+/g, ' ')
+    .replace(/\|\|\s*[०-९\d]+\s*\|\|/g, '')
+    .replace(/॥\s*[०-९\d]+\s*॥/g, '')
+    .replace(/\[\s*[०-९\d]+\s*\]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const edgeHash = await computeTtsCacheHash(`gnani:v1:timbre-v3.0:Shivani:${edgeText}`);
+  const edgeR2Key = `tts/${edgeHash}.mp3`;
 
   const memUrl = ttsObjectUrlCache.get(idbKey);
   if (memUrl) return memUrl;
@@ -622,12 +633,37 @@ async function resolveOrSynthesizeGnaniAudio(pad: SacredPad, cleanVerseText: str
           if (blob && blob.size > 64) {
             const url = URL.createObjectURL(blob);
             ttsObjectUrlCache.set(idbKey, url);
+            // Quietly backfill global R2 bucket if older IndexedDB audio was created before R2 cache
+            if (!syncedTtsR2Keys.has(edgeR2Key) && (blob.type || 'audio/mpeg').includes('mpeg')) {
+              syncedTtsR2Keys.add(edgeR2Key);
+              void import('../services/r2ArtifactCache')
+                .then(async ({ headR2Artifact, uploadGeneratedArtifactToR2 }) => {
+                  if (!(await headR2Artifact(edgeR2Key))) {
+                    await uploadGeneratedArtifactToR2(edgeR2Key, blob);
+                  }
+                })
+                .catch(() => {});
+            }
             return url;
           }
         }
       } catch {}
 
-      // L3: Fetch via Cloudflare Pages /api/tts (checks Edge Cache + KV before spending Gnani tokens)
+      // L2.5: Probe global Cloudflare R2 / Edge POP cache before waking /api/tts
+      try {
+        const { tryFetchR2Artifact } = await import('../services/r2ArtifactCache');
+        const r2AudioBlob = await tryFetchR2Artifact(edgeR2Key, 'audio/');
+        if (r2AudioBlob && r2AudioBlob.size > 64) {
+          syncedTtsR2Keys.add(edgeR2Key);
+          const url = URL.createObjectURL(r2AudioBlob);
+          ttsObjectUrlCache.set(idbKey, url);
+          const buf = await r2AudioBlob.arrayBuffer();
+          await set(idbKey, { bytes: new Uint8Array(buf), mime: r2AudioBlob.type || 'audio/mpeg' }).catch(() => {});
+          return url;
+        }
+      } catch {}
+
+      // L3: Fetch via Cloudflare Pages /api/tts (checks Edge Cache + R2 + KV before spending Gnani tokens)
       const res = await fetch('/api/tts', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

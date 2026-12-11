@@ -2,8 +2,9 @@ import { transliterateDevanagari } from './transliterate';
 import { extractVerseDictionaryWords } from '../data/brajDictionary';
 import { formatDevanagariNumerals } from '../services/cacheService';
 
-export type ShareCardThemeId = 'nikunj' | 'parchment' | 'yamuna';
-export type AnyShareThemeId = ShareCardThemeId | 'porcelain' | 'swarna' | 'sandhya';
+export type ShareCardThemeId = 'parchment' | 'porcelain' | 'swarna' | 'sandhya' | 'yamuna' | 'nikunj';
+export type AnyShareThemeId = ShareCardThemeId;
+export type ShareLayoutStyle = 'atmospheric-blend' | 'editorial-folio' | 'framed-classic' | 'minimal-typographic';
 
 export interface ShareVerseEntry {
   verseLabel?: string;
@@ -45,6 +46,7 @@ export type CoverFocusMode = 'auto' | 'top' | 'center' | 'contain';
 
 export interface RenderCardOptions {
   theme?: AnyShareThemeId;
+  layout?: ShareLayoutStyle;
   includeMeaning?: boolean;
   includeRoman?: boolean;
   backgroundImageUrl?: string | null;
@@ -210,12 +212,117 @@ export const SHARE_THEMES: Record<ShareCardThemeId, CardPalette> = {
     landscapeSilhouette: '#5F4630',
     moonColor: '#FFF7D6',
   },
+  porcelain: {
+    id: 'porcelain',
+    label: 'शुभ्र शारद',
+    badgeEn: 'Gallery Ivory',
+    isDark: false,
+    outerBg: '#EEE8DA',
+    cardBg: '#FFFDF9',
+    cardGlow: '#FAF4E6',
+    gold: '#B45309',
+    goldSoft: '#D97706',
+    goldHairline: 'rgba(180, 83, 9, 0.20)',
+    cardBorder: 'rgba(180, 83, 9, 0.24)',
+    innerRule: 'rgba(180, 83, 9, 0.12)',
+    titleColor: '#18130E',
+    subtitleColor: '#92400E',
+    verseColor: '#1C140D',
+    meaningColor: '#4A3C2E',
+    capsuleBg: 'rgba(180, 83, 9, 0.06)',
+    capsuleBorder: 'rgba(180, 83, 9, 0.42)',
+    capsuleText: '#78350F',
+    peacockBlue: '#0F4C5C',
+    brijGreen: '#3C5941',
+    oliveTone: '#5C7452',
+    blossomColor: '#D97706',
+    accentBg: 'rgba(254, 240, 138, 0.55)',
+    accentText: '#422006',
+    dividerColor: 'rgba(180, 83, 9, 0.34)',
+    watermarkColor: 'rgba(28, 20, 13, 0.025)',
+    logoVariant: 'light',
+    footerText: '#5C4B3B',
+    landscapeSkyTop: '#F3ECE0',
+    landscapeSkyBottom: '#E6D6B8',
+    landscapeHorizon: '#B89B74',
+    landscapeSilhouette: '#4A3828',
+    moonColor: '#FFFDF7',
+  },
+  swarna: {
+    id: 'swarna',
+    label: 'स्वर्ण आरती',
+    badgeEn: 'Golden Aarti',
+    isDark: false,
+    outerBg: '#EAD29B',
+    cardBg: '#FDF3D7',
+    cardGlow: '#FFF7DF',
+    gold: '#A16207',
+    goldSoft: '#CA8A04',
+    goldHairline: 'rgba(161, 98, 7, 0.28)',
+    cardBorder: 'rgba(154, 52, 18, 0.30)',
+    innerRule: 'rgba(161, 98, 7, 0.16)',
+    titleColor: '#2B1406',
+    subtitleColor: '#9A3412',
+    verseColor: '#2B1406',
+    meaningColor: '#522C13',
+    capsuleBg: 'rgba(154, 52, 18, 0.08)',
+    capsuleBorder: 'rgba(154, 52, 18, 0.48)',
+    capsuleText: '#7C2D12',
+    peacockBlue: '#164E63',
+    brijGreen: '#445C36',
+    oliveTone: '#657845',
+    blossomColor: '#C2410C',
+    accentBg: 'rgba(234, 179, 8, 0.22)',
+    accentText: '#7C2D12',
+    dividerColor: 'rgba(154, 52, 18, 0.40)',
+    watermarkColor: 'rgba(124, 45, 18, 0.035)',
+    logoVariant: 'light',
+    footerText: '#6F3C18',
+    landscapeSkyTop: '#F8DF9C',
+    landscapeSkyBottom: '#E9AA52',
+    landscapeHorizon: '#B66F29',
+    landscapeSilhouette: '#4A240A',
+    moonColor: '#FFF9DF',
+  },
+  sandhya: {
+    id: 'sandhya',
+    label: 'कुंकुम सन्ध्या',
+    badgeEn: 'Crimson Sandhya',
+    isDark: true,
+    outerBg: '#120508',
+    cardBg: '#220B10',
+    cardGlow: '#401820',
+    gold: '#E7B963',
+    goldSoft: '#F3D388',
+    goldHairline: 'rgba(231, 185, 99, 0.30)',
+    cardBorder: 'rgba(231, 185, 99, 0.42)',
+    innerRule: 'rgba(231, 185, 99, 0.18)',
+    titleColor: '#FDF4ED',
+    subtitleColor: '#F3D388',
+    verseColor: '#FDF4ED',
+    meaningColor: '#E8D5CD',
+    capsuleBg: 'rgba(231, 185, 99, 0.10)',
+    capsuleBorder: 'rgba(231, 185, 99, 0.62)',
+    capsuleText: '#F8E3AE',
+    peacockBlue: '#0F4C5C',
+    brijGreen: '#2E4D3A',
+    oliveTone: '#5C775E',
+    blossomColor: '#F29F8D',
+    accentBg: 'rgba(231, 185, 99, 0.16)',
+    accentText: '#F8E3AE',
+    dividerColor: 'rgba(231, 185, 99, 0.42)',
+    watermarkColor: 'rgba(253, 244, 237, 0.032)',
+    logoVariant: 'dark',
+    footerText: '#D2B9B2',
+    landscapeSkyTop: '#1A070B',
+    landscapeSkyBottom: '#4E1622',
+    landscapeHorizon: '#63282E',
+    landscapeSilhouette: '#160609',
+    moonColor: '#FFE5C4',
+  },
 };
 
 export function resolveShareThemePalette(theme?: AnyShareThemeId): CardPalette {
-  if (theme === 'sandhya') return SHARE_THEMES.nikunj;
-  if (theme === 'swarna') return SHARE_THEMES.yamuna;
-  if (theme === 'porcelain') return SHARE_THEMES.parchment;
   if (theme && SHARE_THEMES[theme]) return SHARE_THEMES[theme];
   return SHARE_THEMES.parchment;
 }
@@ -237,7 +344,19 @@ const EDITORIAL_ARTWORK: Record<ShareCardThemeId, { cover: string; flute: string
     cover: '/assets/editorial/yamuna-cover.webp',
     flute: '/assets/editorial/nikunj-flute.webp',
   },
+  sandhya: {
+    cover: '/assets/editorial/nikunj-cover.webp',
+    flute: '/assets/editorial/nikunj-flute.webp',
+  },
   parchment: {
+    cover: '/assets/editorial/parchment-cover.webp',
+    flute: '/assets/editorial/parchment-flute.webp',
+  },
+  porcelain: {
+    cover: '/assets/editorial/parchment-cover.webp',
+    flute: '/assets/editorial/parchment-flute.webp',
+  },
+  swarna: {
     cover: '/assets/editorial/parchment-cover.webp',
     flute: '/assets/editorial/parchment-flute.webp',
   },
@@ -1000,29 +1119,19 @@ function drawAtmosphereCoverScene(
   ctx.restore();
 }
 
-/** Draws focal user-selected Darshan illustration cleanly without clutter stamps or dark grey fade artifacts */
-function drawEditorialDarshanShowcase(
+/** Computes cover crop rectangle inside (x, y, w, h) honoring CoverFocusMode & focusYRatio */
+function drawCoveredImage(
   ctx: CanvasRenderingContext2D,
   img: HTMLImageElement,
   x: number,
   y: number,
   w: number,
   h: number,
-  radius: number,
-  palette: CardPalette,
   focusMode: CoverFocusMode = 'auto',
   focusYRatio = 0.35
 ) {
-  ctx.save();
-  drawRoundedRect(ctx, x, y, w, h, radius);
-  ctx.clip();
-
-  ctx.fillStyle = palette.cardBg;
-  ctx.fillRect(x, y, w, h);
-
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = 'high';
-
   const imgRatio = img.naturalWidth / Math.max(1, img.naturalHeight);
   const boxRatio = w / Math.max(1, h);
   let drawW = w;
@@ -1053,8 +1162,155 @@ function drawEditorialDarshanShowcase(
       drawY = y + (h - drawH) * yRatio;
     }
   }
-
   ctx.drawImage(img, drawX, drawY, drawW, drawH);
+}
+
+function hexToRgba(hex: string, alpha: number): string {
+  const clean = hex.replace('#', '').trim();
+  const full =
+    clean.length === 3
+      ? `${clean[0]}${clean[0]}${clean[1]}${clean[1]}${clean[2]}${clean[2]}`
+      : clean.slice(0, 6);
+  const num = Number.parseInt(full, 16);
+  if (!Number.isFinite(num)) return `rgba(28, 20, 13, ${alpha})`;
+  const r = (num >> 16) & 255;
+  const g = (num >> 8) & 255;
+  const b = num & 255;
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+}
+
+/**
+ * Modern Artist Style 1: Luminous Seamless Merge ("दीप्ति विलय")
+ * Bleeds artwork gently across the upper canvas with a smooth multi-stop vertical luminosity
+ * fade + side edge softness so photography & calligraphy share one uninterrupted canvas.
+ */
+function drawAtmosphericMergedHero(
+  ctx: CanvasRenderingContext2D,
+  img: HTMLImageElement,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  radius: number,
+  palette: CardPalette,
+  focusMode: CoverFocusMode = 'auto',
+  focusYRatio = 0.28
+) {
+  ctx.save();
+  drawRoundedRect(ctx, x, y, w, h, radius);
+  ctx.clip();
+
+  ctx.fillStyle = palette.cardBg;
+  ctx.fillRect(x, y, w, h);
+
+  drawCoveredImage(ctx, img, x, y, w, h, focusMode, Math.min(0.42, focusYRatio));
+
+  // Top readability scrim matching exact card surface so scripture eyebrow stays crisp
+  const topScrim = ctx.createLinearGradient(0, y, 0, y + 128);
+  topScrim.addColorStop(0, hexToRgba(palette.cardBg, 0.94));
+  topScrim.addColorStop(0.44, hexToRgba(palette.cardBg, 0.56));
+  topScrim.addColorStop(1, hexToRgba(palette.cardBg, 0));
+  ctx.fillStyle = topScrim;
+  ctx.fillRect(x, y, w, 128);
+
+  // Soft lateral side vignettes dissolving hard rectangular side walls cleanly
+  const sideSpan = Math.round(w * 0.14);
+  const leftFade = ctx.createLinearGradient(x, 0, x + sideSpan, 0);
+  leftFade.addColorStop(0, hexToRgba(palette.cardBg, 0.72));
+  leftFade.addColorStop(1, hexToRgba(palette.cardBg, 0));
+  ctx.fillStyle = leftFade;
+  ctx.fillRect(x, y, sideSpan, h);
+
+  const rightFade = ctx.createLinearGradient(x + w - sideSpan, 0, x + w, 0);
+  rightFade.addColorStop(0, hexToRgba(palette.cardBg, 0));
+  rightFade.addColorStop(1, hexToRgba(palette.cardBg, 0.72));
+  ctx.fillStyle = rightFade;
+  ctx.fillRect(x + w - sideSpan, y, sideSpan, h);
+
+  // Deep multi-stop atmospheric dissolve reaching 100% palette.cardBg 28px above base edge
+  const fadeStart = y + Math.round(h * 0.44);
+  const fadeEnd = y + h - 26;
+  const mergeGrad = ctx.createLinearGradient(0, fadeStart, 0, fadeEnd);
+  mergeGrad.addColorStop(0, hexToRgba(palette.cardBg, 0));
+  mergeGrad.addColorStop(0.42, hexToRgba(palette.cardBg, 0.48));
+  mergeGrad.addColorStop(0.76, hexToRgba(palette.cardBg, 0.90));
+  mergeGrad.addColorStop(1, palette.cardBg);
+  ctx.fillStyle = mergeGrad;
+  ctx.fillRect(x, fadeStart, w, fadeEnd - fadeStart + 2);
+
+  // Solid base cover cap across bottom 28px guaranteeing zero edge or overflow stripe
+  ctx.fillStyle = palette.cardBg;
+  ctx.fillRect(x, fadeEnd - 2, w, h - (fadeEnd - y) + 6);
+
+  ctx.restore();
+}
+
+/**
+ * Modern Artist Style 2: Feathered Split Panel for `editorial-folio` spread
+ * Keeps portrait proportions un-cropped while blending cleanly rightward into typography!
+ */
+function drawEditorialFolioPortraitPanel(
+  ctx: CanvasRenderingContext2D,
+  img: HTMLImageElement,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  radius: number,
+  palette: CardPalette,
+  focusMode: CoverFocusMode = 'auto',
+  focusYRatio = 0.25
+) {
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(x + radius, y);
+  ctx.lineTo(x + w, y);
+  ctx.lineTo(x + w, y + h);
+  ctx.lineTo(x + radius, y + h);
+  ctx.arcTo(x, y + h, x, y + h - radius, radius);
+  ctx.lineTo(x, y + radius);
+  ctx.arcTo(x, y, x + radius, y, radius);
+  ctx.closePath();
+  ctx.clip();
+
+  ctx.fillStyle = palette.cardBg;
+  ctx.fillRect(x, y, w, h);
+
+  drawCoveredImage(ctx, img, x, y, w, h, focusMode, focusYRatio);
+
+  // Soft rightward gradient feather dissolving artwork smoothly into exact palette surface
+  const featherW = Math.round(w * 0.36);
+  const rightMelt = ctx.createLinearGradient(x + w - featherW, 0, x + w, 0);
+  rightMelt.addColorStop(0, hexToRgba(palette.cardBg, 0));
+  rightMelt.addColorStop(0.62, hexToRgba(palette.cardBg, 0.72));
+  rightMelt.addColorStop(1, palette.cardBg);
+  ctx.fillStyle = rightMelt;
+  ctx.fillRect(x + w - featherW, y, featherW + 2, h);
+
+  ctx.restore();
+}
+
+/** Draws focal user-selected Darshan illustration cleanly without clutter stamps or dark grey fade artifacts */
+function drawEditorialDarshanShowcase(
+  ctx: CanvasRenderingContext2D,
+  img: HTMLImageElement,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  radius: number,
+  palette: CardPalette,
+  focusMode: CoverFocusMode = 'auto',
+  focusYRatio = 0.35
+) {
+  ctx.save();
+  drawRoundedRect(ctx, x, y, w, h, radius);
+  ctx.clip();
+
+  ctx.fillStyle = palette.cardBg;
+  ctx.fillRect(x, y, w, h);
+
+  drawCoveredImage(ctx, img, x, y, w, h, focusMode, focusYRatio);
   ctx.restore();
 
   ctx.save();
@@ -1284,11 +1540,211 @@ export async function renderSingleShareCardCanvas(
   const palette = resolveShareThemePalette(options.theme);
   const includeInsights = options.includeMeaning !== false;
   const includeRoman = Boolean(options.includeRoman);
-  const [logoImg, coverImg, fluteArtImg] = await Promise.all([
+  const requestedLayout = options.layout;
+  const rawCoverImg = requestedLayout === 'minimal-typographic' ? null : await loadCoverImage(options.backgroundImageUrl);
+  const layout: ShareLayoutStyle =
+    requestedLayout || (rawCoverImg ? 'atmospheric-blend' : 'minimal-typographic');
+  const coverImg = layout === 'minimal-typographic' ? null : rawCoverImg;
+
+  const [logoImg, fluteArtImg] = await Promise.all([
     loadOfficialLogo(palette.logoVariant),
-    loadCoverImage(options.backgroundImageUrl),
     loadCoverImage(EDITORIAL_ARTWORK[palette.id].flute),
   ]);
+
+  // LAYOUT B: Modern Asymmetric Magazine Folio Spread (1280 x 880+) — keeps vertical portraits un-cropped!
+  if (layout === 'editorial-folio' && coverImg) {
+    const W = 1320;
+    const outerPad = 30;
+    const cardX = outerPad;
+    const cardY = outerPad;
+    const cardW = W - outerPad * 2; // 1260
+    const cardRadius = 26;
+    const leftImgW = 528; // matches portrait 0.62..0.80 cleanly!
+    const textX = cardX + leftImgW + 52;
+    const textW = cardX + cardW - 56 - textX;
+    const cxText = textX + textW / 2;
+
+    const probeCanvas = document.createElement('canvas');
+    probeCanvas.width = W;
+    probeCanvas.height = 80;
+    const pCtx = probeCanvas.getContext('2d')!;
+
+    const lineCount = payload.lines.length;
+    const verseFontSize = lineCount > 10 ? 29 : lineCount > 6 ? 33 : 38;
+    const verseLineHeight = Math.round(verseFontSize * 1.66);
+    pCtx.font = `500 ${verseFontSize}px ${VERSE_FAMILY}`;
+    const wrappedVerseLines = wrapTextLines(pCtx, payload.lines, textW);
+
+    const romanFontSize = lineCount > 10 ? 17 : 20;
+    const romanLineHeight = Math.round(romanFontSize * 1.46);
+    pCtx.font = `italic 400 ${romanFontSize}px ${ACCENT_FAMILY}`;
+    const rawRomanLines = includeRoman
+      ? payload.lines.map((l) => transliterateDevanagari(l)).filter(Boolean)
+      : [];
+    const wrappedRomanLines = rawRomanLines.length > 0 ? wrapTextLines(pCtx, rawRomanLines, textW) : [];
+
+    const meaningFontSize = 20;
+    const meaningLineHeight = Math.round(meaningFontSize * 1.56);
+    const glossaryFontSize = 16;
+    const glossaryLineHeight = Math.round(glossaryFontSize * 1.44);
+    const studyData = buildVerseStudyData(
+      pCtx,
+      payload.lines,
+      payload.meaning,
+      textW,
+      `400 ${meaningFontSize}px ${VERSE_FAMILY}`,
+      `400 ${glossaryFontSize}px ${VERSE_FAMILY}`,
+      includeInsights
+    );
+    const studyBoxH = measureStudyHeight(studyData, meaningLineHeight, glossaryLineHeight);
+
+    const verseBodyH = measureCoupletVerseHeight(wrappedVerseLines, verseLineHeight);
+    const romanBodyH = wrappedRomanLines.length > 0 ? 24 + wrappedRomanLines.length * romanLineHeight : 0;
+    const contentH =
+      140 +
+      (payload.verseLabel ? 46 : 0) +
+      (payload.raga || payload.author ? 34 : 0) +
+      verseBodyH +
+      romanBodyH +
+      (studyBoxH > 0 ? studyBoxH + 34 : 28) +
+      88;
+
+    const cardH = Math.max(820, contentH);
+    const H = cardH + outerPad * 2;
+    const canvas = document.createElement('canvas');
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d')!;
+
+    ctx.fillStyle = palette.outerBg;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.save();
+    ctx.shadowColor = palette.isDark ? 'rgba(0,0,0,0.58)' : 'rgba(58, 33, 14, 0.14)';
+    ctx.shadowBlur = 30;
+    ctx.shadowOffsetY = 10;
+    drawRoundedRect(ctx, cardX, cardY, cardW, cardH, cardRadius);
+    ctx.fillStyle = palette.cardBg;
+    ctx.fill();
+    ctx.restore();
+
+    drawAtmosphericBackdrop(ctx, cardX, cardY, cardW, cardH, cardRadius, palette, logoImg, true);
+    drawEditorialFolioPortraitPanel(
+      ctx,
+      coverImg,
+      cardX + 1,
+      cardY + 1,
+      leftImgW,
+      cardH - 2,
+      cardRadius - 1,
+      palette,
+      options.coverFocusMode || 'auto',
+      options.coverFocusY ?? 0.26
+    );
+
+    // Subtle vertical editorial rule framing the typographic sanctuary
+    ctx.save();
+    ctx.strokeStyle = palette.goldHairline;
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(textX - 24, cardY + 54);
+    ctx.lineTo(textX - 24, cardY + cardH - 54);
+    ctx.stroke();
+    ctx.restore();
+
+    let ry = cardY + 62;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.font = `700 18px ${VERSE_FAMILY}`;
+    ctx.fillStyle = palette.subtitleColor;
+    ctx.fillText(truncateTextToWidth(ctx, payload.scriptureName || 'वृन्दोपनिषद् संग्रह', textW - 20), textX, ry);
+    ry += 38;
+
+    if (payload.verseLabel) {
+      const capW = Math.min(260, ctx.measureText(payload.verseLabel).width + 44);
+      drawOutlinedVerseCapsule(ctx, textX + capW / 2, ry + 8, payload.verseLabel, palette, 17, 320);
+      ry += 44;
+    }
+
+    const subMeta = [
+      payload.author && payload.author !== payload.scriptureName ? payload.author : undefined,
+      payload.raga ? `राग ${payload.raga}` : undefined,
+    ]
+      .filter(Boolean)
+      .join('  •  ');
+    if (subMeta) {
+      ctx.textAlign = 'left';
+      ctx.font = `italic 500 17px ${VERSE_FAMILY}`;
+      ctx.fillStyle = palette.subtitleColor;
+      ctx.fillText(truncateTextToWidth(ctx, subMeta, textW), textX, ry + 6);
+      ry += 34;
+    }
+
+    // Center remaining poem gracefully vertically
+    const remSpace = Math.max(0, cardY + cardH - 96 - ry - (verseBodyH + romanBodyH + studyBoxH + 24));
+    ry += Math.round(remSpace * 0.35) + 12;
+
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.font = `500 ${verseFontSize}px ${VERSE_FAMILY}`;
+    ctx.fillStyle = palette.verseColor;
+    for (let i = 0; i < wrappedVerseLines.length; i++) {
+      ctx.fillText(wrappedVerseLines[i], textX, ry);
+      ry += verseLineHeight;
+      if (wrappedVerseLines.length >= 4 && i % 2 === 1 && i < wrappedVerseLines.length - 1) {
+        ry += 10;
+      }
+    }
+
+    if (wrappedRomanLines.length > 0) {
+      ry += 8;
+      ctx.font = `italic 400 ${romanFontSize}px ${ACCENT_FAMILY}`;
+      ctx.fillStyle = palette.footerText;
+      for (const rLine of wrappedRomanLines) {
+        ctx.fillText(rLine, textX, ry);
+        ry += romanLineHeight;
+      }
+    }
+
+    if (studyBoxH > 0) {
+      ry += 18;
+      ctx.strokeStyle = palette.goldHairline;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(textX, ry);
+      ctx.lineTo(textX + Math.min(textW, 240), ry);
+      ctx.stroke();
+      ry += 18;
+      drawEditorialStudyNotes(ctx, cxText, textX, textW, ry, palette, studyData, {
+        meaningFont: `400 ${meaningFontSize}px ${VERSE_FAMILY}`,
+        meaningLineH: meaningLineHeight,
+        glossaryFont: `400 ${glossaryFontSize}px ${VERSE_FAMILY}`,
+        glossaryLineH: glossaryLineHeight,
+        centered: false,
+      });
+    }
+
+    const fY = cardY + cardH - 46;
+    ctx.strokeStyle = palette.goldHairline;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(textX, fY - 26);
+    ctx.lineTo(cardX + cardW - 56, fY - 26);
+    ctx.stroke();
+
+    ctx.textAlign = 'left';
+    ctx.font = `600 18px ${TITLE_FAMILY}`;
+    ctx.fillStyle = palette.titleColor;
+    ctx.fillText('वृन्दोपनिषद्', textX, fY);
+    ctx.textAlign = 'right';
+    ctx.font = `italic 500 16px ${ACCENT_FAMILY}`;
+    ctx.fillStyle = palette.subtitleColor;
+    ctx.fillText(getDomainDisplay(payload), cardX + cardW - 56, fY);
+
+    probeCanvas.width = 0;
+    probeCanvas.height = 0;
+    return canvas;
+  }
 
   const W = 1080;
   const outerPad = 32;
@@ -1335,28 +1791,33 @@ export async function renderSingleShareCardCanvas(
   );
   const studyBoxH = measureStudyHeight(studyData, meaningLineHeight, glossaryLineHeight);
 
-  // Focal illustration geometry (ONE major illustration per card)
-  const frameMaxW = cardW - 120; // 896
+  // Dynamic Aspect-Aware Plate Geometry (preserves portrait Mukut & full face cleanly!)
+  const isAtmospheric = layout === 'atmospheric-blend' && Boolean(coverImg);
+  const frameMaxW = isAtmospheric ? cardW - 4 : cardW - 120;
   const coverImgRatio = coverImg
     ? coverImg.naturalWidth / Math.max(1, coverImg.naturalHeight)
     : 1.5;
-  const maxPlateH = coverImgRatio < 0.95 ? 470 : 410;
-  const minPlateH = 310;
-  const projectedH = Math.round(frameMaxW / Math.max(0.55, coverImgRatio));
+  const maxPlateH = isAtmospheric
+    ? (coverImgRatio < 0.9 ? 700 : 580)
+    : (coverImgRatio < 0.9 ? 620 : coverImgRatio <= 1.15 ? 540 : 410);
+  const minPlateH = isAtmospheric ? 470 : 320;
+  const projectedH = Math.round(frameMaxW / Math.max(0.62, coverImgRatio));
   const darshanFrameW = frameMaxW;
   const darshanFrameH = coverImg
     ? Math.min(maxPlateH, Math.max(minPlateH, projectedH))
     : 0;
 
-  const runningHeaderH = 56;
+  const runningHeaderH = isAtmospheric ? 24 : 56;
   const capsuleAndMetaH = (payload.verseLabel ? 54 : 0) + (payload.raga || payload.author ? 38 : 0);
-  const heroSectionH = coverImg ? darshanFrameH + 34 + capsuleAndMetaH : 122 + capsuleAndMetaH;
+  const heroSectionH = coverImg
+    ? (isAtmospheric ? darshanFrameH - 28 + capsuleAndMetaH : darshanFrameH + 34 + capsuleAndMetaH)
+    : 122 + capsuleAndMetaH;
 
   const verseBodyH = measureCoupletVerseHeight(wrappedVerseLines, verseLineHeight);
   const romanBodyH = wrappedRomanLines.length > 0 ? 30 + wrappedRomanLines.length * romanLineHeight : 0;
   const lotusDividerH = 44;
   const studySectionH = studyBoxH > 0 ? studyBoxH + 22 : 0;
-  const signatureArtH = coverImg ? 18 : 138; // Painterly Bansuri+Morpankh still-life when plain edition
+  const signatureArtH = coverImg ? 18 : 138;
   const footerH = 74;
 
   const naturalCardH =
@@ -1370,7 +1831,7 @@ export async function renderSingleShareCardCanvas(
     signatureArtH +
     footerH;
 
-  const minH = coverImg ? 1140 : 1080;
+  const minH = coverImg ? 1240 : 1080;
   const cardH = Math.max(minH - outerPad * 2, naturalCardH);
   const H = cardH + outerPad * 2;
 
@@ -1393,37 +1854,61 @@ export async function renderSingleShareCardCanvas(
 
   drawAtmosphericBackdrop(ctx, cardX, cardY, cardW, cardH, cardRadius, palette, logoImg, true);
 
-  drawVanaLataCorner(ctx, cardX + 2, cardY + 2, 165, false, palette);
-
   let y = cardY + 58;
-  drawRunningHeaderRule(
-    ctx,
-    cx,
-    y,
-    cardW - 140,
-    payload.scriptureName || 'वृन्दोपनिषद् संग्रह',
-    palette
-  );
-  y += 38;
-
-  if (coverImg) {
-    drawEditorialDarshanShowcase(
+  if (isAtmospheric && coverImg) {
+    // Seamless luminous edge-free upper composition
+    drawAtmosphericMergedHero(
       ctx,
       coverImg,
-      cx - darshanFrameW / 2,
-      y,
-      darshanFrameW,
+      cardX + 2,
+      cardY + 2,
+      cardW - 4,
       darshanFrameH,
-      20,
+      cardRadius - 2,
       palette,
       options.coverFocusMode || 'auto',
-      options.coverFocusY ?? 0.35
+      options.coverFocusY ?? 0.25
     );
-    y += darshanFrameH + 34;
+    drawRunningHeaderRule(
+      ctx,
+      cx,
+      cardY + 42,
+      cardW - 140,
+      payload.scriptureName || 'वृन्दोपनिषद् संग्रह',
+      palette
+    );
+    y = cardY + darshanFrameH - 18;
   } else {
-    drawMehraabArchHeader(ctx, cx, y + 6, 220, 68, palette);
-    drawMorpankhMotif(ctx, cx, y + 48, 0.85, 8, palette);
-    y += 108;
+    drawVanaLataCorner(ctx, cardX + 2, cardY + 2, 165, false, palette);
+    drawRunningHeaderRule(
+      ctx,
+      cx,
+      y,
+      cardW - 140,
+      payload.scriptureName || 'वृन्दोपनिषद् संग्रह',
+      palette
+    );
+    y += 38;
+
+    if (coverImg) {
+      drawEditorialDarshanShowcase(
+        ctx,
+        coverImg,
+        cx - darshanFrameW / 2,
+        y,
+        darshanFrameW,
+        darshanFrameH,
+        20,
+        palette,
+        options.coverFocusMode || 'auto',
+        options.coverFocusY ?? 0.32
+      );
+      y += darshanFrameH + 34;
+    } else {
+      drawMehraabArchHeader(ctx, cx, y + 6, 220, 68, palette);
+      drawMorpankhMotif(ctx, cx, y + 48, 0.85, 8, palette);
+      y += 108;
+    }
   }
 
   const contentAreaBottom = cardY + cardH - footerH - signatureArtH;
@@ -1536,27 +2021,45 @@ export async function renderSingleShareCardCanvas(
   return canvas;
 }
 
-export async function renderSingleShareCardJpegBlob(
+export async function renderSingleShareCardImageBlob(
   payload: SacredSharePayload,
-  options: RenderCardOptions = {}
-): Promise<{ blob: Blob; dataUrl: string; width: number; height: number }> {
+  options: RenderCardOptions = {},
+  mimeType: 'image/webp' | 'image/jpeg' = 'image/webp',
+  quality = 0.91
+): Promise<{ blob: Blob; dataUrl: string; width: number; height: number; mimeType: 'image/webp' | 'image/jpeg' }> {
   const canvas = await renderSingleShareCardCanvas(payload, options);
   const width = canvas.width;
   const height = canvas.height;
   try {
-    const dataUrl = canvas.toDataURL('image/jpeg', 0.91);
+    const dataUrl = canvas.toDataURL(mimeType, quality);
+    const effectiveMime: 'image/webp' | 'image/jpeg' = dataUrl.startsWith('data:image/webp') ? 'image/webp' : 'image/jpeg';
     const blob = await new Promise<Blob>((resolve, reject) => {
       canvas.toBlob(
-        (b) => (b ? resolve(b) : reject(new Error('Failed to generate JPEG image'))),
-        'image/jpeg',
-        0.91
+        (b) => (b ? resolve(b) : reject(new Error(`Failed to generate ${effectiveMime} image`))),
+        effectiveMime,
+        quality
       );
     });
-    return { blob, dataUrl, width, height };
+    return { blob, dataUrl, width, height, mimeType: effectiveMime };
   } finally {
     canvas.width = 0;
     canvas.height = 0;
   }
+}
+
+export async function renderSingleShareCardWebpBlob(
+  payload: SacredSharePayload,
+  options: RenderCardOptions = {}
+): Promise<{ blob: Blob; dataUrl: string; width: number; height: number; mimeType: 'image/webp' | 'image/jpeg' }> {
+  return renderSingleShareCardImageBlob(payload, options, 'image/webp', 0.91);
+}
+
+export async function renderSingleShareCardJpegBlob(
+  payload: SacredSharePayload,
+  options: RenderCardOptions = {}
+): Promise<{ blob: Blob; dataUrl: string; width: number; height: number }> {
+  const res = await renderSingleShareCardImageBlob(payload, options, 'image/jpeg', 0.91);
+  return { blob: res.blob, dataUrl: res.dataUrl, width: res.width, height: res.height };
 }
 
 /**
