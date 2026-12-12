@@ -12,7 +12,13 @@ import {
   subscribeNaadAcousticsLazy,
   withNaadAcoustics,
 } from './naadAcousticsLoader';
-import { sharedAudioContext } from '../audio/sharedAudioContext';
+import { isSafariWebKit, sharedAudioContext } from '../audio/sharedAudioContext';
+import {
+  getAudioGestureMeta,
+  getSharedSacredAudioElement,
+  primeSacredAudioOnGesture,
+  unlockWebAudioOnGesture,
+} from '../audio/audioGesturePrimer';
 import {
   computeLatencyCompensatedTime,
   computeStanzaRanges,
@@ -28,6 +34,7 @@ export interface AudioEngineSnapshot {
   src: string | null;
   isPlaying: boolean;
   isBuffering: boolean;
+  autoplayBlocked?: boolean;
   currentTime: number;
   previewTime: number | null;
   duration: number;
@@ -230,6 +237,7 @@ let state: AudioEngineSnapshot = {
   src: null,
   isPlaying: false,
   isBuffering: false,
+  autoplayBlocked: false,
   currentTime: 0,
   previewTime: null,
   duration: 0,
@@ -252,15 +260,24 @@ function setState(patch: Partial<AudioEngineSnapshot>) {
   emit();
 }
 
+function isPrimingActiveNow(audio?: HTMLAudioElement | null): boolean {
+  return isPrimingGesture || Boolean(audio && getAudioGestureMeta(audio).vrindPriming);
+}
+
 function getOrCreateAudio(): HTMLAudioElement | null {
   if (typeof window === 'undefined' || typeof Audio === 'undefined') return null;
   if (singletonAudio) return singletonAudio;
 
-  const audio = new Audio();
-  audio.preload = 'metadata';
+  const audio = getSharedSacredAudioElement() || new Audio();
+  audio.preload = 'auto';
+  audio.crossOrigin = 'anonymous';
+  try {
+    audio.setAttribute?.('playsinline', 'true');
+    audio.setAttribute?.('webkit-playsinline', 'true');
+  } catch {}
 
   audio.addEventListener('loadedmetadata', () => {
-    if (isPrimingGesture || state.mode !== 'audio') return;
+    if (isPrimingActiveNow(audio) || state.mode !== 'audio') return;
     try {
       audio.defaultPlaybackRate = state.playbackRate;
       audio.playbackRate = state.playbackRate;
@@ -286,24 +303,25 @@ function getOrCreateAudio(): HTMLAudioElement | null {
   });
 
   audio.addEventListener('durationchange', () => {
-    if (isPrimingGesture || state.mode !== 'audio') return;
+    if (isPrimingActiveNow(audio) || state.mode !== 'audio') return;
     if (Number.isFinite(audio.duration) && audio.duration > 0 && Math.abs(audio.duration - state.duration) >= 0.05) {
       setState({ duration: audio.duration });
     }
   });
 
   audio.addEventListener('timeupdate', () => {
-    if (isPrimingGesture || state.mode !== 'audio') return;
+    if (isPrimingActiveNow(audio) || state.mode !== 'audio') return;
     const t = Number.isFinite(audio.currentTime) ? audio.currentTime : 0;
     const d = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : state.duration;
     setState({
       currentTime: t,
       duration: d,
+      autoplayBlocked: false,
     });
   });
 
   audio.addEventListener('seeking', () => {
-    if (isPrimingGesture || state.mode !== 'audio') return;
+    if (isPrimingActiveNow(audio) || state.mode !== 'audio') return;
     const t = Number.isFinite(audio.currentTime) ? audio.currentTime : state.currentTime;
     setState({
       currentTime: t,
@@ -312,7 +330,7 @@ function getOrCreateAudio(): HTMLAudioElement | null {
   });
 
   audio.addEventListener('seeked', () => {
-    if (isPrimingGesture || state.mode !== 'audio') return;
+    if (isPrimingActiveNow(audio) || state.mode !== 'audio') return;
     const t = Number.isFinite(audio.currentTime) ? audio.currentTime : state.currentTime;
     setState({
       currentTime: t,
@@ -324,7 +342,7 @@ function getOrCreateAudio(): HTMLAudioElement | null {
   });
 
   audio.addEventListener('waiting', () => {
-    if (isPrimingGesture) return;
+    if (isPrimingActiveNow(audio)) return;
     if (state.mode === 'audio' && state.isPlaying && !audio.paused) {
       stopAudioClockOnly();
       setState({ isBuffering: true });
@@ -332,7 +350,7 @@ function getOrCreateAudio(): HTMLAudioElement | null {
   });
 
   audio.addEventListener('stalled', () => {
-    if (isPrimingGesture) return;
+    if (isPrimingActiveNow(audio)) return;
     if (state.mode === 'audio' && state.isPlaying && !audio.paused && audio.readyState < 3) {
       stopAudioClockOnly();
       setState({ isBuffering: true });
@@ -340,7 +358,7 @@ function getOrCreateAudio(): HTMLAudioElement | null {
   });
 
   audio.addEventListener('canplay', () => {
-    if (isPrimingGesture || state.mode !== 'audio') return;
+    if (isPrimingActiveNow(audio) || state.mode !== 'audio') return;
     setState({ isBuffering: false });
     if (state.isPlaying && !audio.paused) {
       startAudioClockLoop();
@@ -348,12 +366,12 @@ function getOrCreateAudio(): HTMLAudioElement | null {
   });
 
   audio.addEventListener('canplaythrough', () => {
-    if (isPrimingGesture || state.mode !== 'audio') return;
+    if (isPrimingActiveNow(audio) || state.mode !== 'audio') return;
     setState({ isBuffering: false });
   });
 
   audio.addEventListener('playing', () => {
-    if (isPrimingGesture || state.mode !== 'audio') return;
+    if (isPrimingActiveNow(audio) || state.mode !== 'audio') return;
     try {
       if (Math.abs(audio.playbackRate - state.playbackRate) > 0.01) {
         audio.defaultPlaybackRate = state.playbackRate;
@@ -363,6 +381,7 @@ function getOrCreateAudio(): HTMLAudioElement | null {
     setState({
       isPlaying: true,
       isBuffering: false,
+      autoplayBlocked: false,
       error: false,
       currentTime: Number.isFinite(audio.currentTime) ? audio.currentTime : state.currentTime,
       duration: Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : state.duration,
@@ -374,7 +393,7 @@ function getOrCreateAudio(): HTMLAudioElement | null {
   });
 
   audio.addEventListener('pause', () => {
-    if (isPrimingGesture) return;
+    if (isPrimingActiveNow(audio)) return;
     if (state.mode === 'audio' && !audio.ended && audio.paused) {
       stopAudioClockOnly();
       setState({
@@ -387,7 +406,7 @@ function getOrCreateAudio(): HTMLAudioElement | null {
   });
 
   audio.addEventListener('error', () => {
-    if (isPrimingGesture) return;
+    if (isPrimingActiveNow(audio)) return;
     if (state.mode === 'audio') {
       stopAudioClockOnly();
       pendingSeekSeconds = null;
@@ -397,7 +416,7 @@ function getOrCreateAudio(): HTMLAudioElement | null {
   });
 
   audio.addEventListener('ended', () => {
-    if (isPrimingGesture) return;
+    if (isPrimingActiveNow(audio)) return;
     if (state.mode !== 'audio') return;
     stopAudioClockOnly();
     pendingSeekSeconds = null;
@@ -709,11 +728,11 @@ function playResolvedUrlOnAudioElement(
   const isTts = Boolean(options?.isVoiceTts);
   activeAudioIsTts = isTts;
 
-  if (isSameOriginMediaSrc(src)) {
-    void sharedAudioContext.unlock();
+  unlockWebAudioOnGesture();
+  if (isSameOriginMediaSrc(src) && !isSafariWebKit()) {
     const loaded = getLoadedNaadAcoustics();
     if (!isTts) {
-      // Synchronous clean routing onto sharedAudioContext narrationBus (0 ms extra delay for MP3 sync!)
+      // Synchronous clean routing onto sharedAudioContext narrationBus on Chromium/Firefox
       sharedAudioContext.attachCleanNarrationElement(audio);
     } else if (loaded) {
       loaded.attachVoiceMasteringChain(audio, { passthroughClean: false });
@@ -721,19 +740,37 @@ function playResolvedUrlOnAudioElement(
       sharedAudioContext.attachCleanNarrationElement(audio);
       preloadNaadAcousticsNow();
     }
+  } else if (isTts) {
+    preloadNaadAcousticsNow();
   }
 
-  const isSameSrc = state.padId === padId && state.src === src && state.mode === 'audio';
+  let normalizedTargetSrc = src;
+  try {
+    const origin = typeof window !== 'undefined' && window.location ? window.location.origin : 'https://vrindopnishad.in';
+    normalizedTargetSrc = new URL(src, origin).href;
+  } catch {}
+  const audioMeta = getAudioGestureMeta(audio);
+  const alreadyPrestartedSrc = audioMeta.vrindSrc === normalizedTargetSrc;
+  const isSameSrc = (state.padId === padId && state.src === src && state.mode === 'audio') || alreadyPrestartedSrc;
   const durNow = Number.isFinite(audio.duration) ? audio.duration : 0;
   const shouldReplayFromStart =
     !isSameSrc ||
     audio.ended ||
     (durNow > 0 && audio.currentTime >= durNow - 0.25);
 
-  if (!isSameSrc) {
+  audioMeta.vrindPriming = false;
+  isPrimingGesture = false;
+
+  if (!alreadyPrestartedSrc) {
     pendingSeekSeconds = null;
+    audioMeta.vrindSrc = normalizedTargetSrc;
     audio.src = src;
     audio.currentTime = 0;
+    try {
+      if (typeof audio.load === 'function') audio.load();
+    } catch {}
+  } else if (!state.padId || state.padId !== padId) {
+    pendingSeekSeconds = null;
   } else if (shouldReplayFromStart) {
     pendingSeekSeconds = null;
     audio.currentTime = 0;
@@ -754,27 +791,39 @@ function playResolvedUrlOnAudioElement(
     src,
     isPlaying: true,
     isBuffering: audio.readyState < 2,
-    currentTime: shouldReplayFromStart ? 0 : audio.currentTime || 0,
+    autoplayBlocked: false,
+    currentTime: shouldReplayFromStart && !alreadyPrestartedSrc ? 0 : audio.currentTime || 0,
     previewTime: null,
-    duration: isSameSrc && Number.isFinite(audio.duration) ? audio.duration : 0,
+    duration: Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 0,
     error: false,
   });
 
-  if (audio.readyState >= 2) {
+  if (audio.readyState >= 2 && !audio.paused) {
     startAudioClockLoop();
   }
 
-  const p = audio.play();
-  if (p && typeof p.catch === 'function') {
+  const p = audio.paused ? audio.play() : Promise.resolve();
+  if (p && typeof p.then === 'function') {
     const targetPadId = padId;
-    p.catch((err: any) => {
+    p.then(() => {
       if (state.padId !== targetPadId) return;
-      if (err?.name === 'AbortError') return;
+      if (audio.paused && state.isPlaying && !isPrimingActiveNow(audio)) {
+        // Watchdog for Safari stalling play() silently without throwing NotAllowedError
+        setState({ isPlaying: false, isBuffering: false, autoplayBlocked: true });
+      } else if (!audio.paused) {
+        startAudioClockLoop();
+      }
+    }).catch((err: unknown) => {
+      if (state.padId !== targetPadId) return;
+      const e = err as { name?: string };
+      if (e?.name === 'AbortError') return;
       if (isTts) getLoadedNaadAcoustics()?.stopTtsAmbienceBed();
+      const blocked = e?.name === 'NotAllowedError';
       setState({
         isPlaying: false,
         isBuffering: false,
-        error: err?.name !== 'NotAllowedError',
+        autoplayBlocked: blocked,
+        error: !blocked,
       });
     });
   }
@@ -787,6 +836,8 @@ function playResolvedUrlOnAudioElement(
  */
 export function playPadNow(pad: SacredPad): void {
   if (!pad) return;
+  const staticSrc = resolvePadAudioSrc(pad);
+  primeSacredAudioOnGesture(staticSrc || null);
   activePadRef = pad;
   if (pad.id) saveStoredLastAudioPadId(pad.id);
   speechRagaRef = pad.rag;
@@ -799,7 +850,6 @@ export function playPadNow(pad: SacredPad): void {
   asyncAudioRequestToken += 1;
   const reqToken = asyncAudioRequestToken;
 
-  const staticSrc = resolvePadAudioSrc(pad);
   const audio = getOrCreateAudio();
 
   // 1. Free Static CDN Audio (Hit Chaurasi 1..84 — already recorded acoustically, no synth BGM overlap)
@@ -896,6 +946,7 @@ export function playPadNow(pad: SacredPad): void {
 
 export function startNaadMeditation(pad: SacredPad): void {
   if (!pad || typeof window === 'undefined') return;
+  unlockWebAudioOnGesture();
   activePadRef = pad;
   if (pad.id) saveStoredLastAudioPadId(pad.id);
 

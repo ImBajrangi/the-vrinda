@@ -39,7 +39,7 @@ import {
   type SacredBookmarkRecord,
 } from '../../services/readingProgressService';
 import { IOSSpinner, navigationProgress } from '../common/IOSActivityIndicator';
-import { seo } from '../../services/seoService';
+import { seo, getCanonicalOrigin } from '../../services/seoService';
 import { MobileReaderHeader } from './MobileReaderHeader';
 import { MobileScriptureDrawer } from './MobileScriptureDrawer';
 import { useScrollDirection } from '../../hooks/useScrollDirection';
@@ -784,10 +784,12 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
     if (currentEpicConfig) {
       const chName = currentChapter ? ` • ${currentChapter.name}` : '';
       const samplePrefix = currentChapter?.openingLine ? `${currentChapter.openingLine} — ` : '';
+      const activeOrigin = getCanonicalOrigin('granthas');
       seo.updateSEO({
         tab: 'granthas',
         title: `${samplePrefix}${currentEpicConfig.name}${chName} (${currentEpicConfig.author}) • संपूर्ण मूल पाठ व पारायण | वृन्दोपनिषद् 2.0`,
         description: `${currentEpicConfig.name}${chName}${currentChapter?.openingLine ? ` (${currentChapter.openingLine})` : ''}। प्रणेता: ${currentEpicConfig.author}। संपूर्ण मूल श्लोक, अवधी/संस्कृत पाठ व ऑन-डिमांड पारायण। वृन्दोपनिषद् 2.0`,
+        canonicalUrl: `${activeOrigin}/grantha/${encodeURIComponent(selectedGranthaId)}${currentChapter?.id ? `/${encodeURIComponent(currentChapter.id)}` : ''}`,
       });
     }
   }, [isActiveTab, selectedGranthaId, currentEpicConfig, currentChapter]);
@@ -1082,7 +1084,12 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
 
   const handleSharePad = useCallback((pad: SacredPad) => {
     const slug = (pad.slug || pad.id || '').trim();
-    const shareUrl = `https://path.vrindopnishad.in/grantha/${encodeURIComponent(selectedGranthaId)}/${encodeURIComponent(selectedChapterId)}/${encodeURIComponent(slug)}`;
+    const origin = getCanonicalOrigin('granthas');
+    let domainLabel = 'path.vrindopnishad.in';
+    try {
+      domainLabel = new URL(origin).hostname;
+    } catch {}
+    const shareUrl = `${origin}/grantha/${encodeURIComponent(selectedGranthaId)}/${encodeURIComponent(selectedChapterId)}/${encodeURIComponent(slug)}`;
     const hook = extractShlokaHook(pad.verses?.[0]?.linesDevanagari, pad.titleDevanagari, 80);
     const lines = pad.verses?.flatMap((v) => v.linesDevanagari || []).filter(Boolean) || [];
     const vNum = formatDevanagariNumerals(pad.verseNumber || 1);
@@ -1095,7 +1102,7 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
       verseLabel: `॥ ${currentEpicConfig.verseTerm} ${vNum} ॥`,
       lines: lines.length > 0 ? lines : [pad.titleDevanagari],
       shareUrl,
-      domainLabel: 'path.vrindopnishad.in',
+      domainLabel,
       granthaId: selectedGranthaId,
       category: 'महाग्रंथ',
       verseSeed: pad.id || pad.verseNumber,

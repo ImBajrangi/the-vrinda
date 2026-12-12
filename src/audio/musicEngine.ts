@@ -22,10 +22,12 @@ import {
   dbToLinearGain,
   DEFAULT_NARRATION_LUFS,
   generateEqualPowerCurve,
+  isSafariWebKit,
   perceptualSliderToGain,
   rampGainSmoothly,
   sharedAudioContext,
 } from './sharedAudioContext';
+import { unlockWebAudioOnGesture } from './audioGesturePrimer';
 import { getSharedReverbSendBus } from './reverbBus';
 import {
   buildEqualPowerFadeOutCurve,
@@ -668,15 +670,17 @@ class VrindopnishadMusicEngine {
       } catch {
         this.channelGain.gain.value = targetMusic;
       }
-    } else {
-      // Non-WebAudio fallback direct volume sync
-      const duckMult = this.isDucked ? dbToLinearGain(this.prefs.duckingDb) : 1;
-      for (const id of ['A', 'B'] as const) {
-        const d = this.decks[id];
-        if (d.audioEl) {
-          const trim = computeLufsTrimGain(d.track?.loudnessLufs);
-          d.audioEl.volume = Math.max(0, Math.min(1, d.fallbackVolume * targetMusic * duckMult * this.sleepFadeMultiplier * trim));
-        }
+    }
+    // Synchronize any unattached <audio> decks (native Safari AVFoundation streaming or non-WebAudio fallback)
+    const duckMult = this.isDucked ? dbToLinearGain(this.prefs.duckingDb) : 1;
+    for (const id of ['A', 'B'] as const) {
+      const d = this.decks[id];
+      if (d.audioEl && !d.mediaSource) {
+        const trim = computeLufsTrimGain(d.track?.loudnessLufs);
+        d.audioEl.volume = Math.max(
+          0,
+          Math.min(1, d.fallbackVolume * targetMusic * duckMult * this.sleepFadeMultiplier * trim)
+        );
       }
     }
 
@@ -1020,7 +1024,8 @@ class VrindopnishadMusicEngine {
   ): ProceduralDeckHandle {
     const now = ctx.currentTime;
     const deckGain = ctx.createGain();
-    deckGain.gain.setValueAtTime(1, now);
+    // Calibrate built-in ambient synthesizer headstage to match Focus Soundscapes (~ -18 LUFS output)
+    deckGain.gain.setValueAtTime(2.6, now);
 
     const warmth = ctx.createBiquadFilter();
     warmth.type = 'lowpass';
@@ -1405,6 +1410,11 @@ class VrindopnishadMusicEngine {
     }
   ): Promise<boolean> {
     this.init();
+    const userGestureNow = options?.userInitiated !== false;
+    if (userGestureNow) {
+      // Synchronously unlock Web Audio & iOS audioSession BEFORE any async `await`
+      unlockWebAudioOnGesture();
+    }
 
     let track = this.getTrackById(trackId);
     if (!track) {
@@ -1464,8 +1474,9 @@ class VrindopnishadMusicEngine {
       this.suggestedResolution = null;
       this.isSilentContext = false;
       if (!this.prefs.musicEnabled || this.prefs.voiceOnly) {
-        await updateMusicPreferences({ musicEnabled: true, voiceOnly: false });
-        if (token !== this.transitionToken) return false;
+        this.prefs = { ...this.prefs, musicEnabled: true, voiceOnly: false };
+        this.applyChannelVolumes();
+        void updateMusicPreferences({ musicEnabled: true, voiceOnly: false });
       }
     }
 
@@ -1478,7 +1489,10 @@ class VrindopnishadMusicEngine {
       this.queueTrackIds = [track.id, ...this.catalog.tracks.filter((t) => t.id !== track.id).map((t) => t.id)];
     }
 
-    // Unlock shared Web Audio context cleanly inside user gesture
+    // Resume/verify shared Web Audio context (already primed synchronously on userInitiated)
+    if (!userGestureNow) {
+      sharedAudioContext.unlockSync();
+    }
     await sharedAudioContext.unlock();
     if (token !== this.transitionToken) return false;
     const hasWebAudio = this.ensureWebAudioBus();
@@ -1580,6 +1594,10 @@ class VrindopnishadMusicEngine {
         const audioEl = new Audio();
         audioEl.crossOrigin = 'anonymous';
         audioEl.preload = 'auto';
+        try {
+          audioEl.setAttribute('playsinline', 'true');
+          audioEl.setAttribute('webkit-playsinline', 'true');
+        } catch {}
         audioEl.src = resolvedUrl;
         localAudioEl = audioEl;
         if (typeof options?.seekSec === 'number' && options.seekSec > 0) {
@@ -1609,7 +1627,7 @@ class VrindopnishadMusicEngine {
           }
         });
 
-        if (hasWebAudio && ctx && nextGainChain) {
+        if (hasWebAudio && ctx && nextGainChain && !isSafariWebKit()) {
           try {
             const mediaSrc = ctx.createMediaElementSource(audioEl);
             mediaSrc.connect(nextGainChain.deckGain);
@@ -1617,14 +1635,18 @@ class VrindopnishadMusicEngine {
           } catch {}
         }
 
+        nextDeck.audioEl = audioEl;
+        nextDeck.mediaSource = localMediaSrc;
+        nextDeck.objectUrl = localObjectUrl;
+        if (!localMediaSrc) {
+          nextDeck.fallbackVolume = 1;
+          this.applyChannelVolumes();
+        }
         await audioEl.play();
         if (token !== this.transitionToken) {
           cleanupLocalOnAbort();
           return false;
         }
-        nextDeck.audioEl = audioEl;
-        nextDeck.mediaSource = localMediaSrc;
-        nextDeck.objectUrl = localObjectUrl;
       } else if (track.synthesisPreset && hasWebAudio && ctx && nextGainChain) {
         if (
           track.synthesisPreset.kind.startsWith('ensemble-') ||
@@ -1730,6 +1752,9 @@ class VrindopnishadMusicEngine {
     options?: { crossfadeSec?: number; userInitiated?: boolean }
   ): Promise<boolean> {
     this.init();
+    if (options?.userInitiated !== false) {
+      unlockWebAudioOnGesture();
+    }
     const token = ++this.transitionToken;
     if (this.retryTimer) {
       clearTimeout(this.retryTimer);
@@ -1745,8 +1770,9 @@ class VrindopnishadMusicEngine {
       this.suggestedResolution = null;
       this.isSilentContext = false;
       if (!this.prefs.musicEnabled || this.prefs.voiceOnly) {
-        await updateMusicPreferences({ musicEnabled: true, voiceOnly: false });
-        if (token !== this.transitionToken) return false;
+        this.prefs = { ...this.prefs, musicEnabled: true, voiceOnly: false };
+        this.applyChannelVolumes();
+        void updateMusicPreferences({ musicEnabled: true, voiceOnly: false });
       }
     }
 
@@ -2029,6 +2055,7 @@ class VrindopnishadMusicEngine {
   }
 
   public async resume(): Promise<boolean> {
+    unlockWebAudioOnGesture();
     const active = this.getActiveDeck();
     if (!active.track) {
       const fallbackId =
@@ -2086,6 +2113,7 @@ class VrindopnishadMusicEngine {
   }
 
   public async togglePlayPause(): Promise<void> {
+    unlockWebAudioOnGesture();
     if (this.isPlayingState()) {
       this.pause();
     } else {

@@ -32,6 +32,7 @@ import { musicEngine, type ProceduralDeckHandle } from './musicEngine';
 import { adaptiveStemsEngine } from './adaptiveStemsEngine';
 import { startAdaptiveLookaheadScheduler, VoiceLifecycleTracker } from './lookaheadScheduler';
 import { sharedAudioContext } from './sharedAudioContext';
+import { unlockWebAudioOnGesture } from './audioGesturePrimer';
 import type { LayerMixer, LayerMixerKey } from './layerMixer';
 import type { EvidenceTag, MusicTrack } from '../types/music';
 import {
@@ -668,6 +669,7 @@ class GenerativeFocusEngineController implements LayerMixer {
     modeId: FocusModeId,
     options?: { resetMixToPreset?: boolean; seed?: number; crossfadeSec?: number }
   ): Promise<boolean> {
+    unlockWebAudioOnGesture();
     const preset = FOCUS_PRESETS_BY_ID[modeId] || FOCUS_PRESETS_BY_ID['deep-work'];
 
     const mix = options?.resetMixToPreset ? { ...preset.defaultMix } : { ...this.state.layerMix };
@@ -700,6 +702,7 @@ class GenerativeFocusEngineController implements LayerMixer {
   }
 
   public async togglePlayPause(): Promise<void> {
+    unlockWebAudioOnGesture();
     const mSnap = musicEngine.getSnapshot();
     const isOurTrack = Boolean(mSnap.currentTrack?.id.startsWith('focus-gen-'));
     if (isOurTrack && mSnap.isPlaying) {

@@ -46,7 +46,8 @@ export const SacredFooter: React.FC<SacredFooterProps> = ({
           <ul className="space-y-1.5 text-xs text-neutral-600">
             <li>
               <a
-                href="https://path.vrindopnishad.in/grantha/valmiki-ramayana"
+                href="/grantha/valmiki-ramayana"
+                onClick={(e) => handleInternalLink(e, '/grantha/valmiki-ramayana')}
                 className="hover:text-amber-800 no-underline transition-colors"
               >
                 श्रीमद् वाल्मीकि रामायण
@@ -54,7 +55,8 @@ export const SacredFooter: React.FC<SacredFooterProps> = ({
             </li>
             <li>
               <a
-                href="https://path.vrindopnishad.in/grantha/shrimad-bhagavatam"
+                href="/grantha/shrimad-bhagavatam"
+                onClick={(e) => handleInternalLink(e, '/grantha/shrimad-bhagavatam')}
                 className="hover:text-amber-800 no-underline transition-colors"
               >
                 श्रीमद् भागवत महापुराण
@@ -62,7 +64,8 @@ export const SacredFooter: React.FC<SacredFooterProps> = ({
             </li>
             <li>
               <a
-                href="https://path.vrindopnishad.in/grantha/ramcharitmanas"
+                href="/grantha/ramcharitmanas"
+                onClick={(e) => handleInternalLink(e, '/grantha/ramcharitmanas')}
                 className="hover:text-amber-800 no-underline transition-colors"
               >
                 श्री रामचरितमानस
@@ -70,10 +73,20 @@ export const SacredFooter: React.FC<SacredFooterProps> = ({
             </li>
             <li>
               <a
-                href="https://path.vrindopnishad.in/grantha/bhagavad-gita"
+                href="/grantha/bhagavad-gita"
+                onClick={(e) => handleInternalLink(e, '/grantha/bhagavad-gita')}
                 className="hover:text-amber-800 no-underline transition-colors"
               >
                 श्रीमद्भगवद्गीता
+              </a>
+            </li>
+            <li>
+              <a
+                href="/granthas"
+                onClick={(e) => handleInternalLink(e, '/granthas', 'granthas')}
+                className="hover:text-amber-800 no-underline transition-colors"
+              >
+                सनातन महाग्रंथ व समस्त २९ ग्रंथ
               </a>
             </li>
             <li>

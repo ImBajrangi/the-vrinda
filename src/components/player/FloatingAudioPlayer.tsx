@@ -47,6 +47,7 @@ import {
   subscribeAudioEngine,
   type AudioEngineSnapshot,
 } from '../../utils/sacredAudioEngine';
+import { primeSacredAudioOnGesture, unlockWebAudioOnGesture } from '../../audio/audioGesturePrimer';
 import {
   naadAcoustics,
   type NaadAcousticsSnapshot,
@@ -360,8 +361,14 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
       : musicSnap.currentTrack?.titleDevanagari || 'वृन्दोपनिषद् संगीत';
   const subtitleParts: string[] = [];
   if (isAmbientPrimaryMode && musicSnap.currentTrack) {
-    subtitleParts.push(musicSnap.isPlaying ? 'शांत पठन संगीत' : 'पठन संगीत (विराम)');
+    if (musicSnap.autoplayBlocked) {
+      subtitleParts.push('चलाने के लिए प्ले दबाएँ · Tap Play');
+    } else {
+      subtitleParts.push(musicSnap.isPlaying ? 'शांत पठन संगीत' : 'पठन संगीत (विराम)');
+    }
     if (musicSnap.currentTrack.raga) subtitleParts.push(`राग ${musicSnap.currentTrack.raga}`);
+  } else if (engineSnap.autoplayBlocked) {
+    subtitleParts.push('चलाने के लिए प्ले दबाएँ · Tap Play');
   } else {
     if (currentPadNumber !== null) {
       subtitleParts.push(
@@ -633,6 +640,7 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
                   role="tab"
                   aria-selected={activePlayMode === 'vocal'}
                   onClick={() => {
+                    primeSacredAudioOnGesture(audioSrc || null);
                     playPadNow(currentPad);
                   }}
                   className={`relative z-10 px-3 py-1 rounded-full text-[11px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
@@ -647,6 +655,7 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
                   role="tab"
                   aria-selected={activePlayMode === 'naad'}
                   onClick={() => {
+                    unlockWebAudioOnGesture();
                     startNaadMeditation(currentPad);
                   }}
                   className={`relative z-10 px-3 py-1 rounded-full text-[11px] font-semibold flex items-center gap-1 transition-colors cursor-pointer whitespace-nowrap ${
@@ -660,7 +669,10 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
 
               <button
                 type="button"
-                onClick={() => naadAcoustics.toggleTanpura(currentPad.rag)}
+                onClick={() => {
+                  unlockWebAudioOnGesture();
+                  naadAcoustics.toggleTanpura(currentPad.rag);
+                }}
                 aria-pressed={naadSnap.tanpuraActive}
                 className={`h-7 px-3 rounded-full text-[11px] font-serif font-semibold flex items-center gap-1.5 transition-colors cursor-pointer active:scale-95 shrink-0 border ${
                   naadSnap.tanpuraActive
@@ -948,7 +960,15 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
 
             <button
               type="button"
-              onClick={() => (isAmbientPrimaryMode ? void musicEngine.togglePlayPause() : onTogglePlay())}
+              onClick={() => {
+                if (isAmbientPrimaryMode) {
+                  unlockWebAudioOnGesture();
+                  void musicEngine.togglePlayPause();
+                } else {
+                  if (!activeTransportPlaying) primeSacredAudioOnGesture(audioSrc || null);
+                  onTogglePlay();
+                }
+              }}
               disabled={!canPlay}
               aria-busy={activeTransportBuffering}
               aria-label={activeTransportPlaying ? 'Pause' : activeTransportBuffering ? 'Loading Audio — tap to pause' : 'Play'}

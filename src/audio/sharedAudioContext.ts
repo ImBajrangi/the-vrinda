@@ -15,6 +15,33 @@ export type AudioContextLifecycleState = 'unavailable' | 'suspended' | 'running'
 
 type InterruptionListener = (state: AudioContextLifecycleState) => void;
 
+/**
+ * Pure Safari / Apple WebKit detector (true for macOS Safari, iOS Safari, and iOS WKWebView;
+ * false for Chrome, Edge, Opera, Firefox desktop, and Android browsers).
+ */
+export function detectSafariWebKit(
+  ua: string,
+  platform = '',
+  maxTouchPoints = 0
+): boolean {
+  if (!ua) return false;
+  if (/Chrome|CriOS|Chromium|Edg|EdgiOS|OPR|OPiOS|Firefox|Android/i.test(ua)) {
+    return false;
+  }
+  const isAppleTouch = /iPhone|iPad|iPod/i.test(ua) || (platform === 'MacIntel' && maxTouchPoints > 1);
+  if (isAppleTouch && /AppleWebKit|Safari/i.test(ua)) return true;
+  return /Safari/i.test(ua) && /AppleWebKit/i.test(ua);
+}
+
+export function isSafariWebKit(): boolean {
+  if (typeof navigator === 'undefined') return false;
+  return detectSafariWebKit(
+    navigator.userAgent || '',
+    navigator.platform || '',
+    navigator.maxTouchPoints || 0
+  );
+}
+
 class SharedAudioContextManager {
   private ctx: AudioContext | null = null;
   private dcBlockFilter: BiquadFilterNode | null = null;
@@ -28,6 +55,7 @@ class SharedAudioContextManager {
   private attachedNarrationElements = new WeakSet<HTMLMediaElement>();
   private isUnlocked = false;
   private gestureUnlockBound = false;
+  private pendingResumePromise: Promise<void> | null = null;
   private listeners = new Set<InterruptionListener>();
 
   public isWebAudioSupported(): boolean {
@@ -168,16 +196,16 @@ class SharedAudioContextManager {
   }
 
   /**
-   * iOS Safari & Chrome autoplay gesture unlock:
-   * resumes context and fires a silent 1-sample buffer inside user gesture.
+   * Synchronous iOS/macOS Safari gesture unlock:
+   * 1. Ensures the single AudioContext exists inside the active user tap/click handler.
+   * 2. Plays a 1-sample silent buffer synchronously BEFORE any `await` so iOS Safari
+   *    unlocks CoreAudio within the caller stack frame.
+   * 3. Kicks off `ctx.resume()` synchronously and retains the promise for callers.
    */
-  public async unlock(): Promise<boolean> {
+  public unlockSync(): boolean {
     const ctx = this.ensureContext();
     if (!ctx) return false;
     try {
-      if (ctx.state === 'suspended' || (ctx.state as string) === 'interrupted') {
-        await ctx.resume();
-      }
       if (!this.isUnlocked) {
         const silent = ctx.createBuffer(1, 1, ctx.sampleRate || 22050);
         const src = ctx.createBufferSource();
@@ -185,6 +213,41 @@ class SharedAudioContextManager {
         src.connect(ctx.destination);
         src.start(0);
         this.isUnlocked = true;
+      }
+      if (ctx.state === 'suspended' || (ctx.state as string) === 'interrupted') {
+        const res = ctx.resume();
+        if (res && typeof res.then === 'function') {
+          this.pendingResumePromise = res
+            .then(() => {
+              this.emitState();
+            })
+            .catch(() => {})
+            .finally(() => {
+              this.pendingResumePromise = null;
+            });
+        }
+      } else {
+        this.emitState();
+      }
+      return ctx.state === 'running';
+    } catch {
+      return false;
+    }
+  }
+
+  /**
+   * iOS Safari & Chrome autoplay gesture unlock:
+   * primes synchronously first, then awaits `ctx.resume()` when transitioning.
+   */
+  public async unlock(): Promise<boolean> {
+    const ctx = this.ensureContext();
+    if (!ctx) return false;
+    try {
+      this.unlockSync();
+      if (this.pendingResumePromise) {
+        await this.pendingResumePromise;
+      } else if (ctx.state === 'suspended' || (ctx.state as string) === 'interrupted') {
+        await ctx.resume();
       }
       this.emitState();
       return ctx.state === 'running';
@@ -198,12 +261,13 @@ class SharedAudioContextManager {
     this.gestureUnlockBound = true;
     const onGesture = () => {
       if (this.ctx && (this.ctx.state === 'suspended' || (this.ctx.state as string) === 'interrupted')) {
-        this.unlock().catch(() => {});
+        this.unlockSync();
       }
     };
     window.addEventListener('pointerdown', onGesture, { passive: true });
-    window.addEventListener('keydown', onGesture, { passive: true });
+    window.addEventListener('touchstart', onGesture, { passive: true });
     window.addEventListener('touchend', onGesture, { passive: true });
+    window.addEventListener('keydown', onGesture, { passive: true });
   }
 
   public getMusicBus(): GainNode | null {
@@ -295,8 +359,15 @@ class SharedAudioContextManager {
     if (typeof window === 'undefined' || this.attachedNarrationElements.has(audioEl)) {
       return this.attachedNarrationElements.has(audioEl);
     }
+    // Safari / iOS WebKit: never hijack <audio> with MediaElementAudioSourceNode, which stalls
+    // metadata/currentTime at 0:00 or outputs silence whenever AudioContext suspends/interrupts or
+    // streams 206 byte-range MP3 / object URLs. Native AVFoundation playback handles MP3/TTS cleanly.
+    if (isSafariWebKit()) {
+      return false;
+    }
+    this.unlockSync();
     const ctx = this.ensureContext();
-    if (!ctx) return false;
+    if (!ctx || ctx.state === 'closed') return false;
     try {
       const source = ctx.createMediaElementSource(audioEl);
       this.attachedNarrationElements.add(audioEl);

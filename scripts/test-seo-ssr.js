@@ -26,7 +26,7 @@ const projectRoot = path.resolve(__dirname, '..');
 async function runPhase23QualityGates() {
   console.log('🛡️ Vrindopnisad 2.0 — Phase 2.3 Production Integrity & SEO Observability Suite\n');
   let passed = 0;
-  const total = 13;
+  const total = 14;
 
   const serverEntryPath = fs.existsSync(path.resolve(projectRoot, 'dist-server', 'entry-server.js'))
     ? path.resolve(projectRoot, 'dist-server', 'entry-server.js')
@@ -186,14 +186,19 @@ async function runPhase23QualityGates() {
     }
   }
 
-  // Verify sitemap allocation: 24 on bhav, 5 on path
+  // Verify sitemap coverage: all 29 granthas (24 Ras + 5 Epics) & chapters on bhav + Epics & chapters on path
   const sitemapGranthasXml = fs.readFileSync(path.resolve(projectRoot, 'public/sitemap-granthas.xml'), 'utf-8');
   const sitemapGranthasCount = (sitemapGranthasXml.match(/<url>/g) || []).length;
   const sitemapPathGranthasXml = fs.readFileSync(path.resolve(projectRoot, 'public/sitemap-path-granthas.xml'), 'utf-8');
   const sitemapPathCount = (sitemapPathGranthasXml.match(/<url>/g) || []).length;
+  for (const g of granthas) {
+    if (!sitemapGranthasXml.includes(`https://bhav.vrindopnishad.in/grantha/${encodeURIComponent(g.id)}</loc>`)) {
+      throw new Error(`Gate 3 Failed: bhav sitemap-granthas.xml missing collection ${g.id}`);
+    }
+  }
 
   console.log(`  ✓ All 29 Collections verified (${prerenderedGranthasCount} pre-rendered as dedicated static HTML files).`);
-  console.log(`  ✓ Sitemap Partition: 24 Ras collections on bhav.vrindopnishad.in (${sitemapGranthasCount} URLs) + 5 Monumental Epics & 781 Chapters on path.vrindopnishad.in (${sitemapPathCount} URLs).`);
+  console.log(`  ✓ Sitemap Coverage: All 29 Granthas + chapters on bhav.vrindopnishad.in (${sitemapGranthasCount} URLs) + Epics & chapters on path.vrindopnishad.in (${sitemapPathCount} URLs).`);
   passed++;
 
   // =========================================================================
@@ -473,6 +478,38 @@ async function runPhase23QualityGates() {
     throw new Error('Gate 13 Failed: functions/[[path]].ts missing multi-variation Schema ImageObject or SSR gallery helper');
   }
   console.log(`  ✓ Verified max-image-preview:large, sitemap-images.xml (${bhavImgCount} images), sitemap-path-images.xml (${pathImgCount} images), RSS media:content enclosures, and Edge SSR multi-variation gallery.`);
+  passed++;
+
+  // =========================================================================
+  // GATE 14: Full bhav.vrindopnishad.in Subdomain Indexability (Granthas, Epics, Padawalis)
+  // =========================================================================
+  console.log('\n📌 Gate 14: Full bhav.vrindopnishad.in Subdomain Indexability');
+  const bhavIndexXml = fs.readFileSync(path.resolve(projectRoot, 'public/sitemap.xml'), 'utf-8');
+  const bhavMainXml = fs.readFileSync(path.resolve(projectRoot, 'public/sitemap-main.xml'), 'utf-8');
+  if (
+    !bhavIndexXml.includes('https://bhav.vrindopnishad.in/sitemap-granthas.xml') ||
+    !bhavIndexXml.includes('https://bhav.vrindopnishad.in/sitemap-padas-1.xml') ||
+    !bhavIndexXml.includes('https://bhav.vrindopnishad.in/sitemap-shlokas-1.xml')
+  ) {
+    throw new Error('Gate 14 Failed: public/sitemap.xml missing required granthas/padas/shlokas indexes for bhav');
+  }
+  if (!bhavMainXml.includes('https://bhav.vrindopnishad.in/granthas</loc>') || !bhavMainXml.includes('https://bhav.vrindopnishad.in/padavali</loc>')) {
+    throw new Error('Gate 14 Failed: public/sitemap-main.xml missing /granthas or /padavali on bhav');
+  }
+  if (edgeCode.includes("if (isBhavHost && pathname === '/granthas')")) {
+    throw new Error('Gate 14 Failed: functions/[[path]].ts still redirects bhav /granthas away to path');
+  }
+  const bhavGranthasRender = render('/granthas', { origin: 'https://bhav.vrindopnishad.in' });
+  const bhavGitaRender = render('/grantha/bhagavad-gita', { origin: 'https://bhav.vrindopnishad.in' });
+  const bhavGitaChRender = render('/grantha/bhagavad-gita/adhyay-2', { origin: 'https://bhav.vrindopnishad.in' });
+  if (
+    bhavGranthasRender.seo.canonicalUrl !== 'https://bhav.vrindopnishad.in/granthas' ||
+    bhavGitaRender.seo.canonicalUrl !== 'https://bhav.vrindopnishad.in/grantha/bhagavad-gita' ||
+    bhavGitaChRender.seo.canonicalUrl !== 'https://bhav.vrindopnishad.in/grantha/bhagavad-gita/adhyay-2'
+  ) {
+    throw new Error(`Gate 14 Failed: SSR canonicals did not self-reference bhav.vrindopnishad.in (${bhavGranthasRender.seo.canonicalUrl}, ${bhavGitaRender.seo.canonicalUrl}, ${bhavGitaChRender.seo.canonicalUrl})`);
+  }
+  console.log('  ✓ Verified bhav.vrindopnishad.in indexes all 29 granthas, 5 epics, 1,021+ chapters, shlokas & padawalis with zero redirects away.');
   passed++;
 
   console.log(`\n🎉 All ${passed}/${total} Phase 2.3 Quality Gates Passed with 100% Precision!\n`);

@@ -111,7 +111,7 @@ export function generateRssFeed(outputDirs = ['public', 'dist']) {
   if (fs.existsSync(granthasPath)) {
     try {
       const granthas = JSON.parse(fs.readFileSync(granthasPath, 'utf-8'));
-      for (const g of granthas.slice(0, 15)) {
+      for (const g of granthas) {
         bhavItems.push({
           title: `${g.name || g.title} (${g.author || 'रसिक वाणी'}) • प्रामाणिक ग्रंथ`,
           link: `${bhavBase}/grantha/${encodeURIComponent(g.id)}`,

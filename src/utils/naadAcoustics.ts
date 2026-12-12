@@ -1,6 +1,6 @@
 // NaadAcoustics — Classical Raga Tanpura, Swaramandal & Breath-Sculpted Venu Engine
 // SSR-safe, zero external audio downloads, unified shared AudioContext inside user gesture, zero idle timers.
-import { sharedAudioContext } from '../audio/sharedAudioContext';
+import { isSafariWebKit, sharedAudioContext } from '../audio/sharedAudioContext';
 import { VoiceLifecycleTracker } from '../audio/lookaheadScheduler';
 import type { ChromaticSaKey, ReferencePitchHz } from '../types/music';
 
@@ -176,7 +176,7 @@ class NaadAcousticsEngine {
     this.ctx = sharedAudioContext.ensureContext();
     if (!this.ctx) return null;
     if (this.ctx.state === 'suspended' || (this.ctx.state as string) === 'interrupted') {
-      void sharedAudioContext.unlock().catch(() => {});
+      sharedAudioContext.unlockSync();
     }
     return this.ctx;
   }
@@ -907,13 +907,15 @@ class NaadAcousticsEngine {
   public attachVoiceMasteringChain(audioEl: HTMLAudioElement, options?: { passthroughClean?: boolean }): void {
     if (
       typeof window === 'undefined' ||
+      isSafariWebKit() ||
       this.attachedElements.has(audioEl) ||
       sharedAudioContext.isNarrationElementAttached(audioEl)
     ) {
       return;
     }
+    sharedAudioContext.unlockSync();
     const ctx = this.ensureContext();
-    if (!ctx) return;
+    if (!ctx || ctx.state === 'closed') return;
 
     try {
       const source = ctx.createMediaElementSource(audioEl);

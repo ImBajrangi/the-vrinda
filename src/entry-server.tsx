@@ -80,7 +80,7 @@ export interface RenderResult {
   };
 }
 
-export function render(url: string = '/'): RenderResult {
+export function render(url: string = '/', options?: { origin?: string }): RenderResult {
   ensureDatabasePrewarmed();
   let tab: NavTab = 'smaran';
   let padId: string | undefined;
@@ -278,10 +278,10 @@ export function render(url: string = '/'): RenderResult {
   }
 
   // Domain Canonical Ownership:
-  // path.vrindopnishad.in owns Sanatan Mahagranth Parayana (5 epics & 1,021 chapters)
-  // bhav.vrindopnishad.in owns Sacred Ras Padavali (15,213 padas), 131 Saints, Sanctuary, Ragas, Themes & Collections
+  // Both bhav.vrindopnishad.in and path.vrindopnishad.in index Granthas, Epics, Chapters, Padawalis & Saints.
+  // Default origin when no explicit host is passed preserves existing SSR/unit expectations while honoring options.origin.
   const isGranthasView = tab === 'granthas' || (granthaQuery && ['valmiki-ramayana', 'shrimad-bhagavatam', 'ramcharitmanas', 'bhagavad-gita', 'durga-saptashati'].includes(granthaQuery));
-  const canonicalDomain = isGranthasView ? 'https://path.vrindopnishad.in' : 'https://bhav.vrindopnishad.in';
+  const canonicalDomain = options?.origin || (isGranthasView ? 'https://path.vrindopnishad.in' : 'https://bhav.vrindopnishad.in');
 
   let seoConfig: SEOConfig = {
     tab,
@@ -366,7 +366,7 @@ export function render(url: string = '/'): RenderResult {
         tab: 'granthas',
         title: `${chName} (${e.name}) • प्रणेता: ${e.author} | वृन्दोपनिषद् 2.0`,
         description: `${snippetVerse}${e.name} का पावन अध्याय ${chName}${verseCountText}। प्रणेता: ${e.author}। वृन्दोपनिषद् 2.0`,
-        canonicalUrl: `https://path.vrindopnishad.in/grantha/${encodeURIComponent(granthaQuery)}/${encodeURIComponent(normalizedCh)}`,
+        canonicalUrl: `${canonicalDomain}/grantha/${encodeURIComponent(granthaQuery)}/${encodeURIComponent(normalizedCh)}`,
         grantha: {
           id: granthaQuery,
           name: e.name,
@@ -388,7 +388,7 @@ export function render(url: string = '/'): RenderResult {
         tab: 'granthas',
         title: `${e.name} (${e.author}) • संपूर्ण मूल पाठ व पारायण | वृन्दोपनिषद् 2.0`,
         description: `${e.desc}। प्रणेता: ${e.author}। वृन्दोपनिषद् 2.0`,
-        canonicalUrl: `https://path.vrindopnishad.in/grantha/${encodeURIComponent(granthaQuery)}`,
+        canonicalUrl: `${canonicalDomain}/grantha/${encodeURIComponent(granthaQuery)}`,
         grantha: {
           id: granthaQuery,
           name: e.name,
@@ -715,7 +715,12 @@ export function render(url: string = '/'): RenderResult {
       case 'granthas':
         seoConfig.title = 'Sanatan Mahagranth Parayana • ५ अमर महाकाव्य एवं १,०२१ अध्याय (Path Vrindopnishad)';
         seoConfig.description = 'श्रीमद् वाल्मीकि रामायण (७ काण्ड), श्रीमद्भागवत महापुराण (१२ स्कन्ध), श्री रामचरितमानस, श्रीमद्भगवद्गीता व श्री दुर्गा सप्तशती के ३५,९५५ प्रामाणिक श्लोकों का संपूर्ण मूल पाठ व पारायण।';
-        seoConfig.canonicalUrl = 'https://path.vrindopnishad.in/';
+        seoConfig.canonicalUrl =
+          options?.origin === 'https://bhav.vrindopnishad.in'
+            ? 'https://bhav.vrindopnishad.in/granthas'
+            : parsedPathname === '/granthas' && !options?.origin
+            ? 'https://path.vrindopnishad.in/'
+            : `${canonicalDomain}/`;
         break;
       case 'padavali':
         seoConfig.title = 'ब्रज रस पद्यावली संग्रह • ११,९५९ पावन रसिक वाणी पद व २४ संकलन | वृन्दोपनिषद्';

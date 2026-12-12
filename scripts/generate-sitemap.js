@@ -479,6 +479,89 @@ function buildImageSitemap(baseUrl, prefix = '') {
   return lines.join('\n');
 }
 
+function collectEpicSitemapData(baseUrl, today) {
+  const sectionUrls = [
+    ...Array.from({ length: 12 }, (_, idx) => ({
+      loc: `${baseUrl}/grantha/shrimad-bhagavatam/skandh-${idx + 1}`,
+      lastmod: today,
+      changefreq: 'weekly',
+      priority: 0.9,
+    })),
+    ...['bal-kand', 'ayodhya-kand', 'aranya-kand', 'kishkindha-kand', 'sundar-kand', 'yuddha-kand', 'uttar-kand'].map((kandSlug) => ({
+      loc: `${baseUrl}/grantha/valmiki-ramayana/${kandSlug}`,
+      lastmod: today,
+      changefreq: 'weekly',
+      priority: 0.9,
+    })),
+  ];
+
+  const granthaAndChapterUrls = [];
+  const shlokaUrls = [];
+  const epicsManifestPath = path.resolve(projectRoot, 'public/data/epics/manifest.json');
+  if (fs.existsSync(epicsManifestPath)) {
+    try {
+      const epicsManifest = JSON.parse(fs.readFileSync(epicsManifestPath, 'utf-8'));
+      for (const epic of epicsManifest.epics || []) {
+        granthaAndChapterUrls.push({
+          loc: `${baseUrl}/grantha/${encodeURIComponent(epic.id)}`,
+          lastmod: today,
+          changefreq: 'weekly',
+          priority: 0.95,
+        });
+
+        const epicIndexPath = path.resolve(projectRoot, `public/data/epics/${epic.id}/index.json`);
+        if (fs.existsSync(epicIndexPath)) {
+          const epicData = JSON.parse(fs.readFileSync(epicIndexPath, 'utf-8'));
+          for (const ch of epicData.chapters || []) {
+            granthaAndChapterUrls.push({
+              loc: `${baseUrl}/grantha/${encodeURIComponent(epic.id)}/${encodeURIComponent(ch.id)}`,
+              lastmod: today,
+              changefreq: 'monthly',
+              priority: 0.85,
+            });
+
+            const chFilePath = path.resolve(projectRoot, `public/data/epics/${epic.id}/${ch.file}`);
+            if (fs.existsSync(chFilePath)) {
+              try {
+                const chVerses = JSON.parse(fs.readFileSync(chFilePath, 'utf-8'));
+                for (let vIdx = 0; vIdx < chVerses.length; vIdx++) {
+                  const row = chVerses[vIdx];
+                  const rawSlug = (row.slug || row.id || `${ch.id}-shlok-${row.verseNumber || vIdx + 1}`).trim();
+                  const cleanShlokaSlug = rawSlug.replace(/[^a-zA-Z0-9\-_]/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '');
+                  if (!cleanShlokaSlug) continue;
+                  shlokaUrls.push({
+                    loc: `${baseUrl}/grantha/${encodeURIComponent(epic.id)}/${encodeURIComponent(ch.id)}/${encodeURIComponent(cleanShlokaSlug)}`,
+                    lastmod: today,
+                    changefreq: 'monthly',
+                    priority: epic.id === 'bhagavad-gita' ? 0.85 : 0.75,
+                  });
+                }
+              } catch {}
+            }
+          }
+        }
+      }
+    } catch (e) {
+      console.warn('  ⚠ Warning loading epics for sitemap:', e.message);
+    }
+  }
+
+  return { sectionUrls, granthaAndChapterUrls, shlokaUrls };
+}
+
+function buildShlokaSitemapChunks(baseUrl, filePrefix, today, shlokaUrls) {
+  const SHLOKA_CHUNK_SIZE = 5000;
+  const shlokaSitemapFiles = {};
+  const shlokaIndexEntries = [];
+  for (let i = 0; i < shlokaUrls.length; i += SHLOKA_CHUNK_SIZE) {
+    const chunkIdx = Math.floor(i / SHLOKA_CHUNK_SIZE) + 1;
+    const fileName = `${filePrefix}-shlokas-${chunkIdx}.xml`;
+    shlokaSitemapFiles[fileName] = { content: buildUrlset(shlokaUrls.slice(i, i + SHLOKA_CHUNK_SIZE)), isBinary: false };
+    shlokaIndexEntries.push(`  <sitemap><loc>${baseUrl}/${fileName}</loc><lastmod>${today}</lastmod></sitemap>`);
+  }
+  return { shlokaSitemapFiles, shlokaIndexEntries };
+}
+
 function createSitemapSuite(baseUrl, prefix = '') {
   const today = getTodayIsoDate();
   const granthasPath = path.resolve(projectRoot, 'src/data/canonicalGranthas.json');
@@ -489,93 +572,27 @@ function createSitemapSuite(baseUrl, prefix = '') {
 
   const isPathDomain = prefix === 'path';
   const filePrefix = prefix ? `sitemap-${prefix}` : 'sitemap';
+  const epicSitemapData = collectEpicSitemapData(baseUrl, today);
 
   if (isPathDomain) {
     // -------------------------------------------------------------
     // path.vrindopnishad.in - Sanatan Mahagranth Parayana Domain
-    // Dedicated exclusively to the 5 Monumental Epics and 781 Chapters
+    // Dedicated exclusively to the 5 Monumental Epics and Chapters
     // -------------------------------------------------------------
     const mainUrls = [
       { loc: `${baseUrl}/`, lastmod: today, changefreq: 'daily', priority: 1.0 },
-      // Dedicated Skandha (Bhagavatam) & Kanda (Valmiki Ramayana) section hubs for deeper crawl hierarchy & sitelinks
-      ...Array.from({ length: 12 }, (_, idx) => ({
-        loc: `${baseUrl}/grantha/shrimad-bhagavatam/skandh-${idx + 1}`,
-        lastmod: today,
-        changefreq: 'weekly',
-        priority: 0.9,
-      })),
-      ...['bal-kand', 'ayodhya-kand', 'aranya-kand', 'kishkindha-kand', 'sundar-kand', 'yuddha-kand', 'uttar-kand'].map((kandSlug) => ({
-        loc: `${baseUrl}/grantha/valmiki-ramayana/${kandSlug}`,
-        lastmod: today,
-        changefreq: 'weekly',
-        priority: 0.9,
-      })),
+      ...epicSitemapData.sectionUrls,
     ];
     const mainXml = buildUrlset(mainUrls);
-
-    const granthasUrls = [];
-    const shlokaUrls = [];
-    const epicsManifestPath = path.resolve(projectRoot, 'public/data/epics/manifest.json');
-    if (fs.existsSync(epicsManifestPath)) {
-      try {
-        const epicsManifest = JSON.parse(fs.readFileSync(epicsManifestPath, 'utf-8'));
-        for (const epic of epicsManifest.epics || []) {
-          granthasUrls.push({
-            loc: `${baseUrl}/grantha/${encodeURIComponent(epic.id)}`,
-            lastmod: today,
-            changefreq: 'weekly',
-            priority: 0.95,
-          });
-
-          const epicIndexPath = path.resolve(projectRoot, `public/data/epics/${epic.id}/index.json`);
-          if (fs.existsSync(epicIndexPath)) {
-            const epicData = JSON.parse(fs.readFileSync(epicIndexPath, 'utf-8'));
-            for (const ch of epicData.chapters || []) {
-              granthasUrls.push({
-                loc: `${baseUrl}/grantha/${encodeURIComponent(epic.id)}/${encodeURIComponent(ch.id)}`,
-                lastmod: today,
-                changefreq: 'monthly',
-                priority: 0.85,
-              });
-
-              const chFilePath = path.resolve(projectRoot, `public/data/epics/${epic.id}/${ch.file}`);
-              if (fs.existsSync(chFilePath)) {
-                try {
-                  const chVerses = JSON.parse(fs.readFileSync(chFilePath, 'utf-8'));
-                  for (let vIdx = 0; vIdx < chVerses.length; vIdx++) {
-                    const row = chVerses[vIdx];
-                    const rawSlug = (row.slug || row.id || `${ch.id}-shlok-${row.verseNumber || vIdx + 1}`).trim();
-                    const cleanShlokaSlug = rawSlug.replace(/[^a-zA-Z0-9\-_]/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '');
-                    if (!cleanShlokaSlug) continue;
-                    shlokaUrls.push({
-                      loc: `${baseUrl}/grantha/${encodeURIComponent(epic.id)}/${encodeURIComponent(ch.id)}/${encodeURIComponent(cleanShlokaSlug)}`,
-                      lastmod: today,
-                      changefreq: 'monthly',
-                      priority: epic.id === 'bhagavad-gita' ? 0.85 : 0.75,
-                    });
-                  }
-                } catch {}
-              }
-            }
-          }
-        }
-      } catch (e) {
-        console.warn('  ⚠ Warning loading epics for path sitemap:', e.message);
-      }
-    }
-    const granthasXml = buildUrlset(granthasUrls);
+    const granthasXml = buildUrlset(epicSitemapData.granthaAndChapterUrls);
     const emptyXml = buildUrlset([]);
     const pathImagesXml = buildImageSitemap(baseUrl, 'path');
-
-    const SHLOKA_CHUNK_SIZE = 5000;
-    const shlokaSitemapFiles = {};
-    const shlokaIndexEntries = [];
-    for (let i = 0; i < shlokaUrls.length; i += SHLOKA_CHUNK_SIZE) {
-      const chunkIdx = Math.floor(i / SHLOKA_CHUNK_SIZE) + 1;
-      const fileName = `${filePrefix}-shlokas-${chunkIdx}.xml`;
-      shlokaSitemapFiles[fileName] = { content: buildUrlset(shlokaUrls.slice(i, i + SHLOKA_CHUNK_SIZE)), isBinary: false };
-      shlokaIndexEntries.push(`  <sitemap><loc>${baseUrl}/${fileName}</loc><lastmod>${today}</lastmod></sitemap>`);
-    }
+    const { shlokaSitemapFiles, shlokaIndexEntries } = buildShlokaSitemapChunks(
+      baseUrl,
+      filePrefix,
+      today,
+      epicSitemapData.shlokaUrls
+    );
 
     const indexXml = [
       '<?xml version="1.0" encoding="UTF-8"?>',
@@ -634,7 +651,7 @@ function createSitemapSuite(baseUrl, prefix = '') {
   // Filter strictly to non-epic authentic Ras padas (prevents 31,689 301 redirects!)
   const rasPadas = rawPadas;
 
-  // 1. Core Sanctuary Views (Clean canonical URLs, high-authority pillar routes)
+  // 1. Core Sanctuary Views + Epic Section Hubs (Clean canonical URLs, high-authority pillar routes)
   const mainUrls = [
     { loc: `${baseUrl}/`, lastmod: today, changefreq: 'daily', priority: 1.0 },
     { loc: `${baseUrl}/rasik-saints-of-vrindavan`, lastmod: today, changefreq: 'weekly', priority: 0.95 },
@@ -643,6 +660,7 @@ function createSitemapSuite(baseUrl, prefix = '') {
     { loc: `${baseUrl}/online-tulsi-mala-naam-jap`, lastmod: today, changefreq: 'weekly', priority: 0.95 },
     { loc: `${baseUrl}/padavali`, lastmod: today, changefreq: 'daily', priority: 0.9 },
     { loc: `${baseUrl}/granthas`, lastmod: today, changefreq: 'daily', priority: 0.95 },
+    ...epicSitemapData.sectionUrls,
     { loc: `${baseUrl}/feed`, lastmod: today, changefreq: 'hourly', priority: 0.85 },
     { loc: `${baseUrl}/milestones`, lastmod: today, changefreq: 'weekly', priority: 0.85 },
     { loc: `${baseUrl}/stories`, lastmod: today, changefreq: 'weekly', priority: 0.9 },
@@ -817,7 +835,7 @@ function createSitemapSuite(baseUrl, prefix = '') {
     } catch {}
   }
 
-  // 2. Granthas (24 Ras Collections + Paginated Sub-Hubs)
+  // 2. Granthas (All 24 Ras Collections + Paginated Sub-Hubs + All 5 Sanatan Epics & Chapters)
   const granthasUrls = [];
   for (const g of granthas.filter((gr) => !EPIC_IDS.has(gr.id))) {
     granthasUrls.push({
@@ -837,7 +855,12 @@ function createSitemapSuite(baseUrl, prefix = '') {
       });
     }
   }
+  granthasUrls.push(...epicSitemapData.granthaAndChapterUrls);
   const granthasXml = buildUrlset(granthasUrls);
+  const {
+    shlokaSitemapFiles: bhavShlokaFiles,
+    shlokaIndexEntries: bhavShlokaIndexEntries,
+  } = buildShlokaSitemapChunks(baseUrl, filePrefix, today, epicSitemapData.shlokaUrls);
 
   // 3. Saints (128 Canonical Saints + Paginated Sub-Hubs)
   const saintsUrls = [];
@@ -935,6 +958,7 @@ function createSitemapSuite(baseUrl, prefix = '') {
     `  <sitemap><loc>${baseUrl}/${filePrefix}-padas-1.xml</loc><lastmod>${today}</lastmod></sitemap>`,
     `  <sitemap><loc>${baseUrl}/${filePrefix}-padas-2.xml</loc><lastmod>${today}</lastmod></sitemap>`,
     `  <sitemap><loc>${baseUrl}/${filePrefix}-padas-3.xml</loc><lastmod>${today}</lastmod></sitemap>`,
+    ...bhavShlokaIndexEntries,
     '</sitemapindex>',
   ].join('\n');
 
@@ -951,6 +975,7 @@ function createSitemapSuite(baseUrl, prefix = '') {
     [`${filePrefix}-padas-1.xml`]: { content: padas1Xml, isBinary: false },
     [`${filePrefix}-padas-2.xml`]: { content: padas2Xml, isBinary: false },
     [`${filePrefix}-padas-3.xml`]: { content: padas3Xml, isBinary: false },
+    ...bhavShlokaFiles,
   };
 }
 

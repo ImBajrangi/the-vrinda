@@ -814,7 +814,6 @@ export const SpotlightSearchModal: React.FC<SpotlightSearchModalProps> = ({
 
   const isQueryEmpty = !query.trim();
   const activeOptionId = combinedResults[selectedIdx] ? `spotlight-option-${selectedIdx}` : undefined;
-  const isBhavHost = typeof window !== 'undefined' && window.location.hostname.includes('bhav.');
 
   const renderCombinedRow = (item: CombinedItem, badgeOverride?: string) => {
     const globalIdx = indexByKey.get(item.key) ?? 0;
@@ -960,7 +959,7 @@ export const SpotlightSearchModal: React.FC<SpotlightSearchModalProps> = ({
     const isEpic = hit.type === 'e' || hit.type === 'c';
     const isPlace = hit.type === 'l';
     const isRitual = hit.type === 'r';
-    const resolvedHref = isEpic && isBhavHost ? `https://path.vrindopnishad.in${hit.route}` : hit.route;
+    const resolvedHref = hit.route;
     const typeLabel = badgeOverride || getUniversalTypeLabel(hit.type);
 
     return (

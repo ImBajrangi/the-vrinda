@@ -38,6 +38,7 @@ import {
   resolvePadAudioSrc,
 } from './utils/chaurasiAudio';
 import { seo } from './services/seoService';
+import { primeSacredAudioOnGesture } from './audio/audioGesturePrimer';
 
 type AudioEngineMod = typeof import('./utils/sacredAudioEngine');
 let cachedAudioEngineMod: AudioEngineMod | null = null;
@@ -1389,6 +1390,7 @@ export function App({
       loadAudioEngine().then((m) => m.pauseAudioNow()).catch(() => {});
       setIsPlayingAudio(false);
     } else {
+      primeSacredAudioOnGesture(resolvePadAudioSrc(pad) || null);
       setCurrentPad(pad);
       setPlayerSheetView('recitation');
       setShowPlayer(true);
@@ -1701,6 +1703,7 @@ export function App({
       ? currentPad
       : resolveDefaultPlayablePad();
     if (playable) {
+      primeSacredAudioOnGesture(resolvePadAudioSrc(playable) || null);
       if (playable.id !== currentPad?.id) setCurrentPad(playable);
       setIsPlayingAudio(true);
       loadAudioEngine()
@@ -1736,6 +1739,7 @@ export function App({
           setCurrentPad(targetPad);
         }
         if (!isPlayingAudio) {
+          primeSacredAudioOnGesture(resolvePadAudioSrc(targetPad) || null);
           setIsPlayingAudio(true);
           loadAudioEngine().then((m) => m.playPadNow(targetPad)).catch(() => {});
         }
@@ -1780,6 +1784,7 @@ export function App({
             : queue.length - 1
           : (idx + delta + queue.length) % queue.length;
       const nextPad = queue[nextIdx];
+      primeSacredAudioOnGesture(resolvePadAudioSrc(nextPad) || null);
       setCurrentPad(nextPad);
       setIsPlayingAudio(true);
       loadAudioEngine()
@@ -1822,6 +1827,7 @@ export function App({
   }, [showPlayer, isPlayingAudio]);
 
   const handleSelectAudioPad = useCallback((pad: SacredPad) => {
+    primeSacredAudioOnGesture(resolvePadAudioSrc(pad) || null);
     setCurrentPad(pad);
     setShowPlayer(true);
     setIsPlayingAudio(true);

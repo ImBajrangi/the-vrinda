@@ -291,3 +291,59 @@ test('musicEngine FSM handles single AudioContext, crossfade, ducking, voice-onl
   musicEngine.dispose();
   assert.equal(musicEngine.getSnapshot().state, 'STOPPED');
 });
+
+test('Safari WebKit detection, synchronous unlockSync, and MediaElementSource bypass', async () => {
+  installWebAudioAndDomMocks();
+  const { detectSafariWebKit, sharedAudioContext } = await loadTSModule('src/audio/sharedAudioContext.ts');
+
+  assert.equal(
+    detectSafariWebKit(
+      'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15'
+    ),
+    true
+  );
+  assert.equal(
+    detectSafariWebKit(
+      'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1'
+    ),
+    true
+  );
+  assert.equal(
+    detectSafariWebKit(
+      'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/131.0.0.0 Mobile/15E148 Safari/604.1'
+    ),
+    false
+  );
+  assert.equal(
+    detectSafariWebKit(
+      'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
+    ),
+    false
+  );
+
+  // unlockSync synchronously creates & triggers the 1-sample unlock buffer BEFORE any async await
+  const okSync = sharedAudioContext.unlockSync();
+  assert.equal(typeof okSync, 'boolean');
+
+  // attachCleanNarrationElement skips createMediaElementSource on Safari/iOS WebKit so <audio> never stalls at 0:00
+  const origNav = globalThis.navigator;
+  try {
+    Object.defineProperty(globalThis, 'navigator', {
+      configurable: true,
+      value: {
+        userAgent:
+          'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1',
+        platform: 'iPhone',
+        maxTouchPoints: 5,
+      },
+    });
+    const fakeEl = /** @type {HTMLAudioElement} */ ({});
+    assert.equal(sharedAudioContext.attachCleanNarrationElement(fakeEl), false);
+    assert.equal(sharedAudioContext.isNarrationElementAttached(fakeEl), false);
+  } finally {
+    Object.defineProperty(globalThis, 'navigator', {
+      configurable: true,
+      value: origNav,
+    });
+  }
+});

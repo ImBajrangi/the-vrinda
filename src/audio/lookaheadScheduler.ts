@@ -26,6 +26,13 @@ export interface AdaptiveLookaheadHandle {
 }
 
 function createWorkerTickSource(intervalMs: number, onTick: () => void): { stop: () => void; isWorker: boolean } {
+  let fallbackInterval: ReturnType<typeof setInterval> | null = null;
+  const startFallback = () => {
+    if (fallbackInterval) return;
+    fallbackInterval = setInterval(onTick, intervalMs);
+    (fallbackInterval as unknown as { unref?: () => void })?.unref?.();
+  };
+
   if (typeof Worker !== 'undefined' && typeof Blob !== 'undefined' && typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function') {
     try {
       const code = `const id = setInterval(() => postMessage(0), ${Math.max(15, Math.round(intervalMs))}); self.onmessage = () => clearInterval(id);`;
@@ -33,13 +40,26 @@ function createWorkerTickSource(intervalMs: number, onTick: () => void): { stop:
       const url = URL.createObjectURL(blob);
       const worker = new Worker(url);
       URL.revokeObjectURL(url);
+      let workerAlive = true;
       worker.onmessage = onTick;
       worker.onerror = () => {
-        // Silently degrade if CSP rejects blob workers
+        // CSP/WebKit may reject blob workers asynchronously after constructor returns -> seamlessly recover
+        if (workerAlive) {
+          workerAlive = false;
+          try {
+            worker.terminate();
+          } catch {}
+          startFallback();
+        }
       };
       return {
         isWorker: true,
         stop: () => {
+          workerAlive = false;
+          if (fallbackInterval) {
+            clearInterval(fallbackInterval);
+            fallbackInterval = null;
+          }
           try {
             worker.postMessage('stop');
             worker.terminate();
@@ -51,11 +71,15 @@ function createWorkerTickSource(intervalMs: number, onTick: () => void): { stop:
     }
   }
 
-  const timer = setInterval(onTick, intervalMs);
-  (timer as unknown as { unref?: () => void })?.unref?.();
+  startFallback();
   return {
     isWorker: false,
-    stop: () => clearInterval(timer),
+    stop: () => {
+      if (fallbackInterval) {
+        clearInterval(fallbackInterval);
+        fallbackInterval = null;
+      }
+    },
   };
 }
 
@@ -87,9 +111,16 @@ export function startAdaptiveLookaheadScheduler(
     // Immediately pre-buffer the expanded 3.2 s window the instant the tab hides!
     pumpNow();
   };
+  const onCtxStateChange = () => {
+    // Immediately schedule first note the instant Safari transitions 'suspended' -> 'running'
+    if (ctx.state === 'running') pumpNow();
+  };
 
   if (typeof document !== 'undefined') {
     document.addEventListener('visibilitychange', onVisibilityChange);
+  }
+  if (typeof ctx.addEventListener === 'function') {
+    ctx.addEventListener('statechange', onCtxStateChange);
   }
 
   const ticker = createWorkerTickSource(tickMs, pumpNow);
@@ -106,6 +137,9 @@ export function startAdaptiveLookaheadScheduler(
       ticker.stop();
       if (typeof document !== 'undefined') {
         document.removeEventListener('visibilitychange', onVisibilityChange);
+      }
+      if (typeof ctx.removeEventListener === 'function') {
+        ctx.removeEventListener('statechange', onCtxStateChange);
       }
     },
   };

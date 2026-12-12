@@ -125,14 +125,17 @@ export interface SEOMetadataResult {
 }
 
 export function getCanonicalOrigin(tabOrEpic?: NavTab | string): string {
-  if (tabOrEpic === 'granthas') {
-    return 'https://path.vrindopnishad.in';
-  }
   if (typeof window !== 'undefined') {
     const h = window.location.hostname;
     if (h === 'path.vrindopnishad.in' || h.startsWith('path.')) {
       return 'https://path.vrindopnishad.in';
     }
+    if (h === 'bhav.vrindopnishad.in' || h.startsWith('bhav.')) {
+      return 'https://bhav.vrindopnishad.in';
+    }
+  }
+  if (tabOrEpic === 'granthas') {
+    return 'https://path.vrindopnishad.in';
   }
   return 'https://bhav.vrindopnishad.in';
 }
@@ -248,9 +251,7 @@ export function generateSEOMetadata(config: SEOConfig = {}): SEOMetadataResult {
     description = DEFAULT_SEO.description;
   }
 
-  const runtimeBaseUrl = config.pad
-    ? 'https://bhav.vrindopnishad.in'
-    : getCanonicalOrigin(config.tab);
+  const runtimeBaseUrl = getCanonicalOrigin(config.tab);
   const canonicalUrl =
     config.canonicalUrl ||
     (padSlug
@@ -464,9 +465,18 @@ export function generateSEOMetadata(config: SEOConfig = {}): SEOMetadataResult {
       ],
     });
   } else if (config.chapter) {
-    // 4. Chapter & Article Schema for Monumental Epic Chapters (path.vrindopnishad.in)
+    // 4. Chapter & Article Schema for Monumental Epic Chapters (bhav & path portals)
     const ch = config.chapter;
-    const epicBookUrl = `https://path.vrindopnishad.in/grantha/${encodeURIComponent(ch.granthaId)}`;
+    const chapterOrigin = canonicalUrl.startsWith('https://bhav.vrindopnishad.in')
+      ? 'https://bhav.vrindopnishad.in'
+      : canonicalUrl.startsWith('https://path.vrindopnishad.in')
+      ? 'https://path.vrindopnishad.in'
+      : getCanonicalOrigin(config.tab);
+    const epicBookUrl = `${chapterOrigin}/grantha/${encodeURIComponent(ch.granthaId)}`;
+    const epicRootUrl =
+      chapterOrigin === 'https://bhav.vrindopnishad.in'
+        ? `${chapterOrigin}/granthas`
+        : `${chapterOrigin}/`;
     schemas.push({
       '@context': 'https://schema.org',
       '@type': ['Chapter', 'Article'],
@@ -503,7 +513,7 @@ export function generateSEOMetadata(config: SEOConfig = {}): SEOMetadataResult {
           '@type': 'ListItem',
           position: 1,
           name: 'Sanatan Mahagranth Parayana',
-          item: 'https://path.vrindopnishad.in/',
+          item: epicRootUrl,
         },
         {
           '@type': 'ListItem',

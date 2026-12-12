@@ -288,8 +288,10 @@ test('sacredAudioEngine handles seek-before-metadata, scrub preview, pause/resum
   // 9. Speech fallback aligns speed and multi-line stanza seek cleanly
   globalThis.fetch = async () => ({ ok: false, headers: new Headers(), arrayBuffer: async () => new ArrayBuffer(0) });
   engine.playPadNow(speechPad);
-  // Allow async /api/tts promise rejection -> fallback to start synchronously after microtask
-  await new Promise((r) => setTimeout(r, 25));
+  // Allow async R2/API TTS fallback promise to settle into browser speech even under CI CPU load
+  for (let i = 0; i < 25 && engine.getAudioEngineSnapshot().mode !== 'speech'; i++) {
+    await new Promise((r) => setTimeout(r, 15));
+  }
   const speechSnap = engine.getAudioEngineSnapshot();
   assert.equal(speechSnap.mode, 'speech');
   assert.equal(speechSnap.duration, 4);

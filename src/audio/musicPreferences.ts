@@ -23,7 +23,7 @@ const MUSIC_SYNC_CHANNEL = 'vrindopnisad_music_sync';
 
 export const DEFAULT_USER_MUSIC_PREFERENCES: UserMusicPreferences = {
   musicEnabled: false, // Silence-first reading default & strict autoplay compliance
-  musicVolume: 0.24, // Quiet serene default for reading
+  musicVolume: 0.48, // Serene yet clearly audible across iPhone/MacBook/Android speakers (ducked >= 15 LU under speech)
   narrationVolume: 0.95,
   effectsVolume: 0.45,
   voiceOnly: false,

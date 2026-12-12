@@ -12,12 +12,15 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import {
+  ChevronDown,
   Eye,
   EyeOff,
+  Music2,
   Pause,
   Play,
   RefreshCw,
   RotateCcw,
+  Sliders,
   Sun,
   Timer,
   Volume2,
@@ -38,11 +41,14 @@ import { musicEngine } from '../../audio/musicEngine';
 import { sharedAudioContext } from '../../audio/sharedAudioContext';
 import { useSlidingIndicator } from '../../hooks/useSlidingIndicator';
 import { IOSSpinner } from '../common/IOSActivityIndicator';
-import type { MusicEngineSnapshot } from '../../types/music';
+import type { MusicEngineSnapshot, MusicTrack } from '../../types/music';
 
 export interface FocusSanctuaryViewProps {
   musicSnap: MusicEngineSnapshot;
   layerMixer?: LayerMixer;
+  quickTracks?: MusicTrack[];
+  onPlayQuickTrack?: (trackId: string) => void;
+  busyTrackId?: string | null;
 }
 
 type TimerPresetKind = 'open' | '25' | '50' | '15' | 'custom';
@@ -57,8 +63,13 @@ function formatCountdown(sec: number): string {
 export const FocusSanctuaryView: React.FC<FocusSanctuaryViewProps> = ({
   musicSnap,
   layerMixer = generativeFocusEngine,
+  quickTracks = [],
+  onPlayQuickTrack,
+  busyTrackId = null,
 }) => {
   if (typeof window !== 'undefined') (window as unknown as { __vrindTrackRender?: (k: string) => void }).__vrindTrackRender?.('FocusSanctuaryView');
+  const [showCustomMix, setShowCustomMix] = useState(false);
+  const [showTimerOptions, setShowTimerOptions] = useState(false);
   const [genSnap, setGenSnap] = useState<GenerativeFocusSnapshot>(() => generativeFocusEngine.getSnapshot());
   const [pendingModeReq, setPendingModeReq] = useState(0);
   const modeReqCounterRef = useRef(0);
@@ -639,25 +650,9 @@ export const FocusSanctuaryView: React.FC<FocusSanctuaryViewProps> = ({
             );
           })}
         </div>
-      </div>
 
-      {/* 4. Master Volume + 4-Layer Live Mixer (Bed / Texture / Melody / Noise) */}
-      <div className="rounded-[20px] bg-white dark:bg-[#191410] border border-amber-900/10 dark:border-[#3A3024] p-3.5 space-y-3">
-        <div className="flex items-center justify-between gap-2">
-          <span className="text-xs font-serif font-bold text-[#1C140D] dark:text-[#F5EFE6]">
-            Soundscape Mixer
-          </span>
-          <button
-            type="button"
-            onClick={() => layerMixer.resetLayers({ ...activePreset.defaultMix })}
-            className="min-h-[44px] px-3.5 rounded-full bg-[#FAF6EE] dark:bg-[#221B14] text-[11px] font-serif font-semibold text-[#78350F] dark:text-[#FEF08A] cursor-pointer"
-          >
-            Reset Mix
-          </button>
-        </div>
-
-        {/* Master Volume */}
-        <div className="flex items-center gap-2.5">
+        {/* Single Clean Volume Control right upfront (no hunting through mixer tabs) */}
+        <div className="flex items-center gap-2.5 pt-0.5">
           <button
             type="button"
             onClick={() => void musicEngine.setVoiceOnly(!musicSnap.preferences.voiceOnly)}
@@ -672,8 +667,8 @@ export const FocusSanctuaryView: React.FC<FocusSanctuaryViewProps> = ({
           </button>
           <div className="flex-1 min-w-0">
             <div className="flex items-center justify-between text-[11px] font-serif text-[#5C4B3B] dark:text-[#B8AE9F]">
-              <span>Master Volume</span>
-              <span ref={masterPctRef} className="font-mono tabular-nums">
+              <span>ध्वनि स्तर · Volume</span>
+              <span ref={masterPctRef} className="font-mono tabular-nums font-semibold">
                 {Math.round(musicSnap.preferences.musicVolume * 100)}%
               </span>
             </div>
@@ -694,74 +689,76 @@ export const FocusSanctuaryView: React.FC<FocusSanctuaryViewProps> = ({
             />
           </div>
         </div>
-
-        <div className="grid grid-cols-2 gap-x-3 gap-y-2.5">
-          {layerSliders.map(({ key, label, sub }) => (
-            <label key={key} className="block space-y-0.5">
-              <div className="flex items-center justify-between text-[11px]">
-                <span className="font-serif font-semibold text-[#1C140D] dark:text-[#F5EFE6] truncate">
-                  {label}{' '}
-                  <span className="font-normal text-[10px] text-[#6B5B4B] dark:text-[#A39686] capitalize">
-                    · {sub}
-                  </span>
-                </span>
-                <span
-                  ref={(el) => {
-                    layerPctRefs.current[key] = el;
-                  }}
-                  className="font-mono text-[10.5px] text-[#6B5B4B] dark:text-[#A39686] tabular-nums shrink-0"
-                >
-                  {Math.round(genSnap.layerMix[key] * 100)}%
-                </span>
-              </div>
-              <input
-                ref={(el) => {
-                  layerInputRefs.current[key] = el;
-                }}
-                type="range"
-                min={0}
-                max={1}
-                step={0.02}
-                data-testid={`layer-slider-${key}`}
-                aria-label={`${label} layer level`}
-                aria-valuetext={`${Math.round(genSnap.layerMix[key] * 100)} percent — ${sub}`}
-                defaultValue={genSnap.layerMix[key]}
-                onChange={(e) => handleLayerInput(key, Number(e.target.value))}
-                onPointerUp={(e) => commitLayerValue(key, Number((e.target as HTMLInputElement).value))}
-                onKeyUp={(e) => commitLayerValue(key, Number((e.target as HTMLInputElement).value))}
-                onBlur={(e) => commitLayerValue(key, Number((e.target as HTMLInputElement).value))}
-                className="w-full h-6 accent-[#B45309] dark:accent-[#FACC15] cursor-pointer"
-              />
-            </label>
-          ))}
-        </div>
       </div>
 
-      {/* 5. Timestamp Session Timer + Optional Keep-Screen-On Wake Lock */}
-      <div className="rounded-[20px] bg-white dark:bg-[#191410] border border-amber-900/10 dark:border-[#3A3024] p-3.5 space-y-2.5">
+      {/* Quick Curated Sacred Sounds — Effortless 1-Tap Listen Right Upfront */}
+      {quickTracks.length > 0 && onPlayQuickTrack && (
+        <div className="rounded-[20px] bg-white dark:bg-[#191410] border border-amber-900/10 dark:border-[#3A3024] p-3 space-y-2">
+          <div className="flex items-center justify-between gap-2 px-0.5">
+            <span className="text-xs font-serif font-bold text-[#1C140D] dark:text-[#F5EFE6] inline-flex items-center gap-1.5">
+              <Music2 className="w-3.5 h-3.5 text-amber-700 dark:text-[#FACC15]" />
+              <span>त्वरित शांत धुनें · Quick Sounds</span>
+            </span>
+            <span className="text-[10px] font-mono text-[#6B5B4B] dark:text-[#A39686]">1-Tap Play</span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+            {quickTracks.slice(0, 4).map((t) => {
+              const isActive = musicSnap.currentTrack?.id === t.id && musicSnap.isPlaying;
+              const isBusy = busyTrackId === `play:${t.id}`;
+              return (
+                <button
+                  key={t.id}
+                  type="button"
+                  data-testid={`quick-sound-${t.id}`}
+                  disabled={isBusy}
+                  aria-busy={isBusy}
+                  onClick={() => onPlayQuickTrack(t.id)}
+                  className={`min-h-[44px] rounded-[14px] px-2.5 py-2 border flex items-center gap-2.5 text-left cursor-pointer transition-colors ${
+                    isActive
+                      ? 'bg-[#FEF9C3]/85 dark:bg-[#2C2316] border-amber-500/50'
+                      : 'bg-[#FAF6EE] dark:bg-[#221B14] border-amber-900/10 dark:border-[#3A3024]'
+                  }`}
+                >
+                  <span
+                    className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${
+                      isActive
+                        ? 'bg-[#FACC15] text-[#1C140D] vrind-on-gold'
+                        : 'bg-white dark:bg-[#14100C] text-[#78350F] dark:text-[#FEF08A] border border-amber-900/10 dark:border-[#3A3024]'
+                    }`}
+                  >
+                    {isBusy ? (
+                      <IOSSpinner size="xs" theme="current" />
+                    ) : isActive ? (
+                      <Pause className="w-3.5 h-3.5 fill-current" />
+                    ) : (
+                      <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
+                    )}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="font-serif font-bold text-[12px] text-[#1C140D] dark:text-[#F5EFE6] truncate">
+                      {t.titleDevanagari}
+                    </p>
+                    <p className="text-[10px] text-[#6B5B4B] dark:text-[#A39686] truncate">
+                      {t.raga ? `राग ${t.raga}` : t.mood} · {t.instruments[0] || 'Tanpura'}
+                    </p>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* 5. Compact Session Timer (Advanced fade & wake lock tucked cleanly behind toggle) */}
+      <div className="rounded-[20px] bg-white dark:bg-[#191410] border border-amber-900/10 dark:border-[#3A3024] p-3 space-y-2">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-1.5">
             <Timer className="w-3.5 h-3.5 text-amber-700 dark:text-[#FACC15]" />
             <span className="text-xs font-serif font-bold text-[#1C140D] dark:text-[#F5EFE6]">
-              Session Timer ({timerPreset === 'open' ? 'Open-Ended' : `${fadeSec}s End Fade`})
+              टाइमर · Sleep Timer
             </span>
           </div>
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              data-testid="focus-wakelock-toggle"
-              onClick={toggleWakeLock}
-              aria-pressed={wakeLockEnabled}
-              title="Keep screen awake while playing"
-              className={`min-h-[36px] px-2.5 rounded-full text-[10.5px] font-serif inline-flex items-center gap-1 cursor-pointer border whitespace-nowrap shrink-0 ${
-                wakeLockEnabled
-                  ? 'bg-[#FEF08A] text-[#422006] vrind-on-gold border-amber-400 font-semibold'
-                  : 'bg-[#FAF6EE] dark:bg-[#221B14] text-[#5C4B3B] dark:text-[#C4B9A8] border-amber-900/10 dark:border-[#3A3024]'
-              }`}
-            >
-              <Sun className="w-3 h-3 shrink-0" />
-              <span>Keep screen on</span>
-            </button>
             <span
               ref={timerDisplayRef}
               data-testid="focus-timer-display"
@@ -769,6 +766,16 @@ export const FocusSanctuaryView: React.FC<FocusSanctuaryViewProps> = ({
             >
               {timerPreset === 'open' ? 'Open' : formatCountdown(customMinutes * 60)}
             </span>
+            <button
+              type="button"
+              onClick={() => setShowTimerOptions((v) => !v)}
+              aria-expanded={showTimerOptions}
+              aria-label="Toggle timer options"
+              className="min-h-[36px] px-2.5 rounded-full bg-[#FAF6EE] dark:bg-[#221B14] border border-amber-900/10 dark:border-[#3A3024] text-[10.5px] font-serif text-[#5C4B3B] dark:text-[#C4B9A8] inline-flex items-center gap-1 cursor-pointer"
+            >
+              <span>Options</span>
+              <ChevronDown className={`w-3 h-3 transition-transform ${showTimerOptions ? 'rotate-180' : ''}`} />
+            </button>
           </div>
         </div>
 
@@ -795,18 +802,6 @@ export const FocusSanctuaryView: React.FC<FocusSanctuaryViewProps> = ({
               {p.label}
             </button>
           ))}
-          <input
-            type="number"
-            min={5}
-            max={120}
-            aria-label="Custom focus timer minutes"
-            value={customMinutes}
-            onChange={(e) => {
-              const v = Math.max(5, Math.min(120, Number(e.target.value) || 25));
-              applyTimerPreset('custom', v);
-            }}
-            className="w-16 h-11 px-2 rounded-full bg-[#FAF6EE] dark:bg-[#221B14] border border-amber-900/10 dark:border-[#3A3024] text-xs font-mono text-center text-[#1C140D] dark:text-[#F5EFE6]"
-          />
           {timerPreset !== 'open' && (
             <>
               <button
@@ -839,25 +834,59 @@ export const FocusSanctuaryView: React.FC<FocusSanctuaryViewProps> = ({
           )}
         </div>
 
-        {timerPreset !== 'open' && (
-          <div className="flex items-center justify-between gap-2 pt-1">
-            <span className="text-[10.5px] font-serif text-[#5C4B3B] dark:text-[#B8AE9F]">End fade out:</span>
-            <div className="flex items-center gap-1">
-              {[8, 12, 20].map((sec) => (
-                <button
-                  key={sec}
-                  type="button"
-                  onClick={() => handleFadeSecChange(sec)}
-                  className={`min-h-[36px] px-2.5 rounded-full text-[10.5px] font-mono cursor-pointer ${
-                    fadeSec === sec
-                      ? 'bg-[#1C140D] text-[#FEF08A] dark:bg-[#FEF08A] dark:text-[#422006] font-bold'
-                      : 'bg-[#FAF6EE] dark:bg-[#221B14] text-[#5C4B3B] dark:text-[#C4B9A8]'
-                  }`}
-                >
-                  {sec}s
-                </button>
-              ))}
+        {showTimerOptions && (
+          <div className="pt-2 border-t border-amber-900/10 dark:border-[#322920] flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <label className="text-[10.5px] font-serif text-[#5C4B3B] dark:text-[#B8AE9F] flex items-center gap-1.5">
+                <span>Custom mins:</span>
+                <input
+                  type="number"
+                  min={5}
+                  max={120}
+                  aria-label="Custom focus timer minutes"
+                  value={customMinutes}
+                  onChange={(e) => {
+                    const v = Math.max(5, Math.min(120, Number(e.target.value) || 25));
+                    applyTimerPreset('custom', v);
+                  }}
+                  className="w-16 h-9 px-2 rounded-full bg-[#FAF6EE] dark:bg-[#221B14] border border-amber-900/10 dark:border-[#3A3024] text-xs font-mono text-center text-[#1C140D] dark:text-[#F5EFE6]"
+                />
+              </label>
+              <button
+                type="button"
+                data-testid="focus-wakelock-toggle"
+                onClick={toggleWakeLock}
+                aria-pressed={wakeLockEnabled}
+                title="Keep screen awake while playing"
+                className={`min-h-[36px] px-2.5 rounded-full text-[10.5px] font-serif inline-flex items-center gap-1 cursor-pointer border whitespace-nowrap shrink-0 ${
+                  wakeLockEnabled
+                    ? 'bg-[#FEF08A] text-[#422006] vrind-on-gold border-amber-400 font-semibold'
+                    : 'bg-[#FAF6EE] dark:bg-[#221B14] text-[#5C4B3B] dark:text-[#C4B9A8] border-amber-900/10 dark:border-[#3A3024]'
+                }`}
+              >
+                <Sun className="w-3 h-3 shrink-0" />
+                <span>Keep screen on</span>
+              </button>
             </div>
+            {timerPreset !== 'open' && (
+              <div className="flex items-center gap-1.5">
+                <span className="text-[10.5px] font-serif text-[#5C4B3B] dark:text-[#B8AE9F]">End fade:</span>
+                {[8, 12, 20].map((sec) => (
+                  <button
+                    key={sec}
+                    type="button"
+                    onClick={() => handleFadeSecChange(sec)}
+                    className={`min-h-[36px] px-2.5 rounded-full text-[10.5px] font-mono cursor-pointer ${
+                      fadeSec === sec
+                        ? 'bg-[#1C140D] text-[#FEF08A] dark:bg-[#FEF08A] dark:text-[#422006] font-bold'
+                        : 'bg-[#FAF6EE] dark:bg-[#221B14] text-[#5C4B3B] dark:text-[#C4B9A8]'
+                    }`}
+                  >
+                    {sec}s
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         )}
 
@@ -865,6 +894,76 @@ export const FocusSanctuaryView: React.FC<FocusSanctuaryViewProps> = ({
           <p className="text-[10px] text-[#6B5B4B] dark:text-[#9E9282] font-serif">
             {wakeLockHint}
           </p>
+        )}
+      </div>
+
+      {/* 4. Collapsible Custom Layer Mixer (Hidden by default so casual listeners never feel overwhelmed) */}
+      <div className="rounded-[20px] bg-white dark:bg-[#191410] border border-amber-900/10 dark:border-[#3A3024] overflow-hidden">
+        <button
+          type="button"
+          onClick={() => setShowCustomMix((prev) => !prev)}
+          aria-expanded={showCustomMix}
+          className="w-full min-h-[44px] px-3.5 py-2.5 flex items-center justify-between gap-2 text-left cursor-pointer"
+        >
+          <span className="inline-flex items-center gap-1.5 text-xs font-serif font-bold text-[#1C140D] dark:text-[#F5EFE6]">
+            <Sliders className="w-3.5 h-3.5 text-amber-700 dark:text-[#FACC15]" />
+            <span>कस्टम ध्वनि स्तर · Customize Layers</span>
+          </span>
+          <ChevronDown className={`w-4 h-4 text-[#5C4B3B] dark:text-[#C4B9A8] transition-transform ${showCustomMix ? 'rotate-180' : ''}`} />
+        </button>
+
+        {showCustomMix && (
+          <div className="px-3.5 pb-3.5 pt-1 border-t border-amber-900/10 dark:border-[#322920] space-y-2.5">
+            <div className="flex justify-end">
+              <button
+                type="button"
+                onClick={() => layerMixer.resetLayers({ ...activePreset.defaultMix })}
+                className="min-h-[36px] px-3 rounded-full bg-[#FAF6EE] dark:bg-[#221B14] text-[11px] font-serif font-semibold text-[#78350F] dark:text-[#FEF08A] cursor-pointer"
+              >
+                Reset Mix
+              </button>
+            </div>
+            <div className="grid grid-cols-2 gap-x-3 gap-y-2.5">
+              {layerSliders.map(({ key, label, sub }) => (
+                <label key={key} className="block space-y-0.5">
+                  <div className="flex items-center justify-between text-[11px]">
+                    <span className="font-serif font-semibold text-[#1C140D] dark:text-[#F5EFE6] truncate">
+                      {label}{' '}
+                      <span className="font-normal text-[10px] text-[#6B5B4B] dark:text-[#A39686] capitalize">
+                        · {sub}
+                      </span>
+                    </span>
+                    <span
+                      ref={(el) => {
+                        layerPctRefs.current[key] = el;
+                      }}
+                      className="font-mono text-[10.5px] text-[#6B5B4B] dark:text-[#A39686] tabular-nums shrink-0"
+                    >
+                      {Math.round(genSnap.layerMix[key] * 100)}%
+                    </span>
+                  </div>
+                  <input
+                    ref={(el) => {
+                      layerInputRefs.current[key] = el;
+                    }}
+                    type="range"
+                    min={0}
+                    max={1}
+                    step={0.02}
+                    data-testid={`layer-slider-${key}`}
+                    aria-label={`${label} layer level`}
+                    aria-valuetext={`${Math.round(genSnap.layerMix[key] * 100)} percent — ${sub}`}
+                    defaultValue={genSnap.layerMix[key]}
+                    onChange={(e) => handleLayerInput(key, Number(e.target.value))}
+                    onPointerUp={(e) => commitLayerValue(key, Number((e.target as HTMLInputElement).value))}
+                    onKeyUp={(e) => commitLayerValue(key, Number((e.target as HTMLInputElement).value))}
+                    onBlur={(e) => commitLayerValue(key, Number((e.target as HTMLInputElement).value))}
+                    className="w-full h-6 accent-[#B45309] dark:accent-[#FACC15] cursor-pointer"
+                  />
+                </label>
+              ))}
+            </div>
+          </div>
         )}
       </div>
     </div>
