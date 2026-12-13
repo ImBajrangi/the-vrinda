@@ -108,6 +108,35 @@
   CDN-Cache-Control: public, max-age=86400, stale-while-revalidate=86400
   Cloudflare-CDN-Cache-Control: public, max-age=86400, stale-while-revalidate=86400
 
+# 6b. Pre-rendered Static Directory HTMLs (bypassing Worker via _routes.json)
+/ritual/*
+  Cache-Control: public, max-age=60, s-maxage=3600, stale-while-revalidate=86400
+  CDN-Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/story/*
+  Cache-Control: public, max-age=60, s-maxage=3600, stale-while-revalidate=86400
+  CDN-Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/place/*
+  Cache-Control: public, max-age=60, s-maxage=3600, stale-while-revalidate=86400
+  CDN-Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/bio/*
+  Cache-Control: public, max-age=60, s-maxage=3600, stale-while-revalidate=86400
+  CDN-Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/festivals/*
+  Cache-Control: public, max-age=60, s-maxage=3600, stale-while-revalidate=86400
+  CDN-Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/glossary/*
+  Cache-Control: public, max-age=60, s-maxage=3600, stale-while-revalidate=86400
+  CDN-Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/theme/*
+  Cache-Control: public, max-age=60, s-maxage=3600, stale-while-revalidate=86400
+  CDN-Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
 # 7. Global Security Headers
 /*
   X-Content-Type-Options: nosniff

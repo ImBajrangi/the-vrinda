@@ -134,12 +134,12 @@ def sig64(im: Image.Image) -> Image.Image:
     return im.convert("RGB").resize((64, 64), Image.Resampling.LANCZOS)
 
 
-def verify_and_transcode():
+def verify_and_transcode(src_dir: Path = SRC_DIR, curated_plates=CURATED_PLATES, default_geo: str = "Vrindavan, Mathura, Uttar Pradesh, India"):
     OUT_FULL.mkdir(parents=True, exist_ok=True)
     OUT_THUMB.mkdir(parents=True, exist_ok=True)
 
     # Build deduplication index of all existing repo plates EXCEPT slugs being regenerated
-    target_slugs = {row[1] for row in CURATED_PLATES}
+    target_slugs = {row[1] for row in curated_plates}
     repo_hashes = []
     for pat in [
         "public/assets/darshan/*.webp",
@@ -162,8 +162,9 @@ def verify_and_transcode():
     skipped = []
 
     def handle_entry(row):
-        fname, slug, label, mandir, focus_y, tag, seo_caption, keywords = row
-        src_path = SRC_DIR / fname
+        fname, slug, label, mandir, focus_y, tag, seo_caption, keywords = row[:8]
+        row_geo = row[8] if len(row) > 8 and row[8] else default_geo
+        src_path = src_dir / fname
         if not src_path.exists():
             raise FileNotFoundError(f"Missing source file: {src_path}")
 
@@ -219,13 +220,13 @@ def verify_and_transcode():
                 "height": h,
                 "tag": tag,
                 "seoCaption": seo_caption,
-                "geo": "Vrindavan, Mathura, Uttar Pradesh, India",
+                "geo": row_geo,
                 "keywords": keywords,
                 "fullBytes": full_out.stat().st_size,
                 "thumbBytes": thumb_out.stat().st_size,
             }
 
-    for row in CURATED_PLATES:
+    for row in curated_plates:
         res = handle_entry(row)
         if isinstance(res, tuple):
             skipped.append(res)
@@ -318,8 +319,8 @@ def upload_r2(local_path: Path, r2_key: str):
     return r2_key
 
 
-def main():
-    records = verify_and_transcode()
+def main(src_dir: Path = SRC_DIR, curated_plates=CURATED_PLATES, default_geo: str = "Vrindopnishad, Vrindavan, Uttar Pradesh, India"):
+    records = verify_and_transcode(src_dir=src_dir, curated_plates=curated_plates, default_geo=default_geo)
     if "--skip-upload" in sys.argv:
         return
     if not records:

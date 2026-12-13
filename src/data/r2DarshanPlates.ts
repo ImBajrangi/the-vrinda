@@ -16,6 +16,29 @@ export interface R2DarshanPlateMeta {
 
 export const R2_DARSHAN_PLATES: readonly R2DarshanPlateMeta[] = [
   {
+    "id": "r2-akrura-yamuna-darshan-sheshashayi-vishnu",
+    "src": "/media/darshan/akrura-yamuna-darshan-sheshashayi-vishnu.webp",
+    "label": "अक्रूर यमुना विष्णु दर्शन",
+    "mandir": "अक्रूर घाट, वृन्दावन मार्ग",
+    "focusY": 0.36,
+    "width": 1051,
+    "height": 1400,
+    "tag": "भागवत लीला",
+    "seoCaption": "वृन्दावन मार्ग पर यमुना स्नान करते अक्रूर जी को जल के भीतर आदि-शेष की शय्या पर देवर्षियों व नारद-प्रह्लाद से पूजित चतुर्भुज श्री महाविष्णु का दिव्य दर्शन — अक्रूर स्तुति श्रीमद्भागवत १०.४० (Akrura Beholding Four-Armed Maha-Vishnu Seated on Adi Shesha in the Yamuna).",
+    "geo": "Akrura Ghat, Vrindavan, Uttar Pradesh, India",
+    "keywords": [
+      "अक्रूर",
+      "विष्णु",
+      "शेषनाग",
+      "यमुना",
+      "भागवत",
+      "स्तुति",
+      "नारद",
+      "प्रह्लाद",
+      "दशम"
+    ]
+  },
+  {
     "id": "r2-amrit-varsha-bindu-kautuk-shyam-sundar",
     "src": "/media/darshan/amrit-varsha-bindu-kautuk-shyam-sundar.webp",
     "label": "अमृत वर्षा-बिन्दु कौतुक",
@@ -293,6 +316,29 @@ export const R2_DARSHAN_PLATES: readonly R2DarshanPlateMeta[] = [
     ]
   },
   {
+    "id": "r2-bansidhar-shyam-swarna-venu-mukut-portrait",
+    "src": "/media/darshan/bansidhar-shyam-swarna-venu-mukut-portrait.webp",
+    "label": "बंशीधर स्वर्ण-वेणु मुखारविंद",
+    "mandir": "सेवा कुञ्ज, श्री वृन्दावन धाम",
+    "focusY": 0.24,
+    "width": 959,
+    "height": 1280,
+    "tag": "वेणु माधुरी",
+    "seoCaption": "पीताम्बर उत्तरीय, स्वर्ण-मणिजड़ित मुकुट पर विराट मोरपंख एवं चम्पई कुसुम-माल धारण कर अधरों पर स्वर्ण वेणु सजाए श्यामसुन्दर का निकट मुखारविंद (Close Portrait of Lord Krishna Playing Golden Flute Under Peacock Crown).",
+    "geo": "Seva Kunj, Vrindavan, Uttar Pradesh, India",
+    "keywords": [
+      "वेणु",
+      "मुरली",
+      "बाँसुरी",
+      "बंशीधर",
+      "मुकुट",
+      "सेवाकुञ्ज",
+      "बिहारी",
+      "सारंग",
+      "बिलावल"
+    ]
+  },
+  {
     "id": "r2-bansivat-prabhat-murali-naad-krishna",
     "src": "/media/darshan/bansivat-prabhat-murali-naad-krishna.webp",
     "label": "बंशीवट प्रभात मुरली-नाद",
@@ -312,6 +358,28 @@ export const R2_DARSHAN_PLATES: readonly R2DarshanPlateMeta[] = [
       "बिलावल",
       "ललित",
       "हित चौरासी"
+    ]
+  },
+  {
+    "id": "r2-bhagavatam-balarama-gada-hala-asura-vadh",
+    "src": "/media/darshan/bhagavatam-balarama-gada-hala-asura-vadh.webp",
+    "label": "बलराम गदा-हल विजय",
+    "mandir": "श्रीमद्भागवत दशम स्कन्ध, ब्रज",
+    "focusY": 0.28,
+    "width": 1051,
+    "height": 1400,
+    "tag": "भागवत लीला",
+    "seoCaption": "ब्रज-रक्षक अनन्त-अवतार श्री बलराम जी अपने हल एवं स्वर्ण गदा द्वारा त्रिशूलधारी प्रबल असुर का संहार कर गौओं और ग्वालों की रक्षा करते हुए — श्रीमद्भागवत दशम स्कन्ध वीर रस लीला (Lord Balarama Defeating a Trident Demon with Plow and Mace).",
+    "geo": "Vrindavan, Mathura, Uttar Pradesh, India",
+    "keywords": [
+      "भागवत",
+      "दशम",
+      "स्कन्ध",
+      "बलराम",
+      "असुर",
+      "गदा",
+      "गीता",
+      "युद्ध"
     ]
   },
   {
@@ -336,6 +404,30 @@ export const R2_DARSHAN_PLATES: readonly R2DarshanPlateMeta[] = [
     ]
   },
   {
+    "id": "r2-brahma-srishti-padma-bhagavatam-tritiya-skandha",
+    "src": "/media/darshan/brahma-srishti-padma-bhagavatam-tritiya-skandha.webp",
+    "label": "चतुर्मुख ब्रह्मा पद्म-सृष्टि",
+    "mandir": "ब्रह्माण्ड सृष्टि, श्रीमद्भागवत",
+    "focusY": 0.28,
+    "width": 1093,
+    "height": 1400,
+    "tag": "भागवत सृष्टि",
+    "seoCaption": "नाभिकमल से उद्भूत सहस्रदल पद्म पर विराजमान चतुर्मुख श्री ब्रह्मा जी द्वारा नारद, वसिष्ठ, अत्रि आदि प्रजापतियों व सप्तस्वर संगीतमयी वैदिक सृष्टि का विस्तार — श्रीमद्भागवत तृतीय स्कन्ध दर्शन (Four-Headed Brahma on Blooming Lotus Depicting Vedic Creation).",
+    "geo": "Vrindavan, Mathura, Uttar Pradesh, India",
+    "keywords": [
+      "ब्रह्मा",
+      "सृष्टि",
+      "कमल",
+      "भागवत",
+      "नारद",
+      "वसिष्ठ",
+      "अत्रि",
+      "वेद",
+      "राग",
+      "सप्तक"
+    ]
+  },
+  {
     "id": "r2-braj-rangotsav-holi-gulal-krishna-celebration",
     "src": "/media/darshan/braj-rangotsav-holi-gulal-krishna-celebration.webp",
     "label": "ब्रज रंगोत्सव गुलाल श्याम",
@@ -356,6 +448,29 @@ export const R2_DARSHAN_PLATES: readonly R2DarshanPlateMeta[] = [
       "गुलाल",
       "बसंत",
       "उत्सव"
+    ]
+  },
+  {
+    "id": "r2-chaturbhuja-narayana-darshan-gokul-krishna",
+    "src": "/media/darshan/chaturbhuja-narayana-darshan-gokul-krishna.webp",
+    "label": "चतुर्भुज नारायण दर्शन",
+    "mandir": "श्री मथुरा-गोकुल प्राकट्य लीला",
+    "focusY": 0.24,
+    "width": 1049,
+    "height": 1400,
+    "tag": "भगवद्दर्शन",
+    "seoCaption": "शंख, पद्म, कौमोदकी गदा एवं हृद्-ज्योति सुदर्शन धारण किए पीताम्बरधारी चतुर्भुज श्री कृष्ण-नारायण का दिव्य प्राकट्य दर्शन (Four-Armed Chaturbhuja Narayana Form Revealed by Lord Krishna Holding Conch, Lotus and Mace).",
+    "geo": "Mathura, Uttar Pradesh, India",
+    "keywords": [
+      "नारायण",
+      "चतुर्भुज",
+      "शंख",
+      "गदा",
+      "कमल",
+      "भागवत",
+      "गीता",
+      "विश्वरूप",
+      "विष्णु"
     ]
   },
   {
@@ -788,6 +903,28 @@ export const R2_DARSHAN_PLATES: readonly R2DarshanPlateMeta[] = [
     ]
   },
   {
+    "id": "r2-krishna-balarama-dauji-gwal-samvad-vrindavan",
+    "src": "/media/darshan/krishna-balarama-dauji-gwal-samvad-vrindavan.webp",
+    "label": "दाऊ-कन्हैया मधुवन संवाद",
+    "mandir": "मधुवन-वृन्दावन गोचारण वन",
+    "focusY": 0.26,
+    "width": 1051,
+    "height": 1400,
+    "tag": "ग्वाल लीला",
+    "seoCaption": "मधुवन के शांत कुञ्ज शिलाखण्ड पर विराजमान बड़े भैया श्री दाऊजी बलराम एवं मुरली-वाण-धर बाल श्री कृष्ण का स्नेहपूर्ण ग्वाल-संवाद दर्शन (Krishna and Elder Brother Balarama Resting Together Amid Vrindavan Woods).",
+    "geo": "Madhuvan, Mathura, Uttar Pradesh, India",
+    "keywords": [
+      "बलराम",
+      "दाऊ",
+      "सखा",
+      "संवाद",
+      "गोचारण",
+      "मधुवन",
+      "ग्वाल",
+      "सूरसागर"
+    ]
+  },
+  {
     "id": "r2-kusum-titli-madhurya-nikunj-gopala",
     "src": "/media/darshan/kusum-titli-madhurya-nikunj-gopala.webp",
     "label": "कुसुम-तितली निकुञ्ज माधुरी",
@@ -825,6 +962,29 @@ export const R2_DARSHAN_PLATES: readonly R2DarshanPlateMeta[] = [
       "अष्टयाम",
       "सेवा",
       "सारंग"
+    ]
+  },
+  {
+    "id": "r2-maan-leela-shri-radha-manohar-krishna",
+    "src": "/media/darshan/maan-leela-shri-radha-manohar-krishna.webp",
+    "label": "मान-भञ्जन प्रणय लीला",
+    "mandir": "मानगढ़ मन्दिर, श्री बरसाना धाम",
+    "focusY": 0.32,
+    "width": 1056,
+    "height": 1400,
+    "tag": "मान लीला",
+    "seoCaption": "बरसाना राजप्रासाद के पुष्प-सरोवर आँगन में मानिनी श्री किशोरी जी को कर-कमल उठाकर सखियों सहित मनाते श्यामसुन्दर — दिव्य मान-भञ्जन लीला दर्शन (Lord Krishna Playfully Appeasing Shri Radha During Maan Leela in Barsana Courtyard).",
+    "geo": "Barsana, Mathura, Uttar Pradesh, India",
+    "keywords": [
+      "मान",
+      "प्रणय",
+      "राधा",
+      "बरसाना",
+      "हित",
+      "चौरासी",
+      "बयालीस",
+      "सखी",
+      "केलिमाल"
     ]
   },
   {
@@ -1087,6 +1247,28 @@ export const R2_DARSHAN_PLATES: readonly R2DarshanPlateMeta[] = [
     ]
   },
   {
+    "id": "r2-parikshit-shukadev-bhagavatam-sabha-katha",
+    "src": "/media/darshan/parikshit-shukadev-bhagavatam-sabha-katha.webp",
+    "label": "श्रीमद्भागवत कथा व्यासपीठ",
+    "mandir": "शुकताल व नैमिषारण्य तीर्थ",
+    "focusY": 0.36,
+    "width": 1051,
+    "height": 1400,
+    "tag": "भागवत कथा",
+    "seoCaption": "पावन सरिता तट स्थित दिव्य राजसभामण्डप के व्यासपीठ पर विराजमान श्री शुकदेव जी एवं ऋषि-राजन गण द्वारा श्रीमद्भागवत महापुराण श्रवण — भक्ति-ज्ञान सप्ताह कथा दर्शन (Sacred Discourse Sabha of Shrimad Bhagavatam Katha).",
+    "geo": "Shuktal, Muzaffarnagar, Uttar Pradesh, India",
+    "keywords": [
+      "भागवत",
+      "शुकदेव",
+      "परीक्षित",
+      "कथा",
+      "व्यास",
+      "स्कन्ध",
+      "पुराण",
+      "सत्संग"
+    ]
+  },
+  {
     "id": "r2-pavan-lahar-mayur-pankh-sparsh-krishna",
     "src": "/media/darshan/pavan-lahar-mayur-pankh-sparsh-krishna.webp",
     "label": "पवन-लहर मयूर-चन्द्रिका",
@@ -1207,6 +1389,52 @@ export const R2_DARSHAN_PLATES: readonly R2DarshanPlateMeta[] = [
       "झरोखा",
       "हृदय",
       "कन्हैया"
+    ]
+  },
+  {
+    "id": "r2-radha-kripa-acharya-bhakta-vatsalya-vrindavan",
+    "src": "/media/darshan/radha-kripa-acharya-bhakta-vatsalya-vrindavan.webp",
+    "label": "श्री राधा कृपा भक्त-वत्सल",
+    "mandir": "श्री वृन्दावन रसिक संत कुटी",
+    "focusY": 0.26,
+    "width": 1123,
+    "height": 1400,
+    "tag": "संत चरित्र",
+    "seoCaption": "भक्त-वत्सला श्री राधारानी नाम-जप रत विनम्र वैष्णव रसिक संत के शीश पर स्वयं अपनी स्वर्णिम चुनरी का आवरण ओढ़ाती हुईं — श्री राधा कृपा कटाक्ष दर्शन (Compassionate Shri Radha Covering a Devoted Vrindavan Vaishnava Saint with Her Sacred Odhani).",
+    "geo": "Vrindavan, Mathura, Uttar Pradesh, India",
+    "keywords": [
+      "कृपा",
+      "संत",
+      "राधा",
+      "भक्त",
+      "नाम",
+      "साधना",
+      "चरित्र",
+      "राधावल्लभ",
+      "हरिदास"
+    ]
+  },
+  {
+    "id": "r2-radha-krishna-nikunj-prasad-bhog-seva",
+    "src": "/media/darshan/radha-krishna-nikunj-prasad-bhog-seva.webp",
+    "label": "निकुञ्ज भोग प्रसादी",
+    "mandir": "श्री निकुञ्ज महल, वृन्दावन धाम",
+    "focusY": 0.26,
+    "width": 1051,
+    "height": 1400,
+    "tag": "निकुञ्ज विहार",
+    "seoCaption": "पुष्प-मंडप के तले स्वर्ण सिंहासन पर विराजित श्री राधा रानी अपने कर-कमलों से नन्दनन्दन श्यामसुन्दर को मोदक-प्रसादी अर्पण करती हुईं — मधुर अष्टयाम भोग सेवा दर्शन (Shri Radha Offering Modak Prasad to Lord Krishna in Floral Nikunj Pavilion).",
+    "geo": "Vrindavan, Mathura, Uttar Pradesh, India",
+    "keywords": [
+      "भोग",
+      "प्रसादी",
+      "राधा",
+      "कृष्ण",
+      "निकुंज",
+      "युगल",
+      "हित",
+      "केलिमाल",
+      "अष्टयाम"
     ]
   },
   {
@@ -2890,6 +3118,29 @@ export const R2_DARSHAN_PLATES: readonly R2DarshanPlateMeta[] = [
     ]
   },
   {
+    "id": "r2-vansivat-kadamba-yugal-shyam-radha-peacock",
+    "src": "/media/darshan/vansivat-kadamba-yugal-shyam-radha-peacock.webp",
+    "label": "वंशीवट कदम्ब युगल छवि",
+    "mandir": "श्री वंशीवट, वृन्दावन धाम",
+    "focusY": 0.26,
+    "width": 1049,
+    "height": 1400,
+    "tag": "वेणु माधुरी",
+    "seoCaption": "पुष्पित कदम्ब वृक्ष तले यमुना तीर पर मयूर, हंस एवं सुरभि गौओं के संग वंशी वादन करते श्री राधा-श्यामसुन्दर का युगल दर्शन (Divine Pair Shri Radha Krishna Beneath Blooming Kadamba at Vansivat by the Yamuna).",
+    "geo": "Vansivat, Vrindavan, Uttar Pradesh, India",
+    "keywords": [
+      "वंशीवट",
+      "कदम्ब",
+      "युगल",
+      "राधा",
+      "मोर",
+      "गौ",
+      "यमुना",
+      "वेणु",
+      "रास"
+    ]
+  },
+  {
     "id": "r2-varsha-bhiga-mor-pankh-karuna-krishna",
     "src": "/media/darshan/varsha-bhiga-mor-pankh-karuna-krishna.webp",
     "label": "पावस-भीगा मयूर-पंख स्नेह",
@@ -2966,6 +3217,28 @@ export const R2_DARSHAN_PLATES: readonly R2DarshanPlateMeta[] = [
       "मल्हार",
       "वनबिहारी",
       "वृन्दावन"
+    ]
+  },
+  {
+    "id": "r2-yamuna-kadamba-jal-krida-krishna-sakha",
+    "src": "/media/darshan/yamuna-kadamba-jal-krida-krishna-sakha.webp",
+    "label": "कदम्ब-यमुना जल क्रीड़ा",
+    "mandir": "कालीदह घाट, श्री वृन्दावन",
+    "focusY": 0.34,
+    "width": 1051,
+    "height": 1400,
+    "tag": "यमुना लीला",
+    "seoCaption": "कालिन्दी यमुना के तट पर झुके कदम्ब वृक्ष की डाल पर बैठकर ग्वाल सखाओं संग आनंदमयी जल-क्रीड़ा करते श्यामसुन्दर — श्रीमद्भागवत ब्रज लीला दर्शन (Lord Krishna Splashing Yamuna Waters with Cowherd Friends from a Kadamba Bough).",
+    "geo": "Kaliya Ghat, Vrindavan, Uttar Pradesh, India",
+    "keywords": [
+      "यमुना",
+      "कदम्ब",
+      "जल",
+      "सखा",
+      "कालीदह",
+      "वृन्दावन",
+      "ग्वाल",
+      "सूरसागर"
     ]
   },
   {

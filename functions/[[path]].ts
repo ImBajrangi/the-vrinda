@@ -5,24 +5,41 @@
  * dynamic JSON-LD Schema.org graphs, and staging noindex protection for the-vrinda.pages.dev.
  */
 
-import chapterSnippetsData from '../src/data/chapterSnippets.json';
 import canonicalGranthasData from '../src/data/canonicalGranthas.json';
 import canonicalSaintsData from '../src/data/canonicalSaints.json';
-import padaSnippetsData from '../src/data/padaSnippetsEdge.json';
-import padaAliasesData from '../src/data/padaAliases.json';
-import legacySlugRedirectsData from '../src/data/legacySlugRedirects.json';
 import sectionRedirectsData from '../src/data/sectionRedirects.json';
 import topicalGuidesMetaData from '../src/data/topicalGuidesMeta.json';
-import ritualsIndexData from '../public/data/rituals/index.json';
-import placesIndexData from '../public/data/places/index.json';
-import storiesIndexData from '../public/data/stories/index.json';
-import biosIndexData from '../public/data/biographies/index.json';
-import ragaIndexData from '../src/data/ragaIndex.json';
-import themeHubsData from '../src/data/themeHubs.json';
 import brajGlossaryData from '../src/data/brajGlossary.json';
-import ritualMetaData from '../src/data/ritualMeta.json';
-import placeMetaData from '../src/data/placeMeta.json';
 import edgeCacheVersionData from '../src/data/edgeCacheVersion.json';
+import celebratedPadasData from '../src/data/celebratedPadas.json';
+import {
+  buildPadBackchainLinksAsync as buildLazyPadBackchains,
+} from './edgeBackchains';
+import {
+  fetchMatchedSaintSlice,
+  loadBioEntry,
+  loadBioKeys,
+  loadEpicChapterList,
+  loadEpicChapterSnippet,
+  loadGranthaCrawlMeta,
+  loadGranthaCrawlPage,
+  loadPadThemes,
+  loadPlaceEntry,
+  loadRagaDetail,
+  loadRagasMeta,
+  loadRitualEntry,
+  loadSaintsDir,
+  loadStoryEntry,
+  loadThemeItem,
+  loadThemesMeta,
+  lookupLegacyRedirectTarget,
+  lookupPadaTupleDirect,
+  matchSaintDirEntries,
+  recoverMissingPadSlugAsync,
+  resolveAliasChain,
+  resolvePadDirectOrAlias,
+  type PadaSnippetTuple,
+} from './edgeDataLoaders';
 import { FESTIVALS_BY_SLUG, FESTIVALS_LIST } from '../src/data/festivalsData';
 import { KNOWLEDGE_CATALOG } from '../src/data/knowledgeCatalog';
 import { stripSaintHonorifics, compactSaintKey, toAsciiSlug, transliterateDevanagari } from '../src/utils/transliterate';
@@ -260,72 +277,17 @@ function buildCachedRedirect(targetUrl: string, status = 301): Response {
   });
 }
 
-function normPadKey(s: string): string {
-  return s
-    .toLowerCase()
-    .replace(/^[-_]+/, '')
-    .replace(/\.+$/, '')
-    .replace(/-[0-9a-f]{4,8}$/i, '')
-    .replace(/(?:his-holiness|murali-?av[ai]?tar|lalita-?av[ai]?tar|vishakya-?av[ai]?tar|pad-?written-?by|kirtan-?written-?by|quote-?by|from)-/g, '')
-    .replace(/shri-?/g, 'sri')
-    .replace(/sri-?/g, 'sri')
-    .replace(/hita-?/g, 'hit')
-    .replace(/hariv[ai]?nsh/g, 'hrbns')
-    .replace(/ch[ae]tur(?:asi)?|chaurasi/g, 'chrs')
-    .replace(/bayal(?:is|ees)|byal(?:is|ees)/g, 'byl')
-    .replace(/l(?:ee|i)la/g, 'll')
-    .replace(/dhruv[ai]?das/g, 'dhrvds')
-    .replace(/anand[ai]?ghan/g, 'nndgn')
-    .replace(/par[ai]?man[an]+d[a]?/g, 'prmnnd')
-    .replace(/kripalu-?ji(?:-?maharaj[a]?)?/g, 'krplj')
-    .replace(/vrish[ai]?bhanu?/g, 'brsbhn')
-    .replace(/v|w/g, 'b')
-    .replace(/ph/g, 'f')
-    .replace(/sh/g, 's')
-    .replace(/ae|ai|ay|ey|ei/g, 'e')
-    .replace(/au|ou|ao/g, 'o')
-    .replace(/[aeiouyw,-]+/g, '')
-    .replace(/(.)\1+/g, '$1');
-}
-
-function recoverMissingPadSlug(rawId: string): string | null {
-  const clean = rawId.trim().replace(/^-+/, '').replace(/\.+$/, '');
-  const noHash = clean.replace(/-[0-9a-f]{4,8}$/i, '');
-  const legRedirects = legacySlugRedirectsData as Record<string, string>;
-  const candidates = [clean, noHash, clean.toLowerCase(), noHash.toLowerCase()];
-  for (const c of candidates) {
-    if (!c) continue;
-    const rawMapped = legRedirects[c] || padaAliasesObj[c] || (padaSnippetsObj[c] ? c : null);
-    const hit = rawMapped ? (padaAliasesObj[rawMapped] || rawMapped) : null;
-    if (hit && padaSnippetsObj[hit]) return hit;
-  }
-
-  const keys = Object.keys(padaSnippetsObj);
-  if (noHash.length >= 24) {
-    const lowerNoHash = noHash.toLowerCase();
-    const prefixLen = Math.min(48, lowerNoHash.length);
-    const prefix = lowerNoHash.slice(0, prefixLen);
-    const prefMatch = keys.find(
-      (k) => k.startsWith(prefix) || (k.length >= 24 && lowerNoHash.startsWith(k))
-    );
-    if (prefMatch) return prefMatch;
-  }
-
-  const hasNonAscii = /[^\x00-\x7F]/.test(noHash);
-  const asciiSource = hasNonAscii ? toAsciiSlug(noHash) : noHash;
-  const sk = normPadKey(asciiSource);
-  if (sk.length >= 20) {
-    const skPrefix = sk.slice(0, Math.min(28, sk.length));
-    const skTail = hasNonAscii && sk.length >= 22 ? sk.slice(Math.min(8, Math.floor(sk.length * 0.3))) : '';
-    for (const k of keys) {
-      const kSk = normPadKey(k);
-      if (kSk === sk || (kSk.length >= 20 && (kSk.startsWith(skPrefix) || sk.startsWith(kSk)))) {
-        return k;
-      }
-      if (skTail.length >= 16 && kSk.length >= 20 && kSk[0] === sk[0] && kSk.includes(skTail)) {
-        return k;
-      }
-    }
+async function resolveAnyPadBySlug(
+  rawId: string,
+  requestUrl: string,
+  env: EdgeEnv
+): Promise<{ slug: string; tuple: PadaSnippetTuple } | null> {
+  const direct = await resolvePadDirectOrAlias(rawId, requestUrl, env);
+  if (direct) return direct;
+  const recovered = await recoverMissingPadSlugAsync(rawId, requestUrl, env);
+  if (recovered) {
+    const tup = await lookupPadaTupleDirect(recovered, requestUrl, env);
+    if (tup) return { slug: recovered, tuple: tup };
   }
   return null;
 }
@@ -492,35 +454,7 @@ const EPIC_SECTIONS: Record<string, Array<{ slug: string; name: string; subtitle
   ],
 };
 
-function getEpicChapterList(granthaId: string, sectionSlug?: string) {
-  const prefix = `${granthaId}:`;
-  const rows: Array<{ id: string; chapterName: string; verseCount: number; openingVerse: string }> = [];
-  for (const [k, raw] of Object.entries(CHAPTER_SNIPPETS)) {
-    if (!k.startsWith(prefix)) continue;
-    const ch = raw as any;
-    const id = ch.chapterId || k.slice(prefix.length);
-    if (sectionSlug && !id.startsWith(`${sectionSlug}-`)) continue;
-    rows.push({
-      id,
-      chapterName: ch.chapterName || id,
-      verseCount: ch.verseCount || 0,
-      openingVerse: ch.openingVerse || '',
-    });
-  }
-  const secOrder = EPIC_SECTIONS[granthaId] || [];
-  const secRank = new Map(secOrder.map((s, idx) => [s.slug, idx]));
-  rows.sort((a, b) => {
-    const aSec = secOrder.find((s) => a.id.startsWith(`${s.slug}-`))?.slug || '';
-    const bSec = secOrder.find((s) => b.id.startsWith(`${s.slug}-`))?.slug || '';
-    const ra = secRank.has(aSec) ? secRank.get(aSec)! : 999;
-    const rb = secRank.has(bSec) ? secRank.get(bSec)! : 999;
-    if (ra !== rb) return ra - rb;
-    const na = parseInt(a.id.match(/(\d+)$/)?.[1] || '0', 10);
-    const nb = parseInt(b.id.match(/(\d+)$/)?.[1] || '0', 10);
-    return na - nb;
-  });
-  return rows;
-}
+// Epic chapter lists are pre-sorted at build time under /data/edge/chapters/<epic>/list.json
 
 function extractChapterSampleTitle(openingVerse: string, fallbackName: string): string {
   const parts = String(openingVerse || '')
@@ -544,9 +478,6 @@ const saintsList: any[] = Array.isArray(canonicalSaintsData)
 const granthasList: any[] = Array.isArray(canonicalGranthasData)
   ? canonicalGranthasData
   : (canonicalGranthasData as any)?.default || [];
-
-const snippetsObj: Record<string, any> =
-  (chapterSnippetsData as any)?.default || chapterSnippetsData || {};
 
 const GRANTHAS_MAP = new Map<string, { id: string; name: string; author: string; description: string; category?: string }>();
 for (const g of granthasList) {
@@ -597,76 +528,15 @@ function resolveEdgeSaint(raw: string | null | undefined) {
   return undefined;
 }
 
-const CHAPTER_SNIPPETS = snippetsObj as Record<string, {
-  granthaId: string;
-  granthaName: string;
-  author: string;
-  chapterId: string;
-  chapterName: string;
-  section?: string;
-  verseCount: number;
-  openingVerse: string;
-}>;
-
-const padaSnippetsObj: Record<string, [string, string, string, string, string?, string?, string?, string?]> =
-  (padaSnippetsData as any)?.default || padaSnippetsData || {};
-
-const padaAliasesObj: Record<string, string> =
-  (padaAliasesData as any)?.default || padaAliasesData || {};
-
-const ragaIndexObj: Record<string, { name: string; padas: string[] }> =
-  (ragaIndexData as any)?.default || ragaIndexData || {};
-
-const themeHubsObj: Record<string, { slug: string; nameDevanagari: string; nameEnglish: string; description: string; padas: string[] }> =
-  (themeHubsData as any)?.default || themeHubsData || {};
-
 const brajGlossaryList: { id: string; term: string; transliteration: string; meaningDevanagari: string; context?: string }[] =
   Array.isArray(brajGlossaryData) ? brajGlossaryData : (brajGlossaryData as any)?.default || [];
 const GLOSSARY_MAP = new Map(brajGlossaryList.map((g) => [g.id, g]));
 
-const ritualMetaObj: Record<string, { durationMinutes?: number; pujaVidhi?: { timing?: string; requiredItems?: string[]; steps?: string[]; benefits?: string } }> =
-  (ritualMetaData as any)?.default || ritualMetaData || {};
-
-const placeMetaObj: Record<string, { darshanTimings?: { morning?: { open: string; close: string; aartiName?: string }; evening?: { open: string; close: string; aartiName?: string }; specialNotes?: string }; coordinates?: { lat: number; lng: number } }> =
-  (placeMetaData as any)?.default || placeMetaData || {};
-
 const PRERENDERED_GRANTHA_IDS = new Set(granthasList.map((g: any) => g.id).filter(Boolean));
 const PRERENDERED_SAINT_SLUGS = new Set(saintsList.map((s: any) => s.slug || s.id).filter(Boolean));
-const PRERENDERED_RAGA_SLUGS = new Set(
-  Object.entries(ragaIndexObj)
-    .sort((a, b) => (b[1].padas?.length || 0) - (a[1].padas?.length || 0))
-    .slice(0, 40)
-    .map(([slug]) => slug)
-);
-const PRERENDERED_THEME_SLUGS = new Set(Object.keys(themeHubsObj));
-const RAGA_NAME_TO_SLUG_MAP = new Map<string, string>();
-for (const [rSlug, rData] of Object.entries(ragaIndexObj)) {
-  if (rData?.name) {
-    RAGA_NAME_TO_SLUG_MAP.set(rData.name.trim().toLowerCase(), rSlug);
-  }
-}
-const PAD_TO_THEMES_MAP = new Map<string, { slug: string; nameDevanagari: string; nameEnglish: string }[]>();
-for (const theme of Object.values(themeHubsObj)) {
-  if (!theme?.slug || !Array.isArray(theme.padas)) continue;
-  for (const pSlug of theme.padas) {
-    let arr = PAD_TO_THEMES_MAP.get(pSlug);
-    if (!arr) {
-      arr = [];
-      PAD_TO_THEMES_MAP.set(pSlug, arr);
-    }
-    if (arr.length < 4) {
-      arr.push({
-        slug: theme.slug,
-        nameDevanagari: theme.nameDevanagari,
-        nameEnglish: theme.nameEnglish,
-      });
-    }
-  }
-}
-const CELEBRATED_PAD_SLUGS = Object.entries(padaSnippetsObj)
-  .filter(([, tuple]) => tuple[2] === 'hit-chaurasi' || tuple[2] === 'kelimal')
-  .slice(0, 100)
-  .map(([slug]) => slug);
+const CELEBRATED_PAD_SLUGS: string[] = Array.isArray(celebratedPadasData)
+  ? celebratedPadasData
+  : (celebratedPadasData as any)?.default || [];
 const PRERENDERED_PAD_SLUGS = new Set([
   'radheju-merau-janam-sudharau',
   'shri-radha-kripa-kataksha-stotram',
@@ -688,26 +558,6 @@ const SECTION_REDIRECTS = (
   biographies?: Record<string, string>;
   saints?: Record<string, string>;
 };
-
-const RITUALS_MAP = new Map<string, any>();
-for (const item of ((ritualsIndexData as any)?.items || [])) {
-  if (item.slug) RITUALS_MAP.set(item.slug, item);
-}
-
-const PLACES_MAP = new Map<string, any>();
-for (const item of ((placesIndexData as any)?.items || [])) {
-  if (item.slug) PLACES_MAP.set(item.slug, item);
-}
-
-const STORIES_MAP = new Map<string, any>();
-for (const item of ((storiesIndexData as any)?.items || [])) {
-  if (item.slug) STORIES_MAP.set(item.slug, item);
-}
-
-const BIOS_MAP = new Map<string, any>();
-for (const item of ((biosIndexData as any)?.items || [])) {
-  if (item.slug) BIOS_MAP.set(item.slug, item);
-}
 
 function safeDecodeURIComponent(value: string): string {
   if (!value) return '';
@@ -739,109 +589,7 @@ function notFoundResponse(message = 'Not Found'): Response {
   );
 }
 
-const granthaCrawlMap: Record<string, [string, string][]> = {};
-const saintCrawlMap: Record<string, [string, string][]> = {};
-let isCrawlIndexed = false;
-
-function ensureCrawlIndex() {
-  if (isCrawlIndexed) return;
-  for (const [slug, item] of Object.entries(padaSnippetsObj)) {
-    const title = item[0];
-    const author = item[1];
-    const granthaId = item[2];
-    if (granthaId) {
-      if (!granthaCrawlMap[granthaId]) granthaCrawlMap[granthaId] = [];
-      granthaCrawlMap[granthaId].push([slug, title]);
-    }
-    if (author) {
-      if (!saintCrawlMap[author]) saintCrawlMap[author] = [];
-      saintCrawlMap[author].push([slug, title]);
-    }
-  }
-  isCrawlIndexed = true;
-}
-
-interface BackchainItem {
-  slug: string;
-  title: string;
-  reason: string;
-}
-
-function hashSlug32(s: string): number {
-  let h = 2166136261;
-  for (let i = 0; i < s.length; i++) {
-    h ^= s.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return h >>> 0;
-}
-
-function buildPadBackchainLinks(
-  currentSlug: string,
-  granthaId: string,
-  granthaLabel: string,
-  padAuthor: string,
-  ragName: string
-): BackchainItem[] {
-  ensureCrawlIndex();
-  const seen = new Set<string>([currentSlug]);
-  const results: BackchainItem[] = [];
-  const pushItem = (slug: string, title: string, reason: string) => {
-    const eff = padaAliasesObj[slug] || slug;
-    if (!eff || seen.has(eff) || !padaSnippetsObj[eff]) return;
-    seen.add(eff);
-    results.push({ slug: eff, title: title || padaSnippetsObj[eff][0], reason });
-  };
-
-  // 1. Bidirectional small-world expander window within Grantha (-2,-1,+1,+2,+7,+29,+97,+313)
-  const gList = (granthaId && granthaCrawlMap[granthaId]) || [];
-  if (gList.length > 1) {
-    const pos = gList.findIndex(([s]) => s === currentSlug);
-    const anchor = pos >= 0 ? pos : hashSlug32(currentSlug) % gList.length;
-    const strides = [-2, -1, 1, 2, 7, 29, 97, 313];
-    for (const st of strides) {
-      if (results.length >= 6) break;
-      const idx = ((anchor + st) % gList.length + gList.length) % gList.length;
-      const [s, t] = gList[idx];
-      pushItem(s, t, `${granthaLabel} • क्रमबद्ध शृंखला`);
-    }
-  }
-
-  // 2. Same-saint cross-Grantha backchain
-  const sList = (padAuthor && saintCrawlMap[padAuthor]) || [];
-  if (sList.length > 1) {
-    const h = hashSlug32(currentSlug);
-    for (let i = 0; i < Math.min(sList.length, 4) && results.length < 9; i++) {
-      const idx = (h + i * 7 + 1) % sList.length;
-      const [s, t] = sList[idx];
-      pushItem(s, t, `${padAuthor} • वाणी शृंखला`);
-    }
-  }
-
-  // 3. Same-Raga acoustic backchain across poets
-  const ragaSlug = ragName ? RAGA_NAME_TO_SLUG_MAP.get(ragName.trim().toLowerCase()) : undefined;
-  const ragaPadas = ragaSlug ? ragaIndexObj[ragaSlug]?.padas : undefined;
-  if (ragaPadas && ragaPadas.length > 1) {
-    const h = hashSlug32(currentSlug);
-    for (let i = 0; i < Math.min(ragaPadas.length, 4) && results.length < 11; i++) {
-      const rSlug = ragaPadas[(h + i * 5 + 3) % ragaPadas.length];
-      pushItem(rSlug, '', `राग ${ragName} • रागानुबंध`);
-    }
-  }
-
-  // 4. Same-Theme spiritual backchain across corpus
-  const themes = PAD_TO_THEMES_MAP.get(currentSlug) || [];
-  if (themes.length > 0 && results.length < 12) {
-    const tPadas = themeHubsObj[themes[0].slug]?.padas;
-    if (tPadas && tPadas.length > 1) {
-      const h = hashSlug32(currentSlug);
-      const tSlug = tPadas[(h + 11) % tPadas.length];
-      pushItem(tSlug, '', `${themes[0].nameDevanagari} • विषय शृंखला`);
-    }
-  }
-
-  return results;
-}
+// BackchainItem type lives in ./edgeBackchains
 
 const SAINT_KNOWLEDGE_GRAPH: Record<string, string[]> = {
   'swami-haridas': [
@@ -980,9 +728,14 @@ function normalizeEpicChapterSlug(granthaId: string, chapterId: string): string 
   return ch;
 }
 
-function getChapterSnippet(granthaId: string, chapterId: string) {
+async function getChapterSnippetAsync(
+  granthaId: string,
+  chapterId: string,
+  requestUrl: string,
+  env: EdgeEnv
+) {
   const norm = normalizeEpicChapterSlug(granthaId, chapterId);
-  return CHAPTER_SNIPPETS[`${granthaId}:${norm}`] || CHAPTER_SNIPPETS[`${granthaId}:${chapterId}`] || null;
+  return loadEpicChapterSnippet(granthaId, norm, chapterId, requestUrl, env);
 }
 
 function mapPadToEpicChapter(padId: string): { grantha: string; chapter: string; verseId: string } | null {
@@ -1155,20 +908,51 @@ export const onRequest: PagesFunction<Env> = async (context) => {
   const hostLower = reqUrl.hostname.toLowerCase();
   const isStagingHost = hostLower.endsWith('.pages.dev') || hostLower.includes('vercel.app');
   const isCacheableMethod = request.method === 'GET' || request.method === 'HEAD';
+  const pathnameLower = reqUrl.pathname.toLowerCase();
+
+  // Short-circuit vulnerability scanner probes at <0.05 ms CPU with zero asset/R2 lookups
+  if (
+    pathnameLower.endsWith('.php') ||
+    pathnameLower.endsWith('.asp') ||
+    pathnameLower.endsWith('.aspx') ||
+    pathnameLower.endsWith('.cgi') ||
+    pathnameLower.startsWith('/wp-') ||
+    pathnameLower === '/.env' ||
+    pathnameLower.startsWith('/.git')
+  ) {
+    return notFoundResponse('Not Found');
+  }
 
   const wantsMarkdown = shouldServeMarkdown(request);
-  let edgeCache: any = null;
+  const bypassEdgeCache = reqUrl.searchParams.get('nocache') === '1';
+  let edgeCache: Cache | null = null;
   let cacheKey: Request | null = null;
-  if (isCacheableMethod && !isStagingHost && typeof caches !== 'undefined' && (caches as any).default) {
+  if (
+    isCacheableMethod &&
+    !isStagingHost &&
+    !bypassEdgeCache &&
+    !pathnameLower.startsWith('/api/') &&
+    pathnameLower !== '/mcp' &&
+    typeof caches !== 'undefined' &&
+    (caches as any).default
+  ) {
     try {
-      edgeCache = (caches as any).default;
+      edgeCache = (caches as any).default as Cache;
       const cacheUrl = new URL(reqUrl.toString());
+      const allowedParams = new Set([
+        'pad', 'grantha', 'author', 'chapter', 'verse', 'tab', 'q', 'slug', 'url', 'v', 'theme', 'key', 'page',
+      ]);
       for (const key of Array.from(cacheUrl.searchParams.keys())) {
-        if (/^(?:utm_|fbclid$|gclid$|_gl$|mc_)/i.test(key)) {
+        if (!allowedParams.has(key)) {
           cacheUrl.searchParams.delete(key);
         }
       }
       if (wantsMarkdown) cacheUrl.searchParams.set('_fmt', 'md');
+      // Partition homepage cache key by IST date so daily Panchang refreshes automatically at midnight IST
+      if (pathnameLower === '/') {
+        const istDate = new Date(Date.now() + 19800000).toISOString().slice(0, 10);
+        cacheUrl.searchParams.set('_d', istDate);
+      }
       cacheUrl.searchParams.set('_ecv', EDGE_CACHE_VERSION);
       cacheKey = new Request(cacheUrl.toString(), { method: 'GET' });
       const cachedHit: Response | undefined = await edgeCache.match(cacheKey);
@@ -1190,13 +974,15 @@ export const onRequest: PagesFunction<Env> = async (context) => {
     edgeCache &&
     cacheKey &&
     request.method === 'GET' &&
-    (response.status === 200 || response.status === 301) &&
+    (response.status === 200 || response.status === 301 || response.status === 404) &&
     !response.headers.get('Cache-Control')?.includes('no-store')
   ) {
     try {
       const outHeaders = new Headers(response.headers);
       if (response.status === 301 && !outHeaders.get('Cache-Control')) {
         outHeaders.set('Cache-Control', 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800');
+      } else if (response.status === 404 && !outHeaders.get('Cache-Control')) {
+        outHeaders.set('Cache-Control', 'public, max-age=300, s-maxage=3600');
       }
       outHeaders.set('X-Vrind-Edge-Cache', 'MISS');
       const finalResponse = new Response(response.body, {
@@ -1356,7 +1142,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     return handleMusicApi(request, context.env, context);
   }
 
-  const agentCtx = {
+  const buildLazyAgentCtx = () => ({
     pathname,
     origin: canonicalBaseDomain,
     isPathDomain,
@@ -1365,26 +1151,71 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     epicsMeta: EPICS_META,
     granthasList,
     saintsList,
-    padaSnippets: padaSnippetsObj,
-    padaAliases: padaAliasesObj,
-    chapterSnippets: CHAPTER_SNIPPETS,
-    recoverMissingPadSlug,
-  };
-  const agentResponse = await handleAgentMcpRequest(request, agentCtx);
-  if (agentResponse) {
-    return agentResponse;
-  }
-  const posterEmbedRes = handlePosterAndEmbedRequest(request, {
-    padaSnippets: padaSnippetsObj,
-    padaAliases: padaAliasesObj,
-    celebratedSlugs: CELEBRATED_PAD_SLUGS,
-    granthasMap: GRANTHAS_MAP,
-    resolveDarshanPlate: (opts) => resolveDarshanChoicesForContent(opts).recommended,
-    formatSlug,
-    baseDomain: bhavCanonicalDomain,
+    resolvePadBySlug: (rawSlug: string) => resolveAnyPadBySlug(rawSlug, request.url, context.env),
+    resolveChapterByKey: async (granthaId: string, chapterId: string) => {
+      const direct = await getChapterSnippetAsync(granthaId, chapterId, request.url, context.env);
+      if (direct) return direct;
+      const list = await loadEpicChapterList(granthaId, undefined, request.url, context.env);
+      const hit = list.find((c) => c.id === chapterId || c.id.endsWith(`-${chapterId}`));
+      return hit ? await getChapterSnippetAsync(granthaId, hit.id, request.url, context.env) : null;
+    },
   });
-  if (posterEmbedRes) {
-    return posterEmbedRes;
+
+  if (
+    pathname === '/mcp' ||
+    pathname.startsWith('/.well-known/') ||
+    pathname === '/openapi.json' ||
+    pathname === '/api/openapi.json'
+  ) {
+    const agentResponse = await handleAgentMcpRequest(request, buildLazyAgentCtx());
+    if (agentResponse) {
+      return agentResponse;
+    }
+  }
+
+  if (
+    pathname === '/embed.js' ||
+    pathname === '/embed/daily' ||
+    pathname.startsWith('/embed/pad/') ||
+    pathname === '/poster/daily' ||
+    pathname === '/poster/daily.svg' ||
+    pathname.startsWith('/poster/pad/') ||
+    pathname === '/api/verse-poster'
+  ) {
+    let miniPadaSnippets: Record<string, PadaSnippetTuple> = {};
+    if (pathname !== '/embed.js') {
+      const rawTarget =
+        pathname === '/embed/daily' || pathname === '/poster/daily' || pathname === '/poster/daily.svg'
+          ? 'daily'
+          : pathname === '/api/verse-poster'
+            ? url.searchParams.get('slug') || 'daily'
+            : pathname.startsWith('/embed/pad/')
+              ? pathname.slice('/embed/pad/'.length)
+              : pathname.slice('/poster/pad/'.length);
+      const dayPool = CELEBRATED_PAD_SLUGS.length > 0 ? CELEBRATED_PAD_SLUGS : ['radheju-merau-janam-sudharau'];
+      const cleanedTarget = decodeURIComponent(rawTarget).replace(/\.svg$/i, '').replace(/^\/+|\/+$/g, '');
+      const effectiveTarget =
+        !cleanedTarget || cleanedTarget === 'daily'
+          ? dayPool[Math.floor(Date.now() / 86400000) % dayPool.length] || 'radheju-merau-janam-sudharau'
+          : cleanedTarget;
+      const hit = await resolvePadDirectOrAlias(effectiveTarget, request.url, context.env);
+      if (hit) {
+        miniPadaSnippets[effectiveTarget] = hit.tuple;
+        miniPadaSnippets[hit.slug] = hit.tuple;
+      }
+    }
+    const posterEmbedRes = handlePosterAndEmbedRequest(request, {
+      padaSnippets: miniPadaSnippets,
+      padaAliases: {},
+      celebratedSlugs: CELEBRATED_PAD_SLUGS,
+      granthasMap: GRANTHAS_MAP,
+      resolveDarshanPlate: (opts) => resolveDarshanChoicesForContent(opts).recommended,
+      formatSlug,
+      baseDomain: bhavCanonicalDomain,
+    });
+    if (posterEmbedRes) {
+      return posterEmbedRes;
+    }
   }
   if (pathname === '/admin/music' || pathname.startsWith('/admin/music/')) {
     const assetRes = await context.next();
@@ -1401,32 +1232,14 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
         headers: { 'Content-Type': 'application/json; charset=UTF-8' },
       });
     }
-    const stripped = rawSlug.replace(/\.+$/, '');
-    const lower = stripped.toLowerCase();
-    const resolvedAlias =
-      padaAliasesObj[rawSlug] ||
-      padaAliasesObj[stripped] ||
-      padaAliasesObj[lower] ||
-      stripped;
-    let snippet =
-      padaSnippetsObj[resolvedAlias] ||
-      padaSnippetsObj[stripped] ||
-      padaSnippetsObj[lower] ||
-      padaSnippetsObj[rawSlug];
-    let finalSlug = snippet && padaSnippetsObj[resolvedAlias] ? resolvedAlias : stripped;
-    if (!snippet) {
-      const recovered = recoverMissingPadSlug(stripped);
-      if (recovered && padaSnippetsObj[recovered]) {
-        snippet = padaSnippetsObj[recovered];
-        finalSlug = recovered;
-      }
-    }
-    if (!snippet) {
+    const resolvedPad = await resolveAnyPadBySlug(rawSlug, request.url, context.env);
+    if (!resolvedPad) {
       return new Response(JSON.stringify({ found: false }), {
         status: 404,
         headers: { 'Content-Type': 'application/json; charset=UTF-8', 'Cache-Control': 'public, max-age=300' },
       });
     }
+    const { slug: finalSlug, tuple: snippet } = resolvedPad;
     const lines = (snippet[3] || '').split(/\n+/).map((l) => l.trim()).filter(Boolean);
     const padPayload = {
       id: finalSlug,
@@ -1437,16 +1250,16 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
       rag: snippet[6] || '',
       verses: lines.length > 0 ? [{ stanzaNumber: 1, linesDevanagari: lines }] : [],
     };
-    const prevSlug = snippet[4] ? (padaAliasesObj[snippet[4]] || snippet[4]) : '';
-    const nextSlug = snippet[5] ? (padaAliasesObj[snippet[5]] || snippet[5]) : '';
-    const prevSnip = prevSlug ? padaSnippetsObj[prevSlug] : null;
-    const nextSnip = nextSlug ? padaSnippetsObj[nextSlug] : null;
+    const [prevRes, nextRes] = await Promise.all([
+      snippet[4] ? resolvePadDirectOrAlias(snippet[4], request.url, context.env) : Promise.resolve(null),
+      snippet[5] ? resolvePadDirectOrAlias(snippet[5], request.url, context.env) : Promise.resolve(null),
+    ]);
     return new Response(
       JSON.stringify({
         found: true,
         pad: padPayload,
-        prev: prevSnip ? { id: prevSlug, slug: prevSlug, titleDevanagari: prevSnip[0], author: prevSnip[1], collectionId: prevSnip[2] } : null,
-        next: nextSnip ? { id: nextSlug, slug: nextSlug, titleDevanagari: nextSnip[0], author: nextSnip[1], collectionId: nextSnip[2] } : null,
+        prev: prevRes ? { id: prevRes.slug, slug: prevRes.slug, titleDevanagari: prevRes.tuple[0], author: prevRes.tuple[1], collectionId: prevRes.tuple[2] } : null,
+        next: nextRes ? { id: nextRes.slug, slug: nextRes.slug, titleDevanagari: nextRes.tuple[0], author: nextRes.tuple[1], collectionId: nextRes.tuple[2] } : null,
       }),
       {
         status: 200,
@@ -1820,12 +1633,8 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
       );
       return buildCachedRedirect(targetEpicUrl, 301);
     } else {
-      const canonicalSingleHop =
-        (padaSnippetsObj[rawPad] ? rawPad : null) ||
-        padaAliasesObj[rawPad] ||
-        padaAliasesObj[rawPad.toLowerCase()] ||
-        recoverMissingPadSlug(rawPad) ||
-        rawPad;
+      const resolvedLegacy = await resolveAnyPadBySlug(rawPad, request.url, context.env);
+      const canonicalSingleHop = resolvedLegacy?.slug || rawPad;
       const rawAuthorParam = url.searchParams.get('author');
       const hasDirtyPadQuery = Boolean(rawAuthorParam || url.searchParams.get('tab'));
       if (hasDirtyPadQuery && !isStaging) {
@@ -2137,13 +1946,11 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
   if (rawPadTarget && !isStaging) {
     const decodedPadTarget = safeDecodeURIComponent(rawPadTarget).trim().toLowerCase();
     const candidateRedirect =
-      (legacySlugRedirectsData as Record<string, string>)[rawPadTarget] ||
-      (legacySlugRedirectsData as Record<string, string>)[decodedPadTarget];
+      (await lookupLegacyRedirectTarget(rawPadTarget, request.url, context.env)) ||
+      (await lookupLegacyRedirectTarget(decodedPadTarget, request.url, context.env));
     if (candidateRedirect && candidateRedirect !== rawPadTarget) {
       const resolvedRedirect =
-        padaAliasesObj[candidateRedirect] ||
-        padaAliasesObj[rawPadTarget] ||
-        padaAliasesObj[decodedPadTarget] ||
+        (await resolveAliasChain([candidateRedirect, rawPadTarget, decodedPadTarget], request.url, context.env)) ||
         candidateRedirect;
       const mappedRedirectEpic = mapPadToEpicChapter(resolvedRedirect);
       if (mappedRedirectEpic) {
@@ -2153,7 +1960,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
         );
       }
       const isResolvableTarget = Boolean(
-        padaSnippetsObj[resolvedRedirect] ||
+        (await lookupPadaTupleDirect(resolvedRedirect, request.url, context.env)) ||
         KNOWN_PADAS_META[resolvedRedirect]
       );
       if (isResolvableTarget) {
@@ -2221,7 +2028,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
 
   // Markdown Content Negotiation for AI Web Fetchers sending explicit Accept: text/markdown
   if (shouldServeMarkdown(request)) {
-    const mdResponse = buildMarkdownForRoute(url, agentCtx);
+    const mdResponse = await buildMarkdownForRoute(url, buildLazyAgentCtx());
     if (mdResponse) {
       return mdResponse;
     }
@@ -2266,30 +2073,16 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
   if (padId) {
     const cleanPadId = safeDecodeURIComponent(padId).trim();
     const strippedPadId = cleanPadId.replace(/\.+$/, '');
-    const lowerPadId = strippedPadId.toLowerCase();
-    const effectiveSlug =
-      padaAliasesObj[cleanPadId] ||
-      padaAliasesObj[padId] ||
-      padaAliasesObj[strippedPadId] ||
-      padaAliasesObj[lowerPadId] ||
-      cleanPadId;
-    const strippedEffective = effectiveSlug.replace(/\.+$/, '');
-    const snippet =
-      padaSnippetsObj[effectiveSlug] ||
-      padaSnippetsObj[strippedEffective] ||
-      padaSnippetsObj[cleanPadId] ||
-      padaSnippetsObj[strippedPadId] ||
-      padaSnippetsObj[lowerPadId] ||
-      padaSnippetsObj[padId];
+    const resolvedDirect = await resolvePadDirectOrAlias(padId, request.url, context.env);
     const known =
       KNOWN_PADAS_META[cleanPadId] ||
       KNOWN_PADAS_META[strippedPadId] ||
       KNOWN_PADAS_META[padId] ||
-      KNOWN_PADAS_META[effectiveSlug];
+      (resolvedDirect ? KNOWN_PADAS_META[resolvedDirect.slug] : undefined);
 
-    if (!snippet && !known) {
-      const recoveredSlug = recoverMissingPadSlug(cleanPadId);
-      if (recoveredSlug && padaSnippetsObj[recoveredSlug]) {
+    if (!resolvedDirect && !known) {
+      const recoveredSlug = await recoverMissingPadSlugAsync(cleanPadId, request.url, context.env);
+      if (recoveredSlug && (await lookupPadaTupleDirect(recoveredSlug, request.url, context.env))) {
         return buildCachedRedirect(
           `${canonicalBaseDomain}/pad/${encodeURIComponent(recoveredSlug)}`,
           301
@@ -2298,9 +2091,9 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
       return notFoundResponse('यह पावन पद उपलब्ध नहीं है (Pad Not Found)');
     }
 
-    const canonicalPadSlug = snippet && strippedEffective && padaSnippetsObj[strippedEffective]
-      ? strippedEffective
-      : cleanPadId;
+    const canonicalPadSlug = resolvedDirect?.slug || cleanPadId;
+    const snippet = resolvedDirect?.tuple || null;
+    const effectiveSlug = canonicalPadSlug;
 
     const padTitle = known?.title || snippet?.[0] || formatSlug(cleanPadId);
     const padAuthor = known?.author || snippet?.[1] || 'रसिक संत';
@@ -2312,16 +2105,24 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     const prevSlug = snippet?.[4] || '';
     const nextSlug = snippet?.[5] || '';
     const ragName = snippet?.[6] || '';
-    const prevEffective = (prevSlug && padaAliasesObj[prevSlug]) || prevSlug;
-    const nextEffective = (nextSlug && padaAliasesObj[nextSlug]) || nextSlug;
-    const prevTitle = prevSlug && padaSnippetsObj[prevEffective] ? padaSnippetsObj[prevEffective][0] : '';
-    const nextTitle = nextSlug && padaSnippetsObj[nextEffective] ? padaSnippetsObj[nextEffective][0] : '';
     const romanTitle = formatSlug(canonicalPadSlug);
     const authorSaint = resolveEdgeSaint(padAuthor);
     const saintLink = authorSaint?.slug ? `/sant/${encodeURIComponent(authorSaint.slug)}` : '/rasik-saints-of-vrindavan';
     const granthaLink = granthaId ? `/grantha/${encodeURIComponent(granthaId)}` : '/rasik-vani-granthas-list';
-    const resolvedRagaSlug = ragName ? (RAGA_NAME_TO_SLUG_MAP.get(ragName.trim().toLowerCase()) || toAsciiSlug(ragName)) : '';
-    const padThemes = PAD_TO_THEMES_MAP.get(canonicalPadSlug) || PAD_TO_THEMES_MAP.get(cleanPadId) || [];
+
+    const [prevResolved, nextResolved, ragasMeta, directThemes, fallbackThemes] = await Promise.all([
+      prevSlug ? resolvePadDirectOrAlias(prevSlug, request.url, context.env) : Promise.resolve(null),
+      nextSlug ? resolvePadDirectOrAlias(nextSlug, request.url, context.env) : Promise.resolve(null),
+      ragName ? loadRagasMeta(request.url, context.env) : Promise.resolve(null),
+      loadPadThemes(canonicalPadSlug, request.url, context.env),
+      cleanPadId !== canonicalPadSlug ? loadPadThemes(cleanPadId, request.url, context.env) : Promise.resolve([]),
+    ]);
+    const prevTitle = prevResolved?.tuple?.[0] || '';
+    const nextTitle = nextResolved?.tuple?.[0] || '';
+    const resolvedRagaSlug = ragName
+      ? (ragasMeta?.nameToSlug?.[ragName.trim().toLowerCase()] || toAsciiSlug(ragName))
+      : '';
+    const padThemes = directThemes.length > 0 ? directThemes : fallbackThemes;
     const padProfile = derivePadSemanticProfile({
       padTitle: cleanPadAnchorTitle(padTitle),
       openingVerse,
@@ -2334,8 +2135,17 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
       ragaName: ragName,
     });
 
-    ensureCrawlIndex();
-    const backchainLinks = buildPadBackchainLinks(canonicalPadSlug, granthaId, granthaLabel, padAuthor, ragName);
+    const backchainLinks = await buildLazyPadBackchains({
+      currentSlug: canonicalPadSlug,
+      granthaId,
+      granthaLabel,
+      padAuthor,
+      ragName,
+      ragaSlug: resolvedRagaSlug,
+      padThemes,
+      requestUrl: request.url,
+      env: context.env,
+    });
     const relatedPadas = backchainLinks.map((b) => [b.slug, b.title, b.reason] as [string, string, string]);
 
     const titleClean = cleanPadAnchorTitle(padTitle);
@@ -2704,34 +2514,11 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     const saintName = saint ? saint.name : formatSlug(qAuthor);
     const saintCanonicalSlug = saint?.slug || toAsciiSlug(qAuthor);
 
-    ensureCrawlIndex();
-    const saintSeenSlugs = new Set<string>();
-    const saintPadas: [string, string][] = [];
-    const appendCrawl = (entries?: [string, string][]) => {
-      if (!entries) return;
-      for (const entry of entries) {
-        if (!saintSeenSlugs.has(entry[0])) {
-          saintSeenSlugs.add(entry[0]);
-          saintPadas.push(entry);
-        }
-      }
-    };
-    appendCrawl(saintCrawlMap[saintName]);
-    if (saint?.name && saint.name !== saintName) appendCrawl(saintCrawlMap[saint.name]);
+    const saintsDir = await loadSaintsDir(request.url, context.env);
+    const matchedEntries = matchSaintDirEntries(saintsDir, saintName, saint?.name, qAuthor);
+    const totalSaintPadas = matchedEntries.reduce((sum, entry) => sum + entry[3], 0);
 
-    const targetCompact = compactSaintKey(saintName);
-    const queryCompact = compactSaintKey(qAuthor);
-    for (const [key, padas] of Object.entries(saintCrawlMap)) {
-      const keyCompact = compactSaintKey(key);
-      if (
-        (targetCompact && (keyCompact === targetCompact || (keyCompact.length >= 4 && targetCompact.length >= 4 && (keyCompact.includes(targetCompact) || targetCompact.includes(keyCompact))))) ||
-        (queryCompact && (keyCompact === queryCompact || (keyCompact.length >= 4 && queryCompact.length >= 4 && (keyCompact.includes(queryCompact) || queryCompact.includes(keyCompact)))))
-      ) {
-        appendCrawl(padas);
-      }
-    }
-
-    if (!saint && saintPadas.length === 0) {
+    if (!saint && totalSaintPadas === 0) {
       const lowerSaint = safeDecodeURIComponent(qAuthor).trim().toLowerCase();
       const strippedSaint = lowerSaint.replace(/-\d+$/, '');
       const aliasHit = SAINT_ALIASES[lowerSaint] || SAINT_ALIASES[strippedSaint];
@@ -2758,13 +2545,14 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     }
 
     const PAGE_SIZE = 100;
-    const totalSaintPadas = saintPadas.length;
     const totalSaintPages = Math.max(1, Math.ceil(totalSaintPadas / PAGE_SIZE));
     if (isPaginatedSaint && saintPageNum > totalSaintPages) {
       return notFoundResponse('संत पदावली पृष्ठ उपलब्ध नहीं है (Page Not Found)');
     }
     const currentSaintPage = isPaginatedSaint ? saintPageNum : 1;
-    const pagedSaintPadas = saintPadas.slice((currentSaintPage - 1) * PAGE_SIZE, currentSaintPage * PAGE_SIZE);
+    const { items: pagedSaintPadas } = totalSaintPadas > 0
+      ? await fetchMatchedSaintSlice(matchedEntries, currentSaintPage, PAGE_SIZE, request.url, context.env)
+      : { items: [] as [string, string][] };
     const saintBaseUrl = `${bhavCanonicalDomain}/sant/${encodeURIComponent(saintCanonicalSlug)}`;
     if (currentSaintPage > 1) {
       prevLinkUrl = currentSaintPage === 2 ? saintBaseUrl : `${saintBaseUrl}/page/${currentSaintPage - 1}`;
@@ -2893,7 +2681,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
       }
       const matchedSection = epicSections.find((s) => s.slug === targetChapter);
       if (matchedSection) {
-        const secChapters = getEpicChapterList(qGrantha, matchedSection.slug);
+        const secChapters = await loadEpicChapterList(qGrantha, matchedSection.slug, request.url, context.env);
         const totalVerses = secChapters.reduce((sum, c) => sum + (c.verseCount || 0), 0);
         const secVariations = getEpicChapterVariations(qGrantha, matchedSection.name, matchedSection.subtitle, 4);
         if (secVariations[0]) {
@@ -2955,7 +2743,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
               <h2 style="font-size: 1.25rem; font-weight: 600; color: #78350f; margin: 0 0 1rem 0;">${matchedSection.name} के समस्त ${matchedSection.unitPlural} सूचकांक</h2>
               <ul style="list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.75rem;">
                 ${secChapters.map((c) => {
-          const cSample = extractChapterSampleTitle(c.openingVerse, c.chapterName);
+          const cSample = c.sampleTitle || c.chapterName;
           return `
                   <li>
                     <a href="${canonicalBaseDomain}/grantha/${encodeURIComponent(qGrantha)}/${encodeURIComponent(c.id)}" style="display: block; padding: 0.75rem 1rem; background: #fffbeb; border: 1px solid #fde68a; border-radius: 0.5rem; color: #78350f; text-decoration: none; font-weight: 600;">
@@ -2978,15 +2766,17 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
           </article>
         `;
       } else {
-        const chSnippet = getChapterSnippet(qGrantha, targetChapter);
-        const chapterVerses = await fetchFullEpicChapterVerses(context.env, url.origin, qGrantha, targetChapter);
+        const [chSnippet, chapterVerses, allEpicChapters] = await Promise.all([
+          getChapterSnippetAsync(qGrantha, targetChapter, request.url, context.env),
+          fetchFullEpicChapterVerses(context.env, url.origin, qGrantha, targetChapter),
+          loadEpicChapterList(qGrantha, undefined, request.url, context.env),
+        ]);
         const chName = chSnippet ? chSnippet.chapterName : targetChapter;
         const liveOpeningFromChunk = chapterVerses[0]?.verses?.[0]?.linesDevanagari?.slice(0, 2).join(' • ') || '';
         const chOpeningVerse = liveOpeningFromChunk || chSnippet?.openingVerse || `${epic.name} का पावन अध्याय ${chName}`;
         const chSampleTitle = extractChapterSampleTitle(chOpeningVerse, chName);
         const chVerseCount = chapterVerses.length || chSnippet?.verseCount || 0;
         const parentSection = epicSections.find((s) => targetChapter.startsWith(`${s.slug}-`)) || null;
-        const allEpicChapters = getEpicChapterList(qGrantha);
         const chIdx = allEpicChapters.findIndex((c) => c.id === targetChapter);
         const prevCh = chIdx > 0 ? allEpicChapters[chIdx - 1] : null;
         const nextCh = chIdx >= 0 && chIdx < allEpicChapters.length - 1 ? allEpicChapters[chIdx + 1] : null;
@@ -3251,7 +3041,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
                   });
                 }
               }
-              const chList = getEpicChapterList(qGrantha);
+              const chList = allEpicChapters;
               if (chList.length > 1) {
                 const cPos = chList.findIndex((c) => c.id === targetChapter);
                 const anchorCh = cPos >= 0 ? cPos : 0;
@@ -3464,16 +3254,16 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
 
           ${(prevCh || nextCh || parentSection) ? `
           <nav aria-label="Chapter Navigation" style="margin-top: 1.5rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 1rem; background: #fffbeb; border: 1px solid #fde68a; border-radius: 0.75rem;">
-            ${prevCh ? `<a href="${canonicalBaseDomain}/grantha/${encodeURIComponent(qGrantha)}/${encodeURIComponent(prevCh.id)}" style="color: #b45309; font-weight: 600; text-decoration: none;"><div>&larr; ${escapeHtml(extractChapterSampleTitle(prevCh.openingVerse, prevCh.chapterName))}</div><div style="font-size: 0.78rem; color: #78716c; font-weight: 400;">${escapeHtml(prevCh.chapterName)}</div></a>` : '<span></span>'}
+            ${prevCh ? `<a href="${canonicalBaseDomain}/grantha/${encodeURIComponent(qGrantha)}/${encodeURIComponent(prevCh.id)}" style="color: #b45309; font-weight: 600; text-decoration: none;"><div>&larr; ${escapeHtml(prevCh.sampleTitle || prevCh.chapterName)}</div><div style="font-size: 0.78rem; color: #78716c; font-weight: 400;">${escapeHtml(prevCh.chapterName)}</div></a>` : '<span></span>'}
             ${parentSection ? `<a href="${canonicalBaseDomain}/grantha/${encodeURIComponent(qGrantha)}/${encodeURIComponent(parentSection.slug)}" style="color: #78350f; font-weight: 700; text-decoration: underline;">${parentSection.name} सूचकांक</a>` : ''}
-            ${nextCh ? `<a href="${canonicalBaseDomain}/grantha/${encodeURIComponent(qGrantha)}/${encodeURIComponent(nextCh.id)}" style="color: #b45309; font-weight: 600; text-decoration: none; text-align: right;"><div>${escapeHtml(extractChapterSampleTitle(nextCh.openingVerse, nextCh.chapterName))} &rarr;</div><div style="font-size: 0.78rem; color: #78716c; font-weight: 400;">${escapeHtml(nextCh.chapterName)}</div></a>` : '<span></span>'}
+            ${nextCh ? `<a href="${canonicalBaseDomain}/grantha/${encodeURIComponent(qGrantha)}/${encodeURIComponent(nextCh.id)}" style="color: #b45309; font-weight: 600; text-decoration: none; text-align: right;"><div>${escapeHtml(nextCh.sampleTitle || nextCh.chapterName)} &rarr;</div><div style="font-size: 0.78rem; color: #78716c; font-weight: 400;">${escapeHtml(nextCh.chapterName)}</div></a>` : '<span></span>'}
           </nav>` : ''}
           ${siblingChapters.length > 0 ? `
           <section style="margin-top: 1.5rem; padding: 1.25rem; background: #fff; border: 1px solid #e7e5e4; border-radius: 0.75rem;">
             <h2 style="font-size: 1.1rem; font-weight: 600; color: #78350f; margin: 0 0 0.75rem 0;">${epic.name} — समीपवर्ती ${parentSection ? `${parentSection.name} ` : ''}अध्याय</h2>
             <ul style="list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.5rem;">
               ${siblingChapters.map((sc) => {
-            const scSample = extractChapterSampleTitle(sc.openingVerse, sc.chapterName);
+            const scSample = sc.sampleTitle || sc.chapterName;
             return `<li><a href="${canonicalBaseDomain}/grantha/${encodeURIComponent(qGrantha)}/${encodeURIComponent(sc.id)}" style="display: block; padding: 0.5rem 0.75rem; background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 0.45rem; color: #78350f; text-decoration: none; font-size: 0.9rem;"><strong style="color: #1c1917; display: block;">${escapeHtml(scSample)}</strong><span style="font-size: 0.78rem; color: #78716c;">${escapeHtml(sc.chapterName)}</span></a></li>`;
           }).join('')}
             </ul>
@@ -3497,7 +3287,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
         }
       }
     } else {
-      const epicChapters = getEpicChapterList(qGrantha);
+      const epicChapters = await loadEpicChapterList(qGrantha, undefined, request.url, context.env);
       const totalEpicVerses = epicChapters.reduce((s, c) => s + (c.verseCount || 0), 0);
       const epicRootHref = isBhavHost ? `${canonicalBaseDomain}/granthas` : `${canonicalBaseDomain}/`;
       const epicVariations = getEpicChapterVariations(qGrantha, epic.name, epic.author, 4);
@@ -3555,7 +3345,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
             <h2 style="font-size: 1.3rem; font-weight: 700; color: #78350f; margin: 0 0 1rem 0;">समस्त ${epicChapters.length} अध्याय व सर्ग पारायण सूची</h2>
             <ul style="list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.6rem;">
               ${epicChapters.map((c) => {
-        const cSample = extractChapterSampleTitle(c.openingVerse, c.chapterName);
+        const cSample = c.sampleTitle || c.chapterName;
         return `
                 <li>
                   <a href="${canonicalBaseDomain}/grantha/${encodeURIComponent(qGrantha)}/${encodeURIComponent(c.id)}" style="display: block; padding: 0.65rem 0.85rem; background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 0.5rem; color: #78350f; text-decoration: none; font-size: 0.92rem;">
@@ -3574,16 +3364,20 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     const g = GRANTHAS_MAP.get(qGrantha) || GRANTHAS_MAP.get(decodeURIComponent(qGrantha).trim())!;
     title = `${g.name} (${g.author || 'रसिक संत'}) | संपूर्ण मूल पाठ, पद संग्रह व व्याख्या • वृन्दोपनिषद्`;
     const granthaId = g.id || qGrantha;
-    ensureCrawlIndex();
-    const granthaPadas: [string, string][] = granthaCrawlMap[granthaId] || [];
+    const granthaMetaCount = await loadGranthaCrawlMeta(granthaId, request.url, context.env);
     const PAGE_SIZE = 100;
-    const totalGranthaPadas = granthaPadas.length;
+    const totalGranthaPadas = granthaMetaCount.total;
     const totalGranthaPages = Math.max(1, Math.ceil(totalGranthaPadas / PAGE_SIZE));
     if (isPaginatedGrantha && granthaPageNum > totalGranthaPages) {
       return notFoundResponse('ग्रंथ पृष्ठ उपलब्ध नहीं है (Page Not Found)');
     }
     const currentGranthaPage = isPaginatedGrantha ? granthaPageNum : 1;
-    const pagedGranthaPadas = granthaPadas.slice((currentGranthaPage - 1) * PAGE_SIZE, currentGranthaPage * PAGE_SIZE);
+    const pagedGranthaPadas = totalGranthaPadas > 0
+      ? await loadGranthaCrawlPage(granthaId, currentGranthaPage, request.url, context.env)
+      : [];
+    const firstPageSampleList = currentGranthaPage === 1 || totalGranthaPadas === 0
+      ? pagedGranthaPadas
+      : await loadGranthaCrawlPage(granthaId, 1, request.url, context.env);
     const granthaBaseUrl = `${bhavCanonicalDomain}/grantha/${encodeURIComponent(granthaId)}`;
     if (currentGranthaPage > 1) {
       prevLinkUrl = currentGranthaPage === 2 ? granthaBaseUrl : `${granthaBaseUrl}/page/${currentGranthaPage - 1}`;
@@ -3595,7 +3389,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
       hasPrerenderedStaticRoot = true;
     }
 
-    const firstGranthaSample = granthaPadas[0] ? cleanPadAnchorTitle(granthaPadas[0][1]) : '';
+    const firstGranthaSample = firstPageSampleList[0] ? cleanPadAnchorTitle(firstPageSampleList[0][1]) : '';
     const granthaPortraitRel = g.author ? getSaintPortrait({ name: g.author }) : '/assets/temples/radha-vallabh.webp';
     const granthaVariations = resolveDarshanVariations(
       {
@@ -3715,19 +3509,21 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
       </article>
     `;
   } else if (qGrantha) {
-    ensureCrawlIndex();
     const formatted = formatSlug(qGrantha);
-    const granthaPadas: [string, string][] = granthaCrawlMap[qGrantha] || [];
+    const granthaMetaCount = await loadGranthaCrawlMeta(qGrantha, request.url, context.env);
+    const granthaPadas: [string, string][] = granthaMetaCount.total > 0
+      ? await loadGranthaCrawlPage(qGrantha, 1, request.url, context.env)
+      : [];
     if (granthaPadas.length === 0) {
       const lowerGrantha = safeDecodeURIComponent(qGrantha).trim().toLowerCase();
-      const padSuffixMatch = Object.keys(padaSnippetsObj).find((k) => k.endsWith(`-${lowerGrantha}`));
-      if (padSuffixMatch) {
+      const baseGrantha = lowerGrantha.replace(/-\d+$/, '');
+      const directPadHit = await resolveAnyPadBySlug(lowerGrantha, request.url, context.env);
+      if (directPadHit) {
         return buildCachedRedirect(
-          `${canonicalBaseDomain}/pad/${encodeURIComponent(padSuffixMatch)}`,
+          `${canonicalBaseDomain}/pad/${encodeURIComponent(directPadHit.slug)}`,
           301
         );
       }
-      const baseGrantha = lowerGrantha.replace(/-\d+$/, '');
       const targetGrantha =
         GRANTHA_ALIASES[lowerGrantha] ||
         GRANTHA_ALIASES[baseGrantha] ||
@@ -3891,7 +3687,8 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     hasPrerenderedStaticRoot = true;
   } else if (pathname.startsWith('/ritual/')) {
     const slug = decodeURIComponent(pathname.slice('/ritual/'.length)).trim();
-    const r = RITUALS_MAP.get(slug);
+    const loadedRitual = await loadRitualEntry(slug, request.url, context.env);
+    const r = loadedRitual?.item;
     if (!r) {
       const rRedir = SECTION_REDIRECTS.rituals?.[slug] || SECTION_REDIRECTS.rituals?.[slug.toLowerCase()];
       if (rRedir) {
@@ -3901,7 +3698,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
       return notFoundResponse('यह आरती/चालीसा उपलब्ध नहीं है (Ritual Not Found)');
     }
     hasPrerenderedStaticRoot = true;
-    const rMeta = ritualMetaObj[r.slug] || {};
+    const rMeta = loadedRitual?.meta || {};
     const pujaVidhi = rMeta.pujaVidhi;
     const durationMin = r.durationMinutes || rMeta.durationMinutes;
     const ritualArtRel = getRitualArtwork(r);
@@ -3967,10 +3764,11 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     hasPrerenderedStaticRoot = true;
   } else if (pathname.startsWith('/place/')) {
     const slug = decodeURIComponent(pathname.slice('/place/'.length)).trim();
-    const pl = PLACES_MAP.get(slug);
+    const loadedPlace = await loadPlaceEntry(slug, request.url, context.env);
+    const pl = loadedPlace?.item;
     if (!pl) return notFoundResponse('यह पावन धाम पृष्ठ उपलब्ध नहीं है (Place Not Found)');
     hasPrerenderedStaticRoot = true;
-    const pMeta = placeMetaObj[pl.slug] || {};
+    const pMeta = loadedPlace?.meta || {};
     const timings = pMeta.darshanTimings;
     const coords = pMeta.coordinates as { lat?: number; lng?: number; latitude?: number; longitude?: number } | undefined;
     const coordLat = coords?.lat ?? coords?.latitude;
@@ -4041,7 +3839,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     hasPrerenderedStaticRoot = true;
   } else if (pathname.startsWith('/story/')) {
     const slug = decodeURIComponent(pathname.slice('/story/'.length)).trim();
-    const st = STORIES_MAP.get(slug);
+    const st = await loadStoryEntry(slug, request.url, context.env);
     if (!st) {
       const sRedir = SECTION_REDIRECTS.stories?.[slug] || SECTION_REDIRECTS.stories?.[slug.toLowerCase()];
       if (sRedir) {
@@ -4094,7 +3892,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     hasPrerenderedStaticRoot = true;
   } else if (pathname.startsWith('/bio/')) {
     const slug = decodeURIComponent(pathname.slice('/bio/'.length)).trim();
-    const b = BIOS_MAP.get(slug);
+    const b = await loadBioEntry(slug, request.url, context.env);
     if (!b) {
       const bioRedir = SECTION_REDIRECTS.biographies?.[slug] || SECTION_REDIRECTS.biographies?.[slug.toLowerCase()];
       if (bioRedir) {
@@ -4108,8 +3906,9 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
           .replace(/-(?:ji|maharaj|mahaprabhu|swami|das)$/g, '')
           .replace(/[^a-z0-9]/g, '');
       const reqKey = stripBioKey(slug);
+      const bioKeys = reqKey ? await loadBioKeys(request.url, context.env) : [];
       const matchedBio = reqKey
-        ? Array.from(BIOS_MAP.values()).find((item) => {
+        ? bioKeys.find((item) => {
           const cKey = stripBioKey(item.slug || item.id || '');
           return cKey === reqKey || (cKey.length >= 5 && reqKey.length >= 5 && (cKey.includes(reqKey) || reqKey.includes(cKey)));
         })
@@ -4160,7 +3959,8 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     });
   } else if (pathname === '/ragas') {
     hasPrerenderedStaticRoot = true;
-    const ragaEntries = Object.entries(ragaIndexObj);
+    const ragasMeta = await loadRagasMeta(request.url, context.env);
+    const ragaEntries = ragasMeta.entries;
     title = `शास्त्रीय राग कोष (${ragaEntries.length} राग) • ब्रज रस पदावली | वृन्दोपनिषद् 2.0`;
     description = `श्री वृन्दावन रसिक वाणी में निबद्ध ${ragaEntries.length} शास्त्रीय एवं ब्रज लोक रागों (विभास, कल्याण, केदार, बिलावल, सारंग, मलार) के समस्त पावन पदों का संग्रह।`;
     canonicalUrl = `${bhavCanonicalDomain}/ragas`;
@@ -4176,9 +3976,9 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
         <h1 style="font-size: 2rem; font-weight: 700; color: #1c1917; margin-bottom: 0.75rem;">🎶 शास्त्रीय राग एवं ब्रज संगीत कोष (${ragaEntries.length} राग)</h1>
         <p style="font-size: 1.05rem; color: #44403c; margin-bottom: 1.5rem;">${description}</p>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem;">
-          ${ragaEntries.map(([rSlug, info]) => `
+          ${ragaEntries.map(([rSlug, rName, rCount]) => `
             <a href="/raga/${encodeURIComponent(rSlug)}" style="display: block; padding: 0.75rem 1rem; background: #fffbeb; border: 1px solid #fde68a; border-radius: 0.5rem; color: #78350f; text-decoration: none; font-weight: 600;">
-              राग ${info.name} (${info.padas.length} पद) &rarr;
+              राग ${rName} (${rCount} पद) &rarr;
             </a>
           `).join('')}
         </div>
@@ -4186,11 +3986,14 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     `;
   } else if (pathname.startsWith('/raga/')) {
     const rSlug = decodeURIComponent(pathname.slice('/raga/'.length)).trim();
-    const rInfo = ragaIndexObj[rSlug];
+    const [rInfo, ragasMeta] = await Promise.all([
+      loadRagaDetail(rSlug, request.url, context.env),
+      loadRagasMeta(request.url, context.env),
+    ]);
     if (!rInfo) {
       const normReq = rSlug.replace(/[·•,\-–—/|\s]+/g, '');
-      const matched = Object.entries(ragaIndexObj).find(
-        ([, val]) => val.name === rSlug || val.name.replace(/[·•,\-–—/|\s]+/g, '') === normReq
+      const matched = ragasMeta.entries.find(
+        ([, rName]) => rName === rSlug || rName.replace(/[·•,\-–—/|\s]+/g, '') === normReq
       );
       if (matched) {
         return buildCachedRedirect(
@@ -4200,7 +4003,12 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
       }
       return notFoundResponse('यह राग पृष्ठ उपलब्ध नहीं है (Raga Not Found)');
     }
-    if (PRERENDERED_RAGA_SLUGS.has(rSlug)) {
+    const isTopRaga = ragasMeta.entries
+      .slice()
+      .sort((a, b) => b[2] - a[2])
+      .slice(0, 40)
+      .some(([s]) => s === rSlug);
+    if (isTopRaga) {
       hasPrerenderedStaticRoot = true;
     }
     title = `राग ${rInfo.name} के पावन पद (${rInfo.padas.length} पद) • ब्रज रसिक संगीत | वृन्दोपनिषद् 2.0`;
@@ -4238,6 +4046,9 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
       ],
     });
     const ragaPadasSlice = rInfo.padas.slice(0, 120);
+    const ragaTuples = await Promise.all(
+      ragaPadasSlice.map((pSlug) => lookupPadaTupleDirect(pSlug, request.url, context.env))
+    );
     dynamicRootHtml = `
       <article class="sanctuary-ssr-content" style="max-width: 860px; margin: 0 auto; padding: 2.5rem 1.25rem; font-family: 'Noto Serif Devanagari', serif;">
         <nav style="margin-bottom: 1.5rem; font-size: 0.875rem; color: #b45309;">
@@ -4247,8 +4058,8 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
         <p style="font-size: 1.05rem; color: #44403c; margin-bottom: 1.25rem;">${description}</p>
         ${buildSsrDarshanGalleryHtml(ragaVariations, `राग ${rInfo.name}`, 'ब्रज रसिक संगीत')}
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.75rem;">
-          ${ragaPadasSlice.map((pSlug) => {
-      const sn = padaSnippetsObj[pSlug];
+          ${ragaPadasSlice.map((pSlug, idx) => {
+      const sn = ragaTuples[idx];
       const pTitle = sn ? cleanPadAnchorTitle(sn[0]) : formatSlug(pSlug);
       const pAuth = sn?.[1] || 'रसिक संत';
       return `<a href="/pad/${encodeURIComponent(pSlug)}" style="display: block; padding: 0.75rem 1rem; background: #fffbeb; border: 1px solid #fef3c7; border-radius: 0.5rem; color: #1c1917; text-decoration: none; font-size: 0.95rem;"><strong style="color: #78350f; display: block;">${pTitle} &rarr;</strong><span style="font-size: 0.78rem; color: #78716c;">${pAuth} • राग ${rInfo.name}</span></a>`;
@@ -4258,7 +4069,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     `;
   } else if (pathname === '/themes') {
     hasPrerenderedStaticRoot = true;
-    const themes = Object.values(themeHubsObj);
+    const themes = Object.values(await loadThemesMeta(request.url, context.env));
     title = 'ब्रज उत्सव एवं लीला प्रसंग संग्रह (Themes & Festivals) | वृन्दोपनिषद् 2.0';
     description = 'होली-फाग, श्री राधाष्टमी, झूलन महोत्सव, शरद पूर्णिमा महारास, अष्टयाम सेवा एवं एकादशी व्रत के पावन पदों का विषयवार संग्रह।';
     canonicalUrl = `${bhavCanonicalDomain}/themes`;
@@ -4276,7 +4087,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem;">
           ${themes.map((t) => `
             <a href="/theme/${encodeURIComponent(t.slug)}" style="display: block; padding: 1.25rem; background: #fffbeb; border: 1px solid #fde68a; border-radius: 0.75rem; color: #1c1917; text-decoration: none;">
-              <h2 style="font-size: 1.2rem; font-weight: 700; color: #78350f; margin: 0 0 0.5rem 0;">${t.nameDevanagari} (${t.padas.length} पद)</h2>
+              <h2 style="font-size: 1.2rem; font-weight: 700; color: #78350f; margin: 0 0 0.5rem 0;">${t.nameDevanagari} (${t.count} पद)</h2>
               <p style="font-size: 0.9rem; color: #44403c; margin: 0;">${t.description}</p>
             </a>
           `).join('')}
@@ -4285,11 +4096,9 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     `;
   } else if (pathname.startsWith('/theme/')) {
     const tSlug = decodeURIComponent(pathname.slice('/theme/'.length)).trim();
-    const tInfo = themeHubsObj[tSlug];
+    const tInfo = await loadThemeItem(tSlug, request.url, context.env);
     if (!tInfo) return notFoundResponse('यह उत्सव/विषय पृष्ठ उपलब्ध नहीं है (Theme Not Found)');
-    if (PRERENDERED_THEME_SLUGS.has(tSlug)) {
-      hasPrerenderedStaticRoot = true;
-    }
+    hasPrerenderedStaticRoot = true;
     title = `${tInfo.nameDevanagari} (${tInfo.padas.length} पावन पद) • ${tInfo.nameEnglish} | वृन्दोपनिषद् 2.0`;
     description = tInfo.description;
     canonicalUrl = `${bhavCanonicalDomain}/theme/${encodeURIComponent(tInfo.slug)}`;
@@ -4318,6 +4127,9 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
       ],
     });
     const themePadasSlice = tInfo.padas.slice(0, 120);
+    const themeTuples = await Promise.all(
+      themePadasSlice.map((pSlug) => lookupPadaTupleDirect(pSlug, request.url, context.env))
+    );
     dynamicRootHtml = `
       <article class="sanctuary-ssr-content" style="max-width: 860px; margin: 0 auto; padding: 2.5rem 1.25rem; font-family: 'Noto Serif Devanagari', serif;">
         <nav style="margin-bottom: 1.5rem; font-size: 0.875rem; color: #b45309;">
@@ -4327,8 +4139,8 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
         <p style="font-size: 1.05rem; color: #44403c; margin-bottom: 1.25rem;">${tInfo.description}</p>
         ${buildSsrDarshanGalleryHtml(themeVariations, tInfo.nameDevanagari, tInfo.nameEnglish)}
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.75rem;">
-          ${themePadasSlice.map((pSlug) => {
-      const sn = padaSnippetsObj[pSlug];
+          ${themePadasSlice.map((pSlug, idx) => {
+      const sn = themeTuples[idx];
       const pTitle = sn ? cleanPadAnchorTitle(sn[0]) : formatSlug(pSlug);
       const pAuth = sn?.[1] || 'रसिक संत';
       return `<a href="/pad/${encodeURIComponent(pSlug)}" style="display: block; padding: 0.75rem 1rem; background: #fffbeb; border: 1px solid #fef3c7; border-radius: 0.5rem; color: #1c1917; text-decoration: none; font-size: 0.95rem;"><strong style="color: #78350f; display: block;">${pTitle} &rarr;</strong><span style="font-size: 0.78rem; color: #78716c;">${pAuth} • ${tInfo.nameDevanagari}</span></a>`;
@@ -4884,15 +4696,15 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
   if (isStaging) {
     resHeaders.set('X-Robots-Tag', 'noindex, nofollow');
   } else if (pathname === '/') {
-    // Keep homepage live IST date & Panchang fresh across Edge & browser without stale day drift
-    resHeaders.set('Cache-Control', 'public, max-age=60, s-maxage=300, stale-while-revalidate=600');
-    resHeaders.set('CDN-Cache-Control', 'public, max-age=300, stale-while-revalidate=600');
-    resHeaders.set('Cloudflare-CDN-Cache-Control', 'public, max-age=300, stale-while-revalidate=600');
+    // Homepage POP cache key already includes IST date (_d) and deploy _ecv, safe for 15m CDN + 60s browser freshness
+    resHeaders.set('Cache-Control', 'public, max-age=60, s-maxage=900, stale-while-revalidate=3600');
+    resHeaders.set('CDN-Cache-Control', 'public, max-age=900, stale-while-revalidate=3600');
+    resHeaders.set('Cloudflare-CDN-Cache-Control', 'public, max-age=900, stale-while-revalidate=3600');
   } else {
-    // Keep HTML fresh enough across deploys so CDN never serves stale hashed <script> URLs for 24h
-    resHeaders.set('Cache-Control', 'public, max-age=60, s-maxage=300, stale-while-revalidate=600');
-    resHeaders.set('CDN-Cache-Control', 'public, max-age=300, stale-while-revalidate=600');
-    resHeaders.set('Cloudflare-CDN-Cache-Control', 'public, max-age=300, stale-while-revalidate=600');
+    // Immutable/versioned SSR pages are keyed in caches.default by _ecv=${EDGE_CACHE_VERSION}; cache 24h at POP
+    resHeaders.set('Cache-Control', 'public, max-age=300, s-maxage=86400, stale-while-revalidate=604800');
+    resHeaders.set('CDN-Cache-Control', 'public, max-age=86400, stale-while-revalidate=604800');
+    resHeaders.set('Cloudflare-CDN-Cache-Control', 'public, max-age=86400, stale-while-revalidate=604800');
   }
 
   return rewriter.transform(

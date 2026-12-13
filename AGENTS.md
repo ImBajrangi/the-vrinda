@@ -1,0 +1,2 @@
+Worker Bundle & JSON Size Budget Rule: Reject or fail CI whenever a Cloudflare Pages Function (npx wrangler pages functions build --minify) exceeds 2 MB or imports static JSON datasets > 100 KB; require FNV-1a/keyed static asset sharding via env.ASSETS.fetch + bounded LRU maps instead.
+_routes.json & _redirects Parity Rule: Whenever a pre-rendered HTML directory or static sitemap is added to public/_routes.json exclude (keeping total rules <= 100), automatically mirror its legacy redirects into public/_redirects at build time so 301 parity stays intact at 0 ms Worker CPU.

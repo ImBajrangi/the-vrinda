@@ -26,9 +26,9 @@ export interface AgentEdgeContextData {
   epicsMeta: Record<string, { name: string; author: string; desc: string }>;
   granthasList: Array<{ id: string; slug?: string; name: string; author: string; description: string; category?: string; totalVerses?: number }>;
   saintsList: Array<{ id: string; slug: string; name: string; nameEng?: string; tradition?: string; biography?: string }>;
-  padaSnippets: Record<string, PadaSnippetTuple>;
-  padaAliases: Record<string, string>;
-  chapterSnippets: Record<string, {
+  padaSnippets?: Record<string, PadaSnippetTuple>;
+  padaAliases?: Record<string, string>;
+  chapterSnippets?: Record<string, {
     granthaId: string;
     granthaName: string;
     author: string;
@@ -38,7 +38,18 @@ export interface AgentEdgeContextData {
     verseCount: number;
     openingVerse: string;
   }>;
-  recoverMissingPadSlug: (raw: string) => string | null;
+  recoverMissingPadSlug?: (raw: string) => string | null;
+  resolvePadBySlug?: (rawSlug: string) => Promise<{ slug: string; tuple: PadaSnippetTuple } | null>;
+  resolveChapterByKey?: (granthaId: string, chapterId: string) => Promise<{
+    granthaId: string;
+    granthaName: string;
+    author: string;
+    chapterId: string;
+    chapterName: string;
+    section?: string;
+    verseCount: number;
+    openingVerse: string;
+  } | null>;
 }
 
 const MCP_PROTOCOL_VERSION = '2025-03-26';
@@ -211,7 +222,7 @@ function searchInMemoryFallback(query: string, scope: string, limit: number, ctx
     }
   }
 
-  if (scope === 'all' || scope === 'p') {
+  if ((scope === 'all' || scope === 'p') && ctx.padaSnippets) {
     for (const [slug, tup] of Object.entries(ctx.padaSnippets)) {
       if (`${slug} ${tup[0]} ${tup[1]} ${tup[3]}`.toLowerCase().includes(qLower)) {
         hits.push({
@@ -227,7 +238,7 @@ function searchInMemoryFallback(query: string, scope: string, limit: number, ctx
     }
   }
 
-  if (scope === 'all' || scope === 'e') {
+  if ((scope === 'all' || scope === 'e') && ctx.chapterSnippets) {
     for (const ch of Object.values(ctx.chapterSnippets)) {
       if (`${ch.granthaId} ${ch.granthaName} ${ch.chapterName} ${ch.openingVerse}`.toLowerCase().includes(qLower)) {
         hits.push({
@@ -299,9 +310,19 @@ async function runToolCall(name: string, args: Record<string, any>, ctx: AgentEd
   if (name === 'get_scripture_entry') {
     const rawSlug = String(args?.slug || '').trim();
     if (rawSlug) {
-      const clean = rawSlug.replace(/\.+$/, '');
-      const resolved = ctx.padaAliases[clean] || ctx.padaAliases[clean.toLowerCase()] || ctx.recoverMissingPadSlug(clean) || clean;
-      const snip = ctx.padaSnippets[resolved] || ctx.padaSnippets[clean];
+      let resolved = rawSlug;
+      let snip: PadaSnippetTuple | undefined;
+      if (ctx.resolvePadBySlug) {
+        const hit = await ctx.resolvePadBySlug(rawSlug);
+        if (hit) {
+          resolved = hit.slug;
+          snip = hit.tuple;
+        }
+      } else if (ctx.padaSnippets) {
+        const clean = rawSlug.replace(/\.+$/, '');
+        resolved = ctx.padaAliases?.[clean] || ctx.padaAliases?.[clean.toLowerCase()] || ctx.recoverMissingPadSlug?.(clean) || clean;
+        snip = ctx.padaSnippets[resolved] || ctx.padaSnippets[clean];
+      }
       if (!snip) {
         return { isError: true, content: [{ type: 'text', text: `Pad slug '${rawSlug}' not found.` }] };
       }
@@ -332,9 +353,11 @@ async function runToolCall(name: string, args: Record<string, any>, ctx: AgentEd
     const grantha = String(args?.grantha || '').trim().toLowerCase();
     const chapter = String(args?.chapter || '').trim();
     if (grantha && chapter) {
-      const ch = Object.values(ctx.chapterSnippets).find(
-        (c) => c.granthaId === grantha && (c.chapterId === chapter || c.chapterId.endsWith(`-${chapter}`))
-      );
+      const ch = ctx.resolveChapterByKey
+        ? await ctx.resolveChapterByKey(grantha, chapter)
+        : Object.values(ctx.chapterSnippets || {}).find(
+            (c) => c.granthaId === grantha && (c.chapterId === chapter || c.chapterId.endsWith(`-${chapter}`))
+          );
       if (ch) {
         return {
           content: [
@@ -690,7 +713,7 @@ export function shouldServeMarkdown(request: Request): boolean {
 }
 
 /** Build structured UTF-8 Markdown with frontmatter for AI web-fetchers when Accept: text/markdown is sent. */
-export function buildMarkdownForRoute(url: URL, ctx: AgentEdgeContextData): Response | null {
+export async function buildMarkdownForRoute(url: URL, ctx: AgentEdgeContextData): Promise<Response | null> {
   const { pathname, origin, isPathDomain } = ctx;
   const mdHeaders = {
     'Content-Type': 'text/markdown; charset=utf-8',
@@ -742,8 +765,18 @@ export function buildMarkdownForRoute(url: URL, ctx: AgentEdgeContextData): Resp
 
   if (pathname.startsWith('/pad/')) {
     const rawSlug = decodeURIComponent(pathname.slice(5)).trim();
-    const eff = ctx.padaAliases[rawSlug] || ctx.recoverMissingPadSlug(rawSlug) || rawSlug;
-    const snip = ctx.padaSnippets[eff];
+    let eff = rawSlug;
+    let snip: PadaSnippetTuple | undefined;
+    if (ctx.resolvePadBySlug) {
+      const hit = await ctx.resolvePadBySlug(rawSlug);
+      if (hit) {
+        eff = hit.slug;
+        snip = hit.tuple;
+      }
+    } else if (ctx.padaSnippets) {
+      eff = ctx.padaAliases?.[rawSlug] || ctx.recoverMissingPadSlug?.(rawSlug) || rawSlug;
+      snip = ctx.padaSnippets[eff];
+    }
     if (!snip) return null;
     const canonical = `https://bhav.vrindopnishad.in/pad/${encodeURIComponent(eff)}`;
     const md = [
@@ -778,7 +811,11 @@ export function buildMarkdownForRoute(url: URL, ctx: AgentEdgeContextData): Resp
     const portalHost = epic ? 'https://path.vrindopnishad.in' : 'https://bhav.vrindopnishad.in';
     const canonical = `${portalHost}${pathname}`;
     const chId = parts[1] ? decodeURIComponent(parts[1]) : '';
-    const ch = chId ? Object.values(ctx.chapterSnippets).find((c) => c.granthaId === gid && c.chapterId === chId) : null;
+    const ch = chId
+      ? ctx.resolveChapterByKey
+        ? await ctx.resolveChapterByKey(gid, chId)
+        : Object.values(ctx.chapterSnippets || {}).find((c) => c.granthaId === gid && c.chapterId === chId)
+      : null;
     const md = [
       '---',
       `title: "${ch ? `${ch.granthaName} • ${ch.chapterName}` : epic?.name || gr?.name}"`,
