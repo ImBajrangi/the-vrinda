@@ -76,7 +76,6 @@ export interface R2BucketLike {
 
 export interface EdgeEnv {
   GROQ_API_KEY?: string;
-  VITE_GROQ_API_KEY?: string;
   GNANI_API_KEY?: string;
   GOOGLE_INDEXING_SA_JSON?: string;
   SUPABASE_URL?: string;

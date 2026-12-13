@@ -140,9 +140,9 @@ export function generateEdgeShards() {
     filesWritten++;
   };
 
-  // 1. Shard padaSnippetsEdge.json (64 buckets) + build pre-paginated grantha/saint/celebrated/recovery indexes
+  // 1. Shard padaSnippetsEdge.json across 256 buckets (~160-190 KB raw / ~25 KB Brotli each)
   const padaSnippets = readJson('src/data/padaSnippetsEdge.json', {});
-  const padaBuckets = Array.from({ length: 64 }, () => ({}));
+  const padaBuckets = Array.from({ length: 256 }, () => ({}));
   const granthaCrawl = {};
   const saintCrawl = {};
   const celebrated = [];
@@ -150,7 +150,7 @@ export function generateEdgeShards() {
   const skBuckets = new Map();
 
   for (const [slug, tuple] of Object.entries(padaSnippets)) {
-    const bHex = fnv1aHex(slug.toLowerCase(), 64);
+    const bHex = fnv1aHex(slug.toLowerCase(), 256);
     padaBuckets[parseInt(bHex, 16)][slug] = tuple;
 
     const title = tuple[0] || '';
@@ -186,8 +186,127 @@ export function generateEdgeShards() {
     }
   }
 
-  for (let i = 0; i < 64; i++) {
-    emit(`padas/${i.toString(16).padStart(2, '0')}.json`, padaBuckets[i]);
+  // Build compact pad->themes map, ragaName->slug map, and precomputed backchain/prevNext metadata
+  const padaAliases = readJson('src/data/padaAliases.json', {});
+  const legacyRedirects = readJson('src/data/legacySlugRedirects.json', {});
+  const ragaIndex = readJson('src/data/ragaIndex.json', {});
+  const ragaNameToSlug = new Map();
+  for (const [rSlug, info] of Object.entries(ragaIndex)) {
+    if (info?.name) ragaNameToSlug.set(info.name.trim().toLowerCase(), rSlug);
+  }
+
+  const themeHubs = readJson('src/data/themeHubs.json', {});
+  const padThemeMap = new Map();
+  for (const theme of Object.values(themeHubs)) {
+    if (!theme?.slug || !Array.isArray(theme.padas)) continue;
+    for (const pSlug of theme.padas) {
+      let arr = padThemeMap.get(pSlug);
+      if (!arr) {
+        arr = [];
+        padThemeMap.set(pSlug, arr);
+      }
+      if (arr.length < 4) {
+        arr.push({
+          slug: theme.slug,
+          nameDevanagari: theme.nameDevanagari,
+          nameEnglish: theme.nameEnglish,
+        });
+      }
+    }
+  }
+
+  const granthaPosMap = new Map();
+  for (const [gId, list] of Object.entries(granthaCrawl)) {
+    const m = new Map();
+    list.forEach(([s], idx) => m.set(s, idx));
+    granthaPosMap.set(gId, m);
+  }
+
+  const hashSlug32 = (s) => {
+    let h = 2166136261;
+    for (let i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  };
+
+  const padaMetaBuckets = Array.from({ length: 256 }, () => ({}));
+  for (const [slug, tuple] of Object.entries(padaSnippets)) {
+    const bIdx = parseInt(fnv1aHex(slug.toLowerCase(), 256), 16);
+    const author = tuple[1] || '';
+    const granthaId = tuple[2] || '';
+    const prevSlug = tuple[4] || '';
+    const nextSlug = tuple[5] || '';
+    const ragName = tuple[6] || '';
+    const prevEff = (prevSlug && padaAliases[prevSlug]) || prevSlug;
+    const nextEff = (nextSlug && padaAliases[nextSlug]) || nextSlug;
+    const pt = prevEff && padaSnippets[prevEff] ? padaSnippets[prevEff][0] : undefined;
+    const nt = nextEff && padaSnippets[nextEff] ? padaSnippets[nextEff][0] : undefined;
+    const rs = ragName ? ragaNameToSlug.get(ragName.trim().toLowerCase()) || undefined : undefined;
+    const th = padThemeMap.get(slug);
+
+    const seen = new Set([slug]);
+    const bc = [];
+    const pushBc = (candSlug, candTitle, code) => {
+      const eff = padaAliases[candSlug] || candSlug;
+      if (!eff || seen.has(eff) || !padaSnippets[eff]) return;
+      seen.add(eff);
+      bc.push([eff, candTitle || padaSnippets[eff][0] || '', code]);
+    };
+
+    const gList = granthaCrawl[granthaId] || [];
+    if (gList.length > 1) {
+      const pos = granthaPosMap.get(granthaId)?.get(slug);
+      const anchor = pos !== undefined ? pos : hashSlug32(slug) % gList.length;
+      for (const st of [-2, -1, 1, 2, 7, 29, 97, 313]) {
+        if (bc.length >= 6) break;
+        const idx = ((anchor + st) % gList.length + gList.length) % gList.length;
+        pushBc(gList[idx][0], gList[idx][1], 'g');
+      }
+    }
+
+    const sList = saintCrawl[author] || [];
+    if (sList.length > 1) {
+      const h = hashSlug32(slug);
+      for (let i = 0; i < Math.min(sList.length, 4) && bc.length < 9; i++) {
+        const idx = (h + i * 7 + 1) % sList.length;
+        pushBc(sList[idx][0], sList[idx][1], 's');
+      }
+    }
+
+    const ragaPadas = rs ? ragaIndex[rs]?.padas : undefined;
+    if (ragaPadas && ragaPadas.length > 1) {
+      const h = hashSlug32(slug);
+      for (let i = 0; i < Math.min(ragaPadas.length, 4) && bc.length < 11; i++) {
+        pushBc(ragaPadas[(h + i * 5 + 3) % ragaPadas.length], '', 'r');
+      }
+    }
+
+    if (th && th.length > 0 && bc.length < 12) {
+      const tPadas = themeHubs[th[0].slug]?.padas;
+      if (tPadas && tPadas.length > 1) {
+        const h = hashSlug32(slug);
+        pushBc(tPadas[(h + 11) % tPadas.length], '', 't');
+      }
+    }
+
+    const metaRec = {};
+    if (pt) metaRec.pt = pt;
+    if (nt) metaRec.nt = nt;
+    if (rs) metaRec.rs = rs;
+    if (th && th.length > 0) metaRec.th = th;
+    if (bc.length > 0) metaRec.bc = bc;
+    if (prevEff && prevEff !== prevSlug) metaRec.pe = prevEff;
+    if (nextEff && nextEff !== nextSlug) metaRec.ne = nextEff;
+    padaMetaBuckets[bIdx][slug] = metaRec;
+  }
+
+  for (let i = 0; i < 256; i++) {
+    emit(`padas/${i.toString(16).padStart(2, '0')}.json`, {
+      t: padaBuckets[i],
+      m: padaMetaBuckets[i],
+    });
   }
   for (let i = 0; i < 32; i++) {
     emit(`recovery/pref-${i.toString(16).padStart(2, '0')}.json`, prefBuckets[i]);
@@ -222,8 +341,6 @@ export function generateEdgeShards() {
   writeJson(path.resolve(projectRoot, 'src/data/celebratedPadas.json'), celebrated);
 
   // 2. Shard padaAliases.json + legacySlugRedirects.json (32 combined buckets)
-  const padaAliases = readJson('src/data/padaAliases.json', {});
-  const legacyRedirects = readJson('src/data/legacySlugRedirects.json', {});
   const aliasBuckets = Array.from({ length: 32 }, () => ({ a: {}, l: {} }));
   for (const [k, v] of Object.entries(padaAliases)) {
     const hex = fnv1aHex(k.toLowerCase(), 32);
@@ -275,7 +392,6 @@ export function generateEdgeShards() {
   }
 
   // 4. Split ragaIndex.json into meta.json (~6 KB) + 16 padas shards
-  const ragaIndex = readJson('src/data/ragaIndex.json', {});
   const ragaMeta = [];
   const ragaShards = Array.from({ length: 16 }, () => ({}));
   for (const [rSlug, info] of Object.entries(ragaIndex)) {
@@ -291,9 +407,7 @@ export function generateEdgeShards() {
   }
 
   // 5. Split themeHubs.json into meta.json + per-theme files + 32 pad-to-themes map shards
-  const themeHubs = readJson('src/data/themeHubs.json', {});
   const themeMetaList = [];
-  const padThemeMap = new Map();
   for (const theme of Object.values(themeHubs)) {
     if (!theme?.slug) continue;
     const padas = Array.isArray(theme.padas) ? theme.padas : [];
@@ -311,20 +425,6 @@ export function generateEdgeShards() {
       description: theme.description,
       padas,
     });
-    for (const pSlug of padas) {
-      let arr = padThemeMap.get(pSlug);
-      if (!arr) {
-        arr = [];
-        padThemeMap.set(pSlug, arr);
-      }
-      if (arr.length < 4) {
-        arr.push({
-          slug: theme.slug,
-          nameDevanagari: theme.nameDevanagari,
-          nameEnglish: theme.nameEnglish,
-        });
-      }
-    }
   }
   emit('themes/meta.json', themeMetaList);
   const padThemeBuckets = Array.from({ length: 32 }, () => ({}));

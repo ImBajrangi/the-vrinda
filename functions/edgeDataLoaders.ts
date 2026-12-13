@@ -124,7 +124,22 @@ async function fetchEdgeJson<T>(assetPath: string, requestUrl: string, env: Edge
   return null;
 }
 
-const PADA_SHARD_LRU = new Map<string, Record<string, PadaSnippetTuple>>();
+export interface PadaPrecomputedMeta {
+  pt?: string;
+  nt?: string;
+  rs?: string;
+  th?: ThemeTag[];
+  bc?: Array<[string, string, string]>;
+  pe?: string;
+  ne?: string;
+}
+
+export interface PadaShardBundle {
+  t: Record<string, PadaSnippetTuple>;
+  m?: Record<string, PadaPrecomputedMeta>;
+}
+
+const PADA_SHARD_LRU = new Map<string, PadaShardBundle>();
 const ALIAS_SHARD_LRU = new Map<string, { a: Record<string, string>; l: Record<string, string> }>();
 const RECOVERY_PREF_LRU = new Map<string, string[]>();
 const RECOVERY_SK_LRU = new Map<string, Array<[string, string]>>();
@@ -145,10 +160,11 @@ let RAGAS_META_CACHE: RagaMetaPayload | null = null;
 let THEMES_META_CACHE: Record<string, ThemeMetaEntry> | null = null;
 let BIO_KEYS_CACHE: Array<{ slug: string; id: string }> | null = null;
 
-async function loadPadaShard(hex: string, requestUrl: string, env: EdgeEnv): Promise<Record<string, PadaSnippetTuple>> {
+async function loadPadaShard(hex: string, requestUrl: string, env: EdgeEnv): Promise<PadaShardBundle> {
   const cached = PADA_SHARD_LRU.get(hex);
   if (cached) return cached;
-  const data = (await fetchEdgeJson<Record<string, PadaSnippetTuple>>(`/data/edge/padas/${hex}.json`, requestUrl, env)) || {};
+  const raw = await fetchEdgeJson<any>(`/data/edge/padas/${hex}.json`, requestUrl, env);
+  const data: PadaShardBundle = raw && raw.t ? raw : { t: raw || {}, m: {} };
   setBounded(PADA_SHARD_LRU, hex, data, 12);
   return data;
 }
@@ -165,14 +181,25 @@ async function loadAliasShard(hex: string, requestUrl: string, env: EdgeEnv) {
   return data;
 }
 
+export async function lookupPadaRecordDirect(
+  slug: string,
+  requestUrl: string,
+  env: EdgeEnv
+): Promise<{ tuple: PadaSnippetTuple; meta?: PadaPrecomputedMeta } | null> {
+  if (!slug) return null;
+  const shard = await loadPadaShard(fnv1aHex(slug.toLowerCase(), 256), requestUrl, env);
+  const key = shard.t[slug] ? slug : shard.t[slug.toLowerCase()] ? slug.toLowerCase() : '';
+  if (!key) return null;
+  return { tuple: shard.t[key], meta: shard.m?.[key] };
+}
+
 export async function lookupPadaTupleDirect(
   slug: string,
   requestUrl: string,
   env: EdgeEnv
 ): Promise<PadaSnippetTuple | null> {
-  if (!slug) return null;
-  const shard = await loadPadaShard(fnv1aHex(slug.toLowerCase(), 64), requestUrl, env);
-  return shard[slug] || shard[slug.toLowerCase()] || null;
+  const rec = await lookupPadaRecordDirect(slug, requestUrl, env);
+  return rec ? rec.tuple : null;
 }
 
 export async function lookupAliasTarget(
@@ -212,24 +239,49 @@ export async function resolvePadDirectOrAlias(
   rawId: string,
   requestUrl: string,
   env: EdgeEnv
-): Promise<{ slug: string; tuple: PadaSnippetTuple } | null> {
+): Promise<{ slug: string; tuple: PadaSnippetTuple; meta?: PadaPrecomputedMeta } | null> {
   const clean = rawId.trim();
   const stripped = clean.replace(/\.+$/, '');
   const lower = stripped.toLowerCase();
 
-  const effective = (await resolveAliasChain([clean, stripped, lower], requestUrl, env)) || clean;
-  const strippedEff = effective.replace(/\.+$/, '');
-  const candidates = [effective, strippedEff, clean, stripped, lower, rawId];
+  // Parallel Hop-1: inspect alias shard AND direct 256-way pada shard concurrently
+  const [aliasShard, directShard] = await Promise.all([
+    lower ? loadAliasShard(fnv1aHex(lower, 32), requestUrl, env) : Promise.resolve({ a: {} as Record<string, string>, l: {} as Record<string, string> }),
+    lower ? loadPadaShard(fnv1aHex(lower, 256), requestUrl, env) : Promise.resolve({ t: {} as Record<string, PadaSnippetTuple>, m: {} as Record<string, PadaPrecomputedMeta> }),
+  ]);
 
-  for (const cand of candidates) {
-    if (!cand) continue;
-    const tuple = await lookupPadaTupleDirect(cand, requestUrl, env);
-    if (tuple) {
+  const effective =
+    aliasShard.a[clean] ||
+    aliasShard.a[stripped] ||
+    aliasShard.a[lower] ||
+    clean;
+  const strippedEff = effective.replace(/\.+$/, '');
+
+  // If effective stayed within same lowercased bucket, zero extra network fetch!
+  if (strippedEff.toLowerCase() === lower || !effective) {
+    const key = [effective, strippedEff, clean, stripped, lower, rawId].find((k) => k && directShard.t[k]);
+    if (key) {
       return {
-        slug: tuple && cand === effective ? effective : cand === strippedEff ? strippedEff : cand,
-        tuple,
+        slug: key === effective ? effective : key === strippedEff ? strippedEff : key,
+        tuple: directShard.t[key],
+        meta: directShard.m?.[key],
       };
     }
+  } else {
+    const targetRec = await lookupPadaRecordDirect(strippedEff, requestUrl, env);
+    if (targetRec) {
+      return { slug: strippedEff, tuple: targetRec.tuple, meta: targetRec.meta };
+    }
+  }
+
+  // Fallback check on direct shard keys when alias missed/did not resolve
+  const fallbackKey = [clean, stripped, lower, rawId].find((k) => k && directShard.t[k]);
+  if (fallbackKey) {
+    return {
+      slug: fallbackKey,
+      tuple: directShard.t[fallbackKey],
+      meta: directShard.m?.[fallbackKey],
+    };
   }
   return null;
 }

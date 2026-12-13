@@ -198,11 +198,11 @@ export function registerDevotionalSummaryTests(deps = {}) {
       assert.strictEqual(typeof service.computeQuoteCacheKey, 'function', 'computeQuoteCacheKey must be exported');
       assert.strictEqual(typeof service.computeTextHash, 'function', 'computeTextHash must be exported');
 
-      // Verify Groq API configuration
-      assert.strictEqual(service.GROQ_ENDPOINT, 'https://api.groq.com/openai/v1/chat/completions', 'Endpoint must match Groq chat completions');
+      // Verify zero-secret Edge proxy configuration (no client-side gsk_ keys)
+      assert.strictEqual(service.GROQ_ENDPOINT, '/api/bot-chat', 'Endpoint must proxy through Edge /api/bot-chat');
       assert.strictEqual(service.GROQ_MODEL, 'qwen/qwen3.8-27b', 'Model must be qwen/qwen3.8-27b');
-      assert.ok(typeof service.GROQ_DEFAULT_KEY === 'string' && service.GROQ_DEFAULT_KEY.startsWith('gsk_'), 'Default key must start with gsk_');
-      assert.ok(typeof service.GROQ_API_KEY === 'string' && service.GROQ_API_KEY.length > 20, 'GROQ_API_KEY must resolve to valid string');
+      assert.ok(typeof service.GROQ_DEFAULT_KEY === 'string' && !service.GROQ_DEFAULT_KEY.startsWith('gsk_'), 'Default key must never expose gsk_ secret');
+      assert.ok(typeof service.GROQ_API_KEY === 'string' && service.GROQ_API_KEY.length > 20 && !service.GROQ_API_KEY.startsWith('gsk_'), 'GROQ_API_KEY must be proxy identifier without client secret');
 
       // Verify storage key constants
       assert.strictEqual(service.LOCAL_STORAGE_BUFFER_KEY, 'vrindopnisad_summary_buffer_v1', 'LocalStorage buffer key constant');

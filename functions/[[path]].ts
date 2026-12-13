@@ -33,11 +33,13 @@ import {
   loadThemeItem,
   loadThemesMeta,
   lookupLegacyRedirectTarget,
+  lookupPadaRecordDirect,
   lookupPadaTupleDirect,
   matchSaintDirEntries,
   recoverMissingPadSlugAsync,
   resolveAliasChain,
   resolvePadDirectOrAlias,
+  type PadaPrecomputedMeta,
   type PadaSnippetTuple,
 } from './edgeDataLoaders';
 import { FESTIVALS_BY_SLUG, FESTIVALS_LIST } from '../src/data/festivalsData';
@@ -281,13 +283,13 @@ async function resolveAnyPadBySlug(
   rawId: string,
   requestUrl: string,
   env: EdgeEnv
-): Promise<{ slug: string; tuple: PadaSnippetTuple } | null> {
+): Promise<{ slug: string; tuple: PadaSnippetTuple; meta?: PadaPrecomputedMeta } | null> {
   const direct = await resolvePadDirectOrAlias(rawId, requestUrl, env);
   if (direct) return direct;
   const recovered = await recoverMissingPadSlugAsync(rawId, requestUrl, env);
   if (recovered) {
-    const tup = await lookupPadaTupleDirect(recovered, requestUrl, env);
-    if (tup) return { slug: recovered, tuple: tup };
+    const rec = await lookupPadaRecordDirect(recovered, requestUrl, env);
+    if (rec) return { slug: recovered, tuple: rec.tuple, meta: rec.meta };
   }
   return null;
 }
@@ -931,7 +933,7 @@ export const onRequest: PagesFunction<Env> = async (context) => {
     isCacheableMethod &&
     !isStagingHost &&
     !bypassEdgeCache &&
-    !pathnameLower.startsWith('/api/') &&
+    (!pathnameLower.startsWith('/api/') || pathnameLower === '/api/pad') &&
     pathnameLower !== '/mcp' &&
     typeof caches !== 'undefined' &&
     (caches as any).default
@@ -1026,7 +1028,7 @@ async function handleBotChatApi(request: Request, env: Env): Promise<Response> {
     return Response.json({ error: 'Method not allowed' }, { status: 405, headers: corsHeaders });
   }
 
-  const groqKey = (env.GROQ_API_KEY || env.VITE_GROQ_API_KEY || '').trim();
+  const groqKey = (env.GROQ_API_KEY || '').trim();
   if (!groqKey) {
     return Response.json({ error: 'missing_key' }, { status: 503, headers: corsHeaders });
   }
@@ -1239,7 +1241,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
         headers: { 'Content-Type': 'application/json; charset=UTF-8', 'Cache-Control': 'public, max-age=300' },
       });
     }
-    const { slug: finalSlug, tuple: snippet } = resolvedPad;
+    const { slug: finalSlug, tuple: snippet, meta } = resolvedPad;
     const lines = (snippet[3] || '').split(/\n+/).map((l) => l.trim()).filter(Boolean);
     const padPayload = {
       id: finalSlug,
@@ -1250,16 +1252,36 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
       rag: snippet[6] || '',
       verses: lines.length > 0 ? [{ stanzaNumber: 1, linesDevanagari: lines }] : [],
     };
-    const [prevRes, nextRes] = await Promise.all([
-      snippet[4] ? resolvePadDirectOrAlias(snippet[4], request.url, context.env) : Promise.resolve(null),
-      snippet[5] ? resolvePadDirectOrAlias(snippet[5], request.url, context.env) : Promise.resolve(null),
-    ]);
+    const prevId = meta?.pe || snippet[4] || '';
+    const nextId = meta?.ne || snippet[5] || '';
+    let prevTitle = meta?.pt || '';
+    let nextTitle = meta?.nt || '';
+    let prevCollection = '';
+    let nextCollection = '';
+    let prevAuthor = '';
+    let nextAuthor = '';
+    if ((prevId && !prevTitle) || (nextId && !nextTitle)) {
+      const [prevRes, nextRes] = await Promise.all([
+        prevId ? resolvePadDirectOrAlias(prevId, request.url, context.env) : Promise.resolve(null),
+        nextId ? resolvePadDirectOrAlias(nextId, request.url, context.env) : Promise.resolve(null),
+      ]);
+      if (prevRes) {
+        prevTitle = prevRes.tuple[0];
+        prevAuthor = prevRes.tuple[1];
+        prevCollection = prevRes.tuple[2];
+      }
+      if (nextRes) {
+        nextTitle = nextRes.tuple[0];
+        nextAuthor = nextRes.tuple[1];
+        nextCollection = nextRes.tuple[2];
+      }
+    }
     return new Response(
       JSON.stringify({
         found: true,
         pad: padPayload,
-        prev: prevRes ? { id: prevRes.slug, slug: prevRes.slug, titleDevanagari: prevRes.tuple[0], author: prevRes.tuple[1], collectionId: prevRes.tuple[2] } : null,
-        next: nextRes ? { id: nextRes.slug, slug: nextRes.slug, titleDevanagari: nextRes.tuple[0], author: nextRes.tuple[1], collectionId: nextRes.tuple[2] } : null,
+        prev: prevId && prevTitle ? { id: prevId, slug: prevId, titleDevanagari: prevTitle, author: prevAuthor || snippet[1] || 'रसिक संत', collectionId: prevCollection || snippet[2] || 'rasik-vani-sangrah' } : null,
+        next: nextId && nextTitle ? { id: nextId, slug: nextId, titleDevanagari: nextTitle, author: nextAuthor || snippet[1] || 'रसिक संत', collectionId: nextCollection || snippet[2] || 'rasik-vani-sangrah' } : null,
       }),
       {
         status: 200,
@@ -2034,13 +2056,10 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     }
   }
 
-  // 5. Fetch HTML response from Pages CDN
-  const response = await next();
-  const contentType = response.headers.get('content-type') || '';
-  if (!contentType.includes('text/html')) {
-    return response;
-  }
-
+  // 5. Overlap Pages HTML asset fetch concurrently with route shard lookups
+  const baseAssetPromise = next();
+  let consumedBaseAsset = false;
+  try {
   // Build entity SEO metadata and Schema.org graph
   let title = isPathDomain
     ? 'सनातन महाग्रंथ पारायण पीठ • संपूर्ण वाल्मीकि रामायण, भागवत, रामचरितमानस, भगवद्गीता | वृन्दोपनिषद्'
@@ -2073,7 +2092,12 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
   if (padId) {
     const cleanPadId = safeDecodeURIComponent(padId).trim();
     const strippedPadId = cleanPadId.replace(/\.+$/, '');
-    const resolvedDirect = await resolvePadDirectOrAlias(padId, request.url, context.env);
+    const [resolvedDirect, r2PdfMap] = await Promise.all([
+      resolvePadDirectOrAlias(padId, request.url, context.env),
+      loadCanonicalPdfMap(
+        context.env.VRIND_R2 || context.env.vrindopnishad_media
+      ).catch((): Record<string, CanonicalPdfEntry> => ({})),
+    ]);
     const known =
       KNOWN_PADAS_META[cleanPadId] ||
       KNOWN_PADAS_META[strippedPadId] ||
@@ -2093,6 +2117,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
 
     const canonicalPadSlug = resolvedDirect?.slug || cleanPadId;
     const snippet = resolvedDirect?.tuple || null;
+    const preMeta = resolvedDirect?.meta;
     const effectiveSlug = canonicalPadSlug;
 
     const padTitle = known?.title || snippet?.[0] || formatSlug(cleanPadId);
@@ -2110,19 +2135,48 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     const saintLink = authorSaint?.slug ? `/sant/${encodeURIComponent(authorSaint.slug)}` : '/rasik-saints-of-vrindavan';
     const granthaLink = granthaId ? `/grantha/${encodeURIComponent(granthaId)}` : '/rasik-vani-granthas-list';
 
-    const [prevResolved, nextResolved, ragasMeta, directThemes, fallbackThemes] = await Promise.all([
-      prevSlug ? resolvePadDirectOrAlias(prevSlug, request.url, context.env) : Promise.resolve(null),
-      nextSlug ? resolvePadDirectOrAlias(nextSlug, request.url, context.env) : Promise.resolve(null),
-      ragName ? loadRagasMeta(request.url, context.env) : Promise.resolve(null),
-      loadPadThemes(canonicalPadSlug, request.url, context.env),
-      cleanPadId !== canonicalPadSlug ? loadPadThemes(cleanPadId, request.url, context.env) : Promise.resolve([]),
-    ]);
-    const prevTitle = prevResolved?.tuple?.[0] || '';
-    const nextTitle = nextResolved?.tuple?.[0] || '';
-    const resolvedRagaSlug = ragName
-      ? (ragasMeta?.nameToSlug?.[ragName.trim().toLowerCase()] || toAsciiSlug(ragName))
-      : '';
-    const padThemes = directThemes.length > 0 ? directThemes : fallbackThemes;
+    let prevTitle = preMeta?.pt || '';
+    let nextTitle = preMeta?.nt || '';
+    let resolvedRagaSlug = preMeta?.rs || (ragName ? toAsciiSlug(ragName) : '');
+    let padThemes = preMeta?.th || [];
+    let relatedPadas: [string, string, string][] = [];
+
+    if (preMeta && Array.isArray(preMeta.bc)) {
+      const reasonMap: Record<string, string> = {
+        g: `${granthaLabel} • क्रमबद्ध शृंखला`,
+        s: `${padAuthor} • वाणी शृंखला`,
+        r: `राग ${ragName} • रागानुबंध`,
+        t: padThemes[0]?.nameDevanagari ? `${padThemes[0].nameDevanagari} • विषय शृंखला` : 'विषय शृंखला',
+      };
+      relatedPadas = preMeta.bc.map(([s, t, c]) => [s, t, reasonMap[c] || reasonMap.g]);
+    } else if (!known || snippet) {
+      const [prevResolved, nextResolved, ragasMeta, directThemes, fallbackThemes] = await Promise.all([
+        prevSlug && !prevTitle ? resolvePadDirectOrAlias(prevSlug, request.url, context.env) : Promise.resolve(null),
+        nextSlug && !nextTitle ? resolvePadDirectOrAlias(nextSlug, request.url, context.env) : Promise.resolve(null),
+        ragName && !preMeta?.rs ? loadRagasMeta(request.url, context.env) : Promise.resolve(null),
+        padThemes.length === 0 ? loadPadThemes(canonicalPadSlug, request.url, context.env) : Promise.resolve(padThemes),
+        padThemes.length === 0 && cleanPadId !== canonicalPadSlug ? loadPadThemes(cleanPadId, request.url, context.env) : Promise.resolve([]),
+      ]);
+      if (prevResolved?.tuple?.[0]) prevTitle = prevResolved.tuple[0];
+      if (nextResolved?.tuple?.[0]) nextTitle = nextResolved.tuple[0];
+      if (ragasMeta?.nameToSlug?.[ragName.trim().toLowerCase()]) {
+        resolvedRagaSlug = ragasMeta.nameToSlug[ragName.trim().toLowerCase()];
+      }
+      padThemes = directThemes.length > 0 ? directThemes : fallbackThemes;
+      const backchainLinks = await buildLazyPadBackchains({
+        currentSlug: canonicalPadSlug,
+        granthaId,
+        granthaLabel,
+        padAuthor,
+        ragName,
+        ragaSlug: resolvedRagaSlug,
+        padThemes,
+        requestUrl: request.url,
+        env: context.env,
+      });
+      relatedPadas = backchainLinks.map((b) => [b.slug, b.title, b.reason] as [string, string, string]);
+    }
+
     const padProfile = derivePadSemanticProfile({
       padTitle: cleanPadAnchorTitle(padTitle),
       openingVerse,
@@ -2134,19 +2188,6 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
       themeLabel: padThemes[0]?.nameDevanagari,
       ragaName: ragName,
     });
-
-    const backchainLinks = await buildLazyPadBackchains({
-      currentSlug: canonicalPadSlug,
-      granthaId,
-      granthaLabel,
-      padAuthor,
-      ragName,
-      ragaSlug: resolvedRagaSlug,
-      padThemes,
-      requestUrl: request.url,
-      env: context.env,
-    });
-    const relatedPadas = backchainLinks.map((b) => [b.slug, b.title, b.reason] as [string, string, string]);
 
     const titleClean = cleanPadAnchorTitle(padTitle);
     const padPortraitRel = getSaintPortrait({ name: padAuthor });
@@ -2205,9 +2246,6 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
       hasPrerenderedStaticRoot = true;
     }
 
-    const r2PdfMap: Record<string, CanonicalPdfEntry> = await loadCanonicalPdfMap(
-      context.env.VRIND_R2 || context.env.vrindopnishad_media
-    ).catch((): Record<string, CanonicalPdfEntry> => ({}));
     const r2PadPdfEntry =
       r2PdfMap[canonicalPadSlug] ||
       r2PdfMap[cleanPadId] ||
@@ -4562,6 +4600,13 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     }
   }
 
+  const response = await baseAssetPromise;
+  consumedBaseAsset = true;
+  const contentType = response.headers.get('content-type') || '';
+  if (!contentType.includes('text/html')) {
+    return response;
+  }
+
   // Generate dynamic Schema.org JSON-LD
   const schemaGraph: Record<string, unknown>[] = [
     {
@@ -4714,4 +4759,10 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
       headers: resHeaders,
     })
   );
+  } finally {
+    if (!consumedBaseAsset) {
+      const cleanup = baseAssetPromise.then((r) => r.body?.cancel?.()).catch(() => {});
+      if (typeof context.waitUntil === 'function') context.waitUntil(cleanup);
+    }
+  }
 };

@@ -20,17 +20,10 @@ import { get, set } from 'idb-keyval';
 // 1. SERVICE CONFIGURATION & CONSTANTS
 // ==========================================
 
-export const GROQ_ENDPOINT = 'https://api.groq.com/openai/v1/chat/completions';
+export const GROQ_ENDPOINT = '/api/bot-chat';
 export const GROQ_MODEL = 'qwen/qwen3.8-27b';
-export const GROQ_DEFAULT_KEY =
-  (typeof process !== 'undefined' && process.env?.VITE_GROQ_API_KEY) ||
-  (typeof import.meta !== 'undefined' && (import.meta as Record<string, any>).env?.VITE_GROQ_API_KEY) ||
-  'gsk_devotional_sanctuary_placeholder_key_val';
-
-export const GROQ_API_KEY =
-  (typeof import.meta !== 'undefined' &&
-    (import.meta as Record<string, any>).env?.VITE_GROQ_API_KEY) ||
-  GROQ_DEFAULT_KEY;
+export const GROQ_DEFAULT_KEY = 'proxy:/api/bot-chat-edge-gateway';
+export const GROQ_API_KEY = GROQ_DEFAULT_KEY;
 
 export const LOCAL_STORAGE_BUFFER_KEY = 'vrindopnisad_summary_buffer_v1';
 export const INDEXEDDB_STORAGE_KEY = 'vrindopnisad_devotional_summaries_v1';
@@ -696,7 +689,6 @@ export async function getDevotionalSummary(
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${GROQ_API_KEY}`,
         },
         body: JSON.stringify({
           model: GROQ_MODEL,
@@ -706,6 +698,7 @@ export async function getDevotionalSummary(
           ],
           temperature: 0.35,
           max_tokens: 250,
+          stream: false,
         }),
         signal: controller.signal,
       });

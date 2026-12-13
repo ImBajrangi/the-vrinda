@@ -104,22 +104,14 @@ export interface ChatTurnForPrompt {
   text: string;
 }
 
-export const GROQ_ENDPOINT = 'https://api.groq.com/openai/v1/chat/completions';
+export const GROQ_ENDPOINT = '/api/bot-chat';
 export const GROQ_PRIMARY_MODEL = 'qwen/qwen3.8-27b';
 export const GROQ_MODEL_CASCADE = ['qwen/qwen3.8-27b', 'openai/gpt-oss-20b'] as const;
 
 let edgeProxyAvailable: boolean | null = null;
 
-function resolveClientGroqKey(): string {
-  try {
-    return (import.meta.env?.VITE_GROQ_API_KEY || '').trim();
-  } catch {
-    return '';
-  }
-}
-
 export function isGroqConfigured(): boolean {
-  return Boolean(resolveClientGroqKey()) || edgeProxyAvailable !== false;
+  return edgeProxyAvailable !== false;
 }
 
 export function stripThinkingTags(raw: string): string {
@@ -485,14 +477,6 @@ export async function streamBotReply(
     { role: 'user' as const, content: rawQuery.trim() },
   ];
 
-  const clientKey = resolveClientGroqKey();
-  const hostname = typeof window !== 'undefined' ? window.location.hostname : '';
-  const shouldTryEdge =
-    edgeProxyAvailable !== false &&
-    (!clientKey ||
-      hostname.endsWith('vrindopnishad.in') ||
-      hostname.endsWith('.pages.dev'));
-
   for (const model of GROQ_MODEL_CASCADE) {
     if (signal?.aborted) {
       throw new DOMException('Aborted', 'AbortError');
@@ -506,11 +490,11 @@ export async function streamBotReply(
       stream: true,
     };
 
-    // 1. Try Cloudflare Pages Function proxy (/api/bot-chat) on deployed Worker or when client key absent
-    if (shouldTryEdge && edgeProxyAvailable !== false) {
+    // Always route through Cloudflare Pages Function (/api/bot-chat); zero API keys in browser JS
+    if (edgeProxyAvailable !== false) {
       try {
         const edgeRes = await fetchGroqStreamFromUrl(
-          '/api/bot-chat',
+          GROQ_ENDPOINT,
           { 'Content-Type': 'application/json' },
           requestBody,
           signal
@@ -534,46 +518,11 @@ export async function streamBotReply(
             };
           }
         } else if (edgeRes.status === 404 || edgeRes.status === 405 || edgeRes.status === 503 || contentType.includes('text/html')) {
-          // Local Vite preview or Edge secret unset -> cleanly remember & fall back to direct client Groq API
           edgeProxyAvailable = false;
         }
       } catch (err) {
         if ((err as Error)?.name === 'AbortError') throw err;
         edgeProxyAvailable = false;
-      }
-    }
-
-    // 2. Direct Groq OpenAI-compatible SSE stream
-    if (clientKey) {
-      try {
-        const directRes = await fetchGroqStreamFromUrl(
-          GROQ_ENDPOINT,
-          {
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${clientKey}`,
-          },
-          requestBody,
-          signal
-        );
-        if (directRes.ok) {
-          const text = await readSseContentStream(directRes, (partial) => onToken?.(partial));
-          if (text) {
-            const finalSteps = [...grounded.steps, 'Verified Live Context'];
-            onSteps?.(finalSteps);
-            if (history.length <= 1) {
-              assistantCache.set(cacheKey, { text, steps: finalSteps, model });
-            }
-            return {
-              text,
-              steps: finalSteps,
-              source: 'groq',
-              model,
-              suggestedLinks: grounded.suggestedLinks,
-            };
-          }
-        }
-      } catch (err) {
-        if ((err as Error)?.name === 'AbortError') throw err;
       }
     }
   }
