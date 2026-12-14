@@ -233,8 +233,8 @@ async function runPhase23QualityGates() {
   console.log('\n📌 Gate 5: 301 Redirect Rules & Trailing Slash Matrix');
   const edgeFunctionsCode = fs.readFileSync(path.resolve(projectRoot, 'functions/[[path]].ts'), 'utf-8');
 
-  if (!edgeFunctionsCode.includes('Response.redirect') || !edgeFunctionsCode.includes(', 301)')) {
-    throw new Error('Gate 5 Failed: functions/[[path]].ts missing explicit Response.redirect 301 status!');
+  if (!(edgeFunctionsCode.includes('Response.redirect') || edgeFunctionsCode.includes('buildCachedRedirect')) || !edgeFunctionsCode.includes(', 301)')) {
+    throw new Error('Gate 5 Failed: functions/[[path]].ts missing explicit 301 redirect!');
   }
   if (!edgeFunctionsCode.includes('bhav.vrindopnishad.in') || !edgeFunctionsCode.includes('path.vrindopnishad.in')) {
     throw new Error('Gate 5 Failed: functions/[[path]].ts missing cross-domain redirect targets');

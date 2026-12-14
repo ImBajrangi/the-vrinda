@@ -287,8 +287,9 @@ function buildCachedRedirect(targetUrl: string, status = 301): Response {
     status,
     headers: {
       Location: targetUrl,
-      'Cache-Control': 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800',
-      'CDN-Cache-Control': 'public, max-age=86400',
+      'Cache-Control': 'public, max-age=3600, s-maxage=604800, stale-while-revalidate=604800',
+      'CDN-Cache-Control': 'public, max-age=604800',
+      'Cloudflare-CDN-Cache-Control': 'public, max-age=604800',
     },
   });
 }
@@ -1343,7 +1344,9 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
         status: 200,
         headers: {
           'Content-Type': 'application/json; charset=UTF-8',
-          'Cache-Control': 'public, max-age=3600, s-maxage=86400',
+          'Cache-Control': 'public, max-age=3600, s-maxage=604800, stale-while-revalidate=604800',
+          'CDN-Cache-Control': 'public, max-age=604800',
+          'Cloudflare-CDN-Cache-Control': 'public, max-age=604800',
         },
       }
     );
@@ -1352,7 +1355,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
   // 0. Apex & WWW Canonical 301 Redirection to path.vrindopnishad.in
   if ((host === 'vrindopnishad.in' || host === 'www.vrindopnishad.in') && !isStaging) {
     const cleanUrl = new URL(`https://path.vrindopnishad.in${pathname === '/' ? '' : pathname}${url.search}`);
-    return Response.redirect(cleanUrl.toString(), 301);
+    return buildCachedRedirect(cleanUrl.toString(), 301);
   }
 
   // 2. Dynamic Robots.txt routing per domain (bhav vs path vs staging)
@@ -1402,7 +1405,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
       '',
       'User-agent: YandexBot',
       'Allow: /',
-      'Crawl-delay: 3',
+      'Crawl-delay: 15',
       '',
       'User-agent: DuckDuckBot',
       'Allow: /',
@@ -1461,16 +1464,20 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
       'Allow: /',
       '',
       'User-agent: Amazonbot',
-      'Allow: /',
-      'Crawl-delay: 5',
+      'Disallow: /',
       '',
       'User-agent: cohere-ai',
       'Allow: /',
       'Crawl-delay: 3',
       '',
       'User-agent: CCBot',
-      'Allow: /',
-      'Crawl-delay: 5',
+      'Disallow: /',
+      '',
+      'User-agent: Reflectionbot',
+      'Disallow: /',
+      '',
+      'User-agent: DataForSeoBot',
+      'Disallow: /',
       '',
       'User-agent: Bytespider',
       'Disallow: /',
@@ -1560,7 +1567,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
   // 3. Intelligent Sitemap Routing & Fix for .xml.gz encoding error
   // Map legacy .xml.gz sitemap requests to canonical uncompressed .xml sitemaps via 301
   if (pathname === '/sitemap-padas.xml.gz' || pathname === '/sitemap-path-padas.xml.gz') {
-    return Response.redirect(`${canonicalBaseDomain}/sitemap-padas.xml`, 301);
+    return buildCachedRedirect(`${canonicalBaseDomain}/sitemap-padas.xml`, 301);
   }
 
   // 3.0 Legacy /sitemaps/* 301 Permanent Redirects
@@ -1568,10 +1575,10 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     const file = pathname.slice('/sitemaps/'.length).toLowerCase();
     const baseDomain = isPathDomain ? 'https://path.vrindopnishad.in' : canonicalBaseDomain;
     if (file.includes('saint')) {
-      return Response.redirect(`${canonicalBaseDomain}/sitemap-saints.xml`, 301);
+      return buildCachedRedirect(`${canonicalBaseDomain}/sitemap-saints.xml`, 301);
     }
     if (file.includes('grantha')) {
-      return Response.redirect(
+      return buildCachedRedirect(
         isPathDomain
           ? 'https://path.vrindopnishad.in/sitemap-path-granthas.xml'
           : `${canonicalBaseDomain}/sitemap-granthas.xml`,
@@ -1581,20 +1588,20 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     if (file.includes('pada')) {
       const partMatch = file.match(/padas?-(\d+)/);
       const part = partMatch ? partMatch[1] : '1';
-      return Response.redirect(`${canonicalBaseDomain}/sitemap-padas-${part}.xml`, 301);
+      return buildCachedRedirect(`${canonicalBaseDomain}/sitemap-padas-${part}.xml`, 301);
     }
     if (file.includes('image')) {
-      return Response.redirect(`${canonicalBaseDomain}/sitemap-images.xml`, 301);
+      return buildCachedRedirect(`${canonicalBaseDomain}/sitemap-images.xml`, 301);
     }
     if (file.includes('main')) {
-      return Response.redirect(
+      return buildCachedRedirect(
         isPathDomain
           ? 'https://path.vrindopnishad.in/sitemap-path-main.xml'
           : `${canonicalBaseDomain}/sitemap-main.xml`,
         301
       );
     }
-    return Response.redirect(`${baseDomain}/sitemap.xml`, 301);
+    return buildCachedRedirect(`${baseDomain}/sitemap.xml`, 301);
   }
 
   const resolveSaintUrlSingleHop = (rawSlug: string): string => {
@@ -1683,7 +1690,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     pathname.match(/^\/(?:hi|en)\/sant\/([^/?#]+)/i);
   if (legacySaintMatch) {
     const slug = safeDecodeURIComponent(legacySaintMatch[1]).trim();
-    return Response.redirect(resolveSaintUrlSingleHop(slug), 301);
+    return buildCachedRedirect(resolveSaintUrlSingleHop(slug), 301);
   }
 
   const legacyGranthaMatch = !pathname.toLowerCase().endsWith('.pdf')
@@ -1692,30 +1699,30 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     : null;
   if (legacyGranthaMatch) {
     const slug = safeDecodeURIComponent(legacyGranthaMatch[1]).trim();
-    return Response.redirect(resolveGranthaUrlSingleHop(slug), 301);
+    return buildCachedRedirect(resolveGranthaUrlSingleHop(slug), 301);
   }
 
   const legacyRagaMatch = pathname.match(/^(?:\/(?:hi|en))?\/ragas\/([^/?#]+)/i);
   if (legacyRagaMatch) {
     const slug = safeDecodeURIComponent(legacyRagaMatch[1]).trim();
-    return Response.redirect(`${canonicalBaseDomain}/raga/${encodeURIComponent(slug)}`, 301);
+    return buildCachedRedirect(`${canonicalBaseDomain}/raga/${encodeURIComponent(slug)}`, 301);
   }
 
   const langGlossaryMatch = pathname.match(/^\/(?:hi|en)\/glossary(\/[^/?#]+)?/i);
   if (langGlossaryMatch) {
     const sub = langGlossaryMatch[1] || '';
-    return Response.redirect(`${canonicalBaseDomain}/glossary${sub}`, 301);
+    return buildCachedRedirect(`${canonicalBaseDomain}/glossary${sub}`, 301);
   }
 
   const langFestivalsMatch = pathname.match(/^\/(?:hi|en)\/festivals?(\/[^/?#]+)?/i);
   if (langFestivalsMatch) {
     const sub = langFestivalsMatch[1] || '';
-    return Response.redirect(`${canonicalBaseDomain}/festivals${sub}`, 301);
+    return buildCachedRedirect(`${canonicalBaseDomain}/festivals${sub}`, 301);
   }
 
   const langKbMatch = pathname.match(/^\/(?:hi|en)\/(?:knowledge-base|guides)/i);
   if (langKbMatch) {
-    return Response.redirect(`${canonicalBaseDomain}/knowledge-base`, 301);
+    return buildCachedRedirect(`${canonicalBaseDomain}/knowledge-base`, 301);
   }
 
   // 3.1 Legacy & indexed verse URL 301 redirects (/lyrics/:id, /hi/lyrics/:id, /content/:id, /verse/:id, /pada/:id, /pad/:id)
@@ -1771,7 +1778,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
   if (url.pathname.length > 1 && url.pathname.endsWith('/')) {
     const cleanUrl = new URL(request.url);
     cleanUrl.pathname = url.pathname.replace(/\/+$/, '');
-    return Response.redirect(cleanUrl.toString(), 301);
+    return buildCachedRedirect(cleanUrl.toString(), 301);
   }
 
   if (isPathDomain) {
@@ -1941,7 +1948,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
         mappedShloka.verseId,
         canonicalBaseDomain
       );
-      return Response.redirect(targetUrl, 301);
+      return buildCachedRedirect(targetUrl, 301);
     }
     return notFoundResponse('यह श्लोक पृष्ठ उपलब्ध नहीं है (Shloka Not Found)');
   } else if (pathname.startsWith('/pad/')) {
@@ -1994,7 +2001,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
         const cleanCh = normalizeEpicChapterSlug(pathGrantha, pathChapter);
         const rawCh = rawParts[1] || '';
         if (cleanCh && (rawCh !== cleanCh || rawCh.includes('%') || /[^\x00-\x7F]/.test(rawCh))) {
-          return Response.redirect(
+          return buildCachedRedirect(
             `${canonicalBaseDomain}/grantha/${encodeURIComponent(pathGrantha)}/${encodeURIComponent(cleanCh)}/${encodeURIComponent(pathShloka)}`,
             301
           );
@@ -2009,7 +2016,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
         const cleanCh = normalizeEpicChapterSlug(pathGrantha, pathChapter);
         const rawCh = rawParts.slice(1).join('/');
         if (cleanCh && (rawCh !== cleanCh || rawCh.includes('%') || /[^\x00-\x7F]/.test(rawCh))) {
-          return Response.redirect(`${canonicalBaseDomain}/grantha/${encodeURIComponent(pathGrantha)}/${encodeURIComponent(cleanCh)}`, 301);
+          return buildCachedRedirect(`${canonicalBaseDomain}/grantha/${encodeURIComponent(pathGrantha)}/${encodeURIComponent(cleanCh)}`, 301);
         }
       }
     } else if (parts.length === 1) {
@@ -2055,7 +2062,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
         candidateRedirect;
       const mappedRedirectEpic = mapPadToEpicChapter(resolvedRedirect);
       if (mappedRedirectEpic) {
-        return Response.redirect(
+        return buildCachedRedirect(
           `${canonicalBaseDomain}/grantha/${encodeURIComponent(mappedRedirectEpic.grantha)}/${encodeURIComponent(mappedRedirectEpic.chapter)}/${encodeURIComponent(mappedRedirectEpic.verseId)}`,
           301
         );
@@ -2065,7 +2072,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
         KNOWN_PADAS_META[resolvedRedirect]
       );
       if (isResolvableTarget) {
-        return Response.redirect(`${canonicalBaseDomain}/pad/${encodeURIComponent(resolvedRedirect)}`, 301);
+        return buildCachedRedirect(`${canonicalBaseDomain}/pad/${encodeURIComponent(resolvedRedirect)}`, 301);
       }
     }
   }
@@ -2075,7 +2082,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
 
   if (!isStaging) {
     if (pathname === '/grantha/all') {
-      return Response.redirect(`${canonicalBaseDomain}/rasik-vani-granthas-list`, 301);
+      return buildCachedRedirect(`${canonicalBaseDomain}/rasik-vani-granthas-list`, 301);
     }
     if (epicPad) {
       const targetUrl = await resolveCanonicalShlokaUrl(
@@ -2086,7 +2093,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
         epicPad.verseId,
         canonicalBaseDomain
       );
-      return Response.redirect(targetUrl, 301);
+      return buildCachedRedirect(targetUrl, 301);
     }
     if (qGrantha && EPICS_META[qGrantha] && (url.searchParams.has('grantha') || url.searchParams.has('chapter') || url.searchParams.has('verse'))) {
       const cleanCh = qChapter ? normalizeEpicChapterSlug(qGrantha, qChapter) : '';
@@ -2099,10 +2106,10 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
           qShloka,
           canonicalBaseDomain
         );
-        return Response.redirect(targetUrl, 301);
+        return buildCachedRedirect(targetUrl, 301);
       }
       const targetChapter = cleanCh ? `/${encodeURIComponent(cleanCh)}` : '';
-      return Response.redirect(`${canonicalBaseDomain}/grantha/${encodeURIComponent(qGrantha)}${targetChapter}`, 301);
+      return buildCachedRedirect(`${canonicalBaseDomain}/grantha/${encodeURIComponent(qGrantha)}${targetChapter}`, 301);
     }
   }
 
@@ -2931,7 +2938,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
           const matchedRow = chapterVerses[shlokaIdx];
           const shlokaSlug = (matchedRow.slug || matchedRow.id || `${targetChapter}-shlok-${matchedRow.verseNumber || shlokaIdx + 1}`).trim();
           if (qShloka !== shlokaSlug && !isStaging) {
-            return Response.redirect(`${chapterCanonicalUrl}/${encodeURIComponent(shlokaSlug)}`, 301);
+            return buildCachedRedirect(`${chapterCanonicalUrl}/${encodeURIComponent(shlokaSlug)}`, 301);
           }
 
           const vNum = matchedRow.verseNumber || shlokaIdx + 1;
@@ -4829,10 +4836,10 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     resHeaders.set('CDN-Cache-Control', 'public, max-age=900, stale-while-revalidate=3600');
     resHeaders.set('Cloudflare-CDN-Cache-Control', 'public, max-age=900, stale-while-revalidate=3600');
   } else {
-    // Immutable/versioned SSR pages are keyed in caches.default by _ecv=${EDGE_CACHE_VERSION}; cache 24h at POP
-    resHeaders.set('Cache-Control', 'public, max-age=300, s-maxage=86400, stale-while-revalidate=604800');
-    resHeaders.set('CDN-Cache-Control', 'public, max-age=86400, stale-while-revalidate=604800');
-    resHeaders.set('Cloudflare-CDN-Cache-Control', 'public, max-age=86400, stale-while-revalidate=604800');
+    // Immutable/versioned SSR pages are keyed in caches.default by _ecv=${EDGE_CACHE_VERSION}; cache 7d at Cloudflare CDN
+    resHeaders.set('Cache-Control', 'public, max-age=300, s-maxage=604800, stale-while-revalidate=604800');
+    resHeaders.set('CDN-Cache-Control', 'public, max-age=604800, stale-while-revalidate=604800');
+    resHeaders.set('Cloudflare-CDN-Cache-Control', 'public, max-age=604800, stale-while-revalidate=604800');
   }
 
   return rewriter.transform(

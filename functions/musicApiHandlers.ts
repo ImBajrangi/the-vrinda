@@ -423,7 +423,7 @@ export async function handleMusicApi(
   // 1. PUBLIC / USER MUSIC ENDPOINTS (`/api/music/*`)
   // =========================================================================
 
-  if (pathname === '/api/music/catalog' && request.method === 'GET') {
+  if (pathname === '/api/music/catalog' && (request.method === 'GET' || request.method === 'HEAD')) {
     const wantsDraftPreview = url.searchParams.get('preview') === 'draft';
     let allowDrafts = false;
     let adminToken: string | undefined;
@@ -443,13 +443,14 @@ export async function handleMusicApi(
         : null;
     const cacheReq = new Request(new URL('/__cache/music-catalog-v1', request.url).toString());
 
-    if (cacheStorage) {
+    if (cacheStorage && !allowDrafts) {
       try {
         const hit = await cacheStorage.match(cacheReq);
         if (hit) {
           const h = new Headers(hit.headers);
-          Object.entries(cors).forEach(([k, v]) => h.set(k, v));
-          return new Response(hit.body, { status: 200, headers: h });
+          h.set('Access-Control-Allow-Origin', '*');
+          h.delete('Vary');
+          return new Response(request.method === 'HEAD' ? null : hit.body, { status: 200, headers: h });
         }
       } catch {}
     }
@@ -459,14 +460,28 @@ export async function handleMusicApi(
       const dbData = await fetchCatalogFromSupabase(env, { includeDrafts: allowDrafts, token: adminToken });
       const merged = mergeCatalogBundles(builtin, dbData, { allowDrafts });
       const resp = jsonResp(merged, 200, cors, {
-        'Cache-Control': allowDrafts ? 'no-store' : 'public, max-age=60, stale-while-revalidate=300',
+        'Cache-Control': allowDrafts ? 'no-store' : 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400',
+        ...(allowDrafts ? {} : { 'CDN-Cache-Control': 'public, max-age=3600', 'Cloudflare-CDN-Cache-Control': 'public, max-age=3600' }),
       });
-      if (cacheStorage && ctx) {
+      if (!allowDrafts) {
+        resp.headers.set('Access-Control-Allow-Origin', '*');
+        resp.headers.delete('Vary');
+      }
+      if (cacheStorage && ctx && !allowDrafts) {
         ctx.waitUntil(cacheStorage.put(cacheReq, resp.clone()).catch(() => {}));
+      }
+      if (request.method === 'HEAD') {
+        return new Response(null, { status: 200, headers: resp.headers });
       }
       return resp;
     } catch {
-      return jsonResp(builtin, 200, cors, { 'Cache-Control': 'public, max-age=30' });
+      const resp = jsonResp(builtin, 200, cors, {
+        'Cache-Control': 'public, max-age=300, s-maxage=3600',
+        'Cloudflare-CDN-Cache-Control': 'public, max-age=3600',
+      });
+      resp.headers.set('Access-Control-Allow-Origin', '*');
+      resp.headers.delete('Vary');
+      return request.method === 'HEAD' ? new Response(null, { status: 200, headers: resp.headers }) : resp;
     }
   }
 

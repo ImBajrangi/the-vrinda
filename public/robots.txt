@@ -88,20 +88,24 @@ User-agent: MistralAI-User
 Allow: /
 
 User-agent: Amazonbot
-Allow: /
-Crawl-delay: 5
+Disallow: /
 
 User-agent: cohere-ai
 Allow: /
 Crawl-delay: 3
 
 User-agent: CCBot
-Allow: /
-Crawl-delay: 5
+Disallow: /
+
+User-agent: Reflectionbot
+Disallow: /
+
+User-agent: DataForSeoBot
+Disallow: /
 
 User-agent: YandexBot
 Allow: /
-Crawl-delay: 3
+Crawl-delay: 15
 
 User-agent: Baiduspider
 Allow: /
