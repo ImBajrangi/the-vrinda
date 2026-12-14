@@ -240,7 +240,7 @@ export const SanctuaryAuthModal: React.FC<SanctuaryAuthModalProps> = ({
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="sadhak@example.com"
+                  placeholder="connect@vrindopnishad.in"
                   className="w-full h-10 px-3.5 rounded-full bg-[#FAF8F4] dark:bg-[#241D15] border border-amber-900/15 dark:border-[#3A3024] text-sm text-[#1C140D] dark:text-[#F5EFE6] outline-none focus:border-amber-600"
                 />
               </div>

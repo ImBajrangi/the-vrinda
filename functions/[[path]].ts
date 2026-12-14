@@ -4708,6 +4708,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
       '@id': `${canonicalBaseDomain}/#organization`,
       'name': 'वृन्दोपनिषद् 2.0 (Vrindopnishad)',
       'url': `${canonicalBaseDomain}/`,
+      'email': 'connect@vrindopnishad.in',
       'logo': `${canonicalBaseDomain}/official-logo.svg`,
       'sameAs': [isBhavHost ? 'https://path.vrindopnishad.in/' : 'https://bhav.vrindopnishad.in/'],
     },

@@ -316,12 +316,12 @@
     "hi": {
       "title": "सम्पर्क करें (Contact Us) — वृंदोपनिषद् सम्पादकीय टीम",
       "description": "वृंदोपनिषद् की सम्पादकीय टीम से संपर्क करें। किसी भी पद में वर्तनी सुधार, सुझाव या सहयोग के लिए संदेश भेजें।",
-      "body": "<h1>सम्पादकीय टीम से संपर्क करें</h1><p>पदों में वर्तनी सुधार, अनुवाद में शंका समाधान, पांडुलिपि डिजिटलीकरण सहयोग या अन्य किसी भी सुझाव के लिए आप हमसे संपर्क कर सकते हैं। हमारी ईमेल आईडी <strong>info@vrindopnishad.in</strong> है। हमारा सम्पादकीय कार्यालय लोहिया बाजार मार्ग, राधावल्लभ मंदिर के समीप, वृंदावन, उत्तर प्रदेश, 281121, भारत में स्थित है। हम आपके सभी संदेशों और संशोधनों पर 48 घंटे के भीतर विचार करते हैं।</p>"
+      "body": "<h1>सम्पादकीय टीम से संपर्क करें</h1><p>पदों में वर्तनी सुधार, अनुवाद में शंका समाधान, पांडुलिपि डिजिटलीकरण सहयोग या अन्य किसी भी सुझाव के लिए आप हमसे संपर्क कर सकते हैं। हमारी ईमेल आईडी <strong><a href=\"mailto:connect@vrindopnishad.in\">connect@vrindopnishad.in</a></strong> है। हमारा सम्पादकीय कार्यालय लोहिया बाजार मार्ग, राधावल्लभ मंदिर के समीप, वृंदावन, उत्तर प्रदेश, 281121, भारत में स्थित है। हम आपके सभी संदेशों और संशोधनों पर 48 घंटे के भीतर विचार करते हैं।</p>"
     },
     "en": {
       "title": "Contact Us — Get in touch with Vrindopnishad Team",
       "description": "Reach out to the editors, Sanskrit scholars, and developers of Vrindopnishad. Submit feedback, correct scriptural text, or collaborate with us.",
-      "body": "<h1>Contact the Editorial Team</h1><p>For scriptural corrections, translation queries, permission requests, or collaborative archive projects, please contact us. Our email coordinates are <strong>info@vrindopnishad.in</strong>. Our review office is located at Lohia Bazar Road, Near Radhavallabh Temple, Vrindavan, Uttar Pradesh, 281121, India. We review all feedback within 48 hours to preserve database integrity.</p>"
+      "body": "<h1>Contact the Editorial Team</h1><p>For scriptural corrections, translation queries, permission requests, or collaborative archive projects, please contact us. Our email coordinates are <strong><a href=\"mailto:connect@vrindopnishad.in\">connect@vrindopnishad.in</a></strong>. Our review office is located at Lohia Bazar Road, Near Radhavallabh Temple, Vrindavan, Uttar Pradesh, 281121, India. We review all feedback within 48 hours to preserve database integrity.</p>"
     }
   },
   "shri-hit-harivansh-mahaprabhu": {

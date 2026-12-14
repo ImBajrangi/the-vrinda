@@ -81,3 +81,25 @@ test('ThemeHubs rank authentic matching padas first and Theme Darshan selects th
   }
   assert.equal(getThemeArtworkVariations(th['holi-fag'], 4)[0].id, 'r2-braj-rangotsav-holi-gulal-krishna-celebration');
 });
+
+test('Contact details use canonical connect@vrindopnishad.in with zero stale fake emails', () => {
+  const forbidden = /(?:info|contact|support|privacy)@vrindopnishad\.in|vrinda\.connect\.us@gmail\.com|sadhak@example\.com/i;
+  const guidesPath = path.join(rootDir, 'src/data/topicalGuides.json');
+  const guidesRaw = fs.readFileSync(guidesPath, 'utf-8');
+  assert.ok(!forbidden.test(guidesRaw), 'topicalGuides.json must not contain stale fake emails');
+  const guides = JSON.parse(guidesRaw);
+  assert.match(guides.contact.hi.body, /mailto:connect@vrindopnishad\.in/);
+  assert.match(guides.contact.en.body, /mailto:connect@vrindopnishad\.in/);
+
+  const modalRaw = fs.readFileSync(path.join(rootDir, 'src/components/common/SanctuaryAuthModal.tsx'), 'utf-8');
+  assert.ok(!forbidden.test(modalRaw), 'SanctuaryAuthModal.tsx must not contain stale fake emails');
+
+  const searchDir = path.join(rootDir, 'public/data/search/shards');
+  if (fs.existsSync(searchDir)) {
+    for (const shard of fs.readdirSync(searchDir)) {
+      if (!shard.endsWith('.json')) continue;
+      const raw = fs.readFileSync(path.join(searchDir, shard), 'utf-8');
+      assert.ok(!raw.includes('info@vrindopnishad'), `Search shard ${shard} still references info@vrindopnishad`);
+    }
+  }
+});
