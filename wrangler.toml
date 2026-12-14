@@ -2,9 +2,10 @@ name = "the-vrinda"
 compatibility_date = "2026-11-08"
 pages_build_output_dir = "dist"
 
+# Account B (4104273056709adfa1e78cf597e5b2c9) KV binding (Account A backup in backups/cloudflare-account-a-2026-12-14/):
 [[kv_namespaces]]
 binding = "TTS_CACHE"
-id = "76c8df582585429d90a7e7ce5bdb0f56"
+id = "27ffb6d36ae54fedb309d9b98c295d9e"
 
 [ai]
 binding = "AI"
@@ -13,7 +14,7 @@ binding = "AI"
 binding = "VECTORIZE"
 index_name = "vrindopnisad-semantic"
 
-# Cloudflare R2 Bucket for unlimited TTS audio, MP3s, WebP darshan media & epic JSON offloading:
-[[r2_buckets]]
-binding = "VRIND_R2"
-bucket_name = "vrindopnishad-media"
+# R2 bucket temporarily disabled until R2 is enabled on Account B Dashboard (code 10042):
+# [[r2_buckets]]
+# binding = "VRIND_R2"
+# bucket_name = "vrindopnishad-media"
