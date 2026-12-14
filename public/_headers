@@ -7,8 +7,13 @@
   CDN-Cache-Control: public, max-age=31536000
   Cloudflare-CDN-Cache-Control: public, max-age=31536000
 
-# 2. Audio Recordings (Immutable MP3 assets)
+# 2. Audio Recordings & Static Darshan WebPs (Immutable CDN assets, bypassed via _routes.json)
 /audio/*
+  Cache-Control: public, max-age=31536000, immutable
+  CDN-Cache-Control: public, max-age=31536000
+  Cloudflare-CDN-Cache-Control: public, max-age=31536000
+
+/media/darshan/*
   Cache-Control: public, max-age=31536000, immutable
   CDN-Cache-Control: public, max-age=31536000
   Cloudflare-CDN-Cache-Control: public, max-age=31536000

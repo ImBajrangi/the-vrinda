@@ -116,8 +116,10 @@ interface EdgeEpicVerseRow {
   }>;
 }
 
-// Bounded isolate cache for /data/epics/<epic>/index.json chapter->filename maps (5 epics, ~80 KB RAM total)
+// Bounded isolate cache for /data/epics/<epic>/index.json chapter->filename maps and recent chapter chunks (~200 KB max)
 const EPIC_FILE_MAP_CACHE = new Map<string, Map<string, string>>();
+const EPIC_CHAPTER_VERSES_LRU = new Map<string, EdgeEpicVerseRow[]>();
+const EPIC_CHAPTER_VERSES_LRU_MAX = 4;
 
 async function fetchFullEpicChapterVerses(
   env: Env,
@@ -126,6 +128,9 @@ async function fetchFullEpicChapterVerses(
   chapterId: string
 ): Promise<EdgeEpicVerseRow[]> {
   if (!env?.ASSETS?.fetch) return [];
+  const verseCacheKey = `${granthaId}:${chapterId}`;
+  const cachedVerses = EPIC_CHAPTER_VERSES_LRU.get(verseCacheKey);
+  if (cachedVerses) return cachedVerses;
   try {
     let chMap = EPIC_FILE_MAP_CACHE.get(granthaId);
     if (!chMap) {
@@ -149,7 +154,16 @@ async function fetchFullEpicChapterVerses(
     const chunkRes = await env.ASSETS.fetch(new Request(chunkUrl));
     if (!chunkRes.ok) return [];
     const parsed = await chunkRes.json();
-    return Array.isArray(parsed) ? (parsed as EdgeEpicVerseRow[]) : [];
+    const rows = Array.isArray(parsed) ? (parsed as EdgeEpicVerseRow[]) : [];
+    if (rows.length > 0) {
+      if (EPIC_CHAPTER_VERSES_LRU.has(verseCacheKey)) EPIC_CHAPTER_VERSES_LRU.delete(verseCacheKey);
+      EPIC_CHAPTER_VERSES_LRU.set(verseCacheKey, rows);
+      if (EPIC_CHAPTER_VERSES_LRU.size > EPIC_CHAPTER_VERSES_LRU_MAX) {
+        const oldest = EPIC_CHAPTER_VERSES_LRU.keys().next().value;
+        if (oldest !== undefined) EPIC_CHAPTER_VERSES_LRU.delete(oldest);
+      }
+    }
+    return rows;
   } catch {
     return [];
   }
@@ -481,72 +495,114 @@ const granthasList: any[] = Array.isArray(canonicalGranthasData)
   ? canonicalGranthasData
   : (canonicalGranthasData as any)?.default || [];
 
-const GRANTHAS_MAP = new Map<string, { id: string; name: string; author: string; description: string; category?: string }>();
-for (const g of granthasList) {
-  GRANTHAS_MAP.set(g.id, g);
-  if (g.slug && g.slug !== g.id) GRANTHAS_MAP.set(g.slug, g);
+type GranthaMetaEntry = { id: string; name: string; author: string; description: string; category?: string };
+type SaintMetaEntry = { id: string; name: string; slug: string; tradition?: string; biography?: string };
+type GlossaryMetaEntry = { id: string; term: string; transliteration: string; meaningDevanagari: string; context?: string };
+
+let _granthasMap: Map<string, GranthaMetaEntry> | null = null;
+function getGranthasMap(): Map<string, GranthaMetaEntry> {
+  if (_granthasMap) return _granthasMap;
+  const m = new Map<string, GranthaMetaEntry>();
+  for (const g of granthasList) {
+    m.set(g.id, g);
+    if (g.slug && g.slug !== g.id) m.set(g.slug, g);
+  }
+  _granthasMap = m;
+  return m;
 }
 
-const SAINTS_MAP = new Map<string, { id: string; name: string; slug: string; tradition?: string; biography?: string }>();
-const SAINTS_COMPACT_MAP = new Map<string, { id: string; name: string; slug: string; tradition?: string; biography?: string }>();
-for (const s of saintsList) {
-  if (s.slug) {
-    SAINTS_MAP.set(s.slug, s);
-    SAINTS_MAP.set(s.slug.toLowerCase(), s);
-    const cSlug = compactSaintKey(s.slug);
-    if (cSlug && !SAINTS_COMPACT_MAP.has(cSlug)) SAINTS_COMPACT_MAP.set(cSlug, s);
+let _saintsMaps: { direct: Map<string, SaintMetaEntry>; compact: Map<string, SaintMetaEntry> } | null = null;
+function getSaintsMaps() {
+  if (_saintsMaps) return _saintsMaps;
+  const direct = new Map<string, SaintMetaEntry>();
+  const compact = new Map<string, SaintMetaEntry>();
+  for (const s of saintsList) {
+    if (s.slug) {
+      direct.set(s.slug, s);
+      direct.set(s.slug.toLowerCase(), s);
+      const cSlug = compactSaintKey(s.slug);
+      if (cSlug && !compact.has(cSlug)) compact.set(cSlug, s);
+    }
+    if (s.nameEng) {
+      const k = s.nameEng.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      direct.set(k, s);
+      const cEng = compactSaintKey(s.nameEng);
+      if (cEng && !compact.has(cEng)) compact.set(cEng, s);
+    }
+    if (s.name) {
+      direct.set(s.name, s);
+      direct.set(s.name.toLowerCase(), s);
+      const cName = compactSaintKey(s.name);
+      if (cName && !compact.has(cName)) compact.set(cName, s);
+    }
   }
-  if (s.nameEng) {
-    const k = s.nameEng.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-    SAINTS_MAP.set(k, s);
-    const cEng = compactSaintKey(s.nameEng);
-    if (cEng && !SAINTS_COMPACT_MAP.has(cEng)) SAINTS_COMPACT_MAP.set(cEng, s);
-  }
-  if (s.name) {
-    SAINTS_MAP.set(s.name, s);
-    SAINTS_MAP.set(s.name.toLowerCase(), s);
-    const cName = compactSaintKey(s.name);
-    if (cName && !SAINTS_COMPACT_MAP.has(cName)) SAINTS_COMPACT_MAP.set(cName, s);
-  }
+  _saintsMaps = { direct, compact };
+  return _saintsMaps;
 }
 
 function resolveEdgeSaint(raw: string | null | undefined) {
   if (!raw) return undefined;
   const decoded = safeDecodeURIComponent(raw).trim();
   if (!decoded) return undefined;
+  const { direct: directMap, compact: compactMap } = getSaintsMaps();
   const lower = decoded.toLowerCase();
-  const direct = SAINTS_MAP.get(decoded) || SAINTS_MAP.get(lower);
+  const direct = directMap.get(decoded) || directMap.get(lower);
   if (direct) return direct;
   const stripped = stripSaintHonorifics(decoded);
   if (stripped) {
-    const hit = SAINTS_MAP.get(stripped);
+    const hit = directMap.get(stripped);
     if (hit) return hit;
   }
   const compact = compactSaintKey(decoded);
   if (compact) {
-    const compactHit = SAINTS_COMPACT_MAP.get(compact);
+    const compactHit = compactMap.get(compact);
     if (compactHit) return compactHit;
   }
   return undefined;
 }
 
-const brajGlossaryList: { id: string; term: string; transliteration: string; meaningDevanagari: string; context?: string }[] =
+const brajGlossaryList: GlossaryMetaEntry[] =
   Array.isArray(brajGlossaryData) ? brajGlossaryData : (brajGlossaryData as any)?.default || [];
-const GLOSSARY_MAP = new Map(brajGlossaryList.map((g) => [g.id, g]));
+let _glossaryMap: Map<string, GlossaryMetaEntry> | null = null;
+function getGlossaryMap(): Map<string, GlossaryMetaEntry> {
+  if (_glossaryMap) return _glossaryMap;
+  _glossaryMap = new Map(brajGlossaryList.map((g) => [g.id, g]));
+  return _glossaryMap;
+}
 
-const PRERENDERED_GRANTHA_IDS = new Set(granthasList.map((g: any) => g.id).filter(Boolean));
-const PRERENDERED_SAINT_SLUGS = new Set(saintsList.map((s: any) => s.slug || s.id).filter(Boolean));
+let _prerenderedGranthaIds: Set<string> | null = null;
+function getPrerenderedGranthaIds(): Set<string> {
+  if (!_prerenderedGranthaIds) {
+    _prerenderedGranthaIds = new Set(granthasList.map((g: any) => g.id).filter(Boolean));
+  }
+  return _prerenderedGranthaIds;
+}
+
+let _prerenderedSaintSlugs: Set<string> | null = null;
+function hasPrerenderedSaintSlug(slug: string): boolean {
+  if (!_prerenderedSaintSlugs) {
+    _prerenderedSaintSlugs = new Set(saintsList.map((s: any) => s.slug || s.id).filter(Boolean));
+  }
+  return _prerenderedSaintSlugs.has(slug);
+}
+
 const CELEBRATED_PAD_SLUGS: string[] = Array.isArray(celebratedPadasData)
   ? celebratedPadasData
   : (celebratedPadasData as any)?.default || [];
-const PRERENDERED_PAD_SLUGS = new Set([
-  'radheju-merau-janam-sudharau',
-  'shri-radha-kripa-kataksha-stotram',
-  'bainu-maai-baajai-bansivat-shri-hita-harivansh-mahaprabhu-shri-hit-chaurasi-64',
-  'main-to-govardhan-ko-jaun-meri-veer-shri-chandrasakhi-ji',
-  'radhika-ravan-ki-murlika-shravan-suni-shri-chaturbhujdas-ji',
-  ...CELEBRATED_PAD_SLUGS,
-]);
+let _prerenderedPadSlugs: Set<string> | null = null;
+function hasPrerenderedPadSlug(slug: string): boolean {
+  if (!_prerenderedPadSlugs) {
+    _prerenderedPadSlugs = new Set([
+      'radheju-merau-janam-sudharau',
+      'shri-radha-kripa-kataksha-stotram',
+      'bainu-maai-baajai-bansivat-shri-hita-harivansh-mahaprabhu-shri-hit-chaurasi-64',
+      'main-to-govardhan-ko-jaun-meri-veer-shri-chandrasakhi-ji',
+      'radhika-ravan-ki-murlika-shravan-suni-shri-chaturbhujdas-ji',
+      ...CELEBRATED_PAD_SLUGS,
+    ]);
+  }
+  return _prerenderedPadSlugs.has(slug);
+}
 
 const TOPICAL_GUIDES_META = (
   (topicalGuidesMetaData as any)?.default || topicalGuidesMetaData || {}
@@ -1210,7 +1266,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
       padaSnippets: miniPadaSnippets,
       padaAliases: {},
       celebratedSlugs: CELEBRATED_PAD_SLUGS,
-      granthasMap: GRANTHAS_MAP,
+      granthasMap: getGranthasMap(),
       resolveDarshanPlate: (opts) => resolveDarshanChoicesForContent(opts).recommended,
       formatSlug,
       baseDomain: bhavCanonicalDomain,
@@ -1346,12 +1402,14 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
       '',
       'User-agent: YandexBot',
       'Allow: /',
+      'Crawl-delay: 3',
       '',
       'User-agent: DuckDuckBot',
       'Allow: /',
       '',
       'User-agent: Baiduspider',
       'Allow: /',
+      'Crawl-delay: 5',
       '',
       'User-agent: Applebot',
       'Allow: /',
@@ -1404,12 +1462,33 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
       '',
       'User-agent: Amazonbot',
       'Allow: /',
+      'Crawl-delay: 5',
       '',
       'User-agent: cohere-ai',
       'Allow: /',
+      'Crawl-delay: 3',
       '',
       'User-agent: CCBot',
       'Allow: /',
+      'Crawl-delay: 5',
+      '',
+      'User-agent: Bytespider',
+      'Disallow: /',
+      '',
+      'User-agent: AhrefsBot',
+      'Disallow: /',
+      '',
+      'User-agent: SemrushBot',
+      'Disallow: /',
+      '',
+      'User-agent: MJ12bot',
+      'Disallow: /',
+      '',
+      'User-agent: DotBot',
+      'Disallow: /',
+      '',
+      'User-agent: PetalBot',
+      'Disallow: /',
       '',
       '# Sitemaps, LLM Feeds & Agent Discovery',
       ...(isBhavHost
@@ -1555,8 +1634,8 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     if (sAlias) {
       return resolveSaintUrlSingleHop(lower);
     }
-    if (GRANTHAS_MAP.has(lower) || GRANTHAS_MAP.has(base)) {
-      const gTarget = GRANTHAS_MAP.has(lower) ? lower : base;
+    if (getGranthasMap().has(lower) || getGranthasMap().has(base)) {
+      const gTarget = getGranthasMap().has(lower) ? lower : base;
       return `${canonicalBaseDomain}/grantha/${encodeURIComponent(gTarget)}`;
     }
     return `${canonicalBaseDomain}/grantha/${encodeURIComponent(rawSlug)}`;
@@ -2123,7 +2202,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     const padTitle = known?.title || snippet?.[0] || formatSlug(cleanPadId);
     const padAuthor = known?.author || snippet?.[1] || 'रसिक संत';
     const granthaId = snippet?.[2] || '';
-    const granthaMeta = granthaId ? GRANTHAS_MAP.get(granthaId) : null;
+    const granthaMeta = granthaId ? getGranthasMap().get(granthaId) : null;
     const granthaLabel = granthaMeta?.name || 'रसिक वाणी संग्रह';
     const granthaCategory = granthaMeta?.category === 'mahagranth' ? 'सनातन महाग्रंथ' : 'पावन वाणी संग्रह';
     const openingVerse = known?.sampleVerse || snippet?.[3] || '';
@@ -2242,7 +2321,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     const padAudioUrl = padAudioPath
       ? (padAudioPath.startsWith('http') ? padAudioPath : `${bhavCanonicalDomain}${padAudioPath}`)
       : undefined;
-    if (PRERENDERED_PAD_SLUGS.has(cleanPadId) || PRERENDERED_PAD_SLUGS.has(effectiveSlug)) {
+    if (hasPrerenderedPadSlug(cleanPadId) || hasPrerenderedPadSlug(effectiveSlug)) {
       hasPrerenderedStaticRoot = true;
     }
 
@@ -2598,7 +2677,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     if (currentSaintPage < totalSaintPages) {
       nextLinkUrl = `${saintBaseUrl}/page/${currentSaintPage + 1}`;
     }
-    if (!isPaginatedSaint && PRERENDERED_SAINT_SLUGS.has(saintCanonicalSlug)) {
+    if (!isPaginatedSaint && hasPrerenderedSaintSlug(saintCanonicalSlug)) {
       hasPrerenderedStaticRoot = true;
     }
 
@@ -3398,8 +3477,8 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
         </article>
       `;
     }
-  } else if (qGrantha && (GRANTHAS_MAP.has(qGrantha) || GRANTHAS_MAP.has(decodeURIComponent(qGrantha).trim()))) {
-    const g = GRANTHAS_MAP.get(qGrantha) || GRANTHAS_MAP.get(decodeURIComponent(qGrantha).trim())!;
+  } else if (qGrantha && (getGranthasMap().has(qGrantha) || getGranthasMap().has(decodeURIComponent(qGrantha).trim()))) {
+    const g = getGranthasMap().get(qGrantha) || getGranthasMap().get(decodeURIComponent(qGrantha).trim())!;
     title = `${g.name} (${g.author || 'रसिक संत'}) | संपूर्ण मूल पाठ, पद संग्रह व व्याख्या • वृन्दोपनिषद्`;
     const granthaId = g.id || qGrantha;
     const granthaMetaCount = await loadGranthaCrawlMeta(granthaId, request.url, context.env);
@@ -3423,7 +3502,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     if (currentGranthaPage < totalGranthaPages) {
       nextLinkUrl = `${granthaBaseUrl}/page/${currentGranthaPage + 1}`;
     }
-    if (!isPaginatedGrantha && PRERENDERED_GRANTHA_IDS.has(granthaId)) {
+    if (!isPaginatedGrantha && getPrerenderedGranthaIds().has(granthaId)) {
       hasPrerenderedStaticRoot = true;
     }
 
@@ -3565,7 +3644,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
       const targetGrantha =
         GRANTHA_ALIASES[lowerGrantha] ||
         GRANTHA_ALIASES[baseGrantha] ||
-        (GRANTHAS_MAP.has(baseGrantha) ? baseGrantha : null);
+        (getGranthasMap().has(baseGrantha) ? baseGrantha : null);
       if (targetGrantha) {
         return buildCachedRedirect(
           `${canonicalBaseDomain}/grantha/${encodeURIComponent(targetGrantha)}`,
@@ -3739,8 +3818,8 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     const rMeta = loadedRitual?.meta || {};
     const pujaVidhi = rMeta.pujaVidhi;
     const durationMin = r.durationMinutes || rMeta.durationMinutes;
-    const ritualArtRel = getRitualArtwork(r);
     const ritualVariations = getRitualArtworkVariations(r, 4);
+    const ritualArtRel = ritualVariations[0]?.src || '/assets/darshan/radharaman-panch-aarti.webp';
     customOgImage = toBhavAssetUrl(ritualArtRel, canonicalBaseDomain);
     customOgImageWidth = ritualVariations[0]?.width || 1254;
     customOgImageHeight = ritualVariations[0]?.height || 1254;
@@ -3811,8 +3890,8 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     const coords = pMeta.coordinates as { lat?: number; lng?: number; latitude?: number; longitude?: number } | undefined;
     const coordLat = coords?.lat ?? coords?.latitude;
     const coordLng = coords?.lng ?? coords?.longitude;
-    const dhamArtRel = getDhamArtwork(pl);
     const dhamVariations = getDhamArtworkVariations(pl, 4);
+    const dhamArtRel = dhamVariations[0]?.src || '/assets/darshan/barsana-nikunj-lata.webp';
     customOgImage = toBhavAssetUrl(dhamArtRel, canonicalBaseDomain);
     customOgImageWidth = dhamVariations[0]?.width || 1254;
     customOgImageHeight = dhamVariations[0]?.height || 1254;
@@ -3887,8 +3966,8 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
       return notFoundResponse('यह दिव्य कथा उपलब्ध नहीं है (Story Not Found)');
     }
     hasPrerenderedStaticRoot = true;
-    const storyArtRel = getKathaArtwork(st);
     const storyVariations = getKathaArtworkVariations(st, 4);
+    const storyArtRel = storyVariations[0]?.src || '/assets/darshan/barsana-nikunj-lata.webp';
     customOgImage = toBhavAssetUrl(storyArtRel, canonicalBaseDomain);
     customOgImageWidth = storyVariations[0]?.width || 1254;
     customOgImageHeight = storyVariations[0]?.height || 1254;
@@ -4360,7 +4439,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     `;
   } else if (pathname.startsWith('/glossary/')) {
     const termSlug = decodeURIComponent(pathname.slice('/glossary/'.length)).trim();
-    const g = GLOSSARY_MAP.get(termSlug);
+    const g = getGlossaryMap().get(termSlug);
     if (!g) return notFoundResponse('यह शब्दकोश प्रविष्टि उपलब्ध नहीं है (Glossary Term Not Found)');
     title = `${g.term} (${g.transliteration}) — अर्थ एवं ब्रज रस संदर्भ | वृन्दोपनिषद् 2.0`;
     description = `${g.meaningDevanagari}${g.context ? ` संदर्भ: ${g.context}` : ''}`;
@@ -4646,9 +4725,7 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     '@graph': schemaGraph,
   });
 
-  // Edge HTML rewriting
-  const livePanchang = computePanchangForDate(new Date());
-
+  // Edge HTML rewriting (only run Panchang DOM selectors on Home/Smaran routes where markers exist)
   let rewriter = new HTMLRewriter()
     .on('title', new ElementTextModifier(title))
     .on('meta[name="title"]', new ElementAttributeModifier('content', title))
@@ -4667,28 +4744,33 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
         isPathDomain ? 'https://path.vrindopnishad.in/feed-path.xml' : 'https://bhav.vrindopnishad.in/feed.xml'
       )
     )
-    .on('script#vrindopnisad-schema', new ElementTextModifier(jsonLdString))
-    .on(
-      '[data-ssr-date-label]',
-      new ElementTextModifier(`${livePanchang.weekdayDevanagari || livePanchang.weekdayShort} • ${livePanchang.gregorianLabel}`)
-    )
-    .on('[data-ssr-today-date]', new ElementTextModifier(livePanchang.gregorianLabel))
-    .on(
-      '[data-ssr-tithi-label]',
-      new ElementTextModifier(
-        `${livePanchang.masaDevanagari} ${livePanchang.pakshaDevanagari} ${livePanchang.tithiNameDevanagari} • ${livePanchang.nakshatraDevanagari} नक्षत्र`
+    .on('script#vrindopnisad-schema', new ElementTextModifier(jsonLdString));
+
+  if (pathname === '/' || pathname === '/smaran') {
+    const livePanchang = computePanchangForDate(new Date());
+    rewriter = rewriter
+      .on(
+        '[data-ssr-date-label]',
+        new ElementTextModifier(`${livePanchang.weekdayDevanagari || livePanchang.weekdayShort} • ${livePanchang.gregorianLabel}`)
       )
-    )
-    .on(
-      '[data-ssr-occasion-label]',
-      new ElementTextModifier(livePanchang.specialOccasionDevanagari || '')
-    )
-    .on(
-      '[data-ssr-marquee-id="panchang"]',
-      new ElementTextModifier(
-        `${livePanchang.masaDevanagari} ${livePanchang.pakshaDevanagari} ${livePanchang.tithiNameDevanagari} • ${livePanchang.nakshatraDevanagari} नक्षत्र${livePanchang.specialOccasionDevanagari ? ` • ${livePanchang.specialOccasionDevanagari}` : ''}`
+      .on('[data-ssr-today-date]', new ElementTextModifier(livePanchang.gregorianLabel))
+      .on(
+        '[data-ssr-tithi-label]',
+        new ElementTextModifier(
+          `${livePanchang.masaDevanagari} ${livePanchang.pakshaDevanagari} ${livePanchang.tithiNameDevanagari} • ${livePanchang.nakshatraDevanagari} नक्षत्र`
+        )
       )
-    );
+      .on(
+        '[data-ssr-occasion-label]',
+        new ElementTextModifier(livePanchang.specialOccasionDevanagari || '')
+      )
+      .on(
+        '[data-ssr-marquee-id="panchang"]',
+        new ElementTextModifier(
+          `${livePanchang.masaDevanagari} ${livePanchang.pakshaDevanagari} ${livePanchang.tithiNameDevanagari} • ${livePanchang.nakshatraDevanagari} नक्षत्र${livePanchang.specialOccasionDevanagari ? ` • ${livePanchang.specialOccasionDevanagari}` : ''}`
+        )
+      );
+  }
 
   if (customKeywords) {
     rewriter = rewriter.on('meta[name="keywords"]', new ElementAttributeModifier('content', customKeywords));

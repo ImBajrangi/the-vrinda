@@ -89,12 +89,41 @@ Allow: /
 
 User-agent: Amazonbot
 Allow: /
+Crawl-delay: 5
 
 User-agent: cohere-ai
 Allow: /
+Crawl-delay: 3
 
 User-agent: CCBot
 Allow: /
+Crawl-delay: 5
+
+User-agent: YandexBot
+Allow: /
+Crawl-delay: 3
+
+User-agent: Baiduspider
+Allow: /
+Crawl-delay: 5
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: DotBot
+Disallow: /
+
+User-agent: PetalBot
+Disallow: /
 
 # Sitemaps & High-Frequency RSS Streams
 Sitemap: https://bhav.vrindopnishad.in/sitemap.xml

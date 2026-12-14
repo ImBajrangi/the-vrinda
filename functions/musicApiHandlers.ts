@@ -30,7 +30,7 @@ import {
   evaluateExperimentGuardrails,
   validateExperimentSpec,
   type ExperimentArmStats,
-} from '../src/audio/musicExperiments';
+} from '../src/audio/musicExperimentRules';
 
 const DEFAULT_SUPABASE_URL = 'https://zxwecivyeurnyznfvdhw.supabase.co';
 const DEFAULT_SUPABASE_ANON_KEY =

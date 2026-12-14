@@ -1011,7 +1011,51 @@ export function hashDarshanSeed(input: string | number | undefined): number {
  * Resolves a contextual picture pool + rotated primary recommendation AND multi-picture variations
  * based on scripture (`granthaId`), verse/story text keywords, saint/raga filters, and deterministic seed.
  */
-export function resolveDarshanChoicesForContent(context: DarshanContextQuery): {
+interface CompiledTagRule {
+  tag: string;
+  tLow: string;
+  re: RegExp;
+  boundaryWeight: number;
+  subWeight: number;
+  canSub: boolean;
+  ids: string[];
+}
+
+let cachedBuiltInTagRules: CompiledTagRule[] | null = null;
+let cachedBuiltInGranthaRules: Array<[string, string[]]> | null = null;
+let cachedBuiltInCategoryRules: Array<[string, string[]]> | null = null;
+let cachedAllPlateKeys: string[] | null = null;
+
+function buildBoundaryRegex(tLow: string): RegExp {
+  const escaped = tLow.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`(?:^|[\\s,।॥'"()\\-])${escaped}(?=$|[\\s,।॥'"()\\-])`);
+}
+
+function getCompiledBuiltInTagRules(): CompiledTagRule[] {
+  if (cachedBuiltInTagRules) return cachedBuiltInTagRules;
+  const compiled: CompiledTagRule[] = [];
+  for (const [tag, ids] of Object.entries(DARSHAN_RULES_BY_TAG)) {
+    const tLow = tag.toLowerCase().trim();
+    if (tLow.length < 3) continue;
+    if (tLow === 'ब्रज' || tLow === 'लीला' || tLow === 'कृष्ण' || tLow === 'braj' || tLow === 'krishna') continue;
+    compiled.push({
+      tag,
+      tLow,
+      re: buildBoundaryRegex(tLow),
+      boundaryWeight: tLow.length + 4,
+      subWeight: tLow.length,
+      canSub: tLow.length >= 5,
+      ids,
+    });
+  }
+  cachedBuiltInTagRules = compiled;
+  return compiled;
+}
+
+function resolveDarshanInternal(
+  context: DarshanContextQuery,
+  includeAllChoices: boolean
+): {
   recommended: DarshanVisualChoice;
   variations: DarshanVisualChoice[];
   choices: DarshanVisualChoice[];
@@ -1053,37 +1097,61 @@ export function resolveDarshanChoicesForContent(context: DarshanContextQuery): {
     }
   }
 
-  // 2. Semantic Keyword / Tag Matches ranked by specificity & bounded token hits
-  const combinedTagMap = { ...DARSHAN_RULES_BY_TAG, ...(overrides?.byTag || {}) };
+  // 2. Semantic Keyword / Tag Matches ranked by specificity & pre-filtered with SIMD indexOf
   if (searchSpace) {
     const idScores = new Map<string, number>();
     const normalizedSearch = ` ${searchSpace} `;
-    for (const [tag, ids] of Object.entries(combinedTagMap)) {
-      const tLow = tag.toLowerCase().trim();
-      if (tLow.length < 3) continue;
-      // Avoid generic low-signal tags hijacking curated themes or unrelated texts
-      if (tLow === 'ब्रज' || tLow === 'लीला' || tLow === 'कृष्ण' || tLow === 'braj' || tLow === 'krishna') continue;
-      const escaped = tLow.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      const boundaryHit = new RegExp(`(?:^|[\\s,।॥'"()\\-])${escaped}(?=$|[\\s,।॥'"()\\-])`, 'i').test(normalizedSearch);
-      const substringHit = tLow.length >= 5 && normalizedSearch.includes(tLow);
-      if (!boundaryHit && !substringHit) continue;
-      const weight = boundaryHit ? tLow.length + 4 : tLow.length;
+    const rules = getCompiledBuiltInTagRules();
+    const overrideTags = overrides?.byTag;
+
+    for (let r = 0; r < rules.length; r++) {
+      const rule = rules[r];
+      // If developer override replaces this tag, evaluate override map below instead
+      if (overrideTags && rule.tag in overrideTags) continue;
+      if (!normalizedSearch.includes(rule.tLow)) continue;
+      const boundaryHit = rule.re.test(normalizedSearch);
+      if (!boundaryHit && !rule.canSub) continue;
+      const weight = boundaryHit ? rule.boundaryWeight : rule.subWeight;
+      const ids = rule.ids;
       for (let idx = 0; idx < ids.length; idx++) {
         const id = ids[idx];
-        idScores.set(id, (idScores.get(id) || 0) + weight + Math.max(0, 3 - idx));
+        idScores.set(id, (idScores.get(id) || 0) + weight + (idx < 3 ? 3 - idx : 0));
       }
-      if (matchedRuleLabel === 'नित्य संदर्शन') matchedRuleLabel = `${tag} दर्शन`;
+      if (matchedRuleLabel === 'नित्य संदर्शन') matchedRuleLabel = `${rule.tag} दर्शन`;
     }
-    const rankedTagIds = Array.from(idScores.entries())
-      .sort((a, b) => b[1] - a[1])
-      .map(([id]) => id);
-    matchedIds.push(...rankedTagIds);
+
+    if (overrideTags) {
+      for (const [tag, ids] of Object.entries(overrideTags)) {
+        const tLow = tag.toLowerCase().trim();
+        if (tLow.length < 3) continue;
+        if (tLow === 'ब्रज' || tLow === 'लीला' || tLow === 'कृष्ण' || tLow === 'braj' || tLow === 'krishna') continue;
+        if (!normalizedSearch.includes(tLow)) continue;
+        const boundaryHit = buildBoundaryRegex(tLow).test(normalizedSearch);
+        if (!boundaryHit && tLow.length < 5) continue;
+        const weight = boundaryHit ? tLow.length + 4 : tLow.length;
+        for (let idx = 0; idx < ids.length; idx++) {
+          const id = ids[idx];
+          idScores.set(id, (idScores.get(id) || 0) + weight + (idx < 3 ? 3 - idx : 0));
+        }
+        if (matchedRuleLabel === 'नित्य संदर्शन') matchedRuleLabel = `${tag} दर्शन`;
+      }
+    }
+
+    if (idScores.size > 0) {
+      const rankedTagIds = Array.from(idScores.entries())
+        .sort((a, b) => b[1] - a[1])
+        .map(([id]) => id);
+      matchedIds.push(...rankedTagIds);
+    }
   }
 
   // 3. Built-in Grantha / Scripture Rules
   if (granthaKey) {
-    for (const [k, ids] of Object.entries(DARSHAN_RULES_BY_GRANTHA)) {
-      if (granthaKey.includes(k.toLowerCase())) {
+    if (!cachedBuiltInGranthaRules) {
+      cachedBuiltInGranthaRules = Object.entries(DARSHAN_RULES_BY_GRANTHA).map(([k, ids]) => [k.toLowerCase(), ids]);
+    }
+    for (const [kLow, ids] of cachedBuiltInGranthaRules) {
+      if (granthaKey.includes(kLow)) {
         matchedIds.push(...ids);
         if (matchedRuleLabel === 'नित्य संदर्शन') matchedRuleLabel = 'ग्रंथ-संदर्भ दर्शन';
       }
@@ -1091,12 +1159,22 @@ export function resolveDarshanChoicesForContent(context: DarshanContextQuery): {
   }
 
   // 4. Category Segregation Rules
-  const combinedCatMap = { ...DARSHAN_RULES_BY_CATEGORY, ...(overrides?.byCategory || {}) };
   if (categoryKey) {
-    for (const [cat, ids] of Object.entries(combinedCatMap)) {
-      if (categoryKey.includes(cat.toLowerCase())) {
+    if (!cachedBuiltInCategoryRules) {
+      cachedBuiltInCategoryRules = Object.entries(DARSHAN_RULES_BY_CATEGORY).map(([cat, ids]) => [cat.toLowerCase(), ids]);
+    }
+    for (const [catLow, ids] of cachedBuiltInCategoryRules) {
+      if (categoryKey.includes(catLow)) {
         matchedIds.push(...ids);
-        if (matchedRuleLabel === 'नित्य संदर्शन') matchedRuleLabel = `${cat} दर्शन`;
+        if (matchedRuleLabel === 'नित्य संदर्शन') matchedRuleLabel = `${catLow} दर्शन`;
+      }
+    }
+    if (overrides?.byCategory) {
+      for (const [cat, ids] of Object.entries(overrides.byCategory)) {
+        if (categoryKey.includes(cat.toLowerCase())) {
+          matchedIds.push(...ids);
+          if (matchedRuleLabel === 'नित्य संदर्शन') matchedRuleLabel = `${cat} दर्शन`;
+        }
       }
     }
   }
@@ -1110,12 +1188,16 @@ export function resolveDarshanChoicesForContent(context: DarshanContextQuery): {
     }
   }
 
-  const allKeys = Object.keys(MASTER_DARSHAN_PLATES);
+  if (!cachedAllPlateKeys) {
+    cachedAllPlateKeys = Object.keys(MASTER_DARSHAN_PLATES);
+  }
   const fallbackKeys: string[] = [];
-  for (const key of allKeys) {
-    if (!seen.has(key)) {
-      seen.add(key);
-      fallbackKeys.push(key);
+  if (includeAllChoices || uniqueMatched.length < 4) {
+    for (const key of cachedAllPlateKeys) {
+      if (!seen.has(key)) {
+        seen.add(key);
+        fallbackKeys.push(key);
+      }
     }
   }
 
@@ -1168,6 +1250,9 @@ export function resolveDarshanChoicesForContent(context: DarshanContextQuery): {
   }
 
   const recommended = variations[0] || MASTER_DARSHAN_PLATES['radhavallabh-peacock'];
+  if (!includeAllChoices) {
+    return { recommended, variations, choices: variations, matchedRuleLabel };
+  }
   const orderedAll = [...uniqueMatched, ...fallbackKeys].map((id) => MASTER_DARSHAN_PLATES[id]);
   const choices = [
     ...variations,
@@ -1177,11 +1262,25 @@ export function resolveDarshanChoicesForContent(context: DarshanContextQuery): {
   return { recommended, variations, choices, matchedRuleLabel };
 }
 
+/**
+ * Resolves a contextual picture pool + rotated primary recommendation AND multi-picture variations
+ * based on scripture (`granthaId`), verse/story text keywords, saint/raga filters, and deterministic seed.
+ */
+export function resolveDarshanChoicesForContent(context: DarshanContextQuery): {
+  recommended: DarshanVisualChoice;
+  variations: DarshanVisualChoice[];
+  choices: DarshanVisualChoice[];
+  matchedRuleLabel: string;
+} {
+  return resolveDarshanInternal(context, true);
+}
+
 /** Convenience helper returning `count` (default 4) distinct contextual picture variations for any content item */
 export function resolveDarshanVariations(
   context: DarshanContextQuery,
   count = 4
 ): DarshanVisualChoice[] {
-  const { variations, choices } = resolveDarshanChoicesForContent(context);
+  const needAll = count > 4;
+  const { variations, choices } = resolveDarshanInternal(context, needAll);
   return (variations.length >= count ? variations : choices).slice(0, count);
 }

@@ -191,7 +191,7 @@ export async function loadCanonicalPdfMap(
 ): Promise<Record<string, CanonicalPdfEntry>> {
   if (!r2Bucket) return {};
   const now = Date.now();
-  if (cachedCanonicalMap && now - cachedCanonicalMap.ts < 30_000) {
+  if (cachedCanonicalMap && now - cachedCanonicalMap.ts < 120_000) {
     return cachedCanonicalMap.map;
   }
   try {

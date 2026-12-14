@@ -6,6 +6,11 @@
   "exclude": [
     "/assets/*",
     "/data/*",
+    "/media/darshan/*",
+    "/audio/*",
+    "/sw.js",
+    "/ragas",
+    "/smaran",
     "/favicon*",
     "/android-chrome-*",
     "/apple-touch-icon*",
