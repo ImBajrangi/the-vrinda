@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>02 · Peacock Sanctum Editorial — Vrindopnisad Music</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Laila:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&family=Rozha+One&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F7F5ED;
+      --card: #FFFFFF;
+      --tint: #C4DEE3;
+      --ink: #0B2D3A;
+      --muted: #40616E;
+      --teal: #0082A6;
+      --border: rgba(11, 45, 58, 0.1);
+    }
+    html.dark {
+      --bg: #0D191F;
+      --card: #13252E;
+      --tint: #1B3B49;
+      --ink: #E6F4F7;
+      --muted: #98BDC9;
+      --teal: #38BDF8;
+      --border: rgba(196, 222, 227, 0.14);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: var(--bg); color: var(--ink); padding: 18px 16px 104px;
+    }
+    .wrap { max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+    header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: 10px 16px;
+    }
+    header h1 { font-family: 'Rozha One', serif; font-size: 22px; color: var(--teal); }
+    .pills { display: flex; gap: 6px; overflow-x: auto; max-width: 100%; }
+    .pill {
+      padding: 8px 14px; border-radius: 999px; border: 0; background: var(--tint); color: var(--ink);
+      font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .pill.active { background: var(--teal); color: #FFFFFF; }
+    html.dark .pill.active { color: #08202B; }
+
+    .bento { display: grid; grid-template-columns: 1.5fr 1fr; gap: 16px; }
+    .spot {
+      background: var(--card); border: 1px solid var(--border); border-radius: 28px; padding: 14px;
+      display: grid; grid-template-columns: 220px 1fr; gap: 16px; align-items: center;
+    }
+    .spot-img { border-radius: 14px; overflow: hidden; aspect-ratio: 1/1; position: relative; }
+    .spot-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .quote-card {
+      background: var(--tint); border-radius: 28px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .albums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .al-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 10px; cursor: pointer;
+    }
+    .al-card .cov { position: relative; aspect-ratio: 1/1; border-radius: 12px; overflow: hidden; margin-bottom: 10px; }
+    .al-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .tracks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .tr {
+      display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 16px;
+      background: var(--card); border: 1px solid var(--border); cursor: pointer;
+    }
+    .tr.on { border-color: var(--teal); background: var(--tint); }
+    .tr img { width: 46px; height: 46px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
+    .bar {
+      position: fixed; bottom: 14px; left: 16px; right: 16px; max-width: 780px; margin: 0 auto;
+      background: #0B2D3A; color: #FFFFFF; border-radius: 999px; padding: 8px 16px 8px 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      box-shadow: 0 12px 32px rgba(11, 45, 58, 0.35);
+    }
+    @media (max-width: 900px) {
+      .bento, .spot, .tracks { grid-template-columns: 1fr; }
+      .albums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>मयूर निकुञ्ज संगीत • Peacock Sanctum</h1>
+      <div class="pills" id="filters"></div>
+      <div style="display:flex;gap:8px;">
+        <button class="pill" onclick="document.documentElement.classList.toggle('dark')">◐ Theme</button>
+        <a class="pill" href="./index.html" style="text-decoration:none;">Gallery</a>
+      </div>
+    </header>
+
+    <div class="bento">
+      <div class="spot">
+        <div class="spot-img"><img id="sp-img" src="../public/assets/albums/album-vocal-studio.webp" alt="" /></div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <span style="font-size:11px;font-weight:700;color:var(--teal);text-transform:uppercase;">Peacock Sanctum Bento</span>
+          <h2 style="font-family:'Rozha One',serif;font-size:26px;" id="sp-title">स्वर-लय-तान स्टूडियो</h2>
+          <p style="font-family:'Laila',serif;font-size:13.5px;color:var(--muted);" id="sp-sub"></p>
+          <button class="pill active" style="width:fit-content;" onclick="playCurrentAlbum()">▶ Play Selected Album</button>
+        </div>
+      </div>
+      <div class="quote-card">
+        <span style="font-size:11px;font-weight:700;text-transform:uppercase;">Live Lyric Card</span>
+        <p id="q-line" style="font-family:'Laila',serif;font-size:16px;line-height:1.6;margin:10px 0;"></p>
+        <span id="q-meta" style="font-size:12px;color:var(--muted);"></span>
+      </div>
+    </div>
+
+    <div class="albums" id="albums"></div>
+    <div class="tracks" id="tracks"></div>
+  </div>
+
+  <div class="bar">
+    <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+      <img id="b-img" src="../public/assets/albums/cover-bansi-jamuna.webp" style="width:40px;height:40px;border-radius:999px;object-fit:cover;" alt="" />
+      <div style="min-width:0;">
+        <div id="b-title" style="font-family:'Laila',serif;font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Bansi Jamuna Pe</div>
+        <div id="b-sub" style="font-size:11px;opacity:0.8;">राग देस</div>
+      </div>
+    </div>
+    <button class="pill active" id="b-play" onclick="togglePlay()">▶ Play</button>
+  </div>
+
+  <audio id="au"></audio>
+  <script src="./shared-data.js"></script>
+  <script>
+    const D = window.VRIND_MUSIC_PROTOTYPE_DATA;
+    let al = D.albums[0].id;
+    let tr = D.tracks[11];
+    const au = document.getElementById("au");
+    function render() {
+      document.getElementById("filters").innerHTML = `<button class="pill ${al==='ALL'?'active':''}" onclick="setAl('ALL')">All (21)</button>` +
+        D.albums.map(a => `<button class="pill ${al===a.id?'active':''}" onclick="setAl('${a.id}')">${a.titleDevanagari}</button>`).join("");
+      const cur = D.albums.find(a => a.id === al) || D.albums[0];
+      document.getElementById("sp-img").src = cur.cover;
+      document.getElementById("sp-title").textContent = cur.titleDevanagari;
+      document.getElementById("sp-sub").textContent = cur.description;
+      document.getElementById("q-line").textContent = (tr.lyrics || []).slice(0, 2).join(" / ");
+      document.getElementById("q-meta").textContent = `${tr.titleDevanagari} · राग ${tr.raga}`;
+      document.getElementById("albums").innerHTML = D.albums.map(a => `
+        <div class="al-card" onclick="setAl('${a.id}')">
+          <div class="cov"><img src="${a.cover}" alt="" /></div>
+          <div style="font-family:'Laila',serif;font-weight:700;font-size:14px;">${a.titleDevanagari}</div>
+          <div style="font-size:11.5px;color:var(--muted);">${a.ragaSummary}</div>
+        </div>
+      `).join("");
+      const list = al === "ALL" ? D.tracks : D.tracks.filter(t => t.albumId === al);
+      document.getElementById("tracks").innerHTML = list.map(t => `
+        <div class="tr ${tr.id===t.id?'on':''}" onclick="playT('${t.id}')">
+          <img src="${t.cover}" alt="" />
+          <div style="min-width:0;flex:1;">
+            <div style="font-family:'Laila',serif;font-weight:700;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${t.titleDevanagari}</div>
+            <div style="font-size:11px;color:var(--muted);">राग ${t.raga} · ${t.duration}</div>
+          </div>
+        </div>
+      `).join("");
+      document.getElementById("b-img").src = tr.cover;
+      document.getElementById("b-title").textContent = tr.titleDevanagari;
+      document.getElementById("b-sub").textContent = `राग ${tr.raga} · ${tr.taal}`;
+    }
+    function setAl(id) { al = id; render(); }
+    function playT(id) {
+      tr = D.tracks.find(x => x.id === id); au.src = tr.audio; au.play().catch(() => {});
+      document.getElementById("b-play").textContent = "❚❚ Pause"; render();
+    }
+    function playCurrentAlbum() {
+      const list = al === "ALL" ? D.tracks : D.tracks.filter(t => t.albumId === al);
+      if (list[0]) playT(list[0].id);
+    }
+    function togglePlay() {
+      if (!au.src) { playT(tr.id); return; }
+      if (au.paused) { au.play().catch(() => {}); document.getElementById("b-play").textContent = "❚❚ Pause"; }
+      else { au.pause(); document.getElementById("b-play").textContent = "▶ Play"; }
+    }
+    render();
+  </script>
+</body>
+</html>

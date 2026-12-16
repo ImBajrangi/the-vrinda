@@ -52,6 +52,10 @@ import brajGlossaryData from './data/brajGlossary.json';
 import ragaIndexData from './data/ragaIndex.json';
 import themeHubsData from './data/themeHubs.json';
 import { SacredSectionsBanner } from './components/smaran/SacredSectionsBanner';
+import { MusicSanctuaryView } from './components/music/MusicSanctuaryView';
+import { HomeMusicAlbumsShelf } from './components/music/HomeMusicAlbumsShelf';
+import { PUBLISHED_ALBUMS } from './data/publishedMusicAlbums';
+import { getAlbumBySlugOrId } from './audio/padMusicBridge';
 import type { SpecialViewState } from './App';
 import topicalGuidesMetaData from './data/topicalGuidesMeta.json';
 import fs from 'node:fs';
@@ -226,6 +230,16 @@ export function render(url: string = '/', options?: { origin?: string }): Render
       specialView = { type: 'knowledge-base' };
     } else if (pathname === '/pustakalaya' || pathname === '/books' || pathname === '/library') {
       specialView = { type: 'pustakalaya' };
+    } else if (
+      pathname === '/music' ||
+      pathname.startsWith('/music/') ||
+      pathname === '/sangeet' ||
+      pathname.startsWith('/sangeet/') ||
+      pathname === '/albums' ||
+      pathname.startsWith('/albums/')
+    ) {
+      const mSlug = pathname.replace(/^\/(?:music|sangeet|albums)\/?/, '').split('/').filter(Boolean)[0] || '';
+      specialView = { type: 'music', albumSlug: mSlug ? decodeURIComponent(mSlug) : undefined };
     } else if (pathname === '/glossary' || pathname.startsWith('/glossary/')) {
       const sub = pathname.replace(/^\/glossary\/?/, '').trim();
       specialView = { type: 'glossary', slug: sub ? decodeURIComponent(sub) : undefined };
@@ -560,6 +574,41 @@ export function render(url: string = '/', options?: { origin?: string }): Render
         url: 'https://bhav.vrindopnishad.in/pustakalaya',
       },
     };
+  } else if (specialView?.type === 'music') {
+    const album = specialView.albumSlug ? getAlbumBySlugOrId(specialView.albumSlug) : undefined;
+    if (album) {
+      seoConfig = {
+        tab: 'smaran',
+        ogType: 'website',
+        ogImage: `https://bhav.vrindopnishad.in${album.coverArtUrl}`,
+        ogImageWidth: 640,
+        ogImageHeight: 640,
+        title: `${album.titleDevanagari} (${album.trackIds.length} स्टूडियो भजन) • ${album.title} | वृन्दोपनिषद् संगीत`,
+        description: `${album.subtitle} — ${album.description}`.slice(0, 160),
+        canonicalUrl: `https://bhav.vrindopnishad.in/music/${encodeURIComponent(album.slug)}`,
+        collection: {
+          name: `${album.titleDevanagari} — ${album.title}`,
+          description: album.description,
+          url: `https://bhav.vrindopnishad.in/music/${encodeURIComponent(album.slug)}`,
+        },
+      };
+    } else {
+      seoConfig = {
+        tab: 'smaran',
+        ogType: 'website',
+        ogImage: 'https://bhav.vrindopnishad.in/assets/albums/hero-sangeet-banner.webp',
+        ogImageWidth: 1280,
+        ogImageHeight: 720,
+        title: `वृन्दोपनिषद् संगीत व एल्बम (${PUBLISHED_ALBUMS.length} एल्बम · २१ स्टूडियो भजन) | वृन्दोपनिषद् 2.0`,
+        description: 'स्वर-लय-तान स्टूडियो, संस्कृत महासंगम, भारतीय लोक रस एवं ब्रज रसिक पदावली एल्बम — बोल, राग व सीधे पद पाठ सहित।',
+        canonicalUrl: 'https://bhav.vrindopnishad.in/music',
+        collection: {
+          name: 'वृन्दोपनिषद् नाद स्टूडियो संगीत एवं एल्बम',
+          description: `${PUBLISHED_ALBUMS.length} स्टूडियो एल्बम, संस्कृत महासंगम एवं ब्रज रसिक पदावली संगीत संग्रह।`,
+          url: 'https://bhav.vrindopnishad.in/music',
+        },
+      };
+    }
   } else if (specialView?.type === 'festivals') {
     const f = specialView.slug ? FESTIVALS_BY_SLUG[specialView.slug] : undefined;
     if (f) {
@@ -797,6 +846,8 @@ export function render(url: string = '/', options?: { origin?: string }): Render
           PustakalayaView,
           DedicatedPadReadingView,
           SacredSectionsBanner,
+          MusicSanctuaryView,
+          HomeMusicAlbumsShelf,
         }}
       />
     </StrictMode>

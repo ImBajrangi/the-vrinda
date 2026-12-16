@@ -84,6 +84,7 @@ import {
   type EdgeEnv,
 } from './apiHandlers';
 import { PUSTAKALAYA_BOOKS } from '../src/data/pustakalayaCatalog';
+import { PUBLISHED_ALBUMS, PUBLISHED_ALBUM_TRACKS } from '../src/data/publishedMusicAlbums';
 import { handleMusicApi } from './musicApiHandlers';
 import { handlePosterAndEmbedRequest } from './seoPosterAndEmbed';
 import {
@@ -4410,6 +4411,111 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
             'text': item.answerHi,
           },
         })),
+      });
+    }
+  } else if (
+    pathname === '/sangeet' ||
+    pathname.startsWith('/sangeet/') ||
+    pathname === '/albums' ||
+    pathname.startsWith('/albums/')
+  ) {
+    const subSlug = pathname.replace(/^\/(?:sangeet|albums)\/?/, '').split('/').filter(Boolean)[0] || '';
+    const targetUrl = subSlug
+      ? `${bhavCanonicalDomain}/music/${encodeURIComponent(subSlug)}`
+      : `${bhavCanonicalDomain}/music`;
+    return buildCachedRedirect(targetUrl, 301);
+  } else if (pathname === '/music' || pathname.startsWith('/music/')) {
+    const rawMusicSlug = pathname.slice('/music'.length).replace(/^\/+/, '').split('/').filter(Boolean)[0] || '';
+    const mSlug = safeDecodeURIComponent(rawMusicSlug).trim();
+    if (mSlug) {
+      const album = PUBLISHED_ALBUMS.find((a) => a.slug === mSlug || a.id === mSlug);
+      if (!album) {
+        return notFoundResponse('यह संगीत एल्बम उपलब्ध नहीं है (Music Album Not Found)');
+      }
+      const albumTracks = PUBLISHED_ALBUM_TRACKS.filter((t) => album.trackIds.includes(t.id));
+      hasPrerenderedStaticRoot = true;
+      title = `${album.titleDevanagari} (${albumTracks.length} स्टूडियो भजन) • ${album.title} | वृन्दोपनिषद् 2.0`;
+      description = `${album.subtitle} — ${album.description}`.slice(0, 160);
+      canonicalUrl = `${bhavCanonicalDomain}/music/${encodeURIComponent(album.slug)}`;
+      customOgImage = `${bhavCanonicalDomain}${album.coverArtUrl}`;
+      customOgImageWidth = 640;
+      customOgImageHeight = 640;
+      customOgImageAlt = `${album.titleDevanagari} — ${album.title}`;
+      entitySchema = {
+        '@type': 'MusicAlbum',
+        '@id': `${canonicalUrl}#album`,
+        'name': `${album.titleDevanagari} (${album.title})`,
+        'description': album.description,
+        'albumProductionType': 'https://schema.org/StudioAlbum',
+        'numTracks': albumTracks.length,
+        'image': customOgImage,
+        'byArtist': {
+          '@type': 'MusicGroup',
+          'name': 'Vrindopnishad Naad Studio',
+          'url': `${bhavCanonicalDomain}/music`,
+        },
+        'url': canonicalUrl,
+        'track': albumTracks.map((t, idx) => {
+          const mp3Url = t.audioVariants?.standard?.mp3 || '';
+          const rec: Record<string, unknown> = {
+            '@type': 'MusicRecording',
+            'position': idx + 1,
+            'name': t.titleDevanagari || t.title,
+            'alternateName': t.title,
+            'inLanguage': t.lyricsDevanagari && t.lyricsDevanagari.length > 0 ? ['hi', 'sa'] : ['sa'],
+            'duration': `PT${Math.max(1, Math.round(t.durationSec))}S`,
+            'url': `${canonicalUrl}#${encodeURIComponent(t.id)}`,
+          };
+          if (mp3Url) {
+            rec.audio = {
+              '@type': 'AudioObject',
+              'contentUrl': mp3Url.startsWith('http') ? mp3Url : `${bhavCanonicalDomain}${mp3Url}`,
+              'encodingFormat': 'audio/mpeg',
+              'duration': `PT${Math.max(1, Math.round(t.durationSec))}S`,
+            };
+          }
+          return rec;
+        }),
+      };
+      extraSchemas.push({
+        '@type': 'BreadcrumbList',
+        '@id': `${canonicalUrl}#breadcrumb`,
+        'itemListElement': [
+          { '@type': 'ListItem', 'position': 1, 'name': 'वृन्दोपनिषद् 2.0', 'item': `${canonicalBaseDomain}/` },
+          { '@type': 'ListItem', 'position': 2, 'name': 'संगीत एवं एल्बम', 'item': `${bhavCanonicalDomain}/music` },
+          { '@type': 'ListItem', 'position': 3, 'name': album.titleDevanagari, 'item': canonicalUrl },
+        ],
+      });
+    } else {
+      hasPrerenderedStaticRoot = true;
+      title = `वृन्दोपनिषद् संगीत व एल्बम (${PUBLISHED_ALBUMS.length} एल्बम · ${PUBLISHED_ALBUM_TRACKS.length} स्टूडियो भजन) | वृन्दोपनिषद् 2.0`;
+      description = 'स्वर-लय-तान स्टूडियो, संस्कृत महासंगम, भारतीय लोक रस एवं ब्रज रसिक पदावली एल्बम — संपूर्ण बोल, राग व सीधे पद पाठ सहित।';
+      canonicalUrl = `${bhavCanonicalDomain}/music`;
+      customOgImage = `${bhavCanonicalDomain}/assets/albums/hero-sangeet-banner.webp`;
+      customOgImageWidth = 1280;
+      customOgImageHeight = 720;
+      customOgImageAlt = 'वृन्दोपनिषद् नाद स्टूडियो संगीत एवं एल्बम संग्रह';
+      entitySchema = {
+        '@type': 'CollectionPage',
+        '@id': `${canonicalUrl}#collection`,
+        'name': 'वृन्दोपनिषद् नाद स्टूडियो संगीत एवं एल्बम',
+        'description': description,
+        'url': canonicalUrl,
+        'hasPart': PUBLISHED_ALBUMS.map((album) => ({
+          '@type': 'MusicAlbum',
+          'name': `${album.titleDevanagari} (${album.title})`,
+          'numTracks': album.trackIds.length,
+          'image': `${bhavCanonicalDomain}${album.coverArtUrl}`,
+          'url': `${bhavCanonicalDomain}/music/${encodeURIComponent(album.slug)}`,
+        })),
+      };
+      extraSchemas.push({
+        '@type': 'BreadcrumbList',
+        '@id': `${canonicalUrl}#breadcrumb`,
+        'itemListElement': [
+          { '@type': 'ListItem', 'position': 1, 'name': 'वृन्दोपनिषद् 2.0', 'item': `${canonicalBaseDomain}/` },
+          { '@type': 'ListItem', 'position': 2, 'name': 'संगीत एवं एल्बम', 'item': canonicalUrl },
+        ],
       });
     }
   } else if (pathname === '/glossary') {

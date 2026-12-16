@@ -56,6 +56,7 @@ import {
   type SacredBookmarkRecord,
 } from '../../services/readingProgressService';
 import { IOSSpinner, navigationProgress } from '../common/IOSActivityIndicator';
+import { PadStudioAudioStrip } from '../music/PadStudioAudioStrip';
 import {
   getCachedDevotionalSummarySync,
   getDevotionalSummary,
@@ -116,6 +117,7 @@ interface PadavaliReaderProps {
   onSelectPad?: (pad: SacredPad) => void;
   onSwitchToMahagranth?: () => void;
   onOpenSearch?: () => void;
+  onOpenMusicHub?: (albumSlug?: string) => void;
 }
 
 type ReaderTheme = 'ivory' | 'mint' | 'chandan';
@@ -248,6 +250,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
   onSelectPad: onExternalSelectPad,
   onSwitchToMahagranth: _onSwitchToMahagranth,
   onOpenSearch,
+  onOpenMusicHub,
 }) => {
   const [allPadas, setAllPadas] = useState<SacredPad[]>(() => SacredDatabase.getAllPadas());
   const [audioSnap, setAudioSnap] = useState(() => getAudioEngineSnapshot());
@@ -4733,6 +4736,12 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                   </div>
                 </div>
               </div>
+
+              <PadStudioAudioStrip
+                padSlug={selectedPad.slug || selectedPad.id}
+                granthaId={selectedPad.collectionId}
+                onOpenMusicHub={onOpenMusicHub}
+              />
 
               {/* Collapsible Summary Card with Expert Measured Height Architecture */}
               <div

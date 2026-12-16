@@ -12,6 +12,10 @@
 import { get, set } from 'idb-keyval';
 import { isMusicApiUnavailable, markMusicApiStatus } from './musicApiClient';
 import {
+  PUBLISHED_ALBUM_PLAYLISTS,
+  PUBLISHED_ALBUM_TRACKS,
+} from '../data/publishedMusicAlbums';
+import {
   validateTrackForPublish,
   validateTrackLicense,
   type ContentMusicMapping,
@@ -20,7 +24,7 @@ import {
   type MusicTrack,
 } from '../types/music';
 
-const CATALOG_CACHE_KEY = 'vrindopnisad_music_catalog_v1';
+const CATALOG_CACHE_KEY = 'vrindopnisad_music_catalog_v2';
 const CATALOG_TTL_MS = 10 * 60 * 1000;
 
 export const BUILTIN_SACRED_TRACKS: MusicTrack[] = [
@@ -564,9 +568,11 @@ export const BUILTIN_SACRED_TRACKS: MusicTrack[] = [
     status: 'published',
     isDefaultFallback: false,
   },
+  ...PUBLISHED_ALBUM_TRACKS,
 ];
 
 export const BUILTIN_SYSTEM_PLAYLISTS: MusicPlaylist[] = [
+  ...PUBLISHED_ALBUM_PLAYLISTS,
   {
     id: 'sys-morning',
     slug: 'morning-mangala',
@@ -835,8 +841,8 @@ let inflightFetch: Promise<MusicCatalogBundle> | null = null;
 
 export function getBuiltinCatalogBundle(): MusicCatalogBundle {
   return {
-    version: 'builtin-1',
-    tracks: BUILTIN_SACRED_TRACKS.filter((t) => validateTrackLicense(t).valid),
+    version: 'builtin-2',
+    tracks: BUILTIN_SACRED_TRACKS.filter((t) => validateTrackLicense(t).valid && validateTrackForPublish(t).valid),
     playlists: [...BUILTIN_SYSTEM_PLAYLISTS],
     mappings: [...BUILTIN_CONTENT_MAPPINGS],
     fetchedAt: Date.now(),

@@ -56,7 +56,7 @@ export const SectionBotCompanion: React.FC<SectionBotCompanionProps> = ({
           </div>
         </div>
 
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 sm:pb-0 pr-3 sm:pr-0 [mask-image:linear-gradient(to_right,black_calc(100%-14px),transparent)] sm:[mask-image:none] shrink-0">
+        <div className="w-full min-w-0 sm:w-auto flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 sm:pb-0 pr-3 sm:pr-0 [mask-image:linear-gradient(to_right,black_calc(100%-14px),transparent)] sm:[mask-image:none]">
           {prompts.map((promptText, idx) => (
             <button
               key={idx}

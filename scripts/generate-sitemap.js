@@ -668,6 +668,11 @@ function createSitemapSuite(baseUrl, prefix = '') {
     { loc: `${baseUrl}/places`, lastmod: today, changefreq: 'weekly', priority: 0.9 },
     { loc: `${baseUrl}/rituals`, lastmod: today, changefreq: 'weekly', priority: 0.9 },
     { loc: `${baseUrl}/pustakalaya`, lastmod: today, changefreq: 'weekly', priority: 0.9 },
+    { loc: `${baseUrl}/music`, lastmod: today, changefreq: 'weekly', priority: 0.95 },
+    { loc: `${baseUrl}/music/vocal-perfection-studio`, lastmod: today, changefreq: 'weekly', priority: 0.9 },
+    { loc: `${baseUrl}/music/sanskrit-mashups`, lastmod: today, changefreq: 'weekly', priority: 0.9 },
+    { loc: `${baseUrl}/music/braj-lok-sangeet`, lastmod: today, changefreq: 'weekly', priority: 0.9 },
+    { loc: `${baseUrl}/music/rasik-padavali-sangeet`, lastmod: today, changefreq: 'weekly', priority: 0.9 },
   ];
 
   // Ingest all Sacred Sections (Rituals, Places, Stories, Biographies) with clean ASCII URLs

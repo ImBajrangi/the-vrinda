@@ -15,6 +15,7 @@ import {
   Bluetooth,
   Check,
   Cloud,
+  Disc3,
   Download,
   Ear,
   FlaskConical,
@@ -66,6 +67,7 @@ import {
   type MusicMood,
   type SoundProfile,
 } from '../../types/music';
+import { PUBLISHED_ALBUMS } from '../../data/publishedMusicAlbums';
 
 const LazyExperimentalSoundLabSection = lazy(() =>
   import('./ExperimentalSoundLabSection').then((m) => ({ default: m.ExperimentalSoundLabSection }))
@@ -93,9 +95,10 @@ export interface MusicStudioPanelProps {
   musicSnap: MusicEngineSnapshot;
   onOpenAuthModal?: () => void;
   onOpenAdminCms?: () => void;
+  onOpenMusicHub?: (albumSlug?: string) => void;
 }
 
-type StudioTab = 'focus' | 'tracks' | 'playlists' | 'mixer' | 'lab';
+type StudioTab = 'focus' | 'albums' | 'tracks' | 'playlists' | 'mixer' | 'lab';
 
 const MOOD_FILTERS: Array<{ id: 'all' | MusicMood; label: string }> = [
   { id: 'all', label: 'समस्त' },
@@ -119,6 +122,7 @@ export const MusicStudioPanel: React.FC<MusicStudioPanelProps> = ({
   musicSnap,
   onOpenAuthModal,
   onOpenAdminCms,
+  onOpenMusicHub,
 }) => {
   if (typeof window !== 'undefined') (window as unknown as { __vrindTrackRender?: (k: string) => void }).__vrindTrackRender?.('MusicStudioPanel');
   const [activeTab, setActiveTab] = useState<StudioTab>('focus');
@@ -187,7 +191,12 @@ export const MusicStudioPanel: React.FC<MusicStudioPanelProps> = ({
       if (musicSnap.currentTrack?.id === trackId && musicSnap.isPlaying) {
         musicEngine.pause();
       } else {
-        await musicEngine.playTrack(trackId, { playlistId: playlistId ?? null, userInitiated: true });
+        const target = tracksById.get(trackId);
+        await musicEngine.playTrack(trackId, {
+          playlistId: playlistId ?? target?.albumId ?? null,
+          userInitiated: true,
+          listeningSession: target?.collectionCategory === 'album',
+        });
       }
     } finally {
       setBusyId(null);
@@ -356,6 +365,17 @@ export const MusicStudioPanel: React.FC<MusicStudioPanelProps> = ({
               </span>
             </span>
           )}
+
+          {onOpenMusicHub && (
+            <button
+              type="button"
+              onClick={() => onOpenMusicHub(musicSnap.currentTrack?.albumSlug)}
+              className="h-7 px-2.5 rounded-full bg-[#FEF08A] text-[#422006] vrind-on-gold text-[10.5px] font-serif font-bold inline-flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <Disc3 className="w-3 h-3 shrink-0" />
+              <span>एल्बम केंद्र</span>
+            </button>
+          )}
         </div>
 
         {musicSnap.errorMessage && (
@@ -393,6 +413,7 @@ export const MusicStudioPanel: React.FC<MusicStudioPanelProps> = ({
         {(
           [
             { id: 'focus', label: 'Focus', icon: Sparkles },
+            { id: 'albums', label: 'एल्बम', icon: Disc3 },
             { id: 'tracks', label: 'राग', icon: Music },
             { id: 'playlists', label: 'सूची', icon: ListMusic },
             { id: 'mixer', label: 'मिक्सर', icon: Sliders },
@@ -434,6 +455,77 @@ export const MusicStudioPanel: React.FC<MusicStudioPanelProps> = ({
             busyTrackId={busyId}
           />
         </Suspense>
+      )}
+
+      {/* Tab 0b: Published Vrindopnisad Studio Albums */}
+      {activeTab === 'albums' && (
+        <div className="space-y-2.5 pb-1">
+          <div className="grid grid-cols-2 gap-2">
+            {PUBLISHED_ALBUMS.map((album) => {
+              const isPlayingAl = musicSnap.isPlaying && musicSnap.currentTrack?.albumId === album.id;
+              return (
+                <div
+                  key={album.id}
+                  className="rounded-[14px] p-2 bg-white dark:bg-[#1E1812] border border-amber-900/10 dark:border-[#322920] space-y-1.5"
+                >
+                  <div className="relative aspect-square rounded-[8px] overflow-hidden bg-[#1C140D]">
+                    <img
+                      src={album.coverArtUrl}
+                      alt={album.titleDevanagari}
+                      className="w-full h-full object-cover"
+                    />
+                    <button
+                      type="button"
+                      disabled={busyId === `al:${album.id}`}
+                      aria-busy={busyId === `al:${album.id}`}
+                      onClick={async () => {
+                        unlockWebAudioOnGesture();
+                        if (busyId) return;
+                        setBusyId(`al:${album.id}`);
+                        try {
+                          if (isPlayingAl) musicEngine.pause();
+                          else await musicEngine.playPlaylist(album.id, album.featuredTrackId, { listeningSession: true });
+                        } finally {
+                          setBusyId(null);
+                        }
+                      }}
+                      className="absolute right-1.5 bottom-1.5 w-7 h-7 rounded-full bg-[#FEF08A] text-[#422006] vrind-on-gold flex items-center justify-center cursor-pointer"
+                    >
+                      {busyId === `al:${album.id}` ? (
+                        <IOSSpinner size="xs" theme="amber" />
+                      ) : isPlayingAl ? (
+                        <Pause className="w-3.5 h-3.5 fill-current" />
+                      ) : (
+                        <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
+                      )}
+                    </button>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onOpenMusicHub?.(album.slug)}
+                    className="w-full text-left cursor-pointer min-w-0"
+                  >
+                    <p className="font-serif font-bold text-xs text-[#1C140D] dark:text-[#F5EFE6] truncate">
+                      {album.titleDevanagari}
+                    </p>
+                    <p className="text-[10px] text-[#6B5B4B] dark:text-[#B8AE9F] truncate">
+                      {album.trackIds.length} गीत · {album.eraTag}
+                    </p>
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+          {onOpenMusicHub && (
+            <button
+              type="button"
+              onClick={() => onOpenMusicHub()}
+              className="w-full h-9 rounded-full bg-[#1C140D] text-[#FEF08A] dark:bg-[#FEF08A] dark:text-[#422006] dark:vrind-on-gold text-xs font-serif font-bold cursor-pointer"
+            >
+              पूरा संगीत एवं एल्बम केंद्र खोलें →
+            </button>
+          )}
+        </div>
       )}
 
       {/* Tab 1: Curated Ambient Library + Sliding Mood Filter + Clean Track Rows */}
@@ -500,8 +592,9 @@ export const MusicStudioPanel: React.FC<MusicStudioPanelProps> = ({
               const isCurrent = musicSnap.currentTrack?.id === track.id;
               const isFav = prefs.favoriteTrackIds.includes(track.id);
               const isOff = Boolean(offlineMap[track.id]);
+              const isAlbumTrack = track.collectionCategory === 'album';
               const readingSafe = isTrackEligibleForReadingMode(track).eligible;
-              const lockedInReading = musicSnap.isReadingModeContext && !readingSafe;
+              const lockedInReading = !isAlbumTrack && musicSnap.isReadingModeContext && !readingSafe;
               const tagInfo = EVIDENCE_TAG_LABELS[track.evidenceTag || 'TRADITIONAL'];
               return (
                 <div

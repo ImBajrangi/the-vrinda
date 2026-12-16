@@ -122,6 +122,11 @@ if (!isMainThread) {
       { url: '/pustakalaya', file: 'pustakalaya.html' },
       { url: '/ragas', file: 'ragas.html' },
       { url: '/themes', file: 'themes.html' },
+      { url: '/music', file: 'music.html' },
+      { url: '/music/vocal-perfection-studio', file: 'music/vocal-perfection-studio.html' },
+      { url: '/music/sanskrit-mashups', file: 'music/sanskrit-mashups.html' },
+      { url: '/music/braj-lok-sangeet', file: 'music/braj-lok-sangeet.html' },
+      { url: '/music/rasik-padavali-sangeet', file: 'music/rasik-padavali-sangeet.html' },
     ];
 
     // 2. All 29 Scripture Collections (5 Epics + 24 Rasik Granthas)

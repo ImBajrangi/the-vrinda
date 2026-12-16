@@ -246,6 +246,7 @@ class VrindopnishadMusicEngine {
   private isOfflineTrack = false;
   private activeBitrateKbps: number | null = null;
   private userLockedTrack = false;
+  private explicitListeningTrackId: string | null = null;
   private suggestedResolution: MusicRuleResolution | null = null;
   private lastResolution: MusicRuleResolution | null = null;
   private lastContentContext: ContentMusicContext | null = null;
@@ -565,6 +566,10 @@ class VrindopnishadMusicEngine {
     const narrationSpeaking = Boolean(nar.isPlaying && (nar.mode === 'audio' || nar.mode === 'speech'));
     if (narrationSpeaking) return false;
     const surface = this.lastContentContext?.surface;
+    if (surface === 'music') return false;
+    if (this.explicitListeningTrackId && this.getActiveDeck().track?.id === this.explicitListeningTrackId) {
+      return false;
+    }
     if (!surface || surface === 'home' || surface === 'dhyana') {
       // Even on home/dhyana, honor Focus profile strictness
       return this.prefs.soundProfile === 'focus';
@@ -676,7 +681,8 @@ class VrindopnishadMusicEngine {
     for (const id of ['A', 'B'] as const) {
       const d = this.decks[id];
       if (d.audioEl && !d.mediaSource) {
-        const trim = computeLufsTrimGain(d.track?.loudnessLufs);
+        const targetLufs = d.track?.collectionCategory === 'album' ? -14.5 : -18;
+        const trim = computeLufsTrimGain(d.track?.loudnessLufs, targetLufs);
         d.audioEl.volume = Math.max(
           0,
           Math.min(1, d.fallbackVolume * targetMusic * duckMult * this.sleepFadeMultiplier * trim)
@@ -1407,6 +1413,7 @@ class VrindopnishadMusicEngine {
       userInitiated?: boolean;
       seekSec?: number;
       forceRestart?: boolean;
+      listeningSession?: boolean;
     }
   ): Promise<boolean> {
     this.init();
@@ -1434,9 +1441,23 @@ class VrindopnishadMusicEngine {
       return false;
     }
 
+    const isAlbumListeningIntent = Boolean(
+      options?.listeningSession !== false &&
+        (options?.listeningSession === true ||
+          (userGestureNow && (this.lastContentContext?.surface === 'music' || track.collectionCategory === 'album')))
+    );
+    if (isAlbumListeningIntent) {
+      this.explicitListeningTrackId = track.id;
+      if (track.hasLyrics && getAudioEngineSnapshot().isPlaying) {
+        pauseAudioNow();
+      }
+    } else if (options?.listeningSession === false || track.collectionCategory !== 'album') {
+      this.explicitListeningTrackId = null;
+    }
+
     // Part A1 Reading Mode Science Gate: NEVER allow lyrics, rhythmic pulse, high arousal,
     // low predictability, or Devotional Uplift tracks during silent reading.
-    if (this.isInReadingMode()) {
+    if (!isAlbumListeningIntent && this.isInReadingMode()) {
       const readingCheck = isTrackEligibleForReadingMode(track);
       if (!readingCheck.eligible) {
         const safeFallback = this.pickReadingSafeFallbackTrack();
@@ -1508,7 +1529,8 @@ class VrindopnishadMusicEngine {
     this.isOfflineTrack = isTrackOfflineSync(track.id);
 
     const ctx = sharedAudioContext.ensureContext();
-    const lufsTrim = computeLufsTrimGain(track.loudnessLufs, -18);
+    const targetLufs = track.collectionCategory === 'album' && !this.isDucked ? -14.5 : -18;
+    const lufsTrim = computeLufsTrimGain(track.loudnessLufs, targetLufs);
     const isInstantLocal =
       !source.url ||
       (track.loopable &&
@@ -1604,6 +1626,13 @@ class VrindopnishadMusicEngine {
           audioEl.currentTime = options.seekSec;
         }
 
+        audioEl.addEventListener('loadedmetadata', () => {
+          if (this.getActiveDeck() === nextDeck && Number.isFinite(audioEl.duration) && audioEl.duration > 0) {
+            this.duration = audioEl.duration;
+            this.syncMediaSession();
+            this.emit();
+          }
+        });
         audioEl.addEventListener('waiting', () => {
           if (this.getActiveDeck() === nextDeck && this.isPlayingState()) {
             this.state = 'BUFFERING';
@@ -1978,13 +2007,20 @@ class VrindopnishadMusicEngine {
     }
 
     if (this.prefs.loopMode === 'track' && active.track) {
-      void this.playTrack(active.track.id, { userInitiated: false, forceRestart: true });
+      void this.playTrack(active.track.id, {
+        userInitiated: false,
+        forceRestart: true,
+        listeningSession: this.explicitListeningTrackId !== null,
+      });
       return;
     }
 
     const nextId = this.getNextTrackId();
     if (nextId) {
-      void this.playTrack(nextId, { userInitiated: false });
+      void this.playTrack(nextId, {
+        userInitiated: false,
+        listeningSession: this.explicitListeningTrackId !== null,
+      });
     } else {
       this.stop();
     }
@@ -2169,7 +2205,10 @@ class VrindopnishadMusicEngine {
   public async nextTrack(): Promise<void> {
     const nextId = this.getNextTrackId();
     if (nextId) {
-      await this.playTrack(nextId, { userInitiated: true });
+      await this.playTrack(nextId, {
+        userInitiated: true,
+        listeningSession: this.explicitListeningTrackId !== null,
+      });
     }
   }
 
@@ -2180,11 +2219,18 @@ class VrindopnishadMusicEngine {
     }
     const prevId = this.getPrevTrackId();
     if (prevId) {
-      await this.playTrack(prevId, { userInitiated: true });
+      await this.playTrack(prevId, {
+        userInitiated: true,
+        listeningSession: this.explicitListeningTrackId !== null,
+      });
     }
   }
 
-  public async playPlaylist(playlistId: string, startTrackId?: string): Promise<boolean> {
+  public async playPlaylist(
+    playlistId: string,
+    startTrackId?: string,
+    options?: { listeningSession?: boolean }
+  ): Promise<boolean> {
     const pl = this.getAllPlaylists().find((p) => p.id === playlistId || p.slug === playlistId);
     if (!pl || pl.trackIds.length === 0) return false;
     const first = startTrackId && pl.trackIds.includes(startTrackId) ? startTrackId : pl.trackIds[0];
@@ -2192,6 +2238,7 @@ class VrindopnishadMusicEngine {
       playlistId: pl.id,
       queueIds: [...pl.trackIds],
       userInitiated: true,
+      listeningSession: options?.listeningSession ?? pl.id.startsWith('album-'),
     });
   }
 
@@ -2383,6 +2430,7 @@ class VrindopnishadMusicEngine {
 
     if (resolution.isSilent) {
       this.suggestedResolution = null;
+      this.explicitListeningTrackId = null;
       if (this.isPlayingState()) {
         this.pause({ softFadeSec: 1.5 });
       }

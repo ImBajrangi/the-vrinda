@@ -17,6 +17,7 @@ import {
   MapPin,
   Bot,
   Music,
+  Disc3,
   BookOpen,
   Bookmark,
   CalendarHeart,
@@ -85,6 +86,7 @@ const STUDY_HUB_ITEMS: ReadonlyArray<{
   sub: string;
   icon: React.ComponentType<{ className?: string }>;
 }> = [
+  { path: '/music', viewType: 'music', label: 'वृन्दोपनिषद् संगीत व एल्बम', shortMobile: 'संगीत', sub: '४ एल्बम · २१ स्टूडियो भजन', icon: Disc3 },
   { path: '/ragas', viewType: 'ragas', label: 'शास्त्रीय राग कोष', shortMobile: 'राग कोष', sub: '२९७ राग व पद', icon: Music },
   { path: '/themes', viewType: 'themes', label: 'ब्रज लीला प्रसंग', shortMobile: 'लीला प्रसंग', sub: 'होली, राधाष्टमी, झूलन', icon: Sparkles },
   { path: '/knowledge-base', viewType: 'knowledge-base', label: 'सनातन ज्ञानकोश विकी', shortMobile: 'ज्ञानकोश', sub: '३५+ मार्गदर्शिकाएँ', icon: BookOpen },
@@ -178,8 +180,9 @@ export const DynamicNotchNavbar: React.FC<DynamicNotchNavbarProps> = ({
   const sangrahaRef = useRef<HTMLDivElement>(null);
   const sangrahaDropdownRef = useRef<HTMLDivElement>(null);
 
+  const isMusicActive = activeSpecialView === 'music';
   const isSangrahaActive =
-    isKnowledgeActive ||
+    (isKnowledgeActive && !isMusicActive) ||
     activeTab === 'rituals' ||
     activeTab === 'stories' ||
     activeTab === 'biographies' ||
@@ -266,7 +269,11 @@ export const DynamicNotchNavbar: React.FC<DynamicNotchNavbarProps> = ({
   useEffect(() => {
     let rafId = 0;
     const updateIndicator = () => {
-      const targetTabKey = isKnowledgeActive ? 'rituals' : activeTab;
+      const targetTabKey = isMusicActive
+        ? ('music' as NavTab)
+        : isKnowledgeActive
+          ? 'rituals'
+          : activeTab;
       const el = tabRefs.current[targetTabKey];
       const navEl = navRef.current;
       if (el && navEl && el.offsetParent !== null) {
@@ -309,7 +316,7 @@ export const DynamicNotchNavbar: React.FC<DynamicNotchNavbarProps> = ({
       ro?.disconnect();
       mo?.disconnect();
     };
-  }, [activeTab, isKnowledgeActive]);
+  }, [activeTab, isKnowledgeActive, activeSpecialView]);
 
   const handleSelectNav = (tabId: NavTab) => {
     onSelectTab(tabId);
@@ -418,6 +425,27 @@ export const DynamicNotchNavbar: React.FC<DynamicNotchNavbarProps> = ({
                 );
               })}
 
+              {/* 1-click Music Sanctuary Pill */}
+              <button
+                type="button"
+                ref={(el) => {
+                  tabRefs.current['music' as NavTab] = el;
+                }}
+                onClick={() => onNavigatePath?.('/music')}
+                aria-current={isMusicActive ? 'page' : undefined}
+                title="वृन्दोपनिषद् संगीत व एल्बम"
+                className={`relative z-10 flex items-center gap-1.5 px-2.5 lg:px-3 py-2 rounded-full text-xs font-semibold transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 ${
+                  isMusicActive
+                    ? indicatorStyle.ready
+                      ? 'text-[#422006] font-bold vrind-on-gold'
+                      : 'bg-[#FEF08A] text-[#422006] font-bold vrind-on-gold'
+                    : 'text-[#6E675F] hover:text-[#1C140D] hover:bg-[#FAF6EE]'
+                }`}
+              >
+                <Disc3 className={`w-3.5 h-3.5 shrink-0 stroke-[2.1] transition-colors duration-150 ${isMusicActive ? 'text-[#422006]' : 'text-[#78716C]'}`} />
+                <span className="font-devanagari">संगीत</span>
+              </button>
+
               {/* Sangraha Dropdown Trigger inside scrollable nav */}
               <div ref={sangrahaRef} className="relative z-10 shrink-0">
                 <button
@@ -465,7 +493,7 @@ export const DynamicNotchNavbar: React.FC<DynamicNotchNavbarProps> = ({
             </div>
 
             {/* 3. Right: Borderless Tonal Actions Deck */}
-            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <div className="flex items-center gap-1 min-[360px]:gap-1.5 sm:gap-2 shrink-0">
 
               {/* FarmDirect 14-Bot Interactive Hub Trigger */}
               <button
@@ -476,7 +504,7 @@ export const DynamicNotchNavbar: React.FC<DynamicNotchNavbarProps> = ({
                 }}
                 aria-label="Open 14 Interactive Bots Hub"
                 title="AI Sakha • 14 Interactive Bots"
-                className="flex items-center justify-center gap-1.5 w-8 h-8 sm:w-auto sm:px-3 sm:h-9 rounded-full bg-[#FEF08A] hover:bg-[#FDE047] text-[#78350F] vrind-on-gold text-xs font-bold transition-colors cursor-pointer shrink-0"
+                className="hidden min-[360px]:flex items-center justify-center gap-1.5 w-8 h-8 sm:w-auto sm:px-3 sm:h-9 rounded-full bg-[#FEF08A] hover:bg-[#FDE047] text-[#78350F] vrind-on-gold text-xs font-bold transition-colors cursor-pointer shrink-0"
               >
                 <Bot className="w-3.5 h-3.5 stroke-[2.3]" />
                 <span className="hidden lg:inline text-xs">14 Bots</span>

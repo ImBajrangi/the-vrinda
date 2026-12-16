@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>03 · Royal Heritage Sabhamandapa — Vrindopnisad Music</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Laila:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&family=Rozha+One&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF8F2;
+      --card: #FFFFFF;
+      --burgundy: #5C0E14;
+      --sand: #F0E193;
+      --ink: #2A0A0D;
+      --muted: #6C4D4F;
+      --border: rgba(92, 14, 20, 0.12);
+    }
+    html.dark {
+      --bg: #170C0E;
+      --card: #241316;
+      --burgundy: #F0E193;
+      --sand: #4F1319;
+      --ink: #FAF4E8;
+      --muted: #CBAEB0;
+      --border: rgba(240, 225, 147, 0.15);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: var(--bg); color: var(--ink); padding: 20px 16px 104px;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+    .masthead {
+      background: var(--card); border: 1px solid var(--border); border-radius: 24px;
+      padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    .masthead h1 { font-family: 'Rozha One', serif; font-size: clamp(22px, 2.8vw, 32px); color: var(--burgundy); }
+    .btn {
+      padding: 9px 16px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--sand); color: var(--ink); font-weight: 700; font-size: 12.5px; cursor: pointer;
+    }
+    .stage {
+      display: grid; grid-template-columns: 360px 1fr; gap: 18px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 28px; padding: 14px;
+    }
+    .sleeve { position: relative; aspect-ratio: 1/1; border-radius: 14px; overflow: hidden; }
+    .sleeve img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .albums-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .al {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 10px;
+      display: flex; align-items: center; gap: 10px; cursor: pointer; text-align: left; color: inherit;
+    }
+    .al.on { background: var(--sand); border-color: var(--burgundy); }
+    .al img { width: 48px; height: 48px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
+    .list { display: flex; flex-direction: column; gap: 8px; }
+    .row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 10px 14px; border-radius: 14px; background: var(--card); border: 1px solid var(--border); cursor: pointer;
+    }
+    .row.on { background: #5C0E14; color: #F0E193; }
+    .player-bar {
+      position: fixed; left: 16px; right: 16px; bottom: 14px; max-width: 900px; margin: 0 auto;
+      background: #5C0E14; color: #F0E193; border-radius: 999px; padding: 10px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    @media (max-width: 860px) {
+      .stage { grid-template-columns: 1fr; }
+      .albums-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="masthead">
+      <div>
+        <h1>राजसी संकीर्तन सभामंडप • Royal Heritage</h1>
+        <p style="font-family:'Laila',serif;font-size:13px;color:var(--muted);">Deep Burgundy &amp; Golden Sand classical stage</p>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn" onclick="document.documentElement.classList.toggle('dark')">◐ Dark / Light</button>
+        <a class="btn" href="./index.html" style="text-decoration:none;">← Gallery</a>
+      </div>
+    </div>
+
+    <div class="albums-row" id="al-row"></div>
+
+    <div class="stage">
+      <div class="sleeve"><img id="st-img" src="../public/assets/albums/album-sanskrit-mashups.webp" alt="" /></div>
+      <div style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:6px;">
+        <div>
+          <span style="font-size:11px;font-weight:700;letter-spacing:0.08em;color:var(--burgundy);">NOW FEATURED TRACK</span>
+          <h2 id="st-title" style="font-family:'Rozha One',serif;font-size:28px;margin-top:6px;"></h2>
+          <p id="st-meta" style="font-size:13px;color:var(--muted);margin-top:4px;"></p>
+        </div>
+        <div id="st-lyrics" style="font-family:'Laila',serif;font-size:15px;line-height:1.8;background:var(--bg);border-radius:14px;padding:14px;"></div>
+        <button class="btn" style="width:fit-content;" onclick="togglePlay()">▶ Play / Pause Current Track</button>
+      </div>
+    </div>
+
+    <div class="list" id="t-list"></div>
+  </div>
+
+  <div class="player-bar">
+    <span id="p-lbl" style="font-family:'Laila',serif;font-weight:700;font-size:14px;"></span>
+    <button class="btn" id="p-btn" onclick="togglePlay()">▶ Play</button>
+  </div>
+
+  <audio id="au"></audio>
+  <script src="./shared-data.js"></script>
+  <script>
+    const D = window.VRIND_MUSIC_PROTOTYPE_DATA;
+    let alId = D.albums[1].id;
+    let tr = D.tracks[5];
+    const au = document.getElementById("au");
+    function render() {
+      document.getElementById("al-row").innerHTML = D.albums.map(a => `
+        <button class="al ${alId===a.id?'on':''}" onclick="pickAl('${a.id}')">
+          <img src="${a.cover}" alt="" />
+          <div style="min-width:0;"><div style="font-family:'Laila',serif;font-weight:700;font-size:13px;">${a.titleDevanagari}</div><div style="font-size:11px;color:var(--muted);">${a.eraTag}</div></div>
+        </button>
+      `).join("");
+      document.getElementById("st-img").src = tr.cover;
+      document.getElementById("st-title").textContent = tr.titleDevanagari;
+      document.getElementById("st-meta").textContent = `${tr.title} · राग ${tr.raga} · ${tr.taal}`;
+      document.getElementById("st-lyrics").innerHTML = tr.lyrics.map(l => `<div>${l}</div>`).join("");
+      document.getElementById("p-lbl").textContent = tr.titleDevanagari;
+      const list = D.tracks.filter(t => t.albumId === alId);
+      document.getElementById("t-list").innerHTML = list.map((t, i) => `
+        <div class="row ${tr.id===t.id?'on':''}" onclick="playT('${t.id}')">
+          <div style="font-family:'Laila',serif;font-weight:700;font-size:14px;">${i+1}. ${t.titleDevanagari}</div>
+          <div style="font-size:12px;">राग ${t.raga} · ${t.duration}</div>
+        </div>
+      `).join("");
+    }
+    function pickAl(id) { alId = id; const first = D.tracks.find(t => t.albumId === id); if (first) tr = first; render(); }
+    function playT(id) { tr = D.tracks.find(x => x.id === id); au.src = tr.audio; au.play().catch(() => {}); document.getElementById("p-btn").textContent = "❚❚ Pause"; render(); }
+    function togglePlay() {
+      if (!au.src) { playT(tr.id); return; }
+      if (au.paused) { au.play().catch(() => {}); document.getElementById("p-btn").textContent = "❚❚ Pause"; }
+      else { au.pause(); document.getElementById("p-btn").textContent = "▶ Play"; }
+    }
+    render();
+  </script>
+</body>
+</html>

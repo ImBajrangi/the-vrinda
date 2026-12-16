@@ -221,6 +221,15 @@ export interface MusicTrack {
   containsAiVocals?: boolean;
   aiVocalApprovedBy?: string;
   aiVocalDisclosureLabel?: string;
+  albumId?: string;
+  albumSlug?: string;
+  trackNumber?: number;
+  taal?: string;
+  editionBadge?: string;
+  collectionCategory?: 'album' | 'ambient';
+  linkedPadSlugs?: string[];
+  linkedGranthaId?: string;
+  lyricsDevanagari?: string[];
   audioVariants: MusicAudioVariants;
   synthesisPreset?: MusicSynthesisPreset;
   coverArtUrl: string;
@@ -232,6 +241,25 @@ export interface MusicTrack {
   isDefaultFallback?: boolean;
   createdAt?: string;
   updatedAt?: string;
+}
+
+export interface PublishedMusicAlbum {
+  id: string;
+  slug: string;
+  title: string;
+  titleDevanagari: string;
+  subtitle: string;
+  description: string;
+  accentHex: string;
+  accentBgLight: string;
+  accentBgDark: string;
+  coverArtUrl: string;
+  heroBannerUrl?: string;
+  releaseYear: number;
+  eraTag: string;
+  ragaSummary: string;
+  trackIds: string[];
+  featuredTrackId: string;
 }
 
 export type MusicPlaylistKind = 'system' | 'admin' | 'user';
@@ -301,7 +329,7 @@ export interface ContentMusicMapping {
 }
 
 export interface ContentMusicContext {
-  surface: 'home' | 'padavali' | 'dedicated' | 'epic' | 'ritual' | 'story' | 'bio' | 'place' | 'guide' | 'dhyana';
+  surface: 'home' | 'music' | 'padavali' | 'dedicated' | 'epic' | 'ritual' | 'story' | 'bio' | 'place' | 'guide' | 'dhyana';
   category?: string;
   granthaId?: string;
   chapterId?: string;

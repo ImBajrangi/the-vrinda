@@ -74,6 +74,7 @@ interface FloatingAudioPlayerProps {
   onOpenLyrics?: (pad?: SacredPad) => void;
   onOpenAuthModal?: () => void;
   onOpenAdminCms?: () => void;
+  onOpenMusicHub?: (albumSlug?: string) => void;
 }
 
 function formatAudioTime(seconds: number): string {
@@ -102,6 +103,7 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
   onOpenLyrics,
   onOpenAuthModal,
   onOpenAdminCms,
+  onOpenMusicHub,
 }) => {
   if (typeof window !== 'undefined') (window as unknown as { __vrindTrackRender?: (k: string) => void }).__vrindTrackRender?.('FloatingAudioPlayer');
   const [isClosing, setIsClosing] = useState(false);
@@ -480,6 +482,7 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
                   musicSnap={musicSnap}
                   onOpenAuthModal={onOpenAuthModal}
                   onOpenAdminCms={onOpenAdminCms}
+                  onOpenMusicHub={onOpenMusicHub}
                 />
               </Suspense>
             ) : currentPad ? (
@@ -892,8 +895,14 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
                 />
               )}
             </svg>
-            <span className="relative z-10 w-[32px] h-[32px] rounded-full bg-[#FEF08A] flex items-center justify-center">
-              {activeTransportPlaying ? (
+            <span className="relative z-10 w-[32px] h-[32px] rounded-full bg-[#FEF08A] overflow-hidden flex items-center justify-center">
+              {isAmbientPrimaryMode && musicSnap.currentTrack?.collectionCategory === 'album' && musicSnap.currentTrack?.coverArtUrl ? (
+                <img
+                  src={musicSnap.currentTrack.coverArtUrl}
+                  alt={musicSnap.currentTrack.titleDevanagari}
+                  className="w-full h-full object-cover"
+                />
+              ) : activeTransportPlaying ? (
                 <Music2 className="w-3.5 h-3.5 text-[#78350F]" />
               ) : isAmbientPrimaryMode ? (
                 <Music2 className="w-3.5 h-3.5 text-[#78350F]" />

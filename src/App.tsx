@@ -188,6 +188,12 @@ const LazyPustakalayaView = lazy(() =>
 const LazyDedicatedPadReadingView = lazy(() =>
   import('./components/reader/DedicatedPadReadingView').then((m) => ({ default: m.DedicatedPadReadingView }))
 );
+const LazyMusicSanctuaryView = lazy(() =>
+  import('./components/music/MusicSanctuaryView').then((m) => ({ default: m.MusicSanctuaryView }))
+);
+const LazyHomeMusicAlbumsShelf = lazy(() =>
+  import('./components/music/HomeMusicAlbumsShelf').then((m) => ({ default: m.HomeMusicAlbumsShelf }))
+);
 const LazyBotFleetSection = lazy(() =>
   import('./components/common/BotAvatarRoster').then((m) => ({ default: m.BotFleetSection }))
 );
@@ -288,6 +294,8 @@ export interface AppComponents {
   PustakalayaView?: React.ComponentType<any>;
   DedicatedPadReadingView?: React.ComponentType<any>;
   SacredSectionsBanner?: React.ComponentType<any>;
+  MusicSanctuaryView?: React.ComponentType<any>;
+  HomeMusicAlbumsShelf?: React.ComponentType<any>;
 }
 
 export type SpecialViewState =
@@ -298,6 +306,7 @@ export type SpecialViewState =
   | { type: 'ragas'; slug?: string }
   | { type: 'themes'; slug?: string }
   | { type: 'pad-page'; slug: string }
+  | { type: 'music'; albumSlug?: string }
   | { type: 'admin-music' }
   | null;
 
@@ -449,6 +458,16 @@ function resolveCurrentRoute(): AppRouteState {
 
     if (rawPath === '/admin/music' || rawPath.startsWith('/admin/music/')) {
       specialView = { type: 'admin-music' };
+    } else if (
+      rawPath === '/music' ||
+      rawPath.startsWith('/music/') ||
+      rawPath === '/sangeet' ||
+      rawPath.startsWith('/sangeet/') ||
+      rawPath === '/albums' ||
+      rawPath.startsWith('/albums/')
+    ) {
+      const mSlug = rawPath.replace(/^\/(?:music|sangeet|albums)\/?/, '').split('/').filter(Boolean)[0] || '';
+      specialView = { type: 'music', albumSlug: mSlug ? decodeURIComponent(mSlug) : undefined };
     } else if (rawPath === '/knowledge-base' || rawPath === '/guides') {
       specialView = { type: 'knowledge-base' };
     } else if (rawPath === '/pustakalaya' || rawPath === '/books' || rawPath === '/library') {
@@ -593,6 +612,8 @@ export function App({
   const PustakalayaViewComp = components?.PustakalayaView || LazyPustakalayaView;
   const DedicatedPadReadingViewComp = components?.DedicatedPadReadingView || LazyDedicatedPadReadingView;
   const SacredSectionsBannerComp = components?.SacredSectionsBanner || LazySacredSectionsBanner;
+  const MusicSanctuaryViewComp = components?.MusicSanctuaryView || LazyMusicSanctuaryView;
+  const HomeMusicAlbumsShelfComp = components?.HomeMusicAlbumsShelf || LazyHomeMusicAlbumsShelf;
   const [initialRoute] = useState<AppRouteState>(() => resolveCurrentRoute());
   const [activeGuideSlug, setActiveGuideSlug] = useState<string | null>(
     () => initialGuideSlug || initialRoute.guideSlug || null
@@ -1059,8 +1080,10 @@ export function App({
     const surface: ContentMusicContext['surface'] =
       isFocusModalOpen
         ? 'dhyana'
-        : specialView?.type === 'pad-page'
-          ? 'dedicated'
+        : specialView?.type === 'music'
+          ? 'music'
+          : specialView?.type === 'pad-page'
+            ? 'dedicated'
           : activeTab === 'padavali'
             ? 'padavali'
             : activeTab === 'granthas'
@@ -1145,8 +1168,8 @@ export function App({
       const searchParams = new URLSearchParams(window.location.search);
       const p = window.location.pathname.replace(/\/+$/, '') || '/';
       const isCleanDeepPath =
-        /^\/(?:pad|pada|lyrics|content|verse|sant|saints|grantha|raga|theme|ritual|place|story|bio|festivals|glossary|admin)\//i.test(p) ||
-        /^\/(?:ragas|themes|glossary|festivals|knowledge-base|guides|pustakalaya|books|library|admin\/music|rasik-saints-of-vrindavan|vrindavan-ashtayama-seva-darshan-timings|rasik-vani-granthas-list|online-tulsi-mala-naam-jap)$/i.test(p);
+        /^\/(?:pad|pada|lyrics|content|verse|sant|saints|grantha|raga|theme|ritual|place|story|bio|festivals|glossary|music|sangeet|albums|admin)\//i.test(p) ||
+        /^\/(?:ragas|themes|glossary|festivals|knowledge-base|guides|pustakalaya|books|library|music|sangeet|albums|admin\/music|rasik-saints-of-vrindavan|vrindavan-ashtayama-seva-darshan-timings|rasik-vani-granthas-list|online-tulsi-mala-naam-jap)$/i.test(p);
       if (
         isCleanDeepPath ||
         activeGuideSlug ||
@@ -1653,6 +1676,10 @@ export function App({
 
   const handleOpenSpotlight = useCallback(() => setIsSpotlightOpen(true), []);
 
+  const handleOpenMusicHub = (albumSlug?: string) => {
+    handleNavigatePath(albumSlug ? `/music/${encodeURIComponent(albumSlug)}` : '/music');
+  };
+
   const handleSelectRelation = (relationId: string) => {
     navigationProgress.start();
     if (relationId === 'ashtayama' || relationId === 'ragas') {
@@ -2138,6 +2165,7 @@ export function App({
           {isClientMounted &&
             musicSnap &&
             specialView?.type !== 'admin-music' &&
+            specialView?.type !== 'music' &&
             (activeTab === 'padavali' ||
               activeTab === 'granthas' ||
               activeTab === 'rituals' ||
@@ -2184,6 +2212,20 @@ export function App({
                 <LazyAdminMusicCmsView
                   onNavigateHome={() => handleNavigatePath('/')}
                   onOpenAuthModal={() => setIsAuthModalOpen(true)}
+                />
+              </Suspense>
+            </div>
+          ) : specialView?.type === 'music' ? (
+            <div className="w-full pb-28 md:pb-16">
+              <Suspense fallback={<ReaderLoadingSkeleton />}>
+                <MusicSanctuaryViewComp
+                  initialAlbumSlug={specialView.albumSlug}
+                  onSelectAlbum={(slug: string | null) =>
+                    handleNavigatePath(slug ? `/music/${encodeURIComponent(slug)}` : '/music')
+                  }
+                  onOpenPad={(slug: string) => handleNavigatePath(`/pad/${encodeURIComponent(slug)}`)}
+                  onOpenGrantha={(granthaId: string) => handleSelectBook(granthaId)}
+                  onNavigateHome={() => handleNavigatePath('/')}
                 />
               </Suspense>
             </div>
@@ -2296,6 +2338,7 @@ export function App({
                     handleNavigatePath(`/pad/${encodeURIComponent(slug)}`);
                   }}
                   onPlayPad={handlePlayPad}
+                  onOpenMusicHub={handleOpenMusicHub}
                   onOpenInReader={(p: SacredPad) => {
                     setCurrentPad(p);
                     setSpecialView(null);
@@ -2793,6 +2836,11 @@ export function App({
                 />
               </Suspense>
 
+              {/* Section 2.6: Published Sacred Studio Music Albums Showcase */}
+              <Suspense fallback={null}>
+                <HomeMusicAlbumsShelfComp onOpenMusicHub={handleOpenMusicHub} />
+              </Suspense>
+
               {/* Section 2.7: FarmDirect 14-Bot Interactive Avatar Fleet */}
               {isClientMounted && (
                 <Suspense fallback={null}>
@@ -3107,6 +3155,7 @@ export function App({
                   }
                   onSwitchToMahagranth={handleSwitchToMahagranth}
                   onOpenSearch={handleOpenSpotlight}
+                  onOpenMusicHub={handleOpenMusicHub}
                 />
                 <LazySectionBotCompanion
                   agentId="tungavidya"
@@ -3452,7 +3501,7 @@ export function App({
         </main>
 
         {/* Floating Ambient Shravan & In-House Music Player (Unified Persistent Dock) */}
-        {(showPlayer || Boolean(musicSnap?.isPlaying)) && (
+        {(showPlayer || Boolean(musicSnap?.isPlaying)) && specialView?.type !== 'music' && (
           <Suspense fallback={null}>
             <LazyFloatingAudioPlayer
               currentPad={currentPad}
@@ -3481,6 +3530,7 @@ export function App({
               onOpenLyrics={handleOpenLyricsFromPlayer}
               onOpenAuthModal={() => setIsAuthModalOpen(true)}
               onOpenAdminCms={() => handleNavigatePath('/admin/music')}
+              onOpenMusicHub={handleOpenMusicHub}
             />
           </Suspense>
         )}

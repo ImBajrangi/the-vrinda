@@ -49,6 +49,7 @@ import {
   type SacredBookmarkRecord,
 } from '../../services/readingProgressService';
 import { IOSSpinner } from '../common/IOSActivityIndicator';
+import { PadStudioAudioStrip } from '../music/PadStudioAudioStrip';
 import { resetScrollToTop } from '../../utils/scrollTop';
 import type { SacredSharePayload } from '../../utils/sacredShareRenderer';
 
@@ -114,6 +115,7 @@ export interface DedicatedPadReadingViewProps {
   onNavigateSaint?: (saintSlugOrName: string) => void;
   onNavigateRaga?: (ragaName: string) => void;
   onNavigateHome?: () => void;
+  onOpenMusicHub?: (albumSlug?: string) => void;
   isChromeVisible?: boolean;
   isAudioDockOpen?: boolean;
 }
@@ -130,6 +132,7 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
   onNavigateSaint,
   onNavigateRaga,
   onNavigateHome,
+  onOpenMusicHub,
   isChromeVisible = true,
   isAudioDockOpen = false,
 }) => {
@@ -890,6 +893,14 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
                 );
               })()}
             </div>
+
+            {!isZenMode && (
+              <PadStudioAudioStrip
+                padSlug={pad.slug || pad.id}
+                granthaId={granthaId}
+                onOpenMusicHub={onOpenMusicHub}
+              />
+            )}
 
             {!isZenMode && (() => {
               const padVariations = resolveDarshanVariations(
