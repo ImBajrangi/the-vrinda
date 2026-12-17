@@ -200,8 +200,8 @@ test('published music albums & tracks: exact count, MP3 & WebP assets on disk, l
     isTrackEligibleForReadingMode,
   } = await loadTSModule('src/types/music.ts');
 
-  assert.equal(PUBLISHED_ALBUMS.length, 4);
-  assert.equal(PUBLISHED_ALBUM_TRACKS.length, 21);
+  assert.equal(PUBLISHED_ALBUMS.length, 6);
+  assert.equal(PUBLISHED_ALBUM_TRACKS.length, 36);
 
   const albumTrackIds = new Set();
   for (const album of PUBLISHED_ALBUMS) {
@@ -212,7 +212,7 @@ test('published music albums & tracks: exact count, MP3 & WebP assets on disk, l
     assert.ok(coverStat.size > 1000 && coverStat.size < 150 * 1024, `Unexpected album cover size: ${coverStat.size}`);
     for (const id of album.trackIds) albumTrackIds.add(id);
   }
-  assert.equal(albumTrackIds.size, 21);
+  assert.equal(albumTrackIds.size, 36);
 
   for (const track of PUBLISHED_ALBUM_TRACKS) {
     const mp3Rel = (track.audioVariants?.standard?.mp3 || '').replace(/^\/+/, '');
@@ -251,6 +251,16 @@ test('padMusicBridge maps sacred pad slugs and granthas to published studio trac
 
   const chandrasakhiMatches = getPublishedTracksForPad(undefined, 'chandrasakhi-padavali');
   assert.ok(chandrasakhiMatches.length >= 1);
+
+  const meeraMatches = getPublishedTracksForPad('mere-girdhar-gupal-dusro-na-koi');
+  assert.ok(meeraMatches.some((t) => t.id === 'vrind-album-meera-tulsidas-bhakti-dhara'));
+  assert.ok(meeraMatches.some((t) => t.id === 'vrind-album-meera-tulsidas-giridhar-mashup'));
+
+  const kelimalMatches = getPublishedTracksForPad('jyonhijyonhi-tum-raakhat-ho');
+  assert.ok(kelimalMatches.some((t) => t.id === 'vrind-album-haridas-sahaj-jori-samaj'));
+
+  const vyasMatches = getPublishedTracksForPad('shriradha-pyari-ke-charanaravind-seetal-sukhdaai-shri-hariram-vyas-vyas-vani-purvardh-57');
+  assert.ok(vyasMatches.some((t) => t.id === 'vrind-album-hariram-vyas-charanaravind-samaj'));
 });
 
 test('musicEngine honors explicit listeningSession for vocal album tracks on reader surface while preserving reading mode fallback', async () => {

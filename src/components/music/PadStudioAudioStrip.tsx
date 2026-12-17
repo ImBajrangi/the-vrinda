@@ -1,8 +1,12 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Disc3, Music2, Pause, Play } from 'lucide-react';
 import { musicEngine } from '../../audio/musicEngine';
 import { unlockWebAudioOnGesture } from '../../audio/audioGesturePrimer';
-import { getPrimaryAlbumForTrack, getPublishedTracksForPad } from '../../audio/padMusicBridge';
+import {
+  getDirectPublishedTracksForPad,
+  getPrimaryAlbumForTrack,
+  getPublishedTracksForPad,
+} from '../../audio/padMusicBridge';
 import { useMusicSelector } from '../../hooks/useMusicEngine';
 import { IOSSpinner } from '../common/IOSActivityIndicator';
 import type { MusicTrack } from '../../types/music';
@@ -11,20 +15,30 @@ interface PadStudioAudioStripProps {
   padSlug?: string;
   granthaId?: string;
   onOpenMusicHub?: (albumSlug?: string) => void;
+  /** When true, only renders if this exact pad has a direct musical bhajan match. */
+  directOnly?: boolean;
+  /** Serene single-row compact bar for continuous Padavali reading cards. */
+  compact?: boolean;
 }
 
 export const PadStudioAudioStrip: React.FC<PadStudioAudioStripProps> = ({
   padSlug,
   granthaId,
   onOpenMusicHub,
+  directOnly = false,
+  compact = false,
 }) => {
   const matchedTracks = useMemo(
-    () => getPublishedTracksForPad(padSlug, granthaId),
-    [padSlug, granthaId]
+    () =>
+      directOnly
+        ? getDirectPublishedTracksForPad(padSlug)
+        : getPublishedTracksForPad(padSlug, granthaId),
+    [padSlug, granthaId, directOnly]
   );
 
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
+  const [progressPct, setProgressPct] = useState(0);
 
   const musicSnap = useMusicSelector(
     (s) => ({
@@ -38,18 +52,43 @@ export const PadStudioAudioStrip: React.FC<PadStudioAudioStripProps> = ({
       a.currentTrackId === b.currentTrackId
   );
 
-  if (matchedTracks.length === 0) return null;
+  const activeTrack: MusicTrack | undefined = useMemo(() => {
+    if (matchedTracks.length === 0) return undefined;
+    return (
+      matchedTracks.find((t) => t.id === selectedId) ||
+      matchedTracks.find((t) => t.id === musicSnap.currentTrackId) ||
+      matchedTracks[0]
+    );
+  }, [matchedTracks, selectedId, musicSnap.currentTrackId]);
 
-  const activeTrack: MusicTrack =
-    matchedTracks.find((t) => t.id === selectedId) ||
-    matchedTracks.find((t) => t.id === musicSnap.currentTrackId) ||
-    matchedTracks[0];
+  const isPlayingThis = Boolean(
+    activeTrack && musicSnap.isPlaying && musicSnap.currentTrackId === activeTrack.id
+  );
+  const isCurrentTrack = Boolean(activeTrack && musicSnap.currentTrackId === activeTrack.id);
+
+  useEffect(() => {
+    if (!isCurrentTrack) {
+      setProgressPct(0);
+      return;
+    }
+    const sync = () => {
+      const s = musicEngine.getSnapshot();
+      const dur = s.duration || activeTrack?.durationSec || 0;
+      setProgressPct(dur > 0 ? Math.min(100, Math.max(0, (s.currentTime / dur) * 100)) : 0);
+    };
+    sync();
+    return musicEngine.subscribe(() => sync());
+  }, [isCurrentTrack, activeTrack?.durationSec]);
+
+  if (!activeTrack) return null;
+
   const album = getPrimaryAlbumForTrack(activeTrack);
-  const isPlayingThis = musicSnap.isPlaying && musicSnap.currentTrackId === activeTrack.id;
   const isBufferingThis =
-    busyId === activeTrack.id || (musicSnap.isBuffering && musicSnap.currentTrackId === activeTrack.id);
+    busyId === activeTrack.id ||
+    (musicSnap.isBuffering && musicSnap.currentTrackId === activeTrack.id);
 
-  const handleToggle = async (track: MusicTrack) => {
+  const handleToggle = async (track: MusicTrack, e?: React.MouseEvent) => {
+    e?.stopPropagation();
     unlockWebAudioOnGesture();
     if (busyId) return;
     setSelectedId(track.id);
@@ -73,49 +112,75 @@ export const PadStudioAudioStrip: React.FC<PadStudioAudioStripProps> = ({
   return (
     <div
       data-testid="pad-studio-audio-strip"
-      className="w-full min-w-0 max-w-full overflow-hidden rounded-[16px] bg-[#FAF8F4] dark:bg-[#221B14] border border-amber-900/10 dark:border-[#3A3024] p-2.5 space-y-2"
+      onClick={(e) => e.stopPropagation()}
+      style={{ cornerShape: 'squircle' } as React.CSSProperties}
+      className={`relative w-full min-w-0 max-w-full overflow-hidden border transition-colors ${
+        compact
+          ? 'rounded-[14px] p-2 mb-3 bg-[#FAF6EE]/90 dark:bg-[#231C15] border-amber-900/12 dark:border-[#3A3024]'
+          : 'rounded-[18px] p-3 bg-[#FAF7F0] dark:bg-[#221B14] border-amber-900/12 dark:border-[#3A3024]'
+      } space-y-2`}
     >
+      {/* Subtle live playback progress hairline */}
+      {isCurrentTrack && progressPct > 0 && (
+        <div
+          aria-hidden="true"
+          className="absolute top-0 left-0 right-0 h-[2.5px] bg-amber-900/10 dark:bg-white/10"
+        >
+          <div
+            className="h-full bg-[#D97706] dark:bg-[#FACC15]"
+            style={{ width: `${progressPct}%` }}
+          />
+        </div>
+      )}
+
       <div className="flex items-center justify-between gap-2.5 flex-wrap">
         <div className="flex items-center gap-2.5 min-w-0 flex-1">
           <img
             src={activeTrack.coverArtUrl}
             alt={activeTrack.titleDevanagari}
-            className="w-10 h-10 rounded-[8px] object-cover shrink-0 bg-[#1C140D]"
+            className={`${compact ? 'w-9 h-9 rounded-[6px]' : 'w-11 h-11 rounded-[8px]'} object-cover shrink-0 bg-[#1C140D]`}
+            decoding="async"
           />
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-1.5">
-              <Music2 className="w-3 h-3 text-amber-700 dark:text-[#FACC15] shrink-0" />
-              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-amber-800 dark:text-[#FACC15] truncate">
-                {album ? album.titleDevanagari : 'स्टूडियो संगीतमय संस्करण'}
+              <Music2 className="w-3 h-3 text-amber-800 dark:text-[#FACC15] shrink-0" />
+              <span className="text-[10.5px] font-serif font-bold text-amber-900 dark:text-[#FACC15] truncate">
+                {isPlayingThis
+                  ? 'संगीतमय भजन चल रहा है'
+                  : 'इस पद का संगीतमय भजन सुनें'}
               </span>
             </div>
-            <p className="font-serif font-bold text-xs sm:text-[13px] text-[#1C140D] dark:text-[#F5EFE6] truncate">
+            <p className="font-serif font-bold text-xs sm:text-[13.5px] text-[#1C140D] dark:text-[#F5EFE6] truncate">
               {activeTrack.titleDevanagari}
             </p>
-            <p className="text-[10.5px] text-[#6B5B4B] dark:text-[#B8AE9F] truncate">
+            <p className="text-[10.5px] font-laila text-[#6B5B4B] dark:text-[#B8AE9F] truncate">
               {activeTrack.raga ? `राग ${activeTrack.raga}` : ''}
               {activeTrack.taal ? ` · ${activeTrack.taal}` : ''}
+              {activeTrack.editionBadge ? ` · ${activeTrack.editionBadge}` : ''}
             </p>
           </div>
         </div>
 
         <div className="flex items-center gap-1.5 shrink-0">
-          {onOpenMusicHub && album && (
+          {onOpenMusicHub && album && !compact && (
             <button
               type="button"
-              onClick={() => onOpenMusicHub(album.slug)}
-              className="h-8 px-2.5 rounded-full bg-white dark:bg-[#14110E] border border-amber-900/10 dark:border-[#3A3024] text-[11px] font-serif font-semibold text-[#5C4B3B] dark:text-[#D6CCBE] inline-flex items-center gap-1 cursor-pointer"
+              onClick={(e) => {
+                e.stopPropagation();
+                onOpenMusicHub(album.slug);
+              }}
+              className="h-9 px-3 rounded-full bg-white dark:bg-[#14110E] border border-amber-900/12 dark:border-[#3A3024] text-[11.5px] font-serif font-semibold text-[#5C4B3B] dark:text-[#D6CCBE] inline-flex items-center gap-1 cursor-pointer active:scale-95"
             >
-              <Disc3 className="w-3 h-3" />
-              <span>एल्बम</span>
+              <Disc3 className="w-3.5 h-3.5" />
+              <span>संग्रह</span>
             </button>
           )}
           <button
             type="button"
             disabled={isBufferingThis}
             aria-busy={isBufferingThis}
-            onClick={() => void handleToggle(activeTrack)}
-            className={`h-8 px-3.5 rounded-full text-[11.5px] font-serif font-bold inline-flex items-center gap-1.5 cursor-pointer active:scale-95 disabled:opacity-70 ${
+            onClick={(e) => void handleToggle(activeTrack, e)}
+            className={`${compact ? 'h-8 px-3 text-[11.5px]' : 'h-9 px-4 text-xs'} rounded-full font-serif font-bold inline-flex items-center gap-1.5 cursor-pointer active:scale-95 disabled:opacity-70 ${
               isPlayingThis
                 ? 'bg-[#FEF08A] text-[#422006] vrind-on-gold'
                 : 'bg-[#1C140D] text-[#FEF08A] dark:bg-[#FEF08A] dark:text-[#422006] dark:vrind-on-gold'
@@ -124,11 +189,11 @@ export const PadStudioAudioStrip: React.FC<PadStudioAudioStripProps> = ({
             {isBufferingThis ? (
               <IOSSpinner size="xs" theme="current" />
             ) : isPlayingThis ? (
-              <Pause className="w-3 h-3 fill-current" />
+              <Pause className="w-3.5 h-3.5 fill-current" />
             ) : (
-              <Play className="w-3 h-3 fill-current ml-0.5" />
+              <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
             )}
-            <span>{isPlayingThis ? 'रोकें' : 'संगीतमय सुनें'}</span>
+            <span>{isPlayingThis ? 'रोकें' : 'भजन सुनें'}</span>
           </button>
         </div>
       </div>
@@ -142,14 +207,16 @@ export const PadStudioAudioStrip: React.FC<PadStudioAudioStripProps> = ({
               <button
                 key={t.id}
                 type="button"
-                onClick={() => void handleToggle(t)}
-                className={`px-2.5 py-1 rounded-full text-[10.5px] font-serif whitespace-nowrap shrink-0 cursor-pointer border ${
+                disabled={busyId === t.id}
+                aria-busy={busyId === t.id}
+                onClick={(e) => void handleToggle(t, e)}
+                className={`px-2.5 py-1 rounded-full text-[11px] font-serif whitespace-nowrap shrink-0 cursor-pointer border active:scale-95 ${
                   isSel || isThisPlaying
                     ? 'bg-[#FEF08A] text-[#422006] vrind-on-gold border-amber-400/60 font-bold'
-                    : 'bg-white dark:bg-[#14110E] text-[#5C4B3B] dark:text-[#C7BBAE] border-amber-900/10 dark:border-[#3A3024]'
+                    : 'bg-white dark:bg-[#14110E] text-[#5C4B3B] dark:text-[#C7BBAE] border-amber-900/12 dark:border-[#3A3024]'
                 }`}
               >
-                {t.editionBadge || t.title}
+                {t.editionBadge || t.titleDevanagari}
               </button>
             );
           })}

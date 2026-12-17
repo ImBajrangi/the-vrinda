@@ -24,7 +24,7 @@ import {
   type MusicTrack,
 } from '../types/music';
 
-const CATALOG_CACHE_KEY = 'vrindopnisad_music_catalog_v2';
+const CATALOG_CACHE_KEY = 'vrindopnisad_music_catalog_v4';
 const CATALOG_TTL_MS = 10 * 60 * 1000;
 
 export const BUILTIN_SACRED_TRACKS: MusicTrack[] = [
@@ -841,7 +841,7 @@ let inflightFetch: Promise<MusicCatalogBundle> | null = null;
 
 export function getBuiltinCatalogBundle(): MusicCatalogBundle {
   return {
-    version: 'builtin-2',
+    version: 'builtin-4',
     tracks: BUILTIN_SACRED_TRACKS.filter((t) => validateTrackLicense(t).valid && validateTrackForPublish(t).valid),
     playlists: [...BUILTIN_SYSTEM_PLAYLISTS],
     mappings: [...BUILTIN_CONTENT_MAPPINGS],

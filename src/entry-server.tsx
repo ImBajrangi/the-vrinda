@@ -54,7 +54,7 @@ import themeHubsData from './data/themeHubs.json';
 import { SacredSectionsBanner } from './components/smaran/SacredSectionsBanner';
 import { MusicSanctuaryView } from './components/music/MusicSanctuaryView';
 import { HomeMusicAlbumsShelf } from './components/music/HomeMusicAlbumsShelf';
-import { PUBLISHED_ALBUMS } from './data/publishedMusicAlbums';
+import { PUBLISHED_ALBUMS, PUBLISHED_ALBUM_TRACKS } from './data/publishedMusicAlbums';
 import { getAlbumBySlugOrId } from './audio/padMusicBridge';
 import type { SpecialViewState } from './App';
 import topicalGuidesMetaData from './data/topicalGuidesMeta.json';
@@ -583,7 +583,7 @@ export function render(url: string = '/', options?: { origin?: string }): Render
         ogImage: `https://bhav.vrindopnishad.in${album.coverArtUrl}`,
         ogImageWidth: 640,
         ogImageHeight: 640,
-        title: `${album.titleDevanagari} (${album.trackIds.length} स्टूडियो भजन) • ${album.title} | वृन्दोपनिषद् संगीत`,
+        title: `${album.titleDevanagari} (${album.trackIds.length} भजन) • ${album.title} | वृन्दोपनिषद् संगीत`,
         description: `${album.subtitle} — ${album.description}`.slice(0, 160),
         canonicalUrl: `https://bhav.vrindopnishad.in/music/${encodeURIComponent(album.slug)}`,
         collection: {
@@ -599,7 +599,7 @@ export function render(url: string = '/', options?: { origin?: string }): Render
         ogImage: 'https://bhav.vrindopnishad.in/assets/albums/hero-sangeet-banner.webp',
         ogImageWidth: 1280,
         ogImageHeight: 720,
-        title: `वृन्दोपनिषद् संगीत व एल्बम (${PUBLISHED_ALBUMS.length} एल्बम · २१ स्टूडियो भजन) | वृन्दोपनिषद् 2.0`,
+        title: `वृन्दोपनिषद् संगीत मंदिर (${PUBLISHED_ALBUMS.length} संग्रह · ${PUBLISHED_ALBUM_TRACKS.length} भजन) | वृन्दोपनिषद् 2.0`,
         description: 'स्वर-लय-तान स्टूडियो, संस्कृत महासंगम, भारतीय लोक रस एवं ब्रज रसिक पदावली एल्बम — बोल, राग व सीधे पद पाठ सहित।',
         canonicalUrl: 'https://bhav.vrindopnishad.in/music',
         collection: {

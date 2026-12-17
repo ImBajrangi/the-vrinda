@@ -4,6 +4,33 @@ import {
 } from '../data/publishedMusicAlbums';
 import type { MusicTrack, PublishedMusicAlbum } from '../types/music';
 
+function rankPadTrack(track: MusicTrack): number {
+  // Prioritize cleanest devotional/studio masters ahead of heavy reverb/alternate cuts
+  if (track.albumSlug === 'meera-devanagari-studio') return 0;
+  if (track.albumSlug === 'vocal-perfection-studio') return 1;
+  if (track.albumSlug === 'rasik-padavali-sangeet') return 2;
+  if (track.albumSlug === 'braj-lok-sangeet') return 3;
+  if (track.albumSlug === 'sanskrit-mashups') return 4;
+  return 5;
+}
+
+/**
+ * Returns ONLY direct pad-level bhajan matches (sorted cleanest-first), used for
+ * serene inline strips inside continuous Padavali reading cards without visual noise.
+ */
+export function getDirectPublishedTracksForPad(padSlug?: string): MusicTrack[] {
+  const normSlug = (padSlug || '').trim().toLowerCase();
+  if (!normSlug) return [];
+  const matches: MusicTrack[] = [];
+  for (const track of PUBLISHED_ALBUM_TRACKS) {
+    const slugs = (track.linkedPadSlugs || []).map((s) => s.toLowerCase());
+    if (slugs.includes(normSlug)) {
+      matches.push(track);
+    }
+  }
+  return matches.sort((a, b) => rankPadTrack(a) - rankPadTrack(b));
+}
+
 /**
  * Maps canonical Pad slugs and Grantha IDs directly to published studio albums/tracks
  * so readers can play the exact musical rendition while reading any matching verse.
@@ -27,9 +54,9 @@ export function getPublishedTracksForPad(padSlug?: string, granthaId?: string): 
 
   // Only surface grantha-level matches when no direct pad match exists AND limit to 2 curated items
   if (directMatches.length > 0) {
-    return directMatches;
+    return directMatches.sort((a, b) => rankPadTrack(a) - rankPadTrack(b));
   }
-  return granthaMatches.slice(0, 2);
+  return granthaMatches.sort((a, b) => rankPadTrack(a) - rankPadTrack(b)).slice(0, 2);
 }
 
 export function getFeaturedStudioTracksForGrantha(granthaId?: string): MusicTrack[] {

@@ -673,6 +673,8 @@ function createSitemapSuite(baseUrl, prefix = '') {
     { loc: `${baseUrl}/music/sanskrit-mashups`, lastmod: today, changefreq: 'weekly', priority: 0.9 },
     { loc: `${baseUrl}/music/braj-lok-sangeet`, lastmod: today, changefreq: 'weekly', priority: 0.9 },
     { loc: `${baseUrl}/music/rasik-padavali-sangeet`, lastmod: today, changefreq: 'weekly', priority: 0.9 },
+    { loc: `${baseUrl}/music/meera-devanagari-studio`, lastmod: today, changefreq: 'weekly', priority: 0.95 },
+    { loc: `${baseUrl}/music/meera-folk-lofi-reverb`, lastmod: today, changefreq: 'weekly', priority: 0.9 },
   ];
 
   // Ingest all Sacred Sections (Rituals, Places, Stories, Biographies) with clean ASCII URLs

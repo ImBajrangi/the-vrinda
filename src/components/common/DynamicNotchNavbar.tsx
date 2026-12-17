@@ -86,7 +86,7 @@ const STUDY_HUB_ITEMS: ReadonlyArray<{
   sub: string;
   icon: React.ComponentType<{ className?: string }>;
 }> = [
-  { path: '/music', viewType: 'music', label: 'वृन्दोपनिषद् संगीत व एल्बम', shortMobile: 'संगीत', sub: '४ एल्बम · २१ स्टूडियो भजन', icon: Disc3 },
+  { path: '/music', viewType: 'music', label: 'वृन्दोपनिषद् संगीत मंदिर', shortMobile: 'संगीत', sub: '६ संग्रह · ३६ पावन भजन', icon: Disc3 },
   { path: '/ragas', viewType: 'ragas', label: 'शास्त्रीय राग कोष', shortMobile: 'राग कोष', sub: '२९७ राग व पद', icon: Music },
   { path: '/themes', viewType: 'themes', label: 'ब्रज लीला प्रसंग', shortMobile: 'लीला प्रसंग', sub: 'होली, राधाष्टमी, झूलन', icon: Sparkles },
   { path: '/knowledge-base', viewType: 'knowledge-base', label: 'सनातन ज्ञानकोश विकी', shortMobile: 'ज्ञानकोश', sub: '३५+ मार्गदर्शिकाएँ', icon: BookOpen },

@@ -4429,6 +4429,13 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                           </div>
                         </div>
 
+                        <PadStudioAudioStrip
+                          padSlug={pad.slug || pad.id}
+                          directOnly
+                          compact
+                          onOpenMusicHub={onOpenMusicHub}
+                        />
+
                         {/* Inherently Distributed Devotional Verses & Inherent Meaning */}
                         {pad.verses && pad.verses.length > 0 && pad.verses[0]?.linesDevanagari?.length > 0 ? (() => {
                           const totalStanzas = pad.verses.length;
