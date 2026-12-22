@@ -200,8 +200,8 @@ test('published music albums & tracks: exact count, MP3 & WebP assets on disk, l
     isTrackEligibleForReadingMode,
   } = await loadTSModule('src/types/music.ts');
 
-  assert.equal(PUBLISHED_ALBUMS.length, 6);
-  assert.equal(PUBLISHED_ALBUM_TRACKS.length, 36);
+  assert.equal(PUBLISHED_ALBUMS.length, 8);
+  assert.equal(PUBLISHED_ALBUM_TRACKS.length, 48);
 
   const albumTrackIds = new Set();
   for (const album of PUBLISHED_ALBUMS) {
@@ -212,7 +212,7 @@ test('published music albums & tracks: exact count, MP3 & WebP assets on disk, l
     assert.ok(coverStat.size > 1000 && coverStat.size < 150 * 1024, `Unexpected album cover size: ${coverStat.size}`);
     for (const id of album.trackIds) albumTrackIds.add(id);
   }
-  assert.equal(albumTrackIds.size, 36);
+  assert.equal(albumTrackIds.size, 48);
 
   for (const track of PUBLISHED_ALBUM_TRACKS) {
     const mp3Rel = (track.audioVariants?.standard?.mp3 || '').replace(/^\/+/, '');

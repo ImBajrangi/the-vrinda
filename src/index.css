@@ -1694,6 +1694,7 @@ html.dark .vrind-on-obsidian {
 /* Sunlit Gold Pills & Opposite-Polarity Self-Reset (never force dark ink onto light-mode dark #1C140D surfaces!) */
 .vrind-on-gold:not(.bg-\[\#1C140D\]),
 html.dark .vrind-on-gold.dark\:bg-\[\#FEF08A\],
+html.dark .dark\:vrind-on-gold,
 html.dark .vrind-on-gold:not(.bg-\[\#1C140D\]),
 html.dark .bg-\[\#FEF08A\],
 html.dark .bg-\[\#FEF08A\]\/90,
@@ -1716,9 +1717,11 @@ html.dark .dark\:bg-\[\#FEF08A\] {
   background-color: #FEF08A !important;
 }
 
-/* Restore Obsidian ink when a dark badge sits INSIDE a Sunlit Gold container (e.g. pad #1 badge) */
+/* Restore Obsidian ink when a dark badge sits INSIDE a Sunlit Gold container (e.g. pad #1 badge, active track buttons) */
 html.dark .bg-\[\#FEF08A\] .bg-\[\#1C140D\]:where(:not(.dark\:bg-\[\#FEF08A\])),
 html.dark .vrind-on-gold .bg-\[\#1C140D\]:where(:not(.dark\:bg-\[\#FEF08A\])),
+html.dark .bg-\[\#FEF08A\] .bg-\[\#422006\],
+html.dark .vrind-on-gold .bg-\[\#422006\],
 html.dark .bg-\[\#FEF08A\] .bg-\[\#241910\] {
   --vrind-surface-ink: #FEF08A;
   background-color: #2A2218 !important;

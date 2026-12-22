@@ -446,7 +446,7 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
                   aria-selected={sheetView === 'recitation'}
                   onClick={() => setSheetView('recitation')}
                   className={`relative z-10 flex-1 py-1.5 px-2 rounded-full text-[11.5px] font-serif font-semibold cursor-pointer truncate ${
-                    sheetView === 'recitation' ? 'text-[#422006] font-bold vrind-on-gold' : 'text-[#5C4B3B]'
+                    sheetView === 'recitation' ? 'text-[#422006] font-bold vrind-on-gold' : 'text-[#5C4B3B] dark:text-[#D6CCBE]'
                   }`}
                 >
                   स्वर पाठ व क्रम
@@ -458,7 +458,7 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
                   aria-selected={sheetView === 'music'}
                   onClick={() => setSheetView('music')}
                   className={`relative z-10 flex-1 py-1.5 px-2 rounded-full text-[11px] font-serif font-semibold inline-flex items-center justify-center gap-1 cursor-pointer truncate ${
-                    sheetView === 'music' ? 'text-[#422006] font-bold vrind-on-gold' : 'text-[#5C4B3B]'
+                    sheetView === 'music' ? 'text-[#422006] font-bold vrind-on-gold' : 'text-[#5C4B3B] dark:text-[#D6CCBE]'
                   }`}
                 >
                   <Music2 className="w-3 h-3 shrink-0" />
@@ -809,7 +809,7 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
                       onClick={() => onSelectPad?.(pad)}
                       className={`w-full flex items-center gap-2.5 p-1.5 pr-3 rounded-full text-left transition-colors cursor-pointer ${
                         isActive
-                          ? 'bg-[#FEF08A] text-[#18181B]'
+                          ? 'bg-[#FEF08A] text-[#422006] vrind-on-gold'
                           : 'bg-white hover:bg-amber-50/70 text-[#18181B]'
                       }`}
                     >
