@@ -1,0 +1,115 @@
+{
+  "slug": "hasti-apni-habab-ki-si-hai-mir",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 240.29,
+  "alignedAt": "2026-12-25T11:16:44.340Z",
+  "cueCount": 15,
+  "canonicalMatchCount": 15,
+  "cues": [
+    {
+      "startSec": 14,
+      "endSec": 21.5,
+      "devanagari": "हस्ती अपनी हबाब की सी है,",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 22.09,
+      "endSec": 31.09,
+      "devanagari": "ये नुमाइश सराब की सी है।",
+      "matchedCanonical": true,
+      "similarity": 0.9
+    },
+    {
+      "startSec": 59.58,
+      "endSec": 67.08,
+      "devanagari": "नाज़ुकी उस के लब की क्या कहिए,",
+      "matchedCanonical": true,
+      "similarity": 0.79
+    },
+    {
+      "startSec": 69.44,
+      "endSec": 78.44,
+      "devanagari": "चश्म-ए-दिल खोल इस भी आलम पर,",
+      "matchedCanonical": true,
+      "similarity": 0.76
+    },
+    {
+      "startSec": 79.36,
+      "endSec": 88.36,
+      "devanagari": "याँ की औक़ात ख़्वाब की सी है।",
+      "matchedCanonical": true,
+      "similarity": 0.76
+    },
+    {
+      "startSec": 101.94,
+      "endSec": 109.44,
+      "devanagari": "हस्ती अपनी हबाब की सी है,",
+      "matchedCanonical": true,
+      "similarity": 0.76
+    },
+    {
+      "startSec": 119.87,
+      "endSec": 128.87,
+      "devanagari": "बार बार उस के दर पे जाता हूँ,",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 133.81,
+      "endSec": 142.8,
+      "devanagari": "हालत अब इज़्तिराब की सी है।",
+      "matchedCanonical": true,
+      "similarity": 0.89
+    },
+    {
+      "startSec": 143.08,
+      "endSec": 152.08,
+      "devanagari": "मैं जो बोला कहा कि ये आवाज़,",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 154.37,
+      "endSec": 163.37,
+      "devanagari": "उसी ख़ाना-ख़राब की सी है।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 164.27,
+      "endSec": 173.27,
+      "devanagari": "देखिए अब्र की तरह अब के,",
+      "matchedCanonical": true,
+      "similarity": 0.7
+    },
+    {
+      "startSec": 177.15,
+      "endSec": 186.15,
+      "devanagari": "मेरी चश्म-ए-पुर-आब की सी है।",
+      "matchedCanonical": true,
+      "similarity": 0.93
+    },
+    {
+      "startSec": 202.8,
+      "endSec": 210.3,
+      "devanagari": "मीर उन नीम-बाज़ आँखों में,",
+      "matchedCanonical": true,
+      "similarity": 0.75
+    },
+    {
+      "startSec": 210.58,
+      "endSec": 219.58,
+      "devanagari": "हस्ती अपनी हबाब की सी है,",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 221.78,
+      "endSec": 230.78,
+      "devanagari": "ये नुमाइश सराब की सी है।",
+      "matchedCanonical": true,
+      "similarity": 0.9
+    }
+  ]
+}

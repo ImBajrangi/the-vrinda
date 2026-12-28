@@ -1,0 +1,559 @@
+{
+  "project": "batch-yah-tan-naval-kunwar-par-varon",
+  "mood": "nikunj_bihag",
+  "alignmentSource": "whisper-cpp-large-v3-turbo-metal",
+  "title": "वृन्दोपनिषद् — यह तन नवल कुँवर पर वारौं • राग बिहाग",
+  "brand": {
+    "nameDevanagari": "वृन्दोपनिषद्",
+    "nameLatin": "VRINDOPNISHAD",
+    "motto": "वृन्दावन नित्य निकुंज रस",
+    "url": "BHAV.VRINDOPNISHAD.IN",
+    "officialLogoPath": "public/assets/icons/official-logo.svg"
+  },
+  "specs": {
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": "16:9",
+    "anamorphicLetterbox": {
+      "enabled": false,
+      "barHeightPx": 0,
+      "activeWidth": 1920,
+      "activeHeight": 1080,
+      "barColor": "#000000"
+    },
+    "fps": 24,
+    "durationSeconds": 193.9,
+    "totalFrames": 4654,
+    "cinemaStyle": "poetic-silk",
+    "ragaWhisper": "राग बिहाग • श्री परमानन्ददास जी",
+    "watermark": {
+      "logoPath": "public/assets/icons/official-logo.svg",
+      "text": "वृन्दोपनिषद्",
+      "position": "top-left-inside-active-frame",
+      "borderless": true,
+      "topPx": 32,
+      "leftPx": 40,
+      "inkColorOnLight": "#241914",
+      "inkColorOnDark": "#FFF4E0",
+      "opacity": 0.62,
+      "alwaysVisibleOnScenes": true
+    }
+  },
+  "typography": {
+    "displayDevanagari": {
+      "fontFamily": "'Rozha One', 'Noto Serif Devanagari', serif",
+      "googleFont": "Rozha+One"
+    },
+    "verseDevanagari": {
+      "fontFamily": "'Laila', 'Noto Serif Devanagari', serif",
+      "googleFont": "Laila:wght@400;500;600;700",
+      "fontSizeRangePx": [
+        46,
+        50
+      ]
+    },
+    "cinematicSerif": {
+      "fontFamily": "'Cinzel', 'Playfair Display', Georgia, serif",
+      "googleFont": "Cinzel:wght@400;500;600"
+    }
+  },
+  "globalEffects": {
+    "filmGrain": {
+      "enabled": false
+    },
+    "dustParticles": {
+      "enabled": false
+    },
+    "foregroundBlurredFoliage": {
+      "enabled": false
+    },
+    "shiningJugnus": {
+      "enabled": true,
+      "mode": "moonlit-jugnus",
+      "count": 6,
+      "blendMode": "screen",
+      "coreColor": "#FFF8DC",
+      "haloColors": [
+        "rgba(254, 240, 138, 0.52)",
+        "rgba(245, 180, 60, 0.16)",
+        "rgba(245, 180, 60, 0)"
+      ],
+      "sizePxRange": [
+        2,
+        4.5
+      ],
+      "daylightSuppression": false,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    },
+    "driftingLeavesAndPetals": {
+      "enabled": true,
+      "count": 4,
+      "types": [
+        "lotus-petal"
+      ],
+      "colors": [
+        "#FDE68A",
+        "#E2E8F0"
+      ],
+      "opacityRange": [
+        0.16,
+        0.28
+      ],
+      "noGiantBlobs": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    }
+  },
+  "audio": {
+    "primaryTrack": {
+      "path": "public/audio/ashtachhap-nikunj-ras-dhara/w3-01-yah-tan-naval-kunwar.mp3",
+      "trackStartOffsetSeconds": 0,
+      "timelineStartSeconds": 3.4,
+      "timelineEndSeconds": 188.7,
+      "gain": 0.94,
+      "fadeInSeconds": 0.35,
+      "fadeOutSeconds": 1.8
+    }
+  },
+  "cues": [
+    {
+      "id": "cue-01",
+      "startSec": 15.39,
+      "endSec": 22.89,
+      "devanagari": "यह तन नवल\nकुँवर पर वारौं।"
+    },
+    {
+      "id": "cue-02",
+      "startSec": 23.36,
+      "endSec": 32.26,
+      "devanagari": "यह तन नवल\nकुँवर पर वारौं।"
+    },
+    {
+      "id": "cue-03",
+      "startSec": 41.76,
+      "endSec": 49.26,
+      "devanagari": "नव निकुंज में गौर श्याम\nतन बारम्बार निहारौं॥१॥"
+    },
+    {
+      "id": "cue-04",
+      "startSec": 58.58,
+      "endSec": 66.08,
+      "devanagari": "नव निकुंज में गौर श्याम\nतन बारम्बार निहारौं॥१॥"
+    },
+    {
+      "id": "cue-05",
+      "startSec": 66.54,
+      "endSec": 75.54,
+      "devanagari": "यह तन नवल\nकुँवर पर वारौं।"
+    },
+    {
+      "id": "cue-06",
+      "startSec": 98.76,
+      "endSec": 106.26,
+      "devanagari": "इतनी टहल कृपा करि दीजै\nसंग मिल जीव उधारों।"
+    },
+    {
+      "id": "cue-07",
+      "startSec": 114.76,
+      "endSec": 122.26,
+      "devanagari": "इतनी टहल कृपा करि दीजै\nसंग मिल जीव उधारों।"
+    },
+    {
+      "id": "cue-08",
+      "startSec": 131.52,
+      "endSec": 139.02,
+      "devanagari": "परमानन्द स्वामी के मिले\nबिन और काज सब वारौं॥२॥"
+    },
+    {
+      "id": "cue-09",
+      "startSec": 148.76,
+      "endSec": 156.26,
+      "devanagari": "परमानन्द स्वामी के मिले\nबिन और काज सब वारौं॥२॥"
+    },
+    {
+      "id": "cue-10",
+      "startSec": 156.65,
+      "endSec": 165.65,
+      "devanagari": "यह तन नवल\nकुँवर पर वारौं।"
+    },
+    {
+      "id": "cue-11",
+      "startSec": 170.03,
+      "endSec": 179.03,
+      "devanagari": "यह तन नवल\nकुँवर पर वारौं।"
+    },
+    {
+      "id": "cue-12",
+      "startSec": 186.59,
+      "endSec": 187.7,
+      "devanagari": "झाल"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-1-official-logo-intro",
+      "index": 1,
+      "startSeconds": 0,
+      "endSeconds": 3.8,
+      "background": {
+        "type": "pure-void-black",
+        "color": "#000000"
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 220,
+        "position": "center",
+        "offsetY": -72
+      },
+      "introParticles": {
+        "sweepInSeconds": [
+          0.65,
+          1.85
+        ],
+        "disperseOutSeconds": [
+          2.75,
+          3.8
+        ],
+        "colors": [
+          "#FFFBE6",
+          "#E8C97E",
+          "#C59B43"
+        ]
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkLatin",
+          "text": "VRINDOPNISHAD",
+          "font": "cinematicSerif",
+          "fontSizePx": 60,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 0.7,
+          "exitAtSeconds": 3.65
+        },
+        {
+          "role": "brandMottoDevanagari",
+          "text": "वृन्दावन नित्य निकुंज रस",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "color": "rgba(231, 213, 180, 0.82)",
+          "enterAtSeconds": 1.15,
+          "exitAtSeconds": 3.65
+        }
+      ]
+    },
+    {
+      "id": "scene-2-pin-b2-nikunj-moon-gaze",
+      "index": 2,
+      "startSeconds": 3.3,
+      "endSeconds": 49.5,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b2-nikunj-moon-gaze.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "creditLabel",
+          "text": "श्री परमानन्ददास जी (परमानन्द सागर १२१)",
+          "font": "verseDevanagari",
+          "fontSizePx": 24,
+          "fontWeight": 600,
+          "color": "#E8C97E",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.1,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "creditName",
+          "text": "यह तन नवल कुँवर पर वारौं • राग बिहाग • राग बिहाग",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "fontWeight": 600,
+          "color": "#FFF6E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.35,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "lyric-1",
+          "text": "यह तन नवल\nकुँवर पर वारौं।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 15.39,
+          "exitAtSeconds": 22.89
+        },
+        {
+          "role": "lyric-2",
+          "text": "यह तन नवल\nकुँवर पर वारौं।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 23.36,
+          "exitAtSeconds": 32.26
+        },
+        {
+          "role": "lyric-3",
+          "text": "नव निकुंज में गौर श्याम\nतन बारम्बार निहारौं॥१॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 41.76,
+          "exitAtSeconds": 49.26
+        }
+      ]
+    },
+    {
+      "id": "scene-3-pin-b2-moonlit-silk-embrace",
+      "index": 3,
+      "startSeconds": 48.3,
+      "endSeconds": 95.7,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b2-moonlit-silk-embrace.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "नव निकुंज में गौर श्याम\nतन बारम्बार निहारौं॥१॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 58.58,
+          "exitAtSeconds": 66.08
+        },
+        {
+          "role": "lyric-2",
+          "text": "यह तन नवल\nकुँवर पर वारौं।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 66.54,
+          "exitAtSeconds": 75.54
+        }
+      ]
+    },
+    {
+      "id": "scene-4-pin-b2-shrinathji-pichwai",
+      "index": 4,
+      "startSeconds": 94.5,
+      "endSeconds": 141.9,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b2-shrinathji-pichwai.webp",
+        "objectPosition": "50% 20%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "इतनी टहल कृपा करि दीजै\nसंग मिल जीव उधारों।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4DC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 98.76,
+          "exitAtSeconds": 106.26
+        },
+        {
+          "role": "lyric-2",
+          "text": "इतनी टहल कृपा करि दीजै\nसंग मिल जीव उधारों।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4DC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 114.76,
+          "exitAtSeconds": 122.26
+        },
+        {
+          "role": "lyric-3",
+          "text": "परमानन्द स्वामी के मिले\nबिन और काज सब वारौं॥२॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4DC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 131.52,
+          "exitAtSeconds": 139.02
+        }
+      ]
+    },
+    {
+      "id": "scene-5-dl-kadamba-moon-flute",
+      "index": 5,
+      "startSeconds": 140.7,
+      "endSeconds": 188.7,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/dl-kadamba-moon-flute.webp",
+        "objectPosition": "50% 25%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "परमानन्द स्वामी के मिले\nबिन और काज सब वारौं॥२॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F2F7FF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 148.76,
+          "exitAtSeconds": 156.26
+        },
+        {
+          "role": "lyric-2",
+          "text": "यह तन नवल\nकुँवर पर वारौं।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F2F7FF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 156.65,
+          "exitAtSeconds": 165.65
+        },
+        {
+          "role": "lyric-3",
+          "text": "यह तन नवल\nकुँवर पर वारौं।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F2F7FF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 170.03,
+          "exitAtSeconds": 179.03
+        },
+        {
+          "role": "lyric-4",
+          "text": "झाल",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F2F7FF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 186.59,
+          "exitAtSeconds": 187.7
+        }
+      ]
+    },
+    {
+      "id": "scene-6-clean-bhav-outro",
+      "index": 6,
+      "startSeconds": 188.1,
+      "endSeconds": 193.9,
+      "watermarkColor": "#E8C97E",
+      "background": {
+        "type": "serene-outro-void",
+        "color": "#14080F",
+        "softBokehImage": {
+          "path": "scratch/production-videos/assets/pinterest-plates/dl-kadamba-moon-flute.webp",
+          "opacity": 0.16,
+          "blurPx": 26,
+          "brightness": 0.5
+        }
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 150,
+        "position": "center",
+        "offsetY": -110
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkDevanagari",
+          "text": "वृन्दोपनिषद्",
+          "font": "displayDevanagari",
+          "fontSizePx": 92,
+          "color": "#FFFDF9",
+          "enterAtSeconds": 189.3
+        },
+        {
+          "role": "domainLine",
+          "text": "BHAV.VRINDOPNISHAD.IN",
+          "font": "cinematicSerif",
+          "fontSizePx": 26,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 189.9
+        }
+      ]
+    }
+  ]
+}

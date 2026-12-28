@@ -1,0 +1,143 @@
+{
+  "slug": "vrindavan-ke-rookh-mohi-brajbasin-chorus",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 257.77,
+  "alignedAt": "2026-12-25T13:09:39.141Z",
+  "cueCount": 19,
+  "canonicalMatchCount": 18,
+  "cues": [
+    {
+      "startSec": 16.32,
+      "endSec": 23.82,
+      "devanagari": "श्री वृन्दावन के रूख हमारे मात पिता सुत बंध।",
+      "matchedCanonical": true,
+      "similarity": 1.01
+    },
+    {
+      "startSec": 24.95,
+      "endSec": 33.95,
+      "devanagari": "श्री वृन्दावन के रूख हमारे मात पिता सुत बंध।",
+      "matchedCanonical": true,
+      "similarity": 0.89
+    },
+    {
+      "startSec": 37.63,
+      "endSec": 46.63,
+      "devanagari": "गुरु गोविंद साधु गति मति सुख फल फूलनि कौ गंध॥",
+      "matchedCanonical": true,
+      "similarity": 0.91
+    },
+    {
+      "startSec": 49.87,
+      "endSec": 58.87,
+      "devanagari": "इनहि पीठि दै अनत डीठि करै सौ अंधनि में अंध।",
+      "matchedCanonical": true,
+      "similarity": 1.03
+    },
+    {
+      "startSec": 62.16,
+      "endSec": 71.16,
+      "devanagari": "व्यास इनहिं छोड़ै अरु छुड़ावै ताकौ परै निकंध॥",
+      "matchedCanonical": true,
+      "similarity": 0.92
+    },
+    {
+      "startSec": 73.92,
+      "endSec": 82.92,
+      "devanagari": "श्री वृन्दावन के रूख हमारे मात पिता सुत बंध।",
+      "matchedCanonical": true,
+      "similarity": 0.67
+    },
+    {
+      "startSec": 98.88,
+      "endSec": 107.88,
+      "devanagari": "मोहिं ब्रजबासिन सों बनि आई।",
+      "matchedCanonical": true,
+      "similarity": 0.63
+    },
+    {
+      "startSec": 111.68,
+      "endSec": 120.68,
+      "devanagari": "मोहिं ब्रजबासिन सों बनि आई।",
+      "matchedCanonical": true,
+      "similarity": 0.63
+    },
+    {
+      "startSec": 124.73,
+      "endSec": 133.73,
+      "devanagari": "जिनके तन मन बसत निरन्तर स्यामा स्याम सहाई॥१॥",
+      "matchedCanonical": true,
+      "similarity": 0.98
+    },
+    {
+      "startSec": 135.79,
+      "endSec": 144.79,
+      "devanagari": "निसिबासर निरखत नैननि सुख विसद बिहार सदाई।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 148.21,
+      "endSec": 157.21,
+      "devanagari": "वारों मुक्ति पदारथ चारों चतुर्दस लोक बड़ाई॥२॥",
+      "matchedCanonical": true,
+      "similarity": 0.86
+    },
+    {
+      "startSec": 160.02,
+      "endSec": 167.96,
+      "devanagari": "मोहिं ब्रजबासिन सों बनि आई।",
+      "matchedCanonical": true,
+      "similarity": 0.83
+    },
+    {
+      "startSec": 175.55,
+      "endSec": 182.93,
+      "devanagari": "जिनकी चरन रेनु जाँचत ऊधो ब्रह्मा हूँ न पाई।",
+      "matchedCanonical": true,
+      "similarity": 0.56
+    },
+    {
+      "startSec": 183.05,
+      "endSec": 184.59,
+      "devanagari": "हुना पाई",
+      "matchedCanonical": false,
+      "similarity": 0.27
+    },
+    {
+      "startSec": 185.7,
+      "endSec": 194.7,
+      "devanagari": "तिनकों सर्वसु दियो अपनपौ जानि सिरोमनि राई॥३॥",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 198.23,
+      "endSec": 207.23,
+      "devanagari": "आसन असन बसन संभासन दरस परस सुखदाई।",
+      "matchedCanonical": true,
+      "similarity": 0.97
+    },
+    {
+      "startSec": 210.68,
+      "endSec": 219.68,
+      "devanagari": "श्री बिहारी दास बड़भागी अति अनुरागी की बलि जाई॥४॥",
+      "matchedCanonical": true,
+      "similarity": 0.99
+    },
+    {
+      "startSec": 228.98,
+      "endSec": 236.48,
+      "devanagari": "मोहिं ब्रजबासिन सों बनि आई।",
+      "matchedCanonical": true,
+      "similarity": 0.61
+    },
+    {
+      "startSec": 237.11,
+      "endSec": 246.11,
+      "devanagari": "श्री वृन्दावन के रूख हमारे मात पिता सुत बंध।",
+      "matchedCanonical": true,
+      "similarity": 0.9
+    }
+  ]
+}

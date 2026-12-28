@@ -1,8 +1,8 @@
 {
   "category": "stories",
   "categoryHindi": "दिव्य पौराणिक कथाएं एवं लीला प्रसंग",
-  "count": 840,
-  "updatedAt": "2026-12-08T14:54:22Z",
+  "count": 833,
+  "updatedAt": "2026-12-23T18:57:00+05:30",
   "items": [
     {
       "id": "10-lesser-known-facts-about-puri-rath-yatra",
@@ -1445,57 +1445,6 @@
       "chunkFile": "ch-bhakti-mein-aadambar-nahin-chaahie-hota.json"
     },
     {
-      "id": "bhaktmaal-granth-ki-rachna-kaise-hui",
-      "slug": "bhaktmaal-granth-ki-rachna-kaise-hui",
-      "title": "Bhaktmaal Granth Ki Rachna Kaise Hui",
-      "titleDevanagari": "श्री भक्तमाल ग्रंथ की रचना और महात्म्य – भाग 2",
-      "category": "bhaktamal",
-      "categoryHindi": "श्री भक्तमाल एवं संत परंपरा",
-      "summary": "अगर आपने भक्तमाल ग्रंथ क्या है ? भाग -१ नहीं पढ़ा है तो यहाँ क्लिक करें – भाग १",
-      "readingTimeMinutes": 9,
-      "tags": [
-        "भक्तमाल",
-        "संत चरित्र",
-        "भागवत धर्म"
-      ],
-      "totalChapters": 3,
-      "chunkFile": "ch-bhaktmaal-granth-ki-rachna-kaise-hui.json"
-    },
-    {
-      "id": "bhaktmaal-granth-kya-hai",
-      "slug": "bhaktmaal-granth-kya-hai",
-      "title": "Bhaktmaal Granth Kya Hai",
-      "titleDevanagari": "श्री भक्तमाल ग्रंथ क्या है? भाग १ भक्तमाल रचियता नाभादास जी की कथा और महात्म्य",
-      "category": "bhaktamal",
-      "categoryHindi": "श्री भक्तमाल एवं संत परंपरा",
-      "summary": "भक्त भक्ति भगवंत गुरु चतुर नाम वपु एक। इन के पद वंदन किए नासति विघ्न अनेक॥",
-      "readingTimeMinutes": 15,
-      "tags": [
-        "भक्तमाल",
-        "संत चरित्र",
-        "भागवत धर्म"
-      ],
-      "totalChapters": 6,
-      "chunkFile": "ch-bhaktmaal-granth-kya-hai.json"
-    },
-    {
-      "id": "bhaktmaal-ka-mahatmya",
-      "slug": "bhaktmaal-ka-mahatmya",
-      "title": "Bhaktmaal Ka Mahatmya",
-      "titleDevanagari": "श्री भक्तमाल का माहात्म्य, पंच रस और प्रियादास जी की भक्तिरसबोधिनी टीका – भाग 3",
-      "category": "bhaktamal",
-      "categoryHindi": "श्री भक्तमाल एवं संत परंपरा",
-      "summary": "अगर आपने श्री भक्तमाल ग्रंथ क्या है? भाग १ और श्री भक्तमाल ग्रंथ की रचना और महात्म्य...",
-      "readingTimeMinutes": 15,
-      "tags": [
-        "भक्तमाल",
-        "संत चरित्र",
-        "भागवत धर्म"
-      ],
-      "totalChapters": 24,
-      "chunkFile": "ch-bhaktmaal-ka-mahatmya.json"
-    },
-    {
       "id": "bhare-glass-se-mandir-ki-parikrama",
       "slug": "bhare-glass-se-mandir-ki-parikrama",
       "title": "Bhare Glass Se Mandir Ki Parikrama",
@@ -2698,57 +2647,6 @@
       ],
       "totalChapters": 3,
       "chunkFile": "ch-durlabh-manushy-jeevan.json"
-    },
-    {
-      "id": "dwadash-mahabhagwat-yamraj",
-      "slug": "dwadash-mahabhagwat-yamraj",
-      "title": "Dwadash Mahabhagwat Yamraj",
-      "titleDevanagari": "द्वादश महाभागवत यमराज: अजामिल का अद्भुत प्रसंग और भागवत-धर्म का परम रहस्य",
-      "category": "bhaktamal",
-      "categoryHindi": "श्री भक्तमाल एवं संत परंपरा",
-      "summary": "द्वादश महाभागवतों की सूची में धर्मराज का नाम बारहवें स्थान पर आता है, किन्तु इस...",
-      "readingTimeMinutes": 15,
-      "tags": [
-        "भक्तमाल",
-        "संत चरित्र",
-        "भागवत धर्म"
-      ],
-      "totalChapters": 18,
-      "chunkFile": "ch-dwadash-mahabhagwat-yamraj.json"
-    },
-    {
-      "id": "dwadash-mahabhagwata-devarishi-narad",
-      "slug": "dwadash-mahabhagwata-devarishi-narad",
-      "title": "Dwadash Mahabhagwata Devarishi Narad",
-      "titleDevanagari": "द्वादश महाभागवत देवर्षि नारद जी: उनके चार जन्मों की कथा और महान भक्तों के गुरु",
-      "category": "bhaktamal",
-      "categoryHindi": "श्री भक्तमाल एवं संत परंपरा",
-      "summary": "श्री भक्तमाल में द्वादश महाभागवत देवर्षि नारद जी का दिव्य स्थान",
-      "readingTimeMinutes": 15,
-      "tags": [
-        "भक्तमाल",
-        "संत चरित्र",
-        "भागवत धर्म"
-      ],
-      "totalChapters": 14,
-      "chunkFile": "ch-dwadash-mahabhagwata-devarishi-narad.json"
-    },
-    {
-      "id": "dwadash-mahabhagwata",
-      "slug": "dwadash-mahabhagwata",
-      "title": "Dwadash Mahabhagwata",
-      "titleDevanagari": "द्वादश महाभागवत: भागवत-धर्म के बारह ज्ञाता और उनके यशगान का फल",
-      "category": "bhaktamal",
-      "categoryHindi": "श्री भक्तमाल एवं संत परंपरा",
-      "summary": "श्री भक्तमाल ग्रंथ का परिचय यहाँ पढ़ें – भाग १ | भाग २ | भाग ३",
-      "readingTimeMinutes": 15,
-      "tags": [
-        "भक्तमाल",
-        "संत चरित्र",
-        "भागवत धर्म"
-      ],
-      "totalChapters": 21,
-      "chunkFile": "ch-dwadash-mahabhagwata.json"
     },
     {
       "id": "dwarka-dham-flag-ceremony",
@@ -10697,23 +10595,6 @@
       ],
       "totalChapters": 3,
       "chunkFile": "ch-shri-ram-naam-jap-mahima.json"
-    },
-    {
-      "id": "shri-ramanujacharya",
-      "slug": "shri-ramanujacharya",
-      "title": "Shri Ramanujacharya",
-      "titleDevanagari": "शेषावतार श्री रामानुजाचार्य जी की कथा – भाग 1:भगवान् के चार संप्रदाय, अवतार कथा और यामुनाचार्य शास्त्रार्थ",
-      "category": "bhaktamal",
-      "categoryHindi": "श्री भक्तमाल एवं संत परंपरा",
-      "summary": "भगवान् द्वारा प्रकट किए गए चार दिव्य संप्रदाय: सनातन धर्म की महान विरासत",
-      "readingTimeMinutes": 15,
-      "tags": [
-        "भक्तमाल",
-        "संत चरित्र",
-        "भागवत धर्म"
-      ],
-      "totalChapters": 23,
-      "chunkFile": "ch-shri-ramanujacharya.json"
     },
     {
       "id": "shri-satyanarayan-katha-chaturth-adhyay",

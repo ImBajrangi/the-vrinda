@@ -1,0 +1,419 @@
+{
+  "project": "full-06-maiya-mori-kamri",
+  "title": "वृन्दोपनिषद् — मैया मोरी कमरी चोर लही (महाकवि सूरदास)",
+  "brand": {
+    "nameDevanagari": "वृन्दोपनिषद्",
+    "nameLatin": "VRINDOPNISHAD",
+    "motto": "वृन्दावन नित्य निकुंज रस",
+    "url": "BHAV.VRINDOPNISHAD.IN",
+    "officialLogoPath": "public/assets/icons/official-logo.svg"
+  },
+  "specs": {
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": "16:9",
+    "anamorphicLetterbox": {
+      "enabled": true,
+      "barHeightPx": 138,
+      "activeWidth": 1920,
+      "activeHeight": 804,
+      "barColor": "#000000"
+    },
+    "fps": 24,
+    "durationSeconds": 161.0,
+    "totalFrames": 3864,
+    "watermark": {
+      "logoPath": "public/assets/icons/official-logo.svg",
+      "text": "वृन्दोपनिषद्",
+      "position": "top-left-inside-active-frame",
+      "borderless": true,
+      "topPx": 156,
+      "leftPx": 48,
+      "inkColorOnLight": "#241914",
+      "inkColorOnDark": "#E8C97E",
+      "haloGlow": "0 0 14px rgba(255, 252, 244, 0.92)",
+      "opacity": 0.88,
+      "alwaysVisibleOnScenes": true
+    }
+  },
+  "typography": {
+    "displayDevanagari": {
+      "fontFamily": "'Rozha One', 'Noto Serif Devanagari', serif",
+      "googleFont": "Rozha+One"
+    },
+    "verseDevanagari": {
+      "fontFamily": "'Laila', 'Noto Serif Devanagari', serif",
+      "googleFont": "Laila:wght@400;500;600;700",
+      "fontSizeRangePx": [54, 62]
+    },
+    "cinematicSerif": {
+      "fontFamily": "'Cinzel', 'Playfair Display', Georgia, serif",
+      "googleFont": "Cinzel:wght@400;500;600"
+    }
+  },
+  "globalEffects": {
+    "filmGrain": { "enabled": false },
+    "dustParticles": { "enabled": false },
+    "foregroundBlurredFoliage": { "enabled": false },
+    "shiningJugnus": {
+      "enabled": true,
+      "mode": "subtle-screen-glints",
+      "count": 14,
+      "blendMode": "screen",
+      "coreColor": "#FFFDF4",
+      "haloColors": ["rgba(255, 248, 220, 0.35)", "rgba(254, 240, 138, 0.12)", "rgba(254, 240, 138, 0)"],
+      "sizePxRange": [2, 4.5],
+      "daylightSuppression": true,
+      "outroSafeZoneExclusion": { "xMinPct": 28, "xMaxPct": 72, "yMinPct": 30, "yMaxPct": 72 }
+    },
+    "driftingLeavesAndPetals": {
+      "enabled": true,
+      "count": 6,
+      "types": ["lotus-petal", "rose-petal"],
+      "colors": ["#FDBA74", "#F9A8D4"],
+      "opacityRange": [0.28, 0.52],
+      "noGiantBlobs": true,
+      "outroSafeZoneExclusion": { "xMinPct": 28, "xMaxPct": 72, "yMinPct": 30, "yMaxPct": 72 }
+    }
+  },
+  "audio": {
+    "primaryTrack": {
+      "path": "public/audio/albums/maiya-mori-kamri.mp3",
+      "trackStartOffsetSeconds": 0.0,
+      "timelineStartSeconds": 0.0,
+      "timelineEndSeconds": 161.0,
+      "gain": 0.94,
+      "fadeInSeconds": 0.6,
+      "fadeOutSeconds": 2.8
+    },
+    "accentChime": {
+      "path": "public/audio/chimes/temple-bell.mp3",
+      "trackStartOffsetSeconds": 0.0,
+      "timelineStartSeconds": 0.20,
+      "timelineEndSeconds": 3.80,
+      "gain": 0.14,
+      "fadeInSeconds": 0.10,
+      "fadeOutSeconds": 1.60
+    }
+  },
+  "cues": [
+    { "id": "cue-01", "startSec": 12.00, "endSec": 23.00, "devanagari": "मैया मोरी कमरी चोर लही," },
+    { "id": "cue-02", "startSec": 23.40, "endSec": 34.50, "devanagari": "मैया मोरी कमरी चोर लही ।" },
+    { "id": "cue-03", "startSec": 34.80, "endSec": 46.20, "devanagari": "मैं बन जात चरावन गैयाँ, सूनी देख गही ।" },
+    { "id": "cue-04", "startSec": 46.60, "endSec": 57.50, "devanagari": "एक कहै कान्हा तेरी कामर, यमुना में जात बही ।" },
+    { "id": "cue-05", "startSec": 58.00, "endSec": 69.20, "devanagari": "एक कहै श्याम तेरी कामर, सुरभी खाय गई ।" },
+    { "id": "cue-06", "startSec": 69.60, "endSec": 81.20, "devanagari": "मैया मोरी कमरी चोर लही," },
+    { "id": "cue-07", "startSec": 81.60, "endSec": 92.80, "devanagari": "मैं बन जात चरावन गैयाँ, सूनी देख गही ।" },
+    { "id": "cue-08", "startSec": 93.20, "endSec": 104.20, "devanagari": "एक कहत नाचो मेरे आगे, लै देहौ और नई ।" },
+    { "id": "cue-09", "startSec": 104.60, "endSec": 115.20, "devanagari": "सूरदास यशुमति के आगे, अँशुअन डार दई ॥" },
+    { "id": "cue-10", "startSec": 115.60, "endSec": 127.00, "devanagari": "मैया मोरी कमरी चोर लही," },
+    { "id": "cue-11", "startSec": 127.40, "endSec": 145.50, "devanagari": "मैं बन जात चरावन गैयाँ, सूनी देख गही ॥" }
+  ],
+  "scenes": [
+    {
+      "id": "scene-1-official-logo-intro",
+      "index": 1,
+      "startSeconds": 0.0,
+      "endSeconds": 4.4,
+      "background": { "type": "pure-void-black", "color": "#000000" },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 220,
+        "position": "center",
+        "offsetY": -72
+      },
+      "introParticles": {
+        "sweepInSeconds": [0.80, 2.20],
+        "disperseOutSeconds": [3.20, 4.40],
+        "colors": ["#FFFBE6", "#E8C97E", "#C59B43"]
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkLatin",
+          "text": "VRINDOPNISHAD",
+          "font": "cinematicSerif",
+          "fontSizePx": 60,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 0.85,
+          "exitAtSeconds": 4.20
+        },
+        {
+          "role": "brandMottoDevanagari",
+          "text": "वृन्दावन नित्य निकुंज रस",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "color": "rgba(231, 213, 180, 0.82)",
+          "enterAtSeconds": 1.35,
+          "exitAtSeconds": 4.20
+        }
+      ]
+    },
+    {
+      "id": "scene-2-go-vatsa-credits-and-opening",
+      "index": 2,
+      "startSeconds": 3.3,
+      "endSeconds": 46.4,
+      "image": {
+        "path": "public/media/darshan/go-vatsa-swarna-prabhat-gopal-vrindavan.webp",
+        "naturalSize": "1672x941",
+        "objectPosition": "45% 48%",
+        "sampledDeepInk": "#2E2236"
+      },
+      "cameraMotion": { "scaleStart": 1.00, "scaleEnd": 1.035 },
+      "textRegion": {
+        "side": "right",
+        "leftPx": 1060,
+        "topPx": 275,
+        "sunlitFlare": "radial-gradient(ellipse at 74% 34%, rgba(255,251,244,0.80) 0%, rgba(255,245,228,0.44) 48%, rgba(255,245,228,0) 76%)"
+      },
+      "typography": [
+        {
+          "role": "creditLabel",
+          "text": "महाकवि सूरदास • सूरसागर",
+          "font": "verseDevanagari",
+          "fontSizePx": 26,
+          "fontWeight": 500,
+          "color": "#453352",
+          "enterAtSeconds": 4.40,
+          "exitAtSeconds": 11.20
+        },
+        {
+          "role": "creditName",
+          "text": "मैया मोरी कमरी चोर लही • राग पहाड़ी",
+          "font": "verseDevanagari",
+          "fontSizePx": 32,
+          "fontWeight": 600,
+          "color": "#2E2236",
+          "enterAtSeconds": 4.65,
+          "exitAtSeconds": 11.20
+        },
+        {
+          "role": "lyric-1",
+          "text": "मैया मोरी कमरी चोर लही,",
+          "font": "verseDevanagari",
+          "fontSizePx": 58,
+          "fontWeight": 600,
+          "color": "#2E2236",
+          "textGlow": "0 0 24px rgba(255, 252, 244, 0.78)",
+          "enterAtSeconds": 12.00,
+          "exitAtSeconds": 23.00
+        },
+        {
+          "role": "lyric-2",
+          "text": "मैया मोरी कमरी चोर लही ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 58,
+          "fontWeight": 600,
+          "color": "#2E2236",
+          "textGlow": "0 0 24px rgba(255, 252, 244, 0.78)",
+          "enterAtSeconds": 23.40,
+          "exitAtSeconds": 34.50
+        },
+        {
+          "role": "lyric-3",
+          "text": "मैं बन जात चरावन गैयाँ, सूनी देख गही ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 54,
+          "fontWeight": 600,
+          "color": "#2E2236",
+          "textGlow": "0 0 24px rgba(255, 252, 244, 0.78)",
+          "enterAtSeconds": 34.80,
+          "exitAtSeconds": 46.20
+        }
+      ]
+    },
+    {
+      "id": "scene-3-kamdhenu-kamari",
+      "index": 3,
+      "startSeconds": 45.4,
+      "endSeconds": 93.0,
+      "image": {
+        "path": "public/media/darshan/kamdhenu-vatsa-sneha-alingan-gopala.webp",
+        "naturalSize": "1672x941",
+        "objectPosition": "50% 48%",
+        "sampledDeepInk": "#241921"
+      },
+      "cameraMotion": { "scaleStart": 1.00, "scaleEnd": 1.035 },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 110,
+        "topPx": 460,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(255,251,244,0.80) 0%, rgba(255,245,228,0.44) 48%, rgba(255,245,228,0) 76%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-4",
+          "text": "एक कहै कान्हा तेरी कामर, यमुना में जात बही ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 54,
+          "fontWeight": 600,
+          "color": "#241921",
+          "textGlow": "0 0 24px rgba(255, 252, 244, 0.78)",
+          "enterAtSeconds": 46.60,
+          "exitAtSeconds": 57.50
+        },
+        {
+          "role": "lyric-5",
+          "text": "एक कहै श्याम तेरी कामर, सुरभी खाय गई ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 54,
+          "fontWeight": 600,
+          "color": "#241921",
+          "textGlow": "0 0 24px rgba(255, 252, 244, 0.78)",
+          "enterAtSeconds": 58.00,
+          "exitAtSeconds": 69.20
+        },
+        {
+          "role": "lyric-6",
+          "text": "मैया मोरी कमरी चोर लही,",
+          "font": "verseDevanagari",
+          "fontSizePx": 58,
+          "fontWeight": 600,
+          "color": "#241921",
+          "textGlow": "0 0 24px rgba(255, 252, 244, 0.78)",
+          "enterAtSeconds": 69.60,
+          "exitAtSeconds": 81.20
+        },
+        {
+          "role": "lyric-7",
+          "text": "मैं बन जात चरावन गैयाँ, सूनी देख गही ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 54,
+          "fontWeight": 600,
+          "color": "#241921",
+          "textGlow": "0 0 24px rgba(255, 252, 244, 0.78)",
+          "enterAtSeconds": 81.60,
+          "exitAtSeconds": 92.80
+        }
+      ]
+    },
+    {
+      "id": "scene-4-pital-kalash-yashumati",
+      "index": 4,
+      "startSeconds": 92.0,
+      "endSeconds": 127.2,
+      "image": {
+        "path": "public/media/darshan/pital-kalash-makhan-kautuk-nandlal.webp",
+        "naturalSize": "1672x941",
+        "objectPosition": "50% 48%",
+        "sampledDeepInk": "#32170C"
+      },
+      "cameraMotion": { "scaleStart": 1.00, "scaleEnd": 1.035 },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 110,
+        "topPx": 460,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(255,251,244,0.80) 0%, rgba(255,245,228,0.44) 48%, rgba(255,245,228,0) 76%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-8",
+          "text": "एक कहत नाचो मेरे आगे, लै देहौ और नई ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 54,
+          "fontWeight": 600,
+          "color": "#32170C",
+          "textGlow": "0 0 24px rgba(255, 252, 244, 0.78)",
+          "enterAtSeconds": 93.20,
+          "exitAtSeconds": 104.20
+        },
+        {
+          "role": "lyric-9",
+          "text": "सूरदास यशुमति के आगे, अँशुअन डार दई ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 54,
+          "fontWeight": 600,
+          "color": "#32170C",
+          "textGlow": "0 0 24px rgba(255, 252, 244, 0.78)",
+          "enterAtSeconds": 104.60,
+          "exitAtSeconds": 115.20
+        },
+        {
+          "role": "lyric-10",
+          "text": "मैया मोरी कमरी चोर लही,",
+          "font": "verseDevanagari",
+          "fontSizePx": 58,
+          "fontWeight": 600,
+          "color": "#32170C",
+          "textGlow": "0 0 24px rgba(255, 252, 244, 0.78)",
+          "enterAtSeconds": 115.60,
+          "exitAtSeconds": 127.00
+        }
+      ]
+    },
+    {
+      "id": "scene-5-bansivat-finale",
+      "index": 5,
+      "startSeconds": 126.2,
+      "endSeconds": 154.5,
+      "image": {
+        "path": "public/media/darshan/bansivat-prabhat-murali-naad-krishna.webp",
+        "naturalSize": "1672x941",
+        "objectPosition": "35% 48%",
+        "sampledDeepInk": "#33171C"
+      },
+      "cameraMotion": { "scaleStart": 1.00, "scaleEnd": 1.035 },
+      "textRegion": {
+        "side": "right",
+        "leftPx": 1060,
+        "topPx": 465,
+        "sunlitFlare": "radial-gradient(ellipse at 74% 52%, rgba(255,251,244,0.80) 0%, rgba(255,245,228,0.44) 48%, rgba(255,245,228,0) 76%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-11",
+          "text": "मैं बन जात चरावन गैयाँ, सूनी देख गही ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 54,
+          "fontWeight": 600,
+          "color": "#33171C",
+          "textGlow": "0 0 24px rgba(255, 252, 244, 0.78)",
+          "enterAtSeconds": 127.40,
+          "exitAtSeconds": 145.50
+        }
+      ]
+    },
+    {
+      "id": "scene-6-clean-bhav-outro",
+      "index": 6,
+      "startSeconds": 153.5,
+      "endSeconds": 161.0,
+      "background": {
+        "type": "serene-outro-void",
+        "color": "#080604",
+        "softBokehImage": {
+          "path": "public/media/darshan/go-vatsa-swarna-prabhat-gopal-vrindavan.webp",
+          "opacity": 0.14,
+          "blurPx": 26,
+          "brightness": 0.50
+        }
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 150,
+        "position": "center",
+        "offsetY": -110
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkDevanagari",
+          "text": "वृन्दोपनिषद्",
+          "font": "displayDevanagari",
+          "fontSizePx": 92,
+          "color": "#FFFDF9",
+          "enterAtSeconds": 154.60
+        },
+        {
+          "role": "domainLine",
+          "text": "BHAV.VRINDOPNISHAD.IN",
+          "font": "cinematicSerif",
+          "fontSizePx": 26,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 155.20
+        }
+      ]
+    }
+  ]
+}

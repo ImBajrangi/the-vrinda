@@ -1,0 +1,108 @@
+{
+  "slug": "kuch-baat-nahi-baki-ghazal",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 196.42,
+  "alignedAt": "2026-12-25T10:42:25.665Z",
+  "cueCount": 14,
+  "canonicalMatchCount": 14,
+  "cues": [
+    {
+      "startSec": 11.66,
+      "endSec": 19.16,
+      "devanagari": "दिल लेके गए तुम तो कुछ बात नहीं बाकी,",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 21.03,
+      "endSec": 29.3,
+      "devanagari": "अब आँख में सपनों की बारात नहीं बाकी।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 45.53,
+      "endSec": 54.53,
+      "devanagari": "जिस दिन से सुना तेरी मुरली का वो नगमा,",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 55.92,
+      "endSec": 64.92,
+      "devanagari": "दिन ढलता है पर कोई सौगात नहीं बाकी।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 65.75,
+      "endSec": 74.75,
+      "devanagari": "तुम मिल गए जिस पल से मुझको मेरे कान्हा,",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 76.25,
+      "endSec": 85.22,
+      "devanagari": "दुनिया के सवालों की औकात नहीं बाकी।",
+      "matchedCanonical": true,
+      "similarity": 0.89
+    },
+    {
+      "startSec": 86.01,
+      "endSec": 95.01,
+      "devanagari": "दिल लेके गए तुम तो कुछ बात नहीं बाकी,",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 96.96,
+      "endSec": 105.3,
+      "devanagari": "अब आँख में सपनों की बारात नहीं बाकी।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 127.01,
+      "endSec": 134.51,
+      "devanagari": "हर फूल में तेरी ही खुशबू सिमट आई,",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 136.46,
+      "endSec": 145.46,
+      "devanagari": "बिरहा के सिवा मेरी कोई रात नहीं बाकी।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 146.85,
+      "endSec": 155.85,
+      "devanagari": "राधा के नगर जाके इतना तो समझ आया,",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 157.87,
+      "endSec": 166.22,
+      "devanagari": "तू है तो मेरी अब कोई मात नहीं बाकी।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 167.03,
+      "endSec": 176.03,
+      "devanagari": "दिल लेके गए तुम तो कुछ बात नहीं बाकी,",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 178.06,
+      "endSec": 187.06,
+      "devanagari": "अब आँख में सपनों की बारात नहीं बाकी।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    }
+  ]
+}

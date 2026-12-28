@@ -1,0 +1,150 @@
+{
+  "slug": "yeh-dhan-dharm-hi-te-payo",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 234.88,
+  "alignedAt": "2026-12-25T10:14:31.536Z",
+  "cueCount": 20,
+  "canonicalMatchCount": 20,
+  "cues": [
+    {
+      "startSec": 9.78,
+      "endSec": 17.28,
+      "devanagari": "यह धन धर्म ही तें पायो।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 17.98,
+      "endSec": 26.98,
+      "devanagari": "यह धन धर्म ही तें पायो।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 41.98,
+      "endSec": 49.48,
+      "devanagari": "नीके राखि जसोदा मैया नारायण ब्रज आयो॥",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 50,
+      "endSec": 57.38,
+      "devanagari": "नीके राखि जसोदा मैया नारायण ब्रज आयो॥",
+      "matchedCanonical": true,
+      "similarity": 0.48
+    },
+    {
+      "startSec": 57.74,
+      "endSec": 64.02,
+      "devanagari": "नीके राखि जसोदा मैया नारायण ब्रज आयो॥",
+      "matchedCanonical": true,
+      "similarity": 0.56
+    },
+    {
+      "startSec": 64.36,
+      "endSec": 69.3,
+      "devanagari": "नीके राखि जसोदा मैया नारायण ब्रज आयो॥",
+      "matchedCanonical": true,
+      "similarity": 0.48
+    },
+    {
+      "startSec": 70.56,
+      "endSec": 78.3,
+      "devanagari": "यह धन धर्म ही तें पायो।",
+      "matchedCanonical": true,
+      "similarity": 0.67
+    },
+    {
+      "startSec": 91.56,
+      "endSec": 99.06,
+      "devanagari": "जा धन को मुनि जप तप खोजत वेदहुं पार न पायो।",
+      "matchedCanonical": true,
+      "similarity": 0.75
+    },
+    {
+      "startSec": 99.4,
+      "endSec": 105.48,
+      "devanagari": "जा धन को मुनि जप तप खोजत वेदहुं पार न पायो।",
+      "matchedCanonical": true,
+      "similarity": 0.75
+    },
+    {
+      "startSec": 105.84,
+      "endSec": 110.28,
+      "devanagari": "जा धन को मुनि जप तप खोजत वेदहुं पार न पायो।",
+      "matchedCanonical": true,
+      "similarity": 0.83
+    },
+    {
+      "startSec": 110.44,
+      "endSec": 118.38,
+      "devanagari": "सो धन धर्यो क्षीर सागर में ब्रह्मा जाय जगायो॥",
+      "matchedCanonical": true,
+      "similarity": 0.79
+    },
+    {
+      "startSec": 118.54,
+      "endSec": 124.9,
+      "devanagari": "सो धन धर्यो क्षीर सागर में ब्रह्मा जाय जगायो॥",
+      "matchedCanonical": true,
+      "similarity": 0.73
+    },
+    {
+      "startSec": 125.23,
+      "endSec": 129.91,
+      "devanagari": "सो धन धर्यो क्षीर सागर में ब्रह्मा जाय जगायो॥",
+      "matchedCanonical": true,
+      "similarity": 0.41
+    },
+    {
+      "startSec": 131.18,
+      "endSec": 140.18,
+      "devanagari": "यह धन धर्म ही तें पायो।",
+      "matchedCanonical": true,
+      "similarity": 0.53
+    },
+    {
+      "startSec": 160.38,
+      "endSec": 169.38,
+      "devanagari": "जा धन तें गोकुल सुख लहियत, सगरे काज संवारे।",
+      "matchedCanonical": true,
+      "similarity": 0.75
+    },
+    {
+      "startSec": 169.62,
+      "endSec": 178.62,
+      "devanagari": "जा धन तें गोकुल सुख लहियत, सगरे काज संवारे।",
+      "matchedCanonical": true,
+      "similarity": 0.82
+    },
+    {
+      "startSec": 180.48,
+      "endSec": 188.61,
+      "devanagari": "सो धन वार वार उर अंतर, परमानंद विचारे॥",
+      "matchedCanonical": true,
+      "similarity": 0.77
+    },
+    {
+      "startSec": 188.82,
+      "endSec": 197.82,
+      "devanagari": "सो धन वार वार उर अंतर, परमानंद विचारे॥",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 201.36,
+      "endSec": 210.36,
+      "devanagari": "यह धन धर्म ही तें पायो।",
+      "matchedCanonical": true,
+      "similarity": 0.8
+    },
+    {
+      "startSec": 213.41,
+      "endSec": 222.41,
+      "devanagari": "यह धन धर्म ही तें पायो।",
+      "matchedCanonical": true,
+      "similarity": 1
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "slug": "govinda-damodara-part-5",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 289.79,
+  "alignedAt": "2026-12-24T15:46:34.618Z",
+  "cueCount": 24,
+  "canonicalMatchCount": 16,
+  "cues": [
+    {
+      "startSec": 10.5,
+      "endSec": 18,
+      "devanagari": "प्राणेश विश्वम्भर कैटभारे वैकुण्ठ नारायण चक्रपाणे ।",
+      "matchedCanonical": true,
+      "similarity": 0.93
+    },
+    {
+      "startSec": 18.22,
+      "endSec": 27.22,
+      "devanagari": "जिह्वे पिबस्वामृतमेतदेव गोविन्द दामोदर माधवेति ॥",
+      "matchedCanonical": true,
+      "similarity": 0.91
+    },
+    {
+      "startSec": 29.52,
+      "endSec": 38.52,
+      "devanagari": "हरे मुरारे मधुसूदनाध्य श्री रामसिसितावर रावनारे",
+      "matchedCanonical": false,
+      "similarity": 0.36
+    },
+    {
+      "startSec": 41.16,
+      "endSec": 50.16,
+      "devanagari": "जिह्वे पिबस्वामृतमेतदेव गोविन्द दामोदर माधवेति ॥",
+      "matchedCanonical": true,
+      "similarity": 0.92
+    },
+    {
+      "startSec": 52.5,
+      "endSec": 61.5,
+      "devanagari": "श्रीयादवेंद्रात्रिधरांभु जाक्ष गोगोपगोपी सुखदानदक्ष",
+      "matchedCanonical": false,
+      "similarity": 0.21
+    },
+    {
+      "startSec": 63.92,
+      "endSec": 72.92,
+      "devanagari": "जिह्वे पिबस्वामृतमेतदेव गोविन्द दामोदर माधवेति ॥",
+      "matchedCanonical": true,
+      "similarity": 0.85
+    },
+    {
+      "startSec": 92.64,
+      "endSec": 101.64,
+      "devanagari": "धरा भरो तारण गोप वेश विहां हार लीला कृत बंधुशेश",
+      "matchedCanonical": false,
+      "similarity": 0.2
+    },
+    {
+      "startSec": 103.88,
+      "endSec": 112.88,
+      "devanagari": "जिह्वे पिबस्वामृतमेतदेव गोविन्द दामोदर माधवेति ॥",
+      "matchedCanonical": true,
+      "similarity": 0.79
+    },
+    {
+      "startSec": 114.33,
+      "endSec": 115.46,
+      "devanagari": "जिह्वे पिबस्वामृतमेतदेव गोविन्द दामोदर माधवेति ॥",
+      "matchedCanonical": true,
+      "similarity": 0.76
+    },
+    {
+      "startSec": 115.58,
+      "endSec": 124.58,
+      "devanagari": "बकी बकाघा सुरधे नुकारे केशी त्रुणा वर्त विघात दक्ष",
+      "matchedCanonical": false,
+      "similarity": 0.17
+    },
+    {
+      "startSec": 126.74,
+      "endSec": 135.74,
+      "devanagari": "जिह्वे पिबस्वामृतमेतदेव गोविन्द दामोदर माधवेति ॥",
+      "matchedCanonical": true,
+      "similarity": 0.78
+    },
+    {
+      "startSec": 136.99,
+      "endSec": 138.11,
+      "devanagari": "प्राणेश विश्वम्भर कैटभारे वैकुण्ठ नारायण चक्रपाणे ।",
+      "matchedCanonical": true,
+      "similarity": 0.76
+    },
+    {
+      "startSec": 138.23,
+      "endSec": 147.23,
+      "devanagari": "श्री जानकी जीवन राम चंद्र, निशाचरारे भरताक्रजेश,",
+      "matchedCanonical": false,
+      "similarity": 0.21
+    },
+    {
+      "startSec": 149.61,
+      "endSec": 158.61,
+      "devanagari": "जिह्वे पिबस्वामृतमेतदेव गोविन्द दामोदर माधवेति ॥",
+      "matchedCanonical": true,
+      "similarity": 0.86
+    },
+    {
+      "startSec": 176.3,
+      "endSec": 183.8,
+      "devanagari": "नारायणानन्त हरे नृसिंह प्रह्लादबाधाहर हे कृपालो ।",
+      "matchedCanonical": true,
+      "similarity": 0.88
+    },
+    {
+      "startSec": 184.05,
+      "endSec": 193.05,
+      "devanagari": "जिह्वे पिबस्वामृतमेतदेव गोविन्द दामोदर माधवेति ॥",
+      "matchedCanonical": true,
+      "similarity": 0.7
+    },
+    {
+      "startSec": 195.39,
+      "endSec": 204.39,
+      "devanagari": "लीला मनुश्या कृति राम रूप, प्रता पदा सीकृत सर्व",
+      "matchedCanonical": false,
+      "similarity": 0.18
+    },
+    {
+      "startSec": 206.94,
+      "endSec": 215.33,
+      "devanagari": "जिह्वे पिबस्वामृतमेतदेव गोविन्द दामोदर माधवेति ॥",
+      "matchedCanonical": true,
+      "similarity": 0.7
+    },
+    {
+      "startSec": 215.6,
+      "endSec": 218.44,
+      "devanagari": "दरमा धर्वेति",
+      "matchedCanonical": false,
+      "similarity": 0.28
+    },
+    {
+      "startSec": 220.21,
+      "endSec": 229.21,
+      "devanagari": "श्रीकृष्ण गोविन्द हरे मुरारे हे नाथ नारायण वासुदेव ।",
+      "matchedCanonical": true,
+      "similarity": 0.96
+    },
+    {
+      "startSec": 231.46,
+      "endSec": 240.46,
+      "devanagari": "जिह्वे पिबस्वामृतमेतदेव गोविन्द दामोदर माधवेति ॥",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 257.28,
+      "endSec": 264.78,
+      "devanagari": "वक्तुम् समर्तोपी नवक्ती कस्चिदः हो",
+      "matchedCanonical": false,
+      "similarity": 0.21
+    },
+    {
+      "startSec": 265,
+      "endSec": 274,
+      "devanagari": "जिह्वे पिबस्वामृतमेतदेव गोविन्द दामोदर माधवेति ॥",
+      "matchedCanonical": true,
+      "similarity": 0.4
+    },
+    {
+      "startSec": 276.41,
+      "endSec": 281.32,
+      "devanagari": "जिह्वे पिबस्वामृतमेतदेव गोविन्द दामोदर माधवेति ॥",
+      "matchedCanonical": true,
+      "similarity": 0.65
+    }
+  ]
+}

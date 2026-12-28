@@ -1,0 +1,143 @@
+{
+  "slug": "jashoda-tere-bhagya-ki-kahi-na-jaai",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 174.88,
+  "alignedAt": "2026-12-24T15:55:42.307Z",
+  "cueCount": 19,
+  "canonicalMatchCount": 18,
+  "cues": [
+    {
+      "startSec": 11.39,
+      "endSec": 18.89,
+      "devanagari": "जसोदा तेरे भाग्य की कही न जाई।",
+      "matchedCanonical": true,
+      "similarity": 0.95
+    },
+    {
+      "startSec": 19.93,
+      "endSec": 28.93,
+      "devanagari": "जसोदा तेरे भाग्य की कही न जाई।",
+      "matchedCanonical": true,
+      "similarity": 0.93
+    },
+    {
+      "startSec": 32.7,
+      "endSec": 41.7,
+      "devanagari": "जो मूरत ब्रह्मादिक मुनि दुर्लभ, सो प्रगटे हैं आई॥",
+      "matchedCanonical": true,
+      "similarity": 0.97
+    },
+    {
+      "startSec": 45.44,
+      "endSec": 54.44,
+      "devanagari": "शिव नारद सनकादि महामुनि, मिलवे करत उपाई।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 58.39,
+      "endSec": 64.22,
+      "devanagari": "शिव नारद सनकादि महामुनि, मिलवे करत उपाई।",
+      "matchedCanonical": true,
+      "similarity": 0.83
+    },
+    {
+      "startSec": 65.23,
+      "endSec": 72.17,
+      "devanagari": "जसोदा तेरे भाग्य की कही न जाई।",
+      "matchedCanonical": true,
+      "similarity": 0.88
+    },
+    {
+      "startSec": 72.29,
+      "endSec": 77.13,
+      "devanagari": "जसोदा तेरे भाग्य की कही न जाई।",
+      "matchedCanonical": true,
+      "similarity": 0.44
+    },
+    {
+      "startSec": 78.11,
+      "endSec": 85.42,
+      "devanagari": "ते नंदलाल धूलि धूसरित हैं, यशोदा कण्ठ लपटाई॥",
+      "matchedCanonical": true,
+      "similarity": 0.67
+    },
+    {
+      "startSec": 86.16,
+      "endSec": 89.91,
+      "devanagari": "ते नंदलाल धूलि धूसरित हैं, यशोदा कण्ठ लपटाई॥",
+      "matchedCanonical": true,
+      "similarity": 0.43
+    },
+    {
+      "startSec": 90.88,
+      "endSec": 98.64,
+      "devanagari": "रत्न जटित पौढ़ाय पालने, बदन देख मुसकाई।",
+      "matchedCanonical": true,
+      "similarity": 0.93
+    },
+    {
+      "startSec": 99.42,
+      "endSec": 104.14,
+      "devanagari": "रत्न जटित पौढ़ाय पालने, बदन देख मुसकाई।",
+      "matchedCanonical": true,
+      "similarity": 0.5
+    },
+    {
+      "startSec": 104.82,
+      "endSec": 111.52,
+      "devanagari": "झूलो मेरे लाल जाऊ बलिहारी, देखि देखि मुसकाई॥",
+      "matchedCanonical": true,
+      "similarity": 0.61
+    },
+    {
+      "startSec": 111.86,
+      "endSec": 115.94,
+      "devanagari": "झूलो मेरे लाल जाऊ बलिहारी, देखि देखि मुसकाई॥",
+      "matchedCanonical": true,
+      "similarity": 0.83
+    },
+    {
+      "startSec": 117.19,
+      "endSec": 124.48,
+      "devanagari": "झूलो मेरे लाल जाऊ बलिहारी, देखि देखि मुसकाई॥",
+      "matchedCanonical": true,
+      "similarity": 0.55
+    },
+    {
+      "startSec": 124.87,
+      "endSec": 129.16,
+      "devanagari": "परमानंद बलि जाई यशोदा, तोरी भाग्य की कहि न जाई॥",
+      "matchedCanonical": true,
+      "similarity": 0.61
+    },
+    {
+      "startSec": 130.15,
+      "endSec": 135.76,
+      "devanagari": "परमानंद बलि जाई यशोदा, तोरी भाग्य की कहि न जाई॥",
+      "matchedCanonical": true,
+      "similarity": 0.55
+    },
+    {
+      "startSec": 136.78,
+      "endSec": 145.78,
+      "devanagari": "जसोदा तेरे भाग्य की कही न जाई।",
+      "matchedCanonical": true,
+      "similarity": 0.79
+    },
+    {
+      "startSec": 149.65,
+      "endSec": 158.65,
+      "devanagari": "जसोदा तेरे भाग्य की कही न जाई।",
+      "matchedCanonical": true,
+      "similarity": 0.79
+    },
+    {
+      "startSec": 166.5,
+      "endSec": 174.54,
+      "devanagari": "हुआ हुआ हुआ हुआ हुआ है",
+      "matchedCanonical": false,
+      "similarity": 0.14
+    }
+  ]
+}

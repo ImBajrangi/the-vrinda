@@ -1,0 +1,678 @@
+{
+  "project": "batch-talhati-sandhya-stuti-yaman",
+  "mood": "barsana_sandhya",
+  "alignmentSource": "whisper-cpp-large-v3-turbo-metal",
+  "title": "वृन्दोपनिषद् — निम्बार्क वैष्णव संध्या स्तुति • जय राधे जय राधे",
+  "brand": {
+    "nameDevanagari": "वृन्दोपनिषद्",
+    "nameLatin": "VRINDOPNISHAD",
+    "motto": "वृन्दावन नित्य निकुंज रस",
+    "url": "BHAV.VRINDOPNISHAD.IN",
+    "officialLogoPath": "public/assets/icons/official-logo.svg"
+  },
+  "specs": {
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": "16:9",
+    "anamorphicLetterbox": {
+      "enabled": false,
+      "barHeightPx": 0,
+      "activeWidth": 1920,
+      "activeHeight": 1080,
+      "barColor": "#000000"
+    },
+    "fps": 24,
+    "durationSeconds": 219.2,
+    "totalFrames": 5261,
+    "cinemaStyle": "classic",
+    "ragaWhisper": "",
+    "watermark": {
+      "logoPath": "public/assets/icons/official-logo.svg",
+      "text": "वृन्दोपनिषद्",
+      "position": "top-left-inside-active-frame",
+      "borderless": true,
+      "topPx": 32,
+      "leftPx": 40,
+      "inkColorOnLight": "#241914",
+      "inkColorOnDark": "#FFF4E0",
+      "opacity": 0.62,
+      "alwaysVisibleOnScenes": true
+    }
+  },
+  "typography": {
+    "displayDevanagari": {
+      "fontFamily": "'Rozha One', 'Noto Serif Devanagari', serif",
+      "googleFont": "Rozha+One"
+    },
+    "verseDevanagari": {
+      "fontFamily": "'Laila', 'Noto Serif Devanagari', serif",
+      "googleFont": "Laila:wght@400;500;600;700",
+      "fontSizeRangePx": [
+        46,
+        50
+      ]
+    },
+    "cinematicSerif": {
+      "fontFamily": "'Cinzel', 'Playfair Display', Georgia, serif",
+      "googleFont": "Cinzel:wght@400;500;600"
+    }
+  },
+  "globalEffects": {
+    "filmGrain": {
+      "enabled": false
+    },
+    "dustParticles": {
+      "enabled": false
+    },
+    "foregroundBlurredFoliage": {
+      "enabled": false
+    },
+    "shiningJugnus": {
+      "enabled": true,
+      "mode": "subtle-screen-glints",
+      "count": 5,
+      "blendMode": "screen",
+      "coreColor": "#FFF8DC",
+      "haloColors": [
+        "rgba(254, 240, 138, 0.52)",
+        "rgba(245, 180, 60, 0.16)",
+        "rgba(245, 180, 60, 0)"
+      ],
+      "sizePxRange": [
+        2,
+        4.5
+      ],
+      "daylightSuppression": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    },
+    "driftingLeavesAndPetals": {
+      "enabled": true,
+      "count": 4,
+      "types": [
+        "lotus-petal"
+      ],
+      "colors": [
+        "#F9A8D4",
+        "#FDE2E4"
+      ],
+      "opacityRange": [
+        0.16,
+        0.28
+      ],
+      "noGiantBlobs": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    }
+  },
+  "audio": {
+    "primaryTrack": {
+      "path": "public/audio/albums/talhati-sandhya-stuti-yaman.mp3",
+      "trackStartOffsetSeconds": 0,
+      "timelineStartSeconds": 3.4,
+      "timelineEndSeconds": 214,
+      "gain": 0.94,
+      "fadeInSeconds": 0.35,
+      "fadeOutSeconds": 1.8
+    }
+  },
+  "cues": [
+    {
+      "id": "cue-01",
+      "startSec": 10.13,
+      "endSec": 17.63,
+      "devanagari": "जय राधे जय राधे राधे,\nजय राधे जय श्री राधे ।"
+    },
+    {
+      "id": "cue-02",
+      "startSec": 18.19,
+      "endSec": 27.19,
+      "devanagari": "जय कृष्ण जय कृष्ण कृष्ण,\nजय कृष्ण जय श्री कृष्ण ॥"
+    },
+    {
+      "id": "cue-03",
+      "startSec": 29.18,
+      "endSec": 31.4,
+      "devanagari": "जय कृष्ण जय कृष्ण कृष्ण,\nजय कृष्ण जय श्री कृष्ण ॥"
+    },
+    {
+      "id": "cue-04",
+      "startSec": 31.79,
+      "endSec": 40.79,
+      "devanagari": "जय राधे जय राधे राधे,\nजय राधे जय श्री राधे ।"
+    },
+    {
+      "id": "cue-05",
+      "startSec": 45.44,
+      "endSec": 54.44,
+      "devanagari": "जय कृष्ण जय कृष्ण कृष्ण,\nजय कृष्ण जय श्री कृष्ण ॥"
+    },
+    {
+      "id": "cue-06",
+      "startSec": 55.77,
+      "endSec": 59.4,
+      "devanagari": "जय कृष्ण जय कृष्ण कृष्ण,\nजय कृष्ण जय श्री कृष्ण ॥"
+    },
+    {
+      "id": "cue-07",
+      "startSec": 67.9,
+      "endSec": 75.4,
+      "devanagari": "राधा रमण राधा रमणा,\nवृन्दावन वारे राधा रमणा ॥"
+    },
+    {
+      "id": "cue-08",
+      "startSec": 76.01,
+      "endSec": 85.01,
+      "devanagari": "राधा रमण राधा रमणा,\nवृन्दावन वारे राधा रमणा ॥"
+    },
+    {
+      "id": "cue-09",
+      "startSec": 90.24,
+      "endSec": 99.24,
+      "devanagari": "राधा रमण राधा रमणा,\nवृन्दावन वारे राधा रमणा ॥"
+    },
+    {
+      "id": "cue-10",
+      "startSec": 108.95,
+      "endSec": 116.45,
+      "devanagari": "जय राधे जय राधे राधे,\nजय राधे जय श्री राधे ।"
+    },
+    {
+      "id": "cue-11",
+      "startSec": 116.85,
+      "endSec": 125.85,
+      "devanagari": "जय कृष्ण जय कृष्ण कृष्ण,\nजय कृष्ण जय श्री कृष्ण ॥"
+    },
+    {
+      "id": "cue-12",
+      "startSec": 127.98,
+      "endSec": 134.8,
+      "devanagari": "श्री कृष्ण गोविन्द हरे\nमुरारे, हे नाथ नारायण\nवासुदेव ॥"
+    },
+    {
+      "id": "cue-13",
+      "startSec": 147.4,
+      "endSec": 154.9,
+      "devanagari": "श्री कृष्ण गोविन्द हरे\nमुरारे, हे नाथ नारायण\nवासुदेव ॥"
+    },
+    {
+      "id": "cue-14",
+      "startSec": 156.53,
+      "endSec": 165.53,
+      "devanagari": "कृपानिधान दीन दयालु,\nछैल छबीले नन्द के लाला ।"
+    },
+    {
+      "id": "cue-15",
+      "startSec": 168.69,
+      "endSec": 175.66,
+      "devanagari": "जय राधे जय राधे राधे,\nजय राधे जय श्री राधे ॥"
+    },
+    {
+      "id": "cue-16",
+      "startSec": 176.23,
+      "endSec": 182.17,
+      "devanagari": "जय राधे जय राधे राधे,\nजय राधे जय श्री राधे ।"
+    },
+    {
+      "id": "cue-17",
+      "startSec": 182.63,
+      "endSec": 189.7,
+      "devanagari": "जय राधे जय राधे राधे,\nजय राधे जय श्री राधे ।"
+    },
+    {
+      "id": "cue-18",
+      "startSec": 190.13,
+      "endSec": 197.16,
+      "devanagari": "जय राधे जय राधे राधे,\nजय राधे जय श्री राधे ।"
+    },
+    {
+      "id": "cue-19",
+      "startSec": 206.27,
+      "endSec": 211.93,
+      "devanagari": "प्रहुर्ण प्रहुर्ण के\nलिए प्रहुर्ण के लिए\nप्रहुर्ण"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-1-official-logo-intro",
+      "index": 1,
+      "startSeconds": 0,
+      "endSeconds": 3.8,
+      "background": {
+        "type": "pure-void-black",
+        "color": "#000000"
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 220,
+        "position": "center",
+        "offsetY": -72
+      },
+      "introParticles": {
+        "sweepInSeconds": [
+          0.65,
+          1.85
+        ],
+        "disperseOutSeconds": [
+          2.75,
+          3.8
+        ],
+        "colors": [
+          "#FFFBE6",
+          "#E8C97E",
+          "#C59B43"
+        ]
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkLatin",
+          "text": "VRINDOPNISHAD",
+          "font": "cinematicSerif",
+          "fontSizePx": 60,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 0.7,
+          "exitAtSeconds": 3.65
+        },
+        {
+          "role": "brandMottoDevanagari",
+          "text": "वृन्दावन नित्य निकुंज रस",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "color": "rgba(231, 213, 180, 0.82)",
+          "enterAtSeconds": 1.15,
+          "exitAtSeconds": 3.65
+        }
+      ]
+    },
+    {
+      "id": "scene-2-4k-ganga-aarti-brass",
+      "index": 2,
+      "startSeconds": 3.3,
+      "endSeconds": 55.82,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/uhd/4k-ganga-aarti-brass.webp",
+        "objectPosition": "50% 25%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "creditLabel",
+          "text": "निम्बार्क एवं वृन्दावन संध्या परंपरा",
+          "font": "verseDevanagari",
+          "fontSizePx": 24,
+          "fontWeight": 600,
+          "color": "#E8C97E",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.1,
+          "exitAtSeconds": 9.58
+        },
+        {
+          "role": "creditName",
+          "text": "निम्बार्क वैष्णव संध्या स्तुति • जय राधे जय राधे • राग यमन",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.35,
+          "exitAtSeconds": 9.58
+        },
+        {
+          "role": "lyric-1",
+          "text": "जय राधे जय राधे राधे,\nजय राधे जय श्री राधे ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 10.13,
+          "exitAtSeconds": 17.63
+        },
+        {
+          "role": "lyric-2",
+          "text": "जय कृष्ण जय कृष्ण कृष्ण,\nजय कृष्ण जय श्री कृष्ण ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 18.19,
+          "exitAtSeconds": 27.19
+        },
+        {
+          "role": "lyric-3",
+          "text": "जय कृष्ण जय कृष्ण कृष्ण,\nजय कृष्ण जय श्री कृष्ण ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 29.18,
+          "exitAtSeconds": 31.4
+        },
+        {
+          "role": "lyric-4",
+          "text": "जय राधे जय राधे राधे,\nजय राधे जय श्री राधे ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 31.79,
+          "exitAtSeconds": 40.79
+        },
+        {
+          "role": "lyric-5",
+          "text": "जय कृष्ण जय कृष्ण कृष्ण,\nजय कृष्ण जय श्री कृष्ण ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 45.44,
+          "exitAtSeconds": 54.44
+        }
+      ]
+    },
+    {
+      "id": "scene-3-4k-prem-mandir-twilight",
+      "index": 3,
+      "startSeconds": 54.62,
+      "endSeconds": 108.35,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/uhd/4k-prem-mandir-twilight.webp",
+        "objectPosition": "50% 25%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "right",
+        "rightPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "जय कृष्ण जय कृष्ण कृष्ण,\nजय कृष्ण जय श्री कृष्ण ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4E0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 55.77,
+          "exitAtSeconds": 59.4
+        },
+        {
+          "role": "lyric-2",
+          "text": "राधा रमण राधा रमणा,\nवृन्दावन वारे राधा रमणा ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4E0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 67.9,
+          "exitAtSeconds": 75.4
+        },
+        {
+          "role": "lyric-3",
+          "text": "राधा रमण राधा रमणा,\nवृन्दावन वारे राधा रमणा ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4E0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 76.01,
+          "exitAtSeconds": 85.01
+        },
+        {
+          "role": "lyric-4",
+          "text": "राधा रमण राधा रमणा,\nवृन्दावन वारे राधा रमणा ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4E0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 90.24,
+          "exitAtSeconds": 99.24
+        }
+      ]
+    },
+    {
+      "id": "scene-4-4k-ghat-aarti-incense",
+      "index": 4,
+      "startSeconds": 107.15,
+      "endSeconds": 160.88,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/uhd/4k-ghat-aarti-incense.webp",
+        "objectPosition": "50% 25%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "जय राधे जय राधे राधे,\nजय राधे जय श्री राधे ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F5EEE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 108.95,
+          "exitAtSeconds": 116.45
+        },
+        {
+          "role": "lyric-2",
+          "text": "जय कृष्ण जय कृष्ण कृष्ण,\nजय कृष्ण जय श्री कृष्ण ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F5EEE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 116.85,
+          "exitAtSeconds": 125.85
+        },
+        {
+          "role": "lyric-3",
+          "text": "श्री कृष्ण गोविन्द हरे\nमुरारे, हे नाथ नारायण\nवासुदेव ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F5EEE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 127.98,
+          "exitAtSeconds": 134.8
+        },
+        {
+          "role": "lyric-4",
+          "text": "श्री कृष्ण गोविन्द हरे\nमुरारे, हे नाथ नारायण\nवासुदेव ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F5EEE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 147.4,
+          "exitAtSeconds": 154.9
+        }
+      ]
+    },
+    {
+      "id": "scene-5-4k-clay-diyas-dark",
+      "index": 5,
+      "startSeconds": 159.68,
+      "endSeconds": 214,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/uhd/4k-clay-diyas-dark.webp",
+        "objectPosition": "50% 35%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "right",
+        "rightPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "कृपानिधान दीन दयालु,\nछैल छबीले नन्द के लाला ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 159.83,
+          "exitAtSeconds": 165.53
+        },
+        {
+          "role": "lyric-2",
+          "text": "जय राधे जय राधे राधे,\nजय राधे जय श्री राधे ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 168.69,
+          "exitAtSeconds": 175.66
+        },
+        {
+          "role": "lyric-3",
+          "text": "जय राधे जय राधे राधे,\nजय राधे जय श्री राधे ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 176.23,
+          "exitAtSeconds": 182.17
+        },
+        {
+          "role": "lyric-4",
+          "text": "जय राधे जय राधे राधे,\nजय राधे जय श्री राधे ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 182.63,
+          "exitAtSeconds": 189.7
+        },
+        {
+          "role": "lyric-5",
+          "text": "जय राधे जय राधे राधे,\nजय राधे जय श्री राधे ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 190.13,
+          "exitAtSeconds": 197.16
+        },
+        {
+          "role": "lyric-6",
+          "text": "प्रहुर्ण प्रहुर्ण के\nलिए प्रहुर्ण के लिए\nप्रहुर्ण",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 206.27,
+          "exitAtSeconds": 211.93
+        }
+      ]
+    },
+    {
+      "id": "scene-6-clean-bhav-outro",
+      "index": 6,
+      "startSeconds": 213.4,
+      "endSeconds": 219.2,
+      "watermarkColor": "#E8C97E",
+      "background": {
+        "type": "serene-outro-void",
+        "color": "#12080B",
+        "softBokehImage": {
+          "path": "scratch/production-videos/assets/uhd/4k-clay-diyas-dark.webp",
+          "opacity": 0.16,
+          "blurPx": 26,
+          "brightness": 0.5
+        }
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 150,
+        "position": "center",
+        "offsetY": -110
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkDevanagari",
+          "text": "वृन्दोपनिषद्",
+          "font": "displayDevanagari",
+          "fontSizePx": 92,
+          "color": "#FFFDF9",
+          "enterAtSeconds": 214.6
+        },
+        {
+          "role": "domainLine",
+          "text": "BHAV.VRINDOPNISHAD.IN",
+          "font": "cinematicSerif",
+          "fontSizePx": 26,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 215.2
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,712 @@
+{
+  "project": "batch-tero-mukh-neeko-ki-mero-chandrasakhi-chorus",
+  "mood": "nikunj_bihag",
+  "alignmentSource": "whisper-cpp-large-v3-turbo-metal",
+  "title": "वृन्दोपनिषद् — तेरो मुख नीको कि मेरो स्यामा प्यारी (चन्द्रसखी) • खमाज-देश",
+  "brand": {
+    "nameDevanagari": "वृन्दोपनिषद्",
+    "nameLatin": "VRINDOPNISHAD",
+    "motto": "वृन्दावन नित्य निकुंज रस",
+    "url": "BHAV.VRINDOPNISHAD.IN",
+    "officialLogoPath": "public/assets/icons/official-logo.svg"
+  },
+  "specs": {
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": "16:9",
+    "anamorphicLetterbox": {
+      "enabled": false,
+      "barHeightPx": 0,
+      "activeWidth": 1920,
+      "activeHeight": 1080,
+      "barColor": "#000000"
+    },
+    "fps": 24,
+    "durationSeconds": 256,
+    "totalFrames": 6144,
+    "cinemaStyle": "poetic-silk",
+    "ragaWhisper": "राग खमाज • श्री चन्द्रसखी जी",
+    "watermark": {
+      "logoPath": "public/assets/icons/official-logo.svg",
+      "text": "वृन्दोपनिषद्",
+      "position": "top-left-inside-active-frame",
+      "borderless": true,
+      "topPx": 32,
+      "leftPx": 40,
+      "inkColorOnLight": "#241914",
+      "inkColorOnDark": "#FFF4E0",
+      "opacity": 0.62,
+      "alwaysVisibleOnScenes": true
+    }
+  },
+  "typography": {
+    "displayDevanagari": {
+      "fontFamily": "'Rozha One', 'Noto Serif Devanagari', serif",
+      "googleFont": "Rozha+One"
+    },
+    "verseDevanagari": {
+      "fontFamily": "'Laila', 'Noto Serif Devanagari', serif",
+      "googleFont": "Laila:wght@400;500;600;700",
+      "fontSizeRangePx": [
+        46,
+        50
+      ]
+    },
+    "cinematicSerif": {
+      "fontFamily": "'Cinzel', 'Playfair Display', Georgia, serif",
+      "googleFont": "Cinzel:wght@400;500;600"
+    }
+  },
+  "globalEffects": {
+    "filmGrain": {
+      "enabled": false
+    },
+    "dustParticles": {
+      "enabled": false
+    },
+    "foregroundBlurredFoliage": {
+      "enabled": false
+    },
+    "shiningJugnus": {
+      "enabled": true,
+      "mode": "moonlit-jugnus",
+      "count": 6,
+      "blendMode": "screen",
+      "coreColor": "#FFF8DC",
+      "haloColors": [
+        "rgba(254, 240, 138, 0.52)",
+        "rgba(245, 180, 60, 0.16)",
+        "rgba(245, 180, 60, 0)"
+      ],
+      "sizePxRange": [
+        2,
+        4.5
+      ],
+      "daylightSuppression": false,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    },
+    "driftingLeavesAndPetals": {
+      "enabled": true,
+      "count": 4,
+      "types": [
+        "lotus-petal"
+      ],
+      "colors": [
+        "#FDE68A",
+        "#E2E8F0"
+      ],
+      "opacityRange": [
+        0.16,
+        0.28
+      ],
+      "noGiantBlobs": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    }
+  },
+  "audio": {
+    "primaryTrack": {
+      "path": "public/audio/rasik-yugal-mahavrund/w6-01-tero-mukh-neeko-chandrasakhi-chorus.mp3",
+      "trackStartOffsetSeconds": 0,
+      "timelineStartSeconds": 3.4,
+      "timelineEndSeconds": 250.8,
+      "gain": 0.94,
+      "fadeInSeconds": 0.35,
+      "fadeOutSeconds": 1.8
+    }
+  },
+  "cues": [
+    {
+      "id": "cue-01",
+      "startSec": 18.36,
+      "endSec": 25.86,
+      "devanagari": "तेरो मुख नीको कि\nमेरो स्यामा प्यारी?"
+    },
+    {
+      "id": "cue-02",
+      "startSec": 26.43,
+      "endSec": 35.43,
+      "devanagari": "तेरो मुख नीको कि\nमेरो स्यामा प्यारी?"
+    },
+    {
+      "id": "cue-03",
+      "startSec": 38.33,
+      "endSec": 47.33,
+      "devanagari": "दर्पन हाथ लिये नंदनंदन\nसांचि कहो\nवृषभानुदुलारी॥१॥"
+    },
+    {
+      "id": "cue-04",
+      "startSec": 57.58,
+      "endSec": 65.08,
+      "devanagari": "दर्पन हाथ लिये नंदनंदन\nसांचि कहो\nवृषभानुदुलारी॥१॥"
+    },
+    {
+      "id": "cue-05",
+      "startSec": 65.36,
+      "endSec": 69.11,
+      "devanagari": "व्रश भानु दूलारी"
+    },
+    {
+      "id": "cue-06",
+      "startSec": 81.35,
+      "endSec": 90.35,
+      "devanagari": "हम का कहें तुमहिं किन\nदेखो मैं गोरी तुम श्याम\nबिहारी।"
+    },
+    {
+      "id": "cue-07",
+      "startSec": 93.22,
+      "endSec": 99.16,
+      "devanagari": "हम का कहें तुमहिं किन\nदेखो मैं गोरी तुम श्याम\nबिहारी।"
+    },
+    {
+      "id": "cue-08",
+      "startSec": 99.32,
+      "endSec": 105.28,
+      "devanagari": "हम का कहें तुमहिं किन\nदेखो मैं गोरी तुम श्याम\nबिहारी।"
+    },
+    {
+      "id": "cue-09",
+      "startSec": 105.44,
+      "endSec": 111.06,
+      "devanagari": "हमरो मुख ज्यों चंद\nउज्यारी तुमरो मुख ज्यों\nरैन अँधियारी॥२॥"
+    },
+    {
+      "id": "cue-10",
+      "startSec": 111.6,
+      "endSec": 117.05,
+      "devanagari": "हमरो मुख ज्यों चंद\nउज्यारी तुमरो मुख ज्यों\nरैन अँधियारी॥२॥"
+    },
+    {
+      "id": "cue-11",
+      "startSec": 117.49,
+      "endSec": 127.94,
+      "devanagari": "तेरो मुख नीको कि\nमेरो स्यामा प्यारी?"
+    },
+    {
+      "id": "cue-12",
+      "startSec": 128.13,
+      "endSec": 135.26,
+      "devanagari": "हमरो मुख ज्यों चंद\nउज्यारी तुमरो मुख ज्यों\nरैन अँधियारी॥२॥"
+    },
+    {
+      "id": "cue-13",
+      "startSec": 135.43,
+      "endSec": 144.43,
+      "devanagari": "हमरो मुख ज्यों चंद\nउज्यारी तुमरो मुख ज्यों\nरैन अँधियारी॥२॥"
+    },
+    {
+      "id": "cue-14",
+      "startSec": 175.64,
+      "endSec": 183.14,
+      "devanagari": "सुनि सुनि बचन हँसत मन\nमोहन बार बार मुख चंद\nनिहारी।"
+    },
+    {
+      "id": "cue-15",
+      "startSec": 183.29,
+      "endSec": 192.29,
+      "devanagari": "सुनि सुनि बचन हँसत मन\nमोहन बार बार मुख चंद\nनिहारी।"
+    },
+    {
+      "id": "cue-16",
+      "startSec": 195.4,
+      "endSec": 204.4,
+      "devanagari": "‘चन्द्रसखी’ भज बाल\nकृष्ण छबि दोउ दिसि\nप्रीत बढ़ी अति भारी॥३॥"
+    },
+    {
+      "id": "cue-17",
+      "startSec": 205.43,
+      "endSec": 207.1,
+      "devanagari": "अतिभारी"
+    },
+    {
+      "id": "cue-18",
+      "startSec": 207.57,
+      "endSec": 216.57,
+      "devanagari": "तेरो मुख नीको कि\nमेरो स्यामा प्यारी?"
+    },
+    {
+      "id": "cue-19",
+      "startSec": 218.4,
+      "endSec": 227.4,
+      "devanagari": "तेरो मुख नीको कि\nमेरो स्यामा प्यारी?"
+    },
+    {
+      "id": "cue-20",
+      "startSec": 230.27,
+      "endSec": 239.27,
+      "devanagari": "तेरो मुख नीको कि\nमेरो स्यामा प्यारी?"
+    },
+    {
+      "id": "cue-21",
+      "startSec": 248.26,
+      "endSec": 249.66,
+      "devanagari": "झाल झाल"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-1-official-logo-intro",
+      "index": 1,
+      "startSeconds": 0,
+      "endSeconds": 3.8,
+      "background": {
+        "type": "pure-void-black",
+        "color": "#000000"
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 220,
+        "position": "center",
+        "offsetY": -72
+      },
+      "introParticles": {
+        "sweepInSeconds": [
+          0.65,
+          1.85
+        ],
+        "disperseOutSeconds": [
+          2.75,
+          3.8
+        ],
+        "colors": [
+          "#FFFBE6",
+          "#E8C97E",
+          "#C59B43"
+        ]
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkLatin",
+          "text": "VRINDOPNISHAD",
+          "font": "cinematicSerif",
+          "fontSizePx": 60,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 0.7,
+          "exitAtSeconds": 3.65
+        },
+        {
+          "role": "brandMottoDevanagari",
+          "text": "वृन्दावन नित्य निकुंज रस",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "color": "rgba(231, 213, 180, 0.82)",
+          "enterAtSeconds": 1.15,
+          "exitAtSeconds": 3.65
+        }
+      ]
+    },
+    {
+      "id": "scene-2-pin-b4-krishna-kadamba-parrot",
+      "index": 2,
+      "startSeconds": 3.3,
+      "endSeconds": 65.02,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b4-krishna-kadamba-parrot.webp",
+        "objectPosition": "50% 25%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "creditLabel",
+          "text": "श्री चन्द्रसखी जी (समवेत महावृंद)",
+          "font": "verseDevanagari",
+          "fontSizePx": 24,
+          "fontWeight": 600,
+          "color": "#E8C97E",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.1,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "creditName",
+          "text": "तेरो मुख नीको कि मेरो स्यामा प्यारी (चन्द्रसखी) • खमाज-देश • राग खमाज",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "fontWeight": 600,
+          "color": "#ECFDF5",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.35,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "lyric-1",
+          "text": "तेरो मुख नीको कि\nमेरो स्यामा प्यारी?",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#ECFDF5",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 18.36,
+          "exitAtSeconds": 25.86
+        },
+        {
+          "role": "lyric-2",
+          "text": "तेरो मुख नीको कि\nमेरो स्यामा प्यारी?",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#ECFDF5",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 26.43,
+          "exitAtSeconds": 35.43
+        },
+        {
+          "role": "lyric-3",
+          "text": "दर्पन हाथ लिये नंदनंदन\nसांचि कहो\nवृषभानुदुलारी॥१॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#ECFDF5",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 38.33,
+          "exitAtSeconds": 47.33
+        },
+        {
+          "role": "lyric-4",
+          "text": "दर्पन हाथ लिये नंदनंदन\nसांचि कहो\nवृषभानुदुलारी॥१॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#ECFDF5",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 57.58,
+          "exitAtSeconds": 64.87
+        }
+      ]
+    },
+    {
+      "id": "scene-3-pin-b2-eyes-locked-devotion",
+      "index": 3,
+      "startSeconds": 63.82,
+      "endSeconds": 126.75,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b2-eyes-locked-devotion.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "व्रश भानु दूलारी",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5EB",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 65.36,
+          "exitAtSeconds": 69.11
+        },
+        {
+          "role": "lyric-2",
+          "text": "हम का कहें तुमहिं किन\nदेखो मैं गोरी तुम श्याम\nबिहारी।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5EB",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 81.35,
+          "exitAtSeconds": 90.35
+        },
+        {
+          "role": "lyric-3",
+          "text": "हम का कहें तुमहिं किन\nदेखो मैं गोरी तुम श्याम\nबिहारी।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5EB",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 93.22,
+          "exitAtSeconds": 99.16
+        },
+        {
+          "role": "lyric-4",
+          "text": "हम का कहें तुमहिं किन\nदेखो मैं गोरी तुम श्याम\nबिहारी।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5EB",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 99.32,
+          "exitAtSeconds": 105.28
+        },
+        {
+          "role": "lyric-5",
+          "text": "हमरो मुख ज्यों चंद\nउज्यारी तुमरो मुख ज्यों\nरैन अँधियारी॥२॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5EB",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 105.44,
+          "exitAtSeconds": 111.06
+        },
+        {
+          "role": "lyric-6",
+          "text": "हमरो मुख ज्यों चंद\nउज्यारी तुमरो मुख ज्यों\nरैन अँधियारी॥२॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5EB",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 111.6,
+          "exitAtSeconds": 117.05
+        },
+        {
+          "role": "lyric-7",
+          "text": "तेरो मुख नीको कि\nमेरो स्यामा प्यारी?",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5EB",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 117.49,
+          "exitAtSeconds": 126.6
+        }
+      ]
+    },
+    {
+      "id": "scene-4-pin-b2-nikunj-moon-gaze",
+      "index": 4,
+      "startSeconds": 125.55,
+      "endSeconds": 188.47,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b2-nikunj-moon-gaze.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "हमरो मुख ज्यों चंद\nउज्यारी तुमरो मुख ज्यों\nरैन अँधियारी॥२॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 128.13,
+          "exitAtSeconds": 135.26
+        },
+        {
+          "role": "lyric-2",
+          "text": "हमरो मुख ज्यों चंद\nउज्यारी तुमरो मुख ज्यों\nरैन अँधियारी॥२॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 135.43,
+          "exitAtSeconds": 144.43
+        },
+        {
+          "role": "lyric-3",
+          "text": "सुनि सुनि बचन हँसत मन\nमोहन बार बार मुख चंद\nनिहारी।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 175.64,
+          "exitAtSeconds": 183.14
+        },
+        {
+          "role": "lyric-4",
+          "text": "सुनि सुनि बचन हँसत मन\nमोहन बार बार मुख चंद\nनिहारी।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 183.29,
+          "exitAtSeconds": 188.32
+        }
+      ]
+    },
+    {
+      "id": "scene-5-pin-b2-moonlit-silk-embrace",
+      "index": 5,
+      "startSeconds": 187.28,
+      "endSeconds": 250.8,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b2-moonlit-silk-embrace.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "‘चन्द्रसखी’ भज बाल\nकृष्ण छबि दोउ दिसि\nप्रीत बढ़ी अति भारी॥३॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 195.4,
+          "exitAtSeconds": 204.4
+        },
+        {
+          "role": "lyric-2",
+          "text": "अतिभारी",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 205.43,
+          "exitAtSeconds": 207.1
+        },
+        {
+          "role": "lyric-3",
+          "text": "तेरो मुख नीको कि\nमेरो स्यामा प्यारी?",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 207.57,
+          "exitAtSeconds": 216.57
+        },
+        {
+          "role": "lyric-4",
+          "text": "तेरो मुख नीको कि\nमेरो स्यामा प्यारी?",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 218.4,
+          "exitAtSeconds": 227.4
+        },
+        {
+          "role": "lyric-5",
+          "text": "तेरो मुख नीको कि\nमेरो स्यामा प्यारी?",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 230.27,
+          "exitAtSeconds": 239.27
+        },
+        {
+          "role": "lyric-6",
+          "text": "झाल झाल",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 248.26,
+          "exitAtSeconds": 249.66
+        }
+      ]
+    },
+    {
+      "id": "scene-6-clean-bhav-outro",
+      "index": 6,
+      "startSeconds": 250.2,
+      "endSeconds": 256,
+      "watermarkColor": "#E8C97E",
+      "background": {
+        "type": "serene-outro-void",
+        "color": "#14080F",
+        "softBokehImage": {
+          "path": "scratch/production-videos/assets/pinterest-plates/pin-b2-moonlit-silk-embrace.webp",
+          "opacity": 0.16,
+          "blurPx": 26,
+          "brightness": 0.5
+        }
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 150,
+        "position": "center",
+        "offsetY": -110
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkDevanagari",
+          "text": "वृन्दोपनिषद्",
+          "font": "displayDevanagari",
+          "fontSizePx": 92,
+          "color": "#FFFDF9",
+          "enterAtSeconds": 251.4
+        },
+        {
+          "role": "domainLine",
+          "text": "BHAV.VRINDOPNISHAD.IN",
+          "font": "cinematicSerif",
+          "fontSizePx": 26,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 252
+        }
+      ]
+    }
+  ]
+}

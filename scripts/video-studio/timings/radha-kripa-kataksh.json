@@ -1,0 +1,115 @@
+{
+  "slug": "radha-kripa-kataksh",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 175.21,
+  "alignedAt": "2026-12-24T15:26:32.116Z",
+  "cueCount": 15,
+  "canonicalMatchCount": 11,
+  "cues": [
+    {
+      "startSec": 17.5,
+      "endSec": 25,
+      "devanagari": "मुनीन्द्रवृन्दवन्दिते त्रिलोकशोकहारिणि प्रसन्नवक्त्रपङ्कजे निकुञ्जभूविलासिनि ।",
+      "matchedCanonical": true,
+      "similarity": 0.62
+    },
+    {
+      "startSec": 25.29,
+      "endSec": 34.29,
+      "devanagari": "मुनीन्द्रवृन्दवन्दिते त्रिलोकशोकहारिणि प्रसन्नवक्त्रपङ्कजे निकुञ्जभूविलासिनि ।",
+      "matchedCanonical": true,
+      "similarity": 0.6
+    },
+    {
+      "startSec": 36.58,
+      "endSec": 45.58,
+      "devanagari": "व्रजेन्द्रभानुनन्दिनि व्रजेन्द्रसूनुसङ्गते कदा करिष्यसीह मां कृपाकटाक्षभाजनम् ॥",
+      "matchedCanonical": true,
+      "similarity": 0.6
+    },
+    {
+      "startSec": 47.53,
+      "endSec": 56.53,
+      "devanagari": "व्रजेन्द्रभानुनन्दिनि व्रजेन्द्रसूनुसङ्गते कदा करिष्यसीह मां कृपाकटाक्षभाजनम् ॥",
+      "matchedCanonical": true,
+      "similarity": 0.61
+    },
+    {
+      "startSec": 58.5,
+      "endSec": 67.5,
+      "devanagari": "बंसी जमुना पै बाज रही रे लाल, छवि निरखत कैसे जाऊँ री आज ।",
+      "matchedCanonical": true,
+      "similarity": 0.73
+    },
+    {
+      "startSec": 70.19,
+      "endSec": 79.19,
+      "devanagari": "बंसी जमुना पै बाज रही रे लाल, छवि निरखत कैसे जाऊँ री आज ।",
+      "matchedCanonical": true,
+      "similarity": 0.51
+    },
+    {
+      "startSec": 81.79,
+      "endSec": 90.79,
+      "devanagari": "माधौ जी, मैं न भई वन-मोर, पहरेंगे नन्द किसोर ॥",
+      "matchedCanonical": true,
+      "similarity": 0.92
+    },
+    {
+      "startSec": 100.78,
+      "endSec": 108.28,
+      "devanagari": "अशोक व्रक्ष वल्लरी वितान मंद पस्थिते प्रवाल वाल",
+      "matchedCanonical": false,
+      "similarity": 0.17
+    },
+    {
+      "startSec": 108.64,
+      "endSec": 115.52,
+      "devanagari": "पल्लव प्रभारुनांग्रिको मले",
+      "matchedCanonical": false,
+      "similarity": 0.08
+    },
+    {
+      "startSec": 123.72,
+      "endSec": 131.1,
+      "devanagari": "वरा भयस पुरत करे, प्रभूत संपदाले, कदा करिश सीह",
+      "matchedCanonical": false,
+      "similarity": 0.34
+    },
+    {
+      "startSec": 131.22,
+      "endSec": 137.71,
+      "devanagari": "व्रजेन्द्रभानुनन्दिनि व्रजेन्द्रसूनुसङ्गते कदा करिष्यसीह मां कृपाकटाक्षभाजनम् ॥",
+      "matchedCanonical": true,
+      "similarity": 0.47
+    },
+    {
+      "startSec": 137.83,
+      "endSec": 146.83,
+      "devanagari": "व्रजेन्द्रभानुनन्दिनि व्रजेन्द्रसूनुसङ्गते कदा करिष्यसीह मां कृपाकटाक्षभाजनम् ॥",
+      "matchedCanonical": true,
+      "similarity": 0.64
+    },
+    {
+      "startSec": 149.74,
+      "endSec": 158.74,
+      "devanagari": "बंसी जमुना पै बाज रही रे लाल, छवि निरखत कैसे जाऊँ री आज ।",
+      "matchedCanonical": true,
+      "similarity": 0.73
+    },
+    {
+      "startSec": 160.51,
+      "endSec": 166.93,
+      "devanagari": "व्रजेन्द्रभानुनन्दिनि व्रजेन्द्रसूनुसङ्गते कदा करिष्यसीह मां कृपाकटाक्षभाजनम् ॥",
+      "matchedCanonical": true,
+      "similarity": 0.43
+    },
+    {
+      "startSec": 167.05,
+      "endSec": 175,
+      "devanagari": "कर दो कर दो",
+      "matchedCanonical": false,
+      "similarity": 0.11
+    }
+  ]
+}

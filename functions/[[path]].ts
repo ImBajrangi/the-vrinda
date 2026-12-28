@@ -635,6 +635,16 @@ function safeDecodeURIComponent(value: string): string {
   return current;
 }
 
+const REMOVED_STORY_SLUGS = new Set([
+  'bhaktmaal-granth-kya-hai',
+  'bhaktmaal-granth-ki-rachna-kaise-hui',
+  'bhaktmaal-ka-mahatmya',
+  'dwadash-mahabhagwata',
+  'dwadash-mahabhagwat-yamraj',
+  'dwadash-mahabhagwata-devarishi-narad',
+  'shri-ramanujacharya',
+]);
+
 function notFoundResponse(message = 'Not Found'): Response {
   return new Response(
     `<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex, nofollow"><title>404 • पृष्ठ उपलब्ध नहीं | वृन्दोपनिषद् 2.0</title></head><body style="margin:0;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:2rem 1.25rem;background:#FAF8F5;color:#1c1917;font-family:-apple-system,BlinkMacSystemFont,'Noto Serif Devanagari',sans-serif;text-align:center;"><main style="max-width:460px;width:100%;background:#FFFFFF;border:1px solid rgba(28,20,13,0.08);border-radius:24px;padding:2rem 1.5rem;box-shadow:0 8px 28px rgba(24,24,27,0.06);"><div style="display:inline-block;padding:0.25rem 0.75rem;border-radius:9999px;background:#FEF08A;color:#78350F;font-size:12px;font-weight:700;margin-bottom:0.75rem;">वृन्दोपनिषद् 2.0</div><h1 style="font-size:1.35rem;line-height:1.4;margin:0 0 0.75rem 0;">404 — ${message}</h1><p style="font-size:0.95rem;color:#57534e;margin:0 0 1.25rem 0;">यह पावन पृष्ठ स्थानांतरित हो चुका है अथवा उपलब्ध नहीं है।</p><a href="https://bhav.vrindopnishad.in/" style="display:inline-block;padding:0.65rem 1.25rem;border-radius:9999px;background:#1C140D;color:#FEF08A;text-decoration:none;font-size:0.95rem;font-weight:600;">वृन्दोपनिषद् मुख्य पृष्ठ पर लौटें</a></main></body></html>`,
@@ -3964,6 +3974,20 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
     hasPrerenderedStaticRoot = true;
   } else if (pathname.startsWith('/story/')) {
     const slug = decodeURIComponent(pathname.slice('/story/'.length)).trim();
+    const normSlug = slug.replace(/\/+$/, '').toLowerCase();
+    if (REMOVED_STORY_SLUGS.has(normSlug)) {
+      return new Response(
+        `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex, nofollow"><title>410 Gone • Content Removed | Vrindopnishad</title></head><body style="margin:0;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:2rem 1.25rem;background:#FAF8F5;color:#1c1917;font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif;text-align:center;"><main style="max-width:480px;width:100%;background:#FFFFFF;border:1px solid rgba(28,20,13,0.08);border-radius:24px;padding:2rem 1.5rem;box-shadow:0 8px 28px rgba(24,24,27,0.06);"><h1 style="font-size:1.35rem;line-height:1.4;margin:0 0 0.75rem 0;">410 — Content Permanently Removed</h1><p style="font-size:0.95rem;color:#57534e;margin:0 0 1.25rem 0;">This article has been permanently removed from Vrindopnishad.</p><a href="https://bhav.vrindopnishad.in/stories" style="display:inline-block;padding:0.65rem 1.25rem;border-radius:9999px;background:#1C140D;color:#FEF08A;text-decoration:none;font-size:0.95rem;font-weight:600;">Return to Stories</a></main></body></html>`,
+        {
+          status: 410,
+          headers: {
+            'Content-Type': 'text/html; charset=UTF-8',
+            'X-Robots-Tag': 'noindex, nofollow',
+            'Cache-Control': 'public, max-age=86400',
+          },
+        }
+      );
+    }
     const st = await loadStoryEntry(slug, request.url, context.env);
     if (!st) {
       const sRedir = SECTION_REDIRECTS.stories?.[slug] || SECTION_REDIRECTS.stories?.[slug.toLowerCase()];
@@ -4433,7 +4457,23 @@ const handleEdgeRequest: PagesFunction<Env> = async (context) => {
         return notFoundResponse('यह संगीत एल्बम उपलब्ध नहीं है (Music Album Not Found)');
       }
       const albumTracks = PUBLISHED_ALBUM_TRACKS.filter((t) => album.trackIds.includes(t.id));
-      hasPrerenderedStaticRoot = true;
+      hasPrerenderedStaticRoot = false;
+      const escapeHtml = (v: string) =>
+        String(v || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      dynamicRootHtml = `
+        <article class="sanctuary-ssr-content" style="max-width: 860px; margin: 0 auto; padding: 2.5rem 1.25rem; font-family: 'Noto Serif Devanagari', serif;">
+          <h1 style="font-size: 2rem; font-weight: 700; color: #1c1917; margin-bottom: 0.5rem;">${escapeHtml(album.titleDevanagari)} (${albumTracks.length} भजन व संपूर्ण बोल)</h1>
+          <p style="font-size: 1rem; color: #44403c; margin-bottom: 1.5rem;">${escapeHtml(album.subtitle)} — ${escapeHtml(album.description)}</p>
+          ${albumTracks.map((t, idx) => `
+            <section id="${escapeHtml(t.id)}" style="margin-bottom: 1.5rem; padding: 1.25rem; background: #fffdf9; border: 1px solid #f3ece0; border-radius: 0.75rem;">
+              <h2 style="font-size: 1.2rem; font-weight: 700; color: #78350f; margin: 0 0 0.25rem 0;">${idx + 1}. ${escapeHtml(t.titleDevanagari || t.title)}</h2>
+              <p style="font-size: 0.85rem; color: #78716c; margin: 0 0 0.75rem 0;">${escapeHtml(t.artist)}${t.raga ? ` · राग: ${escapeHtml(t.raga)}` : ''}</p>
+              <div style="font-size: 1rem; line-height: 1.9; color: #1c1917;">
+                ${(t.lyricsDevanagari || []).map((ln) => `<p style="margin: 0.2rem 0;">${escapeHtml(ln)}</p>`).join('')}
+              </div>
+            </section>
+          `).join('')}
+        </article>`;
       title = `${album.titleDevanagari} (${albumTracks.length} स्टूडियो भजन) • ${album.title} | वृन्दोपनिषद् 2.0`;
       description = `${album.subtitle} — ${album.description}`.slice(0, 160);
       canonicalUrl = `${bhavCanonicalDomain}/music/${encodeURIComponent(album.slug)}`;

@@ -1,0 +1,122 @@
+{
+  "slug": "shri-yugalashtakam-jiva-goswami-8v",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 210.33,
+  "alignedAt": "2026-12-25T16:28:41.771Z",
+  "cueCount": 16,
+  "canonicalMatchCount": 13,
+  "cues": [
+    {
+      "startSec": 15.36,
+      "endSec": 22.86,
+      "devanagari": "कृष्णप्रेममयी राधा राधाप्रेममयो हरिः।",
+      "matchedCanonical": true,
+      "similarity": 0.73
+    },
+    {
+      "startSec": 23.14,
+      "endSec": 32.14,
+      "devanagari": "जीवने निधने नित्यं राधाकृष्णौ गतिर्मम॥",
+      "matchedCanonical": true,
+      "similarity": 0.83
+    },
+    {
+      "startSec": 33.51,
+      "endSec": 42.51,
+      "devanagari": "कृष्णस्य द्रविणं राधा राधाया द्रविणं हरिः।",
+      "matchedCanonical": true,
+      "similarity": 0.83
+    },
+    {
+      "startSec": 46.2,
+      "endSec": 55.2,
+      "devanagari": "जीवने निधने नित्यं राधाकृष्णौ गतिर्मम॥",
+      "matchedCanonical": true,
+      "similarity": 0.73
+    },
+    {
+      "startSec": 55.63,
+      "endSec": 64.63,
+      "devanagari": "कृष्णप्राणमयी राधा राधाप्राणमयो हरिः।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 67.25,
+      "endSec": 76.25,
+      "devanagari": "जीवने निधने नित्यं राधाकृष्णौ गतिर्मम॥",
+      "matchedCanonical": true,
+      "similarity": 0.97
+    },
+    {
+      "startSec": 78.95,
+      "endSec": 87.95,
+      "devanagari": "कृष्णप्रेममयी राधा राधाप्रेममयो हरिः।",
+      "matchedCanonical": true,
+      "similarity": 0.52
+    },
+    {
+      "startSec": 91.41,
+      "endSec": 100.41,
+      "devanagari": "जीवने निधने नित्यं राधाकृष्णौ गतिर्मम॥",
+      "matchedCanonical": true,
+      "similarity": 0.78
+    },
+    {
+      "startSec": 103.79,
+      "endSec": 112.79,
+      "devanagari": "क्रिश्ण गेह स्थिता राधा राधा गेह स्थितो हरी",
+      "matchedCanonical": false,
+      "similarity": 0.35
+    },
+    {
+      "startSec": 115.29,
+      "endSec": 124.29,
+      "devanagari": "जीवने निधने नित्यं राधाकृष्णौ गतिर्मम॥",
+      "matchedCanonical": true,
+      "similarity": 0.68
+    },
+    {
+      "startSec": 126.99,
+      "endSec": 135.99,
+      "devanagari": "क्रिश्न चित्त स्थिता राधा राधा चित्त स्थितो हरी",
+      "matchedCanonical": false,
+      "similarity": 0.34
+    },
+    {
+      "startSec": 139.45,
+      "endSec": 148.45,
+      "devanagari": "जीवने निधने नित्यं राधाकृष्णौ गतिर्मम॥",
+      "matchedCanonical": true,
+      "similarity": 0.83
+    },
+    {
+      "startSec": 151.27,
+      "endSec": 160.27,
+      "devanagari": "नीलां बरधरा राधा तीतां बरधरों हरे",
+      "matchedCanonical": false,
+      "similarity": 0.3
+    },
+    {
+      "startSec": 163.29,
+      "endSec": 172.29,
+      "devanagari": "जीवने निधने नित्यं राधाकृष्णौ गतिर्मम॥",
+      "matchedCanonical": true,
+      "similarity": 0.91
+    },
+    {
+      "startSec": 175.14,
+      "endSec": 184.14,
+      "devanagari": "कृष्णस्य द्रविणं राधा राधाया द्रविणं हरिः।",
+      "matchedCanonical": true,
+      "similarity": 0.44
+    },
+    {
+      "startSec": 187.45,
+      "endSec": 196.45,
+      "devanagari": "जीवने निधने नित्यं राधाकृष्णौ गतिर्मम॥",
+      "matchedCanonical": true,
+      "similarity": 0.71
+    }
+  ]
+}

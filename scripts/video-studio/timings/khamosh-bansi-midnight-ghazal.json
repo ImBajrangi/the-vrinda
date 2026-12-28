@@ -1,0 +1,108 @@
+{
+  "slug": "khamosh-bansi-midnight-ghazal",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 207.8,
+  "alignedAt": "2026-12-25T10:48:06.805Z",
+  "cueCount": 14,
+  "canonicalMatchCount": 14,
+  "cues": [
+    {
+      "startSec": 12.2,
+      "endSec": 19.7,
+      "devanagari": "खामोश बंसी अब कोई तराना नहीं गाती,",
+      "matchedCanonical": true,
+      "similarity": 0.96
+    },
+    {
+      "startSec": 20.29,
+      "endSec": 29.29,
+      "devanagari": "यमुना की लहर पहले सा अफसाना नहीं गाती।",
+      "matchedCanonical": true,
+      "similarity": 0.98
+    },
+    {
+      "startSec": 49.01,
+      "endSec": 58.01,
+      "devanagari": "तारे तो वही हैं वही चांदनी है आंगन में,",
+      "matchedCanonical": true,
+      "similarity": 0.97
+    },
+    {
+      "startSec": 61.61,
+      "endSec": 69.18,
+      "devanagari": "पर हवा अब तेरी पायल का बहाना नहीं गाती।",
+      "matchedCanonical": true,
+      "similarity": 0.96
+    },
+    {
+      "startSec": 69.43,
+      "endSec": 78.43,
+      "devanagari": "सब लोग तो मिलते हैं महफिल में हंसने को,",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 80.33,
+      "endSec": 89.33,
+      "devanagari": "ये शाम किसी दिल का फसाना नहीं गाती।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 90.49,
+      "endSec": 99.49,
+      "devanagari": "खामोश बंसी अब कोई तराना नहीं गाती,",
+      "matchedCanonical": true,
+      "similarity": 0.9
+    },
+    {
+      "startSec": 100.92,
+      "endSec": 109.92,
+      "devanagari": "यमुना की लहर पहले सा अफसाना नहीं गाती।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 132.44,
+      "endSec": 139.94,
+      "devanagari": "मैंने खुद से छुपा रखी हैं वो सारी चिठ्ठियां,",
+      "matchedCanonical": true,
+      "similarity": 0.97
+    },
+    {
+      "startSec": 140.37,
+      "endSec": 149.37,
+      "devanagari": "जो रात के अंधेरे में जुबानें नहीं गातीं।",
+      "matchedCanonical": true,
+      "similarity": 1.03
+    },
+    {
+      "startSec": 150.41,
+      "endSec": 159.41,
+      "devanagari": "तेरे नाम पे अब कोई भी राहें नहीं गातीं,",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 160.49,
+      "endSec": 169.49,
+      "devanagari": "ये आंख तेरे बिना कोई सबा नहीं गाती।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 170.87,
+      "endSec": 179.87,
+      "devanagari": "खामोश बंसी अब कोई तराना नहीं गाती,",
+      "matchedCanonical": true,
+      "similarity": 0.9
+    },
+    {
+      "startSec": 190.26,
+      "endSec": 197.76,
+      "devanagari": "यमुना की लहर पहले सा अफसाना नहीं गाती।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    }
+  ]
+}

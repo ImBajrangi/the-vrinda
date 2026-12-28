@@ -1,0 +1,524 @@
+{
+  "project": "full-03-hariram-vyas-charanaravind",
+  "title": "वृन्दोपनिषद् — श्रीराधा प्यारी के चरनारविंद (श्री हरिराम व्यास जी)",
+  "brand": {
+    "nameDevanagari": "वृन्दोपनिषद्",
+    "nameLatin": "VRINDOPNISHAD",
+    "motto": "वृन्दावन नित्य निकुंज रस",
+    "url": "BHAV.VRINDOPNISHAD.IN",
+    "officialLogoPath": "public/assets/icons/official-logo.svg"
+  },
+  "specs": {
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": "16:9",
+    "anamorphicLetterbox": {
+      "enabled": true,
+      "barHeightPx": 138,
+      "activeWidth": 1920,
+      "activeHeight": 804,
+      "barColor": "#000000"
+    },
+    "fps": 24,
+    "durationSeconds": 156.5,
+    "totalFrames": 3756,
+    "watermark": {
+      "logoPath": "public/assets/icons/official-logo.svg",
+      "text": "वृन्दोपनिषद्",
+      "position": "top-left-inside-active-frame",
+      "borderless": true,
+      "topPx": 156,
+      "leftPx": 48,
+      "inkColorOnLight": "#241914",
+      "inkColorOnDark": "#E8C97E",
+      "haloGlow": "0 0 14px rgba(255, 252, 244, 0.92)",
+      "opacity": 0.88,
+      "alwaysVisibleOnScenes": true
+    }
+  },
+  "typography": {
+    "displayDevanagari": {
+      "fontFamily": "'Rozha One', 'Noto Serif Devanagari', serif",
+      "googleFont": "Rozha+One"
+    },
+    "verseDevanagari": {
+      "fontFamily": "'Laila', 'Noto Serif Devanagari', serif",
+      "googleFont": "Laila:wght@400;500;600;700",
+      "fontSizeRangePx": [54, 64]
+    },
+    "cinematicSerif": {
+      "fontFamily": "'Cinzel', 'Playfair Display', Georgia, serif",
+      "googleFont": "Cinzel:wght@400;500;600"
+    }
+  },
+  "globalEffects": {
+    "filmGrain": { "enabled": false },
+    "dustParticles": { "enabled": false },
+    "foregroundBlurredFoliage": { "enabled": false },
+    "shiningJugnus": {
+      "enabled": true,
+      "mode": "subtle-screen-glints",
+      "count": 14,
+      "blendMode": "screen",
+      "coreColor": "#FFFDF4",
+      "haloColors": ["rgba(255, 248, 220, 0.35)", "rgba(254, 240, 138, 0.12)", "rgba(254, 240, 138, 0)"],
+      "sizePxRange": [2, 4.5],
+      "daylightSuppression": true,
+      "outroSafeZoneExclusion": { "xMinPct": 28, "xMaxPct": 72, "yMinPct": 30, "yMaxPct": 72 }
+    },
+    "driftingLeavesAndPetals": {
+      "enabled": true,
+      "count": 6,
+      "types": ["lotus-petal", "rose-petal"],
+      "colors": ["#FDBA74", "#F9A8D4"],
+      "opacityRange": [0.28, 0.52],
+      "noGiantBlobs": true,
+      "outroSafeZoneExclusion": { "xMinPct": 28, "xMaxPct": 72, "yMinPct": 30, "yMaxPct": 72 }
+    }
+  },
+  "audio": {
+    "primaryTrack": {
+      "path": "public/audio/albums/hariram-vyas-charanaravind-samaj.mp3",
+      "trackStartOffsetSeconds": 0.0,
+      "timelineStartSeconds": 0.0,
+      "timelineEndSeconds": 156.5,
+      "gain": 0.94,
+      "fadeInSeconds": 0.6,
+      "fadeOutSeconds": 2.8
+    },
+    "accentChime": {
+      "path": "public/audio/chimes/temple-bell.mp3",
+      "trackStartOffsetSeconds": 0.0,
+      "timelineStartSeconds": 0.20,
+      "timelineEndSeconds": 3.80,
+      "gain": 0.14,
+      "fadeInSeconds": 0.10,
+      "fadeOutSeconds": 1.60
+    }
+  },
+  "cues": [
+    { "id": "cue-01", "startSec": 11.50, "endSec": 18.80, "devanagari": "श्रीराधा प्यारी के चरनारविंद" },
+    { "id": "cue-02", "startSec": 19.00, "endSec": 24.80, "devanagari": "सीतल सुखदाई ॥" },
+    { "id": "cue-03", "startSec": 25.00, "endSec": 31.20, "devanagari": "कोटि चंद मंद करत" },
+    { "id": "cue-04", "startSec": 31.40, "endSec": 37.80, "devanagari": "नख विधु जुनहाई ॥" },
+    { "id": "cue-05", "startSec": 51.20, "endSec": 56.80, "devanagari": "ताप शाप रोग सोग" },
+    { "id": "cue-06", "startSec": 57.00, "endSec": 63.80, "devanagari": "दारुन दुखहारी ।" },
+    { "id": "cue-07", "startSec": 64.00, "endSec": 70.20, "devanagari": "कालकूट दुष्टदवन" },
+    { "id": "cue-08", "startSec": 70.40, "endSec": 76.20, "devanagari": "कुंजभवन चारी ॥" },
+    { "id": "cue-09", "startSec": 76.40, "endSec": 83.20, "devanagari": "श्रीराधा प्यारी के चरनारविंद" },
+    { "id": "cue-10", "startSec": 83.40, "endSec": 89.20, "devanagari": "सीतल सुखदाई ॥" },
+    { "id": "cue-11", "startSec": 89.60, "endSec": 95.80, "devanagari": "कोटि चंद मंद करत" },
+    { "id": "cue-12", "startSec": 96.00, "endSec": 102.00, "devanagari": "नख विधु जुनहाई ॥" },
+    { "id": "cue-13", "startSec": 115.00, "endSec": 121.20, "devanagari": "स्याम हृदय भूषन युत" },
+    { "id": "cue-14", "startSec": 121.40, "endSec": 127.80, "devanagari": "दूषन जित संगी ।" },
+    { "id": "cue-15", "startSec": 128.00, "endSec": 133.80, "devanagari": "वृंदावन धूरि धूसर" },
+    { "id": "cue-16", "startSec": 134.00, "endSec": 140.20, "devanagari": "रास रसिक रंगी ॥" },
+    { "id": "cue-17", "startSec": 140.40, "endSec": 146.50, "devanagari": "श्रीराधा प्यारी के चरनारविंद" },
+    { "id": "cue-18", "startSec": 146.70, "endSec": 152.00, "devanagari": "सीतल सुखदाई ॥" }
+  ],
+  "scenes": [
+    {
+      "id": "scene-1-official-logo-intro",
+      "index": 1,
+      "startSeconds": 0.0,
+      "endSeconds": 4.4,
+      "background": { "type": "pure-void-black", "color": "#000000" },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 220,
+        "position": "center",
+        "offsetY": -72
+      },
+      "introParticles": {
+        "sweepInSeconds": [0.80, 2.20],
+        "disperseOutSeconds": [3.20, 4.40],
+        "colors": ["#FFFBE6", "#E8C97E", "#C59B43"]
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkLatin",
+          "text": "VRINDOPNISHAD",
+          "font": "cinematicSerif",
+          "fontSizePx": 60,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 0.85,
+          "exitAtSeconds": 4.20
+        },
+        {
+          "role": "brandMottoDevanagari",
+          "text": "वृन्दावन नित्य निकुंज रस",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "color": "rgba(231, 213, 180, 0.82)",
+          "enterAtSeconds": 1.35,
+          "exitAtSeconds": 4.20
+        }
+      ]
+    },
+    {
+      "id": "scene-2-brahma-muhurta-credits-verse-1",
+      "index": 2,
+      "startSeconds": 3.3,
+      "endSeconds": 25.2,
+      "image": {
+        "path": "public/media/darshan/brahma-muhurta-kamal-dala-krishna-ushakala.webp",
+        "naturalSize": "1671x941",
+        "objectPosition": "58% 48%",
+        "sampledDeepInk": "#220F07"
+      },
+      "cameraMotion": { "scaleStart": 1.00, "scaleEnd": 1.035 },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 110,
+        "topPx": 460,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(255,251,244,0.80) 0%, rgba(255,245,228,0.44) 48%, rgba(255,245,228,0) 76%)"
+      },
+      "typography": [
+        {
+          "role": "creditLabel",
+          "text": "श्री हरिराम व्यास जी • व्यास वाणी",
+          "font": "verseDevanagari",
+          "fontSizePx": 26,
+          "fontWeight": 500,
+          "color": "#3B1E12",
+          "enterAtSeconds": 4.40,
+          "exitAtSeconds": 10.80
+        },
+        {
+          "role": "creditName",
+          "text": "श्रीराधा प्यारी के चरनारविंद • राग बिलावल",
+          "font": "verseDevanagari",
+          "fontSizePx": 32,
+          "fontWeight": 600,
+          "color": "#220F07",
+          "enterAtSeconds": 4.65,
+          "exitAtSeconds": 10.80
+        },
+        {
+          "role": "lyric-1",
+          "text": "श्रीराधा प्यारी के चरनारविंद",
+          "font": "verseDevanagari",
+          "fontSizePx": 58,
+          "fontWeight": 600,
+          "color": "#220F07",
+          "textGlow": "0 0 24px rgba(255, 252, 244, 0.78)",
+          "enterAtSeconds": 11.50,
+          "exitAtSeconds": 18.80
+        },
+        {
+          "role": "lyric-2",
+          "text": "सीतल सुखदाई ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 64,
+          "fontWeight": 600,
+          "color": "#220F07",
+          "textGlow": "0 0 24px rgba(255, 252, 244, 0.78)",
+          "enterAtSeconds": 19.00,
+          "exitAtSeconds": 24.80
+        }
+      ]
+    },
+    {
+      "id": "scene-3-divya-jyoti-koti-chand",
+      "index": 3,
+      "startSeconds": 24.2,
+      "endSeconds": 51.0,
+      "image": {
+        "path": "public/media/darshan/divya-jyoti-kiran-kautuk-prabhat-krishna.webp",
+        "naturalSize": "1672x941",
+        "objectPosition": "68% 52%",
+        "sampledDeepInk": "#141838"
+      },
+      "cameraMotion": { "scaleStart": 1.00, "scaleEnd": 1.035 },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 120,
+        "topPx": 460,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(255,251,244,0.80) 0%, rgba(255,245,228,0.44) 48%, rgba(255,245,228,0) 76%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-3",
+          "text": "कोटि चंद मंद करत",
+          "font": "verseDevanagari",
+          "fontSizePx": 62,
+          "fontWeight": 600,
+          "color": "#141838",
+          "textGlow": "0 0 24px rgba(255, 252, 244, 0.75)",
+          "enterAtSeconds": 25.00,
+          "exitAtSeconds": 31.20
+        },
+        {
+          "role": "lyric-4",
+          "text": "नख विधु जुनहाई ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 62,
+          "fontWeight": 600,
+          "color": "#141838",
+          "textGlow": "0 0 24px rgba(255, 252, 244, 0.75)",
+          "enterAtSeconds": 31.40,
+          "exitAtSeconds": 37.80
+        }
+      ]
+    },
+    {
+      "id": "scene-4-bansivat-taap-shaap",
+      "index": 4,
+      "startSeconds": 49.8,
+      "endSeconds": 76.6,
+      "image": {
+        "path": "public/media/darshan/bansivat-prabhat-murali-naad-krishna.webp",
+        "naturalSize": "1672x941",
+        "objectPosition": "35% 48%",
+        "sampledDeepInk": "#33171C"
+      },
+      "cameraMotion": { "scaleStart": 1.00, "scaleEnd": 1.035 },
+      "textRegion": {
+        "side": "right",
+        "leftPx": 1080,
+        "topPx": 460,
+        "sunlitFlare": "radial-gradient(ellipse at 74% 52%, rgba(255,251,244,0.78) 0%, rgba(255,245,228,0.42) 48%, rgba(255,245,228,0) 76%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-5",
+          "text": "ताप शाप रोग सोग",
+          "font": "verseDevanagari",
+          "fontSizePx": 62,
+          "fontWeight": 600,
+          "color": "#33171C",
+          "textGlow": "0 0 24px rgba(255, 252, 244, 0.75)",
+          "enterAtSeconds": 51.20,
+          "exitAtSeconds": 56.80
+        },
+        {
+          "role": "lyric-6",
+          "text": "दारुन दुखहारी ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 62,
+          "fontWeight": 600,
+          "color": "#33171C",
+          "textGlow": "0 0 24px rgba(255, 252, 244, 0.75)",
+          "enterAtSeconds": 57.00,
+          "exitAtSeconds": 63.80
+        },
+        {
+          "role": "lyric-7",
+          "text": "कालकूट दुष्टदवन",
+          "font": "verseDevanagari",
+          "fontSizePx": 62,
+          "fontWeight": 600,
+          "color": "#33171C",
+          "textGlow": "0 0 24px rgba(255, 252, 244, 0.75)",
+          "enterAtSeconds": 64.00,
+          "exitAtSeconds": 70.20
+        },
+        {
+          "role": "lyric-8",
+          "text": "कुंजभवन चारी ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 62,
+          "fontWeight": 600,
+          "color": "#33171C",
+          "textGlow": "0 0 24px rgba(255, 252, 244, 0.75)",
+          "enterAtSeconds": 70.40,
+          "exitAtSeconds": 76.20
+        }
+      ]
+    },
+    {
+      "id": "scene-5-pavan-lahar-repeat-and-interlude",
+      "index": 5,
+      "startSeconds": 75.4,
+      "endSeconds": 114.2,
+      "image": {
+        "path": "public/media/darshan/pavan-lahar-mayur-pankh-sparsh-krishna.webp",
+        "naturalSize": "1672x941",
+        "objectPosition": "65% 48%",
+        "sampledDeepInk": "#1A1B32"
+      },
+      "cameraMotion": { "scaleStart": 1.00, "scaleEnd": 1.035 },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 115,
+        "topPx": 460,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(255,251,244,0.80) 0%, rgba(255,245,228,0.44) 48%, rgba(255,245,228,0) 76%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-9",
+          "text": "श्रीराधा प्यारी के चरनारविंद",
+          "font": "verseDevanagari",
+          "fontSizePx": 58,
+          "fontWeight": 600,
+          "color": "#1A1B32",
+          "textGlow": "0 0 24px rgba(255, 252, 244, 0.75)",
+          "enterAtSeconds": 76.40,
+          "exitAtSeconds": 83.20
+        },
+        {
+          "role": "lyric-10",
+          "text": "सीतल सुखदाई ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 64,
+          "fontWeight": 600,
+          "color": "#1A1B32",
+          "textGlow": "0 0 24px rgba(255, 252, 244, 0.75)",
+          "enterAtSeconds": 83.40,
+          "exitAtSeconds": 89.20
+        },
+        {
+          "role": "lyric-11",
+          "text": "कोटि चंद मंद करत",
+          "font": "verseDevanagari",
+          "fontSizePx": 62,
+          "fontWeight": 600,
+          "color": "#1A1B32",
+          "textGlow": "0 0 24px rgba(255, 252, 244, 0.75)",
+          "enterAtSeconds": 89.60,
+          "exitAtSeconds": 95.80
+        },
+        {
+          "role": "lyric-12",
+          "text": "नख विधु जुनहाई ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 62,
+          "fontWeight": 600,
+          "color": "#1A1B32",
+          "textGlow": "0 0 24px rgba(255, 252, 244, 0.75)",
+          "enterAtSeconds": 96.00,
+          "exitAtSeconds": 102.00
+        }
+      ]
+    },
+    {
+      "id": "scene-6-go-vatsa-finale-stanza",
+      "index": 6,
+      "startSeconds": 113.0,
+      "endSeconds": 152.2,
+      "image": {
+        "path": "public/media/darshan/go-vatsa-swarna-prabhat-gopal-vrindavan.webp",
+        "naturalSize": "1672x941",
+        "objectPosition": "45% 48%",
+        "sampledDeepInk": "#2E2236"
+      },
+      "cameraMotion": { "scaleStart": 1.00, "scaleEnd": 1.035 },
+      "textRegion": {
+        "side": "right",
+        "leftPx": 1060,
+        "topPx": 275,
+        "sunlitFlare": "radial-gradient(ellipse at 74% 34%, rgba(255,251,244,0.80) 0%, rgba(255,245,228,0.44) 48%, rgba(255,245,228,0) 76%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-13",
+          "text": "स्याम हृदय भूषन युत",
+          "font": "verseDevanagari",
+          "fontSizePx": 60,
+          "fontWeight": 600,
+          "color": "#2E2236",
+          "textGlow": "0 0 24px rgba(255, 252, 244, 0.78)",
+          "enterAtSeconds": 115.00,
+          "exitAtSeconds": 121.20
+        },
+        {
+          "role": "lyric-14",
+          "text": "दूषन जित संगी ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 62,
+          "fontWeight": 600,
+          "color": "#2E2236",
+          "textGlow": "0 0 24px rgba(255, 252, 244, 0.78)",
+          "enterAtSeconds": 121.40,
+          "exitAtSeconds": 127.80
+        },
+        {
+          "role": "lyric-15",
+          "text": "वृंदावन धूरि धूसर",
+          "font": "verseDevanagari",
+          "fontSizePx": 62,
+          "fontWeight": 600,
+          "color": "#2E2236",
+          "textGlow": "0 0 24px rgba(255, 252, 244, 0.78)",
+          "enterAtSeconds": 128.00,
+          "exitAtSeconds": 133.80
+        },
+        {
+          "role": "lyric-16",
+          "text": "रास रसिक रंगी ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 62,
+          "fontWeight": 600,
+          "color": "#2E2236",
+          "textGlow": "0 0 24px rgba(255, 252, 244, 0.78)",
+          "enterAtSeconds": 134.00,
+          "exitAtSeconds": 140.20
+        },
+        {
+          "role": "lyric-17",
+          "text": "श्रीराधा प्यारी के चरनारविंद",
+          "font": "verseDevanagari",
+          "fontSizePx": 56,
+          "fontWeight": 600,
+          "color": "#2E2236",
+          "textGlow": "0 0 24px rgba(255, 252, 244, 0.78)",
+          "enterAtSeconds": 140.40,
+          "exitAtSeconds": 146.50
+        },
+        {
+          "role": "lyric-18",
+          "text": "सीतल सुखदाई ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 62,
+          "fontWeight": 600,
+          "color": "#2E2236",
+          "textGlow": "0 0 24px rgba(255, 252, 244, 0.78)",
+          "enterAtSeconds": 146.70,
+          "exitAtSeconds": 152.00
+        }
+      ]
+    },
+    {
+      "id": "scene-7-clean-bhav-outro",
+      "index": 7,
+      "startSeconds": 150.5,
+      "endSeconds": 156.5,
+      "background": {
+        "type": "serene-outro-void",
+        "color": "#080604",
+        "softBokehImage": {
+          "path": "public/media/darshan/brahma-muhurta-kamal-dala-krishna-ushakala.webp",
+          "opacity": 0.14,
+          "blurPx": 26,
+          "brightness": 0.50
+        }
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 150,
+        "position": "center",
+        "offsetY": -110
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkDevanagari",
+          "text": "वृन्दोपनिषद्",
+          "font": "displayDevanagari",
+          "fontSizePx": 92,
+          "color": "#FFFDF9",
+          "enterAtSeconds": 151.60
+        },
+        {
+          "role": "domainLine",
+          "text": "BHAV.VRINDOPNISHAD.IN",
+          "font": "cinematicSerif",
+          "fontSizePx": 26,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 152.20
+        }
+      ]
+    }
+  ]
+}

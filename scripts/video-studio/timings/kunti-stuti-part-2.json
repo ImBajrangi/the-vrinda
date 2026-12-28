@@ -1,0 +1,234 @@
+{
+  "slug": "kunti-stuti-part-2",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 286.53,
+  "alignedAt": "2026-12-24T15:42:46.106Z",
+  "cueCount": 32,
+  "canonicalMatchCount": 6,
+  "cues": [
+    {
+      "startSec": 10.9,
+      "endSec": 18.4,
+      "devanagari": "गोप्याददे त्वयि कृतागसि दाम तावद्या ते दशाश्रुकलिलाञ्जनसम्भ्रमाक्षम् ।",
+      "matchedCanonical": true,
+      "similarity": 0.81
+    },
+    {
+      "startSec": 18.56,
+      "endSec": 27.56,
+      "devanagari": "वक्त्रम्निनिया भयभावनयास्थितस्या सामाविमोहयती भीरपियर्पिभेती",
+      "matchedCanonical": false,
+      "similarity": 0.2
+    },
+    {
+      "startSec": 30.02,
+      "endSec": 36,
+      "devanagari": "केचि दाहु रजम जातं कुण्यश्लोक अस्यकी तये",
+      "matchedCanonical": false,
+      "similarity": 0.11
+    },
+    {
+      "startSec": 36.39,
+      "endSec": 42.82,
+      "devanagari": "यदो प्रियस्यान ववाये मलयस्ये वचंदनम",
+      "matchedCanonical": false,
+      "similarity": 0.21
+    },
+    {
+      "startSec": 43.62,
+      "endSec": 52.62,
+      "devanagari": "अपरेवसु देवस्य देवक्याम्याचितो भ्यगार",
+      "matchedCanonical": false,
+      "similarity": 0.14
+    },
+    {
+      "startSec": 55.6,
+      "endSec": 64.6,
+      "devanagari": "अपरेव सुदेवस्य देवक्याम्याचितो भ्यगार् आजस्वमस्यक्षेमाय",
+      "matchedCanonical": false,
+      "similarity": 0.24
+    },
+    {
+      "startSec": 65.31,
+      "endSec": 68.16,
+      "devanagari": "वधायच सुरद्विशां",
+      "matchedCanonical": false,
+      "similarity": 0.13
+    },
+    {
+      "startSec": 68.38,
+      "endSec": 74.64,
+      "devanagari": "भारावतार नायान्ये खुबो नाव इवो दधों",
+      "matchedCanonical": false,
+      "similarity": 0.25
+    },
+    {
+      "startSec": 74.76,
+      "endSec": 81.18,
+      "devanagari": "सीदन्त्या भूरि भारेण जातो ह्यात्म भुवार्थितह",
+      "matchedCanonical": false,
+      "similarity": 0.28
+    },
+    {
+      "startSec": 86.01,
+      "endSec": 95.01,
+      "devanagari": "भवेस्मिन्कलिष्यमानानाम विद्याकाम कर्म भिही श्रवनस्मरनार्हानी",
+      "matchedCanonical": false,
+      "similarity": 0.31
+    },
+    {
+      "startSec": 96.8,
+      "endSec": 100.02,
+      "devanagari": "करिश्यनितिकेचना",
+      "matchedCanonical": false,
+      "similarity": 0.17
+    },
+    {
+      "startSec": 100.18,
+      "endSec": 107.73,
+      "devanagari": "शृण्वन्ति गायन्ति गृणन्त्यभीक्ष्णशः स्मरन्ति नन्दन्ति तवेहितं जनाः ॥",
+      "matchedCanonical": true,
+      "similarity": 0.67
+    },
+    {
+      "startSec": 108.05,
+      "endSec": 110.34,
+      "devanagari": "तवेहितं जनाहा",
+      "matchedCanonical": false,
+      "similarity": 0.3
+    },
+    {
+      "startSec": 110.52,
+      "endSec": 119.52,
+      "devanagari": "तयेव पर्ष्यंत्य चिरेण तावकं भवप्रवाहो परमं पदांबुजंद्य",
+      "matchedCanonical": false,
+      "similarity": 0.19
+    },
+    {
+      "startSec": 122.2,
+      "endSec": 131.2,
+      "devanagari": "अपि अध्यनस्त्वं स्वकृतेहीत प्रभोजिहा ससी",
+      "matchedCanonical": false,
+      "similarity": 0.21
+    },
+    {
+      "startSec": 132.36,
+      "endSec": 138.6,
+      "devanagari": "स्वित्सुह्रदोनुजीविनह येशाम्नचान्यद्भवता",
+      "matchedCanonical": false,
+      "similarity": 0.29
+    },
+    {
+      "startSec": 138.8,
+      "endSec": 145.52,
+      "devanagari": "पादां बुजात्परायेणं राजसुयोजिताहसां",
+      "matchedCanonical": false,
+      "similarity": 0.15
+    },
+    {
+      "startSec": 145.71,
+      "endSec": 151.8,
+      "devanagari": "देवयं नामरूपाभ्यां यदुभिसाह पांडवाह",
+      "matchedCanonical": false,
+      "similarity": 0.14
+    },
+    {
+      "startSec": 152.19,
+      "endSec": 157.51,
+      "devanagari": "भवतो दर्शनं यरही हृशीकानामि वेशितु",
+      "matchedCanonical": false,
+      "similarity": 0.26
+    },
+    {
+      "startSec": 171.58,
+      "endSec": 179.08,
+      "devanagari": "नेयं शो भिश्यते तत्रय थे दानीम गदाधर त्वत्पदै रंकिता",
+      "matchedCanonical": false,
+      "similarity": 0.32
+    },
+    {
+      "startSec": 179.31,
+      "endSec": 183.37,
+      "devanagari": "भाती स्वनक्षण विलक्षितै ही",
+      "matchedCanonical": false,
+      "similarity": 0.29
+    },
+    {
+      "startSec": 183.62,
+      "endSec": 192.62,
+      "devanagari": "इमे जलपदाह सुपक्वाउश अधि वीरुधाह वनाद्रिनत्यु दन्वन्तो",
+      "matchedCanonical": false,
+      "similarity": 0.25
+    },
+    {
+      "startSec": 193.3,
+      "endSec": 197.02,
+      "devanagari": "खेधन्ते तव विक्षिताईगी",
+      "matchedCanonical": false,
+      "similarity": 0.21
+    },
+    {
+      "startSec": 209.04,
+      "endSec": 216.45,
+      "devanagari": "अथ विश्वेश विश्वात्मन्विश्वमूर्ते स्वकेषु मे, स्नेहपाशमिमं छिन्धि दृढं पाण्डुषु वृष्णिषु ॥",
+      "matchedCanonical": true,
+      "similarity": 0.79
+    },
+    {
+      "startSec": 216.6,
+      "endSec": 223,
+      "devanagari": "पाशमी मंचिंधी द्रिधं पांडुशु ब्रिश्णिशु त्वैमे",
+      "matchedCanonical": false,
+      "similarity": 0.36
+    },
+    {
+      "startSec": 223.18,
+      "endSec": 231.15,
+      "devanagari": "त्वयि मेऽनन्यविषया मतिर्मधुपतेऽसकृत्, रतिमुद्वहतादद्धा गङ्गेवौघमुदन्वति ॥",
+      "matchedCanonical": true,
+      "similarity": 0.72
+    },
+    {
+      "startSec": 231.37,
+      "endSec": 234.78,
+      "devanagari": "गंगे वाउघमुदन्वती",
+      "matchedCanonical": false,
+      "similarity": 0.26
+    },
+    {
+      "startSec": 238.9,
+      "endSec": 247.9,
+      "devanagari": "श्रीकृष्ण कृष्णसख वृष्ण्यृषभावनिध्रुक् गोविन्द गोद्विजसुरार्तिहरावतार भगवन्नमस्ते ॥",
+      "matchedCanonical": true,
+      "similarity": 0.45
+    },
+    {
+      "startSec": 250.58,
+      "endSec": 255.26,
+      "devanagari": "जन्य वंक्षा दाहनान पवर्ग वीर्या",
+      "matchedCanonical": false,
+      "similarity": 0.15
+    },
+    {
+      "startSec": 255.42,
+      "endSec": 263.23,
+      "devanagari": "श्रीकृष्ण कृष्णसख वृष्ण्यृषभावनिध्रुक् गोविन्द गोद्विजसुरार्तिहरावतार भगवन्नमस्ते ॥",
+      "matchedCanonical": true,
+      "similarity": 0.46
+    },
+    {
+      "startSec": 263.8,
+      "endSec": 265.52,
+      "devanagari": "भगवन नमस्ते",
+      "matchedCanonical": false,
+      "similarity": 0.32
+    },
+    {
+      "startSec": 277.96,
+      "endSec": 285.46,
+      "devanagari": "झाल, झाल, झाल, झाल",
+      "matchedCanonical": false,
+      "similarity": 0
+    }
+  ]
+}

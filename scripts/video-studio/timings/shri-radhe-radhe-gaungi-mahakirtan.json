@@ -1,0 +1,87 @@
+{
+  "slug": "shri-radhe-radhe-gaungi-mahakirtan",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 176.96,
+  "alignedAt": "2026-12-25T12:59:45.871Z",
+  "cueCount": 11,
+  "canonicalMatchCount": 10,
+  "cues": [
+    {
+      "startSec": 22.48,
+      "endSec": 29.98,
+      "devanagari": "श्री राधे राधे गाऊँगी, जय जय श्री राधे गाऊँगी।",
+      "matchedCanonical": true,
+      "similarity": 0.62
+    },
+    {
+      "startSec": 30.57,
+      "endSec": 39.34,
+      "devanagari": "अतुल रूप राशि रस सीमा, देखत रूप लुभाऊँगी॥१॥",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 39.93,
+      "endSec": 47.22,
+      "devanagari": "पुतरिन में करि बंद नैन के, पलक कपाट लगाऊँगी।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 47.4,
+      "endSec": 54.82,
+      "devanagari": "रसिकन संग करूँ मैं निशिदिन, रसिक चरन लिपटाऊँगी॥२॥",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 55.48,
+      "endSec": 64.48,
+      "devanagari": "श्री राधे राधे गाऊँगी, जय जय श्री राधे गाऊँगी।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 106,
+      "endSec": 113.38,
+      "devanagari": "पी रस ब्रज वीथिन मंह डोलूँ, लोक लाज बिसराऊँगी।",
+      "matchedCanonical": true,
+      "similarity": 0.9
+    },
+    {
+      "startSec": 113.5,
+      "endSec": 121.16,
+      "devanagari": "‘कृष्णा’ कहति उनहिं के कान, बावरि नाम धराऊँगी॥३॥",
+      "matchedCanonical": true,
+      "similarity": 0.8
+    },
+    {
+      "startSec": 121.75,
+      "endSec": 130.75,
+      "devanagari": "श्री राधे राधे गाऊँगी, जय जय श्री राधे गाऊँगी।",
+      "matchedCanonical": true,
+      "similarity": 0.54
+    },
+    {
+      "startSec": 131.98,
+      "endSec": 140.98,
+      "devanagari": "श्री राधे राधे गाऊँगी, जय जय श्री राधे गाऊँगी।",
+      "matchedCanonical": true,
+      "similarity": 0.42
+    },
+    {
+      "startSec": 142.77,
+      "endSec": 148.6,
+      "devanagari": "श्री राधे राधे गाऊँगी, जय जय श्री राधे गाऊँगी।",
+      "matchedCanonical": true,
+      "similarity": 0.74
+    },
+    {
+      "startSec": 163.84,
+      "endSec": 172.84,
+      "devanagari": "झाल, झाल, झाल, झाल.",
+      "matchedCanonical": false,
+      "similarity": 0.06
+    }
+  ]
+}

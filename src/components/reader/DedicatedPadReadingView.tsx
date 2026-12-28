@@ -27,6 +27,13 @@ import { SacredPad } from '../../types/devotional';
 import { SacredDatabase } from '../../services/sacredDatabase';
 import { extractPurePadaTitle } from '../../utils/padaTitle';
 import { transliterateDevanagari, toAsciiSlug, cleanVerseDisplayLines } from '../../utils/transliterate';
+import { IndicScriptSwitcher } from '../common/IndicScriptSwitcher';
+import { useIndicScript } from '../../hooks/useIndicScript';
+import {
+  transliterateToIndicScript,
+  formatNumeralsForScript,
+  getIndicScriptStyle,
+} from '../../utils/indicScript';
 import { BrajWordStudyPanel } from './BrajWordStudyPanel';
 import { SacredDiscoveryShelf } from '../common/SacredDiscoveryShelf';
 import { FloatingEkalPaathBar } from './FloatingEkalPaathBar';
@@ -137,6 +144,8 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
   isAudioDockOpen = false,
 }) => {
   const [dbVersion, setDbVersion] = useState(0);
+  const { script: indicScript, tamilSuperscripts } = useIndicScript();
+  const indicStyle = getIndicScriptStyle(indicScript);
   const [isLoadingPad, setIsLoadingPad] = useState<boolean>(false);
   const [padFetchError, setPadFetchError] = useState<string | null>(null);
   const [retryNonce, setRetryNonce] = useState<number>(0);
@@ -958,6 +967,8 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
                   ))}
                 </div>
 
+                <IndicScriptSwitcher variant="compact" />
+
                 <button
                   type="button"
                   onClick={() => setShowRoman((r) => !r)}
@@ -1132,15 +1143,18 @@ export const DedicatedPadReadingView: React.FC<DedicatedPadReadingViewProps> = (
                               : 'text-amber-800 bg-[#FEF08A]/70'
                           }`}
                         >
-                          चरण {formatDevanagariNumerals(stanza.stanzaNumber || idx + 1)}
+                          चरण {formatNumeralsForScript(stanza.stanzaNumber || idx + 1, indicScript)}
                         </span>
                       </div>
                     )}
 
-                    <div className={`font-laila font-medium text-[#18181B] space-y-1.5 leading-[1.95] ${verseSizeClass}`}>
+                    <div
+                      className={`${indicScript === 'dev' ? 'font-laila' : ''} font-medium text-[#18181B] space-y-1.5 leading-[1.95] ${verseSizeClass}`}
+                      style={indicStyle}
+                    >
                       {displayDevanagari.map((line, lIdx) => (
                         <p key={lIdx} className="m-0">
-                          {line}
+                          {transliterateToIndicScript(line, indicScript, { tamilSuperscripts })}
                         </p>
                       ))}
                     </div>

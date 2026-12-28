@@ -1,0 +1,101 @@
+{
+  "slug": "talhati-chaurasi-41-sarang",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 143.5,
+  "alignedAt": "2026-12-24T15:47:55.019Z",
+  "cueCount": 13,
+  "canonicalMatchCount": 13,
+  "cues": [
+    {
+      "startSec": 16.96,
+      "endSec": 24.46,
+      "devanagari": "प्रीति की रीति रँगीलौई जानै ।",
+      "matchedCanonical": true,
+      "similarity": 0.86
+    },
+    {
+      "startSec": 40.52,
+      "endSec": 48.02,
+      "devanagari": "जद्यपि सकल लोक चूड़ामणि, दीन अपनपौ मानै ॥",
+      "matchedCanonical": true,
+      "similarity": 0.98
+    },
+    {
+      "startSec": 48.37,
+      "endSec": 55.68,
+      "devanagari": "प्रीति की रीति रँगीलौई जानै ।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 56.05,
+      "endSec": 64.71,
+      "devanagari": "यमुना पुलिन निकुंज भवन में, मान मानिनी ठानै ।",
+      "matchedCanonical": true,
+      "similarity": 0.79
+    },
+    {
+      "startSec": 64.83,
+      "endSec": 68.67,
+      "devanagari": "यमुना पुलिन निकुंज भवन में, मान मानिनी ठानै ।",
+      "matchedCanonical": true,
+      "similarity": 0.82
+    },
+    {
+      "startSec": 69.03,
+      "endSec": 75.62,
+      "devanagari": "निकट नवीन कोटि कामिनि कुल, धीरज मनहिं न आनै ॥",
+      "matchedCanonical": true,
+      "similarity": 0.68
+    },
+    {
+      "startSec": 76.02,
+      "endSec": 85.02,
+      "devanagari": "प्रीति की रीति रँगीलौई जानै ।",
+      "matchedCanonical": true,
+      "similarity": 0.69
+    },
+    {
+      "startSec": 88.98,
+      "endSec": 96.94,
+      "devanagari": "प्रीति की रीति रँगीलौई जानै ।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 103.77,
+      "endSec": 111.15,
+      "devanagari": "नस्वर नेह चपल मधुकर ज्यौं, आन आन सौं बानै ।",
+      "matchedCanonical": true,
+      "similarity": 0.8
+    },
+    {
+      "startSec": 111.27,
+      "endSec": 120.27,
+      "devanagari": "जै श्री हित हरिवंश चतुर सोई लालहिं, छाँड़ि मैंड़ पहिचानै ॥",
+      "matchedCanonical": true,
+      "similarity": 0.89
+    },
+    {
+      "startSec": 122.02,
+      "endSec": 125.14,
+      "devanagari": "प्रीति की रीति रँगीलौई जानै ॥",
+      "matchedCanonical": true,
+      "similarity": 0.63
+    },
+    {
+      "startSec": 125.58,
+      "endSec": 133.44,
+      "devanagari": "प्रीति की रीति रँगीलौई जानै ।",
+      "matchedCanonical": true,
+      "similarity": 0.81
+    },
+    {
+      "startSec": 134.16,
+      "endSec": 137.14,
+      "devanagari": "प्रीति की रीति रँगीलौई जानै ।",
+      "matchedCanonical": true,
+      "similarity": 0.81
+    }
+  ]
+}

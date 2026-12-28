@@ -1,0 +1,136 @@
+{
+  "slug": "nain-bhari-dekhyau-nandkumar",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 218.73,
+  "alignedAt": "2026-12-25T10:17:23.806Z",
+  "cueCount": 18,
+  "canonicalMatchCount": 17,
+  "cues": [
+    {
+      "startSec": 8.22,
+      "endSec": 15.72,
+      "devanagari": "नैन भरि देख्यौ नंदकुमार।",
+      "matchedCanonical": true,
+      "similarity": 0.93
+    },
+    {
+      "startSec": 16.24,
+      "endSec": 25.24,
+      "devanagari": "नैन भरि देख्यौ नंदकुमार।",
+      "matchedCanonical": true,
+      "similarity": 0.87
+    },
+    {
+      "startSec": 37.16,
+      "endSec": 44.66,
+      "devanagari": "ता दिनतें सब भूलि गयौ हौं बिसर्यौ पन परवार॥",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 45.12,
+      "endSec": 54.12,
+      "devanagari": "ता दिनतें सब भूलि गयौ हौं बिसर्यौ पन परवार॥",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 58.5,
+      "endSec": 66.34,
+      "devanagari": "नैन भरि देख्यौ नंदकुमार।",
+      "matchedCanonical": true,
+      "similarity": 0.96
+    },
+    {
+      "startSec": 66.67,
+      "endSec": 73.12,
+      "devanagari": "नैन भरि देख्यौ नंदकुमार।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 73.87,
+      "endSec": 82.87,
+      "devanagari": "बिन देखे हौं बिकल भयौ हौं अंग-अंग सब हारि।",
+      "matchedCanonical": true,
+      "similarity": 0.88
+    },
+    {
+      "startSec": 94.04,
+      "endSec": 101.42,
+      "devanagari": "ताते सुधि है साँवरि मूरति की लोचन भरि भरि बारि॥",
+      "matchedCanonical": true,
+      "similarity": 0.5
+    },
+    {
+      "startSec": 101.54,
+      "endSec": 108.64,
+      "devanagari": "ताते सुधि है साँवरि मूरति की लोचन भरि भरि बारि॥",
+      "matchedCanonical": true,
+      "similarity": 0.62
+    },
+    {
+      "startSec": 109.3,
+      "endSec": 116.64,
+      "devanagari": "नैन भरि देख्यौ नंदकुमार।",
+      "matchedCanonical": true,
+      "similarity": 0.96
+    },
+    {
+      "startSec": 116.97,
+      "endSec": 125.97,
+      "devanagari": "नैन भरि देख्यौ नंदकुमार।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 136.96,
+      "endSec": 144.45,
+      "devanagari": "रूप-रास पैमित नहीं मानों कैसें मिलौ लो कन्हाइ।",
+      "matchedCanonical": true,
+      "similarity": 0.96
+    },
+    {
+      "startSec": 144.57,
+      "endSec": 153.57,
+      "devanagari": "कुंभनदास प्रभु गोवर्धन-धर मिलियै बहुरि री माइ॥",
+      "matchedCanonical": true,
+      "similarity": 0.69
+    },
+    {
+      "startSec": 163.08,
+      "endSec": 170.58,
+      "devanagari": "नैन भरि देख्यौ नंदकुमार।",
+      "matchedCanonical": true,
+      "similarity": 0.65
+    },
+    {
+      "startSec": 170.91,
+      "endSec": 177.58,
+      "devanagari": "नैन भरि देख्यौ नंदकुमार।",
+      "matchedCanonical": true,
+      "similarity": 0.87
+    },
+    {
+      "startSec": 177.92,
+      "endSec": 184.66,
+      "devanagari": "नैन भरि देख्यौ नंदकुमार।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 184.94,
+      "endSec": 193.94,
+      "devanagari": "नैन भरि देख्यौ नंदकुमार।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 209.85,
+      "endSec": 218.4,
+      "devanagari": "झाल झाल झाल",
+      "matchedCanonical": false,
+      "similarity": 0.06
+    }
+  ]
+}

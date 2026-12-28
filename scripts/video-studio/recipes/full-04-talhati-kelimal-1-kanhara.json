@@ -1,0 +1,596 @@
+{
+  "project": "full-04-talhati-kelimal-1-kanhara",
+  "mood": "nikunj_yugal",
+  "title": "वृन्दोपनिषद् — केलिमाल पद १ (तलहटी समाज गायन)",
+  "brand": {
+    "nameDevanagari": "वृन्दोपनिषद्",
+    "nameLatin": "VRINDOPNISHAD",
+    "motto": "वृन्दावन नित्य निकुंज रस",
+    "url": "BHAV.VRINDOPNISHAD.IN",
+    "officialLogoPath": "public/assets/icons/official-logo.svg"
+  },
+  "specs": {
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": "16:9",
+    "anamorphicLetterbox": {
+      "enabled": true,
+      "barHeightPx": 138,
+      "activeWidth": 1920,
+      "activeHeight": 804,
+      "barColor": "#000000"
+    },
+    "fps": 24,
+    "durationSeconds": 165.5,
+    "totalFrames": 3972,
+    "watermark": {
+      "logoPath": "public/assets/icons/official-logo.svg",
+      "text": "वृन्दोपनिषद्",
+      "position": "top-left-inside-active-frame",
+      "borderless": true,
+      "topPx": 156,
+      "leftPx": 48,
+      "inkColorOnLight": "#241914",
+      "inkColorOnDark": "#FFF4E0",
+      "opacity": 0.62,
+      "alwaysVisibleOnScenes": true
+    }
+  },
+  "typography": {
+    "displayDevanagari": {
+      "fontFamily": "'Rozha One', 'Noto Serif Devanagari', serif",
+      "googleFont": "Rozha+One"
+    },
+    "verseDevanagari": {
+      "fontFamily": "'Laila', 'Noto Serif Devanagari', serif",
+      "googleFont": "Laila:wght@400;500;600;700",
+      "fontSizeRangePx": [
+        46,
+        50
+      ]
+    },
+    "cinematicSerif": {
+      "fontFamily": "'Cinzel', 'Playfair Display', Georgia, serif",
+      "googleFont": "Cinzel:wght@400;500;600"
+    }
+  },
+  "globalEffects": {
+    "filmGrain": {
+      "enabled": false
+    },
+    "dustParticles": {
+      "enabled": false
+    },
+    "foregroundBlurredFoliage": {
+      "enabled": false
+    },
+    "shiningJugnus": {
+      "enabled": true,
+      "mode": "subtle-screen-glints",
+      "count": 6,
+      "blendMode": "screen",
+      "coreColor": "#FFFDF4",
+      "haloColors": [
+        "rgba(255, 240, 210, 0.42)",
+        "rgba(254, 215, 170, 0.16)",
+        "rgba(254, 215, 170, 0)"
+      ],
+      "sizePxRange": [
+        2,
+        4.5
+      ],
+      "daylightSuppression": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    },
+    "driftingLeavesAndPetals": {
+      "enabled": true,
+      "count": 4,
+      "types": [
+        "rose-petal",
+        "lotus-petal"
+      ],
+      "colors": [
+        "#FDBA74",
+        "#F9A8D4",
+        "#FFFDF4"
+      ],
+      "opacityRange": [
+        0.18,
+        0.3
+      ],
+      "noGiantBlobs": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    }
+  },
+  "audio": {
+    "primaryTrack": {
+      "path": "public/audio/albums/talhati-kelimal-1-kanhara.mp3",
+      "trackStartOffsetSeconds": 0.0,
+      "timelineStartSeconds": 0.0,
+      "timelineEndSeconds": 165.5,
+      "gain": 0.94,
+      "fadeInSeconds": 0.6,
+      "fadeOutSeconds": 2.8
+    },
+    "accentChime": {
+      "path": "public/audio/chimes/temple-bell.mp3",
+      "trackStartOffsetSeconds": 0.0,
+      "timelineStartSeconds": 0.2,
+      "timelineEndSeconds": 3.8,
+      "gain": 0.14,
+      "fadeInSeconds": 0.1,
+      "fadeOutSeconds": 1.6
+    }
+  },
+  "cues": [
+    {
+      "id": "cue-01",
+      "startSec": 4.4,
+      "endSec": 11.2,
+      "devanagari": "माई री सहज जोरी प्रगट भई ।"
+    },
+    {
+      "id": "cue-02",
+      "startSec": 11.4,
+      "endSec": 22.8,
+      "devanagari": "जोरी प्रगट भई, माई री सहज..."
+    },
+    {
+      "id": "cue-03",
+      "startSec": 23.0,
+      "endSec": 32.8,
+      "devanagari": "माई री सहज जोरी प्रगट भई ।"
+    },
+    {
+      "id": "cue-04",
+      "startSec": 33.2,
+      "endSec": 43.5,
+      "devanagari": "जु रंग की गौर स्याम घन दामिनि जैसें ॥"
+    },
+    {
+      "id": "cue-05",
+      "startSec": 43.8,
+      "endSec": 54.0,
+      "devanagari": "जु रंग की गौर स्याम घन दामिनि जैसें ॥"
+    },
+    {
+      "id": "cue-06",
+      "startSec": 54.4,
+      "endSec": 64.5,
+      "devanagari": "माई री सहज जोरी प्रगट भई ।"
+    },
+    {
+      "id": "cue-07",
+      "startSec": 65.0,
+      "endSec": 76.0,
+      "devanagari": "प्रथमहूँ हुती अबहूँ आगे हूँ रहिहै न टरिहै तैसें ।"
+    },
+    {
+      "id": "cue-08",
+      "startSec": 76.4,
+      "endSec": 86.5,
+      "devanagari": "अंग अंग की उजराई सुघराई चतुराई सुंदरता ऐसें ॥"
+    },
+    {
+      "id": "cue-09",
+      "startSec": 86.8,
+      "endSec": 97.5,
+      "devanagari": "माई री सहज जोरी प्रगट भई ।"
+    },
+    {
+      "id": "cue-10",
+      "startSec": 98.0,
+      "endSec": 107.5,
+      "devanagari": "माई री सहज जोरी प्रगट भई ।"
+    },
+    {
+      "id": "cue-11",
+      "startSec": 108.0,
+      "endSec": 118.5,
+      "devanagari": "श्रीहरिदास के स्वामी स्यामा कुंजबिहारी सम वैस वैसें ।"
+    },
+    {
+      "id": "cue-12",
+      "startSec": 118.8,
+      "endSec": 128.8,
+      "devanagari": "श्रीहरिदास के स्वामी स्यामा कुंजबिहारी सम वैस वैसें ।"
+    },
+    {
+      "id": "cue-13",
+      "startSec": 129.2,
+      "endSec": 149.8,
+      "devanagari": "माई री सहज जोरी प्रगट भई ।"
+    },
+    {
+      "id": "cue-14",
+      "startSec": 150.2,
+      "endSec": 159.5,
+      "devanagari": "माई री सहज जोरी प्रगट भई ॥"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-1-official-logo-intro",
+      "index": 1,
+      "startSeconds": 0.0,
+      "endSeconds": 4.4,
+      "background": {
+        "type": "pure-void-black",
+        "color": "#000000"
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 220,
+        "position": "center",
+        "offsetY": -72
+      },
+      "introParticles": {
+        "sweepInSeconds": [
+          0.8,
+          2.2
+        ],
+        "disperseOutSeconds": [
+          3.2,
+          4.4
+        ],
+        "colors": [
+          "#FFFBE6",
+          "#E8C97E",
+          "#C59B43"
+        ]
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkLatin",
+          "text": "VRINDOPNISHAD",
+          "font": "cinematicSerif",
+          "fontSizePx": 60,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 0.85,
+          "exitAtSeconds": 4.2
+        },
+        {
+          "role": "brandMottoDevanagari",
+          "text": "वृन्दावन नित्य निकुंज रस",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "color": "rgba(231, 213, 180, 0.82)",
+          "enterAtSeconds": 1.35,
+          "exitAtSeconds": 4.2
+        }
+      ]
+    },
+    {
+      "id": "scene-2-barsana-dawn-opening",
+      "index": 2,
+      "startSeconds": 3.3,
+      "endSeconds": 33.0,
+      "textTone": "dark",
+      "watermarkColor": "#241914",
+      "image": {
+        "path": "scratch/production-videos/assets/barsana-shriji-mahal-sunrise.webp",
+        "naturalSize": "1792x1024",
+        "objectPosition": "50% 48%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1.0,
+        "scaleEnd": 1.035
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 110,
+        "topPx": 460,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(255,251,244,0.82) 0%, rgba(255,245,228,0.44) 48%, rgba(255,245,228,0) 76%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "माई री सहज जोरी प्रगट भई ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 48,
+          "fontWeight": 500,
+          "color": "#2A1F1B",
+          "textGlow": "0 1px 16px rgba(255,250,242,0.55)",
+          "enterAtSeconds": 4.4,
+          "exitAtSeconds": 11.2
+        },
+        {
+          "role": "lyric-2",
+          "text": "जोरी प्रगट भई, माई री सहज...",
+          "font": "verseDevanagari",
+          "fontSizePx": 48,
+          "fontWeight": 500,
+          "color": "#2A1F1B",
+          "textGlow": "0 1px 16px rgba(255,250,242,0.55)",
+          "enterAtSeconds": 11.4,
+          "exitAtSeconds": 22.8
+        },
+        {
+          "role": "lyric-3",
+          "text": "माई री सहज जोरी प्रगट भई ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 48,
+          "fontWeight": 500,
+          "color": "#2A1F1B",
+          "textGlow": "0 1px 16px rgba(255,250,242,0.55)",
+          "enterAtSeconds": 23.0,
+          "exitAtSeconds": 32.8
+        }
+      ]
+    },
+    {
+      "id": "scene-3-yugal-sunset-gaur-syam",
+      "index": 3,
+      "startSeconds": 32.0,
+      "endSeconds": 64.8,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/yugal-sunset-silhouette.webp",
+        "naturalSize": "1792x1024",
+        "objectPosition": "45% 48%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1.0,
+        "scaleEnd": 1.035
+      },
+      "textRegion": {
+        "side": "right",
+        "leftPx": 1060,
+        "topPx": 455,
+        "sunlitFlare": "radial-gradient(ellipse at 74% 52%, rgba(36,12,24,0.52) 0%, rgba(36,12,24,0.22) 52%, rgba(36,12,24,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-4",
+          "text": "जु रंग की गौर स्याम\nघन दामिनि जैसें ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 500,
+          "color": "#EFE8D8",
+          "textGlow": "0 2px 18px rgba(0,0,0,0.48)",
+          "enterAtSeconds": 33.2,
+          "exitAtSeconds": 43.5
+        },
+        {
+          "role": "lyric-5",
+          "text": "जु रंग की गौर स्याम\nघन दामिनि जैसें ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 500,
+          "color": "#EFE8D8",
+          "textGlow": "0 2px 18px rgba(0,0,0,0.48)",
+          "enterAtSeconds": 43.8,
+          "exitAtSeconds": 54.0
+        },
+        {
+          "role": "lyric-6",
+          "text": "माई री सहज जोरी प्रगट भई ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 48,
+          "fontWeight": 500,
+          "color": "#EFE8D8",
+          "textGlow": "0 2px 18px rgba(0,0,0,0.48)",
+          "enterAtSeconds": 54.4,
+          "exitAtSeconds": 64.5
+        }
+      ]
+    },
+    {
+      "id": "scene-4-yugal-tender-closeup",
+      "index": 4,
+      "startSeconds": 63.8,
+      "endSeconds": 97.8,
+      "textTone": "dark",
+      "watermarkColor": "#241914",
+      "image": {
+        "path": "scratch/production-videos/assets/yugal-tender-closeup.webp",
+        "naturalSize": "1792x1024",
+        "objectPosition": "50% 42%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1.0,
+        "scaleEnd": 1.035
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 110,
+        "topPx": 455,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(255,251,244,0.84) 0%, rgba(255,245,228,0.46) 48%, rgba(255,245,228,0) 76%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-7",
+          "text": "प्रथमहूँ हुती अबहूँ\nआगे हूँ रहिहै न टरिहै तैसें ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 500,
+          "color": "#2A1F1B",
+          "textGlow": "0 1px 16px rgba(255,250,242,0.55)",
+          "enterAtSeconds": 65.0,
+          "exitAtSeconds": 76.0
+        },
+        {
+          "role": "lyric-8",
+          "text": "अंग अंग की उजराई सुघराई\nचतुराई सुंदरता ऐसें ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 500,
+          "color": "#2A1F1B",
+          "textGlow": "0 1px 16px rgba(255,250,242,0.55)",
+          "enterAtSeconds": 76.4,
+          "exitAtSeconds": 86.5
+        },
+        {
+          "role": "lyric-9",
+          "text": "माई री सहज जोरी प्रगट भई ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 48,
+          "fontWeight": 500,
+          "color": "#2A1F1B",
+          "textGlow": "0 1px 16px rgba(255,250,242,0.55)",
+          "enterAtSeconds": 86.8,
+          "exitAtSeconds": 97.5
+        }
+      ]
+    },
+    {
+      "id": "scene-5-yugal-jhula-swing",
+      "index": 5,
+      "startSeconds": 96.8,
+      "endSeconds": 129.0,
+      "textTone": "dark",
+      "watermarkColor": "#241914",
+      "image": {
+        "path": "scratch/production-videos/assets/yugal-jhula-swing.webp",
+        "naturalSize": "1792x1024",
+        "objectPosition": "55% 48%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1.0,
+        "scaleEnd": 1.035
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 110,
+        "topPx": 455,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(255,251,244,0.84) 0%, rgba(255,245,228,0.46) 48%, rgba(255,245,228,0) 76%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-10",
+          "text": "माई री सहज जोरी प्रगट भई ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 48,
+          "fontWeight": 500,
+          "color": "#2A1F1B",
+          "textGlow": "0 1px 16px rgba(255,250,242,0.55)",
+          "enterAtSeconds": 98.0,
+          "exitAtSeconds": 107.5
+        },
+        {
+          "role": "lyric-11",
+          "text": "श्रीहरिदास के स्वामी स्यामा\nकुंजबिहारी सम वैस वैसें ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 500,
+          "color": "#2A1F1B",
+          "textGlow": "0 1px 16px rgba(255,250,242,0.55)",
+          "enterAtSeconds": 108.0,
+          "exitAtSeconds": 118.5
+        },
+        {
+          "role": "lyric-12",
+          "text": "श्रीहरिदास के स्वामी स्यामा\nकुंजबिहारी सम वैस वैसें ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 500,
+          "color": "#2A1F1B",
+          "textGlow": "0 1px 16px rgba(255,250,242,0.55)",
+          "enterAtSeconds": 118.8,
+          "exitAtSeconds": 128.8
+        }
+      ]
+    },
+    {
+      "id": "scene-6-radiant-radha-finale",
+      "index": 6,
+      "startSeconds": 128.0,
+      "endSeconds": 160.2,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/radiant-radha-lotus.webp",
+        "naturalSize": "1672x941",
+        "objectPosition": "55% 45%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1.0,
+        "scaleEnd": 1.035
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 115,
+        "topPx": 460,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(42,12,20,0.52) 0%, rgba(42,12,20,0.22) 52%, rgba(42,12,20,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-13",
+          "text": "माई री सहज जोरी प्रगट भई ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 48,
+          "fontWeight": 500,
+          "color": "#EFE8D8",
+          "textGlow": "0 2px 18px rgba(0,0,0,0.48)",
+          "enterAtSeconds": 129.2,
+          "exitAtSeconds": 149.8
+        },
+        {
+          "role": "lyric-14",
+          "text": "माई री सहज जोरी प्रगट भई ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 48,
+          "fontWeight": 500,
+          "color": "#EFE8D8",
+          "textGlow": "0 2px 18px rgba(0,0,0,0.48)",
+          "enterAtSeconds": 150.2,
+          "exitAtSeconds": 159.5
+        }
+      ]
+    },
+    {
+      "id": "scene-7-clean-bhav-outro",
+      "index": 7,
+      "startSeconds": 159.0,
+      "endSeconds": 165.5,
+      "watermarkColor": "#E8C97E",
+      "background": {
+        "type": "serene-outro-void",
+        "color": "#0A0406",
+        "softBokehImage": {
+          "path": "scratch/production-videos/assets/yugal-sunset-silhouette.webp",
+          "opacity": 0.16,
+          "blurPx": 26,
+          "brightness": 0.5
+        }
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 150,
+        "position": "center",
+        "offsetY": -110
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkDevanagari",
+          "text": "वृन्दोपनिषद्",
+          "font": "displayDevanagari",
+          "fontSizePx": 92,
+          "color": "#FFFDF9",
+          "enterAtSeconds": 160.1
+        },
+        {
+          "role": "domainLine",
+          "text": "BHAV.VRINDOPNISHAD.IN",
+          "font": "cinematicSerif",
+          "fontSizePx": 26,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 160.7
+        }
+      ]
+    }
+  ]
+}

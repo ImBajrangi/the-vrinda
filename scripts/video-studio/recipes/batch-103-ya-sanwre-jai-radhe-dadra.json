@@ -1,0 +1,639 @@
+{
+  "project": "batch-ya-sanwre-jai-radhe-dadra",
+  "mood": "barsana_sandhya",
+  "alignmentSource": "whisper-cpp-large-v3-turbo-metal",
+  "title": "वृन्दोपनिषद् — या साँवरे सों मैं प्रीति लगाई",
+  "brand": {
+    "nameDevanagari": "वृन्दोपनिषद्",
+    "nameLatin": "VRINDOPNISHAD",
+    "motto": "वृन्दावन नित्य निकुंज रस",
+    "url": "BHAV.VRINDOPNISHAD.IN",
+    "officialLogoPath": "public/assets/icons/official-logo.svg"
+  },
+  "specs": {
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": "16:9",
+    "anamorphicLetterbox": {
+      "enabled": false,
+      "barHeightPx": 0,
+      "activeWidth": 1920,
+      "activeHeight": 1080,
+      "barColor": "#000000"
+    },
+    "fps": 24,
+    "durationSeconds": 161.6,
+    "totalFrames": 3878,
+    "cinemaStyle": "poetic-silk",
+    "ragaWhisper": "राग पहाड़ी-बिलावल • श्री नारायण स्वामी जी · श्री ललित किशोरी देव जी",
+    "watermark": {
+      "logoPath": "public/assets/icons/official-logo.svg",
+      "text": "वृन्दोपनिषद्",
+      "position": "top-left-inside-active-frame",
+      "borderless": true,
+      "topPx": 32,
+      "leftPx": 40,
+      "inkColorOnLight": "#241914",
+      "inkColorOnDark": "#FFF4E0",
+      "opacity": 0.62,
+      "alwaysVisibleOnScenes": true
+    }
+  },
+  "typography": {
+    "displayDevanagari": {
+      "fontFamily": "'Rozha One', 'Noto Serif Devanagari', serif",
+      "googleFont": "Rozha+One"
+    },
+    "verseDevanagari": {
+      "fontFamily": "'Laila', 'Noto Serif Devanagari', serif",
+      "googleFont": "Laila:wght@400;500;600;700",
+      "fontSizeRangePx": [
+        46,
+        50
+      ]
+    },
+    "cinematicSerif": {
+      "fontFamily": "'Cinzel', 'Playfair Display', Georgia, serif",
+      "googleFont": "Cinzel:wght@400;500;600"
+    }
+  },
+  "globalEffects": {
+    "filmGrain": {
+      "enabled": false
+    },
+    "dustParticles": {
+      "enabled": false
+    },
+    "foregroundBlurredFoliage": {
+      "enabled": false
+    },
+    "shiningJugnus": {
+      "enabled": true,
+      "mode": "subtle-screen-glints",
+      "count": 5,
+      "blendMode": "screen",
+      "coreColor": "#FFF8DC",
+      "haloColors": [
+        "rgba(254, 240, 138, 0.52)",
+        "rgba(245, 180, 60, 0.16)",
+        "rgba(245, 180, 60, 0)"
+      ],
+      "sizePxRange": [
+        2,
+        4.5
+      ],
+      "daylightSuppression": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    },
+    "driftingLeavesAndPetals": {
+      "enabled": true,
+      "count": 4,
+      "types": [
+        "lotus-petal"
+      ],
+      "colors": [
+        "#F9A8D4",
+        "#FDE2E4"
+      ],
+      "opacityRange": [
+        0.16,
+        0.28
+      ],
+      "noGiantBlobs": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    }
+  },
+  "audio": {
+    "primaryTrack": {
+      "path": "public/audio/rasik-sant-mahamilan/w9-03-ya-sanwre-jai-radhe-dadra.mp3",
+      "trackStartOffsetSeconds": 0,
+      "timelineStartSeconds": 3.4,
+      "timelineEndSeconds": 156.4,
+      "gain": 0.94,
+      "fadeInSeconds": 0.35,
+      "fadeOutSeconds": 1.8
+    }
+  },
+  "cues": [
+    {
+      "id": "cue-01",
+      "startSec": 3.99,
+      "endSec": 12.99,
+      "devanagari": "या साँवरे सों मैं\nप्रीति लगाई, कुल कलंक\nते नाहिं डरूँगी।"
+    },
+    {
+      "id": "cue-02",
+      "startSec": 14.5,
+      "endSec": 23.5,
+      "devanagari": "या साँवरे सों मैं\nप्रीति लगाई, कुल कलंक\nते नाहिं डरूँगी।"
+    },
+    {
+      "id": "cue-03",
+      "startSec": 26.47,
+      "endSec": 29.2,
+      "devanagari": "अब तो करूं अपने मन भाई"
+    },
+    {
+      "id": "cue-04",
+      "startSec": 29.84,
+      "endSec": 36.7,
+      "devanagari": "बीच बजार पुकार कहूं मैं\nचाहे करो तुम कोटी बुराई"
+    },
+    {
+      "id": "cue-05",
+      "startSec": 37.32,
+      "endSec": 44.11,
+      "devanagari": "लाज म्रजाद मिली ओरन को\nप्रदु मुसिकान मेरे बटराई"
+    },
+    {
+      "id": "cue-06",
+      "startSec": 44.84,
+      "endSec": 51.59,
+      "devanagari": "दिन देखे मन मोहन को मुख\nमोही लगत त्रिभुवन दुखदाई"
+    },
+    {
+      "id": "cue-07",
+      "startSec": 52.34,
+      "endSec": 59.44,
+      "devanagari": "नारायण तिनकूँ सब फीको,\nजिन चाखी यह रूप मिठाई।"
+    },
+    {
+      "id": "cue-08",
+      "startSec": 60.3,
+      "endSec": 67.86,
+      "devanagari": "या साँवरे सों मैं\nप्रीति लगाई, कुल कलंक\nते नाहिं डरूँगी।"
+    },
+    {
+      "id": "cue-09",
+      "startSec": 68.86,
+      "endSec": 75.86,
+      "devanagari": "जै राधे मेरी प्रान\nअधार, श्रीकुंजबिहारिनि\nललितकिसोरी छिन छिन"
+    },
+    {
+      "id": "cue-10",
+      "startSec": 76.4,
+      "endSec": 83.86,
+      "devanagari": "जै राधे मेरी प्रान\nअधार, श्रीकुंजबिहारिनि\nललितकिसोरी छिन छिन"
+    },
+    {
+      "id": "cue-11",
+      "startSec": 84.7,
+      "endSec": 91.74,
+      "devanagari": "अदभुत रंगर अदभुत रंगर\nउपरस वर्शत महा प्रेमत सुख"
+    },
+    {
+      "id": "cue-12",
+      "startSec": 92.12,
+      "endSec": 93.4,
+      "devanagari": "को सार"
+    },
+    {
+      "id": "cue-13",
+      "startSec": 93.52,
+      "endSec": 100.48,
+      "devanagari": "सहज सनेही सहज आनंद निधी\nसहज रसित प्रीतम औरहा"
+    },
+    {
+      "id": "cue-14",
+      "startSec": 100.76,
+      "endSec": 107.88,
+      "devanagari": "जै राधे मेरी प्रान\nअधार, श्रीकुंजबिहारिनि\nललितकिसोरी छिन छिन"
+    },
+    {
+      "id": "cue-15",
+      "startSec": 108.16,
+      "endSec": 115.8,
+      "devanagari": "जै राधे मेरी प्रान\nअधार, श्रीकुंजबिहारिनि\nललितकिसोरी छिन छिन"
+    },
+    {
+      "id": "cue-16",
+      "startSec": 116.12,
+      "endSec": 123.1,
+      "devanagari": "नारायण तिनकूँ सब फीको,\nजिन चाखी यह रूप मिठाई।"
+    },
+    {
+      "id": "cue-17",
+      "startSec": 124,
+      "endSec": 131.38,
+      "devanagari": "जै राधे मेरी प्रान\nअधार, श्रीकुंजबिहारिनि\nललितकिसोरी छिन छिन"
+    },
+    {
+      "id": "cue-18",
+      "startSec": 146.18,
+      "endSec": 154.83,
+      "devanagari": "कर दो, कर दो, कर दो."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-1-official-logo-intro",
+      "index": 1,
+      "startSeconds": 0,
+      "endSeconds": 3.8,
+      "background": {
+        "type": "pure-void-black",
+        "color": "#000000"
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 220,
+        "position": "center",
+        "offsetY": -72
+      },
+      "introParticles": {
+        "sweepInSeconds": [
+          0.65,
+          1.85
+        ],
+        "disperseOutSeconds": [
+          2.75,
+          3.8
+        ],
+        "colors": [
+          "#FFFBE6",
+          "#E8C97E",
+          "#C59B43"
+        ]
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkLatin",
+          "text": "VRINDOPNISHAD",
+          "font": "cinematicSerif",
+          "fontSizePx": 60,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 0.7,
+          "exitAtSeconds": 3.65
+        },
+        {
+          "role": "brandMottoDevanagari",
+          "text": "वृन्दावन नित्य निकुंज रस",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "color": "rgba(231, 213, 180, 0.82)",
+          "enterAtSeconds": 1.15,
+          "exitAtSeconds": 3.65
+        }
+      ]
+    },
+    {
+      "id": "scene-2-pin-b2-shyam-golden-halo",
+      "index": 2,
+      "startSeconds": 3.3,
+      "endSeconds": 41.42,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b2-shyam-golden-halo.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "या साँवरे सों मैं\nप्रीति लगाई, कुल कलंक\nते नाहिं डरूँगी।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4DF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 3.99,
+          "exitAtSeconds": 12.99
+        },
+        {
+          "role": "lyric-2",
+          "text": "या साँवरे सों मैं\nप्रीति लगाई, कुल कलंक\nते नाहिं डरूँगी।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4DF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 14.5,
+          "exitAtSeconds": 23.5
+        },
+        {
+          "role": "lyric-3",
+          "text": "अब तो करूं अपने मन भाई",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4DF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 26.47,
+          "exitAtSeconds": 29.2
+        },
+        {
+          "role": "lyric-4",
+          "text": "बीच बजार पुकार कहूं मैं\nचाहे करो तुम कोटी बुराई",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4DF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 29.84,
+          "exitAtSeconds": 36.7
+        },
+        {
+          "role": "lyric-5",
+          "text": "लाज म्रजाद मिली ओरन को\nप्रदु मुसिकान मेरे बटराई",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4DF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 37.32,
+          "exitAtSeconds": 41.27
+        }
+      ]
+    },
+    {
+      "id": "scene-3-pin-b4-yugal-hands-gold-blossoms",
+      "index": 3,
+      "startSeconds": 40.22,
+      "endSeconds": 79.55,
+      "textTone": "dark",
+      "watermarkColor": "#241914",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b4-yugal-hands-gold-blossoms.webp",
+        "objectPosition": "50% 20%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(255,249,240,0.68) 0%, rgba(255,249,240,0.32) 52%, rgba(255,249,240,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "दिन देखे मन मोहन को मुख\nमोही लगत त्रिभुवन दुखदाई",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2E1612",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 44.84,
+          "exitAtSeconds": 51.59
+        },
+        {
+          "role": "lyric-2",
+          "text": "नारायण तिनकूँ सब फीको,\nजिन चाखी यह रूप मिठाई।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2E1612",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 52.34,
+          "exitAtSeconds": 59.44
+        },
+        {
+          "role": "lyric-3",
+          "text": "या साँवरे सों मैं\nप्रीति लगाई, कुल कलंक\nते नाहिं डरूँगी।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2E1612",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 60.3,
+          "exitAtSeconds": 67.86
+        },
+        {
+          "role": "lyric-4",
+          "text": "जै राधे मेरी प्रान\nअधार, श्रीकुंजबिहारिनि\nललितकिसोरी छिन छिन",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2E1612",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 68.86,
+          "exitAtSeconds": 75.86
+        }
+      ]
+    },
+    {
+      "id": "scene-4-pin-b3-radha-pink-matki-glow",
+      "index": 4,
+      "startSeconds": 78.35,
+      "endSeconds": 117.67,
+      "textTone": "dark",
+      "watermarkColor": "#241914",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b3-radha-pink-matki-glow.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(255,249,240,0.68) 0%, rgba(255,249,240,0.32) 52%, rgba(255,249,240,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "जै राधे मेरी प्रान\nअधार, श्रीकुंजबिहारिनि\nललितकिसोरी छिन छिन",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#3D1024",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 78.5,
+          "exitAtSeconds": 83.86
+        },
+        {
+          "role": "lyric-2",
+          "text": "अदभुत रंगर अदभुत रंगर\nउपरस वर्शत महा प्रेमत सुख",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#3D1024",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 84.7,
+          "exitAtSeconds": 91.74
+        },
+        {
+          "role": "lyric-3",
+          "text": "को सार",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#3D1024",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 92.12,
+          "exitAtSeconds": 93.4
+        },
+        {
+          "role": "lyric-4",
+          "text": "सहज सनेही सहज आनंद निधी\nसहज रसित प्रीतम औरहा",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#3D1024",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 93.52,
+          "exitAtSeconds": 100.48
+        },
+        {
+          "role": "lyric-5",
+          "text": "जै राधे मेरी प्रान\nअधार, श्रीकुंजबिहारिनि\nललितकिसोरी छिन छिन",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#3D1024",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 100.76,
+          "exitAtSeconds": 107.88
+        },
+        {
+          "role": "lyric-6",
+          "text": "जै राधे मेरी प्रान\nअधार, श्रीकुंजबिहारिनि\nललितकिसोरी छिन छिन",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#3D1024",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 108.16,
+          "exitAtSeconds": 115.8
+        }
+      ]
+    },
+    {
+      "id": "scene-5-pin-radha-twirl-festive",
+      "index": 5,
+      "startSeconds": 116.47,
+      "endSeconds": 156.4,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-radha-twirl-festive.webp",
+        "objectPosition": "50% 25%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "नारायण तिनकूँ सब फीको,\nजिन चाखी यह रूप मिठाई।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5EB",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 116.62,
+          "exitAtSeconds": 123.1
+        },
+        {
+          "role": "lyric-2",
+          "text": "जै राधे मेरी प्रान\nअधार, श्रीकुंजबिहारिनि\nललितकिसोरी छिन छिन",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5EB",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 124,
+          "exitAtSeconds": 131.38
+        },
+        {
+          "role": "lyric-3",
+          "text": "कर दो, कर दो, कर दो.",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5EB",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 146.18,
+          "exitAtSeconds": 154.83
+        }
+      ]
+    },
+    {
+      "id": "scene-6-clean-bhav-outro",
+      "index": 6,
+      "startSeconds": 155.8,
+      "endSeconds": 161.6,
+      "watermarkColor": "#E8C97E",
+      "background": {
+        "type": "serene-outro-void",
+        "color": "#12080B",
+        "softBokehImage": {
+          "path": "scratch/production-videos/assets/pinterest-plates/pin-radha-twirl-festive.webp",
+          "opacity": 0.16,
+          "blurPx": 26,
+          "brightness": 0.5
+        }
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 150,
+        "position": "center",
+        "offsetY": -110
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkDevanagari",
+          "text": "वृन्दोपनिषद्",
+          "font": "displayDevanagari",
+          "fontSizePx": 92,
+          "color": "#FFFDF9",
+          "enterAtSeconds": 157
+        },
+        {
+          "role": "domainLine",
+          "text": "BHAV.VRINDOPNISHAD.IN",
+          "font": "cinematicSerif",
+          "fontSizePx": 26,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 157.6
+        }
+      ]
+    }
+  ]
+}

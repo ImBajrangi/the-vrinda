@@ -189,7 +189,6 @@ async function main() {
       'https://bhav.vrindopnishad.in/ritual/shri-radha-kripa-kataksha-stotram',
       'https://bhav.vrindopnishad.in/ritual/shri-ramraksha-stotram',
       'https://bhav.vrindopnishad.in/ritual/kaila-devi',
-      'https://bhav.vrindopnishad.in/story/dwadash-mahabhagwat-yamraj',
       'https://bhav.vrindopnishad.in/bio/goswami-viththalnath-ji',
       'https://bhav.vrindopnishad.in/place/vanshivat-bhandirvan',
       'https://bhav.vrindopnishad.in/place/sudama-kuti-vrindavan',

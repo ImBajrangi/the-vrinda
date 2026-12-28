@@ -1,0 +1,115 @@
+{
+  "slug": "kamal-mukh-dekhat-kon-aghaay",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 195.28,
+  "alignedAt": "2026-12-25T10:23:28.552Z",
+  "cueCount": 15,
+  "canonicalMatchCount": 14,
+  "cues": [
+    {
+      "startSec": 10.14,
+      "endSec": 17.64,
+      "devanagari": "कमल मुख देखत कोन अघाय।",
+      "matchedCanonical": true,
+      "similarity": 1.03
+    },
+    {
+      "startSec": 17.88,
+      "endSec": 26.88,
+      "devanagari": "कमल मुख देखत कोन अघाय।",
+      "matchedCanonical": true,
+      "similarity": 0.87
+    },
+    {
+      "startSec": 30.36,
+      "endSec": 39.36,
+      "devanagari": "सुनरी सखी लोचन अलि मेरे, मुदित रहै अरुझाय॥१॥",
+      "matchedCanonical": true,
+      "similarity": 0.64
+    },
+    {
+      "startSec": 39.5,
+      "endSec": 46.1,
+      "devanagari": "सुनरी सखी लोचन अलि मेरे, मुदित रहै अरुझाय॥१॥",
+      "matchedCanonical": true,
+      "similarity": 0.58
+    },
+    {
+      "startSec": 46.22,
+      "endSec": 55.22,
+      "devanagari": "सुनरी सखी लोचन अलि मेरे, मुदित रहै अरुझाय॥१॥",
+      "matchedCanonical": true,
+      "similarity": 0.41
+    },
+    {
+      "startSec": 58.14,
+      "endSec": 65.12,
+      "devanagari": "सुनरी सखी लोचन अलि मेरे, मुदित रहै अरुझाय॥१॥",
+      "matchedCanonical": true,
+      "similarity": 0.58
+    },
+    {
+      "startSec": 73.84,
+      "endSec": 81.34,
+      "devanagari": "कमल मुख देखत कोन अघाय।",
+      "matchedCanonical": true,
+      "similarity": 0.63
+    },
+    {
+      "startSec": 81.64,
+      "endSec": 90.64,
+      "devanagari": "कमल मुख देखत कोन अघाय।",
+      "matchedCanonical": true,
+      "similarity": 0.87
+    },
+    {
+      "startSec": 111.7,
+      "endSec": 119.2,
+      "devanagari": "मुक्ता माल श्याम उर ऊपर, मनु फूली वनराय।",
+      "matchedCanonical": true,
+      "similarity": 0.52
+    },
+    {
+      "startSec": 127.87,
+      "endSec": 138.02,
+      "devanagari": "मुक्ता माल श्याम उर ऊपर, मनु फूली वनराय।",
+      "matchedCanonical": true,
+      "similarity": 0.85
+    },
+    {
+      "startSec": 145.02,
+      "endSec": 152.52,
+      "devanagari": "गोवर्धन धर के अंग अंग पर, कृष्णदास बल जाय॥२॥",
+      "matchedCanonical": true,
+      "similarity": 0.73
+    },
+    {
+      "startSec": 152.93,
+      "endSec": 155.94,
+      "devanagari": "दास बल जार",
+      "matchedCanonical": false,
+      "similarity": 0.32
+    },
+    {
+      "startSec": 156.06,
+      "endSec": 163.74,
+      "devanagari": "गोवर्धन धर के अंग अंग पर, कृष्णदास बल जाय॥२॥",
+      "matchedCanonical": true,
+      "similarity": 0.43
+    },
+    {
+      "startSec": 163.87,
+      "endSec": 172.87,
+      "devanagari": "कमल मुख देखत कोन अघाय।",
+      "matchedCanonical": true,
+      "similarity": 0.87
+    },
+    {
+      "startSec": 176.88,
+      "endSec": 185.88,
+      "devanagari": "कमल मुख देखत कोन अघाय।",
+      "matchedCanonical": true,
+      "similarity": 0.97
+    }
+  ]
+}

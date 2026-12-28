@@ -1,0 +1,157 @@
+{
+  "slug": "sune-ri-maine-nirbal-ke-bal-ram",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 226.16,
+  "alignedAt": "2026-12-24T15:52:36.402Z",
+  "cueCount": 21,
+  "canonicalMatchCount": 19,
+  "cues": [
+    {
+      "startSec": 8.5,
+      "endSec": 16,
+      "devanagari": "सुने री मैंने निरबल के बल राम।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 17.34,
+      "endSec": 26.34,
+      "devanagari": "सुने री मैंने निरबल के बल राम।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 40.79,
+      "endSec": 48.29,
+      "devanagari": "पिछली साख भरूँ सन्तन की, अड़े सँवारे काम॥",
+      "matchedCanonical": true,
+      "similarity": 0.91
+    },
+    {
+      "startSec": 48.81,
+      "endSec": 57.08,
+      "devanagari": "सुने री मैंने निरबल के बल राम।",
+      "matchedCanonical": true,
+      "similarity": 0.79
+    },
+    {
+      "startSec": 59.35,
+      "endSec": 66,
+      "devanagari": "जब लगि गज बल अपनो बरत्यो, नेक सरो नहिं काम।",
+      "matchedCanonical": true,
+      "similarity": 0.75
+    },
+    {
+      "startSec": 66.27,
+      "endSec": 70,
+      "devanagari": "जब लगि गज बल अपनो बरत्यो, नेक सरो नहिं काम।",
+      "matchedCanonical": true,
+      "similarity": 0.82
+    },
+    {
+      "startSec": 70.37,
+      "endSec": 79,
+      "devanagari": "निरबल ह्वै बलराम पुकार्यो, आये आधे नाम॥",
+      "matchedCanonical": true,
+      "similarity": 0.77
+    },
+    {
+      "startSec": 81.52,
+      "endSec": 90.52,
+      "devanagari": "सुने री मैंने निरबल के बल राम।",
+      "matchedCanonical": true,
+      "similarity": 0.38
+    },
+    {
+      "startSec": 92.11,
+      "endSec": 101.11,
+      "devanagari": "सुने री मैंने निरबल के बल राम।",
+      "matchedCanonical": true,
+      "similarity": 0.82
+    },
+    {
+      "startSec": 123.62,
+      "endSec": 131.12,
+      "devanagari": "दुस्सासन की भुजा थकित भई, बसन रूप भये श्याम॥",
+      "matchedCanonical": true,
+      "similarity": 0.71
+    },
+    {
+      "startSec": 132.48,
+      "endSec": 139.54,
+      "devanagari": "बसन रूप भएशाम नाम से",
+      "matchedCanonical": false,
+      "similarity": 0.32
+    },
+    {
+      "startSec": 139.66,
+      "endSec": 145.02,
+      "devanagari": "सुने री मैंने निरबल के बल राम।",
+      "matchedCanonical": true,
+      "similarity": 0.57
+    },
+    {
+      "startSec": 145.45,
+      "endSec": 152.66,
+      "devanagari": "सुने री मैंने निरबल के बल राम।",
+      "matchedCanonical": true,
+      "similarity": 0.8
+    },
+    {
+      "startSec": 153.59,
+      "endSec": 163.76,
+      "devanagari": "अपबल तपबल और बाहुबल, चौथो है बल दाम।",
+      "matchedCanonical": true,
+      "similarity": 0.56
+    },
+    {
+      "startSec": 165.61,
+      "endSec": 171.94,
+      "devanagari": "अपबल तपबल और बाहुबल, चौथो है बल दाम।",
+      "matchedCanonical": true,
+      "similarity": 0.8
+    },
+    {
+      "startSec": 172.45,
+      "endSec": 177.57,
+      "devanagari": "अपबल तपबल और बाहुबल, चौथो है बल दाम।",
+      "matchedCanonical": true,
+      "similarity": 0.38
+    },
+    {
+      "startSec": 177.69,
+      "endSec": 185.23,
+      "devanagari": "सूर किसोर कृपा ते सब बल, हारे को हरिनाम॥",
+      "matchedCanonical": true,
+      "similarity": 0.84
+    },
+    {
+      "startSec": 185.35,
+      "endSec": 190.73,
+      "devanagari": "सूर किसोर कृपा ते सब बल, हारे को हरिनाम॥",
+      "matchedCanonical": true,
+      "similarity": 0.53
+    },
+    {
+      "startSec": 191.16,
+      "endSec": 198.26,
+      "devanagari": "सुने री मैंने निरबल के बल राम।",
+      "matchedCanonical": true,
+      "similarity": 0.47
+    },
+    {
+      "startSec": 198.63,
+      "endSec": 203.26,
+      "devanagari": "सुने री मैंने निरबल के बल राम।",
+      "matchedCanonical": true,
+      "similarity": 0.82
+    },
+    {
+      "startSec": 218.59,
+      "endSec": 226.04,
+      "devanagari": "झाल झाल",
+      "matchedCanonical": false,
+      "similarity": 0.06
+    }
+  ]
+}

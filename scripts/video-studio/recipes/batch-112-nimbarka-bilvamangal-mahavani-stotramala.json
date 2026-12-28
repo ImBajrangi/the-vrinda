@@ -1,0 +1,729 @@
+{
+  "project": "batch-nimbarka-bilvamangal-mahavani-stotramala",
+  "mood": "prabhat",
+  "alignmentSource": "whisper-cpp-large-v3-turbo-metal",
+  "title": "वृन्दोपनिषद् — प्रातःस्मरण × कृष्णकर्णामृतम् × महावाणी",
+  "brand": {
+    "nameDevanagari": "वृन्दोपनिषद्",
+    "nameLatin": "VRINDOPNISHAD",
+    "motto": "वृन्दावन नित्य निकुंज रस",
+    "url": "BHAV.VRINDOPNISHAD.IN",
+    "officialLogoPath": "public/assets/icons/official-logo.svg"
+  },
+  "specs": {
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": "16:9",
+    "anamorphicLetterbox": {
+      "enabled": false,
+      "barHeightPx": 0,
+      "activeWidth": 1920,
+      "activeHeight": 1080,
+      "barColor": "#000000"
+    },
+    "fps": 24,
+    "durationSeconds": 231.5,
+    "totalFrames": 5556,
+    "cinemaStyle": "poetic-silk",
+    "ragaWhisper": "राग अहीर भैरव-बिलावल • निम्बार्काचार्य · बिल्वमंगल · हरिव्यास देवाचार्य · वेदव्यास",
+    "watermark": {
+      "logoPath": "public/assets/icons/official-logo.svg",
+      "text": "वृन्दोपनिषद्",
+      "position": "top-left-inside-active-frame",
+      "borderless": true,
+      "topPx": 32,
+      "leftPx": 40,
+      "inkColorOnLight": "#241914",
+      "inkColorOnDark": "#FFF4E0",
+      "opacity": 0.62,
+      "alwaysVisibleOnScenes": true
+    }
+  },
+  "typography": {
+    "displayDevanagari": {
+      "fontFamily": "'Rozha One', 'Noto Serif Devanagari', serif",
+      "googleFont": "Rozha+One"
+    },
+    "verseDevanagari": {
+      "fontFamily": "'Laila', 'Noto Serif Devanagari', serif",
+      "googleFont": "Laila:wght@400;500;600;700",
+      "fontSizeRangePx": [
+        46,
+        50
+      ]
+    },
+    "cinematicSerif": {
+      "fontFamily": "'Cinzel', 'Playfair Display', Georgia, serif",
+      "googleFont": "Cinzel:wght@400;500;600"
+    }
+  },
+  "globalEffects": {
+    "filmGrain": {
+      "enabled": false
+    },
+    "dustParticles": {
+      "enabled": false
+    },
+    "foregroundBlurredFoliage": {
+      "enabled": false
+    },
+    "shiningJugnus": {
+      "enabled": true,
+      "mode": "subtle-screen-glints",
+      "count": 5,
+      "blendMode": "screen",
+      "coreColor": "#FFF8DC",
+      "haloColors": [
+        "rgba(254, 240, 138, 0.52)",
+        "rgba(245, 180, 60, 0.16)",
+        "rgba(245, 180, 60, 0)"
+      ],
+      "sizePxRange": [
+        2,
+        4.5
+      ],
+      "daylightSuppression": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    },
+    "driftingLeavesAndPetals": {
+      "enabled": true,
+      "count": 4,
+      "types": [
+        "lotus-petal"
+      ],
+      "colors": [
+        "#FDE68A",
+        "#E2E8F0"
+      ],
+      "opacityRange": [
+        0.16,
+        0.28
+      ],
+      "noGiantBlobs": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    }
+  },
+  "audio": {
+    "primaryTrack": {
+      "path": "public/audio/divya-ashtakam-mahasankalan/w10-07-nimbarka-bilvamangal-stotra.mp3",
+      "trackStartOffsetSeconds": 0,
+      "timelineStartSeconds": 3.4,
+      "timelineEndSeconds": 226.3,
+      "gain": 0.94,
+      "fadeInSeconds": 0.35,
+      "fadeOutSeconds": 1.8
+    }
+  },
+  "cues": [
+    {
+      "id": "cue-01",
+      "startSec": 20.84,
+      "endSec": 28.29,
+      "devanagari": "प्रातर्भजामि\nशयनोत्थितयुग्मरूपं\nसर्वेश्वरं सुखकरं"
+    },
+    {
+      "id": "cue-02",
+      "startSec": 28.41,
+      "endSec": 32.62,
+      "devanagari": "प्रातर्भजामि\nशयनोत्थितयुग्मरूपं\nसर्वेश्वरं सुखकरं"
+    },
+    {
+      "id": "cue-03",
+      "startSec": 33.14,
+      "endSec": 37.92,
+      "devanagari": "रसी केश भूपम"
+    },
+    {
+      "id": "cue-04",
+      "startSec": 38.23,
+      "endSec": 46.33,
+      "devanagari": "अन्योन्य केलिर\nरसचिहन सखीद्र गोगं"
+    },
+    {
+      "id": "cue-05",
+      "startSec": 46.45,
+      "endSec": 55.05,
+      "devanagari": "सख्या ब्रतं सुरत\nकाम अमनो हरंच"
+    },
+    {
+      "id": "cue-06",
+      "startSec": 62.32,
+      "endSec": 69.82,
+      "devanagari": "सच्चिन्तनीयमनुमृग्यमभीष्टदोहं\nसंसारतापशमनं चरणं\nमहार्हम्।"
+    },
+    {
+      "id": "cue-07",
+      "startSec": 70.27,
+      "endSec": 73.9,
+      "devanagari": "सच्चिन्तनीयमनुमृग्यमभीष्टदोहं\nसंसारतापशमनं चरणं\nमहार्हम्।"
+    },
+    {
+      "id": "cue-08",
+      "startSec": 81.75,
+      "endSec": 89.25,
+      "devanagari": "नंदात्मजस्य सततं\nमनसागिराच समसे बयामी\nवपुशा प्रणये"
+    },
+    {
+      "id": "cue-09",
+      "startSec": 89.6,
+      "endSec": 91.9,
+      "devanagari": "नरम्यं"
+    },
+    {
+      "id": "cue-10",
+      "startSec": 92.2,
+      "endSec": 101.2,
+      "devanagari": "राधाकृष्ण स्वरूपां वै\nकृष्ण राधास्वरूपिणम्,\nकलात्मानं निकुञ्जस्थं"
+    },
+    {
+      "id": "cue-11",
+      "startSec": 104.4,
+      "endSec": 113.4,
+      "devanagari": "राधाकृष्ण स्वरूपां वै\nकृष्ण राधास्वरूपिणम्,\nकलात्मानं निकुञ्जस्थं"
+    },
+    {
+      "id": "cue-12",
+      "startSec": 116.27,
+      "endSec": 125.27,
+      "devanagari": "मयि प्रसादं मधुरैः\nकटाक्षैर्वंशीनिनादानुचरैर्विधेहि।"
+    },
+    {
+      "id": "cue-13",
+      "startSec": 130.64,
+      "endSec": 134.2,
+      "devanagari": "नुचरे दिरेगी"
+    },
+    {
+      "id": "cue-14",
+      "startSec": 141.85,
+      "endSec": 149.23,
+      "devanagari": "त्वय प्रसन्ने किमी हा\nपरेनस्ट त्वय प्रसन्ने किमी"
+    },
+    {
+      "id": "cue-15",
+      "startSec": 149.35,
+      "endSec": 152.62,
+      "devanagari": "हा परेनस्ट"
+    },
+    {
+      "id": "cue-16",
+      "startSec": 162.6,
+      "endSec": 169.98,
+      "devanagari": "नमस्ते परमेशानि\nरासमण्डलवासिनि,\nरासेश्वरि नमस्तेऽस्तु"
+    },
+    {
+      "id": "cue-17",
+      "startSec": 170.1,
+      "endSec": 176.49,
+      "devanagari": "नमस्ते परमेशानि\nरासमण्डलवासिनि,\nरासेश्वरि नमस्तेऽस्तु"
+    },
+    {
+      "id": "cue-18",
+      "startSec": 176.61,
+      "endSec": 182.76,
+      "devanagari": "नमस्ते परमेशानि\nरासमण्डलवासिनि,\nरासेश्वरि नमस्तेऽस्तु"
+    },
+    {
+      "id": "cue-19",
+      "startSec": 183,
+      "endSec": 188.38,
+      "devanagari": "राधा क्रिश्न\nस्वरूपाम वै"
+    },
+    {
+      "id": "cue-20",
+      "startSec": 188.66,
+      "endSec": 194.29,
+      "devanagari": "राधाकृष्ण स्वरूपां वै\nकृष्ण राधास्वरूपिणम्,\nकलात्मानं निकुञ्जस्थं"
+    },
+    {
+      "id": "cue-21",
+      "startSec": 194.41,
+      "endSec": 200.48,
+      "devanagari": "राधाकृष्ण स्वरूपां वै\nकृष्ण राधास्वरूपिणम्,\nकलात्मानं निकुञ्जस्थं"
+    },
+    {
+      "id": "cue-22",
+      "startSec": 201.34,
+      "endSec": 206.62,
+      "devanagari": "गुरुरु पंसदा भजे"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-1-official-logo-intro",
+      "index": 1,
+      "startSeconds": 0,
+      "endSeconds": 3.8,
+      "background": {
+        "type": "pure-void-black",
+        "color": "#000000"
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 220,
+        "position": "center",
+        "offsetY": -72
+      },
+      "introParticles": {
+        "sweepInSeconds": [
+          0.65,
+          1.85
+        ],
+        "disperseOutSeconds": [
+          2.75,
+          3.8
+        ],
+        "colors": [
+          "#FFFBE6",
+          "#E8C97E",
+          "#C59B43"
+        ]
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkLatin",
+          "text": "VRINDOPNISHAD",
+          "font": "cinematicSerif",
+          "fontSizePx": 60,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 0.7,
+          "exitAtSeconds": 3.65
+        },
+        {
+          "role": "brandMottoDevanagari",
+          "text": "वृन्दावन नित्य निकुंज रस",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "color": "rgba(231, 213, 180, 0.82)",
+          "enterAtSeconds": 1.15,
+          "exitAtSeconds": 3.65
+        }
+      ]
+    },
+    {
+      "id": "scene-2-pin-b2-vrindavan-ghats-gold",
+      "index": 2,
+      "startSeconds": 3.3,
+      "endSeconds": 58.9,
+      "textTone": "dark",
+      "watermarkColor": "#241914",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b2-vrindavan-ghats-gold.webp",
+        "objectPosition": "50% 35%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "right",
+        "rightPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(255,249,240,0.68) 0%, rgba(255,249,240,0.32) 52%, rgba(255,249,240,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "creditLabel",
+          "text": "निम्बार्काचार्य · बिल्वमंगल · हरिव्यास देवाचार्य · वेदव्यास",
+          "font": "verseDevanagari",
+          "fontSizePx": 24,
+          "fontWeight": 600,
+          "color": "#6A3A1E",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 4.1,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "creditName",
+          "text": "प्रातःस्मरण × कृष्णकर्णामृतम् × महावाणी • राग अहीर भैरव-बिलावल",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "fontWeight": 600,
+          "color": "#2D160B",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 4.35,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "lyric-1",
+          "text": "प्रातर्भजामि\nशयनोत्थितयुग्मरूपं\nसर्वेश्वरं सुखकरं",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2D160B",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 20.84,
+          "exitAtSeconds": 28.29
+        },
+        {
+          "role": "lyric-2",
+          "text": "प्रातर्भजामि\nशयनोत्थितयुग्मरूपं\nसर्वेश्वरं सुखकरं",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2D160B",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 28.41,
+          "exitAtSeconds": 32.62
+        },
+        {
+          "role": "lyric-3",
+          "text": "रसी केश भूपम",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2D160B",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 33.14,
+          "exitAtSeconds": 37.92
+        },
+        {
+          "role": "lyric-4",
+          "text": "अन्योन्य केलिर\nरसचिहन सखीद्र गोगं",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2D160B",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 38.23,
+          "exitAtSeconds": 46.33
+        },
+        {
+          "role": "lyric-5",
+          "text": "सख्या ब्रतं सुरत\nकाम अमनो हरंच",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2D160B",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 46.45,
+          "exitAtSeconds": 55.05
+        }
+      ]
+    },
+    {
+      "id": "scene-3-pin-b4-vishnu-garuda-dawn-sky",
+      "index": 3,
+      "startSeconds": 57.7,
+      "endSeconds": 114.5,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b4-vishnu-garuda-dawn-sky.webp",
+        "objectPosition": "50% 20%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "सच्चिन्तनीयमनुमृग्यमभीष्टदोहं\nसंसारतापशमनं चरणं\nमहार्हम्।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 62.32,
+          "exitAtSeconds": 69.82
+        },
+        {
+          "role": "lyric-2",
+          "text": "सच्चिन्तनीयमनुमृग्यमभीष्टदोहं\nसंसारतापशमनं चरणं\nमहार्हम्।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 70.27,
+          "exitAtSeconds": 73.9
+        },
+        {
+          "role": "lyric-3",
+          "text": "नंदात्मजस्य सततं\nमनसागिराच समसे बयामी\nवपुशा प्रणये",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 81.75,
+          "exitAtSeconds": 89.25
+        },
+        {
+          "role": "lyric-4",
+          "text": "नरम्यं",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 89.6,
+          "exitAtSeconds": 91.9
+        },
+        {
+          "role": "lyric-5",
+          "text": "राधाकृष्ण स्वरूपां वै\nकृष्ण राधास्वरूपिणम्,\nकलात्मानं निकुञ्जस्थं",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 92.2,
+          "exitAtSeconds": 101.2
+        },
+        {
+          "role": "lyric-6",
+          "text": "राधाकृष्ण स्वरूपां वै\nकृष्ण राधास्वरूपिणम्,\nकलात्मानं निकुञ्जस्थं",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 104.4,
+          "exitAtSeconds": 113.4
+        }
+      ]
+    },
+    {
+      "id": "scene-4-pin-krishna-dawn-halo",
+      "index": 4,
+      "startSeconds": 113.3,
+      "endSeconds": 170.1,
+      "textTone": "dark",
+      "watermarkColor": "#241914",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-krishna-dawn-halo.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(255,249,240,0.68) 0%, rgba(255,249,240,0.32) 52%, rgba(255,249,240,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "मयि प्रसादं मधुरैः\nकटाक्षैर्वंशीनिनादानुचरैर्विधेहि।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2A192A",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 116.27,
+          "exitAtSeconds": 125.27
+        },
+        {
+          "role": "lyric-2",
+          "text": "नुचरे दिरेगी",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2A192A",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 130.64,
+          "exitAtSeconds": 134.2
+        },
+        {
+          "role": "lyric-3",
+          "text": "त्वय प्रसन्ने किमी हा\nपरेनस्ट त्वय प्रसन्ने किमी",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2A192A",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 141.85,
+          "exitAtSeconds": 149.23
+        },
+        {
+          "role": "lyric-4",
+          "text": "हा परेनस्ट",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2A192A",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 149.35,
+          "exitAtSeconds": 152.62
+        },
+        {
+          "role": "lyric-5",
+          "text": "नमस्ते परमेशानि\nरासमण्डलवासिनि,\nरासेश्वरि नमस्तेऽस्तु",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2A192A",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 162.6,
+          "exitAtSeconds": 169.95
+        }
+      ]
+    },
+    {
+      "id": "scene-5-pin-b4-balarama-krishna-gold-glow",
+      "index": 5,
+      "startSeconds": 168.9,
+      "endSeconds": 226.3,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b4-balarama-krishna-gold-glow.webp",
+        "objectPosition": "50% 20%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "नमस्ते परमेशानि\nरासमण्डलवासिनि,\nरासेश्वरि नमस्तेऽस्तु",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 170.1,
+          "exitAtSeconds": 176.49
+        },
+        {
+          "role": "lyric-2",
+          "text": "नमस्ते परमेशानि\nरासमण्डलवासिनि,\nरासेश्वरि नमस्तेऽस्तु",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 176.61,
+          "exitAtSeconds": 182.76
+        },
+        {
+          "role": "lyric-3",
+          "text": "राधा क्रिश्न\nस्वरूपाम वै",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 183,
+          "exitAtSeconds": 188.38
+        },
+        {
+          "role": "lyric-4",
+          "text": "राधाकृष्ण स्वरूपां वै\nकृष्ण राधास्वरूपिणम्,\nकलात्मानं निकुञ्जस्थं",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 188.66,
+          "exitAtSeconds": 194.29
+        },
+        {
+          "role": "lyric-5",
+          "text": "राधाकृष्ण स्वरूपां वै\nकृष्ण राधास्वरूपिणम्,\nकलात्मानं निकुञ्जस्थं",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 194.41,
+          "exitAtSeconds": 200.48
+        },
+        {
+          "role": "lyric-6",
+          "text": "गुरुरु पंसदा भजे",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 201.34,
+          "exitAtSeconds": 206.62
+        }
+      ]
+    },
+    {
+      "id": "scene-6-clean-bhav-outro",
+      "index": 6,
+      "startSeconds": 225.7,
+      "endSeconds": 231.5,
+      "watermarkColor": "#E8C97E",
+      "background": {
+        "type": "serene-outro-void",
+        "color": "#090705",
+        "softBokehImage": {
+          "path": "scratch/production-videos/assets/pinterest-plates/pin-b4-balarama-krishna-gold-glow.webp",
+          "opacity": 0.16,
+          "blurPx": 26,
+          "brightness": 0.5
+        }
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 150,
+        "position": "center",
+        "offsetY": -110
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkDevanagari",
+          "text": "वृन्दोपनिषद्",
+          "font": "displayDevanagari",
+          "fontSizePx": 92,
+          "color": "#FFFDF9",
+          "enterAtSeconds": 226.9
+        },
+        {
+          "role": "domainLine",
+          "text": "BHAV.VRINDOPNISHAD.IN",
+          "font": "cinematicSerif",
+          "fontSizePx": 26,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 227.5
+        }
+      ]
+    }
+  ]
+}

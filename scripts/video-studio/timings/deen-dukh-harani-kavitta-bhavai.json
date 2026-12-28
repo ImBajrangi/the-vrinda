@@ -1,0 +1,136 @@
+{
+  "slug": "deen-dukh-harani-kavitta-bhavai",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 176.52,
+  "alignedAt": "2026-12-25T16:23:26.784Z",
+  "cueCount": 18,
+  "canonicalMatchCount": 7,
+  "cues": [
+    {
+      "startSec": 19.85,
+      "endSec": 27.35,
+      "devanagari": "दीन दुख हरनी तू वेदन में वरनी तू, आनन्द की करनी दरनी यम फाँसनी।",
+      "matchedCanonical": true,
+      "similarity": 0.92
+    },
+    {
+      "startSec": 30.18,
+      "endSec": 38.89,
+      "devanagari": "लिए नियम फासली, दास जन तारण तू, सोक गन गारण तू,",
+      "matchedCanonical": false,
+      "similarity": 0.27
+    },
+    {
+      "startSec": 41.02,
+      "endSec": 49.81,
+      "devanagari": "दुष्ट दल मारण, उजय आजन आसली, बल बीर करता तू, घट",
+      "matchedCanonical": false,
+      "similarity": 0.17
+    },
+    {
+      "startSec": 52.26,
+      "endSec": 57.18,
+      "devanagari": "घट बरता तू, सुभ काज सरता तू,",
+      "matchedCanonical": false,
+      "similarity": 0.21
+    },
+    {
+      "startSec": 58.12,
+      "endSec": 67.12,
+      "devanagari": "सदां सुखरासनी तू संपत्ति प्रकासनी मो, पातक बिनास राधे वृन्दावन बासनी।",
+      "matchedCanonical": true,
+      "similarity": 0.7
+    },
+    {
+      "startSec": 69.37,
+      "endSec": 78.37,
+      "devanagari": "मैं तो हूँ पतित आप पावन पतित नाथ, करुणा निधान हो तो करुणा करोईगे।",
+      "matchedCanonical": true,
+      "similarity": 0.49
+    },
+    {
+      "startSec": 79.65,
+      "endSec": 83.12,
+      "devanagari": "मैं तो हूँ पतित आप पावन पतित नाथ, करुणा निधान हो तो करुणा करोईगे।",
+      "matchedCanonical": true,
+      "similarity": 0.39
+    },
+    {
+      "startSec": 101.46,
+      "endSec": 108.96,
+      "devanagari": "मैं तो हूँ पतित आप पावन पतित नाथ, करुणा निधान हो तो करुणा करोईगे।",
+      "matchedCanonical": true,
+      "similarity": 0.7
+    },
+    {
+      "startSec": 109.27,
+      "endSec": 112,
+      "devanagari": "पातक हरोईगे",
+      "matchedCanonical": false,
+      "similarity": 0.26
+    },
+    {
+      "startSec": 112.12,
+      "endSec": 121.12,
+      "devanagari": "मैं तो महादीन आप, दीन बंधु दीनानात, दीन बंधु हो",
+      "matchedCanonical": false,
+      "similarity": 0.15
+    },
+    {
+      "startSec": 122.53,
+      "endSec": 126.74,
+      "devanagari": "तो दया, जीय में धरोई गे",
+      "matchedCanonical": false,
+      "similarity": 0.12
+    },
+    {
+      "startSec": 126.86,
+      "endSec": 135.86,
+      "devanagari": "मैं तो हूँ गरीब आप, तारक गरीब बनके, तारक गरीब हो",
+      "matchedCanonical": false,
+      "similarity": 0.29
+    },
+    {
+      "startSec": 137.77,
+      "endSec": 141.26,
+      "devanagari": "तो विरद बरोई गे",
+      "matchedCanonical": false,
+      "similarity": 0.13
+    },
+    {
+      "startSec": 141.38,
+      "endSec": 150.38,
+      "devanagari": "मेरी करणी पै कच्छो मुकर नकाज कान करुणा निधान हो",
+      "matchedCanonical": false,
+      "similarity": 0.37
+    },
+    {
+      "startSec": 152.68,
+      "endSec": 156.06,
+      "devanagari": "तो करुणा करो इगे",
+      "matchedCanonical": false,
+      "similarity": 0.26
+    },
+    {
+      "startSec": 156.18,
+      "endSec": 163.06,
+      "devanagari": "सदां सुखरासनी तू संपत्ति प्रकासनी मो, पातक बिनास राधे वृन्दावन बासनी।",
+      "matchedCanonical": true,
+      "similarity": 0.59
+    },
+    {
+      "startSec": 163.18,
+      "endSec": 170.58,
+      "devanagari": "सदां सुखरासनी तू संपत्ति प्रकासनी मो, पातक बिनास राधे वृन्दावन बासनी।",
+      "matchedCanonical": true,
+      "similarity": 0.59
+    },
+    {
+      "startSec": 171.54,
+      "endSec": 175.35,
+      "devanagari": "प्रच्ट प्रच्ट प्रच्ट",
+      "matchedCanonical": false,
+      "similarity": 0.06
+    }
+  ]
+}

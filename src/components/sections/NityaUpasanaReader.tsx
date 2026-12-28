@@ -30,6 +30,13 @@ import { seo } from '../../services/seoService';
 import { getRitualArtwork, getRitualArtworkVariations, getArtworkObjectPosition } from '../../services/devotionalVisuals';
 import { SacredDarshanGallery } from '../common/SacredDarshanGallery';
 import { SacredDiscoveryShelf } from '../common/SacredDiscoveryShelf';
+import { IndicScriptSwitcher } from '../common/IndicScriptSwitcher';
+import { useIndicScript } from '../../hooks/useIndicScript';
+import {
+  transliterateToIndicScript,
+  formatNumeralsForScript,
+  getIndicScriptStyle,
+} from '../../utils/indicScript';
 
 interface NityaUpasanaReaderProps {
   initialRitualSlug?: string;
@@ -47,6 +54,13 @@ export const NityaUpasanaReader: React.FC<NityaUpasanaReaderProps> = ({
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [copiedLink, setCopiedLink] = useState<boolean>(false);
+
+  const { script: indicScript, tamilSuperscripts } = useIndicScript();
+  const toScript = useCallback(
+    (s: string) => transliterateToIndicScript(s, indicScript, { tamilSuperscripts }),
+    [indicScript, tamilSuperscripts]
+  );
+  const scriptStyle = getIndicScriptStyle(indicScript);
 
   // Reader state
   const [fontSize, setFontSize] = useState<'normal' | 'large' | 'huge'>('large');
@@ -274,6 +288,7 @@ export const NityaUpasanaReader: React.FC<NityaUpasanaReaderProps> = ({
               </button>
 
               <div className="flex items-center gap-1.5 shrink-0">
+                <IndicScriptSwitcher variant="compact" />
                 <button
                   type="button"
                   onClick={ringSacredBell}
@@ -414,6 +429,7 @@ export const NityaUpasanaReader: React.FC<NityaUpasanaReaderProps> = ({
               </button>
 
               <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+                <IndicScriptSwitcher />
                 <div className="inline-flex items-center p-1 rounded-[14px] bg-[#FAF6EE] gap-1">
                   <button
                     type="button"
@@ -650,23 +666,26 @@ export const NityaUpasanaReader: React.FC<NityaUpasanaReaderProps> = ({
                 <span>{selectedRitual.categoryHindi}</span>
               </div>
 
-              <h1 className="font-rozha text-2xl sm:text-4xl font-bold text-[#18181B] leading-snug">
-                {selectedRitual.titleDevanagari}
+              <h1
+                className={`${indicScript === 'dev' ? 'font-rozha' : ''} text-2xl sm:text-4xl font-bold text-[#18181B] leading-snug`}
+                style={scriptStyle}
+              >
+                {toScript(selectedRitual.titleDevanagari)}
               </h1>
 
-              <div className="text-xs sm:text-sm font-serif text-neutral-500 mt-1.5">
-                आराध्य: <span className="font-bold text-neutral-800">{selectedRitual.deityDevanagari}</span>{' '}
-                {selectedRitual.author ? `• रचयिता: ${selectedRitual.author}` : ''}
+              <div className="text-xs sm:text-sm font-serif text-neutral-500 mt-1.5" style={scriptStyle}>
+                आराध्य: <span className="font-bold text-neutral-800">{toScript(selectedRitual.deityDevanagari)}</span>{' '}
+                {selectedRitual.author ? `• रचयिता: ${toScript(selectedRitual.author)}` : ''}
               </div>
 
               <div className="mt-3 flex items-center justify-center sm:justify-start gap-4 text-xs font-serif text-neutral-500">
                 <span className="inline-flex items-center gap-1">
                   <Clock className="w-3.5 h-3.5 text-amber-700" />
-                  <span>{formatDevanagariNumerals(selectedRitual.durationMinutes)} मिनट</span>
+                  <span>{formatNumeralsForScript(selectedRitual.durationMinutes, indicScript)} मिनट</span>
                 </span>
                 <span className="inline-flex items-center gap-1">
                   <Scroll className="w-3.5 h-3.5 text-amber-700" />
-                  <span>{formatDevanagariNumerals(selectedRitual.totalVerses)} पद / छंद</span>
+                  <span>{formatNumeralsForScript(selectedRitual.totalVerses, indicScript)} पद / छंद</span>
                 </span>
               </div>
             </div>
@@ -689,12 +708,15 @@ export const NityaUpasanaReader: React.FC<NityaUpasanaReaderProps> = ({
               className="rounded-[24px] bg-white p-5 sm:p-7 shadow-[0_2px_14px_rgba(24,24,27,0.03)] text-center"
             >
               <div className="w-8 h-8 rounded-full bg-[#FEF08A] text-[#78350F] text-xs font-serif font-bold flex items-center justify-center mx-auto mb-3">
-                {formatDevanagariNumerals(stanza.stanzaNumber)}
+                {formatNumeralsForScript(stanza.stanzaNumber, indicScript)}
               </div>
 
-              <div className={`font-serif text-[#18181B] space-y-1.5 ${chantingFontSizeClasses}`}>
+              <div
+                className={`${indicScript === 'dev' ? 'font-serif' : ''} text-[#18181B] space-y-1.5 ${chantingFontSizeClasses}`}
+                style={scriptStyle}
+              >
                 {stanza.textDevanagari.map((line, lIdx) => (
-                  <div key={lIdx} className="tracking-wide">{line}</div>
+                  <div key={lIdx} className="tracking-wide">{toScript(line)}</div>
                 ))}
               </div>
 

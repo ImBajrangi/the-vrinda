@@ -1,0 +1,122 @@
+{
+  "slug": "dil-e-nadaan-tujhe-hua-kya-hai-ghalib",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 240.08,
+  "alignedAt": "2026-12-25T11:11:55.314Z",
+  "cueCount": 16,
+  "canonicalMatchCount": 16,
+  "cues": [
+    {
+      "startSec": 15.44,
+      "endSec": 22.94,
+      "devanagari": "दिल-ए-नादाँ तुझे हुआ क्या है,",
+      "matchedCanonical": true,
+      "similarity": 0.92
+    },
+    {
+      "startSec": 23.96,
+      "endSec": 32.96,
+      "devanagari": "आख़िर इस दर्द की दवा क्या है।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 56.02,
+      "endSec": 63.52,
+      "devanagari": "हम हैं मुश्ताक़ और वो बेज़ार,",
+      "matchedCanonical": true,
+      "similarity": 0.64
+    },
+    {
+      "startSec": 64.58,
+      "endSec": 73.42,
+      "devanagari": "मैं भी मुँह में ज़बान रखता हूँ,",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 74.44,
+      "endSec": 82.96,
+      "devanagari": "काश पूछो कि मुद्दआ क्या है।",
+      "matchedCanonical": true,
+      "similarity": 0.92
+    },
+    {
+      "startSec": 83.45,
+      "endSec": 92.45,
+      "devanagari": "दिल-ए-नादाँ तुझे हुआ क्या है,",
+      "matchedCanonical": true,
+      "similarity": 0.67
+    },
+    {
+      "startSec": 94.56,
+      "endSec": 103.56,
+      "devanagari": "आख़िर इस दर्द की दवा क्या है।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 130.96,
+      "endSec": 138.34,
+      "devanagari": "जब कि तुझ बिन नहीं कोई मौजूद,",
+      "matchedCanonical": true,
+      "similarity": 0.88
+    },
+    {
+      "startSec": 138.46,
+      "endSec": 140.28,
+      "devanagari": "फिर ये हंगामा ऐ ख़ुदा क्या है।",
+      "matchedCanonical": true,
+      "similarity": 0.85
+    },
+    {
+      "startSec": 140.4,
+      "endSec": 149.4,
+      "devanagari": "हम को उन से वफ़ा की है उम्मीद,",
+      "matchedCanonical": true,
+      "similarity": 0.85
+    },
+    {
+      "startSec": 161.79,
+      "endSec": 169.29,
+      "devanagari": "हाँ भला कर तिरा भला होगा,",
+      "matchedCanonical": true,
+      "similarity": 0.86
+    },
+    {
+      "startSec": 171.97,
+      "endSec": 180.97,
+      "devanagari": "जान तुम पर निसार करता हूँ,",
+      "matchedCanonical": true,
+      "similarity": 0.87
+    },
+    {
+      "startSec": 192.97,
+      "endSec": 200.35,
+      "devanagari": "मैंने माना कि कुछ नहीं ग़ालिब,",
+      "matchedCanonical": true,
+      "similarity": 0.87
+    },
+    {
+      "startSec": 200.47,
+      "endSec": 202.64,
+      "devanagari": "मुफ़्त हाथ आए तो बुरा क्या है।",
+      "matchedCanonical": true,
+      "similarity": 0.85
+    },
+    {
+      "startSec": 203.16,
+      "endSec": 212.16,
+      "devanagari": "दिल-ए-नादाँ तुझे हुआ क्या है,",
+      "matchedCanonical": true,
+      "similarity": 0.86
+    },
+    {
+      "startSec": 214.17,
+      "endSec": 223.17,
+      "devanagari": "आख़िर इस दर्द की दवा क्या है।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    }
+  ]
+}

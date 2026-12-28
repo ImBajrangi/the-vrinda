@@ -84,7 +84,19 @@ export async function runIndexNowSubmission() {
     }
   };
 
+  const listMatchingSitemaps = (prefixRegex) => {
+    const publicDir = path.resolve(projectRoot, 'public');
+    if (!fs.existsSync(publicDir)) return [];
+    return fs
+      .readdirSync(publicDir)
+      .filter((f) => prefixRegex.test(f))
+      .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
+      .map((f) => `public/${f}`);
+  };
+
   const liveBooksUrls = await fetchLiveUrls('https://bhav.vrindopnishad.in/sitemap-books.xml');
+  const bhavShlokaFiles = listMatchingSitemaps(/^sitemap-shlokas-\d+\.xml$/);
+  const bhavPadaFiles = listMatchingSitemaps(/^sitemap-padas-\d+\.xml$/);
   const bhavUrls = [
     ...liveBooksUrls,
     ...safeUrls('public/sitemap-books.xml'),
@@ -93,19 +105,19 @@ export async function runIndexNowSubmission() {
     ...safeUrls('public/sitemap-saints.xml'),
     ...safeUrls('public/sitemap-ragas.xml'),
     ...safeUrls('public/sitemap-themes.xml'),
-    ...safeUrls('public/sitemap-padas-1.xml'),
-    ...safeUrls('public/sitemap-padas-2.xml'),
-    ...safeUrls('public/sitemap-padas-3.xml'),
+    ...safeUrls('public/sitemap-images.xml'),
+    ...bhavPadaFiles.flatMap(safeUrls),
+    ...bhavShlokaFiles.flatMap(safeUrls),
   ];
 
-  // 2. Gather URLs for path domain (epics, chapters, sections, and all 35,955 dedicated shloka pages)
+  // 2. Gather URLs for path domain (epics, chapters, sections, and all dedicated shloka pages)
+  const pathShlokaFiles = listMatchingSitemaps(/^sitemap-path-shlokas-\d+\.xml$/);
   const pathUrls = [
     ...safeUrls('public/sitemap-path-main.xml'),
     ...safeUrls('public/sitemap-path-granthas.xml'),
+    ...safeUrls('public/sitemap-path-images.xml'),
+    ...pathShlokaFiles.flatMap(safeUrls),
   ];
-  for (let i = 1; i <= 10; i++) {
-    pathUrls.push(...safeUrls(`public/sitemap-path-shlokas-${i}.xml`));
-  }
 
   const MAX_BATCH = 10000;
   const submitInChunks = async (host, urls) => {

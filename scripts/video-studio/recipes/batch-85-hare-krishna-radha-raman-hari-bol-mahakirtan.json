@@ -1,0 +1,610 @@
+{
+  "project": "batch-hare-krishna-radha-raman-hari-bol-mahakirtan",
+  "mood": "gokul_swarna",
+  "alignmentSource": "whisper-cpp-large-v3-turbo-metal",
+  "title": "वृन्दोपनिषद् — हरे कृष्ण × राधा रमण हरि बोल (महासंकीर्तन) • द्रुत",
+  "brand": {
+    "nameDevanagari": "वृन्दोपनिषद्",
+    "nameLatin": "VRINDOPNISHAD",
+    "motto": "वृन्दावन नित्य निकुंज रस",
+    "url": "BHAV.VRINDOPNISHAD.IN",
+    "officialLogoPath": "public/assets/icons/official-logo.svg"
+  },
+  "specs": {
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": "16:9",
+    "anamorphicLetterbox": {
+      "enabled": false,
+      "barHeightPx": 0,
+      "activeWidth": 1920,
+      "activeHeight": 1080,
+      "barColor": "#000000"
+    },
+    "fps": 24,
+    "durationSeconds": 229.6,
+    "totalFrames": 5510,
+    "cinemaStyle": "poetic-silk",
+    "ragaWhisper": "राग बिलावल • पारंपरिक ब्रज मंडल एवं गौड़ीय-निम्बार्क संकीर्तन",
+    "watermark": {
+      "logoPath": "public/assets/icons/official-logo.svg",
+      "text": "वृन्दोपनिषद्",
+      "position": "top-left-inside-active-frame",
+      "borderless": true,
+      "topPx": 32,
+      "leftPx": 40,
+      "inkColorOnLight": "#241914",
+      "inkColorOnDark": "#FFF4E0",
+      "opacity": 0.62,
+      "alwaysVisibleOnScenes": true
+    }
+  },
+  "typography": {
+    "displayDevanagari": {
+      "fontFamily": "'Rozha One', 'Noto Serif Devanagari', serif",
+      "googleFont": "Rozha+One"
+    },
+    "verseDevanagari": {
+      "fontFamily": "'Laila', 'Noto Serif Devanagari', serif",
+      "googleFont": "Laila:wght@400;500;600;700",
+      "fontSizeRangePx": [
+        46,
+        50
+      ]
+    },
+    "cinematicSerif": {
+      "fontFamily": "'Cinzel', 'Playfair Display', Georgia, serif",
+      "googleFont": "Cinzel:wght@400;500;600"
+    }
+  },
+  "globalEffects": {
+    "filmGrain": {
+      "enabled": false
+    },
+    "dustParticles": {
+      "enabled": false
+    },
+    "foregroundBlurredFoliage": {
+      "enabled": false
+    },
+    "shiningJugnus": {
+      "enabled": true,
+      "mode": "subtle-screen-glints",
+      "count": 5,
+      "blendMode": "screen",
+      "coreColor": "#FFF8DC",
+      "haloColors": [
+        "rgba(254, 240, 138, 0.52)",
+        "rgba(245, 180, 60, 0.16)",
+        "rgba(245, 180, 60, 0)"
+      ],
+      "sizePxRange": [
+        2,
+        4.5
+      ],
+      "daylightSuppression": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    },
+    "driftingLeavesAndPetals": {
+      "enabled": true,
+      "count": 4,
+      "types": [
+        "lotus-petal"
+      ],
+      "colors": [
+        "#FDE68A",
+        "#E2E8F0"
+      ],
+      "opacityRange": [
+        0.16,
+        0.28
+      ],
+      "noGiantBlobs": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    }
+  },
+  "audio": {
+    "primaryTrack": {
+      "path": "public/audio/radha-yugal-naam-mahakirtan/w7-06-hare-krishna-radha-raman-mahakirtan.mp3",
+      "trackStartOffsetSeconds": 0,
+      "timelineStartSeconds": 3.4,
+      "timelineEndSeconds": 224.4,
+      "gain": 0.94,
+      "fadeInSeconds": 0.35,
+      "fadeOutSeconds": 1.8
+    }
+  },
+  "cues": [
+    {
+      "id": "cue-01",
+      "startSec": 15.29,
+      "endSec": 24.84,
+      "devanagari": "हरे कृष्ण हरे कृष्ण,\nकृष्ण कृष्ण हरे हरे।"
+    },
+    {
+      "id": "cue-02",
+      "startSec": 32.31,
+      "endSec": 38.58,
+      "devanagari": "राधे श्याम राधे श्याम,\nराधे राधे श्याम।"
+    },
+    {
+      "id": "cue-03",
+      "startSec": 38.89,
+      "endSec": 47.04,
+      "devanagari": "राधे श्याम राधे श्याम,\nराधे राधे श्याम।"
+    },
+    {
+      "id": "cue-04",
+      "startSec": 47.31,
+      "endSec": 54.25,
+      "devanagari": "राधा रमण हरि बोल, गोविन्द\nबोलो हरि गोपाल बोलो॥"
+    },
+    {
+      "id": "cue-05",
+      "startSec": 54.57,
+      "endSec": 63.57,
+      "devanagari": "राधा रमण हरि बोल, गोविन्द\nबोलो हरि गोपाल बोलो॥"
+    },
+    {
+      "id": "cue-06",
+      "startSec": 67.23,
+      "endSec": 76.23,
+      "devanagari": "राधा रमण हरि बोल, गोविन्द\nबोलो हरि गोपाल बोलो॥"
+    },
+    {
+      "id": "cue-07",
+      "startSec": 130.4,
+      "endSec": 137.9,
+      "devanagari": "जय जय श्री राधे श्याम,\nबोलो राधे राधे श्याम।"
+    },
+    {
+      "id": "cue-08",
+      "startSec": 138.14,
+      "endSec": 147.14,
+      "devanagari": "जय जय श्री राधे श्याम,\nबोलो राधे राधे श्याम।"
+    },
+    {
+      "id": "cue-09",
+      "startSec": 149.52,
+      "endSec": 156.54,
+      "devanagari": "जय जय श्री राधे श्याम,\nबोलो राधे राधे श्याम।"
+    },
+    {
+      "id": "cue-10",
+      "startSec": 156.83,
+      "endSec": 165.83,
+      "devanagari": "राधा रमण हरि बोल, गोविन्द\nबोलो हरि गोपाल बोलो॥"
+    },
+    {
+      "id": "cue-11",
+      "startSec": 168.43,
+      "endSec": 177.43,
+      "devanagari": "प्रमन खरी बो, राधेशा,\nराधेशा, चाधा रमन राधेशा"
+    },
+    {
+      "id": "cue-12",
+      "startSec": 178.23,
+      "endSec": 187.23,
+      "devanagari": "हरे कृष्ण हरे कृष्ण,\nकृष्ण कृष्ण हरे हरे।"
+    },
+    {
+      "id": "cue-13",
+      "startSec": 190.6,
+      "endSec": 192.18,
+      "devanagari": "बढ़े बढ़े."
+    },
+    {
+      "id": "cue-14",
+      "startSec": 208.14,
+      "endSec": 215.64,
+      "devanagari": "जय जय श्री राधे,\nजय जय श्री राधे॥"
+    },
+    {
+      "id": "cue-15",
+      "startSec": 222.26,
+      "endSec": 223.4,
+      "devanagari": "कर दो"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-1-official-logo-intro",
+      "index": 1,
+      "startSeconds": 0,
+      "endSeconds": 3.8,
+      "background": {
+        "type": "pure-void-black",
+        "color": "#000000"
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 220,
+        "position": "center",
+        "offsetY": -72
+      },
+      "introParticles": {
+        "sweepInSeconds": [
+          0.65,
+          1.85
+        ],
+        "disperseOutSeconds": [
+          2.75,
+          3.8
+        ],
+        "colors": [
+          "#FFFBE6",
+          "#E8C97E",
+          "#C59B43"
+        ]
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkLatin",
+          "text": "VRINDOPNISHAD",
+          "font": "cinematicSerif",
+          "fontSizePx": 60,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 0.7,
+          "exitAtSeconds": 3.65
+        },
+        {
+          "role": "brandMottoDevanagari",
+          "text": "वृन्दावन नित्य निकुंज रस",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "color": "rgba(231, 213, 180, 0.82)",
+          "enterAtSeconds": 1.15,
+          "exitAtSeconds": 3.65
+        }
+      ]
+    },
+    {
+      "id": "scene-2-pin-b4-vishnu-garuda-dawn-sky",
+      "index": 2,
+      "startSeconds": 3.3,
+      "endSeconds": 58.42,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b4-vishnu-garuda-dawn-sky.webp",
+        "objectPosition": "50% 20%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "creditLabel",
+          "text": "पारंपरिक ब्रज मंडल एवं गौड़ीय-निम्बार्क संकीर्तन",
+          "font": "verseDevanagari",
+          "fontSizePx": 24,
+          "fontWeight": 600,
+          "color": "#E8C97E",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.1,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "creditName",
+          "text": "हरे कृष्ण × राधा रमण हरि बोल (महासंकीर्तन) • द्रुत • राग बिलावल",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "fontWeight": 600,
+          "color": "#FFF5E4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.35,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "lyric-1",
+          "text": "हरे कृष्ण हरे कृष्ण,\nकृष्ण कृष्ण हरे हरे।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 15.29,
+          "exitAtSeconds": 24.84
+        },
+        {
+          "role": "lyric-2",
+          "text": "राधे श्याम राधे श्याम,\nराधे राधे श्याम।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 32.31,
+          "exitAtSeconds": 38.58
+        },
+        {
+          "role": "lyric-3",
+          "text": "राधे श्याम राधे श्याम,\nराधे राधे श्याम।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 38.89,
+          "exitAtSeconds": 47.04
+        },
+        {
+          "role": "lyric-4",
+          "text": "राधा रमण हरि बोल, गोविन्द\nबोलो हरि गोपाल बोलो॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 47.31,
+          "exitAtSeconds": 54.25
+        }
+      ]
+    },
+    {
+      "id": "scene-3-pin-b3-sudarshan-gold-oil-4k",
+      "index": 3,
+      "startSeconds": 57.22,
+      "endSeconds": 113.55,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b3-sudarshan-gold-oil-4k.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "राधा रमण हरि बोल, गोविन्द\nबोलो हरि गोपाल बोलो॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6DE",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 57.37,
+          "exitAtSeconds": 63.57
+        },
+        {
+          "role": "lyric-2",
+          "text": "राधा रमण हरि बोल, गोविन्द\nबोलो हरि गोपाल बोलो॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6DE",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 67.23,
+          "exitAtSeconds": 76.23
+        }
+      ]
+    },
+    {
+      "id": "scene-4-pin-b4-balarama-krishna-gold-glow",
+      "index": 4,
+      "startSeconds": 112.35,
+      "endSeconds": 168.68,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b4-balarama-krishna-gold-glow.webp",
+        "objectPosition": "50% 20%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "जय जय श्री राधे श्याम,\nबोलो राधे राधे श्याम।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 130.4,
+          "exitAtSeconds": 137.9
+        },
+        {
+          "role": "lyric-2",
+          "text": "जय जय श्री राधे श्याम,\nबोलो राधे राधे श्याम।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 138.14,
+          "exitAtSeconds": 147.14
+        },
+        {
+          "role": "lyric-3",
+          "text": "जय जय श्री राधे श्याम,\nबोलो राधे राधे श्याम।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 149.52,
+          "exitAtSeconds": 156.54
+        },
+        {
+          "role": "lyric-4",
+          "text": "राधा रमण हरि बोल, गोविन्द\nबोलो हरि गोपाल बोलो॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 156.83,
+          "exitAtSeconds": 165.83
+        }
+      ]
+    },
+    {
+      "id": "scene-5-pin-b2-bal-krishna-meadow",
+      "index": 5,
+      "startSeconds": 167.48,
+      "endSeconds": 224.4,
+      "textTone": "dark",
+      "watermarkColor": "#241914",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b2-bal-krishna-meadow.webp",
+        "objectPosition": "50% 35%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(255,249,240,0.68) 0%, rgba(255,249,240,0.32) 52%, rgba(255,249,240,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "प्रमन खरी बो, राधेशा,\nराधेशा, चाधा रमन राधेशा",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#25180E",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 168.43,
+          "exitAtSeconds": 177.43
+        },
+        {
+          "role": "lyric-2",
+          "text": "हरे कृष्ण हरे कृष्ण,\nकृष्ण कृष्ण हरे हरे।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#25180E",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 178.23,
+          "exitAtSeconds": 187.23
+        },
+        {
+          "role": "lyric-3",
+          "text": "बढ़े बढ़े.",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#25180E",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 190.6,
+          "exitAtSeconds": 192.18
+        },
+        {
+          "role": "lyric-4",
+          "text": "जय जय श्री राधे,\nजय जय श्री राधे॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#25180E",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 208.14,
+          "exitAtSeconds": 215.64
+        },
+        {
+          "role": "lyric-5",
+          "text": "कर दो",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#25180E",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 222.26,
+          "exitAtSeconds": 223.4
+        }
+      ]
+    },
+    {
+      "id": "scene-6-clean-bhav-outro",
+      "index": 6,
+      "startSeconds": 223.8,
+      "endSeconds": 229.6,
+      "watermarkColor": "#E8C97E",
+      "background": {
+        "type": "serene-outro-void",
+        "color": "#090705",
+        "softBokehImage": {
+          "path": "scratch/production-videos/assets/pinterest-plates/pin-b2-bal-krishna-meadow.webp",
+          "opacity": 0.16,
+          "blurPx": 26,
+          "brightness": 0.5
+        }
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 150,
+        "position": "center",
+        "offsetY": -110
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkDevanagari",
+          "text": "वृन्दोपनिषद्",
+          "font": "displayDevanagari",
+          "fontSizePx": 92,
+          "color": "#FFFDF9",
+          "enterAtSeconds": 225
+        },
+        {
+          "role": "domainLine",
+          "text": "BHAV.VRINDOPNISHAD.IN",
+          "font": "cinematicSerif",
+          "fontSizePx": 26,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 225.6
+        }
+      ]
+    }
+  ]
+}

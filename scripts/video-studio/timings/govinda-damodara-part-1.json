@@ -1,0 +1,304 @@
+{
+  "slug": "govinda-damodara-part-1",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 258.54,
+  "alignedAt": "2026-12-24T15:44:01.408Z",
+  "cueCount": 42,
+  "canonicalMatchCount": 20,
+  "cues": [
+    {
+      "startSec": 0.78,
+      "endSec": 9.78,
+      "devanagari": "अग्रे कुरूणामथ पाण्डवानां दुःशासनेनाहृतवस्त्रकेशा ।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 11.31,
+      "endSec": 16.86,
+      "devanagari": "कृष्णा तदाक्रोशदनन्यनाथा गोविन्द दामोदर माधवेति ॥",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 16.98,
+      "endSec": 22.56,
+      "devanagari": "श्रीकृष्ण विष्णो मधुकैटभारे त्रायस्व मां केशव लोकनाथ गोविन्द दामोदर माधवेति ।",
+      "matchedCanonical": true,
+      "similarity": 0.53
+    },
+    {
+      "startSec": 22.69,
+      "endSec": 28.34,
+      "devanagari": "श्रीकृष्ण विष्णो मधुकैटभारे त्रायस्व मां केशव लोकनाथ गोविन्द दामोदर माधवेति ।",
+      "matchedCanonical": true,
+      "similarity": 0.81
+    },
+    {
+      "startSec": 28.46,
+      "endSec": 33.2,
+      "devanagari": "विक्रेतु कामाखिल गोपकन्या मुरारी पादार पितचित्त",
+      "matchedCanonical": false,
+      "similarity": 0.15
+    },
+    {
+      "startSec": 33.4,
+      "endSec": 34.12,
+      "devanagari": "वृत्ति",
+      "matchedCanonical": false,
+      "similarity": 0.14
+    },
+    {
+      "startSec": 34.24,
+      "endSec": 39.68,
+      "devanagari": "गायन्ति गोप्यो जनितानुरागा गोविन्द दामोदर माधवेति ॥",
+      "matchedCanonical": true,
+      "similarity": 0.57
+    },
+    {
+      "startSec": 39.8,
+      "endSec": 45.51,
+      "devanagari": "उलूखले सम्रुत तंडुलाश्च संहट्डयंत्यो मुसलै प्रमुक्था",
+      "matchedCanonical": false,
+      "similarity": 0.1
+    },
+    {
+      "startSec": 45.63,
+      "endSec": 51.46,
+      "devanagari": "गायन्ति गोप्यो जनितानुरागा गोविन्द दामोदर माधवेति ॥",
+      "matchedCanonical": true,
+      "similarity": 0.91
+    },
+    {
+      "startSec": 63.6,
+      "endSec": 71.07,
+      "devanagari": "काचित कराम भोज पुटे निशन्न",
+      "matchedCanonical": false,
+      "similarity": 0.21
+    },
+    {
+      "startSec": 71.19,
+      "endSec": 73.98,
+      "devanagari": "क्रीडा शुकं किन शुकरत तुंडं",
+      "matchedCanonical": false,
+      "similarity": 0.09
+    },
+    {
+      "startSec": 74.22,
+      "endSec": 76.92,
+      "devanagari": "अध्या पयामा ससरोरु हाक्षी",
+      "matchedCanonical": false,
+      "similarity": 0.18
+    },
+    {
+      "startSec": 77.05,
+      "endSec": 79.72,
+      "devanagari": "गोगोपगोपीजनमध्यसंस्थं गोविन्द दामोदर माधवेति ॥",
+      "matchedCanonical": true,
+      "similarity": 0.5
+    },
+    {
+      "startSec": 79.84,
+      "endSec": 84.7,
+      "devanagari": "ग्रिहे ग्रिहे गोपवधु समुहा प्रतिक्षणं पिंजर सारी",
+      "matchedCanonical": false,
+      "similarity": 0.15
+    },
+    {
+      "startSec": 84.82,
+      "endSec": 85.52,
+      "devanagari": "श्रीकृष्ण विष्णो मधुकैटभारे त्रायस्व मां केशव लोकनाथ गोविन्द दामोदर माधवेति ।",
+      "matchedCanonical": true,
+      "similarity": 0.75
+    },
+    {
+      "startSec": 85.57,
+      "endSec": 91.22,
+      "devanagari": "गायन्ति गोप्यो जनितानुरागा गोविन्द दामोदर माधवेति ॥",
+      "matchedCanonical": true,
+      "similarity": 0.57
+    },
+    {
+      "startSec": 91.34,
+      "endSec": 97.08,
+      "devanagari": "पर्यंकिका भाजमलं कुमारं प्रस्वाप यंत्यों खिल गोपकन्याह",
+      "matchedCanonical": false,
+      "similarity": 0.13
+    },
+    {
+      "startSec": 97.56,
+      "endSec": 102.8,
+      "devanagari": "गोगोपगोपीजनमध्यसंस्थं गोविन्द दामोदर माधवेति ॥",
+      "matchedCanonical": true,
+      "similarity": 0.59
+    },
+    {
+      "startSec": 110.47,
+      "endSec": 117.97,
+      "devanagari": "रामानुजं विक्षण केली लोलं गोपी ग्रिहीत्वान वनीत",
+      "matchedCanonical": false,
+      "similarity": 0.27
+    },
+    {
+      "startSec": 118.34,
+      "endSec": 119.74,
+      "devanagari": "गोलं",
+      "matchedCanonical": false,
+      "similarity": 0
+    },
+    {
+      "startSec": 120.02,
+      "endSec": 125.42,
+      "devanagari": "गोगोपगोपीजनमध्यसंस्थं गोविन्द दामोदर माधवेति ॥",
+      "matchedCanonical": true,
+      "similarity": 0.52
+    },
+    {
+      "startSec": 125.54,
+      "endSec": 131.04,
+      "devanagari": "विचित्रवर्ना भरना भिरामे भिधेही वक्त्रा मुझराजहंसी",
+      "matchedCanonical": false,
+      "similarity": 0.11
+    },
+    {
+      "startSec": 131.16,
+      "endSec": 136.89,
+      "devanagari": "गायन्ति गोप्यो जनितानुरागा गोविन्द दामोदर माधवेति ॥",
+      "matchedCanonical": true,
+      "similarity": 0.51
+    },
+    {
+      "startSec": 137.03,
+      "endSec": 142.48,
+      "devanagari": "अंकाधिरूढं शिशुगोप गूढं स्तनंधयंतं कमलैक कांतं",
+      "matchedCanonical": false,
+      "similarity": 0.25
+    },
+    {
+      "startSec": 142.6,
+      "endSec": 148.62,
+      "devanagari": "गोगोपगोपीजनमध्यसंस्थं गोविन्द दामोदर माधवेति ॥",
+      "matchedCanonical": true,
+      "similarity": 0.58
+    },
+    {
+      "startSec": 155.51,
+      "endSec": 164.51,
+      "devanagari": "क्रीडंतमंतर व्रजमात्मजं स्वंसमंवयस्यई पशुपालबाले",
+      "matchedCanonical": false,
+      "similarity": 0.17
+    },
+    {
+      "startSec": 165.49,
+      "endSec": 169.97,
+      "devanagari": "कृष्णा तदाक्रोशदनन्यनाथा गोविन्द दामोदर माधवेति ॥",
+      "matchedCanonical": true,
+      "similarity": 0.55
+    },
+    {
+      "startSec": 170.09,
+      "endSec": 171.32,
+      "devanagari": "श्रीकृष्ण विष्णो मधुकैटभारे त्रायस्व मां केशव लोकनाथ गोविन्द दामोदर माधवेति ।",
+      "matchedCanonical": true,
+      "similarity": 0.82
+    },
+    {
+      "startSec": 171.44,
+      "endSec": 176.92,
+      "devanagari": "यशोदया गाढ़ मुलूखलेन गोकंठ पाशेन निवध्यमाना",
+      "matchedCanonical": false,
+      "similarity": 0.13
+    },
+    {
+      "startSec": 177.22,
+      "endSec": 182.6,
+      "devanagari": "गायन्ति गोप्यो जनितानुरागा गोविन्द दामोदर माधवेति ॥",
+      "matchedCanonical": true,
+      "similarity": 0.62
+    },
+    {
+      "startSec": 182.72,
+      "endSec": 187.64,
+      "devanagari": "निजांगने कंकण केली लोलं, गोपी ग्रिहीत्वा नवनीत",
+      "matchedCanonical": false,
+      "similarity": 0.21
+    },
+    {
+      "startSec": 187.76,
+      "endSec": 188.46,
+      "devanagari": "गोलं",
+      "matchedCanonical": false,
+      "similarity": 0.06
+    },
+    {
+      "startSec": 188.43,
+      "endSec": 194.2,
+      "devanagari": "गायन्ति गोप्यो जनितानुरागा गोविन्द दामोदर माधवेति ॥",
+      "matchedCanonical": true,
+      "similarity": 0.55
+    },
+    {
+      "startSec": 205.36,
+      "endSec": 210.45,
+      "devanagari": "ग्रिहे ग्रिहे गोप वधू कदंबा सर्वे मिनित्वा समवाय",
+      "matchedCanonical": false,
+      "similarity": 0.15
+    },
+    {
+      "startSec": 210.57,
+      "endSec": 211.27,
+      "devanagari": "योगे",
+      "matchedCanonical": false,
+      "similarity": 0.06
+    },
+    {
+      "startSec": 211.32,
+      "endSec": 216.91,
+      "devanagari": "गायन्ति गोप्यो जनितानुरागा गोविन्द दामोदर माधवेति ॥",
+      "matchedCanonical": true,
+      "similarity": 0.53
+    },
+    {
+      "startSec": 217.03,
+      "endSec": 222.6,
+      "devanagari": "मंदार मुले वदनाभिरामं बिंबाधरे पूरित वेनु नादं",
+      "matchedCanonical": false,
+      "similarity": 0.31
+    },
+    {
+      "startSec": 222.73,
+      "endSec": 228.28,
+      "devanagari": "गोगोपगोपीजनमध्यसंस्थं गोविन्द दामोदर माधवेति ॥",
+      "matchedCanonical": true,
+      "similarity": 0.92
+    },
+    {
+      "startSec": 228.4,
+      "endSec": 232.84,
+      "devanagari": "उत्थाय गोप्यो पर रात्र भागे स्मृत्माय शोदा सुत",
+      "matchedCanonical": false,
+      "similarity": 0.13
+    },
+    {
+      "startSec": 232.96,
+      "endSec": 233.98,
+      "devanagari": "वालकेलिं",
+      "matchedCanonical": false,
+      "similarity": 0.11
+    },
+    {
+      "startSec": 234.1,
+      "endSec": 239.86,
+      "devanagari": "गायन्ति गोप्यो जनितानुरागा गोविन्द दामोदर माधवेति ॥",
+      "matchedCanonical": true,
+      "similarity": 0.43
+    },
+    {
+      "startSec": 253.09,
+      "endSec": 258.54,
+      "devanagari": "झाल झाल झाल झाल झाल झाल",
+      "matchedCanonical": false,
+      "similarity": 0.06
+    }
+  ]
+}

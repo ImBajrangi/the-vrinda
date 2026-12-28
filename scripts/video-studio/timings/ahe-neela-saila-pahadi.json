@@ -1,0 +1,115 @@
+{
+  "slug": "ahe-neela-saila-pahadi",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 203.07,
+  "alignedAt": "2026-12-24T15:47:23.121Z",
+  "cueCount": 15,
+  "canonicalMatchCount": 9,
+  "cues": [
+    {
+      "startSec": 10.04,
+      "endSec": 17.54,
+      "devanagari": "आहे नील शइल प्रबल मत्त बारण, मो आरत नलिनी बनकु कर दलन ।",
+      "matchedCanonical": true,
+      "similarity": 0.47
+    },
+    {
+      "startSec": 18.54,
+      "endSec": 24.44,
+      "devanagari": "आहे नील शइल प्रबल मत्त बारण, मो आरत नलिनी बनकु कर दलन ।",
+      "matchedCanonical": true,
+      "similarity": 0.62
+    },
+    {
+      "startSec": 25.65,
+      "endSec": 30.89,
+      "devanagari": "गजराज चिन्ता कला थाइ घोर जलेण, चक्र पेषि नक्र नाशि उद्धारिल आपण ॥",
+      "matchedCanonical": true,
+      "similarity": 0.54
+    },
+    {
+      "startSec": 32.3,
+      "endSec": 41.3,
+      "devanagari": "गजराज चिन्ता कला थाइ घोर जलेण, चक्र पेषि नक्र नाशि उद्धारिल आपण ॥",
+      "matchedCanonical": true,
+      "similarity": 0.86
+    },
+    {
+      "startSec": 77.38,
+      "endSec": 84.82,
+      "devanagari": "कुरुसभा तले शुणि द्रौपदीर जणाण, कोटि बस्त्र देइ हेले लज्जा कल बारण ।",
+      "matchedCanonical": true,
+      "similarity": 0.59
+    },
+    {
+      "startSec": 84.94,
+      "endSec": 91.55,
+      "devanagari": "कुरुसभा तले शुणि द्रौपदीर जणाण, कोटि बस्त्र देइ हेले लज्जा कल बारण ।",
+      "matchedCanonical": true,
+      "similarity": 0.55
+    },
+    {
+      "startSec": 92.14,
+      "endSec": 98.18,
+      "devanagari": "कुरुसभा तले शुणि द्रौपदीर जणाण, कोटि बस्त्र देइ हेले लज्जा कल बारण ।",
+      "matchedCanonical": true,
+      "similarity": 0.61
+    },
+    {
+      "startSec": 115.39,
+      "endSec": 123.72,
+      "devanagari": "राबाण रभाई बिभी शाण गला शारण",
+      "matchedCanonical": false,
+      "similarity": 0.2
+    },
+    {
+      "startSec": 124.31,
+      "endSec": 129.81,
+      "devanagari": "शारण संभाली तांकू लंके कल राजण",
+      "matchedCanonical": false,
+      "similarity": 0.29
+    },
+    {
+      "startSec": 130.72,
+      "endSec": 136.94,
+      "devanagari": "प्रहलाद पिता से जे बड़ दुष्ट दारून",
+      "matchedCanonical": false,
+      "similarity": 0.13
+    },
+    {
+      "startSec": 137.16,
+      "endSec": 143.38,
+      "devanagari": "प्रहलाद पिता से जे बड़ दुष्ट दारून",
+      "matchedCanonical": false,
+      "similarity": 0.13
+    },
+    {
+      "startSec": 143.5,
+      "endSec": 149.86,
+      "devanagari": "स्तम्भरू बाहारी ताकू बिदारी लतक्षाणा",
+      "matchedCanonical": false,
+      "similarity": 0.13
+    },
+    {
+      "startSec": 149.98,
+      "endSec": 156.78,
+      "devanagari": "स्तम्भरू बाहारी ताकू बिदारी लतक्षाणा",
+      "matchedCanonical": false,
+      "similarity": 0.13
+    },
+    {
+      "startSec": 176.27,
+      "endSec": 183.77,
+      "devanagari": "कहे सालबेग हीन जातिरे मुँ यबन, श्रीरंगा चरण तले करुअछि जणाण ॥",
+      "matchedCanonical": true,
+      "similarity": 0.67
+    },
+    {
+      "startSec": 184.94,
+      "endSec": 190.86,
+      "devanagari": "कहे सालबेग हीन जातिरे मुँ यबन, श्रीरंगा चरण तले करुअछि जणाण ॥",
+      "matchedCanonical": true,
+      "similarity": 0.55
+    }
+  ]
+}

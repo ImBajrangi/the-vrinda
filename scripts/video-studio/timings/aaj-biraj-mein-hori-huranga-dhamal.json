@@ -1,0 +1,192 @@
+{
+  "slug": "aaj-biraj-mein-hori-huranga-dhamal",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 217.6,
+  "alignedAt": "2026-12-25T16:09:42.702Z",
+  "cueCount": 26,
+  "canonicalMatchCount": 16,
+  "cues": [
+    {
+      "startSec": 0.66,
+      "endSec": 4.02,
+      "devanagari": "आज बिरज में होरी रे रसिया॥",
+      "matchedCanonical": true,
+      "similarity": 0.86
+    },
+    {
+      "startSec": 5.4,
+      "endSec": 13.4,
+      "devanagari": "आज बिरज में होरी रे रसिया॥",
+      "matchedCanonical": true,
+      "similarity": 0.8
+    },
+    {
+      "startSec": 24.9,
+      "endSec": 32.4,
+      "devanagari": "उतते आये कुंवर कन्हैया, इतते राधा गोरी रे रसिया।",
+      "matchedCanonical": true,
+      "similarity": 0.73
+    },
+    {
+      "startSec": 47.4,
+      "endSec": 54.9,
+      "devanagari": "प्रिश्न जीवन लच्छी राम के प्रभुसों",
+      "matchedCanonical": false,
+      "similarity": 0.17
+    },
+    {
+      "startSec": 55.56,
+      "endSec": 59.54,
+      "devanagari": "आज बिरज में होरी रे रसिया॥",
+      "matchedCanonical": true,
+      "similarity": 0.38
+    },
+    {
+      "startSec": 60.2,
+      "endSec": 67.39,
+      "devanagari": "हग वालियों भीराव वालियों भर जेरी रनिमा",
+      "matchedCanonical": false,
+      "similarity": 0.24
+    },
+    {
+      "startSec": 68.1,
+      "endSec": 71.28,
+      "devanagari": "आज बिरज में होरी रे रसिया॥",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 71.4,
+      "endSec": 74.9,
+      "devanagari": "ओ ओ ओ ओ ओ ओ ओ हाँ",
+      "matchedCanonical": false,
+      "similarity": 0.06
+    },
+    {
+      "startSec": 75.56,
+      "endSec": 78.86,
+      "devanagari": "आज बिरज में होरी रे रसिया॥",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 79.09,
+      "endSec": 89.08,
+      "devanagari": "उतते आये कुंवर कन्हैया, इतते राधा गोरी रे रसिया।",
+      "matchedCanonical": true,
+      "similarity": 0.96
+    },
+    {
+      "startSec": 89.31,
+      "endSec": 95.68,
+      "devanagari": "ऐसो भयो होरंगो ब्रज में गावै दुनिया।",
+      "matchedCanonical": true,
+      "similarity": 0.9
+    },
+    {
+      "startSec": 95.92,
+      "endSec": 103.51,
+      "devanagari": "पल्ले पर गई रंग में रंग दई होरी खेलत रसिया॥",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 103.74,
+      "endSec": 110.26,
+      "devanagari": "लेहंगा सबरों रंग में कर दियो रंग दई अंगिया",
+      "matchedCanonical": false,
+      "similarity": 0.22
+    },
+    {
+      "startSec": 110.73,
+      "endSec": 118.3,
+      "devanagari": "रंग विरंगी करके छोड़ी रंग दई भरिया",
+      "matchedCanonical": false,
+      "similarity": 0.21
+    },
+    {
+      "startSec": 118.9,
+      "endSec": 125.08,
+      "devanagari": "दफले होरी गावन लाग्यों दै दै के हसिया",
+      "matchedCanonical": false,
+      "similarity": 0.2
+    },
+    {
+      "startSec": 125.29,
+      "endSec": 132.93,
+      "devanagari": "हासी सुन रिसला गय बदलो लूंगी मन बसिया",
+      "matchedCanonical": false,
+      "similarity": 0.24
+    },
+    {
+      "startSec": 133.18,
+      "endSec": 139.38,
+      "devanagari": "रसिया की धोती पकड़ी मैंने मूठन ते कसिया।",
+      "matchedCanonical": true,
+      "similarity": 0.94
+    },
+    {
+      "startSec": 139.62,
+      "endSec": 146.82,
+      "devanagari": "धोती फाड बनायों कोड़ा पीट्यों मन भरिया",
+      "matchedCanonical": false,
+      "similarity": 0.25
+    },
+    {
+      "startSec": 147.06,
+      "endSec": 154.2,
+      "devanagari": "धोती फाड बनायों कोड़ा पीट्यों मन भरिया",
+      "matchedCanonical": false,
+      "similarity": 0.25
+    },
+    {
+      "startSec": 154.44,
+      "endSec": 161.32,
+      "devanagari": "पिट पिट के हूँ फाग सुना वैं दाओ को भईया",
+      "matchedCanonical": false,
+      "similarity": 0.13
+    },
+    {
+      "startSec": 161.62,
+      "endSec": 169.02,
+      "devanagari": "ऐसो भयो होरंगो ब्रज में गावै दुनिया।",
+      "matchedCanonical": true,
+      "similarity": 0.89
+    },
+    {
+      "startSec": 169.68,
+      "endSec": 173.19,
+      "devanagari": "आज बिरज में होरी रे रसिया॥",
+      "matchedCanonical": true,
+      "similarity": 0.8
+    },
+    {
+      "startSec": 183.32,
+      "endSec": 190.82,
+      "devanagari": "उतते आये कुंवर कन्हैया, इतते राधा गोरी रे रसिया।",
+      "matchedCanonical": true,
+      "similarity": 0.79
+    },
+    {
+      "startSec": 191.06,
+      "endSec": 197.94,
+      "devanagari": "ऐसो भयो होरंगो ब्रज में गावै दुनिया।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 198.6,
+      "endSec": 202.3,
+      "devanagari": "आज बिरज में होरी रे रसिया॥",
+      "matchedCanonical": true,
+      "similarity": 0.8
+    },
+    {
+      "startSec": 203.38,
+      "endSec": 209.74,
+      "devanagari": "आज बिरज में होरी रे रसिया॥",
+      "matchedCanonical": true,
+      "similarity": 0.8
+    }
+  ]
+}

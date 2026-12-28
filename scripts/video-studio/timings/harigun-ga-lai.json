@@ -1,0 +1,101 @@
+{
+  "slug": "harigun-ga-lai",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 201.11,
+  "alignedAt": "2026-12-24T15:32:22.950Z",
+  "cueCount": 13,
+  "canonicalMatchCount": 2,
+  "cues": [
+    {
+      "startSec": 22.48,
+      "endSec": 29.98,
+      "devanagari": "करनी कर ले, हरी गुन गाले, एक दिन धोखे में",
+      "matchedCanonical": false,
+      "similarity": 0.06
+    },
+    {
+      "startSec": 30.25,
+      "endSec": 34.16,
+      "devanagari": "में लुट जाए",
+      "matchedCanonical": false,
+      "similarity": 0.15
+    },
+    {
+      "startSec": 35.95,
+      "endSec": 44.95,
+      "devanagari": "यह संसार रेन का सुपना",
+      "matchedCanonical": false,
+      "similarity": 0.08
+    },
+    {
+      "startSec": 47.22,
+      "endSec": 53.28,
+      "devanagari": "यहां नहीं कोई है अपना",
+      "matchedCanonical": false,
+      "similarity": 0.06
+    },
+    {
+      "startSec": 60.14,
+      "endSec": 67.64,
+      "devanagari": "बन्दे तेरी जूठी कल्पना अगिन माही जरी जाया करनी",
+      "matchedCanonical": false,
+      "similarity": 0.11
+    },
+    {
+      "startSec": 74.78,
+      "endSec": 82.28,
+      "devanagari": "माया में लिपटयौ तू वंदा, अब तो चेत आँख के अंधा,",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 90.98,
+      "endSec": 98.48,
+      "devanagari": "आवेगो जब जम कौ फंदा, हाथ पसारे जाय ॥",
+      "matchedCanonical": true,
+      "similarity": 0.86
+    },
+    {
+      "startSec": 107.26,
+      "endSec": 114.76,
+      "devanagari": "जिस मालिक ने पैदा किया उसका नाम कभी ना लिया",
+      "matchedCanonical": false,
+      "similarity": 0.06
+    },
+    {
+      "startSec": 115.93,
+      "endSec": 124.93,
+      "devanagari": "बूखे को भोजन नहीं दिया अंत समय पच्छताया करनी",
+      "matchedCanonical": false,
+      "similarity": 0.1
+    },
+    {
+      "startSec": 140.33,
+      "endSec": 147.71,
+      "devanagari": "तू जाने यह घर के मेरे सिखरे बैरी बन जाए तेरे चंडर",
+      "matchedCanonical": false,
+      "similarity": 0
+    },
+    {
+      "startSec": 147.83,
+      "endSec": 149.23,
+      "devanagari": "सकी",
+      "matchedCanonical": false,
+      "similarity": 0
+    },
+    {
+      "startSec": 149.95,
+      "endSec": 158.95,
+      "devanagari": "भजवाल प्रेश्ण छबी हरी जर्नन चितला करनी",
+      "matchedCanonical": false,
+      "similarity": 0.11
+    },
+    {
+      "startSec": 193.61,
+      "endSec": 201.11,
+      "devanagari": "कर दो",
+      "matchedCanonical": false,
+      "similarity": 0
+    }
+  ]
+}

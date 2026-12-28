@@ -1,0 +1,157 @@
+{
+  "slug": "antim-shwas-bhajan-aatur-karo-kirtan",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 245.24,
+  "alignedAt": "2026-12-25T13:03:23.669Z",
+  "cueCount": 21,
+  "canonicalMatchCount": 18,
+  "cues": [
+    {
+      "startSec": 9.27,
+      "endSec": 16.77,
+      "devanagari": "‘अग्र’ भजन आतुर करो, जौ लौं पंजर श्वास।",
+      "matchedCanonical": true,
+      "similarity": 0.92
+    },
+    {
+      "startSec": 17.26,
+      "endSec": 25.18,
+      "devanagari": "राधे राधे श्यामा श्याम, भजिये श्यामा श्याम॥",
+      "matchedCanonical": true,
+      "similarity": 0.56
+    },
+    {
+      "startSec": 26.02,
+      "endSec": 35.02,
+      "devanagari": "‘अग्र’ भजन आतुर करो, जौ लौं पंजर श्वास।",
+      "matchedCanonical": true,
+      "similarity": 0.7
+    },
+    {
+      "startSec": 39.8,
+      "endSec": 43.38,
+      "devanagari": "नदी किनारे रूखरा, जब कब होय विनास॥",
+      "matchedCanonical": true,
+      "similarity": 0.49
+    },
+    {
+      "startSec": 44.12,
+      "endSec": 53.12,
+      "devanagari": "भजन बिन है चोला बेकाम।",
+      "matchedCanonical": true,
+      "similarity": 0.73
+    },
+    {
+      "startSec": 56.31,
+      "endSec": 61.8,
+      "devanagari": "बिन हरि भजन पवित्र न ह्वैहै, धोवौ आठौ याम॥",
+      "matchedCanonical": true,
+      "similarity": 0.44
+    },
+    {
+      "startSec": 61.94,
+      "endSec": 70.94,
+      "devanagari": "काया छोड़ हंस उड़ि जैहै, पड़ो रहै धन धाम।",
+      "matchedCanonical": true,
+      "similarity": 0.8
+    },
+    {
+      "startSec": 74.37,
+      "endSec": 83.37,
+      "devanagari": "राधे राधे श्यामा श्याम, भजिये श्यामा श्याम॥",
+      "matchedCanonical": true,
+      "similarity": 0.63
+    },
+    {
+      "startSec": 111.6,
+      "endSec": 119.1,
+      "devanagari": "अपनो सुत मुख लू धर देहै, सोच लेहु परिणाम॥",
+      "matchedCanonical": true,
+      "similarity": 0.62
+    },
+    {
+      "startSec": 119.39,
+      "endSec": 123.84,
+      "devanagari": "अपनो सुत मुख लू धर देहै, सोच लेहु परिणाम॥",
+      "matchedCanonical": true,
+      "similarity": 0.84
+    },
+    {
+      "startSec": 124.65,
+      "endSec": 133.04,
+      "devanagari": "‘रूपकुंवरि’ सब छोड़ बसहु ब्रज, भजिये श्यामा श्याम।",
+      "matchedCanonical": true,
+      "similarity": 0.89
+    },
+    {
+      "startSec": 133.39,
+      "endSec": 141.1,
+      "devanagari": "यही अंतिम सांस पुकार है मेरी, अब तो शरण लगाओ प्यारे॥",
+      "matchedCanonical": true,
+      "similarity": 0.65
+    },
+    {
+      "startSec": 142.18,
+      "endSec": 147.54,
+      "devanagari": "यही अंतिम सांस पुकार है मेरी, अब तो शरण लगाओ प्यारे॥",
+      "matchedCanonical": true,
+      "similarity": 0.85
+    },
+    {
+      "startSec": 148.13,
+      "endSec": 157.13,
+      "devanagari": "राधे राधे श्यामा श्याम, भजिये श्यामा श्याम॥",
+      "matchedCanonical": true,
+      "similarity": 0.9
+    },
+    {
+      "startSec": 161.87,
+      "endSec": 170.87,
+      "devanagari": "अब नहीं देर लगाओ प्यारे भजिये शामा शाम",
+      "matchedCanonical": false,
+      "similarity": 0.34
+    },
+    {
+      "startSec": 174.59,
+      "endSec": 183.59,
+      "devanagari": "भजिये शाम आशाम अब नहीं देर लगाओ प्यारे",
+      "matchedCanonical": false,
+      "similarity": 0.29
+    },
+    {
+      "startSec": 186.22,
+      "endSec": 195.22,
+      "devanagari": "राधे राधे श्यामा श्याम, भजिये श्यामा श्याम॥",
+      "matchedCanonical": true,
+      "similarity": 0.47
+    },
+    {
+      "startSec": 197.01,
+      "endSec": 203.36,
+      "devanagari": "राधे राधे श्यामा श्याम, भजिये श्यामा श्याम॥",
+      "matchedCanonical": true,
+      "similarity": 0.4
+    },
+    {
+      "startSec": 204.14,
+      "endSec": 212.26,
+      "devanagari": "‘अग्र’ भजन आतुर करो, जौ लौं पंजर श्वास।",
+      "matchedCanonical": true,
+      "similarity": 0.86
+    },
+    {
+      "startSec": 234.8,
+      "endSec": 242.3,
+      "devanagari": "राधे राधे श्यामा श्याम, भजिये श्यामा श्याम॥",
+      "matchedCanonical": true,
+      "similarity": 0.67
+    },
+    {
+      "startSec": 242.55,
+      "endSec": 244.32,
+      "devanagari": "कर दो",
+      "matchedCanonical": false,
+      "similarity": 0.1
+    }
+  ]
+}

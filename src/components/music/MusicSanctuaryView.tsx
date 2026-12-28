@@ -3,6 +3,7 @@ import {
   ArrowLeft,
   BookOpen,
   ChevronRight,
+  ChevronUp,
   Disc3,
   Heart,
   Maximize2,
@@ -16,6 +17,7 @@ import {
   Shuffle,
   SkipBack,
   SkipForward,
+  SlidersHorizontal,
   Sparkles,
   Sun,
   Sunset,
@@ -30,12 +32,16 @@ import { toggleFavoriteTrack, updateMusicPreferences } from '../../audio/musicPr
 import { useMusicSelector } from '../../hooks/useMusicEngine';
 import { useSlidingIndicator } from '../../hooks/useSlidingIndicator';
 import { IOSSpinner } from '../common/IOSActivityIndicator';
+import { IndicScriptSwitcher } from '../common/IndicScriptSwitcher';
+import { useIndicScript } from '../../hooks/useIndicScript';
+import { transliterateToIndicScript, getIndicScriptStyle } from '../../utils/indicScript';
 import { PUBLISHED_ALBUMS, PUBLISHED_ALBUM_TRACKS } from '../../data/publishedMusicAlbums';
 import { getAlbumBySlugOrId, getPrimaryAlbumForTrack, getTracksForAlbum } from '../../audio/padMusicBridge';
 import type { MusicTrack, PublishedMusicAlbum } from '../../types/music';
 
 export interface MusicSanctuaryViewProps {
   initialAlbumSlug?: string;
+  isNavVisible?: boolean;
   onSelectAlbum: (slug: string | null) => void;
   onOpenPad: (slug: string) => void;
   onOpenGrantha: (granthaId: string) => void;
@@ -80,8 +86,8 @@ const DEFAULT_PRAHAR: PraharProfile = {
   subtitle: 'संत मीरा बाई, तुलसीदास, चन्द्रसखी व स्वामी श्री हरिदास की पावन वाणी — शांत चित्त से सुनें और साथ गुनगुनाएँ।',
   trackIds: [
     'vrind-album-meera-tulsidas-bhakti-dhara',
-    'vrind-album-radha-kripa-studio',
-    'vrind-album-karni-kar-lai-studio',
+    'vrind-album-radha-kripa-kataksh',
+    'vrind-album-karni-kar-lai',
     'vrind-album-meera-raskhan-baso-nainan',
     'vrind-album-meera-surdas-banke-bihari-reverb',
   ],
@@ -99,7 +105,7 @@ function resolveCurrentPrahar(hour: number): PraharProfile {
         'vrind-album-jago-bansiwale',
         'vrind-album-harigun-ga-lai',
         'vrind-album-haridas-sahaj-jori-samaj',
-        'vrind-album-radha-kripa-studio',
+        'vrind-album-radha-kripa-kataksh',
         'vrind-album-hariram-vyas-charanaravind-samaj',
       ],
     };
@@ -130,8 +136,8 @@ function resolveCurrentPrahar(hour: number): PraharProfile {
       trackIds: [
         'vrind-album-meera-tulsidas-bhakti-dhara',
         'vrind-album-meera-surdas-banke-bihari-reverb',
-        'vrind-album-radha-kripa-studio',
-        'vrind-album-karni-kar-lai-studio',
+        'vrind-album-radha-kripa-kataksh',
+        'vrind-album-karni-kar-lai',
         'vrind-album-gehe-radha',
       ],
     };
@@ -305,8 +311,13 @@ function estimateActiveLyricIndex(
 
 const LYRICS_FONT_KEY = 'vrind_music_lyrics_font_px';
 
+function formatLyricDanda(line: string): string {
+  return line.replace(/ ([।॥])/g, '\u00A0$1');
+}
+
 export const MusicSanctuaryView: React.FC<MusicSanctuaryViewProps> = ({
   initialAlbumSlug,
+  isNavVisible = true,
   onSelectAlbum,
   onOpenPad,
   onOpenGrantha,
@@ -320,24 +331,35 @@ export const MusicSanctuaryView: React.FC<MusicSanctuaryViewProps> = ({
   const [category, setCategory] = useState<BhavCategory>('all');
   const [santFilter, setSantFilter] = useState<SantFilterId>('all');
   const [ragaFilter, setRagaFilter] = useState<string>('all');
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const [inspectorTab, setInspectorTab] = useState<'lyrics' | 'queue'>('lyrics');
+  const [sheetTab, setSheetTab] = useState<'lyrics' | 'queue'>('lyrics');
   const [searchQuery, setSearchQuery] = useState('');
   const [busyKey, setBusyKey] = useState<string | null>(null);
   const [sanctuarySheetOpen, setSanctuarySheetOpen] = useState(false);
   const [lyricsFontPx, setLyricsFontPx] = useState<number>(16);
+  const { script: indicScript, tamilSuperscripts } = useIndicScript();
+  const indicStyle = getIndicScriptStyle(indicScript);
   const [prahar, setPrahar] = useState<PraharProfile>(DEFAULT_PRAHAR);
 
   const [isScrubbing, setIsScrubbing] = useState(false);
   const [scrubPreviewSec, setScrubPreviewSec] = useState<number | null>(null);
   const [liveTime, setLiveTime] = useState(0);
   const [liveDuration, setLiveDuration] = useState(0);
+  const [activeLyricState, setActiveLyricState] = useState(-1);
 
   const scrubRailRef = useRef<HTMLDivElement | null>(null);
   const sheetScrubRailRef = useRef<HTMLDivElement | null>(null);
   const scrubTargetRef = useRef<number | null>(null);
+  const miniProgressArcRef = useRef<SVGCircleElement | null>(null);
+  const desktopLyricsScrollRef = useRef<HTMLDivElement | null>(null);
+  const sheetLyricsScrollRef = useRef<HTMLDivElement | null>(null);
   const activeLineDesktopRef = useRef<HTMLParagraphElement | null>(null);
   const activeLineSheetRef = useRef<HTMLParagraphElement | null>(null);
   const userScrolledLyricsAtRef = useRef<number>(0);
+  const isSheetOpenRef = useRef(false);
+  isSheetOpenRef.current = sanctuarySheetOpen;
+  const activeDisplayTrackRef = useRef<MusicTrack | null>(null);
 
   // Client-only hydration-safe Prahar + saved elder-friendly lyrics font size
   useEffect(() => {
@@ -405,19 +427,55 @@ export const MusicSanctuaryView: React.FC<MusicSanctuaryViewProps> = ({
       a.preferences === b.preferences
   );
 
+  // Lock body scroll when full-screen mobile Now Playing sheet is open (zero scroll bleed-through)
+  useEffect(() => {
+    if (!sanctuarySheetOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [sanctuarySheetOpen]);
+
+  // Zero-flicker playback clock:
+  // - Updates mobile mini-player circular arc directly via DOM ref (0 React re-renders while scrolling!)
+  // - Only triggers React clock updates when the expanded sheet is open OR on desktop (>= md) where scrubber is visible
+  // - Updates activeLyricState ONLY when the lyric index actually changes (~every 15-25s)
   useEffect(() => {
     const syncClock = () => {
       const s = musicEngine.getSnapshot();
-      setLiveTime(s.currentTime);
-      setLiveDuration(s.duration);
+      const dur = s.duration || activeDisplayTrackRef.current?.durationSec || 0;
+      const pct = dur > 0 ? Math.min(100, Math.max(0, (s.currentTime / dur) * 100)) : 0;
+      if (miniProgressArcRef.current) {
+        miniProgressArcRef.current.setAttribute('stroke-dashoffset', (119.38 * (1 - pct / 100)).toFixed(1));
+      }
+      const nextLyric = estimateActiveLyricIndex(
+        activeDisplayTrackRef.current?.lyricsDevanagari,
+        s.currentTime,
+        dur,
+        s.isPlaying
+      );
+      setActiveLyricState((prev) => (prev === nextLyric ? prev : nextLyric));
+
+      const shouldTickReact =
+        isSheetOpenRef.current ||
+        (typeof window !== 'undefined' && window.innerWidth >= 768);
+      if (shouldTickReact) {
+        setLiveTime(s.currentTime);
+        setLiveDuration(s.duration);
+      }
     };
     syncClock();
-    const unsub = musicEngine.subscribe((s) => {
-      setLiveTime(s.currentTime);
-      setLiveDuration(s.duration);
-    });
-    return unsub;
+    return musicEngine.subscribe(() => syncClock());
   }, []);
+
+  // Re-sync clock immediately whenever the user opens the expanded sheet
+  useEffect(() => {
+    if (!sanctuarySheetOpen) return;
+    const s = musicEngine.getSnapshot();
+    setLiveTime(s.currentTime);
+    setLiveDuration(s.duration);
+  }, [sanctuarySheetOpen]);
 
   const catalog = musicEngine.getCatalog();
   const prefs = musicSnap.preferences;
@@ -428,6 +486,20 @@ export const MusicSanctuaryView: React.FC<MusicSanctuaryViewProps> = ({
     setItemRef: setMobilePillRef,
     pillStyle: mobilePillStyle,
   } = useSlidingIndicator<BhavCategory>(activeAlbum ? null : category, [Boolean(activeAlbum)]);
+
+  const {
+    containerRef: inspectorTabRef,
+    setItemRef: setInspectorTabRef,
+    pillStyle: inspectorPillStyle,
+  } = useSlidingIndicator<'lyrics' | 'queue'>(inspectorTab, [sanctuarySheetOpen]);
+
+  const {
+    containerRef: sheetTabRef,
+    setItemRef: setSheetTabRef,
+    pillStyle: sheetPillStyle,
+  } = useSlidingIndicator<'lyrics' | 'queue'>(sanctuarySheetOpen ? sheetTab : null, [sanctuarySheetOpen]);
+
+  const activeFilterCount = (santFilter !== 'all' ? 1 : 0) + (ragaFilter !== 'all' ? 1 : 0);
 
   const ambientTracks = useMemo(
     () => catalog.tracks.filter((t) => t.collectionCategory !== 'album'),
@@ -485,6 +557,7 @@ export const MusicSanctuaryView: React.FC<MusicSanctuaryViewProps> = ({
     const praharFirst = PUBLISHED_ALBUM_TRACKS.find((t) => t.id === prahar.trackIds[0]);
     return praharFirst || PUBLISHED_ALBUM_TRACKS[0];
   }, [musicSnap.currentTrack, activeAlbum, prahar]);
+  activeDisplayTrackRef.current = activeDisplayTrack;
 
   const activeDisplayAlbum = useMemo(
     () => activeAlbum || getPrimaryAlbumForTrack(activeDisplayTrack) || PUBLISHED_ALBUMS[0],
@@ -509,26 +582,30 @@ export const MusicSanctuaryView: React.FC<MusicSanctuaryViewProps> = ({
       ? Math.min(100, Math.max(0, (effectiveTime / effectiveDuration) * 100))
       : 0;
 
-  const activeLyricIdx = useMemo(
-    () =>
-      estimateActiveLyricIndex(
-        activeDisplayTrack.lyricsDevanagari,
-        effectiveTime,
-        effectiveDuration,
-        isDisplayingPlayingTrack
-      ),
-    [activeDisplayTrack.lyricsDevanagari, effectiveTime, effectiveDuration, isDisplayingPlayingTrack]
-  );
+  const activeLyricIdx =
+    scrubPreviewSec !== null
+      ? estimateActiveLyricIndex(
+          activeDisplayTrack.lyricsDevanagari,
+          effectiveTime,
+          effectiveDuration,
+          isDisplayingPlayingTrack
+        )
+      : musicSnap.currentTrack?.id === activeDisplayTrack.id
+        ? activeLyricState
+        : -1;
 
-  // Gentle auto-scroll to active lyric line unless user manually scrolled recently or prefers reduced motion
+  // Inner-container-only smooth lyric follow (NEVER hijacks window scroll position!)
   useEffect(() => {
     if (activeLyricIdx < 0 || !isDisplayingPlayingTrack) return;
     if (Date.now() - userScrolledLyricsAtRef.current < 5000) return;
     if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
       return;
     }
-    const targetEl = sanctuarySheetOpen ? activeLineSheetRef.current : activeLineDesktopRef.current;
-    targetEl?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    const container = sanctuarySheetOpen ? sheetLyricsScrollRef.current : desktopLyricsScrollRef.current;
+    const lineEl = sanctuarySheetOpen ? activeLineSheetRef.current : activeLineDesktopRef.current;
+    if (!container || !lineEl) return;
+    const targetTop = Math.max(0, lineEl.offsetTop - container.clientHeight / 2 + lineEl.clientHeight / 2);
+    container.scrollTo({ top: targetTop, behavior: 'smooth' });
   }, [activeLyricIdx, isDisplayingPlayingTrack, sanctuarySheetOpen]);
 
   const handlePlayTrack = async (track: MusicTrack, queueOverride?: MusicTrack[]) => {
@@ -650,16 +727,15 @@ export const MusicSanctuaryView: React.FC<MusicSanctuaryViewProps> = ({
   return (
     <div
       data-testid="music-sanctuary-view"
-      className="w-full max-w-[1440px] mx-auto px-2.5 sm:px-5 pt-2 sm:pt-4 pb-36 md:pb-28 overflow-x-clip"
+      className="w-full max-w-[1440px] mx-auto px-2.5 sm:px-5 pt-2 sm:pt-4 pb-36 md:pb-28"
     >
-      <div className="lg:grid lg:grid-cols-[248px_minmax(0,1fr)] xl:grid-cols-[248px_minmax(0,1fr)_336px] lg:gap-5 items-start">
-        {/* 1. LEFT STICKY DEVOTIONAL RAIL (Desktop >= lg — Zero Duplicate Listings) */}
+      <div className="lg:grid lg:grid-cols-[216px_minmax(0,1fr)] xl:grid-cols-[236px_minmax(0,1fr)_328px] lg:gap-4 xl:gap-5 items-start">
+        {/* 1. LEFT STICKY DEVOTIONAL RAIL (Desktop >= lg — Independently Scrollable Above Bottom Bar) */}
         <aside
           aria-label="भक्ति संगीत सूची"
-          style={{ cornerShape: 'squircle' } as React.CSSProperties}
-          className="hidden lg:flex flex-col gap-3.5 sticky top-20 rounded-[24px] bg-white dark:bg-[#1E1914] border border-amber-900/10 dark:border-[#362C22] p-3.5"
+          className="hidden lg:flex flex-col sticky top-20 max-h-[calc(100dvh-14rem)] overflow-hidden rounded-[24px] bg-white dark:bg-[#1E1914] border border-amber-900/10 dark:border-[#362C22]"
         >
-          <div className="flex items-center justify-between gap-2 px-1.5">
+          <div className="shrink-0 flex items-center justify-between gap-2 px-4 pt-3.5 pb-2.5 border-b border-amber-900/8 dark:border-white/[0.06]">
             <div>
               <p className="text-[11px] font-serif font-bold text-amber-800 dark:text-[#FACC15]">
                 अष्टयाम भक्ति संगीत
@@ -673,12 +749,13 @@ export const MusicSanctuaryView: React.FC<MusicSanctuaryViewProps> = ({
               onClick={onNavigateHome}
               title="गृह आश्रम लौटें"
               aria-label="गृह आश्रम लौटें"
-              className="w-9 h-9 rounded-full bg-[#FAF8F4] dark:bg-[#28211A] border border-amber-900/10 dark:border-[#362C22] text-[#5C4B3B] dark:text-[#D6CCBE] flex items-center justify-center cursor-pointer active:scale-95"
+              className="w-9 h-9 rounded-full bg-[#FAF8F4] dark:bg-[#28211A] border border-amber-900/10 dark:border-[#362C22] text-[#5C4B3B] dark:text-[#D6CCBE] flex items-center justify-center cursor-pointer active:scale-95 shrink-0"
             >
               <ArrowLeft className="w-4 h-4" />
             </button>
           </div>
 
+          <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain custom-scroll px-3 pt-2.5 pb-3.5 space-y-3">
           <div className="space-y-1">
             <p className="text-[10.5px] font-serif font-bold text-neutral-500 dark:text-[#A39887] px-2">
               भाव व प्रहर के अनुसार
@@ -747,28 +824,29 @@ export const MusicSanctuaryView: React.FC<MusicSanctuaryViewProps> = ({
               );
             })}
           </div>
+          </div>
         </aside>
 
         {/* 2. CENTER DEVOTIONAL WORKSPACE */}
         <section className="min-w-0 flex flex-col gap-4">
-          {/* Top Search & Quick Actions */}
-          <div className="flex items-center gap-2 flex-wrap sm:flex-nowrap">
-            <div className="flex-1 min-w-0 flex items-center gap-2.5 rounded-full bg-white dark:bg-[#1E1914] border border-amber-900/12 dark:border-[#362C22] px-4 h-11">
+          {/* Top Search & Minimal Quick Actions */}
+          <div className="flex items-center gap-2">
+            <div className="flex-1 min-w-0 flex items-center gap-2.5 rounded-full bg-white dark:bg-[#1E1914] border border-amber-900/12 dark:border-[#362C22] px-3.5 sm:px-4 h-11">
               <Search className="w-4 h-4 text-amber-800 dark:text-[#FACC15] shrink-0" />
               <input
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 aria-label="भजन, संत, राग या बोल खोजें"
-                placeholder="मीरा, सूरदास, चन्द्रसखी, राग भैरवी, बांके बिहारी खोजें..."
-                className="flex-1 min-w-0 bg-transparent text-sm font-laila text-[#1C140D] dark:text-[#F5EFE6] placeholder:text-[#8C7A68] dark:placeholder:text-[#9A8F80] focus:outline-none"
+                placeholder="भजन या राग खोजें..."
+                className="flex-1 min-w-0 bg-transparent text-base sm:text-sm font-laila text-[#1C140D] dark:text-[#F5EFE6] placeholder:text-[#8C7A68] dark:placeholder:text-[#9A8F80] focus:outline-none"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
                   aria-label="खोज साफ़ करें"
-                  className="text-neutral-500 hover:text-neutral-800 dark:text-[#B8AE9F] cursor-pointer"
+                  className="w-7 h-7 rounded-full flex items-center justify-center text-neutral-500 hover:text-neutral-800 dark:text-[#B8AE9F] cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -776,23 +854,48 @@ export const MusicSanctuaryView: React.FC<MusicSanctuaryViewProps> = ({
             </div>
 
             <div className="flex items-center gap-1.5 shrink-0">
-              {activeAlbum && (
+              {activeAlbum ? (
                 <button
                   type="button"
                   onClick={() => onSelectAlbum(null)}
                   className="h-11 px-3.5 rounded-full bg-white dark:bg-[#1E1914] border border-amber-900/12 dark:border-[#362C22] text-xs font-serif font-bold text-[#1C140D] dark:text-[#F5EFE6] inline-flex items-center gap-1.5 cursor-pointer active:scale-95"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
-                  <span>सभी संग्रह</span>
+                  <span className="hidden sm:inline">सभी संग्रह</span>
                 </button>
+              ) : (
+                category !== 'ambient' && (
+                  <button
+                    type="button"
+                    aria-expanded={filtersOpen}
+                    onClick={() => setFiltersOpen((p) => !p)}
+                    className={`h-11 px-3.5 rounded-full border text-xs font-serif font-bold inline-flex items-center gap-1.5 cursor-pointer active:scale-95 transition-colors ${
+                      filtersOpen || activeFilterCount > 0
+                        ? 'bg-[#1C140D] text-[#FEF08A] border-[#1C140D] dark:bg-[#FEF08A] dark:text-[#422006] dark:border-[#FEF08A]'
+                        : 'bg-white dark:bg-[#1E1914] border-amber-900/12 dark:border-[#362C22] text-[#1C140D] dark:text-[#F5EFE6]'
+                    }`}
+                  >
+                    <SlidersHorizontal className="w-3.5 h-3.5" />
+                    <span className="hidden sm:inline">फ़िल्टर</span>
+                    {activeFilterCount > 0 && (
+                      <span className="min-w-[18px] h-[18px] px-1 rounded-full bg-[#FEF08A] text-[#422006] dark:bg-[#1C140D] dark:text-[#FEF08A] text-[10px] font-mono font-bold flex items-center justify-center">
+                        {activeFilterCount}
+                      </span>
+                    )}
+                  </button>
+                )
               )}
               <button
                 type="button"
-                onClick={() => setSanctuarySheetOpen(true)}
-                className="h-11 px-4 rounded-full bg-[#FEF08A] text-[#422006] vrind-on-gold text-xs font-serif font-bold inline-flex items-center gap-1.5 cursor-pointer active:scale-95"
+                onClick={() => {
+                  setSheetTab('lyrics');
+                  setSanctuarySheetOpen(true);
+                }}
+                aria-label="बोल व ध्यान कक्ष खोलें"
+                className="h-11 px-3.5 sm:px-4 rounded-full bg-[#FEF08A] text-[#422006] vrind-on-gold text-xs font-serif font-bold inline-flex items-center gap-1.5 cursor-pointer active:scale-95"
               >
                 <BookOpen className="w-3.5 h-3.5" />
-                <span>बोल व ध्यान</span>
+                <span>बोल</span>
               </button>
             </div>
           </div>
@@ -838,27 +941,26 @@ export const MusicSanctuaryView: React.FC<MusicSanctuaryViewProps> = ({
             </div>
           )}
 
-          {/* SERENE PRAHAR HERO (Home) OR COLLECTION HEADER (Album Detail) */}
+          {/* SERENE COMPACT PRAHAR HERO (Home) OR COLLECTION HEADER (Album Detail) */}
           {!activeAlbum ? (
             <div
-              style={{ cornerShape: 'squircle' } as React.CSSProperties}
-              className="rounded-[26px] bg-white dark:bg-[#1E1914] border border-amber-900/10 dark:border-[#362C22] p-3.5 sm:p-4 grid grid-cols-1 md:grid-cols-[1.08fr_1fr] gap-4 items-center"
+              className="rounded-[24px] bg-white dark:bg-[#1E1914] border border-amber-900/10 dark:border-[#362C22] p-3 sm:p-4 grid grid-cols-1 md:grid-cols-[0.92fr_1.08fr] gap-3 sm:gap-4 items-center"
             >
-              {/* Concentric R_outer=26 - p=14 (3.5) -> R_inner=12 */}
-              <div className="relative w-full aspect-[16/9] rounded-[12px] overflow-hidden bg-[#1C140D]">
+              {/* Concentric R_outer=24 - p=12 -> R_inner=12 */}
+              <div className="relative w-full aspect-[21/9] md:aspect-[16/9] rounded-[12px] overflow-hidden bg-[#1C140D]">
                 <img
                   src="/assets/albums/hero-sangeet-banner.webp"
                   alt="श्री बालकृष्ण वेणु प्रभात — वृन्दोपनिषद् संगीत मंदिर"
                   className="absolute inset-0 w-full h-full object-cover"
                 />
               </div>
-              <div className="px-1 sm:px-2 space-y-2.5">
+              <div className="px-0.5 sm:px-1.5 space-y-2">
                 <div className="flex items-center gap-2 flex-wrap">
                   <span
                     suppressHydrationWarning
-                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FEF08A] text-[#422006] vrind-on-gold text-[11px] font-serif font-bold"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FEF08A] text-[#422006] vrind-on-gold text-[11px] font-serif font-bold"
                   >
-                    <PraharIcon className="w-3.5 h-3.5" />
+                    <PraharIcon className="w-3 h-3" />
                     <span>{prahar.label}</span>
                   </span>
                   <span
@@ -870,23 +972,23 @@ export const MusicSanctuaryView: React.FC<MusicSanctuaryViewProps> = ({
                 </div>
                 <h1
                   suppressHydrationWarning
-                  className="font-rozha text-2xl sm:text-[29px] text-[#1C140D] dark:text-[#F5EFE6] leading-[1.22]"
+                  className="font-rozha text-[22px] sm:text-[28px] text-[#1C140D] dark:text-[#F5EFE6] leading-[1.2]"
                 >
                   {prahar.greeting}
                 </h1>
                 <p
                   suppressHydrationWarning
-                  className="font-laila text-[13.5px] text-[#5C4B3B] dark:text-[#C7BBAE] leading-relaxed"
+                  className="hidden sm:block font-laila text-[13px] text-[#5C4B3B] dark:text-[#C7BBAE] leading-relaxed"
                 >
                   {prahar.subtitle}
                 </p>
-                <div className="flex flex-wrap items-center gap-2 pt-1">
+                <div className="flex flex-wrap items-center gap-2 pt-0.5">
                   <button
                     type="button"
                     disabled={busyKey === `prahar:${prahar.id}`}
                     aria-busy={busyKey === `prahar:${prahar.id}`}
                     onClick={() => void handlePlayPrahar()}
-                    className="h-11 px-5 rounded-full bg-[#1C140D] text-[#FEF08A] dark:bg-[#FEF08A] dark:text-[#422006] dark:vrind-on-gold text-xs font-serif font-bold inline-flex items-center gap-2 cursor-pointer active:scale-95 disabled:opacity-65"
+                    className="h-11 px-4 sm:px-5 rounded-full bg-[#1C140D] text-[#FEF08A] dark:bg-[#FEF08A] dark:text-[#422006] dark:vrind-on-gold text-xs font-serif font-bold inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer active:scale-95 disabled:opacity-65"
                   >
                     {busyKey === `prahar:${prahar.id}` ? (
                       <IOSSpinner size="xs" theme="current" />
@@ -895,76 +997,22 @@ export const MusicSanctuaryView: React.FC<MusicSanctuaryViewProps> = ({
                     ) : (
                       <Play className="w-4 h-4 fill-current ml-0.5" />
                     )}
-                    <span>{isPraharPlaying ? 'श्रवण रोकें' : 'इस प्रहर के भजन सुनें'}</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setCategory('samaj');
-                      setSantFilter('stotra');
-                    }}
-                    className="h-11 px-4 rounded-full bg-[#FAF8F4] dark:bg-[#28211A] border border-amber-900/12 dark:border-[#362C22] text-xs font-serif font-semibold text-[#1C140D] dark:text-[#F5EFE6] inline-flex items-center gap-1.5 cursor-pointer active:scale-95"
-                  >
-                    <Sparkles className="w-3.5 h-3.5 text-amber-800 dark:text-[#FACC15]" />
-                    <span>स्तुति व गीत</span>
+                    <span>{isPraharPlaying ? 'रोकें' : 'प्रहर भजन सुनें'}</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => setCategory('ambient')}
-                    className="h-11 px-4 rounded-full bg-[#FAF8F4] dark:bg-[#28211A] border border-amber-900/12 dark:border-[#362C22] text-xs font-serif font-semibold text-[#1C140D] dark:text-[#F5EFE6] inline-flex items-center gap-1.5 cursor-pointer active:scale-95"
+                    className="h-11 px-4 rounded-full bg-[#FAF8F4] dark:bg-[#28211A] border border-amber-900/12 dark:border-[#362C22] text-xs font-serif font-semibold text-[#1C140D] dark:text-[#F5EFE6] inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer active:scale-95"
                   >
                     <Music2 className="w-3.5 h-3.5 text-amber-800 dark:text-[#FACC15]" />
-                    <span>शांत ध्यान वाद्य</span>
+                    <span>ध्यान वाद्य</span>
                   </button>
                 </div>
-                {musicSnap.currentTrack && (
-                  <div className="mt-2 pt-2.5 border-t border-amber-900/10 dark:border-[#362C22] flex items-center justify-between gap-2.5">
-                    <div className="min-w-0 flex-1">
-                      <p className="text-[10.5px] font-serif font-bold text-amber-800 dark:text-[#FACC15] truncate">
-                        अभी बज रहा है · {musicSnap.currentTrack.raga ? `राग ${musicSnap.currentTrack.raga}` : 'भक्ति संगीत'}
-                      </p>
-                      <p className="text-xs font-serif font-bold text-[#1C140D] dark:text-[#F5EFE6] truncate">
-                        {musicSnap.currentTrack.titleDevanagari}
-                      </p>
-                    </div>
-                    <div className="flex items-center gap-1.5 shrink-0">
-                      <button
-                        type="button"
-                        onClick={() => void musicEngine.previousTrack()}
-                        aria-label="पिछला भजन"
-                        className="w-8 h-8 rounded-full bg-[#FAF8F4] dark:bg-[#28211A] border border-amber-900/12 dark:border-[#362C22] text-[#1C140D] dark:text-[#F5EFE6] flex items-center justify-center cursor-pointer active:scale-95"
-                      >
-                        <SkipBack className="w-3.5 h-3.5" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => void handlePlayTrack(activeDisplayTrack, visibleTracks)}
-                        aria-label={isDisplayingPlayingTrack ? 'रोकें' : 'बजाएँ'}
-                        className="w-9 h-9 rounded-full bg-[#FEF08A] text-[#422006] vrind-on-gold flex items-center justify-center cursor-pointer active:scale-95"
-                      >
-                        {isDisplayingPlayingTrack ? (
-                          <Pause className="w-4 h-4 fill-current" />
-                        ) : (
-                          <Play className="w-4 h-4 fill-current ml-0.5" />
-                        )}
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => void musicEngine.nextTrack()}
-                        aria-label="अगला भजन"
-                        className="w-8 h-8 rounded-full bg-[#FAF8F4] dark:bg-[#28211A] border border-amber-900/12 dark:border-[#362C22] text-[#1C140D] dark:text-[#F5EFE6] flex items-center justify-center cursor-pointer active:scale-95"
-                      >
-                        <SkipForward className="w-3.5 h-3.5" />
-                      </button>
-                    </div>
-                  </div>
-                )}
               </div>
             </div>
           ) : (
             <div
-              style={{ cornerShape: 'squircle' } as React.CSSProperties}
-              className="rounded-[26px] bg-white dark:bg-[#1E1914] border border-amber-900/10 dark:border-[#362C22] p-3.5 sm:p-5 grid grid-cols-1 sm:grid-cols-[200px_minmax(0,1fr)] gap-4 sm:gap-5 items-center"
+              className="rounded-[24px] bg-white dark:bg-[#1E1914] border border-amber-900/10 dark:border-[#362C22] p-3.5 sm:p-5 grid grid-cols-1 sm:grid-cols-[200px_minmax(0,1fr)] gap-4 sm:gap-5 items-center"
             >
               <div className="relative w-full max-w-[220px] mx-auto sm:mx-0 aspect-square rounded-[12px] overflow-hidden bg-[#1C140D]">
                 <img
@@ -1022,78 +1070,100 @@ export const MusicSanctuaryView: React.FC<MusicSanctuaryViewProps> = ({
             </div>
           )}
 
-          {/* ONE-TAP SANT / RASIK CHIPS (Instant Devotional Discovery Without Typing) */}
+          {/* ON-DEMAND SANT & RAGA FILTER TRAY (Smooth GPU Grid Expand — Relative to Sibling Content) */}
           {!activeAlbum && category !== 'ambient' && (
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between px-1">
-                <p className="text-[11.5px] font-serif font-bold text-[#6B5B4B] dark:text-[#B8AE9F]">
-                  संतों की वाणी चुनें
-                </p>
-                {(santFilter !== 'all' || ragaFilter !== 'all') && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSantFilter('all');
-                      setRagaFilter('all');
-                    }}
-                    className="text-[11px] font-serif font-bold text-amber-800 dark:text-[#FACC15] cursor-pointer"
+            <div
+              aria-hidden={!(filtersOpen || activeFilterCount > 0)}
+              className={`grid transition-[grid-template-rows,opacity,margin] duration-[260ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                filtersOpen || activeFilterCount > 0
+                  ? 'grid-rows-[1fr] opacity-100 mt-0'
+                  : 'grid-rows-[0fr] opacity-0 -mt-4 pointer-events-none'
+              }`}
+            >
+              <div className="overflow-hidden">
+                <div className="rounded-[20px] bg-white dark:bg-[#1E1914] border border-amber-900/10 dark:border-[#362C22] p-3 sm:p-3.5 space-y-2.5">
+                  <div className="flex items-center justify-between px-0.5">
+                    <p className="text-[11.5px] font-serif font-bold text-[#6B5B4B] dark:text-[#B8AE9F]">
+                      संत व राग चुनें
+                    </p>
+                    <div className="flex items-center gap-3">
+                      {activeFilterCount > 0 && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSantFilter('all');
+                            setRagaFilter('all');
+                          }}
+                          className="text-[11px] font-serif font-bold text-amber-800 dark:text-[#FACC15] cursor-pointer"
+                        >
+                          साफ़ करें
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => setFiltersOpen(false)}
+                        className="text-[11px] font-serif font-semibold text-[#6B5B4B] dark:text-[#B8AE9F] cursor-pointer"
+                      >
+                        बंद करें
+                      </button>
+                    </div>
+                  </div>
+                  <div
+                    role="group"
+                    aria-label="संत व रसिक फ़िल्टर"
+                    className="flex md:flex-wrap items-center gap-1.5 overflow-x-auto md:overflow-visible no-scrollbar pb-0.5 [mask-image:linear-gradient(to_right,black_calc(100%-24px),transparent)] md:[mask-image:none]"
                   >
-                    फ़िल्टर हटाएँ
-                  </button>
-                )}
-              </div>
-              <div
-                role="group"
-                aria-label="संत व रसिक फ़िल्टर"
-                className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"
-              >
-                {SANT_FILTERS.map((sant) => {
-                  const isActive = santFilter === sant.id;
-                  return (
-                    <button
-                      key={sant.id}
-                      type="button"
-                      aria-pressed={isActive}
-                      onClick={() => setSantFilter(isActive && sant.id !== 'all' ? 'all' : sant.id)}
-                      className={`h-9 px-3.5 rounded-full text-xs font-serif whitespace-nowrap shrink-0 cursor-pointer border transition-colors active:scale-95 ${
-                        isActive
-                          ? 'bg-[#1C140D] text-[#FEF08A] border-[#1C140D] dark:bg-[#FEF08A] dark:text-[#422006] dark:border-[#FEF08A] font-bold'
-                          : 'bg-white dark:bg-[#1E1914] text-[#5C4B3B] dark:text-[#D6CCBE] border-amber-900/12 dark:border-[#362C22]'
-                      }`}
-                    >
-                      {sant.label}
-                    </button>
-                  );
-                })}
-              </div>
-              <div
-                role="group"
-                aria-label="राग के अनुसार फ़िल्टर"
-                className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"
-              >
-                {RAGA_FILTERS.map((rf) => {
-                  const isActive = ragaFilter === rf.id;
-                  return (
-                    <button
-                      key={rf.id}
-                      type="button"
-                      aria-pressed={isActive}
-                      onClick={() => setRagaFilter(isActive && rf.id !== 'all' ? 'all' : rf.id)}
-                      className={`h-8 px-3 rounded-full text-[11.5px] font-serif whitespace-nowrap shrink-0 cursor-pointer border transition-colors active:scale-95 ${
-                        isActive
-                          ? 'bg-[#FEF08A] text-[#422006] border-amber-500/40 vrind-on-gold font-bold'
-                          : 'bg-[#FAF8F4] dark:bg-[#251E18] text-[#6B5B4B] dark:text-[#C7BBAE] border-amber-900/10 dark:border-[#362C22]'
-                      }`}
-                    >
-                      {rf.id === 'all' ? rf.label : `राग ${rf.label}`}
-                    </button>
-                  );
-                })}
+                    {SANT_FILTERS.map((sant) => {
+                      const isActive = santFilter === sant.id;
+                      return (
+                        <button
+                          key={sant.id}
+                          type="button"
+                          aria-pressed={isActive}
+                          tabIndex={filtersOpen || activeFilterCount > 0 ? 0 : -1}
+                          onClick={() => setSantFilter(isActive && sant.id !== 'all' ? 'all' : sant.id)}
+                          className={`h-9 px-3.5 rounded-full text-xs font-serif whitespace-nowrap shrink-0 cursor-pointer border transition-colors active:scale-95 ${
+                            isActive
+                              ? 'bg-[#1C140D] text-[#FEF08A] border-[#1C140D] dark:bg-[#FEF08A] dark:text-[#422006] dark:border-[#FEF08A] font-bold'
+                              : 'bg-[#FAF8F4] dark:bg-[#251E18] text-[#5C4B3B] dark:text-[#D6CCBE] border-amber-900/10 dark:border-[#362C22]'
+                          }`}
+                        >
+                          {sant.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <div
+                    role="group"
+                    aria-label="राग के अनुसार फ़िल्टर"
+                    className="flex md:flex-wrap items-center gap-1.5 overflow-x-auto md:overflow-visible no-scrollbar pb-0.5 [mask-image:linear-gradient(to_right,black_calc(100%-24px),transparent)] md:[mask-image:none]"
+                  >
+                    {RAGA_FILTERS.map((rf) => {
+                      const isActive = ragaFilter === rf.id;
+                      return (
+                        <button
+                          key={rf.id}
+                          type="button"
+                          aria-pressed={isActive}
+                          tabIndex={filtersOpen || activeFilterCount > 0 ? 0 : -1}
+                          onClick={() => setRagaFilter(isActive && rf.id !== 'all' ? 'all' : rf.id)}
+                          className={`h-8 px-3 rounded-full text-[11.5px] font-serif whitespace-nowrap shrink-0 cursor-pointer border transition-colors active:scale-95 ${
+                            isActive
+                              ? 'bg-[#FEF08A] text-[#422006] border-amber-500/40 vrind-on-gold font-bold'
+                              : 'bg-[#FAF8F4] dark:bg-[#251E18] text-[#6B5B4B] dark:text-[#C7BBAE] border-amber-900/10 dark:border-[#362C22]'
+                          }`}
+                        >
+                          {rf.id === 'all' ? rf.label : `राग ${rf.label}`}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
               </div>
             </div>
           )}
 
-          {/* 6 CURATED DEVOTIONAL COLLECTIONS GRID (Concentric R_outer=20, p=10 -> R_inner=10) */}
+          {/* 6 CURATED DEVOTIONAL COLLECTIONS (Horizontal snap-peek on mobile -> 3-col grid on md+) */}
           {showAlbumGrid && (
             <div className="space-y-2.5">
               <div className="flex items-center justify-between px-1">
@@ -1101,10 +1171,10 @@ export const MusicSanctuaryView: React.FC<MusicSanctuaryViewProps> = ({
                   पावन संगीत संग्रह
                 </h2>
                 <span className="text-xs font-serif text-[#6B5B4B] dark:text-[#A39887]">
-                  {PUBLISHED_ALBUMS.length} संग्रह · {PUBLISHED_ALBUM_TRACKS.length} भजन
+                  {PUBLISHED_ALBUMS.length} संग्रह
                 </span>
               </div>
-              <div className="grid grid-cols-2 md:grid-cols-3 gap-2.5 sm:gap-3.5">
+              <div className="flex md:grid md:grid-cols-2 xl:grid-cols-3 gap-2.5 sm:gap-3.5 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar pb-1 md:pb-0 -mx-2.5 px-2.5 md:mx-0 md:px-0">
                 {PUBLISHED_ALBUMS.map((album) => {
                   const isAlbumActive = musicSnap.currentTrack?.albumId === album.id;
                   const isAlbumPlaying = isAlbumActive && musicSnap.isPlaying;
@@ -1112,10 +1182,9 @@ export const MusicSanctuaryView: React.FC<MusicSanctuaryViewProps> = ({
                   return (
                     <div
                       key={album.id}
-                      style={{ cornerShape: 'squircle' } as React.CSSProperties}
-                      className={`rounded-[20px] p-2.5 border flex flex-col gap-2.5 transition-colors ${
+                      className={`w-[156px] sm:w-[176px] md:w-auto shrink-0 snap-start rounded-[20px] p-2.5 border flex flex-col gap-2 transition-colors ${
                         isAlbumActive
-                          ? 'bg-[#FEF9C3]/75 dark:bg-[#2B2216] border-amber-500/50'
+                          ? 'bg-[#FEF3C7] dark:bg-[#2B2216] border-amber-500/50'
                           : 'bg-white dark:bg-[#1E1914] border-amber-900/10 dark:border-[#362C22]'
                       }`}
                     >
@@ -1195,9 +1264,11 @@ export const MusicSanctuaryView: React.FC<MusicSanctuaryViewProps> = ({
                           : BHAV_CATEGORIES.find((c) => c.id === category)?.label || 'भजन एवं पदावली सूची'}
               </h2>
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-xs font-serif text-[#6B5B4B] dark:text-[#A39887]">
-                  {visibleTracks.length} भजन
-                </span>
+                {!(category === 'all' && !activeAlbum && santFilter === 'all' && ragaFilter === 'all') && (
+                  <span className="text-xs font-serif text-[#6B5B4B] dark:text-[#A39887]">
+                    {visibleTracks.length} भजन
+                  </span>
+                )}
                 {visibleTracks.length > 0 && (
                   <>
                     <button
@@ -1256,8 +1327,7 @@ export const MusicSanctuaryView: React.FC<MusicSanctuaryViewProps> = ({
                     <div
                       key={track.id}
                       data-testid={`album-track-${track.id}`}
-                      style={{ cornerShape: 'squircle' } as React.CSSProperties}
-                      className={`rounded-[18px] p-2.5 sm:p-3 border flex items-center gap-2.5 sm:gap-3 transition-colors ${
+                      className={`rounded-[18px] p-2.5 sm:p-3 border flex items-center gap-2.5 sm:gap-3 ${
                         isCurrent
                           ? 'bg-[#FEF08A] text-[#422006] border-amber-500/40 vrind-on-gold'
                           : 'bg-white dark:bg-[#1E1914] border-amber-900/10 dark:border-[#362C22] text-[#1C140D] dark:text-[#F5EFE6]'
@@ -1384,14 +1454,14 @@ export const MusicSanctuaryView: React.FC<MusicSanctuaryViewProps> = ({
           </div>
         </section>
 
-        {/* 3. RIGHT STICKY LIVE SING-ALONG & DHYAN PANEL (Desktop >= xl) */}
+        {/* 3. RIGHT STICKY LIVE SING-ALONG & DHYAN PANEL (Desktop >= xl — Independently Scrollable Above Bottom Bar) */}
         <aside
           aria-label="पावन बोल व ध्यान साथी"
-          style={{ cornerShape: 'squircle' } as React.CSSProperties}
-          className="hidden xl:flex flex-col gap-3 sticky top-20 rounded-[24px] bg-white dark:bg-[#1E1914] border border-amber-900/10 dark:border-[#362C22] p-3.5"
+          className="hidden xl:flex flex-col sticky top-20 max-h-[calc(100dvh-14rem)] overflow-hidden rounded-[24px] bg-white dark:bg-[#1E1914] border border-amber-900/10 dark:border-[#362C22]"
         >
-          {/* Concentric: outer 24 - p 14 = 10 */}
-          <div className="relative w-full aspect-square rounded-[10px] overflow-hidden bg-[#1C140D]">
+          <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain custom-scroll p-3.5 space-y-3">
+          {/* Concentric: outer 24 - p 14 = 10 — compact aspect so lyrics & CTA sit comfortably inside viewport */}
+          <div className="relative w-full aspect-[16/10] rounded-[12px] overflow-hidden bg-[#1C140D]">
             <img
               src={activeDisplayTrack.coverArtUrl}
               alt={activeDisplayTrack.titleDevanagari}
@@ -1419,10 +1489,10 @@ export const MusicSanctuaryView: React.FC<MusicSanctuaryViewProps> = ({
                 </span>
               )}
             </div>
-            <h3 className="font-serif font-bold text-base text-[#1C140D] dark:text-[#F5EFE6] leading-snug">
+            <h3 className="font-serif font-bold text-[15px] text-[#1C140D] dark:text-[#F5EFE6] leading-snug">
               {activeDisplayTrack.titleDevanagari}
             </h3>
-            <p className="text-[12px] font-laila text-[#6B5B4B] dark:text-[#B8AE9F]">
+            <p className="text-[11.5px] font-laila text-[#6B5B4B] dark:text-[#B8AE9F]">
               {activeDisplayTrack.artist}
               {activeDisplayTrack.taal ? ` · ${activeDisplayTrack.taal}` : ''}
             </p>
@@ -1433,25 +1503,46 @@ export const MusicSanctuaryView: React.FC<MusicSanctuaryViewProps> = ({
             )}
           </div>
 
-          {/* Inspector Mode Toggle: Lyrics vs Up-Next Queue */}
-          <div className="grid grid-cols-2 gap-1 p-1 rounded-full bg-[#FAF8F4] dark:bg-[#14110E] border border-amber-900/10 dark:border-[#362C22]">
+          {/* Inspector Mode Sliding Toggle: Lyrics vs Up-Next Queue */}
+          <div
+            ref={inspectorTabRef}
+            role="tablist"
+            aria-label="बोल व अगली सूची"
+            className="relative grid grid-cols-2 gap-1 p-1 rounded-full bg-[#FAF8F4] dark:bg-[#14110E] border border-amber-900/10 dark:border-[#362C22]"
+          >
+            {inspectorPillStyle.ready && (
+              <span
+                aria-hidden="true"
+                className="absolute top-1 bottom-1 left-0 rounded-full bg-[#FEF08A] pointer-events-none transition-[transform,width] duration-[260ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+                style={{
+                  width: `${inspectorPillStyle.width}px`,
+                  transform: `translate3d(${inspectorPillStyle.left}px, 0, 0)`,
+                }}
+              />
+            )}
             <button
+              ref={setInspectorTabRef('lyrics')}
               type="button"
+              role="tab"
+              aria-selected={inspectorTab === 'lyrics'}
               onClick={() => setInspectorTab('lyrics')}
-              className={`h-8 rounded-full text-xs font-serif font-bold transition-colors cursor-pointer ${
+              className={`relative z-10 h-8 rounded-full text-xs font-serif font-bold transition-colors cursor-pointer ${
                 inspectorTab === 'lyrics'
-                  ? 'bg-[#FEF08A] text-[#422006] vrind-on-gold'
+                  ? 'text-[#422006] vrind-on-gold'
                   : 'text-[#6B5B4B] dark:text-[#B8AE9F]'
               }`}
             >
               बोल व भाव
             </button>
             <button
+              ref={setInspectorTabRef('queue')}
               type="button"
+              role="tab"
+              aria-selected={inspectorTab === 'queue'}
               onClick={() => setInspectorTab('queue')}
-              className={`h-8 rounded-full text-xs font-serif font-bold transition-colors cursor-pointer ${
+              className={`relative z-10 h-8 rounded-full text-xs font-serif font-bold transition-colors cursor-pointer ${
                 inspectorTab === 'queue'
-                  ? 'bg-[#FEF08A] text-[#422006] vrind-on-gold'
+                  ? 'text-[#422006] vrind-on-gold'
                   : 'text-[#6B5B4B] dark:text-[#B8AE9F]'
               }`}
             >
@@ -1460,7 +1551,7 @@ export const MusicSanctuaryView: React.FC<MusicSanctuaryViewProps> = ({
           </div>
 
           {inspectorTab === 'queue' ? (
-            <div className="rounded-[12px] bg-[#FAF8F4] dark:bg-[#14110E] border border-amber-900/10 dark:border-[#362C22] p-2.5 space-y-1.5 max-h-[290px] overflow-y-auto custom-scroll">
+            <div className="rounded-[12px] bg-[#FAF8F4] dark:bg-[#14110E] border border-amber-900/10 dark:border-[#362C22] p-2 space-y-1 max-h-[300px] overflow-y-auto overscroll-contain custom-scroll">
               {visibleTracks.map((qt, qIdx) => {
                 const isQCurrent = musicSnap.currentTrack?.id === qt.id;
                 return (
@@ -1499,14 +1590,15 @@ export const MusicSanctuaryView: React.FC<MusicSanctuaryViewProps> = ({
             <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-amber-900/10 dark:border-[#2E251C]">
               <span className="inline-flex items-center gap-1.5 text-[11px] font-serif font-bold text-amber-800 dark:text-[#FACC15]">
                 <Sparkles className="w-3 h-3" />
-                <span>पावन बोल · साथ गुनगुनाएँ</span>
+                <span>पावन बोल</span>
               </span>
               <div className="flex items-center gap-1">
+                <IndicScriptSwitcher variant="compact" />
                 <button
                   type="button"
                   onClick={() => updateLyricsFont(-1)}
                   aria-label="अक्षर छोटे करें"
-                  className="w-6 h-6 rounded-full bg-white dark:bg-[#241D16] border border-amber-900/12 dark:border-[#3A3024] text-[10px] font-serif font-bold text-[#1C140D] dark:text-[#F5EFE6] flex items-center justify-center cursor-pointer active:scale-95"
+                  className="h-7 px-2 rounded-full bg-white dark:bg-[#241D16] border border-amber-900/12 dark:border-[#3A3024] text-[10.5px] font-serif font-bold text-[#1C140D] dark:text-[#F5EFE6] flex items-center justify-center cursor-pointer active:scale-95"
                 >
                   अ−
                 </button>
@@ -1514,14 +1606,14 @@ export const MusicSanctuaryView: React.FC<MusicSanctuaryViewProps> = ({
                   type="button"
                   onClick={() => updateLyricsFont(1)}
                   aria-label="अक्षर बड़े करें"
-                  className="w-6 h-6 rounded-full bg-white dark:bg-[#241D16] border border-amber-900/12 dark:border-[#3A3024] text-[10px] font-serif font-bold text-[#1C140D] dark:text-[#F5EFE6] flex items-center justify-center cursor-pointer active:scale-95"
+                  className="h-7 px-2 rounded-full bg-white dark:bg-[#241D16] border border-amber-900/12 dark:border-[#3A3024] text-[10.5px] font-serif font-bold text-[#1C140D] dark:text-[#F5EFE6] flex items-center justify-center cursor-pointer active:scale-95"
                 >
                   अ+
                 </button>
               </div>
             </div>
 
-            <div className="max-h-[250px] overflow-y-auto space-y-1.5 pr-1 custom-scroll">
+            <div ref={desktopLyricsScrollRef} className="relative max-h-[260px] overflow-y-auto overscroll-contain space-y-1.5 pr-1 custom-scroll">
               {activeDisplayTrack.lyricsDevanagari && activeDisplayTrack.lyricsDevanagari.length > 0 ? (
                 activeDisplayTrack.lyricsDevanagari.map((line, i) => {
                   const isLineActive = activeLyricIdx === i;
@@ -1529,16 +1621,16 @@ export const MusicSanctuaryView: React.FC<MusicSanctuaryViewProps> = ({
                     <p
                       key={i}
                       ref={isLineActive ? activeLineDesktopRef : undefined}
-                      style={{ fontSize: `${lyricsFontPx}px` }}
-                      className={`font-laila leading-[1.65] px-2 py-1 rounded-[8px] transition-colors ${
+                      style={{ fontSize: `${lyricsFontPx}px`, ...(indicStyle || {}) }}
+                      className={`${indicScript === 'dev' ? 'font-laila' : ''} leading-[1.65] px-2.5 py-1.5 rounded-[10px] transition-colors ${
                         isLineActive
-                          ? 'bg-[#FEF08A]/65 dark:bg-[#FACC15]/15 text-[#1C140D] dark:text-[#FFFBEB] font-semibold'
+                          ? 'bg-[#FEF3C7] text-[#1C140D] dark:bg-[#33291E] dark:text-[#FEFCE8] font-semibold ring-1 ring-amber-400/50 dark:ring-[#FACC15]/40'
                           : activeLyricIdx >= 0
-                            ? 'text-[#5C4B3B]/80 dark:text-[#C7BBAE]/75'
+                            ? 'text-[#6B5B4B] dark:text-[#B8AE9F]'
                             : 'text-[#1C140D] dark:text-[#F5EFE6]'
                       }`}
                     >
-                      {line}
+                      {transliterateToIndicScript(formatLyricDanda(line), indicScript, { tamilSuperscripts })}
                     </p>
                   );
                 })
@@ -1556,37 +1648,40 @@ export const MusicSanctuaryView: React.FC<MusicSanctuaryViewProps> = ({
             )}
           </div>
           )}
-
-          <div className="flex flex-col gap-1.5">
-            {activeDisplayTrack.linkedPadSlugs?.[0] && (
-              <button
-                type="button"
-                onClick={() => onOpenPad(activeDisplayTrack.linkedPadSlugs![0])}
-                className="w-full h-10 rounded-[10px] bg-[#FEF08A] text-[#422006] vrind-on-gold text-xs font-serif font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
-              >
-                <BookOpen className="w-3.5 h-3.5" />
-                <span>सम्पूर्ण पद व भावार्थ पढ़ें</span>
-                <ChevronRight className="w-3.5 h-3.5" />
-              </button>
-            )}
-            {activeDisplayTrack.linkedGranthaId && (
-              <button
-                type="button"
-                onClick={() => onOpenGrantha(activeDisplayTrack.linkedGranthaId!)}
-                className="w-full h-9 rounded-[10px] bg-[#FAF8F4] dark:bg-[#28211A] border border-amber-900/12 dark:border-[#362C22] text-xs font-serif font-semibold text-[#1C140D] dark:text-[#F5EFE6] inline-flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
-              >
-                <Disc3 className="w-3.5 h-3.5 text-amber-800 dark:text-[#FACC15]" />
-                <span>सम्बन्धित ग्रंथ खोलें</span>
-              </button>
-            )}
           </div>
+
+          {(activeDisplayTrack.linkedPadSlugs?.[0] || activeDisplayTrack.linkedGranthaId) && (
+            <div className="shrink-0 p-3 pt-2.5 border-t border-amber-900/8 dark:border-white/[0.06] flex flex-col gap-1.5 bg-white dark:bg-[#1E1914]">
+              {activeDisplayTrack.linkedPadSlugs?.[0] && (
+                <button
+                  type="button"
+                  onClick={() => onOpenPad(activeDisplayTrack.linkedPadSlugs![0])}
+                  className="w-full h-9 rounded-full bg-[#FEF08A] text-[#422006] vrind-on-gold text-xs font-serif font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
+                >
+                  <BookOpen className="w-3.5 h-3.5" />
+                  <span>सम्पूर्ण पद व भावार्थ पढ़ें</span>
+                  <ChevronRight className="w-3.5 h-3.5" />
+                </button>
+              )}
+              {activeDisplayTrack.linkedGranthaId && (
+                <button
+                  type="button"
+                  onClick={() => onOpenGrantha(activeDisplayTrack.linkedGranthaId!)}
+                  className="w-full h-8 rounded-full bg-[#FAF8F4] dark:bg-[#28211A] border border-amber-900/12 dark:border-[#362C22] text-xs font-serif font-semibold text-[#1C140D] dark:text-[#F5EFE6] inline-flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
+                >
+                  <Disc3 className="w-3.5 h-3.5 text-amber-800 dark:text-[#FACC15]" />
+                  <span>सम्बन्धित ग्रंथ खोलें</span>
+                </button>
+              )}
+            </div>
+          )}
         </aside>
       </div>
 
-      {/* FULL-SCREEN IMMERSIVE SING-ALONG & DHYAN SANCTUARY SHEET (Mobile & Desktop) */}
+      {/* FULL-SCREEN NATIVE SING-ALONG & DHYAN SHEET (Zero Nested Box Clutter, Smooth GPU Entrance) */}
       {sanctuarySheetOpen && (
         <div
-          className="fixed inset-0 z-[70] bg-black/60 flex items-end sm:items-center justify-center p-2.5 sm:p-4"
+          className="fixed inset-0 z-[70] bg-black/65 flex items-end sm:items-center justify-center sm:p-4 vrind-sheet-backdrop"
           onClick={() => setSanctuarySheetOpen(false)}
         >
           <div
@@ -1594,26 +1689,30 @@ export const MusicSanctuaryView: React.FC<MusicSanctuaryViewProps> = ({
             aria-modal="true"
             aria-label="पावन बोल एवं ध्यान श्रवण कक्ष"
             onClick={(e) => e.stopPropagation()}
-            style={{ cornerShape: 'squircle' } as React.CSSProperties}
-            className="w-full max-w-xl h-[86dvh] max-h-[86dvh] sm:h-[82dvh] sm:max-h-[82dvh] rounded-[26px] bg-[#FFFDF9] dark:bg-[#191410] border border-amber-900/12 dark:border-[#3A3024] p-4 sm:p-5 flex flex-col gap-3.5 shadow-[0_24px_60px_rgba(0,0,0,0.35)]"
+            className="w-full sm:max-w-lg h-[92dvh] max-h-[92dvh] sm:h-[min(86dvh,760px)] sm:max-h-[min(86dvh,760px)] rounded-t-[28px] sm:rounded-[28px] bg-[#FFFDF9] dark:bg-[#16120E] border-t sm:border border-amber-900/10 dark:border-white/[0.08] px-5 pt-2.5 pb-[max(18px,env(safe-area-inset-bottom))] sm:p-6 flex flex-col gap-3.5 shadow-[0_24px_64px_rgba(0,0,0,0.42)] vrind-sheet-panel"
           >
-            {/* Header */}
-            <div className="flex items-start justify-between gap-3">
+            {/* Native Sheet Grab Handle */}
+            <div className="flex justify-center sm:hidden shrink-0">
+              <span aria-hidden="true" className="w-10 h-1 rounded-full bg-amber-900/20 dark:bg-white/20" />
+            </div>
+
+            {/* Clean Header */}
+            <div className="flex items-center justify-between gap-3 shrink-0">
               <div className="flex items-center gap-3 min-w-0 flex-1">
                 <img
                   src={activeDisplayTrack.coverArtUrl}
                   alt={activeDisplayTrack.titleDevanagari}
-                  className="w-12 h-12 rounded-[10px] object-cover shrink-0 bg-[#1C140D]"
+                  className="w-12 h-12 rounded-[12px] object-cover shrink-0 bg-[#1C140D]"
                 />
                 <div className="min-w-0 flex-1">
                   <p className="text-[11px] font-serif font-bold text-amber-800 dark:text-[#FACC15] truncate">
                     {activeDisplayAlbum.titleDevanagari}
                     {activeDisplayTrack.raga ? ` · राग ${activeDisplayTrack.raga}` : ''}
                   </p>
-                  <h3 className="font-serif font-bold text-base sm:text-lg text-[#1C140D] dark:text-[#F5EFE6] truncate">
+                  <h3 className="font-serif font-bold text-[15.5px] sm:text-lg text-[#1C140D] dark:text-[#F5EFE6] truncate leading-snug">
                     {activeDisplayTrack.titleDevanagari}
                   </h3>
-                  <p className="text-xs font-laila text-[#6B5B4B] dark:text-[#B8AE9F] truncate">
+                  <p className="text-[11.5px] font-laila text-[#6B5B4B] dark:text-[#B8AE9F] truncate">
                     {activeDisplayTrack.artist}
                     {activeDisplayTrack.taal ? ` · ${activeDisplayTrack.taal}` : ''}
                   </p>
@@ -1623,86 +1722,136 @@ export const MusicSanctuaryView: React.FC<MusicSanctuaryViewProps> = ({
                 type="button"
                 onClick={() => setSanctuarySheetOpen(false)}
                 aria-label="ध्यान कक्ष बंद करें"
-                className="w-9 h-9 rounded-full bg-[#FAF6EE] dark:bg-[#28211A] text-[#5C4B3B] dark:text-[#D6CCBE] flex items-center justify-center cursor-pointer active:scale-95 shrink-0"
+                className="w-10 h-10 rounded-full bg-[#F5EFE4] dark:bg-[#26201A] text-[#5C4B3B] dark:text-[#E5DCCF] flex items-center justify-center cursor-pointer active:scale-95 shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            {/* Elder-Friendly Font Controls & Context Bar */}
-            <div className="flex items-center justify-between gap-2 flex-wrap px-1">
-              <span className="text-xs font-serif font-bold text-amber-900 dark:text-[#FACC15] inline-flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>शुद्ध देवनागरी बोल (साथ गाएँ)</span>
-              </span>
-              <div className="flex items-center gap-1.5">
-                <span className="text-[11px] font-serif text-[#6B5B4B] dark:text-[#B8AE9F]">अक्षर आकार:</span>
-                <button
-                  type="button"
-                  onClick={() => updateLyricsFont(-2)}
-                  aria-label="अक्षर छोटे करें"
-                  className="h-8 px-2.5 rounded-full bg-[#FAF6EE] dark:bg-[#28211A] border border-amber-900/12 dark:border-[#3A3024] text-xs font-serif font-bold text-[#1C140D] dark:text-[#F5EFE6] cursor-pointer active:scale-95"
-                >
-                  अ−
-                </button>
-                <button
-                  type="button"
-                  onClick={() => updateLyricsFont(2)}
-                  aria-label="अक्षर बड़े करें"
-                  className="h-8 px-2.5 rounded-full bg-[#FAF6EE] dark:bg-[#28211A] border border-amber-900/12 dark:border-[#3A3024] text-xs font-serif font-bold text-[#1C140D] dark:text-[#F5EFE6] cursor-pointer active:scale-95"
-                >
-                  अ+
-                </button>
-              </div>
-            </div>
-
-            {/* Scrollable Synced Sing-Along Lyrics Body */}
+            {/* Sliding Matte Mode Tabs: Lyrics | Queue */}
             <div
-              onWheel={() => {
-                userScrolledLyricsAtRef.current = Date.now();
-              }}
-              onTouchMove={() => {
-                userScrolledLyricsAtRef.current = Date.now();
-              }}
-              className="flex-1 overflow-y-auto rounded-[16px] bg-[#FAF7F0] dark:bg-[#120F0C] border border-amber-900/10 dark:border-[#2E251C] p-4 sm:p-5 space-y-2.5 text-center custom-scroll"
+              ref={sheetTabRef}
+              role="tablist"
+              aria-label="बोल व अगली सूची"
+              className="relative grid grid-cols-2 p-1 rounded-full bg-[#F5EFE4] dark:bg-[#241E18] shrink-0"
             >
-              {(activeDisplayTrack.lyricsDevanagari && activeDisplayTrack.lyricsDevanagari.length > 0
-                ? activeDisplayTrack.lyricsDevanagari
-                : [activeDisplayTrack.deityTheme || 'शांत ध्यान एवं पठन वाद्य — बिना बोल के एकाग्र नाद।']
-              ).map((ln, idx) => {
-                const isLineActive = activeLyricIdx === idx;
-                return (
-                  <p
-                    key={idx}
-                    ref={isLineActive ? activeLineSheetRef : undefined}
-                    style={{ fontSize: `${Math.max(16, lyricsFontPx + 2)}px` }}
-                    className={`font-laila leading-[1.75] px-3 py-1.5 rounded-[10px] transition-colors ${
-                      isLineActive
-                        ? 'bg-[#FEF08A]/70 dark:bg-[#FACC15]/15 text-[#1C140D] dark:text-[#FFFBEB] font-semibold'
-                        : activeLyricIdx >= 0
-                          ? 'text-[#5C4B3B]/80 dark:text-[#C7BBAE]/75'
-                          : 'text-[#1C140D] dark:text-[#F5EFE6]'
-                    }`}
-                  >
-                    {ln}
-                  </p>
-                );
-              })}
-
-              {localizedInstruments.length > 0 && (
-                <p className="pt-3 text-xs font-laila text-[#5C4B3B] dark:text-[#B8AE9F]">
-                  प्रमुख वाद्य: {localizedInstruments.join(' · ')}
-                </p>
+              {sheetPillStyle.ready && (
+                <span
+                  aria-hidden="true"
+                  className="absolute top-1 bottom-1 left-0 rounded-full bg-[#FEF08A] pointer-events-none transition-[transform,width] duration-[260ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  style={{
+                    width: `${sheetPillStyle.width}px`,
+                    transform: `translate3d(${sheetPillStyle.left}px, 0, 0)`,
+                  }}
+                />
               )}
-              {activeDisplayTrack.containsAiVocals && (
-                <p className="text-[11px] font-laila text-[#5C4B3B] dark:text-[#B8AE9F]">
-                  प्रामाणिक संत वाणी पर आधारित ध्वनि-संयोजित प्रस्तुति
-                </p>
-              )}
+              <button
+                ref={setSheetTabRef('lyrics')}
+                type="button"
+                role="tab"
+                aria-selected={sheetTab === 'lyrics'}
+                onClick={() => setSheetTab('lyrics')}
+                className={`relative z-10 h-9 rounded-full text-xs font-serif font-bold cursor-pointer ${
+                  sheetTab === 'lyrics' ? 'text-[#422006] vrind-on-gold' : 'text-[#5C4B3B] dark:text-[#D1C7B8]'
+                }`}
+              >
+                पावन बोल
+              </button>
+              <button
+                ref={setSheetTabRef('queue')}
+                type="button"
+                role="tab"
+                aria-selected={sheetTab === 'queue'}
+                onClick={() => setSheetTab('queue')}
+                className={`relative z-10 h-9 rounded-full text-xs font-serif font-bold cursor-pointer ${
+                  sheetTab === 'queue' ? 'text-[#422006] vrind-on-gold' : 'text-[#5C4B3B] dark:text-[#D1C7B8]'
+                }`}
+              >
+                अगले भजन ({visibleTracks.length})
+              </button>
             </div>
 
-            {/* Integrated Scrubber & Full Transport (Solves Mobile Seeking & Controls) */}
-            <div className="space-y-2.5 pt-1">
+            {sheetTab === 'queue' ? (
+              <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain space-y-1.5 pr-0.5 custom-scroll">
+                {visibleTracks.map((qt, qIdx) => {
+                  const isQCurrent = musicSnap.currentTrack?.id === qt.id;
+                  return (
+                    <button
+                      key={qt.id}
+                      type="button"
+                      onClick={() => {
+                        void handlePlayTrack(qt, visibleTracks);
+                        setSheetTab('lyrics');
+                      }}
+                      className={`w-full p-2.5 rounded-[14px] flex items-center gap-3 text-left cursor-pointer ${
+                        isQCurrent
+                          ? 'bg-[#FEF08A] text-[#422006] vrind-on-gold font-bold'
+                          : 'bg-[#FAF6EE] dark:bg-[#221C16] text-[#1C140D] dark:text-[#F5EFE6]'
+                      }`}
+                    >
+                      <span className="w-5 text-[11px] font-mono opacity-70 shrink-0 text-center">{qIdx + 1}</span>
+                      <img src={qt.coverArtUrl} alt="" className="w-10 h-10 rounded-[8px] object-cover shrink-0 bg-[#1C140D]" />
+                      <div className="min-w-0 flex-1">
+                        <p className="text-[13.5px] font-serif truncate">{qt.titleDevanagari}</p>
+                        <p className="text-[11px] font-laila opacity-75 truncate">
+                          {qt.raga ? `राग ${qt.raga} · ` : ''}{fmtTime(qt.durationSec)}
+                        </p>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            ) : (
+              /* Open-Air Borderless Sing-Along Lyrics Stage (Zero Box-Inside-Box!) */
+              <div
+                ref={sheetLyricsScrollRef}
+                onWheel={() => {
+                  userScrolledLyricsAtRef.current = Date.now();
+                }}
+                onTouchMove={() => {
+                  userScrolledLyricsAtRef.current = Date.now();
+                }}
+                className="relative flex-1 min-h-0 overflow-y-auto overscroll-contain px-1 py-4 space-y-3 text-center custom-scroll"
+              >
+                {(activeDisplayTrack.lyricsDevanagari && activeDisplayTrack.lyricsDevanagari.length > 0
+                  ? activeDisplayTrack.lyricsDevanagari
+                  : [activeDisplayTrack.deityTheme || 'शांत ध्यान एवं पठन वाद्य — बिना बोल के एकाग्र नाद।']
+                ).map((ln, idx) => {
+                  const isLineActive = activeLyricIdx === idx;
+                  return (
+                    <p
+                      key={idx}
+                      ref={isLineActive ? activeLineSheetRef : undefined}
+                      style={{ fontSize: `${Math.max(17, lyricsFontPx + 2)}px`, ...(indicStyle || {}) }}
+                      className={`${indicScript === 'dev' ? 'font-laila' : ''} leading-[1.7] px-3.5 py-2 rounded-[14px] transition-colors ${
+                        isLineActive
+                          ? 'bg-[#FEF3C7] text-[#1C140D] dark:bg-[#33291E] dark:text-[#FEFCE8] font-semibold ring-1 ring-amber-400/50 dark:ring-[#FACC15]/40'
+                          : activeLyricIdx >= 0
+                            ? 'text-[#6B5B4B] dark:text-[#B5AA9B]'
+                            : 'text-[#1C140D] dark:text-[#F5EFE6]'
+                      }`}
+                    >
+                      {transliterateToIndicScript(formatLyricDanda(ln), indicScript, { tamilSuperscripts })}
+                    </p>
+                  );
+                })}
+
+                {localizedInstruments.length > 0 && (
+                  <p className="pt-4 text-[11.5px] font-laila text-[#6B5B4B] dark:text-[#9E9384]">
+                    वाद्य: {localizedInstruments.join(' · ')}
+                  </p>
+                )}
+                {activeDisplayTrack.containsAiVocals && (
+                  <p className="text-[10.5px] font-laila text-[#6B5B4B]/80 dark:text-[#9E9384]/80">
+                    प्रामाणिक संत वाणी पर आधारित ध्वनि-संयोजित प्रस्तुति
+                  </p>
+                )}
+              </div>
+            )}
+
+            {/* Calm Bottom Dock: Scrubber + Transport + Utility Row */}
+            <div className="shrink-0 pt-2.5 border-t border-amber-900/10 dark:border-white/[0.08] space-y-2.5">
+              {/* Scrubber */}
               <div className="flex items-center gap-2.5">
                 <span className="text-[11px] font-mono tabular-nums text-[#6B5B4B] dark:text-[#B8AE9F] w-9 text-right shrink-0">
                   {fmtTime(effectiveTime)}
@@ -1771,6 +1920,7 @@ export const MusicSanctuaryView: React.FC<MusicSanctuaryViewProps> = ({
                 </span>
               </div>
 
+              {/* Primary Transport Controls */}
               <div className="flex items-center justify-between gap-2">
                 <button
                   type="button"
@@ -1783,13 +1933,13 @@ export const MusicSanctuaryView: React.FC<MusicSanctuaryViewProps> = ({
                   className={`w-10 h-10 rounded-full flex items-center justify-center cursor-pointer active:scale-95 ${
                     prefs.loopMode === 'track'
                       ? 'bg-[#FEF08A] text-[#422006] vrind-on-gold'
-                      : 'bg-[#FAF6EE] dark:bg-[#28211A] text-[#5C4B3B] dark:text-[#D6CCBE]'
+                      : 'text-[#5C4B3B] dark:text-[#D6CCBE] hover:bg-[#F5EFE4] dark:hover:bg-[#26201A]'
                   }`}
                 >
                   {prefs.loopMode === 'track' ? <Repeat1 className="w-4 h-4" /> : <Repeat className="w-4 h-4" />}
                 </button>
 
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-4">
                   <button
                     type="button"
                     onClick={() => {
@@ -1797,9 +1947,9 @@ export const MusicSanctuaryView: React.FC<MusicSanctuaryViewProps> = ({
                       void musicEngine.previousTrack();
                     }}
                     aria-label="पिछला भजन"
-                    className="w-10 h-10 rounded-full bg-[#FAF6EE] dark:bg-[#28211A] text-[#1C140D] dark:text-[#F5EFE6] flex items-center justify-center cursor-pointer active:scale-95"
+                    className="w-11 h-11 rounded-full bg-[#F5EFE4] dark:bg-[#26201A] text-[#1C140D] dark:text-[#F5EFE6] flex items-center justify-center cursor-pointer active:scale-95"
                   >
-                    <SkipBack className="w-4 h-4" />
+                    <SkipBack className="w-5 h-5" />
                   </button>
                   <button
                     type="button"
@@ -1814,14 +1964,14 @@ export const MusicSanctuaryView: React.FC<MusicSanctuaryViewProps> = ({
                       }
                     }}
                     aria-label={isDisplayingPlayingTrack ? 'रोकें' : 'सुनें'}
-                    className="w-12 h-12 rounded-full bg-[#FEF08A] text-[#422006] vrind-on-gold flex items-center justify-center cursor-pointer active:scale-95 disabled:opacity-70"
+                    className="w-14 h-14 rounded-full bg-[#FEF08A] text-[#422006] vrind-on-gold flex items-center justify-center cursor-pointer active:scale-95 disabled:opacity-70"
                   >
                     {musicSnap.isBuffering || busyKey === `play:${activeDisplayTrack.id}` ? (
                       <IOSSpinner size="xs" theme="amber" />
                     ) : isDisplayingPlayingTrack ? (
-                      <Pause className="w-5 h-5 fill-current" />
+                      <Pause className="w-6 h-6 fill-current" />
                     ) : (
-                      <Play className="w-5 h-5 fill-current ml-0.5" />
+                      <Play className="w-6 h-6 fill-current ml-0.5" />
                     )}
                   </button>
                   <button
@@ -1831,89 +1981,135 @@ export const MusicSanctuaryView: React.FC<MusicSanctuaryViewProps> = ({
                       void musicEngine.nextTrack();
                     }}
                     aria-label="अगला भजन"
-                    className="w-10 h-10 rounded-full bg-[#FAF6EE] dark:bg-[#28211A] text-[#1C140D] dark:text-[#F5EFE6] flex items-center justify-center cursor-pointer active:scale-95"
+                    className="w-11 h-11 rounded-full bg-[#F5EFE4] dark:bg-[#26201A] text-[#1C140D] dark:text-[#F5EFE6] flex items-center justify-center cursor-pointer active:scale-95"
                   >
-                    <SkipForward className="w-4 h-4" />
+                    <SkipForward className="w-5 h-5" />
                   </button>
                 </div>
 
                 <button
                   type="button"
-                  onClick={() =>
-                    musicEngine.setSleepTimer(musicSnap.sleepTimer.active ? 'off' : 'minutes', 20)
-                  }
-                  aria-label="२० मिनट शयन टाइमर"
-                  title={musicSnap.sleepTimer.active ? 'शयन टाइमर बंद करें' : '२० मिनट शयन टाइमर'}
+                  onClick={() => void musicEngine.setVoiceOnly(!prefs.voiceOnly)}
+                  aria-label={prefs.voiceOnly ? 'ध्वनि चालू करें' : 'ध्वनि मौन करें'}
+                  title={prefs.voiceOnly ? 'ध्वनि चालू करें' : 'ध्वनि मौन करें'}
                   className={`w-10 h-10 rounded-full flex items-center justify-center cursor-pointer active:scale-95 ${
-                    musicSnap.sleepTimer.active
+                    prefs.voiceOnly
                       ? 'bg-[#FEF08A] text-[#422006] vrind-on-gold'
-                      : 'bg-[#FAF6EE] dark:bg-[#28211A] text-[#5C4B3B] dark:text-[#D6CCBE]'
+                      : 'text-[#5C4B3B] dark:text-[#D6CCBE] hover:bg-[#F5EFE4] dark:hover:bg-[#26201A]'
                   }`}
                 >
-                  <Moon className="w-4 h-4" />
+                  {prefs.voiceOnly ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
                 </button>
               </div>
 
-              {activeDisplayTrack.linkedPadSlugs?.[0] && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSanctuarySheetOpen(false);
-                    onOpenPad(activeDisplayTrack.linkedPadSlugs![0]);
-                  }}
-                  className="w-full h-11 rounded-full bg-[#1C140D] text-[#FEF08A] dark:bg-[#FEF08A] dark:text-[#422006] dark:vrind-on-gold text-xs font-serif font-bold flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
-                >
-                  <BookOpen className="w-4 h-4" />
-                  <span>सम्पूर्ण पद व भावार्थ पढ़ें</span>
-                </button>
-              )}
+              {/* Compact Utility Row: Script, Font Size & Full Pad Link */}
+              <div className="flex items-center justify-between gap-2 pt-0.5">
+                <div className="flex items-center gap-1.5">
+                  <IndicScriptSwitcher variant="compact" />
+                  <button
+                    type="button"
+                    onClick={() => updateLyricsFont(-2)}
+                    aria-label="अक्षर छोटे करें"
+                    className="h-8 px-2.5 rounded-full bg-[#F5EFE4] dark:bg-[#26201A] text-xs font-serif font-bold text-[#1C140D] dark:text-[#F5EFE6] cursor-pointer active:scale-95"
+                  >
+                    अ−
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => updateLyricsFont(2)}
+                    aria-label="अक्षर बड़े करें"
+                    className="h-8 px-2.5 rounded-full bg-[#F5EFE4] dark:bg-[#26201A] text-xs font-serif font-bold text-[#1C140D] dark:text-[#F5EFE6] cursor-pointer active:scale-95"
+                  >
+                    अ+
+                  </button>
+                </div>
+
+                {activeDisplayTrack.linkedPadSlugs?.[0] && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSanctuarySheetOpen(false);
+                      onOpenPad(activeDisplayTrack.linkedPadSlugs![0]);
+                    }}
+                    className="h-8 px-3.5 rounded-full bg-[#F5EFE4] dark:bg-[#26201A] text-[#422006] dark:text-[#FEF08A] text-xs font-serif font-bold inline-flex items-center gap-1.5 cursor-pointer active:scale-95"
+                  >
+                    <BookOpen className="w-3.5 h-3.5" />
+                    <span>मूल पद</span>
+                  </button>
+                )}
+              </div>
             </div>
           </div>
         </div>
       )}
 
-      {/* CALM FLOATING BOTTOM TRANSPORT BAR (With Mobile Live Progress Hairline) */}
+      {/* NATIVE BOTTOM-NAV-RELATIVE FLOATING MINI-PLAYER (Glides cleanly to bottom edge when nav auto-hides) */}
       <div
         role="region"
         aria-label="भक्ति संगीत नियंत्रक"
-        className="fixed bottom-[72px] md:bottom-4 left-2.5 right-2.5 sm:left-5 sm:right-5 max-w-[1160px] mx-auto z-[46]"
+        className={`fixed ${
+          isNavVisible ? 'bottom-[74px] md:bottom-5' : 'bottom-2.5 min-[380px]:bottom-3.5 md:bottom-5'
+        } left-2.5 right-2.5 sm:left-5 sm:right-5 max-w-[1160px] mx-auto z-[46] transform-gpu transition-[bottom,transform,opacity] duration-[260ms] ease-[cubic-bezier(0.22,1,0.36,1)]`}
       >
-        <div className="relative overflow-hidden rounded-full bg-white dark:bg-[#1E1914] border border-amber-900/12 dark:border-[#3A3024] shadow-[0_14px_38px_rgba(24,24,27,0.16)] p-1.5 sm:px-3 sm:py-2 flex items-center gap-2.5 sm:gap-3.5">
-          {/* Mobile Hairline Progress Bar so mobile listeners always see live flow */}
-          {progressPct > 0 && (
-            <div
-              aria-hidden="true"
-              className="md:hidden absolute top-0 left-5 right-5 h-[2.5px] bg-amber-900/10 dark:bg-white/10 rounded-full overflow-hidden"
-            >
-              <div
-                className="h-full bg-[#D97706] dark:bg-[#FACC15]"
-                style={{ width: `${progressPct}%` }}
-              />
-            </div>
-          )}
-
+        <div className="relative rounded-full bg-white dark:bg-[#1E1914] border border-amber-900/12 dark:border-[#3A3024] shadow-[0_14px_38px_rgba(24,24,27,0.16)] p-1.5 sm:px-3 sm:py-2 flex items-center gap-2.5 sm:gap-3.5">
+          {/* Circular M3 Progress Track Framing Artwork (Zero Clipped Top Hairline, 0 React Re-Renders) */}
           <button
             type="button"
-            onClick={() => setSanctuarySheetOpen(true)}
+            onClick={() => {
+              setSheetTab('lyrics');
+              setSanctuarySheetOpen(true);
+            }}
             aria-label="पावन बोल व ध्यान कक्ष खोलें"
             className="flex items-center gap-2.5 min-w-0 flex-1 md:flex-none md:w-[245px] text-left cursor-pointer"
           >
-            <img
-              src={activeDisplayTrack.coverArtUrl}
-              alt={activeDisplayTrack.titleDevanagari}
-              className="w-10 h-10 rounded-full object-cover shrink-0 bg-[#1C140D]"
-            />
+            <span className="w-[44px] h-[44px] rounded-full bg-[#FAF6EE] dark:bg-[#2A221A] flex items-center justify-center shrink-0 relative">
+              <svg
+                viewBox="0 0 44 44"
+                className="absolute inset-0 w-full h-full -rotate-90 pointer-events-none"
+                aria-hidden="true"
+              >
+                <circle
+                  cx="22"
+                  cy="22"
+                  r="19"
+                  fill="none"
+                  stroke="currentColor"
+                  className="text-[#E8DFCD] dark:text-[#3E3328]"
+                  strokeWidth="2.75"
+                />
+                <circle
+                  ref={miniProgressArcRef}
+                  cx="22"
+                  cy="22"
+                  r="19"
+                  fill="none"
+                  stroke="#D97706"
+                  strokeWidth="2.75"
+                  strokeLinecap="round"
+                  strokeDasharray={119.38}
+                  strokeDashoffset={119.38 * (1 - progressPct / 100)}
+                />
+              </svg>
+              <img
+                src={activeDisplayTrack.coverArtUrl}
+                alt={activeDisplayTrack.titleDevanagari}
+                className="w-[34px] h-[34px] rounded-full object-cover relative z-10 bg-[#1C140D]"
+              />
+            </span>
             <div className="min-w-0 flex-1">
-              <p className="font-serif font-bold text-xs sm:text-[13px] text-[#1C140D] dark:text-[#F5EFE6] truncate">
+              <p className="font-serif font-bold text-[13px] text-[#1C140D] dark:text-[#F5EFE6] truncate">
                 {activeDisplayTrack.titleDevanagari}
               </p>
-              <p className="text-[10.5px] font-laila text-[#6B5B4B] dark:text-[#B8AE9F] truncate">
-                {activeDisplayTrack.raga ? `राग ${activeDisplayTrack.raga}` : activeDisplayAlbum.titleDevanagari} · बोल देखें
+              <p className="text-[10.5px] font-laila text-[#6B5B4B] dark:text-[#B8AE9F] truncate flex items-center gap-1">
+                <ChevronUp className="w-3 h-3 shrink-0 md:hidden text-amber-700 dark:text-[#FACC15]" />
+                <span className="truncate">
+                  {activeDisplayTrack.raga ? `राग ${activeDisplayTrack.raga}` : activeDisplayAlbum.titleDevanagari} · बोल व क्रम
+                </span>
               </p>
             </div>
           </button>
 
-          {/* Transport Controls */}
+          {/* Transport Controls (Minimal on mobile: Play + Next; Prev on sm+) */}
           <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
             <button
               type="button"
@@ -1922,7 +2118,7 @@ export const MusicSanctuaryView: React.FC<MusicSanctuaryViewProps> = ({
                 void musicEngine.previousTrack();
               }}
               aria-label="पिछला भजन"
-              className="w-9 h-9 rounded-full flex items-center justify-center text-[#5C4B3B] dark:text-[#D6CCBE] hover:bg-[#FAF6EE] dark:hover:bg-[#28211A] cursor-pointer active:scale-95"
+              className="hidden sm:flex w-9 h-9 rounded-full items-center justify-center text-[#5C4B3B] dark:text-[#D6CCBE] hover:bg-[#FAF6EE] dark:hover:bg-[#28211A] cursor-pointer active:scale-95"
             >
               <SkipBack className="w-4 h-4" />
             </button>
@@ -1939,7 +2135,7 @@ export const MusicSanctuaryView: React.FC<MusicSanctuaryViewProps> = ({
                 }
               }}
               aria-label={musicSnap.isPlaying ? 'रोकें' : 'सुनें'}
-              className="w-10 h-10 rounded-full bg-[#FEF08A] text-[#422006] vrind-on-gold flex items-center justify-center font-bold cursor-pointer active:scale-95 disabled:opacity-70"
+              className="w-11 h-11 sm:w-10 sm:h-10 rounded-full bg-[#FEF08A] text-[#422006] vrind-on-gold flex items-center justify-center font-bold cursor-pointer active:scale-95 disabled:opacity-70"
             >
               {musicSnap.isBuffering || busyKey === `play:${activeDisplayTrack.id}` ? (
                 <IOSSpinner size="xs" theme="amber" />
@@ -2053,21 +2249,6 @@ export const MusicSanctuaryView: React.FC<MusicSanctuaryViewProps> = ({
               className="w-9 h-9 rounded-full flex items-center justify-center text-[#5C4B3B] dark:text-[#D6CCBE] hover:bg-[#FAF6EE] dark:hover:bg-[#28211A] cursor-pointer active:scale-95"
             >
               {prefs.voiceOnly ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
-            </button>
-            <button
-              type="button"
-              onClick={() =>
-                musicEngine.setSleepTimer(musicSnap.sleepTimer.active ? 'off' : 'minutes', 20)
-              }
-              title={musicSnap.sleepTimer.active ? 'शयन टाइमर बंद करें' : '२० मिनट शयन टाइमर'}
-              aria-label="शयन टाइमर"
-              className={`w-9 h-9 rounded-full flex items-center justify-center cursor-pointer active:scale-95 ${
-                musicSnap.sleepTimer.active
-                  ? 'bg-[#FEF08A] text-[#422006] vrind-on-gold'
-                  : 'text-[#5C4B3B] dark:text-[#D6CCBE] hover:bg-[#FAF6EE] dark:hover:bg-[#28211A]'
-              }`}
-            >
-              <Moon className="w-3.5 h-3.5" />
             </button>
           </div>
         </div>

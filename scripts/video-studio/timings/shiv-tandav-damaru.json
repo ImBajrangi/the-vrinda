@@ -1,0 +1,122 @@
+{
+  "slug": "shiv-tandav-damaru",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 174.42,
+  "alignedAt": "2026-12-24T15:26:06.376Z",
+  "cueCount": 16,
+  "canonicalMatchCount": 10,
+  "cues": [
+    {
+      "startSec": 17.32,
+      "endSec": 24.82,
+      "devanagari": "जटाटवी गलज्जल प्रवाह पावितस्थले",
+      "matchedCanonical": true,
+      "similarity": 0.84
+    },
+    {
+      "startSec": 25.37,
+      "endSec": 34.37,
+      "devanagari": "गलेऽवलम्ब्य लम्बितां भुजङ्गतुङ्गमालिकाम् ।",
+      "matchedCanonical": true,
+      "similarity": 0.59
+    },
+    {
+      "startSec": 36.71,
+      "endSec": 40.82,
+      "devanagari": "डमड्डमड्डमड्डमन्निनादवड्डमर्वयं",
+      "matchedCanonical": true,
+      "similarity": 0.62
+    },
+    {
+      "startSec": 43.38,
+      "endSec": 52.28,
+      "devanagari": "चकार चण्डताण्डवं तनोतु नः शिवः शिवम् ॥",
+      "matchedCanonical": true,
+      "similarity": 0.68
+    },
+    {
+      "startSec": 53.33,
+      "endSec": 57.12,
+      "devanagari": "चकार चण्डताण्डवं तनोतु नः शिवः शिवम् ॥",
+      "matchedCanonical": true,
+      "similarity": 0.38
+    },
+    {
+      "startSec": 57.69,
+      "endSec": 64.06,
+      "devanagari": "बाजे रे डमरू कैलाश पै, नाचे रे मन भाव से, हर हर शम्भू ॥",
+      "matchedCanonical": true,
+      "similarity": 0.85
+    },
+    {
+      "startSec": 64.7,
+      "endSec": 71.16,
+      "devanagari": "बाजे रे डमरू कैलाश पै, नाचे रे मन भाव से, हर हर शम्भू ॥",
+      "matchedCanonical": true,
+      "similarity": 0.4
+    },
+    {
+      "startSec": 71.74,
+      "endSec": 78.84,
+      "devanagari": "हर हर शम्हू",
+      "matchedCanonical": false,
+      "similarity": 0.29
+    },
+    {
+      "startSec": 85.07,
+      "endSec": 92.96,
+      "devanagari": "भगद भगद ज्वलल ललाट पट पावके",
+      "matchedCanonical": false,
+      "similarity": 0.07
+    },
+    {
+      "startSec": 93.76,
+      "endSec": 102.76,
+      "devanagari": "इशोर चंद्रशेखरे रति प्रतिक्षणम्मामा",
+      "matchedCanonical": false,
+      "similarity": 0.06
+    },
+    {
+      "startSec": 109.64,
+      "endSec": 117.14,
+      "devanagari": "नमस्षिवाय शंभवे त्रिलोचनाय शूलिने चकारचंड कांडवं",
+      "matchedCanonical": false,
+      "similarity": 0.37
+    },
+    {
+      "startSec": 117.45,
+      "endSec": 121.94,
+      "devanagari": "चकार चण्डताण्डवं तनोतु नः शिवः शिवम् ॥",
+      "matchedCanonical": true,
+      "similarity": 0.4
+    },
+    {
+      "startSec": 122.51,
+      "endSec": 128.55,
+      "devanagari": "डमड्डमड्डमड्डमन्निनादवड्डमर्वयं",
+      "matchedCanonical": true,
+      "similarity": 0.57
+    },
+    {
+      "startSec": 128.67,
+      "endSec": 137.67,
+      "devanagari": "माजे रे दमरु केला आश पै",
+      "matchedCanonical": false,
+      "similarity": 0.3
+    },
+    {
+      "startSec": 138.54,
+      "endSec": 147.54,
+      "devanagari": "नाजे रे मन भाश से दमो आशिवं",
+      "matchedCanonical": false,
+      "similarity": 0.23
+    },
+    {
+      "startSec": 149.81,
+      "endSec": 158.56,
+      "devanagari": "चकार चण्डताण्डवं तनोतु नः शिवः शिवम् ॥",
+      "matchedCanonical": true,
+      "similarity": 0.59
+    }
+  ]
+}

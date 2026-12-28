@@ -1,0 +1,678 @@
+{
+  "project": "batch-vrindavan-ke-rookh-mohi-brajbasin-chorus",
+  "mood": "gokul_swarna",
+  "alignmentSource": "whisper-cpp-large-v3-turbo-metal",
+  "title": "वृन्दोपनिषद् — श्री वृन्दावन के रूख × मोहिं ब्रजबासिन सों बनि आई • बिलावल-देश",
+  "brand": {
+    "nameDevanagari": "वृन्दोपनिषद्",
+    "nameLatin": "VRINDOPNISHAD",
+    "motto": "वृन्दावन नित्य निकुंज रस",
+    "url": "BHAV.VRINDOPNISHAD.IN",
+    "officialLogoPath": "public/assets/icons/official-logo.svg"
+  },
+  "specs": {
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": "16:9",
+    "anamorphicLetterbox": {
+      "enabled": false,
+      "barHeightPx": 0,
+      "activeWidth": 1920,
+      "activeHeight": 1080,
+      "barColor": "#000000"
+    },
+    "fps": 24,
+    "durationSeconds": 266.4,
+    "totalFrames": 6394,
+    "cinemaStyle": "poetic-silk",
+    "ragaWhisper": "राग बिलावल • श्री हरिराम व्यास एवं श्री बिहारिन देव जी",
+    "watermark": {
+      "logoPath": "public/assets/icons/official-logo.svg",
+      "text": "वृन्दोपनिषद्",
+      "position": "top-left-inside-active-frame",
+      "borderless": true,
+      "topPx": 32,
+      "leftPx": 40,
+      "inkColorOnLight": "#241914",
+      "inkColorOnDark": "#FFF4E0",
+      "opacity": 0.62,
+      "alwaysVisibleOnScenes": true
+    }
+  },
+  "typography": {
+    "displayDevanagari": {
+      "fontFamily": "'Rozha One', 'Noto Serif Devanagari', serif",
+      "googleFont": "Rozha+One"
+    },
+    "verseDevanagari": {
+      "fontFamily": "'Laila', 'Noto Serif Devanagari', serif",
+      "googleFont": "Laila:wght@400;500;600;700",
+      "fontSizeRangePx": [
+        46,
+        50
+      ]
+    },
+    "cinematicSerif": {
+      "fontFamily": "'Cinzel', 'Playfair Display', Georgia, serif",
+      "googleFont": "Cinzel:wght@400;500;600"
+    }
+  },
+  "globalEffects": {
+    "filmGrain": {
+      "enabled": false
+    },
+    "dustParticles": {
+      "enabled": false
+    },
+    "foregroundBlurredFoliage": {
+      "enabled": false
+    },
+    "shiningJugnus": {
+      "enabled": true,
+      "mode": "subtle-screen-glints",
+      "count": 5,
+      "blendMode": "screen",
+      "coreColor": "#FFF8DC",
+      "haloColors": [
+        "rgba(254, 240, 138, 0.52)",
+        "rgba(245, 180, 60, 0.16)",
+        "rgba(245, 180, 60, 0)"
+      ],
+      "sizePxRange": [
+        2,
+        4.5
+      ],
+      "daylightSuppression": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    },
+    "driftingLeavesAndPetals": {
+      "enabled": true,
+      "count": 4,
+      "types": [
+        "lotus-petal"
+      ],
+      "colors": [
+        "#FDE68A",
+        "#E2E8F0"
+      ],
+      "opacityRange": [
+        0.16,
+        0.28
+      ],
+      "noGiantBlobs": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    }
+  },
+  "audio": {
+    "primaryTrack": {
+      "path": "public/audio/rasik-yugal-mahavrund/w6-02-vrindavan-ke-rookh-brajbasin-chorus.mp3",
+      "trackStartOffsetSeconds": 0,
+      "timelineStartSeconds": 3.4,
+      "timelineEndSeconds": 261.2,
+      "gain": 0.94,
+      "fadeInSeconds": 0.35,
+      "fadeOutSeconds": 1.8
+    }
+  },
+  "cues": [
+    {
+      "id": "cue-01",
+      "startSec": 19.72,
+      "endSec": 27.22,
+      "devanagari": "श्री वृन्दावन के रूख\nहमारे मात पिता सुत बंध।"
+    },
+    {
+      "id": "cue-02",
+      "startSec": 28.35,
+      "endSec": 37.35,
+      "devanagari": "श्री वृन्दावन के रूख\nहमारे मात पिता सुत बंध।"
+    },
+    {
+      "id": "cue-03",
+      "startSec": 41.03,
+      "endSec": 50.03,
+      "devanagari": "गुरु गोविंद साधु गति\nमति सुख फल फूलनि कौ गंध॥"
+    },
+    {
+      "id": "cue-04",
+      "startSec": 53.27,
+      "endSec": 62.27,
+      "devanagari": "इनहि पीठि दै अनत डीठि\nकरै सौ अंधनि में अंध।"
+    },
+    {
+      "id": "cue-05",
+      "startSec": 65.56,
+      "endSec": 74.56,
+      "devanagari": "व्यास इनहिं छोड़ै अरु\nछुड़ावै ताकौ परै निकंध॥"
+    },
+    {
+      "id": "cue-06",
+      "startSec": 77.32,
+      "endSec": 86.32,
+      "devanagari": "श्री वृन्दावन के रूख\nहमारे मात पिता सुत बंध।"
+    },
+    {
+      "id": "cue-07",
+      "startSec": 102.28,
+      "endSec": 111.28,
+      "devanagari": "मोहिं ब्रजबासिन\nसों बनि आई।"
+    },
+    {
+      "id": "cue-08",
+      "startSec": 115.08,
+      "endSec": 124.08,
+      "devanagari": "मोहिं ब्रजबासिन\nसों बनि आई।"
+    },
+    {
+      "id": "cue-09",
+      "startSec": 128.13,
+      "endSec": 137.13,
+      "devanagari": "जिनके तन मन बसत निरन्तर\nस्यामा स्याम सहाई॥१॥"
+    },
+    {
+      "id": "cue-10",
+      "startSec": 139.19,
+      "endSec": 148.19,
+      "devanagari": "निसिबासर निरखत नैननि\nसुख विसद बिहार सदाई।"
+    },
+    {
+      "id": "cue-11",
+      "startSec": 151.61,
+      "endSec": 160.61,
+      "devanagari": "वारों मुक्ति पदारथ चारों\nचतुर्दस लोक बड़ाई॥२॥"
+    },
+    {
+      "id": "cue-12",
+      "startSec": 163.42,
+      "endSec": 171.36,
+      "devanagari": "मोहिं ब्रजबासिन\nसों बनि आई।"
+    },
+    {
+      "id": "cue-13",
+      "startSec": 178.95,
+      "endSec": 186.33,
+      "devanagari": "जिनकी चरन रेनु जाँचत\nऊधो ब्रह्मा हूँ न पाई।"
+    },
+    {
+      "id": "cue-14",
+      "startSec": 186.45,
+      "endSec": 187.99,
+      "devanagari": "हुना पाई"
+    },
+    {
+      "id": "cue-15",
+      "startSec": 189.1,
+      "endSec": 198.1,
+      "devanagari": "तिनकों सर्वसु दियो अपनपौ\nजानि सिरोमनि राई॥३॥"
+    },
+    {
+      "id": "cue-16",
+      "startSec": 201.63,
+      "endSec": 210.63,
+      "devanagari": "आसन असन बसन संभासन\nदरस परस सुखदाई।"
+    },
+    {
+      "id": "cue-17",
+      "startSec": 214.08,
+      "endSec": 223.08,
+      "devanagari": "श्री बिहारी दास बड़भागी\nअति अनुरागी की बलि\nजाई॥४॥"
+    },
+    {
+      "id": "cue-18",
+      "startSec": 232.38,
+      "endSec": 239.88,
+      "devanagari": "मोहिं ब्रजबासिन\nसों बनि आई।"
+    },
+    {
+      "id": "cue-19",
+      "startSec": 240.51,
+      "endSec": 249.51,
+      "devanagari": "श्री वृन्दावन के रूख\nहमारे मात पिता सुत बंध।"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-1-official-logo-intro",
+      "index": 1,
+      "startSeconds": 0,
+      "endSeconds": 3.8,
+      "background": {
+        "type": "pure-void-black",
+        "color": "#000000"
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 220,
+        "position": "center",
+        "offsetY": -72
+      },
+      "introParticles": {
+        "sweepInSeconds": [
+          0.65,
+          1.85
+        ],
+        "disperseOutSeconds": [
+          2.75,
+          3.8
+        ],
+        "colors": [
+          "#FFFBE6",
+          "#E8C97E",
+          "#C59B43"
+        ]
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkLatin",
+          "text": "VRINDOPNISHAD",
+          "font": "cinematicSerif",
+          "fontSizePx": 60,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 0.7,
+          "exitAtSeconds": 3.65
+        },
+        {
+          "role": "brandMottoDevanagari",
+          "text": "वृन्दावन नित्य निकुंज रस",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "color": "rgba(231, 213, 180, 0.82)",
+          "enterAtSeconds": 1.15,
+          "exitAtSeconds": 3.65
+        }
+      ]
+    },
+    {
+      "id": "scene-2-pin-b4-vrindavan-shrine-hanuman",
+      "index": 2,
+      "startSeconds": 3.3,
+      "endSeconds": 67.63,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b4-vrindavan-shrine-hanuman.webp",
+        "objectPosition": "50% 20%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "creditLabel",
+          "text": "श्री हरिराम व्यास एवं श्री बिहारिन देव जी (समवेत)",
+          "font": "verseDevanagari",
+          "fontSizePx": 24,
+          "fontWeight": 600,
+          "color": "#E8C97E",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.1,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "creditName",
+          "text": "श्री वृन्दावन के रूख × मोहिं ब्रजबासिन सों बनि आई • बिलावल-देश • राग बिलावल",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "fontWeight": 600,
+          "color": "#F2FDF4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.35,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "lyric-1",
+          "text": "श्री वृन्दावन के रूख\nहमारे मात पिता सुत बंध।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F2FDF4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 19.72,
+          "exitAtSeconds": 27.22
+        },
+        {
+          "role": "lyric-2",
+          "text": "श्री वृन्दावन के रूख\nहमारे मात पिता सुत बंध।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F2FDF4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 28.35,
+          "exitAtSeconds": 37.35
+        },
+        {
+          "role": "lyric-3",
+          "text": "गुरु गोविंद साधु गति\nमति सुख फल फूलनि कौ गंध॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F2FDF4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 41.03,
+          "exitAtSeconds": 50.03
+        },
+        {
+          "role": "lyric-4",
+          "text": "इनहि पीठि दै अनत डीठि\nकरै सौ अंधनि में अंध।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F2FDF4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 53.27,
+          "exitAtSeconds": 62.27
+        }
+      ]
+    },
+    {
+      "id": "scene-3-pin-b3-emerald-yamuna-leap",
+      "index": 3,
+      "startSeconds": 66.42,
+      "endSeconds": 131.95,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b3-emerald-yamuna-leap.webp",
+        "objectPosition": "50% 25%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "व्यास इनहिं छोड़ै अरु\nछुड़ावै ताकौ परै निकंध॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#ECFDF5",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 66.57,
+          "exitAtSeconds": 74.56
+        },
+        {
+          "role": "lyric-2",
+          "text": "श्री वृन्दावन के रूख\nहमारे मात पिता सुत बंध।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#ECFDF5",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 77.32,
+          "exitAtSeconds": 86.32
+        },
+        {
+          "role": "lyric-3",
+          "text": "मोहिं ब्रजबासिन\nसों बनि आई।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#ECFDF5",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 102.28,
+          "exitAtSeconds": 111.28
+        },
+        {
+          "role": "lyric-4",
+          "text": "मोहिं ब्रजबासिन\nसों बनि आई।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#ECFDF5",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 115.08,
+          "exitAtSeconds": 124.08
+        }
+      ]
+    },
+    {
+      "id": "scene-4-pin-b4-oil-krishna-friends-meadow",
+      "index": 4,
+      "startSeconds": 130.75,
+      "endSeconds": 196.28,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b4-oil-krishna-friends-meadow.webp",
+        "objectPosition": "50% 25%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "जिनके तन मन बसत निरन्तर\nस्यामा स्याम सहाई॥१॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F8F9F0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 130.9,
+          "exitAtSeconds": 137.13
+        },
+        {
+          "role": "lyric-2",
+          "text": "निसिबासर निरखत नैननि\nसुख विसद बिहार सदाई।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F8F9F0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 139.19,
+          "exitAtSeconds": 148.19
+        },
+        {
+          "role": "lyric-3",
+          "text": "वारों मुक्ति पदारथ चारों\nचतुर्दस लोक बड़ाई॥२॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F8F9F0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 151.61,
+          "exitAtSeconds": 160.61
+        },
+        {
+          "role": "lyric-4",
+          "text": "मोहिं ब्रजबासिन\nसों बनि आई।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F8F9F0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 163.42,
+          "exitAtSeconds": 171.36
+        },
+        {
+          "role": "lyric-5",
+          "text": "जिनकी चरन रेनु जाँचत\nऊधो ब्रह्मा हूँ न पाई।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F8F9F0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 178.95,
+          "exitAtSeconds": 186.33
+        },
+        {
+          "role": "lyric-6",
+          "text": "हुना पाई",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F8F9F0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 186.45,
+          "exitAtSeconds": 187.99
+        },
+        {
+          "role": "lyric-7",
+          "text": "तिनकों सर्वसु दियो अपनपौ\nजानि सिरोमनि राई॥३॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F8F9F0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 189.1,
+          "exitAtSeconds": 196.13
+        }
+      ]
+    },
+    {
+      "id": "scene-5-pin-b3-white-steed-forest-4k",
+      "index": 5,
+      "startSeconds": 195.08,
+      "endSeconds": 261.2,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b3-white-steed-forest-4k.webp",
+        "objectPosition": "50% 20%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "आसन असन बसन संभासन\nदरस परस सुखदाई।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F6F4EA",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 201.63,
+          "exitAtSeconds": 210.63
+        },
+        {
+          "role": "lyric-2",
+          "text": "श्री बिहारी दास बड़भागी\nअति अनुरागी की बलि\nजाई॥४॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F6F4EA",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 214.08,
+          "exitAtSeconds": 223.08
+        },
+        {
+          "role": "lyric-3",
+          "text": "मोहिं ब्रजबासिन\nसों बनि आई।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F6F4EA",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 232.38,
+          "exitAtSeconds": 239.88
+        },
+        {
+          "role": "lyric-4",
+          "text": "श्री वृन्दावन के रूख\nहमारे मात पिता सुत बंध।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F6F4EA",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 240.51,
+          "exitAtSeconds": 249.51
+        }
+      ]
+    },
+    {
+      "id": "scene-6-clean-bhav-outro",
+      "index": 6,
+      "startSeconds": 260.6,
+      "endSeconds": 266.4,
+      "watermarkColor": "#E8C97E",
+      "background": {
+        "type": "serene-outro-void",
+        "color": "#090705",
+        "softBokehImage": {
+          "path": "scratch/production-videos/assets/pinterest-plates/pin-b3-white-steed-forest-4k.webp",
+          "opacity": 0.16,
+          "blurPx": 26,
+          "brightness": 0.5
+        }
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 150,
+        "position": "center",
+        "offsetY": -110
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkDevanagari",
+          "text": "वृन्दोपनिषद्",
+          "font": "displayDevanagari",
+          "fontSizePx": 92,
+          "color": "#FFFDF9",
+          "enterAtSeconds": 261.8
+        },
+        {
+          "role": "domainLine",
+          "text": "BHAV.VRINDOPNISHAD.IN",
+          "font": "cinematicSerif",
+          "fontSizePx": 26,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 262.4
+        }
+      ]
+    }
+  ]
+}

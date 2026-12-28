@@ -1,0 +1,143 @@
+{
+  "slug": "ho-rasiya-main-to-saran-tihari-dhamal",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 204.73,
+  "alignedAt": "2026-12-25T16:07:38.295Z",
+  "cueCount": 19,
+  "canonicalMatchCount": 14,
+  "cues": [
+    {
+      "startSec": 0.04,
+      "endSec": 7.38,
+      "devanagari": "हो रसिया, मैं तो सरन तिहारी।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 15.32,
+      "endSec": 22.82,
+      "devanagari": "हो रसिया, मैं तो सरन तिहारी।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 23.42,
+      "endSec": 29.82,
+      "devanagari": "नहिं साधन बल वचन चातुरी, एक भरोसो चरन गिरधारी।",
+      "matchedCanonical": true,
+      "similarity": 0.57
+    },
+    {
+      "startSec": 30.57,
+      "endSec": 39.57,
+      "devanagari": "नहिं साधन बल वचन चातुरी, एक भरोसो चरन गिरधारी।",
+      "matchedCanonical": true,
+      "similarity": 0.86
+    },
+    {
+      "startSec": 41.6,
+      "endSec": 48.46,
+      "devanagari": "नहिं साधन बल वचन चातुरी, एक भरोसो चरन गिरधारी।",
+      "matchedCanonical": true,
+      "similarity": 0.63
+    },
+    {
+      "startSec": 48.58,
+      "endSec": 56.06,
+      "devanagari": "कडुई तुंबरिया मैं तो नीच भूमि की, गुन सागर पिया तुमहि सँवारी॥१॥",
+      "matchedCanonical": true,
+      "similarity": 0.59
+    },
+    {
+      "startSec": 56.78,
+      "endSec": 63.18,
+      "devanagari": "कडुई तुंबरिया मैं तो नीच भूमि की, गुन सागर पिया तुमहि सँवारी॥१॥",
+      "matchedCanonical": true,
+      "similarity": 0.56
+    },
+    {
+      "startSec": 63.78,
+      "endSec": 71.1,
+      "devanagari": "नहिं साधन बल वचन चातुरी, एक भरोसो चरन गिरधारी।",
+      "matchedCanonical": true,
+      "similarity": 0.4
+    },
+    {
+      "startSec": 71.6,
+      "endSec": 78.32,
+      "devanagari": "देख भरो सुप चरण की में जारी",
+      "matchedCanonical": false,
+      "similarity": 0.22
+    },
+    {
+      "startSec": 86.2,
+      "endSec": 93.7,
+      "devanagari": "मैं अति दीन बालक तुम सरने, नाथ न दीजै अनाथ बिसारी।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 100.36,
+      "endSec": 107.86,
+      "devanagari": "निज जन जानी सभारोगे प्रियतम प्रेम सखी नित जाऊं",
+      "matchedCanonical": false,
+      "similarity": 0.18
+    },
+    {
+      "startSec": 108.16,
+      "endSec": 110.38,
+      "devanagari": "बलिहारी",
+      "matchedCanonical": false,
+      "similarity": 0.19
+    },
+    {
+      "startSec": 110.96,
+      "endSec": 117.38,
+      "devanagari": "अलबेले युगलवर नवल रसिया!",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 124.88,
+      "endSec": 132.38,
+      "devanagari": "रसिक रसिले गुन गर्विले, छैल छबिले मम मन फसिया!!",
+      "matchedCanonical": true,
+      "similarity": 0.75
+    },
+    {
+      "startSec": 132.96,
+      "endSec": 139.38,
+      "devanagari": "रसिक रसिले गुन गर्विले, छैल छबिले मम मन फसिया!!",
+      "matchedCanonical": true,
+      "similarity": 0.86
+    },
+    {
+      "startSec": 146.88,
+      "endSec": 154.38,
+      "devanagari": "जादु करी बावरिया बनावत मंद मंद म्रदुल हसिया",
+      "matchedCanonical": false,
+      "similarity": 0.2
+    },
+    {
+      "startSec": 161.84,
+      "endSec": 169.34,
+      "devanagari": "गौर-श्याम छवि कहां लौं बरनों, दोउ रसनिधि के नयन बसिया!!",
+      "matchedCanonical": true,
+      "similarity": 0.95
+    },
+    {
+      "startSec": 169.94,
+      "endSec": 177.26,
+      "devanagari": "अलबेले युगलवर नवल रसिया!",
+      "matchedCanonical": true,
+      "similarity": 0.92
+    },
+    {
+      "startSec": 192.84,
+      "endSec": 200.34,
+      "devanagari": "त्रेम सखीनित जाओं बलिहारी",
+      "matchedCanonical": false,
+      "similarity": 0.18
+    }
+  ]
+}

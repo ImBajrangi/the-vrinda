@@ -1,0 +1,94 @@
+{
+  "slug": "maiya-mori-kamri",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 161.45,
+  "alignedAt": "2026-12-24T15:29:19.066Z",
+  "cueCount": 12,
+  "canonicalMatchCount": 11,
+  "cues": [
+    {
+      "startSec": 11.5,
+      "endSec": 19,
+      "devanagari": "मैया मोरी कमरी चोर लही,",
+      "matchedCanonical": true,
+      "similarity": 0.84
+    },
+    {
+      "startSec": 19.63,
+      "endSec": 28.63,
+      "devanagari": "मैया मोरी कमरी चोर लही,",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 31.65,
+      "endSec": 40.65,
+      "devanagari": "मैं बन जात चरावन गैयाँ, सूनी देख गही ।",
+      "matchedCanonical": true,
+      "similarity": 0.96
+    },
+    {
+      "startSec": 45.65,
+      "endSec": 54.65,
+      "devanagari": "एक कहै कान्हा तेरी कामर, यमुना में जात बही,",
+      "matchedCanonical": true,
+      "similarity": 1.01
+    },
+    {
+      "startSec": 56.84,
+      "endSec": 65.84,
+      "devanagari": "एक कहै कान्हा तेरी कामर, यमुना में जात बही,",
+      "matchedCanonical": true,
+      "similarity": 0.39
+    },
+    {
+      "startSec": 68.33,
+      "endSec": 77.33,
+      "devanagari": "मैया मोरी कमरी चोर लही,",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 77.99,
+      "endSec": 86.99,
+      "devanagari": "मैं बन जात चरावन गैयाँ, सूनी देख गही ।",
+      "matchedCanonical": true,
+      "similarity": 0.79
+    },
+    {
+      "startSec": 91.6,
+      "endSec": 100.6,
+      "devanagari": "एक कहत नाचो मेरे आगे लेदे हो और नई",
+      "matchedCanonical": false,
+      "similarity": 0.34
+    },
+    {
+      "startSec": 102.46,
+      "endSec": 111.46,
+      "devanagari": "सूरदास यशुमति के आगे, अँशुअन डार दई ॥",
+      "matchedCanonical": true,
+      "similarity": 0.88
+    },
+    {
+      "startSec": 113.96,
+      "endSec": 122.94,
+      "devanagari": "मैया मोरी कमरी चोर लही,",
+      "matchedCanonical": true,
+      "similarity": 0.63
+    },
+    {
+      "startSec": 123.57,
+      "endSec": 132.57,
+      "devanagari": "मैं बन जात चरावन गैयाँ, सूनी देख गही ।",
+      "matchedCanonical": true,
+      "similarity": 0.93
+    },
+    {
+      "startSec": 138.38,
+      "endSec": 143.1,
+      "devanagari": "मैं बन जात चरावन गैयाँ, सूनी देख गही ।",
+      "matchedCanonical": true,
+      "similarity": 0.4
+    }
+  ]
+}

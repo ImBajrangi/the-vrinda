@@ -1,0 +1,690 @@
+{
+  "project": "batch-fagun-maas-suhayo-barsana-rasiya",
+  "mood": "barsana_sandhya",
+  "alignmentSource": "whisper-cpp-large-v3-turbo-metal",
+  "title": "वृन्दोपनिषद् — फागुन मास सुहायो रसिया",
+  "brand": {
+    "nameDevanagari": "वृन्दोपनिषद्",
+    "nameLatin": "VRINDOPNISHAD",
+    "motto": "वृन्दावन नित्य निकुंज रस",
+    "url": "BHAV.VRINDOPNISHAD.IN",
+    "officialLogoPath": "public/assets/icons/official-logo.svg"
+  },
+  "specs": {
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": "16:9",
+    "anamorphicLetterbox": {
+      "enabled": false,
+      "barHeightPx": 0,
+      "activeWidth": 1920,
+      "activeHeight": 1080,
+      "barColor": "#000000"
+    },
+    "fps": 24,
+    "durationSeconds": 194,
+    "totalFrames": 4656,
+    "cinemaStyle": "poetic-silk",
+    "ragaWhisper": "राग होरी-धमाल • विविध रसिक संत · सरयू सखी जी",
+    "watermark": {
+      "logoPath": "public/assets/icons/official-logo.svg",
+      "text": "वृन्दोपनिषद्",
+      "position": "top-left-inside-active-frame",
+      "borderless": true,
+      "topPx": 32,
+      "leftPx": 40,
+      "inkColorOnLight": "#241914",
+      "inkColorOnDark": "#FFF4E0",
+      "opacity": 0.62,
+      "alwaysVisibleOnScenes": true
+    }
+  },
+  "typography": {
+    "displayDevanagari": {
+      "fontFamily": "'Rozha One', 'Noto Serif Devanagari', serif",
+      "googleFont": "Rozha+One"
+    },
+    "verseDevanagari": {
+      "fontFamily": "'Laila', 'Noto Serif Devanagari', serif",
+      "googleFont": "Laila:wght@400;500;600;700",
+      "fontSizeRangePx": [
+        46,
+        50
+      ]
+    },
+    "cinematicSerif": {
+      "fontFamily": "'Cinzel', 'Playfair Display', Georgia, serif",
+      "googleFont": "Cinzel:wght@400;500;600"
+    }
+  },
+  "globalEffects": {
+    "filmGrain": {
+      "enabled": false
+    },
+    "dustParticles": {
+      "enabled": false
+    },
+    "foregroundBlurredFoliage": {
+      "enabled": false
+    },
+    "shiningJugnus": {
+      "enabled": true,
+      "mode": "subtle-screen-glints",
+      "count": 5,
+      "blendMode": "screen",
+      "coreColor": "#FFF8DC",
+      "haloColors": [
+        "rgba(254, 240, 138, 0.52)",
+        "rgba(245, 180, 60, 0.16)",
+        "rgba(245, 180, 60, 0)"
+      ],
+      "sizePxRange": [
+        2,
+        4.5
+      ],
+      "daylightSuppression": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    },
+    "driftingLeavesAndPetals": {
+      "enabled": true,
+      "count": 4,
+      "types": [
+        "lotus-petal"
+      ],
+      "colors": [
+        "#F9A8D4",
+        "#FDE2E4"
+      ],
+      "opacityRange": [
+        0.16,
+        0.28
+      ],
+      "noGiantBlobs": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    }
+  },
+  "audio": {
+    "primaryTrack": {
+      "path": "public/audio/braj-rasiya-mahadhamal/w8c-02-fagun-maas-suhayo-dhamal.mp3",
+      "trackStartOffsetSeconds": 0,
+      "timelineStartSeconds": 3.4,
+      "timelineEndSeconds": 188.8,
+      "gain": 0.94,
+      "fadeInSeconds": 0.35,
+      "fadeOutSeconds": 1.8
+    }
+  },
+  "cues": [
+    {
+      "id": "cue-01",
+      "startSec": 3.75,
+      "endSec": 10.32,
+      "devanagari": "फागुन मास सुहायो रसिया,\nहोरी खेलन आयो।"
+    },
+    {
+      "id": "cue-02",
+      "startSec": 17.46,
+      "endSec": 24.96,
+      "devanagari": "फागुन मास सुहायो रसिया,\nहोरी खेलन आयो।"
+    },
+    {
+      "id": "cue-03",
+      "startSec": 25.43,
+      "endSec": 32.16,
+      "devanagari": "अबीर गुलाल भरे फेंटन में,\nदौरि बदन लपटायो॥"
+    },
+    {
+      "id": "cue-04",
+      "startSec": 32.52,
+      "endSec": 39.34,
+      "devanagari": "गारिन गावै भाव बतावै,\nबातन ही भरमायो।"
+    },
+    {
+      "id": "cue-05",
+      "startSec": 39.46,
+      "endSec": 46.92,
+      "devanagari": "कृष्णजीवन भक्तन के प्रभु\nको, नाना भांत नचायो॥"
+    },
+    {
+      "id": "cue-06",
+      "startSec": 47.27,
+      "endSec": 54.12,
+      "devanagari": "फागुन मास सुहायो रसिया,\nहोरी खेलन आयो।"
+    },
+    {
+      "id": "cue-07",
+      "startSec": 54.47,
+      "endSec": 61.24,
+      "devanagari": "अबीर गुलाल भरे फेंटन में,\nदौरि बदन लपटायो॥"
+    },
+    {
+      "id": "cue-08",
+      "startSec": 83.72,
+      "endSec": 91.22,
+      "devanagari": "कर दो"
+    },
+    {
+      "id": "cue-09",
+      "startSec": 91.85,
+      "endSec": 100.85,
+      "devanagari": "रंग रसिया खेलत होरी।"
+    },
+    {
+      "id": "cue-10",
+      "startSec": 101.53,
+      "endSec": 108.5,
+      "devanagari": "एक ओर राजकुँवर रघुनन्दन\nएक ओर जनक किशोरी॥"
+    },
+    {
+      "id": "cue-11",
+      "startSec": 108.85,
+      "endSec": 115.98,
+      "devanagari": "पिचकारी छोड़त नैनन\nमें मुख सौं मीजत रोरी॥"
+    },
+    {
+      "id": "cue-12",
+      "startSec": 116.45,
+      "endSec": 120.06,
+      "devanagari": "अबिर गुलाल उडावत गावत"
+    },
+    {
+      "id": "cue-13",
+      "startSec": 120.18,
+      "endSec": 127.57,
+      "devanagari": "करत फिरत बर जोरी, ऐसे\nलाल सों को खेले सखी, मेरी"
+    },
+    {
+      "id": "cue-14",
+      "startSec": 127.69,
+      "endSec": 130.18,
+      "devanagari": "बहियां पकड जख जोरी"
+    },
+    {
+      "id": "cue-15",
+      "startSec": 130.3,
+      "endSec": 137.52,
+      "devanagari": "सरजू सखी यह छैल अनोखो\nमेरी चूँनर रंग में बोरी॥"
+    },
+    {
+      "id": "cue-16",
+      "startSec": 137.98,
+      "endSec": 145.7,
+      "devanagari": "रंग रसिया खेलत होरी।"
+    },
+    {
+      "id": "cue-17",
+      "startSec": 146.08,
+      "endSec": 148.28,
+      "devanagari": "चुनर रंग मैं आयो"
+    },
+    {
+      "id": "cue-18",
+      "startSec": 148.64,
+      "endSec": 155.27,
+      "devanagari": "सरजू सखी यह छैल अनोखो\nमेरी चूँनर रंग में बोरी॥"
+    },
+    {
+      "id": "cue-19",
+      "startSec": 162.84,
+      "endSec": 170.34,
+      "devanagari": "फागुन मास सुहायो रसिया,\nहोरी खेलन आयो।"
+    },
+    {
+      "id": "cue-20",
+      "startSec": 170.69,
+      "endSec": 177.8,
+      "devanagari": "फागुन मास सुहायो रसिया,\nहोरी खेलन आयो।"
+    },
+    {
+      "id": "cue-21",
+      "startSec": 178.26,
+      "endSec": 184.68,
+      "devanagari": "फागुन मास सुहायो रसिया,\nहोरी खेलन आयो।"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-1-official-logo-intro",
+      "index": 1,
+      "startSeconds": 0,
+      "endSeconds": 3.8,
+      "background": {
+        "type": "pure-void-black",
+        "color": "#000000"
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 220,
+        "position": "center",
+        "offsetY": -72
+      },
+      "introParticles": {
+        "sweepInSeconds": [
+          0.65,
+          1.85
+        ],
+        "disperseOutSeconds": [
+          2.75,
+          3.8
+        ],
+        "colors": [
+          "#FFFBE6",
+          "#E8C97E",
+          "#C59B43"
+        ]
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkLatin",
+          "text": "VRINDOPNISHAD",
+          "font": "cinematicSerif",
+          "fontSizePx": 60,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 0.7,
+          "exitAtSeconds": 3.65
+        },
+        {
+          "role": "brandMottoDevanagari",
+          "text": "वृन्दावन नित्य निकुंज रस",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "color": "rgba(231, 213, 180, 0.82)",
+          "enterAtSeconds": 1.15,
+          "exitAtSeconds": 3.65
+        }
+      ]
+    },
+    {
+      "id": "scene-2-pin-b3-radha-pink-matki-glow",
+      "index": 2,
+      "startSeconds": 3.3,
+      "endSeconds": 49.52,
+      "textTone": "dark",
+      "watermarkColor": "#241914",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b3-radha-pink-matki-glow.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(255,249,240,0.68) 0%, rgba(255,249,240,0.32) 52%, rgba(255,249,240,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "फागुन मास सुहायो रसिया,\nहोरी खेलन आयो।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#3D1024",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 3.75,
+          "exitAtSeconds": 10.32
+        },
+        {
+          "role": "lyric-2",
+          "text": "फागुन मास सुहायो रसिया,\nहोरी खेलन आयो।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#3D1024",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 17.46,
+          "exitAtSeconds": 24.96
+        },
+        {
+          "role": "lyric-3",
+          "text": "अबीर गुलाल भरे फेंटन में,\nदौरि बदन लपटायो॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#3D1024",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 25.43,
+          "exitAtSeconds": 32.16
+        },
+        {
+          "role": "lyric-4",
+          "text": "गारिन गावै भाव बतावै,\nबातन ही भरमायो।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#3D1024",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 32.52,
+          "exitAtSeconds": 39.34
+        },
+        {
+          "role": "lyric-5",
+          "text": "कृष्णजीवन भक्तन के प्रभु\nको, नाना भांत नचायो॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#3D1024",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 39.46,
+          "exitAtSeconds": 46.92
+        }
+      ]
+    },
+    {
+      "id": "scene-3-pin-b4-radha-sandstone-garden-arch",
+      "index": 3,
+      "startSeconds": 48.32,
+      "endSeconds": 95.75,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b4-radha-sandstone-garden-arch.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "फागुन मास सुहायो रसिया,\nहोरी खेलन आयो।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 48.47,
+          "exitAtSeconds": 54.12
+        },
+        {
+          "role": "lyric-2",
+          "text": "अबीर गुलाल भरे फेंटन में,\nदौरि बदन लपटायो॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 54.47,
+          "exitAtSeconds": 61.24
+        },
+        {
+          "role": "lyric-3",
+          "text": "कर दो",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 83.72,
+          "exitAtSeconds": 91.22
+        }
+      ]
+    },
+    {
+      "id": "scene-4-barsana-shriji-mahal-sunrise",
+      "index": 4,
+      "startSeconds": 94.55,
+      "endSeconds": 141.97,
+      "textTone": "dark",
+      "watermarkColor": "#241914",
+      "image": {
+        "path": "scratch/production-videos/assets/barsana-shriji-mahal-sunrise.webp",
+        "objectPosition": "50% 20%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(255,249,240,0.68) 0%, rgba(255,249,240,0.32) 52%, rgba(255,249,240,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "रंग रसिया खेलत होरी।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2E1118",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 94.7,
+          "exitAtSeconds": 100.85
+        },
+        {
+          "role": "lyric-2",
+          "text": "एक ओर राजकुँवर रघुनन्दन\nएक ओर जनक किशोरी॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2E1118",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 101.53,
+          "exitAtSeconds": 108.5
+        },
+        {
+          "role": "lyric-3",
+          "text": "पिचकारी छोड़त नैनन\nमें मुख सौं मीजत रोरी॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2E1118",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 108.85,
+          "exitAtSeconds": 115.98
+        },
+        {
+          "role": "lyric-4",
+          "text": "अबिर गुलाल उडावत गावत",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2E1118",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 116.45,
+          "exitAtSeconds": 120.06
+        },
+        {
+          "role": "lyric-5",
+          "text": "करत फिरत बर जोरी, ऐसे\nलाल सों को खेले सखी, मेरी",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2E1118",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 120.18,
+          "exitAtSeconds": 127.57
+        },
+        {
+          "role": "lyric-6",
+          "text": "बहियां पकड जख जोरी",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2E1118",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 127.69,
+          "exitAtSeconds": 130.18
+        },
+        {
+          "role": "lyric-7",
+          "text": "सरजू सखी यह छैल अनोखो\nमेरी चूँनर रंग में बोरी॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2E1118",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 130.3,
+          "exitAtSeconds": 137.52
+        },
+        {
+          "role": "lyric-8",
+          "text": "रंग रसिया खेलत होरी।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2E1118",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 137.98,
+          "exitAtSeconds": 141.82
+        }
+      ]
+    },
+    {
+      "id": "scene-5-pin-b4-braj-holi-gulal",
+      "index": 5,
+      "startSeconds": 140.78,
+      "endSeconds": 188.8,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b4-braj-holi-gulal.webp",
+        "objectPosition": "50% 20%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "right",
+        "rightPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "चुनर रंग मैं आयो",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 146.08,
+          "exitAtSeconds": 148.28
+        },
+        {
+          "role": "lyric-2",
+          "text": "सरजू सखी यह छैल अनोखो\nमेरी चूँनर रंग में बोरी॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 148.64,
+          "exitAtSeconds": 155.27
+        },
+        {
+          "role": "lyric-3",
+          "text": "फागुन मास सुहायो रसिया,\nहोरी खेलन आयो।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 162.84,
+          "exitAtSeconds": 170.34
+        },
+        {
+          "role": "lyric-4",
+          "text": "फागुन मास सुहायो रसिया,\nहोरी खेलन आयो।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 170.69,
+          "exitAtSeconds": 177.8
+        },
+        {
+          "role": "lyric-5",
+          "text": "फागुन मास सुहायो रसिया,\nहोरी खेलन आयो।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 178.26,
+          "exitAtSeconds": 184.68
+        }
+      ]
+    },
+    {
+      "id": "scene-6-clean-bhav-outro",
+      "index": 6,
+      "startSeconds": 188.2,
+      "endSeconds": 194,
+      "watermarkColor": "#E8C97E",
+      "background": {
+        "type": "serene-outro-void",
+        "color": "#12080B",
+        "softBokehImage": {
+          "path": "scratch/production-videos/assets/pinterest-plates/pin-b4-braj-holi-gulal.webp",
+          "opacity": 0.16,
+          "blurPx": 26,
+          "brightness": 0.5
+        }
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 150,
+        "position": "center",
+        "offsetY": -110
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkDevanagari",
+          "text": "वृन्दोपनिषद्",
+          "font": "displayDevanagari",
+          "fontSizePx": 92,
+          "color": "#FFFDF9",
+          "enterAtSeconds": 189.4
+        },
+        {
+          "role": "domainLine",
+          "text": "BHAV.VRINDOPNISHAD.IN",
+          "font": "cinematicSerif",
+          "fontSizePx": 26,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 190
+        }
+      ]
+    }
+  ]
+}

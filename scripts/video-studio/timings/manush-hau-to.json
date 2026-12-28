@@ -1,0 +1,115 @@
+{
+  "slug": "manush-hau-to",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 202.88,
+  "alignedAt": "2026-12-24T15:29:46.548Z",
+  "cueCount": 15,
+  "canonicalMatchCount": 11,
+  "cues": [
+    {
+      "startSec": 12.75,
+      "endSec": 20.25,
+      "devanagari": "मानुष हौं तो वही रसखानि, बसौं ब्रज गोकुल गाँव के ग्वारन,",
+      "matchedCanonical": true,
+      "similarity": 0.75
+    },
+    {
+      "startSec": 20.73,
+      "endSec": 25.13,
+      "devanagari": "मानुष हौं तो वही रसखानि, बसौं ब्रज गोकुल गाँव के ग्वारन,",
+      "matchedCanonical": true,
+      "similarity": 0.53
+    },
+    {
+      "startSec": 26.21,
+      "endSec": 35.21,
+      "devanagari": "जौ पसु हौं तो कहा बस मेरो, चरौं नित नंद की धेनु मँझारन ॥",
+      "matchedCanonical": true,
+      "similarity": 0.97
+    },
+    {
+      "startSec": 39.09,
+      "endSec": 48.09,
+      "devanagari": "पाहन हो तो वही गिरिको जो धर्यो कर छत्र पुरंदर धारण",
+      "matchedCanonical": false,
+      "similarity": 0.17
+    },
+    {
+      "startSec": 52.12,
+      "endSec": 61.12,
+      "devanagari": "जो खग हों तो बसे रोकरों मिली कालिंदी कूल कदंब की",
+      "matchedCanonical": false,
+      "similarity": 0.24
+    },
+    {
+      "startSec": 63.58,
+      "endSec": 64.98,
+      "devanagari": "डारण",
+      "matchedCanonical": false,
+      "similarity": 0.08
+    },
+    {
+      "startSec": 65.34,
+      "endSec": 72.56,
+      "devanagari": "दरसन दै नन्द दुलारे, मोर मुकुट कानन में कुंडल, होठन बंसीवारे,",
+      "matchedCanonical": true,
+      "similarity": 0.54
+    },
+    {
+      "startSec": 83.54,
+      "endSec": 91.04,
+      "devanagari": "दरसन दै नन्द दुलारे, मोर मुकुट कानन में कुंडल, होठन बंसीवारे,",
+      "matchedCanonical": true,
+      "similarity": 0.65
+    },
+    {
+      "startSec": 91.5,
+      "endSec": 100.5,
+      "devanagari": "हाथ लकुट कमर की कोई गोवन के रखवारे",
+      "matchedCanonical": false,
+      "similarity": 0.21
+    },
+    {
+      "startSec": 142.96,
+      "endSec": 150.46,
+      "devanagari": "मानुष हौं तो वही रसखानि, बसौं ब्रज गोकुल गाँव के ग्वारन,",
+      "matchedCanonical": true,
+      "similarity": 0.59
+    },
+    {
+      "startSec": 150.94,
+      "endSec": 156.63,
+      "devanagari": "मानुष हौं तो वही रसखानि, बसौं ब्रज गोकुल गाँव के ग्वारन,",
+      "matchedCanonical": true,
+      "similarity": 0.5
+    },
+    {
+      "startSec": 169.24,
+      "endSec": 176.74,
+      "devanagari": "चन्द्रसखी भज बालकृष्ण छबि, जीवन प्राण हमारे ॥",
+      "matchedCanonical": true,
+      "similarity": 0.47
+    },
+    {
+      "startSec": 177.29,
+      "endSec": 181.74,
+      "devanagari": "चन्द्रसखी भज बालकृष्ण छबि, जीवन प्राण हमारे ॥",
+      "matchedCanonical": true,
+      "similarity": 0.83
+    },
+    {
+      "startSec": 182.63,
+      "endSec": 189.29,
+      "devanagari": "दरसन दै नन्द दुलारे, मोर मुकुट कानन में कुंडल, होठन बंसीवारे,",
+      "matchedCanonical": true,
+      "similarity": 0.48
+    },
+    {
+      "startSec": 189.91,
+      "endSec": 195.9,
+      "devanagari": "दरसन दै नन्द दुलारे, मोर मुकुट कानन में कुंडल, होठन बंसीवारे,",
+      "matchedCanonical": true,
+      "similarity": 0.48
+    }
+  ]
+}

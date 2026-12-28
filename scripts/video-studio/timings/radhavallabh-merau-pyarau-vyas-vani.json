@@ -1,0 +1,122 @@
+{
+  "slug": "radhavallabh-merau-pyarau-vyas-vani",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 204.12,
+  "alignedAt": "2026-12-24T15:56:58.050Z",
+  "cueCount": 16,
+  "canonicalMatchCount": 15,
+  "cues": [
+    {
+      "startSec": 22.48,
+      "endSec": 29.98,
+      "devanagari": "राधावल्लभ मेरौ प्यारौ।",
+      "matchedCanonical": true,
+      "similarity": 0.86
+    },
+    {
+      "startSec": 37.5,
+      "endSec": 45,
+      "devanagari": "सर्वोपरि सबहीकौ ठाकुर, सब सुखदानि हमारौ॥",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 45.33,
+      "endSec": 54.33,
+      "devanagari": "व्रज वृंदावन नाइक सेवा लाइक स्याम उज्यारौ।",
+      "matchedCanonical": true,
+      "similarity": 0.87
+    },
+    {
+      "startSec": 58.34,
+      "endSec": 67.34,
+      "devanagari": "व्रज वृंदावन नाइक सेवा लाइक स्याम उज्यारौ।",
+      "matchedCanonical": true,
+      "similarity": 0.79
+    },
+    {
+      "startSec": 71.56,
+      "endSec": 80.56,
+      "devanagari": "प्रीति रीति पहिचानैं जानैं रसिकनि कौ रखवारौ॥",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 84.38,
+      "endSec": 93.38,
+      "devanagari": "राधावल्लभ मेरौ प्यारौ।",
+      "matchedCanonical": true,
+      "similarity": 0.76
+    },
+    {
+      "startSec": 97.6,
+      "endSec": 106.6,
+      "devanagari": "सर्वोपरि सबहीकौ ठाकुर, सब सुखदानि हमारौ॥",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 110.9,
+      "endSec": 119.9,
+      "devanagari": "स्याम कमल दल-लोचन, मोचन दुख नैंननि कौ तारौ।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 129.12,
+      "endSec": 138.12,
+      "devanagari": "अवतारी सब अवतारनि कौ महतारी महतारौ॥",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 141.38,
+      "endSec": 150.38,
+      "devanagari": "मूरतिवंत-काम गोपिन कौ गो गोपनि कौ गारौ।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 154.62,
+      "endSec": 163.62,
+      "devanagari": "व्यासदास कौ प्रान जीवन धन, छिन न हृदैं तैं टारौ॥",
+      "matchedCanonical": true,
+      "similarity": 0.99
+    },
+    {
+      "startSec": 168.38,
+      "endSec": 174.54,
+      "devanagari": "राधावल्लभ मेरौ प्यारौ।",
+      "matchedCanonical": true,
+      "similarity": 0.8
+    },
+    {
+      "startSec": 174.88,
+      "endSec": 180.94,
+      "devanagari": "राधावल्लभ मेरौ प्यारौ।",
+      "matchedCanonical": true,
+      "similarity": 0.8
+    },
+    {
+      "startSec": 181.31,
+      "endSec": 187.68,
+      "devanagari": "राधावल्लभ मेरौ प्यारौ।",
+      "matchedCanonical": true,
+      "similarity": 0.8
+    },
+    {
+      "startSec": 188.14,
+      "endSec": 196.14,
+      "devanagari": "राधावल्लभ मेरौ प्यारौ।",
+      "matchedCanonical": true,
+      "similarity": 0.8
+    },
+    {
+      "startSec": 198.12,
+      "endSec": 201.26,
+      "devanagari": "कर दो कर दो",
+      "matchedCanonical": false,
+      "similarity": 0.16
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "slug": "meera-piya-bin-soono-folk-clean",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 98.88,
+  "alignedAt": "2026-12-24T15:36:33.869Z",
+  "cueCount": 10,
+  "canonicalMatchCount": 9,
+  "cues": [
+    {
+      "startSec": 12.5,
+      "endSec": 20,
+      "devanagari": "पिय बिन सूनो छै जी म्हारो देस।",
+      "matchedCanonical": true,
+      "similarity": 0.93
+    },
+    {
+      "startSec": 20.31,
+      "endSec": 29.97,
+      "devanagari": "ऐसो है कोई पिवकूँ मिलावै, तन मन करूं सब पेस।",
+      "matchedCanonical": true,
+      "similarity": 0.69
+    },
+    {
+      "startSec": 30.39,
+      "endSec": 35.08,
+      "devanagari": "ऐसो है कोई पिवकूँ मिलावै, तन मन करूं सब पेस।",
+      "matchedCanonical": true,
+      "similarity": 0.85
+    },
+    {
+      "startSec": 35.44,
+      "endSec": 44.44,
+      "devanagari": "तेरे कारण बन बन डोलूं, कर जोगण को भेस।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 46.15,
+      "endSec": 51.11,
+      "devanagari": "अवधि बदीती अजहूँ न आए, पंडर हो गया केस।",
+      "matchedCanonical": true,
+      "similarity": 0.66
+    },
+    {
+      "startSec": 51.45,
+      "endSec": 60.45,
+      "devanagari": "पंडड हो गया के से, ओ, पंडड हो गया के से",
+      "matchedCanonical": false,
+      "similarity": 0.36
+    },
+    {
+      "startSec": 66.81,
+      "endSec": 75.6,
+      "devanagari": "मीरा के प्रभु कब रे मिलोगे, तज दियो नगर नरेस ॥",
+      "matchedCanonical": true,
+      "similarity": 0.73
+    },
+    {
+      "startSec": 76.67,
+      "endSec": 80.21,
+      "devanagari": "मीरा के प्रभु कब रे मिलोगे, तज दियो नगर नरेस ॥",
+      "matchedCanonical": true,
+      "similarity": 0.84
+    },
+    {
+      "startSec": 81.29,
+      "endSec": 85.06,
+      "devanagari": "मीरा के प्रभु कब रे मिलोगे, तज दियो नगर नरेस ॥",
+      "matchedCanonical": true,
+      "similarity": 0.84
+    },
+    {
+      "startSec": 86.13,
+      "endSec": 90.1,
+      "devanagari": "मीरा के प्रभु कब रे मिलोगे, तज दियो नगर नरेस ॥",
+      "matchedCanonical": true,
+      "similarity": 0.84
+    }
+  ]
+}

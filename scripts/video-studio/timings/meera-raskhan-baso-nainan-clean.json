@@ -1,0 +1,73 @@
+{
+  "slug": "meera-raskhan-baso-nainan-clean",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 131.56,
+  "alignedAt": "2026-12-24T15:35:09.264Z",
+  "cueCount": 9,
+  "canonicalMatchCount": 7,
+  "cues": [
+    {
+      "startSec": 13.36,
+      "endSec": 20.79,
+      "devanagari": "बसो मोरे नैनन में नंदलाल, मोहनी मूरत सांवरी सूरति नैणा बने विसाल।",
+      "matchedCanonical": true,
+      "similarity": 0.67
+    },
+    {
+      "startSec": 20.91,
+      "endSec": 29.91,
+      "devanagari": "बसो मोरे नैनन में नंदलाल, मोहनी मूरत सांवरी सूरति नैणा बने विसाल।",
+      "matchedCanonical": true,
+      "similarity": 0.73
+    },
+    {
+      "startSec": 32.1,
+      "endSec": 41.1,
+      "devanagari": "अधर सुधारस मुरली राजत उर वैजन्ती माल, मीरा प्रभु संतन सुखदाई भगत वछल गोपाल।",
+      "matchedCanonical": true,
+      "similarity": 0.66
+    },
+    {
+      "startSec": 42.19,
+      "endSec": 51.19,
+      "devanagari": "अधर सुधारस मुरली राजत उर वैजन्ती माल, मीरा प्रभु संतन सुखदाई भगत वछल गोपाल।",
+      "matchedCanonical": true,
+      "similarity": 0.55
+    },
+    {
+      "startSec": 72.54,
+      "endSec": 81.54,
+      "devanagari": "वा लकुटी अरु कामरिया पर राज तिहूँ पुर को तजि डारौं।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 85.76,
+      "endSec": 94.76,
+      "devanagari": "आठहु सिधिनवों निधिको सुख नंद की गाय चराय बिसारों",
+      "matchedCanonical": false,
+      "similarity": 0.22
+    },
+    {
+      "startSec": 96,
+      "endSec": 105,
+      "devanagari": "रसखान कबै इन नैनन सों ब्रज के बन बाग तड़ाग निहारौं, कोटिक ये कलधौत के धाम करील की कुंजन ऊपर वारौं ॥",
+      "matchedCanonical": true,
+      "similarity": 0.69
+    },
+    {
+      "startSec": 106.65,
+      "endSec": 115.65,
+      "devanagari": "रसखान कबै इन नैनन सों ब्रज के बन बाग तड़ाग निहारौं, कोटिक ये कलधौत के धाम करील की कुंजन ऊपर वारौं ॥",
+      "matchedCanonical": true,
+      "similarity": 0.63
+    },
+    {
+      "startSec": 126.25,
+      "endSec": 130.7,
+      "devanagari": "झाल झाल झाल झाल",
+      "matchedCanonical": false,
+      "similarity": 0
+    }
+  ]
+}

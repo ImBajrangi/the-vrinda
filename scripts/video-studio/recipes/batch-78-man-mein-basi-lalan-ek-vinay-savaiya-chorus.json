@@ -1,0 +1,695 @@
+{
+  "project": "batch-man-mein-basi-lalan-ek-vinay-savaiya-chorus",
+  "mood": "nikunj_bihag",
+  "alignmentSource": "whisper-cpp-large-v3-turbo-metal",
+  "title": "वृन्दोपनिषद् — मन में बसी × लालन एक विनय × काहू लियौ जप (सवैया वृंद) • यमन-देश",
+  "brand": {
+    "nameDevanagari": "वृन्दोपनिषद्",
+    "nameLatin": "VRINDOPNISHAD",
+    "motto": "वृन्दावन नित्य निकुंज रस",
+    "url": "BHAV.VRINDOPNISHAD.IN",
+    "officialLogoPath": "public/assets/icons/official-logo.svg"
+  },
+  "specs": {
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": "16:9",
+    "anamorphicLetterbox": {
+      "enabled": false,
+      "barHeightPx": 0,
+      "activeWidth": 1920,
+      "activeHeight": 1080,
+      "barColor": "#000000"
+    },
+    "fps": 24,
+    "durationSeconds": 263.6,
+    "totalFrames": 6326,
+    "cinemaStyle": "poetic-silk",
+    "ragaWhisper": "राग यमन • ब्रज के सवैया",
+    "watermark": {
+      "logoPath": "public/assets/icons/official-logo.svg",
+      "text": "वृन्दोपनिषद्",
+      "position": "top-left-inside-active-frame",
+      "borderless": true,
+      "topPx": 32,
+      "leftPx": 40,
+      "inkColorOnLight": "#241914",
+      "inkColorOnDark": "#FFF4E0",
+      "opacity": 0.62,
+      "alwaysVisibleOnScenes": true
+    }
+  },
+  "typography": {
+    "displayDevanagari": {
+      "fontFamily": "'Rozha One', 'Noto Serif Devanagari', serif",
+      "googleFont": "Rozha+One"
+    },
+    "verseDevanagari": {
+      "fontFamily": "'Laila', 'Noto Serif Devanagari', serif",
+      "googleFont": "Laila:wght@400;500;600;700",
+      "fontSizeRangePx": [
+        46,
+        50
+      ]
+    },
+    "cinematicSerif": {
+      "fontFamily": "'Cinzel', 'Playfair Display', Georgia, serif",
+      "googleFont": "Cinzel:wght@400;500;600"
+    }
+  },
+  "globalEffects": {
+    "filmGrain": {
+      "enabled": false
+    },
+    "dustParticles": {
+      "enabled": false
+    },
+    "foregroundBlurredFoliage": {
+      "enabled": false
+    },
+    "shiningJugnus": {
+      "enabled": true,
+      "mode": "moonlit-jugnus",
+      "count": 6,
+      "blendMode": "screen",
+      "coreColor": "#FFF8DC",
+      "haloColors": [
+        "rgba(254, 240, 138, 0.52)",
+        "rgba(245, 180, 60, 0.16)",
+        "rgba(245, 180, 60, 0)"
+      ],
+      "sizePxRange": [
+        2,
+        4.5
+      ],
+      "daylightSuppression": false,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    },
+    "driftingLeavesAndPetals": {
+      "enabled": true,
+      "count": 4,
+      "types": [
+        "lotus-petal"
+      ],
+      "colors": [
+        "#FDE68A",
+        "#E2E8F0"
+      ],
+      "opacityRange": [
+        0.16,
+        0.28
+      ],
+      "noGiantBlobs": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    }
+  },
+  "audio": {
+    "primaryTrack": {
+      "path": "public/audio/samaj-gayan-shloka-chorus/w5-07-man-mein-basi-savaiya-chorus.mp3",
+      "trackStartOffsetSeconds": 0,
+      "timelineStartSeconds": 3.4,
+      "timelineEndSeconds": 258.4,
+      "gain": 0.94,
+      "fadeInSeconds": 0.35,
+      "fadeOutSeconds": 1.8
+    }
+  },
+  "cues": [
+    {
+      "id": "cue-01",
+      "startSec": 24.96,
+      "endSec": 32.46,
+      "devanagari": "मन में बसी बस चाह यही,\nपिय नाम तुम्हारा उचारा\nकरूँ।"
+    },
+    {
+      "id": "cue-02",
+      "startSec": 33.68,
+      "endSec": 42.68,
+      "devanagari": "बिठला के तुम्हें मन\nमंदिर में, मन मोहिनी\nरूप निहारा करूँ॥"
+    },
+    {
+      "id": "cue-03",
+      "startSec": 45.04,
+      "endSec": 54.04,
+      "devanagari": "भर के दृग पात्र में\nप्रेम का जल, पद पंकज\nनाथ पखारा करूँ।"
+    },
+    {
+      "id": "cue-04",
+      "startSec": 55.92,
+      "endSec": 58.4,
+      "devanagari": "भर के दृग पात्र में\nप्रेम का जल, पद पंकज\nनाथ पखारा करूँ।"
+    },
+    {
+      "id": "cue-05",
+      "startSec": 58.63,
+      "endSec": 67.63,
+      "devanagari": "बन प्रेम पुजारी\nतुम्हारा प्रभु, नित\nआरती भव्य उतारा करूँ॥"
+    },
+    {
+      "id": "cue-06",
+      "startSec": 69.36,
+      "endSec": 70.76,
+      "devanagari": "आइये तो तुम करुणा\nकरिकै, हँसि टेरि\nसुनाइये गाइये ना॥"
+    },
+    {
+      "id": "cue-07",
+      "startSec": 71.43,
+      "endSec": 80.43,
+      "devanagari": "मन में बसी बस चाह यही,\nपिय नाम तुम्हारा उचारा\nकरूँ।"
+    },
+    {
+      "id": "cue-08",
+      "startSec": 99.68,
+      "endSec": 107.18,
+      "devanagari": "लालन एक विनय सुनिये,\nअब मेरी गलिन में आइये ना।"
+    },
+    {
+      "id": "cue-09",
+      "startSec": 107.97,
+      "endSec": 116.97,
+      "devanagari": "लालन एक विनय सुनिये,\nअब मेरी गलिन में आइये ना।"
+    },
+    {
+      "id": "cue-10",
+      "startSec": 119.97,
+      "endSec": 128.97,
+      "devanagari": "आइये तो तुम करुणा\nकरिकै, हँसि टेरि\nसुनाइये गाइये ना॥"
+    },
+    {
+      "id": "cue-11",
+      "startSec": 131.43,
+      "endSec": 140.43,
+      "devanagari": "गाइये तो अधरन धरि कै,\nमुरली यह मन्द बजाइये ना।"
+    },
+    {
+      "id": "cue-12",
+      "startSec": 141.23,
+      "endSec": 146.87,
+      "devanagari": "तरसाइये ना उर प्रेम बिथा,\nपुनि आइये तो फिर जाइये ना॥"
+    },
+    {
+      "id": "cue-13",
+      "startSec": 146.99,
+      "endSec": 153.06,
+      "devanagari": "हुनियाईये तो\nफिर जाईये ना"
+    },
+    {
+      "id": "cue-14",
+      "startSec": 153.85,
+      "endSec": 162.85,
+      "devanagari": "लालन एक विनय सुनिये,\nअब मेरी गलिन में आइये ना।"
+    },
+    {
+      "id": "cue-15",
+      "startSec": 178.25,
+      "endSec": 187.25,
+      "devanagari": "काहू लियौ जप, काहू लियौ\nतप, काहू महाव्रत साध\nलियौ है।"
+    },
+    {
+      "id": "cue-16",
+      "startSec": 191.23,
+      "endSec": 200.23,
+      "devanagari": "काहू लियौ गुन, काहू\nलियौ धन, काहू महा\nउन्माद हियो है॥"
+    },
+    {
+      "id": "cue-17",
+      "startSec": 204.43,
+      "endSec": 213.43,
+      "devanagari": "रंचक चारू चकोरिन दंपति,\nसम्पति प्रेम-पियूष पियौ\nहै।"
+    },
+    {
+      "id": "cue-18",
+      "startSec": 216.26,
+      "endSec": 225.26,
+      "devanagari": "राधिका-वल्लभ लाल के थार\nकौ, श्री हरिवंश प्रसाद\nलियौ है॥"
+    },
+    {
+      "id": "cue-19",
+      "startSec": 228.62,
+      "endSec": 237.62,
+      "devanagari": "राधिका-वल्लभ लाल के थार\nकौ, श्री हरिवंश प्रसाद\nलियौ है॥"
+    },
+    {
+      "id": "cue-20",
+      "startSec": 239.97,
+      "endSec": 248.97,
+      "devanagari": "मन में बसी बस चाह यही,\nपिय नाम तुम्हारा उचारा\nकरूँ।"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-1-official-logo-intro",
+      "index": 1,
+      "startSeconds": 0,
+      "endSeconds": 3.8,
+      "background": {
+        "type": "pure-void-black",
+        "color": "#000000"
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 220,
+        "position": "center",
+        "offsetY": -72
+      },
+      "introParticles": {
+        "sweepInSeconds": [
+          0.65,
+          1.85
+        ],
+        "disperseOutSeconds": [
+          2.75,
+          3.8
+        ],
+        "colors": [
+          "#FFFBE6",
+          "#E8C97E",
+          "#C59B43"
+        ]
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkLatin",
+          "text": "VRINDOPNISHAD",
+          "font": "cinematicSerif",
+          "fontSizePx": 60,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 0.7,
+          "exitAtSeconds": 3.65
+        },
+        {
+          "role": "brandMottoDevanagari",
+          "text": "वृन्दावन नित्य निकुंज रस",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "color": "rgba(231, 213, 180, 0.82)",
+          "enterAtSeconds": 1.15,
+          "exitAtSeconds": 3.65
+        }
+      ]
+    },
+    {
+      "id": "scene-2-pin-b4-yugal-ink-arch-flute",
+      "index": 2,
+      "startSeconds": 3.3,
+      "endSeconds": 66.92,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b4-yugal-ink-arch-flute.webp",
+        "objectPosition": "50% 25%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "creditLabel",
+          "text": "ब्रज के सवैया (समवेत महावृंद)",
+          "font": "verseDevanagari",
+          "fontSizePx": 24,
+          "fontWeight": 600,
+          "color": "#E8C97E",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.1,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "creditName",
+          "text": "मन में बसी × लालन एक विनय × काहू लियौ जप (सवैया वृंद) • यमन-देश • राग यमन",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "fontWeight": 600,
+          "color": "#F8F4EC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.35,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "lyric-1",
+          "text": "मन में बसी बस चाह यही,\nपिय नाम तुम्हारा उचारा\nकरूँ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F8F4EC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 24.96,
+          "exitAtSeconds": 32.46
+        },
+        {
+          "role": "lyric-2",
+          "text": "बिठला के तुम्हें मन\nमंदिर में, मन मोहिनी\nरूप निहारा करूँ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F8F4EC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 33.68,
+          "exitAtSeconds": 42.68
+        },
+        {
+          "role": "lyric-3",
+          "text": "भर के दृग पात्र में\nप्रेम का जल, पद पंकज\nनाथ पखारा करूँ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F8F4EC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 45.04,
+          "exitAtSeconds": 54.04
+        },
+        {
+          "role": "lyric-4",
+          "text": "भर के दृग पात्र में\nप्रेम का जल, पद पंकज\nनाथ पखारा करूँ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F8F4EC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 55.92,
+          "exitAtSeconds": 58.4
+        },
+        {
+          "role": "lyric-5",
+          "text": "बन प्रेम पुजारी\nतुम्हारा प्रभु, नित\nआरती भव्य उतारा करूँ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F8F4EC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 58.63,
+          "exitAtSeconds": 66.77
+        }
+      ]
+    },
+    {
+      "id": "scene-3-pin-b3-moon-boat-nikunj-embrace",
+      "index": 3,
+      "startSeconds": 65.72,
+      "endSeconds": 130.55,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b3-moon-boat-nikunj-embrace.webp",
+        "objectPosition": "50% 25%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "आइये तो तुम करुणा\nकरिकै, हँसि टेरि\nसुनाइये गाइये ना॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 69.36,
+          "exitAtSeconds": 70.76
+        },
+        {
+          "role": "lyric-2",
+          "text": "मन में बसी बस चाह यही,\nपिय नाम तुम्हारा उचारा\nकरूँ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 71.43,
+          "exitAtSeconds": 80.43
+        },
+        {
+          "role": "lyric-3",
+          "text": "लालन एक विनय सुनिये,\nअब मेरी गलिन में आइये ना।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 99.68,
+          "exitAtSeconds": 107.18
+        },
+        {
+          "role": "lyric-4",
+          "text": "लालन एक विनय सुनिये,\nअब मेरी गलिन में आइये ना।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 107.97,
+          "exitAtSeconds": 116.97
+        },
+        {
+          "role": "lyric-5",
+          "text": "आइये तो तुम करुणा\nकरिकै, हँसि टेरि\nसुनाइये गाइये ना॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 119.97,
+          "exitAtSeconds": 128.97
+        }
+      ]
+    },
+    {
+      "id": "scene-4-pin-b2-nikunj-moon-gaze",
+      "index": 4,
+      "startSeconds": 129.35,
+      "endSeconds": 194.18,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b2-nikunj-moon-gaze.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "गाइये तो अधरन धरि कै,\nमुरली यह मन्द बजाइये ना।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 131.43,
+          "exitAtSeconds": 140.43
+        },
+        {
+          "role": "lyric-2",
+          "text": "तरसाइये ना उर प्रेम बिथा,\nपुनि आइये तो फिर जाइये ना॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 141.23,
+          "exitAtSeconds": 146.87
+        },
+        {
+          "role": "lyric-3",
+          "text": "हुनियाईये तो\nफिर जाईये ना",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 146.99,
+          "exitAtSeconds": 153.06
+        },
+        {
+          "role": "lyric-4",
+          "text": "लालन एक विनय सुनिये,\nअब मेरी गलिन में आइये ना।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 153.85,
+          "exitAtSeconds": 162.85
+        },
+        {
+          "role": "lyric-5",
+          "text": "काहू लियौ जप, काहू लियौ\nतप, काहू महाव्रत साध\nलियौ है।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 178.25,
+          "exitAtSeconds": 187.25
+        }
+      ]
+    },
+    {
+      "id": "scene-5-pin-b2-saffron-turban-soulful",
+      "index": 5,
+      "startSeconds": 192.98,
+      "endSeconds": 258.4,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b2-saffron-turban-soulful.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "काहू लियौ गुन, काहू\nलियौ धन, काहू महा\nउन्माद हियो है॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 193.13,
+          "exitAtSeconds": 200.23
+        },
+        {
+          "role": "lyric-2",
+          "text": "रंचक चारू चकोरिन दंपति,\nसम्पति प्रेम-पियूष पियौ\nहै।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 204.43,
+          "exitAtSeconds": 213.43
+        },
+        {
+          "role": "lyric-3",
+          "text": "राधिका-वल्लभ लाल के थार\nकौ, श्री हरिवंश प्रसाद\nलियौ है॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 216.26,
+          "exitAtSeconds": 225.26
+        },
+        {
+          "role": "lyric-4",
+          "text": "राधिका-वल्लभ लाल के थार\nकौ, श्री हरिवंश प्रसाद\nलियौ है॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 228.62,
+          "exitAtSeconds": 237.62
+        },
+        {
+          "role": "lyric-5",
+          "text": "मन में बसी बस चाह यही,\nपिय नाम तुम्हारा उचारा\nकरूँ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 239.97,
+          "exitAtSeconds": 248.97
+        }
+      ]
+    },
+    {
+      "id": "scene-6-clean-bhav-outro",
+      "index": 6,
+      "startSeconds": 257.8,
+      "endSeconds": 263.6,
+      "watermarkColor": "#E8C97E",
+      "background": {
+        "type": "serene-outro-void",
+        "color": "#14080F",
+        "softBokehImage": {
+          "path": "scratch/production-videos/assets/pinterest-plates/pin-b2-saffron-turban-soulful.webp",
+          "opacity": 0.16,
+          "blurPx": 26,
+          "brightness": 0.5
+        }
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 150,
+        "position": "center",
+        "offsetY": -110
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkDevanagari",
+          "text": "वृन्दोपनिषद्",
+          "font": "displayDevanagari",
+          "fontSizePx": 92,
+          "color": "#FFFDF9",
+          "enterAtSeconds": 259
+        },
+        {
+          "role": "domainLine",
+          "text": "BHAV.VRINDOPNISHAD.IN",
+          "font": "cinematicSerif",
+          "fontSizePx": 26,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 259.6
+        }
+      ]
+    }
+  ]
+}

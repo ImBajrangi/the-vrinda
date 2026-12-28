@@ -1,0 +1,164 @@
+{
+  "slug": "ati-sudho-saneh-kabir-ghananand-mashup",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 225.6,
+  "alignedAt": "2026-12-25T11:15:44.114Z",
+  "cueCount": 22,
+  "canonicalMatchCount": 20,
+  "cues": [
+    {
+      "startSec": 17.5,
+      "endSec": 25,
+      "devanagari": "पोथी पढ़ि पढ़ि जग मुआ, पंडित भया न कोय।",
+      "matchedCanonical": true,
+      "similarity": 1.03
+    },
+    {
+      "startSec": 25.37,
+      "endSec": 34.37,
+      "devanagari": "ढाई आखर प्रेम का, पढ़े सो पंडित होय॥",
+      "matchedCanonical": true,
+      "similarity": 0.94
+    },
+    {
+      "startSec": 35.6,
+      "endSec": 44.6,
+      "devanagari": "प्रेम न बाड़ी ऊपजै, प्रेम न हाट बिकाय।",
+      "matchedCanonical": true,
+      "similarity": 0.85
+    },
+    {
+      "startSec": 45.66,
+      "endSec": 54.66,
+      "devanagari": "राजा प्रजा जेहि रुचै, सीस देइ ले जाय॥",
+      "matchedCanonical": true,
+      "similarity": 0.77
+    },
+    {
+      "startSec": 77.32,
+      "endSec": 84.82,
+      "devanagari": "अति सूधो सनेह को मारग है जहाँ नेकु सयानप बांक नहीं।",
+      "matchedCanonical": true,
+      "similarity": 0.97
+    },
+    {
+      "startSec": 85.13,
+      "endSec": 94.13,
+      "devanagari": "तहाँ सांचे चलैं तजि आपनपौ झिझकैं कपटी जे निसांक नहीं॥",
+      "matchedCanonical": true,
+      "similarity": 0.77
+    },
+    {
+      "startSec": 98.44,
+      "endSec": 107.44,
+      "devanagari": "घन आनंद प्यारे सुजान सुनौ यहाँ एक ते दूसरो आंक नहीं।",
+      "matchedCanonical": true,
+      "similarity": 1.02
+    },
+    {
+      "startSec": 110.49,
+      "endSec": 111.89,
+      "devanagari": "तुम कौन धौं पाटी पढ़े हौ लला मन लेहु पै देहु छटांक नहीं॥",
+      "matchedCanonical": true,
+      "similarity": 0.81
+    },
+    {
+      "startSec": 112.18,
+      "endSec": 121.18,
+      "devanagari": "तुम कौन धौं पाटी पढ़े हौ लला मन लेहु पै देहु छटांक नहीं॥",
+      "matchedCanonical": true,
+      "similarity": 0.98
+    },
+    {
+      "startSec": 124.28,
+      "endSec": 125.68,
+      "devanagari": "तहाँ सांचे चलैं तजि आपनपौ झिझकैं कपटी जे निसांक नहीं॥",
+      "matchedCanonical": true,
+      "similarity": 0.75
+    },
+    {
+      "startSec": 140.14,
+      "endSec": 147.56,
+      "devanagari": "बहुत दिनान को अवधि आसपास परे खरे अरबरनि भरे हैं उठि जान को।",
+      "matchedCanonical": true,
+      "similarity": 0.82
+    },
+    {
+      "startSec": 147.68,
+      "endSec": 150.84,
+      "devanagari": "बहुत दिनान को अवधि आसपास परे खरे अरबरनि भरे हैं उठि जान को।",
+      "matchedCanonical": true,
+      "similarity": 0.79
+    },
+    {
+      "startSec": 151.03,
+      "endSec": 160.03,
+      "devanagari": "कहि कहि आवन छबीले मनभावन को गहि कहि राखति ही दै दै सनमान को॥",
+      "matchedCanonical": true,
+      "similarity": 0.89
+    },
+    {
+      "startSec": 162.43,
+      "endSec": 164.46,
+      "devanagari": "कहि कहि आवन छबीले मनभावन को गहि कहि राखति ही दै दै सनमान को॥",
+      "matchedCanonical": true,
+      "similarity": 0.77
+    },
+    {
+      "startSec": 165.18,
+      "endSec": 173.83,
+      "devanagari": "झूठी बतियानि की पत्यानि तें उदास ह्वै कै अब ना घिरत घन आनंद निदान को।",
+      "matchedCanonical": true,
+      "similarity": 0.56
+    },
+    {
+      "startSec": 174.07,
+      "endSec": 177.56,
+      "devanagari": "घन आनन्द निदान को",
+      "matchedCanonical": false,
+      "similarity": 0.35
+    },
+    {
+      "startSec": 178.19,
+      "endSec": 187.19,
+      "devanagari": "अधर लगे हैं आनि करि कै पयान प्रान चाहत चलन ये संदेसो लै सुजान को॥",
+      "matchedCanonical": true,
+      "similarity": 0.87
+    },
+    {
+      "startSec": 189.2,
+      "endSec": 191.34,
+      "devanagari": "अधर लगे हैं आनि करि कै पयान प्रान चाहत चलन ये संदेसो लै सुजान को॥",
+      "matchedCanonical": true,
+      "similarity": 0.77
+    },
+    {
+      "startSec": 191.68,
+      "endSec": 200.68,
+      "devanagari": "अति सूधो सनेह को मारग है जहाँ नेकु सयानप बांक नहीं।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 204.67,
+      "endSec": 213.67,
+      "devanagari": "घन आनंद प्यारे सुजान सुनौ यहाँ एक ते दूसरो आंक नहीं।",
+      "matchedCanonical": true,
+      "similarity": 0.52
+    },
+    {
+      "startSec": 217.23,
+      "endSec": 218.63,
+      "devanagari": "तुम कौन धौं पाटी पढ़े हौ लला मन लेहु पै देहु छटांक नहीं॥",
+      "matchedCanonical": true,
+      "similarity": 0.81
+    },
+    {
+      "startSec": 221.8,
+      "endSec": 225.6,
+      "devanagari": "झाल झाल झाल झाल झाल",
+      "matchedCanonical": false,
+      "similarity": 0.06
+    }
+  ]
+}

@@ -1,0 +1,780 @@
+{
+  "project": "batch-na-kisi-ki-aankh-ka-noor-muztar",
+  "mood": "malhar_monsoon",
+  "alignmentSource": "whisper-cpp-large-v3-turbo-metal",
+  "title": "वृन्दोपनिषद् — न किसी की आँख का नूर हूँ (मुज़्तर ख़ैराबादी) • दरबारी-भैरवी",
+  "brand": {
+    "nameDevanagari": "वृन्दोपनिषद्",
+    "nameLatin": "VRINDOPNISHAD",
+    "motto": "वृन्दावन नित्य निकुंज रस",
+    "url": "BHAV.VRINDOPNISHAD.IN",
+    "officialLogoPath": "public/assets/icons/official-logo.svg"
+  },
+  "specs": {
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": "16:9",
+    "anamorphicLetterbox": {
+      "enabled": false,
+      "barHeightPx": 0,
+      "activeWidth": 1920,
+      "activeHeight": 1080,
+      "barColor": "#000000"
+    },
+    "fps": 24,
+    "durationSeconds": 268.2,
+    "totalFrames": 6437,
+    "cinemaStyle": "poetic-silk",
+    "ragaWhisper": "राग दरबारी • मुज़्तर ख़ैराबादी",
+    "watermark": {
+      "logoPath": "public/assets/icons/official-logo.svg",
+      "text": "वृन्दोपनिषद्",
+      "position": "top-left-inside-active-frame",
+      "borderless": true,
+      "topPx": 32,
+      "leftPx": 40,
+      "inkColorOnLight": "#241914",
+      "inkColorOnDark": "#FFF4E0",
+      "opacity": 0.62,
+      "alwaysVisibleOnScenes": true
+    }
+  },
+  "typography": {
+    "displayDevanagari": {
+      "fontFamily": "'Rozha One', 'Noto Serif Devanagari', serif",
+      "googleFont": "Rozha+One"
+    },
+    "verseDevanagari": {
+      "fontFamily": "'Laila', 'Noto Serif Devanagari', serif",
+      "googleFont": "Laila:wght@400;500;600;700",
+      "fontSizeRangePx": [
+        46,
+        50
+      ]
+    },
+    "cinematicSerif": {
+      "fontFamily": "'Cinzel', 'Playfair Display', Georgia, serif",
+      "googleFont": "Cinzel:wght@400;500;600"
+    }
+  },
+  "globalEffects": {
+    "filmGrain": {
+      "enabled": false
+    },
+    "dustParticles": {
+      "enabled": false
+    },
+    "foregroundBlurredFoliage": {
+      "enabled": false
+    },
+    "shiningJugnus": {
+      "enabled": true,
+      "mode": "moonlit-jugnus",
+      "count": 6,
+      "blendMode": "screen",
+      "coreColor": "#FFF8DC",
+      "haloColors": [
+        "rgba(254, 240, 138, 0.52)",
+        "rgba(245, 180, 60, 0.16)",
+        "rgba(245, 180, 60, 0)"
+      ],
+      "sizePxRange": [
+        2,
+        4.5
+      ],
+      "daylightSuppression": false,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    },
+    "driftingLeavesAndPetals": {
+      "enabled": true,
+      "count": 4,
+      "types": [
+        "lotus-petal"
+      ],
+      "colors": [
+        "#FDE68A",
+        "#E2E8F0"
+      ],
+      "opacityRange": [
+        0.16,
+        0.28
+      ],
+      "noGiantBlobs": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    }
+  },
+  "audio": {
+    "primaryTrack": {
+      "path": "public/audio/prem-mehfil-ghazal-shayari-mashup/w4-04-na-kisi-ki-aankh-ka-noor-muztar.mp3",
+      "trackStartOffsetSeconds": 0,
+      "timelineStartSeconds": 3.4,
+      "timelineEndSeconds": 263,
+      "gain": 0.94,
+      "fadeInSeconds": 0.35,
+      "fadeOutSeconds": 1.8
+    }
+  },
+  "cues": [
+    {
+      "id": "cue-01",
+      "startSec": 17.96,
+      "endSec": 25.46,
+      "devanagari": "न किसी की आँख का नूर\nहूँ न किसी के दिल का\nक़रार हूँ,"
+    },
+    {
+      "id": "cue-02",
+      "startSec": 27.5,
+      "endSec": 33.74,
+      "devanagari": "जो किसी के काम न आ सके\nमैं वो एक\nमुश्त-ए-ग़ुबार हूँ।"
+    },
+    {
+      "id": "cue-03",
+      "startSec": 33.86,
+      "endSec": 40.43,
+      "devanagari": "जो किसी के काम न आ सके\nमैं वो एक\nमुश्त-ए-ग़ुबार हूँ।"
+    },
+    {
+      "id": "cue-04",
+      "startSec": 52.5,
+      "endSec": 60,
+      "devanagari": "न दवा-ए-दर्द-ए-जिगर हूँ\nमैं न किसी की मीठी नज़र\nहूँ मैं,"
+    },
+    {
+      "id": "cue-05",
+      "startSec": 60.33,
+      "endSec": 66.96,
+      "devanagari": "न दवा-ए-दर्द-ए-जिगर हूँ\nमैं न किसी की मीठी नज़र\nहूँ मैं,"
+    },
+    {
+      "id": "cue-06",
+      "startSec": 67.27,
+      "endSec": 76.27,
+      "devanagari": "न इधर हूँ मैं न उधर हूँ\nमैं न शक़ेब हूँ न क़रार\nहूँ।"
+    },
+    {
+      "id": "cue-07",
+      "startSec": 79.63,
+      "endSec": 81.03,
+      "devanagari": "मैं बड़े बिरोग की हूँ\nसदा मैं बड़े दुखी की\nपुकार हूँ।"
+    },
+    {
+      "id": "cue-08",
+      "startSec": 87.46,
+      "endSec": 94.96,
+      "devanagari": "मिरा वक़्त मुझ से बिछड़\nगया मिरा रंग-रूप बिगड़\nगया,"
+    },
+    {
+      "id": "cue-09",
+      "startSec": 96.28,
+      "endSec": 102.3,
+      "devanagari": "जो ख़िज़ाँ से बाग़ उजड़\nगया मैं उसी की\nफ़स्ल-ए-बहार हूँ।"
+    },
+    {
+      "id": "cue-10",
+      "startSec": 102.42,
+      "endSec": 109.22,
+      "devanagari": "जो ख़िज़ाँ से बाग़ उजड़\nगया मैं उसी की\nफ़स्ल-ए-बहार हूँ।"
+    },
+    {
+      "id": "cue-11",
+      "startSec": 117.28,
+      "endSec": 124.66,
+      "devanagari": "न किसी की आँख का नूर\nहूँ न किसी के दिल का\nक़रार हूँ,"
+    },
+    {
+      "id": "cue-12",
+      "startSec": 124.78,
+      "endSec": 126.18,
+      "devanagari": "जो किसी के काम न आ सके\nमैं वो एक\nमुश्त-ए-ग़ुबार हूँ।"
+    },
+    {
+      "id": "cue-13",
+      "startSec": 137.66,
+      "endSec": 146.66,
+      "devanagari": "न मैं लाग हूँ न लगाव\nहूँ न सुहाग हूँ न सुभाव\nहूँ,"
+    },
+    {
+      "id": "cue-14",
+      "startSec": 150.27,
+      "endSec": 157.73,
+      "devanagari": "जो बिगड़ गया वो बनाव\nहूँ जो नहीं रहा वो\nसिंगार हूँ।"
+    },
+    {
+      "id": "cue-15",
+      "startSec": 158.96,
+      "endSec": 164.76,
+      "devanagari": "जो बिगड़ गया वो बनाव\nहूँ जो नहीं रहा वो\nसिंगार हूँ।"
+    },
+    {
+      "id": "cue-16",
+      "startSec": 165.62,
+      "endSec": 173.14,
+      "devanagari": "मैं नहीं हूँ\nनग़्मा-ए-जाँ-फ़िज़ा\nमुझे सुन के कोई करेगा"
+    },
+    {
+      "id": "cue-17",
+      "startSec": 173.26,
+      "endSec": 180.26,
+      "devanagari": "मैं नहीं हूँ\nनग़्मा-ए-जाँ-फ़िज़ा\nमुझे सुन के कोई करेगा"
+    },
+    {
+      "id": "cue-18",
+      "startSec": 180.38,
+      "endSec": 187.32,
+      "devanagari": "मैं बड़े बिरोग की हूँ\nसदा मैं बड़े दुखी की\nपुकार हूँ।"
+    },
+    {
+      "id": "cue-19",
+      "startSec": 187.44,
+      "endSec": 194.01,
+      "devanagari": "मैं बड़े बिरोग की हूँ\nसदा मैं बड़े दुखी की\nपुकार हूँ।"
+    },
+    {
+      "id": "cue-20",
+      "startSec": 196.22,
+      "endSec": 203.52,
+      "devanagari": "पए-फ़ातिहा कोई आए क्यूँ\nकोई चार फूल चढ़ाए क्यूँ,"
+    },
+    {
+      "id": "cue-21",
+      "startSec": 203.64,
+      "endSec": 212.44,
+      "devanagari": "पए-फ़ातिहा कोई आए क्यूँ\nकोई चार फूल चढ़ाए क्यूँ,"
+    },
+    {
+      "id": "cue-22",
+      "startSec": 220.4,
+      "endSec": 227.9,
+      "devanagari": "कोई आ के शम्अ जलाए\nक्यूँ मैं वो बेकसी का\nमज़ार हूँ।"
+    },
+    {
+      "id": "cue-23",
+      "startSec": 228.27,
+      "endSec": 237.27,
+      "devanagari": "न किसी की आँख का नूर\nहूँ न किसी के दिल का\nक़रार हूँ,"
+    },
+    {
+      "id": "cue-24",
+      "startSec": 241.34,
+      "endSec": 249.1,
+      "devanagari": "जो किसी के काम न आ सके\nमैं वो एक\nमुश्त-ए-ग़ुबार हूँ।"
+    },
+    {
+      "id": "cue-25",
+      "startSec": 249.22,
+      "endSec": 255.23,
+      "devanagari": "मैं हो एक\nमुश्टे वुबार हूँ"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-1-official-logo-intro",
+      "index": 1,
+      "startSeconds": 0,
+      "endSeconds": 3.8,
+      "background": {
+        "type": "pure-void-black",
+        "color": "#000000"
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 220,
+        "position": "center",
+        "offsetY": -72
+      },
+      "introParticles": {
+        "sweepInSeconds": [
+          0.65,
+          1.85
+        ],
+        "disperseOutSeconds": [
+          2.75,
+          3.8
+        ],
+        "colors": [
+          "#FFFBE6",
+          "#E8C97E",
+          "#C59B43"
+        ]
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkLatin",
+          "text": "VRINDOPNISHAD",
+          "font": "cinematicSerif",
+          "fontSizePx": 60,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 0.7,
+          "exitAtSeconds": 3.65
+        },
+        {
+          "role": "brandMottoDevanagari",
+          "text": "वृन्दावन नित्य निकुंज रस",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "color": "rgba(231, 213, 180, 0.82)",
+          "enterAtSeconds": 1.15,
+          "exitAtSeconds": 3.65
+        }
+      ]
+    },
+    {
+      "id": "scene-2-pin-b3-gopis-yamuna-darshan-3k",
+      "index": 2,
+      "startSeconds": 3.3,
+      "endSeconds": 68.07,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b3-gopis-yamuna-darshan-3k.webp",
+        "objectPosition": "50% 25%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "creditLabel",
+          "text": "मुज़्तर ख़ैराबादी (१८६५–१९२७ ई.)",
+          "font": "verseDevanagari",
+          "fontSizePx": 24,
+          "fontWeight": 600,
+          "color": "#E8C97E",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.1,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "creditName",
+          "text": "न किसी की आँख का नूर हूँ (मुज़्तर ख़ैराबादी) • दरबारी-भैरवी • राग दरबारी",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "fontWeight": 600,
+          "color": "#F5F7F2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.35,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "lyric-1",
+          "text": "न किसी की आँख का नूर\nहूँ न किसी के दिल का\nक़रार हूँ,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F5F7F2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 17.96,
+          "exitAtSeconds": 25.46
+        },
+        {
+          "role": "lyric-2",
+          "text": "जो किसी के काम न आ सके\nमैं वो एक\nमुश्त-ए-ग़ुबार हूँ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F5F7F2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 27.5,
+          "exitAtSeconds": 33.74
+        },
+        {
+          "role": "lyric-3",
+          "text": "जो किसी के काम न आ सके\nमैं वो एक\nमुश्त-ए-ग़ुबार हूँ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F5F7F2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 33.86,
+          "exitAtSeconds": 40.43
+        },
+        {
+          "role": "lyric-4",
+          "text": "न दवा-ए-दर्द-ए-जिगर हूँ\nमैं न किसी की मीठी नज़र\nहूँ मैं,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F5F7F2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 52.5,
+          "exitAtSeconds": 60
+        },
+        {
+          "role": "lyric-5",
+          "text": "न दवा-ए-दर्द-ए-जिगर हूँ\nमैं न किसी की मीठी नज़र\nहूँ मैं,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F5F7F2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 60.33,
+          "exitAtSeconds": 66.96
+        }
+      ]
+    },
+    {
+      "id": "scene-3-pin-b3-emerald-lotus-pond",
+      "index": 3,
+      "startSeconds": 66.87,
+      "endSeconds": 132.85,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b3-emerald-lotus-pond.webp",
+        "objectPosition": "50% 20%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "न इधर हूँ मैं न उधर हूँ\nमैं न शक़ेब हूँ न क़रार\nहूँ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F0FDF9",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 67.27,
+          "exitAtSeconds": 76.27
+        },
+        {
+          "role": "lyric-2",
+          "text": "मैं बड़े बिरोग की हूँ\nसदा मैं बड़े दुखी की\nपुकार हूँ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F0FDF9",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 79.63,
+          "exitAtSeconds": 81.03
+        },
+        {
+          "role": "lyric-3",
+          "text": "मिरा वक़्त मुझ से बिछड़\nगया मिरा रंग-रूप बिगड़\nगया,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F0FDF9",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 87.46,
+          "exitAtSeconds": 94.96
+        },
+        {
+          "role": "lyric-4",
+          "text": "जो ख़िज़ाँ से बाग़ उजड़\nगया मैं उसी की\nफ़स्ल-ए-बहार हूँ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F0FDF9",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 96.28,
+          "exitAtSeconds": 102.3
+        },
+        {
+          "role": "lyric-5",
+          "text": "जो ख़िज़ाँ से बाग़ उजड़\nगया मैं उसी की\nफ़स्ल-ए-बहार हूँ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F0FDF9",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 102.42,
+          "exitAtSeconds": 109.22
+        },
+        {
+          "role": "lyric-6",
+          "text": "न किसी की आँख का नूर\nहूँ न किसी के दिल का\nक़रार हूँ,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F0FDF9",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 117.28,
+          "exitAtSeconds": 124.66
+        },
+        {
+          "role": "lyric-7",
+          "text": "जो किसी के काम न आ सके\nमैं वो एक\nमुश्त-ए-ग़ुबार हूँ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F0FDF9",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 124.78,
+          "exitAtSeconds": 126.18
+        }
+      ]
+    },
+    {
+      "id": "scene-4-pin-b2-misty-lotus-lake-flute",
+      "index": 4,
+      "startSeconds": 131.65,
+      "endSeconds": 197.63,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b2-misty-lotus-lake-flute.webp",
+        "objectPosition": "50% 20%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "न मैं लाग हूँ न लगाव\nहूँ न सुहाग हूँ न सुभाव\nहूँ,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F2F8FF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 137.66,
+          "exitAtSeconds": 146.66
+        },
+        {
+          "role": "lyric-2",
+          "text": "जो बिगड़ गया वो बनाव\nहूँ जो नहीं रहा वो\nसिंगार हूँ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F2F8FF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 150.27,
+          "exitAtSeconds": 157.73
+        },
+        {
+          "role": "lyric-3",
+          "text": "जो बिगड़ गया वो बनाव\nहूँ जो नहीं रहा वो\nसिंगार हूँ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F2F8FF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 158.96,
+          "exitAtSeconds": 164.76
+        },
+        {
+          "role": "lyric-4",
+          "text": "मैं नहीं हूँ\nनग़्मा-ए-जाँ-फ़िज़ा\nमुझे सुन के कोई करेगा",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F2F8FF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 165.62,
+          "exitAtSeconds": 173.14
+        },
+        {
+          "role": "lyric-5",
+          "text": "मैं नहीं हूँ\nनग़्मा-ए-जाँ-फ़िज़ा\nमुझे सुन के कोई करेगा",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F2F8FF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 173.26,
+          "exitAtSeconds": 180.26
+        },
+        {
+          "role": "lyric-6",
+          "text": "मैं बड़े बिरोग की हूँ\nसदा मैं बड़े दुखी की\nपुकार हूँ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F2F8FF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 180.38,
+          "exitAtSeconds": 187.32
+        },
+        {
+          "role": "lyric-7",
+          "text": "मैं बड़े बिरोग की हूँ\nसदा मैं बड़े दुखी की\nपुकार हूँ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F2F8FF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 187.44,
+          "exitAtSeconds": 194.01
+        }
+      ]
+    },
+    {
+      "id": "scene-5-pin-b3-moonlit-vrindavan-voyage",
+      "index": 5,
+      "startSeconds": 196.43,
+      "endSeconds": 263,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b3-moonlit-vrindavan-voyage.webp",
+        "objectPosition": "50% 20%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "पए-फ़ातिहा कोई आए क्यूँ\nकोई चार फूल चढ़ाए क्यूँ,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F4F7FC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 196.58,
+          "exitAtSeconds": 203.52
+        },
+        {
+          "role": "lyric-2",
+          "text": "पए-फ़ातिहा कोई आए क्यूँ\nकोई चार फूल चढ़ाए क्यूँ,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F4F7FC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 203.64,
+          "exitAtSeconds": 212.44
+        },
+        {
+          "role": "lyric-3",
+          "text": "कोई आ के शम्अ जलाए\nक्यूँ मैं वो बेकसी का\nमज़ार हूँ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F4F7FC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 220.4,
+          "exitAtSeconds": 227.9
+        },
+        {
+          "role": "lyric-4",
+          "text": "न किसी की आँख का नूर\nहूँ न किसी के दिल का\nक़रार हूँ,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F4F7FC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 228.27,
+          "exitAtSeconds": 237.27
+        },
+        {
+          "role": "lyric-5",
+          "text": "जो किसी के काम न आ सके\nमैं वो एक\nमुश्त-ए-ग़ुबार हूँ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F4F7FC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 241.34,
+          "exitAtSeconds": 249.1
+        },
+        {
+          "role": "lyric-6",
+          "text": "मैं हो एक\nमुश्टे वुबार हूँ",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F4F7FC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 249.22,
+          "exitAtSeconds": 255.23
+        }
+      ]
+    },
+    {
+      "id": "scene-6-clean-bhav-outro",
+      "index": 6,
+      "startSeconds": 262.4,
+      "endSeconds": 268.2,
+      "watermarkColor": "#E8C97E",
+      "background": {
+        "type": "serene-outro-void",
+        "color": "#05121B",
+        "softBokehImage": {
+          "path": "scratch/production-videos/assets/pinterest-plates/pin-b3-moonlit-vrindavan-voyage.webp",
+          "opacity": 0.16,
+          "blurPx": 26,
+          "brightness": 0.5
+        }
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 150,
+        "position": "center",
+        "offsetY": -110
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkDevanagari",
+          "text": "वृन्दोपनिषद्",
+          "font": "displayDevanagari",
+          "fontSizePx": 92,
+          "color": "#FFFDF9",
+          "enterAtSeconds": 263.6
+        },
+        {
+          "role": "domainLine",
+          "text": "BHAV.VRINDOPNISHAD.IN",
+          "font": "cinematicSerif",
+          "fontSizePx": 26,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 264.2
+        }
+      ]
+    }
+  ]
+}

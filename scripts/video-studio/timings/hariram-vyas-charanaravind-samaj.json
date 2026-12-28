@@ -1,0 +1,73 @@
+{
+  "slug": "hariram-vyas-charanaravind-samaj",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 156.97,
+  "alignedAt": "2026-12-24T15:39:32.215Z",
+  "cueCount": 9,
+  "canonicalMatchCount": 9,
+  "cues": [
+    {
+      "startSec": 15.6,
+      "endSec": 23.1,
+      "devanagari": "श्रीराधा प्यारी के चरनारविंद सीतल सुखदाई, कोटिचंद मंद करत नखविधु जुन्हाई।",
+      "matchedCanonical": true,
+      "similarity": 0.69
+    },
+    {
+      "startSec": 24.4,
+      "endSec": 33.4,
+      "devanagari": "श्रीराधा प्यारी के चरनारविंद सीतल सुखदाई, कोटिचंद मंद करत नखविधु जुन्हाई।",
+      "matchedCanonical": true,
+      "similarity": 0.44
+    },
+    {
+      "startSec": 55.6,
+      "endSec": 63.1,
+      "devanagari": "ताप शाप रोग सोग दारुन दुखहारी, कालकूट दुष्टदवन कुंजभवन चारी।",
+      "matchedCanonical": true,
+      "similarity": 0.71
+    },
+    {
+      "startSec": 63.33,
+      "endSec": 72.33,
+      "devanagari": "ताप शाप रोग सोग दारुन दुखहारी, कालकूट दुष्टदवन कुंजभवन चारी।",
+      "matchedCanonical": true,
+      "similarity": 0.65
+    },
+    {
+      "startSec": 75.87,
+      "endSec": 84.87,
+      "devanagari": "श्रीराधा प्यारी के चरनारविंद सीतल सुखदाई, कोटिचंद मंद करत नखविधु जुन्हाई।",
+      "matchedCanonical": true,
+      "similarity": 0.63
+    },
+    {
+      "startSec": 88.45,
+      "endSec": 97.45,
+      "devanagari": "श्रीराधा प्यारी के चरनारविंद सीतल सुखदाई, कोटिचंद मंद करत नखविधु जुन्हाई।",
+      "matchedCanonical": true,
+      "similarity": 0.56
+    },
+    {
+      "startSec": 119.7,
+      "endSec": 127.2,
+      "devanagari": "स्याम हृदय भूषन युत दूषन जित संगी, वृंदावन धूरि धूसर रास रसिक रंगी ॥",
+      "matchedCanonical": true,
+      "similarity": 0.62
+    },
+    {
+      "startSec": 127.76,
+      "endSec": 136.76,
+      "devanagari": "स्याम हृदय भूषन युत दूषन जित संगी, वृंदावन धूरि धूसर रास रसिक रंगी ॥",
+      "matchedCanonical": true,
+      "similarity": 0.55
+    },
+    {
+      "startSec": 139.83,
+      "endSec": 148.83,
+      "devanagari": "श्रीराधा प्यारी के चरनारविंद सीतल सुखदाई, कोटिचंद मंद करत नखविधु जुन्हाई।",
+      "matchedCanonical": true,
+      "similarity": 0.63
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "slug": "chup-chap-ro-liya-shayari-ghazal",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 231.4,
+  "alignedAt": "2026-12-25T10:50:12.360Z",
+  "cueCount": 17,
+  "canonicalMatchCount": 17,
+  "cues": [
+    {
+      "startSec": 13.48,
+      "endSec": 20.98,
+      "devanagari": "हमने हर दर पर दस्तक दी मगर सुकून न मिला,",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 21.43,
+      "endSec": 28.96,
+      "devanagari": "फिर आंखें बंद करके तेरा नाम पुकारा और रो लिए।",
+      "matchedCanonical": true,
+      "similarity": 1.01
+    },
+    {
+      "startSec": 45.22,
+      "endSec": 52.72,
+      "devanagari": "दुनिया की महफिलों में हंस कर जी लिया हमने,",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 54.16,
+      "endSec": 62.52,
+      "devanagari": "पर जब भी याद आई तेरी चुपचाप रो लिया हमने।",
+      "matchedCanonical": true,
+      "similarity": 0.77
+    },
+    {
+      "startSec": 63.27,
+      "endSec": 72.27,
+      "devanagari": "न कोई शिकवा किया तुझसे न कोई अर्जी रखी,",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 73.75,
+      "endSec": 82.75,
+      "devanagari": "बस अपने टूटे हुए दिल को तेरे हवाले कर दिया।",
+      "matchedCanonical": true,
+      "similarity": 0.95
+    },
+    {
+      "startSec": 85.17,
+      "endSec": 93.2,
+      "devanagari": "जब थक गए सभी रास्ते और हाथ छूटने लगे,",
+      "matchedCanonical": true,
+      "similarity": 0.85
+    },
+    {
+      "startSec": 93.58,
+      "endSec": 102.58,
+      "devanagari": "तेरे दर की खामोशी से खुद को जोड़ लिया हमने।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 103.47,
+      "endSec": 112.47,
+      "devanagari": "दुनिया की महफिलों में हंस कर जी लिया हमने,",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 114.24,
+      "endSec": 123.24,
+      "devanagari": "पर जब भी याद आई तेरी चुपचाप रो लिया हमने।",
+      "matchedCanonical": true,
+      "similarity": 0.95
+    },
+    {
+      "startSec": 150.86,
+      "endSec": 158.36,
+      "devanagari": "ये वक्त भी गुजर जाएगा और रात भी ढल जाएगी,",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 158.98,
+      "endSec": 167.98,
+      "devanagari": "बस इतनी आरजू है तू हाथ न छोड़ना मेरा।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 169.42,
+      "endSec": 177.94,
+      "devanagari": "जिंदगी ने जो दिया उसे सिर माथे रख लिया,",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 178.41,
+      "endSec": 187.28,
+      "devanagari": "तेरी रहमत समझ कर हर गम को पी लिया हमने।",
+      "matchedCanonical": true,
+      "similarity": 0.92
+    },
+    {
+      "startSec": 188.17,
+      "endSec": 197.17,
+      "devanagari": "दुनिया की महफिलों में हंस कर जी लिया हमने,",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 199.08,
+      "endSec": 208.08,
+      "devanagari": "पर जब भी याद आई तेरी चुपचाप रो लिया हमने।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 211.78,
+      "endSec": 219.44,
+      "devanagari": "पर जब भी याद आई तेरी चुपचाप रो लिया हमने।",
+      "matchedCanonical": true,
+      "similarity": 0.52
+    }
+  ]
+}

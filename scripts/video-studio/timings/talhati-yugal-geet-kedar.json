@@ -1,0 +1,192 @@
+{
+  "slug": "talhati-yugal-geet-kedar",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 242.21,
+  "alignedAt": "2026-12-24T15:49:23.571Z",
+  "cueCount": 26,
+  "canonicalMatchCount": 21,
+  "cues": [
+    {
+      "startSec": 0.77,
+      "endSec": 9.77,
+      "devanagari": "वाम बाहु कृत वाम कपोलो वल्गित भ्रुर् अधरार्पित वेणुम् ।",
+      "matchedCanonical": true,
+      "similarity": 0.9
+    },
+    {
+      "startSec": 14.35,
+      "endSec": 20.95,
+      "devanagari": "वाम बाहु कृत वाम कपोलो वल्गित भ्रुर् अधरार्पित वेणुम् ।",
+      "matchedCanonical": true,
+      "similarity": 0.61
+    },
+    {
+      "startSec": 21.07,
+      "endSec": 27.66,
+      "devanagari": "कोमलाङ्गुलिभिर् आश्रित मार्गं गोप्य ईरयति यत्र मुकुन्दः ॥",
+      "matchedCanonical": true,
+      "similarity": 0.66
+    },
+    {
+      "startSec": 28.02,
+      "endSec": 34.5,
+      "devanagari": "कोमलाङ्गुलिभिर् आश्रित मार्गं गोप्य ईरयति यत्र मुकुन्दः ॥",
+      "matchedCanonical": true,
+      "similarity": 0.51
+    },
+    {
+      "startSec": 34.62,
+      "endSec": 41.38,
+      "devanagari": "हन्त चित्रम् अबलाः शृणुतेदं हार हास उरसि स्थिर विद्युत् ।",
+      "matchedCanonical": true,
+      "similarity": 0.62
+    },
+    {
+      "startSec": 41.5,
+      "endSec": 48.2,
+      "devanagari": "हन्त चित्रम् अबलाः शृणुतेदं हार हास उरसि स्थिर विद्युत् ।",
+      "matchedCanonical": true,
+      "similarity": 0.56
+    },
+    {
+      "startSec": 48.59,
+      "endSec": 55.28,
+      "devanagari": "नन्द सूनुर् अयम् आर्त जनानां नर्मदो यर्हि कूजित वेणुः ॥",
+      "matchedCanonical": true,
+      "similarity": 0.59
+    },
+    {
+      "startSec": 74.58,
+      "endSec": 82.08,
+      "devanagari": "नन्द सूनुर् अयम् आर्त जनानां नर्मदो यर्हि कूजित वेणुः ॥",
+      "matchedCanonical": true,
+      "similarity": 0.84
+    },
+    {
+      "startSec": 92.3,
+      "endSec": 99.8,
+      "devanagari": "व्रिंदशो व्रजवरिशा म्रगगावो",
+      "matchedCanonical": false,
+      "similarity": 0.15
+    },
+    {
+      "startSec": 100.16,
+      "endSec": 106.78,
+      "devanagari": "वेणु वाद्य हृत चेतस आरात् दन्त दष्ट कवला धृत कर्णाः ।",
+      "matchedCanonical": true,
+      "similarity": 0.39
+    },
+    {
+      "startSec": 107.23,
+      "endSec": 113.6,
+      "devanagari": "वेणु वाद्य हृत चेतस आरात् दन्त दष्ट कवला धृत कर्णाः ।",
+      "matchedCanonical": true,
+      "similarity": 0.59
+    },
+    {
+      "startSec": 113.96,
+      "endSec": 122.96,
+      "devanagari": "निद्रिता लिखित चित्रम् इवासन् ॥",
+      "matchedCanonical": true,
+      "similarity": 0.75
+    },
+    {
+      "startSec": 127.69,
+      "endSec": 136.69,
+      "devanagari": "दर्शनीय तिलको वनमाला दिव्य गन्ध तुलसी मधु मत्तैः ।",
+      "matchedCanonical": true,
+      "similarity": 0.49
+    },
+    {
+      "startSec": 141.4,
+      "endSec": 150.4,
+      "devanagari": "अलि कुलैर् अलघु गीतम् अभीष्टम् आद्रियन् यर्हि सन्धित वेणुः ॥",
+      "matchedCanonical": true,
+      "similarity": 0.58
+    },
+    {
+      "startSec": 154.83,
+      "endSec": 161.4,
+      "devanagari": "कुन्द दाम कृत कौतुक वेषो गोप गोधन वृतो यमुनायाम् ।",
+      "matchedCanonical": true,
+      "similarity": 0.61
+    },
+    {
+      "startSec": 161.77,
+      "endSec": 168.56,
+      "devanagari": "कुन्द दाम कृत कौतुक वेषो गोप गोधन वृतो यमुनायाम् ।",
+      "matchedCanonical": true,
+      "similarity": 0.67
+    },
+    {
+      "startSec": 168.95,
+      "endSec": 175.3,
+      "devanagari": "नन्द सूनुर् अनघे तव वत्सो नर्मदः प्रणयिणां विजहार ॥",
+      "matchedCanonical": true,
+      "similarity": 0.52
+    },
+    {
+      "startSec": 175.66,
+      "endSec": 181.56,
+      "devanagari": "नन्द सूनुर् अनघे तव वत्सो नर्मदः प्रणयिणां विजहार ॥",
+      "matchedCanonical": true,
+      "similarity": 0.49
+    },
+    {
+      "startSec": 181.92,
+      "endSec": 185.66,
+      "devanagari": "वत्सलो व्रज गवां यदगध्रो वन्द्यमान चरणः पथि वृद्धैः ।",
+      "matchedCanonical": true,
+      "similarity": 0.52
+    },
+    {
+      "startSec": 186.65,
+      "endSec": 189.42,
+      "devanagari": "वत्सलो व्रज गवां यदगध्रो वन्द्यमान चरणः पथि वृद्धैः ।",
+      "matchedCanonical": true,
+      "similarity": 0.46
+    },
+    {
+      "startSec": 189.98,
+      "endSec": 192.16,
+      "devanagari": "वंध्या दाद चरण",
+      "matchedCanonical": false,
+      "similarity": 0.18
+    },
+    {
+      "startSec": 192.82,
+      "endSec": 195.62,
+      "devanagari": "वंध्या मान चरण",
+      "matchedCanonical": false,
+      "similarity": 0.29
+    },
+    {
+      "startSec": 196.5,
+      "endSec": 198.12,
+      "devanagari": "पथि प्रधाई",
+      "matchedCanonical": false,
+      "similarity": 0.07
+    },
+    {
+      "startSec": 214.79,
+      "endSec": 222.17,
+      "devanagari": "कृत्स्न गोधनम् उपोह्य दिनान्ते गीत वेणुर् अनुगेडित कीर्तिः ॥",
+      "matchedCanonical": true,
+      "similarity": 0.86
+    },
+    {
+      "startSec": 222.29,
+      "endSec": 228.44,
+      "devanagari": "कृत्स्न गोधनम् उपोह्य दिनान्ते गीत वेणुर् अनुगेडित कीर्तिः ॥",
+      "matchedCanonical": true,
+      "similarity": 0.76
+    },
+    {
+      "startSec": 228.67,
+      "endSec": 233.66,
+      "devanagari": "वेलून अनुगेडि थकीर्पिगी",
+      "matchedCanonical": false,
+      "similarity": 0.21
+    }
+  ]
+}

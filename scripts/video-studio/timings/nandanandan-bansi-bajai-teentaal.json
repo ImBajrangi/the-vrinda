@@ -1,0 +1,108 @@
+{
+  "slug": "nandanandan-bansi-bajai-teentaal",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 153.84,
+  "alignedAt": "2026-12-25T16:24:34.369Z",
+  "cueCount": 14,
+  "canonicalMatchCount": 14,
+  "cues": [
+    {
+      "startSec": 6.94,
+      "endSec": 14.44,
+      "devanagari": "नन्दनन्दन बन बंशी बजाई री।",
+      "matchedCanonical": true,
+      "similarity": 0.9
+    },
+    {
+      "startSec": 14.98,
+      "endSec": 23.44,
+      "devanagari": "नन्दनन्दन बन बंशी बजाई री।",
+      "matchedCanonical": true,
+      "similarity": 0.84
+    },
+    {
+      "startSec": 23.98,
+      "endSec": 32.98,
+      "devanagari": "श्रवण करत सुधि रही न तन की, एक संग मो मति बौराई री।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 33.7,
+      "endSec": 42.7,
+      "devanagari": "नयन चकोर चहत निरखन कों, शरद चन्दमुख कुँवर कन्हाई री।",
+      "matchedCanonical": true,
+      "similarity": 0.71
+    },
+    {
+      "startSec": 43.6,
+      "endSec": 51.5,
+      "devanagari": "नारायण नहिं भवन सुहावत, कहा करूँ अब एरी माई री।",
+      "matchedCanonical": true,
+      "similarity": 0.97
+    },
+    {
+      "startSec": 52.25,
+      "endSec": 55.76,
+      "devanagari": "कृपा मैं जानी अब ब्रज भूप।",
+      "matchedCanonical": true,
+      "similarity": 0.92
+    },
+    {
+      "startSec": 57.26,
+      "endSec": 66.26,
+      "devanagari": "मिटि गये पाप संताप ताप तन चितवत स्याम सरूप।",
+      "matchedCanonical": true,
+      "similarity": 0.8
+    },
+    {
+      "startSec": 90.12,
+      "endSec": 97.62,
+      "devanagari": "कृपा मैं जानी अब ब्रज भूप।",
+      "matchedCanonical": true,
+      "similarity": 0.55
+    },
+    {
+      "startSec": 97.84,
+      "endSec": 100.11,
+      "devanagari": "लीनौं हरि गहि बाहु महाबल रति संश्रित भै कूप।",
+      "matchedCanonical": true,
+      "similarity": 0.54
+    },
+    {
+      "startSec": 100.9,
+      "endSec": 109.05,
+      "devanagari": "मिटि गये पाप संताप ताप तन चितवत स्याम सरूप।",
+      "matchedCanonical": true,
+      "similarity": 0.78
+    },
+    {
+      "startSec": 109.88,
+      "endSec": 118.41,
+      "devanagari": "श्रीबिहारीदास गुन कहै कहाँ लौं उपमा अमित अनूप।",
+      "matchedCanonical": true,
+      "similarity": 0.99
+    },
+    {
+      "startSec": 119.02,
+      "endSec": 123.43,
+      "devanagari": "कृपा मैं जानी अब ब्रज भूप।",
+      "matchedCanonical": true,
+      "similarity": 0.86
+    },
+    {
+      "startSec": 124.74,
+      "endSec": 133.74,
+      "devanagari": "मिटि गये पाप संताप ताप तन चितवत स्याम सरूप।",
+      "matchedCanonical": true,
+      "similarity": 0.8
+    },
+    {
+      "startSec": 135.24,
+      "endSec": 144.24,
+      "devanagari": "नारायण नहिं भवन सुहावत, कहा करूँ अब एरी माई री।",
+      "matchedCanonical": true,
+      "similarity": 1
+    }
+  ]
+}

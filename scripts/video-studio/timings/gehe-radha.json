@@ -1,0 +1,108 @@
+{
+  "slug": "gehe-radha",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 189.48,
+  "alignedAt": "2026-12-24T15:26:56.417Z",
+  "cueCount": 14,
+  "canonicalMatchCount": 12,
+  "cues": [
+    {
+      "startSec": 16.5,
+      "endSec": 24,
+      "devanagari": "गेहे राधा वने राधा राधिका भोजने गतौ,",
+      "matchedCanonical": true,
+      "similarity": 0.92
+    },
+    {
+      "startSec": 24.64,
+      "endSec": 33,
+      "devanagari": "गेहे राधा वने राधा राधिका भोजने गतौ,",
+      "matchedCanonical": true,
+      "similarity": 0.7
+    },
+    {
+      "startSec": 33.69,
+      "endSec": 42.69,
+      "devanagari": "रात्रौ राधा दिवा राधा राधैवाराध्यते मया ।",
+      "matchedCanonical": true,
+      "similarity": 0.66
+    },
+    {
+      "startSec": 45.61,
+      "endSec": 54.38,
+      "devanagari": "रात्रौ राधा दिवा राधा राधैवाराध्यते मया ।",
+      "matchedCanonical": true,
+      "similarity": 0.6
+    },
+    {
+      "startSec": 54.99,
+      "endSec": 63.46,
+      "devanagari": "जिंबा राधा शुतव राधा",
+      "matchedCanonical": false,
+      "similarity": 0.33
+    },
+    {
+      "startSec": 63.77,
+      "endSec": 70,
+      "devanagari": "जिह्वा राधा श्रुतौ राधा राधा नेत्रे हृदि स्थिता,",
+      "matchedCanonical": true,
+      "similarity": 0.78
+    },
+    {
+      "startSec": 70.17,
+      "endSec": 78.22,
+      "devanagari": "सर्वाङ्गव्यापिनी राधा राधैवाराध्यते मया ॥",
+      "matchedCanonical": true,
+      "similarity": 0.68
+    },
+    {
+      "startSec": 78.77,
+      "endSec": 86.2,
+      "devanagari": "रात्रौ राधा दिवा राधा राधैवाराध्यते मया ।",
+      "matchedCanonical": true,
+      "similarity": 0.64
+    },
+    {
+      "startSec": 112.5,
+      "endSec": 120,
+      "devanagari": "करनी कर लै, हरि गुन गा लै, एक दिन धोखे में लुट जाय,",
+      "matchedCanonical": true,
+      "similarity": 0.65
+    },
+    {
+      "startSec": 120.5,
+      "endSec": 128.64,
+      "devanagari": "करनी कर लै, हरि गुन गा लै, एक दिन धोखे में लुट जाय,",
+      "matchedCanonical": true,
+      "similarity": 0.84
+    },
+    {
+      "startSec": 147.14,
+      "endSec": 154.64,
+      "devanagari": "चन्द्रसखी भज बालकृष्ण छबि, हरि चरनन चित लाय ॥",
+      "matchedCanonical": true,
+      "similarity": 0.88
+    },
+    {
+      "startSec": 155.13,
+      "endSec": 156.64,
+      "devanagari": "गेहे राधा वने राधा राधिका भोजने गतौ,",
+      "matchedCanonical": true,
+      "similarity": 0.76
+    },
+    {
+      "startSec": 175.14,
+      "endSec": 182.64,
+      "devanagari": "रात्रौ राधा दिवा राधा राधैवाराध्यते मया ।",
+      "matchedCanonical": true,
+      "similarity": 0.68
+    },
+    {
+      "startSec": 186.97,
+      "endSec": 188.37,
+      "devanagari": "झाल",
+      "matchedCanonical": false,
+      "similarity": 0.06
+    }
+  ]
+}

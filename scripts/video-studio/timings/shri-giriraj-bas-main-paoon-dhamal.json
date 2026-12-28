@@ -1,0 +1,199 @@
+{
+  "slug": "shri-giriraj-bas-main-paoon-dhamal",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 226.73,
+  "alignedAt": "2026-12-25T16:11:49.361Z",
+  "cueCount": 27,
+  "canonicalMatchCount": 16,
+  "cues": [
+    {
+      "startSec": 0.31,
+      "endSec": 9.31,
+      "devanagari": "श्री गिरिराज बास मैं पाऊँ, ब्रज तज बैकुंठ न जाऊँ॥",
+      "matchedCanonical": true,
+      "similarity": 0.88
+    },
+    {
+      "startSec": 11.78,
+      "endSec": 15.66,
+      "devanagari": "श्री गिरिराज बास मैं पाऊँ, ब्रज तज बैकुंठ न जाऊँ॥",
+      "matchedCanonical": true,
+      "similarity": 0.47
+    },
+    {
+      "startSec": 15.85,
+      "endSec": 23.16,
+      "devanagari": "बिचरु मैं लता पतन में, गिरिराज तरहटी बन में।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 23.37,
+      "endSec": 30.62,
+      "devanagari": "अन्यौर जतीपुरा जन में, राधाकुण्ड गोबरधन में।",
+      "matchedCanonical": true,
+      "similarity": 0.86
+    },
+    {
+      "startSec": 30.76,
+      "endSec": 39.04,
+      "devanagari": "मानसी गंग जल प्यइयौ, रज में विश्राम करैयौ।",
+      "matchedCanonical": true,
+      "similarity": 0.39
+    },
+    {
+      "startSec": 39.35,
+      "endSec": 44.86,
+      "devanagari": "दीजो प्रभु बारम्बार जनम मोय ब्रज में॥",
+      "matchedCanonical": true,
+      "similarity": 0.9
+    },
+    {
+      "startSec": 45.38,
+      "endSec": 54.16,
+      "devanagari": "जो कच्छू मिले प्ररसाद पाई के कोविंद के गुन गाउं",
+      "matchedCanonical": false,
+      "similarity": 0.1
+    },
+    {
+      "startSec": 55.24,
+      "endSec": 65.16,
+      "devanagari": "श्री गिरिराज बास मैं पाऊँ, ब्रज तज बैकुंठ न जाऊँ॥",
+      "matchedCanonical": true,
+      "similarity": 0.5
+    },
+    {
+      "startSec": 65.37,
+      "endSec": 69.16,
+      "devanagari": "श्री गिरिराज बास मैं पाऊँ, ब्रज तज बैकुंठ न जाऊँ॥",
+      "matchedCanonical": true,
+      "similarity": 0.47
+    },
+    {
+      "startSec": 73.4,
+      "endSec": 82.4,
+      "devanagari": "पक्षिन में मोर बनयौ, कदमन में बास करयौ।",
+      "matchedCanonical": true,
+      "similarity": 0.92
+    },
+    {
+      "startSec": 82.65,
+      "endSec": 90.43,
+      "devanagari": "झालर घंटन की घोर, करूँ सुन शोर, शब्द शंखन के।",
+      "matchedCanonical": true,
+      "similarity": 0.43
+    },
+    {
+      "startSec": 90.62,
+      "endSec": 96.91,
+      "devanagari": "झालर घंटन की घोर, करूँ सुन शोर, शब्द शंखन के।",
+      "matchedCanonical": true,
+      "similarity": 0.55
+    },
+    {
+      "startSec": 97.55,
+      "endSec": 99.16,
+      "devanagari": "मोर बंखन के",
+      "matchedCanonical": false,
+      "similarity": 0.19
+    },
+    {
+      "startSec": 99.41,
+      "endSec": 106.54,
+      "devanagari": "नेत्र सफल जब होई करू दर्शन निज ही अहर साम।",
+      "matchedCanonical": false,
+      "similarity": 0.16
+    },
+    {
+      "startSec": 108.86,
+      "endSec": 115.2,
+      "devanagari": "पशु आदिक माय रचैयो परब्रज को बास बसैयो",
+      "matchedCanonical": false,
+      "similarity": 0.24
+    },
+    {
+      "startSec": 115.32,
+      "endSec": 122.46,
+      "devanagari": "मानसी गंग जल प्यइयौ, रज में विश्राम करैयौ।",
+      "matchedCanonical": true,
+      "similarity": 0.98
+    },
+    {
+      "startSec": 122.58,
+      "endSec": 130.46,
+      "devanagari": "में ज मंदिर को कर बैल तरूंगा तेहल चलूं गाड़ी में",
+      "matchedCanonical": false,
+      "similarity": 0.17
+    },
+    {
+      "startSec": 130.58,
+      "endSec": 137.58,
+      "devanagari": "मैं चरो करूं पर कम्मा की ज़ाड़ी में",
+      "matchedCanonical": false,
+      "similarity": 0.15
+    },
+    {
+      "startSec": 137.8,
+      "endSec": 145.58,
+      "devanagari": "गाड़ी में सामान प्रभू को लाद लाद के लाऊं",
+      "matchedCanonical": false,
+      "similarity": 0.19
+    },
+    {
+      "startSec": 145.85,
+      "endSec": 154.85,
+      "devanagari": "श्री गिरिराज बास मैं पाऊँ, ब्रज तज बैकुंठ न जाऊँ॥",
+      "matchedCanonical": true,
+      "similarity": 0.81
+    },
+    {
+      "startSec": 164.02,
+      "endSec": 171.52,
+      "devanagari": "जो कदम प्रभु मोय की जो तो शाम ढाक मैं दी जो",
+      "matchedCanonical": false,
+      "similarity": 0.24
+    },
+    {
+      "startSec": 173.77,
+      "endSec": 179.02,
+      "devanagari": "दधि लूट लूट के ली जो दोना भर भर के पी जो",
+      "matchedCanonical": false,
+      "similarity": 0.07
+    },
+    {
+      "startSec": 179.14,
+      "endSec": 187.72,
+      "devanagari": "मैं सदा करूं ब्रजवास लग रही आस प्रभू मेरे मन में",
+      "matchedCanonical": false,
+      "similarity": 0.32
+    },
+    {
+      "startSec": 187.99,
+      "endSec": 194.8,
+      "devanagari": "निज जन दास मोई राख सदा चर्णन में",
+      "matchedCanonical": false,
+      "similarity": 0.17
+    },
+    {
+      "startSec": 195.05,
+      "endSec": 202.53,
+      "devanagari": "घासीराम नाम रट छीतर बार बार समझाऊँ॥",
+      "matchedCanonical": true,
+      "similarity": 0.94
+    },
+    {
+      "startSec": 203.53,
+      "endSec": 213.56,
+      "devanagari": "श्री गिरिराज बास मैं पाऊँ, ब्रज तज बैकुंठ न जाऊँ॥",
+      "matchedCanonical": true,
+      "similarity": 0.5
+    },
+    {
+      "startSec": 213.78,
+      "endSec": 217.62,
+      "devanagari": "श्री गिरिराज बास मैं पाऊँ, ब्रज तज बैकुंठ न जाऊँ॥",
+      "matchedCanonical": true,
+      "similarity": 0.48
+    }
+  ]
+}

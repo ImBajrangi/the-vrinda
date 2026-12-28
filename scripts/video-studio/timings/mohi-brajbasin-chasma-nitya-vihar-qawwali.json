@@ -1,0 +1,178 @@
+{
+  "slug": "mohi-brajbasin-chasma-nitya-vihar-qawwali",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 214.76,
+  "alignedAt": "2026-12-25T16:19:43.458Z",
+  "cueCount": 24,
+  "canonicalMatchCount": 9,
+  "cues": [
+    {
+      "startSec": 0.06,
+      "endSec": 6.07,
+      "devanagari": "मोहिं ब्रजबासिन सों बनि आई, जिनके तन मन बसत निरन्तर स्यामा स्याम सहाई।",
+      "matchedCanonical": true,
+      "similarity": 0.62
+    },
+    {
+      "startSec": 13.7,
+      "endSec": 21.2,
+      "devanagari": "मोहिं ब्रजबासिन सों बनि आई, जिनके तन मन बसत निरन्तर स्यामा स्याम सहाई।",
+      "matchedCanonical": true,
+      "similarity": 0.56
+    },
+    {
+      "startSec": 23.04,
+      "endSec": 32.04,
+      "devanagari": "मोहिं ब्रजबासिन सों बनि आई, जिनके तन मन बसत निरन्तर स्यामा स्याम सहाई।",
+      "matchedCanonical": true,
+      "similarity": 0.81
+    },
+    {
+      "startSec": 36.42,
+      "endSec": 38.42,
+      "devanagari": "मोहिं ब्रजबासिन सों बनि आई, जिनके तन मन बसत निरन्तर स्यामा स्याम सहाई।",
+      "matchedCanonical": true,
+      "similarity": 0.77
+    },
+    {
+      "startSec": 39.07,
+      "endSec": 47.29,
+      "devanagari": "निसिवासर निरखत नैननी सुख विसद विहार सदाई",
+      "matchedCanonical": false,
+      "similarity": 0.29
+    },
+    {
+      "startSec": 47.92,
+      "endSec": 54.5,
+      "devanagari": "वारों मुक्ति पदारत चारों चतुर दस लोक बढ़ाई",
+      "matchedCanonical": false,
+      "similarity": 0.12
+    },
+    {
+      "startSec": 55.21,
+      "endSec": 62.24,
+      "devanagari": "ओरी द्रजबाजिन सोगनियाई",
+      "matchedCanonical": false,
+      "similarity": 0.19
+    },
+    {
+      "startSec": 63.06,
+      "endSec": 70.5,
+      "devanagari": "मोहिं ब्रजबासिन सों बनि आई, जिनके तन मन बसत निरन्तर स्यामा स्याम सहाई।",
+      "matchedCanonical": true,
+      "similarity": 0.6
+    },
+    {
+      "startSec": 73,
+      "endSec": 81.84,
+      "devanagari": "जिन की चरनन रेनो चत दुधो ब्रम्हा हूना पाई तिन को",
+      "matchedCanonical": false,
+      "similarity": 0.27
+    },
+    {
+      "startSec": 81.96,
+      "endSec": 88.54,
+      "devanagari": "सर्व सुधियों अपन पाउचान सिरोम निराई",
+      "matchedCanonical": false,
+      "similarity": 0.17
+    },
+    {
+      "startSec": 89.36,
+      "endSec": 98.36,
+      "devanagari": "आसन असन बसन सम्हासन दरस परस सुखदाई",
+      "matchedCanonical": false,
+      "similarity": 0.24
+    },
+    {
+      "startSec": 99.64,
+      "endSec": 108.64,
+      "devanagari": "ओ श्री बिहारी दास बढ़ भागी अतिय नुरागी की बनी जाई",
+      "matchedCanonical": false,
+      "similarity": 0.23
+    },
+    {
+      "startSec": 111.06,
+      "endSec": 118.82,
+      "devanagari": "चस्मा नित्य बिहार कौ, दियौ बिहारिनि मोहि।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 119.72,
+      "endSec": 127.02,
+      "devanagari": "भई प्रेति परतित उर अंतर लेनो जोही",
+      "matchedCanonical": false,
+      "similarity": 0.15
+    },
+    {
+      "startSec": 127.35,
+      "endSec": 136.35,
+      "devanagari": "अंकर लीनो जोही, निरंकर निजधन पाया, सुक नारद रसरीती,",
+      "matchedCanonical": false,
+      "similarity": 0.3
+    },
+    {
+      "startSec": 138.86,
+      "endSec": 147.86,
+      "devanagari": "प्रगट परिपूरण ससना, प्रेव पियोस नस्रवे, भाग रुपी",
+      "matchedCanonical": false,
+      "similarity": 0.23
+    },
+    {
+      "startSec": 148.92,
+      "endSec": 151.02,
+      "devanagari": "बिनो चस्मा,",
+      "matchedCanonical": false,
+      "similarity": 0.22
+    },
+    {
+      "startSec": 151.48,
+      "endSec": 160.48,
+      "devanagari": "परम पावन करुवा कौ पानी, जाके पियत हृदय में आवत मोहन राधारानी।",
+      "matchedCanonical": true,
+      "similarity": 0.93
+    },
+    {
+      "startSec": 164.92,
+      "endSec": 167.1,
+      "devanagari": "परम पावन करुवा कौ पानी, जाके पियत हृदय में आवत मोहन राधारानी।",
+      "matchedCanonical": true,
+      "similarity": 0.76
+    },
+    {
+      "startSec": 167.32,
+      "endSec": 175.1,
+      "devanagari": "आनुभव प्रकट होत क्रिणा को मोध बिनोध कहानी",
+      "matchedCanonical": false,
+      "similarity": 0.24
+    },
+    {
+      "startSec": 175.82,
+      "endSec": 182.98,
+      "devanagari": "भगवतरसिक निकुंज महल की तेहल मिले मनमानी",
+      "matchedCanonical": false,
+      "similarity": 0.28
+    },
+    {
+      "startSec": 183.49,
+      "endSec": 191.8,
+      "devanagari": "परम पावन करुवा कौ पानी, जाके पियत हृदय में आवत मोहन राधारानी।",
+      "matchedCanonical": true,
+      "similarity": 0.83
+    },
+    {
+      "startSec": 191.92,
+      "endSec": 199.36,
+      "devanagari": "सोवी रजबासि शोवनियानी",
+      "matchedCanonical": false,
+      "similarity": 0.3
+    },
+    {
+      "startSec": 199.48,
+      "endSec": 207,
+      "devanagari": "मगवत रशिक निकुंज महल की तहल मिले मनवाने",
+      "matchedCanonical": false,
+      "similarity": 0.31
+    }
+  ]
+}

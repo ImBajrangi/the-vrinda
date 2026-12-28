@@ -20,6 +20,9 @@ import {
   RotateCcw,
 } from 'lucide-react';
 import { transliterateDevanagari } from '../../utils/transliterate';
+import { IndicScriptSwitcher } from '../common/IndicScriptSwitcher';
+import { useIndicScript } from '../../hooks/useIndicScript';
+import { formatNumeralsForScript, type IndicScriptId } from '../../utils/indicScript';
 import { SacredDatabase } from '../../services/sacredDatabase';
 import { useSidebarState } from '../../hooks/useSidebarState';
 import { getEpicDarshanVisual, getEpicChapterVariations, getSaintPortrait } from '../../services/devotionalVisuals';
@@ -158,6 +161,8 @@ interface EpicShlokaCardProps {
   verseTerm: string;
   fontSize: 'sm' | 'md' | 'lg' | 'xl';
   showRoman: boolean;
+  indicScript: IndicScriptId;
+  tamilSuperscripts: boolean;
   isActive: boolean;
   isBookmarked: boolean;
   isPurportOpen: boolean;
@@ -181,6 +186,8 @@ const EpicShlokaCard = memo<EpicShlokaCardProps>(({
   verseTerm,
   fontSize,
   showRoman,
+  indicScript,
+  tamilSuperscripts,
   isActive,
   isBookmarked,
   isPurportOpen,
@@ -285,6 +292,8 @@ const EpicShlokaCard = memo<EpicShlokaCardProps>(({
                 metaColor: 'text-[#92400E]'
               }}
               hideToolbar={true}
+              script={indicScript}
+              tamilSuperscripts={tamilSuperscripts}
             />
             {showRoman && (v.linesDevanagari?.length ?? 0) > 0 && (
               <div className="mt-2.5 pt-2 text-center space-y-1 text-xs sm:text-sm font-serif italic text-neutral-600">
@@ -299,7 +308,7 @@ const EpicShlokaCard = memo<EpicShlokaCardProps>(({
             {pad.verses.length > 1 && (
               <div className="flex items-center justify-center my-3 select-none">
                 <span className="font-serif font-bold text-xs tracking-widest text-[#92400E]">
-                  ॥ {formatDevanagariNumerals(v.stanzaNumber || vIdx + 1)} ॥
+                  ॥ {formatNumeralsForScript(v.stanzaNumber || vIdx + 1, indicScript)} ॥
                 </span>
               </div>
             )}
@@ -384,6 +393,7 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
   const [activePurportId, setActivePurportId] = useState<string | null>(null);
   const [bookmarkRecords, setBookmarkRecords] = useState<SacredBookmarkRecord[]>(() => getBookmarksSync());
   const [bookmarkedIds, setBookmarkedIds] = useState<string[]>(() => getBookmarksSync().map((r) => r.id));
+  const { script: indicScript, tamilSuperscripts } = useIndicScript();
   const [fontSize, setFontSize] = useState<'sm' | 'md' | 'lg' | 'xl'>('md');
   const [showRoman, setShowRoman] = useState<boolean>(false);
   const [paperTone, setPaperTone] = useState<'porcelain' | 'chandan'>('porcelain');
@@ -2038,6 +2048,8 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
                   ))}
                 </div>
 
+                <IndicScriptSwitcher />
+
                 <button
                   type="button"
                   onClick={() => setShowRoman((v) => !v)}
@@ -2159,6 +2171,7 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
 
             <div className="flex items-center justify-between gap-2 overflow-x-auto no-scrollbar pt-0.5">
               <div className="flex items-center gap-1.5 shrink-0">
+                <IndicScriptSwitcher variant="compact" />
                 <button
                   type="button"
                   onClick={() => setShowRoman((v) => !v)}
@@ -2302,6 +2315,8 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
                             metaColor: 'text-[#92400E]',
                           }}
                           hideToolbar={true}
+                          script={indicScript}
+                          tamilSuperscripts={tamilSuperscripts}
                         />
                         {showRoman && (stanza.linesDevanagari?.length ?? 0) > 0 && (
                           <div className="text-xs sm:text-sm text-amber-900/80 font-serif italic space-y-1 pt-1">
@@ -2387,6 +2402,8 @@ export const MahagranthReader: React.FC<MahagranthReaderProps> = ({
                     verseTerm={currentEpicConfig.verseTerm}
                     fontSize={fontSize}
                     showRoman={showRoman}
+                    indicScript={indicScript}
+                    tamilSuperscripts={tamilSuperscripts}
                     isActive={activeVerseId === pad.id}
                     isBookmarked={bookmarkMatchesPadId(bookmarkRecords, [pad.id, pad.slug]) || bookmarkedIds.includes(pad.id)}
                     isPurportOpen={activePurportId === pad.id}

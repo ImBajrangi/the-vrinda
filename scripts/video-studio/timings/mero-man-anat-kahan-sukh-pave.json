@@ -1,0 +1,122 @@
+{
+  "slug": "mero-man-anat-kahan-sukh-pave",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 184.72,
+  "alignedAt": "2026-12-24T15:51:14.058Z",
+  "cueCount": 16,
+  "canonicalMatchCount": 15,
+  "cues": [
+    {
+      "startSec": 11.64,
+      "endSec": 19.14,
+      "devanagari": "मेरो मन अनत कहां सुख पावै।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 25.4,
+      "endSec": 32.9,
+      "devanagari": "मेरो मन अनत कहां सुख पावै।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 33.32,
+      "endSec": 42.32,
+      "devanagari": "जैसे उड़ि जहाज कौ पंछी, पुनि जहाज पै आवै॥",
+      "matchedCanonical": true,
+      "similarity": 0.93
+    },
+    {
+      "startSec": 56.69,
+      "endSec": 64.19,
+      "devanagari": "कमलनैन कौ छांड़ि महातम, और देव को ध्यावै।",
+      "matchedCanonical": true,
+      "similarity": 0.99
+    },
+    {
+      "startSec": 64.74,
+      "endSec": 67.62,
+      "devanagari": "कमलनैन कौ छांड़ि महातम, और देव को ध्यावै।",
+      "matchedCanonical": true,
+      "similarity": 0.77
+    },
+    {
+      "startSec": 67.74,
+      "endSec": 76.74,
+      "devanagari": "मेरो मन अनत कहां सुख पावै।",
+      "matchedCanonical": true,
+      "similarity": 0.96
+    },
+    {
+      "startSec": 81.39,
+      "endSec": 88.78,
+      "devanagari": "परमगंग कों छांड़ि पियासो, दुर्मति कूप खनावै॥",
+      "matchedCanonical": true,
+      "similarity": 0.87
+    },
+    {
+      "startSec": 89.11,
+      "endSec": 95.56,
+      "devanagari": "परमगंग कों छांड़ि पियासो, दुर्मति कूप खनावै॥",
+      "matchedCanonical": true,
+      "similarity": 0.87
+    },
+    {
+      "startSec": 96.36,
+      "endSec": 101.26,
+      "devanagari": "परमगंग कों छांड़ि पियासो, दुर्मति कूप खनावै॥",
+      "matchedCanonical": true,
+      "similarity": 0.46
+    },
+    {
+      "startSec": 101.82,
+      "endSec": 109.45,
+      "devanagari": "जिन मधुकर अंबुज-रस चाख्यौ, क्यों करील-फल खावै।",
+      "matchedCanonical": true,
+      "similarity": 0.85
+    },
+    {
+      "startSec": 109.57,
+      "endSec": 115.21,
+      "devanagari": "जिन मधुकर अंबुज-रस चाख्यौ, क्यों करील-फल खावै।",
+      "matchedCanonical": true,
+      "similarity": 0.83
+    },
+    {
+      "startSec": 115.33,
+      "endSec": 122.36,
+      "devanagari": "जिन मधुकर अंबुज-रस चाख्यौ, क्यों करील-फल खावै।",
+      "matchedCanonical": true,
+      "similarity": 0.83
+    },
+    {
+      "startSec": 122.48,
+      "endSec": 131.48,
+      "devanagari": "मेरो मन अनत कहां सुख पावै।",
+      "matchedCanonical": true,
+      "similarity": 0.96
+    },
+    {
+      "startSec": 135.87,
+      "endSec": 144.87,
+      "devanagari": "सूरदास, प्रभु कामधेनु तजि, छेरी कौन दुहावै॥",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 155.5,
+      "endSec": 163,
+      "devanagari": "मेरो मन अनत कहां सुख पावै।",
+      "matchedCanonical": true,
+      "similarity": 0.96
+    },
+    {
+      "startSec": 179.48,
+      "endSec": 183.5,
+      "devanagari": "कर दो कर दो",
+      "matchedCanonical": false,
+      "similarity": 0.09
+    }
+  ]
+}

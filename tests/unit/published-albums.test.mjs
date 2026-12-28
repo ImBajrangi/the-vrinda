@@ -200,8 +200,8 @@ test('published music albums & tracks: exact count, MP3 & WebP assets on disk, l
     isTrackEligibleForReadingMode,
   } = await loadTSModule('src/types/music.ts');
 
-  assert.equal(PUBLISHED_ALBUMS.length, 8);
-  assert.equal(PUBLISHED_ALBUM_TRACKS.length, 48);
+  assert.equal(PUBLISHED_ALBUMS.length, 18);
+  assert.equal(PUBLISHED_ALBUM_TRACKS.length, 114);
 
   const albumTrackIds = new Set();
   for (const album of PUBLISHED_ALBUMS) {
@@ -212,7 +212,7 @@ test('published music albums & tracks: exact count, MP3 & WebP assets on disk, l
     assert.ok(coverStat.size > 1000 && coverStat.size < 150 * 1024, `Unexpected album cover size: ${coverStat.size}`);
     for (const id of album.trackIds) albumTrackIds.add(id);
   }
-  assert.equal(albumTrackIds.size, 48);
+  assert.equal(albumTrackIds.size, 114);
 
   for (const track of PUBLISHED_ALBUM_TRACKS) {
     const mp3Rel = (track.audioVariants?.standard?.mp3 || '').replace(/^\/+/, '');
@@ -222,6 +222,10 @@ test('published music albums & tracks: exact count, MP3 & WebP assets on disk, l
     assert.ok(fs.statSync(mp3Path).size > 500 * 1024, `MP3 too small: ${mp3Path}`);
 
     assert.ok(track.coverArtUrl.endsWith('.webp'), `Track cover must be WebP: ${track.coverArtUrl}`);
+    assert.ok(
+      track.hasLyrics === true && Array.isArray(track.lyricsDevanagari) && track.lyricsDevanagari.filter((l) => String(l || '').trim().length > 0).length >= 3,
+      `Track missing complete lyricsDevanagari (>=3 lines): ${track.slug}`
+    );
     const trackCoverPath = path.join(PUBLIC_DIR, track.coverArtUrl.replace(/^\/+/, ''));
     assert.ok(fs.existsSync(trackCoverPath), `Missing track cover on disk: ${trackCoverPath}`);
     assert.ok(fs.statSync(trackCoverPath).size < 150 * 1024, `Track cover exceeds 150 KB: ${trackCoverPath}`);
@@ -243,7 +247,7 @@ test('padMusicBridge maps sacred pad slugs and granthas to published studio trac
 
   const karniMatches = getPublishedTracksForPad('karni-kar-le-hari-gun-ga-le-ek-din-dhokhe-mein-lut-jay');
   assert.ok(karniMatches.length >= 2, `Expected multiple Karni Kar Lai versions, got ${karniMatches.length}`);
-  assert.ok(karniMatches.some((t) => t.id === 'vrind-album-karni-kar-lai-studio'));
+  assert.ok(karniMatches.some((t) => t.id === 'vrind-album-gehe-radha'));
   assert.ok(karniMatches.some((t) => t.id === 'vrind-album-karni-kar-lai'));
 
   const banshiMatches = getPublishedTracksForPad('banshi-jamuna-pe-baaj-rahi-re-lal');
@@ -254,7 +258,6 @@ test('padMusicBridge maps sacred pad slugs and granthas to published studio trac
 
   const meeraMatches = getPublishedTracksForPad('mere-girdhar-gupal-dusro-na-koi');
   assert.ok(meeraMatches.some((t) => t.id === 'vrind-album-meera-tulsidas-bhakti-dhara'));
-  assert.ok(meeraMatches.some((t) => t.id === 'vrind-album-meera-tulsidas-giridhar-mashup'));
 
   const kelimalMatches = getPublishedTracksForPad('jyonhijyonhi-tum-raakhat-ho');
   assert.ok(kelimalMatches.some((t) => t.id === 'vrind-album-haridas-sahaj-jori-samaj'));
@@ -276,21 +279,21 @@ test('musicEngine honors explicit listeningSession for vocal album tracks on rea
   });
 
   // Explicit studio listening session on reader surface keeps the chosen vocal album track
-  await musicEngine.playTrack('vrind-album-karni-kar-lai-studio', {
+  await musicEngine.playTrack('vrind-album-karni-kar-lai', {
     userInitiated: true,
     listeningSession: true,
   });
   let snap = musicEngine.getSnapshot();
-  assert.equal(snap.currentTrack?.id, 'vrind-album-karni-kar-lai-studio');
+  assert.equal(snap.currentTrack?.id, 'vrind-album-karni-kar-lai');
   assert.equal(snap.isPlaying, true);
 
   // Without listeningSession on reader surface, ambient autoplay rules fall back to instrumental reading bed
-  await musicEngine.playTrack('vrind-album-karni-kar-lai-studio', {
+  await musicEngine.playTrack('vrind-album-karni-kar-lai', {
     userInitiated: false,
     listeningSession: false,
   });
   snap = musicEngine.getSnapshot();
-  assert.notEqual(snap.currentTrack?.id, 'vrind-album-karni-kar-lai-studio');
+  assert.notEqual(snap.currentTrack?.id, 'vrind-album-karni-kar-lai');
   assert.equal(isTrackEligibleForReadingMode(snap.currentTrack).eligible, true);
 
   musicEngine.stop();

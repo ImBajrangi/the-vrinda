@@ -1,0 +1,241 @@
+{
+  "slug": "shri-yamunashtakam-vallabhacharya-8v",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 258.08,
+  "alignedAt": "2026-12-25T16:30:54.460Z",
+  "cueCount": 33,
+  "canonicalMatchCount": 6,
+  "cues": [
+    {
+      "startSec": 8.38,
+      "endSec": 15.77,
+      "devanagari": "नमामि यमुनामहं सकलसिद्धिहेतुं मुदा, मुरारिपदपङ्कजस्फुरदमन्दरेणूत्कटाम्।",
+      "matchedCanonical": true,
+      "similarity": 0.68
+    },
+    {
+      "startSec": 15.89,
+      "endSec": 24.64,
+      "devanagari": "नमामि यमुनामहं सकलसिद्धिहेतुं मुदा, मुरारिपदपङ्कजस्फुरदमन्दरेणूत्कटाम्।",
+      "matchedCanonical": true,
+      "similarity": 0.56
+    },
+    {
+      "startSec": 25.12,
+      "endSec": 32.35,
+      "devanagari": "तटस्थनवकाननप्रकटमोदपुष्पाम्बुना, सुरासुरसुपूजितस्मरपितुः श्रियं बिभ्रतीम्॥",
+      "matchedCanonical": true,
+      "similarity": 0.77
+    },
+    {
+      "startSec": 32.47,
+      "endSec": 38.73,
+      "devanagari": "तटस्थनवकाननप्रकटमोदपुष्पाम्बुना, सुरासुरसुपूजितस्मरपितुः श्रियं बिभ्रतीम्॥",
+      "matchedCanonical": true,
+      "similarity": 0.47
+    },
+    {
+      "startSec": 38.85,
+      "endSec": 44.8,
+      "devanagari": "कलिन्दगिरिमस्तके पतदमन्दपूरोज्ज्वला, विलासगमनोल्लसत्प्रकटगण्डशैलोन्नता।",
+      "matchedCanonical": true,
+      "similarity": 0.64
+    },
+    {
+      "startSec": 45.01,
+      "endSec": 50.61,
+      "devanagari": "कलिन्दगिरिमस्तके पतदमन्दपूरोज्ज्वला, विलासगमनोल्लसत्प्रकटगण्डशैलोन्नता।",
+      "matchedCanonical": true,
+      "similarity": 0.53
+    },
+    {
+      "startSec": 50.73,
+      "endSec": 56.61,
+      "devanagari": "सघोशगति दंतुरा समधिरूढ दोलो तमा",
+      "matchedCanonical": false,
+      "similarity": 0.19
+    },
+    {
+      "startSec": 56.73,
+      "endSec": 63.72,
+      "devanagari": "मुकुंदर दिवधिनी जयति पत्म वन्धो सुचा",
+      "matchedCanonical": false,
+      "similarity": 0.15
+    },
+    {
+      "startSec": 64.62,
+      "endSec": 72.34,
+      "devanagari": "भुवं भुवन पावनी मधिगतामने कस्वनै",
+      "matchedCanonical": false,
+      "similarity": 0.16
+    },
+    {
+      "startSec": 72.67,
+      "endSec": 81.67,
+      "devanagari": "प्रिया भिरिव सेविता, शुकमयूरहन सादिभिहि, तरंग भुजकंकन,",
+      "matchedCanonical": false,
+      "similarity": 0.3
+    },
+    {
+      "startSec": 83.3,
+      "endSec": 90.92,
+      "devanagari": "प्रकट मुप्ति कावा दुका, नितंबटट सुन्दरीम, नमतक्रिश्न",
+      "matchedCanonical": false,
+      "similarity": 0.3
+    },
+    {
+      "startSec": 91.22,
+      "endSec": 92.82,
+      "devanagari": "तुरिय प्रिया,",
+      "matchedCanonical": false,
+      "similarity": 0.1
+    },
+    {
+      "startSec": 93.04,
+      "endSec": 99.83,
+      "devanagari": "अनन्त गुण भूशिते, शिव विरंचि देवस्तुते, घना घन",
+      "matchedCanonical": false,
+      "similarity": 0.18
+    },
+    {
+      "startSec": 100.02,
+      "endSec": 107.58,
+      "devanagari": "निभे सदा, धुव पराशरा भीष्टदे, विशुद्ध मथुरातते,",
+      "matchedCanonical": false,
+      "similarity": 0.3
+    },
+    {
+      "startSec": 107.7,
+      "endSec": 115.19,
+      "devanagari": "सकल गोप गोपी व्रते, तृपाज रधी संश्रिते, मामा मना",
+      "matchedCanonical": false,
+      "similarity": 0.18
+    },
+    {
+      "startSec": 115.31,
+      "endSec": 117.44,
+      "devanagari": "सुखं भावता",
+      "matchedCanonical": false,
+      "similarity": 0.17
+    },
+    {
+      "startSec": 123.73,
+      "endSec": 132.73,
+      "devanagari": "याया चरण पत्मजा मुररी पो प्रियं भावुका",
+      "matchedCanonical": false,
+      "similarity": 0.3
+    },
+    {
+      "startSec": 135.69,
+      "endSec": 144.4,
+      "devanagari": "समाग मन तो भवत सकल सिधिदा सेवता",
+      "matchedCanonical": false,
+      "similarity": 0.27
+    },
+    {
+      "startSec": 144.71,
+      "endSec": 152.25,
+      "devanagari": "तया सद्रिशता मियात कमल जास पत्मी बया",
+      "matchedCanonical": false,
+      "similarity": 0.3
+    },
+    {
+      "startSec": 152.37,
+      "endSec": 158.84,
+      "devanagari": "हरिप्रियकलिंदया मनसिमे सदास्थियता",
+      "matchedCanonical": false,
+      "similarity": 0.22
+    },
+    {
+      "startSec": 159.04,
+      "endSec": 167.7,
+      "devanagari": "नमोस्तुयमुने सदा तवचरित्रमत्यत्भुतं नजातुयमयातना",
+      "matchedCanonical": false,
+      "similarity": 0.25
+    },
+    {
+      "startSec": 168.14,
+      "endSec": 176.72,
+      "devanagari": "भवतितेपयपानतह यमोपिभगिनी सुतान कथमुहंति दुष्टानति",
+      "matchedCanonical": false,
+      "similarity": 0.27
+    },
+    {
+      "startSec": 177.03,
+      "endSec": 184.79,
+      "devanagari": "प्रियो भवति सेवना तवहरेर यथा घूपिकार",
+      "matchedCanonical": false,
+      "similarity": 0.26
+    },
+    {
+      "startSec": 184.91,
+      "endSec": 191.78,
+      "devanagari": "मामास्तु तवसनिधाउ तनुनवत्व मेतावता",
+      "matchedCanonical": false,
+      "similarity": 0.32
+    },
+    {
+      "startSec": 192.26,
+      "endSec": 197.88,
+      "devanagari": "नदुर्लबत मारतिर् मुररिपाउ मुकुन्दप्रिये",
+      "matchedCanonical": false,
+      "similarity": 0.34
+    },
+    {
+      "startSec": 198.08,
+      "endSec": 204.1,
+      "devanagari": "अतोस्तु तवलालना सुरधुनी परमसंगमार",
+      "matchedCanonical": false,
+      "similarity": 0.33
+    },
+    {
+      "startSec": 204.47,
+      "endSec": 212.21,
+      "devanagari": "दवाईव भुविकीर्थिता नतुकदापे तस्याइस प्रोहा",
+      "matchedCanonical": false,
+      "similarity": 0.25
+    },
+    {
+      "startSec": 212.33,
+      "endSec": 218.63,
+      "devanagari": "स्कुतिम्तव करोतितः कमल जासपत्नित्थिये",
+      "matchedCanonical": false,
+      "similarity": 0.22
+    },
+    {
+      "startSec": 218.75,
+      "endSec": 224.63,
+      "devanagari": "हरेर्यदनु सेवया भवति सुख्यमा मोक्षता",
+      "matchedCanonical": false,
+      "similarity": 0.34
+    },
+    {
+      "startSec": 224.75,
+      "endSec": 230.63,
+      "devanagari": "कियम्तव सुधाईवतं कथयते कृपामात्मना",
+      "matchedCanonical": false,
+      "similarity": 0.23
+    },
+    {
+      "startSec": 230.75,
+      "endSec": 239.58,
+      "devanagari": "क्रिपा भवतु सामाई लसद पेलवाते मति ही",
+      "matchedCanonical": false,
+      "similarity": 0.31
+    },
+    {
+      "startSec": 240.09,
+      "endSec": 245.68,
+      "devanagari": "लसद पेलवाते मति ही",
+      "matchedCanonical": false,
+      "similarity": 0.21
+    },
+    {
+      "startSec": 246.29,
+      "endSec": 252.5,
+      "devanagari": "लसद पेलवाते मति ही",
+      "matchedCanonical": false,
+      "similarity": 0.21
+    }
+  ]
+}

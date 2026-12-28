@@ -1,0 +1,101 @@
+{
+  "slug": "shiv-tandav-meter-devanagari-studio",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 217.77,
+  "alignedAt": "2026-12-24T15:25:43.613Z",
+  "cueCount": 13,
+  "canonicalMatchCount": 12,
+  "cues": [
+    {
+      "startSec": 12.48,
+      "endSec": 19.98,
+      "devanagari": "जटाटवीगलज्जलप्रवाहपावितस्थले",
+      "matchedCanonical": true,
+      "similarity": 0.98
+    },
+    {
+      "startSec": 20.29,
+      "endSec": 29.29,
+      "devanagari": "गलेऽवलम्ब्य लम्बितां भुजङ्गतुङ्गमालिकाम् ।",
+      "matchedCanonical": true,
+      "similarity": 0.73
+    },
+    {
+      "startSec": 37.76,
+      "endSec": 45.26,
+      "devanagari": "डमड्डमड्डमड्डमन्निनादवड्डमर्वयं",
+      "matchedCanonical": true,
+      "similarity": 0.73
+    },
+    {
+      "startSec": 45.58,
+      "endSec": 50.2,
+      "devanagari": "चकार चण्डताण्डवं तनोतु नः शिवः शिवम् ॥",
+      "matchedCanonical": true,
+      "similarity": 0.44
+    },
+    {
+      "startSec": 62.76,
+      "endSec": 70.26,
+      "devanagari": "बाजे रे डमरू कैलाश पै, नाचे रे मन भाव से,",
+      "matchedCanonical": true,
+      "similarity": 0.73
+    },
+    {
+      "startSec": 72.51,
+      "endSec": 80.04,
+      "devanagari": "बाजे रे डमरू कैलाश पै, नाचे रे मन भाव से,",
+      "matchedCanonical": true,
+      "similarity": 0.42
+    },
+    {
+      "startSec": 118.1,
+      "endSec": 125.6,
+      "devanagari": "जटाकटाहसम्भ्रमभ्रमन्निलिम्पनिर्झरी",
+      "matchedCanonical": true,
+      "similarity": 0.72
+    },
+    {
+      "startSec": 125.91,
+      "endSec": 134.91,
+      "devanagari": "विलोलवीचिवल्लरीविराजमानमूर्धनि ।",
+      "matchedCanonical": true,
+      "similarity": 0.88
+    },
+    {
+      "startSec": 139.24,
+      "endSec": 144.68,
+      "devanagari": "धगद्धगद्धगज्ज्वलल्ललाटपट्टपावके",
+      "matchedCanonical": true,
+      "similarity": 0.79
+    },
+    {
+      "startSec": 144.8,
+      "endSec": 153.8,
+      "devanagari": "किशोरचन्द्रशेखरे रतिः प्रतिक्षणं मम ॥",
+      "matchedCanonical": true,
+      "similarity": 0.88
+    },
+    {
+      "startSec": 167.28,
+      "endSec": 174.68,
+      "devanagari": "बाजे रे डमरू कैलाश पै, नाचे रे मन भाव से,",
+      "matchedCanonical": true,
+      "similarity": 0.83
+    },
+    {
+      "startSec": 174.8,
+      "endSec": 179.8,
+      "devanagari": "बाजे रे डमरू कैलाश पै, नाचे रे मन भाव से,",
+      "matchedCanonical": true,
+      "similarity": 0.8
+    },
+    {
+      "startSec": 204.8,
+      "endSec": 213.8,
+      "devanagari": "कर दो कर दो कर दो कर दो",
+      "matchedCanonical": false,
+      "similarity": 0.12
+    }
+  ]
+}

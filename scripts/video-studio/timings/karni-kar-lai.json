@@ -1,0 +1,101 @@
+{
+  "slug": "karni-kar-lai",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 171.86,
+  "alignedAt": "2026-12-24T15:30:18.383Z",
+  "cueCount": 13,
+  "canonicalMatchCount": 3,
+  "cues": [
+    {
+      "startSec": 19.44,
+      "endSec": 26.94,
+      "devanagari": "करनी कर लै, हरि गुन गा लै, एक दिन धोखे में लुट जाय ।",
+      "matchedCanonical": true,
+      "similarity": 1.01
+    },
+    {
+      "startSec": 27.46,
+      "endSec": 36.46,
+      "devanagari": "यह संसार रैन का सुपना, यहाँ नहीं कोई है अपना,",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 52.36,
+      "endSec": 59.84,
+      "devanagari": "बंदे तेरी जूठी कल्पना अगिन माही जरी जाए करनी करनी",
+      "matchedCanonical": false,
+      "similarity": 0.24
+    },
+    {
+      "startSec": 59.96,
+      "endSec": 68.46,
+      "devanagari": "माया में लिपटयो तु बंदा",
+      "matchedCanonical": false,
+      "similarity": 0.07
+    },
+    {
+      "startSec": 69.37,
+      "endSec": 75.42,
+      "devanagari": "आवे गो जब जम कव फंदा",
+      "matchedCanonical": false,
+      "similarity": 0.12
+    },
+    {
+      "startSec": 75.54,
+      "endSec": 79.76,
+      "devanagari": "हाथ पसारे जा",
+      "matchedCanonical": false,
+      "similarity": 0.09
+    },
+    {
+      "startSec": 79.88,
+      "endSec": 87.1,
+      "devanagari": "करनी करनी",
+      "matchedCanonical": false,
+      "similarity": 0.25
+    },
+    {
+      "startSec": 95.2,
+      "endSec": 102.7,
+      "devanagari": "जिस मालिक ने पैदा किया उसका नाम कभी ना लिया",
+      "matchedCanonical": false,
+      "similarity": 0.15
+    },
+    {
+      "startSec": 114,
+      "endSec": 121.5,
+      "devanagari": "भूखे को भोजन नहीं दिया अन्त समय पच्छिता करनी करनी",
+      "matchedCanonical": false,
+      "similarity": 0.18
+    },
+    {
+      "startSec": 129.44,
+      "endSec": 136.94,
+      "devanagari": "तू जाने यह घर के मेरे सिगरे बैरी बन जाए तेरे",
+      "matchedCanonical": false,
+      "similarity": 0.11
+    },
+    {
+      "startSec": 137.33,
+      "endSec": 146.33,
+      "devanagari": "“चन्द्रसखी” भज बालकृष्ण छबि, हरि चरनन चित लाय ॥",
+      "matchedCanonical": true,
+      "similarity": 0.79
+    },
+    {
+      "startSec": 155,
+      "endSec": 162.5,
+      "devanagari": "करने करने, करने, करने",
+      "matchedCanonical": false,
+      "similarity": 0.25
+    },
+    {
+      "startSec": 167.16,
+      "endSec": 171.86,
+      "devanagari": "प्रवारी प्रवारी प्रवारी",
+      "matchedCanonical": false,
+      "similarity": 0
+    }
+  ]
+}

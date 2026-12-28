@@ -1,0 +1,59 @@
+{
+  "slug": "haridas-sahaj-jori-samaj-clean",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 104.68,
+  "alignedAt": "2026-12-24T15:36:54.058Z",
+  "cueCount": 7,
+  "canonicalMatchCount": 7,
+  "cues": [
+    {
+      "startSec": 9.5,
+      "endSec": 17,
+      "devanagari": "माई री सहज जोरी प्रगट भई, जु रंग की गौर स्याम घन दामिनि जैसें।",
+      "matchedCanonical": true,
+      "similarity": 0.73
+    },
+    {
+      "startSec": 17.78,
+      "endSec": 26.78,
+      "devanagari": "माई री सहज जोरी प्रगट भई, जु रंग की गौर स्याम घन दामिनि जैसें।",
+      "matchedCanonical": true,
+      "similarity": 0.67
+    },
+    {
+      "startSec": 58.26,
+      "endSec": 65.76,
+      "devanagari": "प्रथमहूँ हुती अबहूँ आगे हूँ, रहिहै न टरिहै तैसें।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 66.04,
+      "endSec": 75.04,
+      "devanagari": "अंग अंग की उजराई सुघराई, चतुराई सुंदरता ऐसें।",
+      "matchedCanonical": true,
+      "similarity": 0.87
+    },
+    {
+      "startSec": 77.79,
+      "endSec": 83.82,
+      "devanagari": "श्रीहरिदास के स्वामी स्यामा कुंजबिहारी सम वैस वैसें ॥",
+      "matchedCanonical": true,
+      "similarity": 0.81
+    },
+    {
+      "startSec": 83.94,
+      "endSec": 89.4,
+      "devanagari": "श्रीहरिदास के स्वामी स्यामा कुंजबिहारी सम वैस वैसें ॥",
+      "matchedCanonical": true,
+      "similarity": 0.62
+    },
+    {
+      "startSec": 89.52,
+      "endSec": 97.5,
+      "devanagari": "श्रीहरिदास के स्वामी स्यामा कुंजबिहारी सम वैस वैसें ॥",
+      "matchedCanonical": true,
+      "similarity": 0.62
+    }
+  ]
+}

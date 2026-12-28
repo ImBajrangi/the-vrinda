@@ -1,0 +1,712 @@
+{
+  "project": "batch-antim-shwas-bhajan-aatur-karo-kirtan",
+  "mood": "mehfil_shama",
+  "alignmentSource": "whisper-cpp-large-v3-turbo-metal",
+  "title": "वृन्दोपनिषद् — अन्तिम श्वास — भजन आतुर करो × चोला बेकाम • १०८ BPM",
+  "brand": {
+    "nameDevanagari": "वृन्दोपनिषद्",
+    "nameLatin": "VRINDOPNISHAD",
+    "motto": "वृन्दावन नित्य निकुंज रस",
+    "url": "BHAV.VRINDOPNISHAD.IN",
+    "officialLogoPath": "public/assets/icons/official-logo.svg"
+  },
+  "specs": {
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": "16:9",
+    "anamorphicLetterbox": {
+      "enabled": false,
+      "barHeightPx": 0,
+      "activeWidth": 1920,
+      "activeHeight": 1080,
+      "barColor": "#000000"
+    },
+    "fps": 24,
+    "durationSeconds": 253.8,
+    "totalFrames": 6091,
+    "cinemaStyle": "poetic-silk",
+    "ragaWhisper": "राग भैरवी • श्री अग्रदास जी एवं रूप कुँवरि जी",
+    "watermark": {
+      "logoPath": "public/assets/icons/official-logo.svg",
+      "text": "वृन्दोपनिषद्",
+      "position": "top-left-inside-active-frame",
+      "borderless": true,
+      "topPx": 32,
+      "leftPx": 40,
+      "inkColorOnLight": "#241914",
+      "inkColorOnDark": "#FFF4E0",
+      "opacity": 0.62,
+      "alwaysVisibleOnScenes": true
+    }
+  },
+  "typography": {
+    "displayDevanagari": {
+      "fontFamily": "'Rozha One', 'Noto Serif Devanagari', serif",
+      "googleFont": "Rozha+One"
+    },
+    "verseDevanagari": {
+      "fontFamily": "'Laila', 'Noto Serif Devanagari', serif",
+      "googleFont": "Laila:wght@400;500;600;700",
+      "fontSizeRangePx": [
+        46,
+        50
+      ]
+    },
+    "cinematicSerif": {
+      "fontFamily": "'Cinzel', 'Playfair Display', Georgia, serif",
+      "googleFont": "Cinzel:wght@400;500;600"
+    }
+  },
+  "globalEffects": {
+    "filmGrain": {
+      "enabled": false
+    },
+    "dustParticles": {
+      "enabled": false
+    },
+    "foregroundBlurredFoliage": {
+      "enabled": false
+    },
+    "shiningJugnus": {
+      "enabled": true,
+      "mode": "moonlit-jugnus",
+      "count": 6,
+      "blendMode": "screen",
+      "coreColor": "#FFF8DC",
+      "haloColors": [
+        "rgba(254, 240, 138, 0.52)",
+        "rgba(245, 180, 60, 0.16)",
+        "rgba(245, 180, 60, 0)"
+      ],
+      "sizePxRange": [
+        2,
+        4.5
+      ],
+      "daylightSuppression": false,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    },
+    "driftingLeavesAndPetals": {
+      "enabled": true,
+      "count": 4,
+      "types": [
+        "lotus-petal"
+      ],
+      "colors": [
+        "#FDE68A",
+        "#E2E8F0"
+      ],
+      "opacityRange": [
+        0.16,
+        0.28
+      ],
+      "noGiantBlobs": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    }
+  },
+  "audio": {
+    "primaryTrack": {
+      "path": "public/audio/radha-yugal-naam-mahakirtan/w7-05-antim-shwas-radha-naam-kirtan.mp3",
+      "trackStartOffsetSeconds": 0,
+      "timelineStartSeconds": 3.4,
+      "timelineEndSeconds": 248.6,
+      "gain": 0.94,
+      "fadeInSeconds": 0.35,
+      "fadeOutSeconds": 1.8
+    }
+  },
+  "cues": [
+    {
+      "id": "cue-01",
+      "startSec": 12.67,
+      "endSec": 20.17,
+      "devanagari": "‘अग्र’ भजन आतुर करो,\nजौ लौं पंजर श्वास।"
+    },
+    {
+      "id": "cue-02",
+      "startSec": 20.66,
+      "endSec": 28.58,
+      "devanagari": "राधे राधे श्यामा श्याम,\nभजिये श्यामा श्याम॥"
+    },
+    {
+      "id": "cue-03",
+      "startSec": 29.42,
+      "endSec": 38.42,
+      "devanagari": "‘अग्र’ भजन आतुर करो,\nजौ लौं पंजर श्वास।"
+    },
+    {
+      "id": "cue-04",
+      "startSec": 43.2,
+      "endSec": 46.78,
+      "devanagari": "नदी किनारे रूखरा,\nजब कब होय विनास॥"
+    },
+    {
+      "id": "cue-05",
+      "startSec": 47.52,
+      "endSec": 56.52,
+      "devanagari": "भजन बिन है चोला बेकाम।"
+    },
+    {
+      "id": "cue-06",
+      "startSec": 59.71,
+      "endSec": 65.2,
+      "devanagari": "बिन हरि भजन पवित्र न\nह्वैहै, धोवौ आठौ याम॥"
+    },
+    {
+      "id": "cue-07",
+      "startSec": 65.34,
+      "endSec": 74.34,
+      "devanagari": "काया छोड़ हंस उड़ि जैहै,\nपड़ो रहै धन धाम।"
+    },
+    {
+      "id": "cue-08",
+      "startSec": 77.77,
+      "endSec": 86.77,
+      "devanagari": "राधे राधे श्यामा श्याम,\nभजिये श्यामा श्याम॥"
+    },
+    {
+      "id": "cue-09",
+      "startSec": 115,
+      "endSec": 122.5,
+      "devanagari": "अपनो सुत मुख लू धर देहै,\nसोच लेहु परिणाम॥"
+    },
+    {
+      "id": "cue-10",
+      "startSec": 122.79,
+      "endSec": 127.24,
+      "devanagari": "अपनो सुत मुख लू धर देहै,\nसोच लेहु परिणाम॥"
+    },
+    {
+      "id": "cue-11",
+      "startSec": 128.05,
+      "endSec": 136.44,
+      "devanagari": "‘रूपकुंवरि’ सब छोड़\nबसहु ब्रज, भजिये श्यामा\nश्याम।"
+    },
+    {
+      "id": "cue-12",
+      "startSec": 136.79,
+      "endSec": 144.5,
+      "devanagari": "यही अंतिम सांस पुकार है\nमेरी, अब तो शरण लगाओ\nप्यारे॥"
+    },
+    {
+      "id": "cue-13",
+      "startSec": 145.58,
+      "endSec": 150.94,
+      "devanagari": "यही अंतिम सांस पुकार है\nमेरी, अब तो शरण लगाओ\nप्यारे॥"
+    },
+    {
+      "id": "cue-14",
+      "startSec": 151.53,
+      "endSec": 160.53,
+      "devanagari": "राधे राधे श्यामा श्याम,\nभजिये श्यामा श्याम॥"
+    },
+    {
+      "id": "cue-15",
+      "startSec": 165.27,
+      "endSec": 174.27,
+      "devanagari": "अब नहीं देर लगाओ\nप्यारे भजिये शामा शाम"
+    },
+    {
+      "id": "cue-16",
+      "startSec": 177.99,
+      "endSec": 186.99,
+      "devanagari": "भजिये शाम आशाम अब\nनहीं देर लगाओ प्यारे"
+    },
+    {
+      "id": "cue-17",
+      "startSec": 189.62,
+      "endSec": 198.62,
+      "devanagari": "राधे राधे श्यामा श्याम,\nभजिये श्यामा श्याम॥"
+    },
+    {
+      "id": "cue-18",
+      "startSec": 200.41,
+      "endSec": 206.76,
+      "devanagari": "राधे राधे श्यामा श्याम,\nभजिये श्यामा श्याम॥"
+    },
+    {
+      "id": "cue-19",
+      "startSec": 207.54,
+      "endSec": 215.66,
+      "devanagari": "‘अग्र’ भजन आतुर करो,\nजौ लौं पंजर श्वास।"
+    },
+    {
+      "id": "cue-20",
+      "startSec": 238.2,
+      "endSec": 245.7,
+      "devanagari": "राधे राधे श्यामा श्याम,\nभजिये श्यामा श्याम॥"
+    },
+    {
+      "id": "cue-21",
+      "startSec": 245.95,
+      "endSec": 247.6,
+      "devanagari": "कर दो"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-1-official-logo-intro",
+      "index": 1,
+      "startSeconds": 0,
+      "endSeconds": 3.8,
+      "background": {
+        "type": "pure-void-black",
+        "color": "#000000"
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 220,
+        "position": "center",
+        "offsetY": -72
+      },
+      "introParticles": {
+        "sweepInSeconds": [
+          0.65,
+          1.85
+        ],
+        "disperseOutSeconds": [
+          2.75,
+          3.8
+        ],
+        "colors": [
+          "#FFFBE6",
+          "#E8C97E",
+          "#C59B43"
+        ]
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkLatin",
+          "text": "VRINDOPNISHAD",
+          "font": "cinematicSerif",
+          "fontSizePx": 60,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 0.7,
+          "exitAtSeconds": 3.65
+        },
+        {
+          "role": "brandMottoDevanagari",
+          "text": "वृन्दावन नित्य निकुंज रस",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "color": "rgba(231, 213, 180, 0.82)",
+          "enterAtSeconds": 1.15,
+          "exitAtSeconds": 3.65
+        }
+      ]
+    },
+    {
+      "id": "scene-2-pin-b4-devotee-shivling-beam",
+      "index": 2,
+      "startSeconds": 3.3,
+      "endSeconds": 64.47,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b4-devotee-shivling-beam.webp",
+        "objectPosition": "50% 20%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "creditLabel",
+          "text": "श्री अग्रदास जी एवं रूप कुँवरि जी (भावमय संकीर्तन)",
+          "font": "verseDevanagari",
+          "fontSizePx": 24,
+          "fontWeight": 600,
+          "color": "#E8C97E",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.1,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "creditName",
+          "text": "अन्तिम श्वास — भजन आतुर करो × चोला बेकाम • १०८ BPM • राग भैरवी",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "fontWeight": 600,
+          "color": "#F4F6FA",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.35,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "lyric-1",
+          "text": "‘अग्र’ भजन आतुर करो,\nजौ लौं पंजर श्वास।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F4F6FA",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 12.67,
+          "exitAtSeconds": 20.17
+        },
+        {
+          "role": "lyric-2",
+          "text": "राधे राधे श्यामा श्याम,\nभजिये श्यामा श्याम॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F4F6FA",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 20.66,
+          "exitAtSeconds": 28.58
+        },
+        {
+          "role": "lyric-3",
+          "text": "‘अग्र’ भजन आतुर करो,\nजौ लौं पंजर श्वास।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F4F6FA",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 29.42,
+          "exitAtSeconds": 38.42
+        },
+        {
+          "role": "lyric-4",
+          "text": "नदी किनारे रूखरा,\nजब कब होय विनास॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F4F6FA",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 43.2,
+          "exitAtSeconds": 46.78
+        },
+        {
+          "role": "lyric-5",
+          "text": "भजन बिन है चोला बेकाम।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F4F6FA",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 47.52,
+          "exitAtSeconds": 56.52
+        },
+        {
+          "role": "lyric-6",
+          "text": "बिन हरि भजन पवित्र न\nह्वैहै, धोवौ आठौ याम॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F4F6FA",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 59.71,
+          "exitAtSeconds": 64.32
+        }
+      ]
+    },
+    {
+      "id": "scene-3-4k-ganga-aarti-brass",
+      "index": 3,
+      "startSeconds": 63.27,
+      "endSeconds": 125.65,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/uhd/4k-ganga-aarti-brass.webp",
+        "objectPosition": "50% 25%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "काया छोड़ हंस उड़ि जैहै,\nपड़ो रहै धन धाम।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 65.34,
+          "exitAtSeconds": 74.34
+        },
+        {
+          "role": "lyric-2",
+          "text": "राधे राधे श्यामा श्याम,\nभजिये श्यामा श्याम॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 77.77,
+          "exitAtSeconds": 86.77
+        },
+        {
+          "role": "lyric-3",
+          "text": "अपनो सुत मुख लू धर देहै,\nसोच लेहु परिणाम॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 115,
+          "exitAtSeconds": 122.5
+        },
+        {
+          "role": "lyric-4",
+          "text": "अपनो सुत मुख लू धर देहै,\nसोच लेहु परिणाम॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 122.79,
+          "exitAtSeconds": 125.5
+        }
+      ]
+    },
+    {
+      "id": "scene-4-4k-ghat-aarti-incense",
+      "index": 4,
+      "startSeconds": 124.45,
+      "endSeconds": 186.82,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/uhd/4k-ghat-aarti-incense.webp",
+        "objectPosition": "50% 25%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "‘रूपकुंवरि’ सब छोड़\nबसहु ब्रज, भजिये श्यामा\nश्याम।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F5EEE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 128.05,
+          "exitAtSeconds": 136.44
+        },
+        {
+          "role": "lyric-2",
+          "text": "यही अंतिम सांस पुकार है\nमेरी, अब तो शरण लगाओ\nप्यारे॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F5EEE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 136.79,
+          "exitAtSeconds": 144.5
+        },
+        {
+          "role": "lyric-3",
+          "text": "यही अंतिम सांस पुकार है\nमेरी, अब तो शरण लगाओ\nप्यारे॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F5EEE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 145.58,
+          "exitAtSeconds": 150.94
+        },
+        {
+          "role": "lyric-4",
+          "text": "राधे राधे श्यामा श्याम,\nभजिये श्यामा श्याम॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F5EEE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 151.53,
+          "exitAtSeconds": 160.53
+        },
+        {
+          "role": "lyric-5",
+          "text": "अब नहीं देर लगाओ\nप्यारे भजिये शामा शाम",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F5EEE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 165.27,
+          "exitAtSeconds": 174.27
+        },
+        {
+          "role": "lyric-6",
+          "text": "भजिये शाम आशाम अब\nनहीं देर लगाओ प्यारे",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F5EEE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 177.99,
+          "exitAtSeconds": 186.67
+        }
+      ]
+    },
+    {
+      "id": "scene-5-4k-clay-diyas-dark",
+      "index": 5,
+      "startSeconds": 185.63,
+      "endSeconds": 248.6,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/uhd/4k-clay-diyas-dark.webp",
+        "objectPosition": "50% 35%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "right",
+        "rightPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "राधे राधे श्यामा श्याम,\nभजिये श्यामा श्याम॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 189.62,
+          "exitAtSeconds": 198.62
+        },
+        {
+          "role": "lyric-2",
+          "text": "राधे राधे श्यामा श्याम,\nभजिये श्यामा श्याम॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 200.41,
+          "exitAtSeconds": 206.76
+        },
+        {
+          "role": "lyric-3",
+          "text": "‘अग्र’ भजन आतुर करो,\nजौ लौं पंजर श्वास।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 207.54,
+          "exitAtSeconds": 215.66
+        },
+        {
+          "role": "lyric-4",
+          "text": "राधे राधे श्यामा श्याम,\nभजिये श्यामा श्याम॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 238.2,
+          "exitAtSeconds": 245.7
+        },
+        {
+          "role": "lyric-5",
+          "text": "कर दो",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 245.95,
+          "exitAtSeconds": 247.6
+        }
+      ]
+    },
+    {
+      "id": "scene-6-clean-bhav-outro",
+      "index": 6,
+      "startSeconds": 248,
+      "endSeconds": 253.8,
+      "watermarkColor": "#E8C97E",
+      "background": {
+        "type": "serene-outro-void",
+        "color": "#10080C",
+        "softBokehImage": {
+          "path": "scratch/production-videos/assets/uhd/4k-clay-diyas-dark.webp",
+          "opacity": 0.16,
+          "blurPx": 26,
+          "brightness": 0.5
+        }
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 150,
+        "position": "center",
+        "offsetY": -110
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkDevanagari",
+          "text": "वृन्दोपनिषद्",
+          "font": "displayDevanagari",
+          "fontSizePx": 92,
+          "color": "#FFFDF9",
+          "enterAtSeconds": 249.2
+        },
+        {
+          "role": "domainLine",
+          "text": "BHAV.VRINDOPNISHAD.IN",
+          "font": "cinematicSerif",
+          "fontSizePx": 26,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 249.8
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "slug": "vrindavan-kyon-na-bhaye-ham-mor",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 177.21,
+  "alignedAt": "2026-12-24T15:54:41.605Z",
+  "cueCount": 12,
+  "canonicalMatchCount": 10,
+  "cues": [
+    {
+      "startSec": 20.65,
+      "endSec": 28.15,
+      "devanagari": "बृंदावन क्यों न भए हम मोर।",
+      "matchedCanonical": true,
+      "similarity": 0.94
+    },
+    {
+      "startSec": 28.74,
+      "endSec": 37.74,
+      "devanagari": "बृंदावन क्यों न भए हम मोर।",
+      "matchedCanonical": true,
+      "similarity": 0.8
+    },
+    {
+      "startSec": 41.47,
+      "endSec": 48.7,
+      "devanagari": "करत निवास गोबरधन ऊपर, निरखत नंद किशोर॥",
+      "matchedCanonical": true,
+      "similarity": 0.71
+    },
+    {
+      "startSec": 49.13,
+      "endSec": 55.19,
+      "devanagari": "करत निवास गोबरधन ऊपर, निरखत नंद किशोर॥",
+      "matchedCanonical": true,
+      "similarity": 0.52
+    },
+    {
+      "startSec": 55.31,
+      "endSec": 64.31,
+      "devanagari": "क्यों न भये बंसी कुल सजनी, अधर पीवत घनघोर।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 72.92,
+      "endSec": 80.39,
+      "devanagari": "क्यों न भये बंसी कुल सजनी, अधर पीवत घनघोर।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 80.51,
+      "endSec": 89.51,
+      "devanagari": "क्यों न भए गुंजा बन बेली, रहत स्याम जू की ओर॥",
+      "matchedCanonical": true,
+      "similarity": 0.99
+    },
+    {
+      "startSec": 111.31,
+      "endSec": 118.69,
+      "devanagari": "बृंदावन क्यों न भए हम मोर।",
+      "matchedCanonical": true,
+      "similarity": 0.74
+    },
+    {
+      "startSec": 118.81,
+      "endSec": 123.66,
+      "devanagari": "बृंदावन क्यों न भए हम मोर।",
+      "matchedCanonical": true,
+      "similarity": 0.62
+    },
+    {
+      "startSec": 135.68,
+      "endSec": 143.06,
+      "devanagari": "परमानंद दास को ठाकुर, गोपिन के चितचोर॥",
+      "matchedCanonical": true,
+      "similarity": 0.5
+    },
+    {
+      "startSec": 143.18,
+      "endSec": 152.18,
+      "devanagari": "के चितर ओर ओर और प्रिंदावन क्यों",
+      "matchedCanonical": false,
+      "similarity": 0.31
+    },
+    {
+      "startSec": 163.18,
+      "endSec": 170.68,
+      "devanagari": "भै आमो बिन्दावन ख्योना भै आमो",
+      "matchedCanonical": false,
+      "similarity": 0.36
+    }
+  ]
+}

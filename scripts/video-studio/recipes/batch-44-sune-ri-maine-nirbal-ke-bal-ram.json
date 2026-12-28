@@ -1,0 +1,712 @@
+{
+  "project": "batch-sune-ri-maine-nirbal-ke-bal-ram",
+  "mood": "barsana_sandhya",
+  "alignmentSource": "whisper-cpp-large-v3-turbo-metal",
+  "title": "वृन्दोपनिषद् — निर्बल के बल राम (हारे को हरिनाम) • राग भैरवी",
+  "brand": {
+    "nameDevanagari": "वृन्दोपनिषद्",
+    "nameLatin": "VRINDOPNISHAD",
+    "motto": "वृन्दावन नित्य निकुंज रस",
+    "url": "BHAV.VRINDOPNISHAD.IN",
+    "officialLogoPath": "public/assets/icons/official-logo.svg"
+  },
+  "specs": {
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": "16:9",
+    "anamorphicLetterbox": {
+      "enabled": false,
+      "barHeightPx": 0,
+      "activeWidth": 1920,
+      "activeHeight": 1080,
+      "barColor": "#000000"
+    },
+    "fps": 24,
+    "durationSeconds": 234.8,
+    "totalFrames": 5635,
+    "cinemaStyle": "classic",
+    "ragaWhisper": "",
+    "watermark": {
+      "logoPath": "public/assets/icons/official-logo.svg",
+      "text": "वृन्दोपनिषद्",
+      "position": "top-left-inside-active-frame",
+      "borderless": true,
+      "topPx": 32,
+      "leftPx": 40,
+      "inkColorOnLight": "#241914",
+      "inkColorOnDark": "#FFF4E0",
+      "opacity": 0.62,
+      "alwaysVisibleOnScenes": true
+    }
+  },
+  "typography": {
+    "displayDevanagari": {
+      "fontFamily": "'Rozha One', 'Noto Serif Devanagari', serif",
+      "googleFont": "Rozha+One"
+    },
+    "verseDevanagari": {
+      "fontFamily": "'Laila', 'Noto Serif Devanagari', serif",
+      "googleFont": "Laila:wght@400;500;600;700",
+      "fontSizeRangePx": [
+        46,
+        50
+      ]
+    },
+    "cinematicSerif": {
+      "fontFamily": "'Cinzel', 'Playfair Display', Georgia, serif",
+      "googleFont": "Cinzel:wght@400;500;600"
+    }
+  },
+  "globalEffects": {
+    "filmGrain": {
+      "enabled": false
+    },
+    "dustParticles": {
+      "enabled": false
+    },
+    "foregroundBlurredFoliage": {
+      "enabled": false
+    },
+    "shiningJugnus": {
+      "enabled": true,
+      "mode": "subtle-screen-glints",
+      "count": 5,
+      "blendMode": "screen",
+      "coreColor": "#FFF8DC",
+      "haloColors": [
+        "rgba(254, 240, 138, 0.52)",
+        "rgba(245, 180, 60, 0.16)",
+        "rgba(245, 180, 60, 0)"
+      ],
+      "sizePxRange": [
+        2,
+        4.5
+      ],
+      "daylightSuppression": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    },
+    "driftingLeavesAndPetals": {
+      "enabled": true,
+      "count": 4,
+      "types": [
+        "lotus-petal"
+      ],
+      "colors": [
+        "#F9A8D4",
+        "#FDE2E4"
+      ],
+      "opacityRange": [
+        0.16,
+        0.28
+      ],
+      "noGiantBlobs": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    }
+  },
+  "audio": {
+    "primaryTrack": {
+      "path": "public/audio/ashtachhap-rasik-mahabhakti/w1-05-sune-ri-maine-nirbal.mp3",
+      "trackStartOffsetSeconds": 0,
+      "timelineStartSeconds": 3.4,
+      "timelineEndSeconds": 229.6,
+      "gain": 0.94,
+      "fadeInSeconds": 0.35,
+      "fadeOutSeconds": 1.8
+    }
+  },
+  "cues": [
+    {
+      "id": "cue-01",
+      "startSec": 11.9,
+      "endSec": 19.4,
+      "devanagari": "सुने री मैंने\nनिरबल के बल राम।"
+    },
+    {
+      "id": "cue-02",
+      "startSec": 20.74,
+      "endSec": 29.74,
+      "devanagari": "सुने री मैंने\nनिरबल के बल राम।"
+    },
+    {
+      "id": "cue-03",
+      "startSec": 44.19,
+      "endSec": 51.69,
+      "devanagari": "पिछली साख भरूँ सन्तन की,\nअड़े सँवारे काम॥"
+    },
+    {
+      "id": "cue-04",
+      "startSec": 52.21,
+      "endSec": 60.48,
+      "devanagari": "सुने री मैंने\nनिरबल के बल राम।"
+    },
+    {
+      "id": "cue-05",
+      "startSec": 62.75,
+      "endSec": 69.4,
+      "devanagari": "जब लगि गज बल अपनो बरत्यो,\nनेक सरो नहिं काम।"
+    },
+    {
+      "id": "cue-06",
+      "startSec": 69.67,
+      "endSec": 73.4,
+      "devanagari": "जब लगि गज बल अपनो बरत्यो,\nनेक सरो नहिं काम।"
+    },
+    {
+      "id": "cue-07",
+      "startSec": 73.77,
+      "endSec": 82.4,
+      "devanagari": "निरबल ह्वै बलराम पुकार्यो,\nआये आधे नाम॥"
+    },
+    {
+      "id": "cue-08",
+      "startSec": 84.92,
+      "endSec": 93.92,
+      "devanagari": "सुने री मैंने\nनिरबल के बल राम।"
+    },
+    {
+      "id": "cue-09",
+      "startSec": 95.51,
+      "endSec": 104.51,
+      "devanagari": "सुने री मैंने\nनिरबल के बल राम।"
+    },
+    {
+      "id": "cue-10",
+      "startSec": 127.02,
+      "endSec": 134.52,
+      "devanagari": "दुस्सासन की भुजा थकित भई,\nबसन रूप भये श्याम॥"
+    },
+    {
+      "id": "cue-11",
+      "startSec": 135.88,
+      "endSec": 142.94,
+      "devanagari": "बसन रूप भएशाम नाम से"
+    },
+    {
+      "id": "cue-12",
+      "startSec": 143.06,
+      "endSec": 148.42,
+      "devanagari": "सुने री मैंने\nनिरबल के बल राम।"
+    },
+    {
+      "id": "cue-13",
+      "startSec": 148.85,
+      "endSec": 156.06,
+      "devanagari": "सुने री मैंने\nनिरबल के बल राम।"
+    },
+    {
+      "id": "cue-14",
+      "startSec": 156.99,
+      "endSec": 167.16,
+      "devanagari": "अपबल तपबल और बाहुबल,\nचौथो है बल दाम।"
+    },
+    {
+      "id": "cue-15",
+      "startSec": 169.01,
+      "endSec": 175.34,
+      "devanagari": "अपबल तपबल और बाहुबल,\nचौथो है बल दाम।"
+    },
+    {
+      "id": "cue-16",
+      "startSec": 175.85,
+      "endSec": 180.97,
+      "devanagari": "अपबल तपबल और बाहुबल,\nचौथो है बल दाम।"
+    },
+    {
+      "id": "cue-17",
+      "startSec": 181.09,
+      "endSec": 188.63,
+      "devanagari": "सूर किसोर कृपा ते सब बल,\nहारे को हरिनाम॥"
+    },
+    {
+      "id": "cue-18",
+      "startSec": 188.75,
+      "endSec": 194.13,
+      "devanagari": "सूर किसोर कृपा ते सब बल,\nहारे को हरिनाम॥"
+    },
+    {
+      "id": "cue-19",
+      "startSec": 194.56,
+      "endSec": 201.66,
+      "devanagari": "सुने री मैंने\nनिरबल के बल राम।"
+    },
+    {
+      "id": "cue-20",
+      "startSec": 202.03,
+      "endSec": 206.66,
+      "devanagari": "सुने री मैंने\nनिरबल के बल राम।"
+    },
+    {
+      "id": "cue-21",
+      "startSec": 221.99,
+      "endSec": 228.6,
+      "devanagari": "झाल झाल"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-1-official-logo-intro",
+      "index": 1,
+      "startSeconds": 0,
+      "endSeconds": 3.8,
+      "background": {
+        "type": "pure-void-black",
+        "color": "#000000"
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 220,
+        "position": "center",
+        "offsetY": -72
+      },
+      "introParticles": {
+        "sweepInSeconds": [
+          0.65,
+          1.85
+        ],
+        "disperseOutSeconds": [
+          2.75,
+          3.8
+        ],
+        "colors": [
+          "#FFFBE6",
+          "#E8C97E",
+          "#C59B43"
+        ]
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkLatin",
+          "text": "VRINDOPNISHAD",
+          "font": "cinematicSerif",
+          "fontSizePx": 60,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 0.7,
+          "exitAtSeconds": 3.65
+        },
+        {
+          "role": "brandMottoDevanagari",
+          "text": "वृन्दावन नित्य निकुंज रस",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "color": "rgba(231, 213, 180, 0.82)",
+          "enterAtSeconds": 1.15,
+          "exitAtSeconds": 3.65
+        }
+      ]
+    },
+    {
+      "id": "scene-2-4k-rama-hanuman-forest",
+      "index": 2,
+      "startSeconds": 3.3,
+      "endSeconds": 59.72,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/uhd/4k-rama-hanuman-forest.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 520,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "creditLabel",
+          "text": "महाकवि सूरदास जी (सूर सागर)",
+          "font": "verseDevanagari",
+          "fontSizePx": 24,
+          "fontWeight": 600,
+          "color": "#E8C97E",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.1,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "creditName",
+          "text": "निर्बल के बल राम (हारे को हरिनाम) • राग भैरवी • राग भैरवी",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "fontWeight": 600,
+          "color": "#F6F0E4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.35,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "lyric-1",
+          "text": "सुने री मैंने\nनिरबल के बल राम।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F6F0E4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 11.9,
+          "exitAtSeconds": 19.4
+        },
+        {
+          "role": "lyric-2",
+          "text": "सुने री मैंने\nनिरबल के बल राम।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F6F0E4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 20.74,
+          "exitAtSeconds": 29.74
+        },
+        {
+          "role": "lyric-3",
+          "text": "पिछली साख भरूँ सन्तन की,\nअड़े सँवारे काम॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F6F0E4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 44.19,
+          "exitAtSeconds": 51.69
+        },
+        {
+          "role": "lyric-4",
+          "text": "सुने री मैंने\nनिरबल के बल राम।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F6F0E4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 52.21,
+          "exitAtSeconds": 59.57
+        }
+      ]
+    },
+    {
+      "id": "scene-3-hanuman-sundarkand-ocean-leap-dawn-darshan",
+      "index": 3,
+      "startSeconds": 58.52,
+      "endSeconds": 116.15,
+      "textTone": "dark",
+      "watermarkColor": "#241914",
+      "image": {
+        "path": "public/media/darshan/hanuman-sundarkand-ocean-leap-dawn-darshan.webp",
+        "objectPosition": "50% 20%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(255,249,240,0.68) 0%, rgba(255,249,240,0.32) 52%, rgba(255,249,240,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "जब लगि गज बल अपनो बरत्यो,\nनेक सरो नहिं काम।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2B160D",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 62.75,
+          "exitAtSeconds": 69.4
+        },
+        {
+          "role": "lyric-2",
+          "text": "जब लगि गज बल अपनो बरत्यो,\nनेक सरो नहिं काम।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2B160D",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 69.67,
+          "exitAtSeconds": 73.4
+        },
+        {
+          "role": "lyric-3",
+          "text": "निरबल ह्वै बलराम पुकार्यो,\nआये आधे नाम॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2B160D",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 73.77,
+          "exitAtSeconds": 82.4
+        },
+        {
+          "role": "lyric-4",
+          "text": "सुने री मैंने\nनिरबल के बल राम।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2B160D",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 84.92,
+          "exitAtSeconds": 93.92
+        },
+        {
+          "role": "lyric-5",
+          "text": "सुने री मैंने\nनिरबल के बल राम।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2B160D",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 95.51,
+          "exitAtSeconds": 104.51
+        }
+      ]
+    },
+    {
+      "id": "scene-4-4k-ganga-aarti-brass",
+      "index": 4,
+      "startSeconds": 114.95,
+      "endSeconds": 172.57,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/uhd/4k-ganga-aarti-brass.webp",
+        "objectPosition": "50% 25%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "दुस्सासन की भुजा थकित भई,\nबसन रूप भये श्याम॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 127.02,
+          "exitAtSeconds": 134.52
+        },
+        {
+          "role": "lyric-2",
+          "text": "बसन रूप भएशाम नाम से",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 135.88,
+          "exitAtSeconds": 142.94
+        },
+        {
+          "role": "lyric-3",
+          "text": "सुने री मैंने\nनिरबल के बल राम।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 143.06,
+          "exitAtSeconds": 148.42
+        },
+        {
+          "role": "lyric-4",
+          "text": "सुने री मैंने\nनिरबल के बल राम।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 148.85,
+          "exitAtSeconds": 156.06
+        },
+        {
+          "role": "lyric-5",
+          "text": "अपबल तपबल और बाहुबल,\nचौथो है बल दाम।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 156.99,
+          "exitAtSeconds": 167.16
+        },
+        {
+          "role": "lyric-6",
+          "text": "अपबल तपबल और बाहुबल,\nचौथो है बल दाम।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 169.01,
+          "exitAtSeconds": 172.42
+        }
+      ]
+    },
+    {
+      "id": "scene-5-4k-clay-diyas-dark",
+      "index": 5,
+      "startSeconds": 171.38,
+      "endSeconds": 229.6,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/uhd/4k-clay-diyas-dark.webp",
+        "objectPosition": "50% 35%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "right",
+        "rightPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "अपबल तपबल और बाहुबल,\nचौथो है बल दाम।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 175.85,
+          "exitAtSeconds": 180.97
+        },
+        {
+          "role": "lyric-2",
+          "text": "सूर किसोर कृपा ते सब बल,\nहारे को हरिनाम॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 181.09,
+          "exitAtSeconds": 188.63
+        },
+        {
+          "role": "lyric-3",
+          "text": "सूर किसोर कृपा ते सब बल,\nहारे को हरिनाम॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 188.75,
+          "exitAtSeconds": 194.13
+        },
+        {
+          "role": "lyric-4",
+          "text": "सुने री मैंने\nनिरबल के बल राम।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 194.56,
+          "exitAtSeconds": 201.66
+        },
+        {
+          "role": "lyric-5",
+          "text": "सुने री मैंने\nनिरबल के बल राम।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 202.03,
+          "exitAtSeconds": 206.66
+        },
+        {
+          "role": "lyric-6",
+          "text": "झाल झाल",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 221.99,
+          "exitAtSeconds": 228.6
+        }
+      ]
+    },
+    {
+      "id": "scene-6-clean-bhav-outro",
+      "index": 6,
+      "startSeconds": 229,
+      "endSeconds": 234.8,
+      "watermarkColor": "#E8C97E",
+      "background": {
+        "type": "serene-outro-void",
+        "color": "#12080B",
+        "softBokehImage": {
+          "path": "scratch/production-videos/assets/uhd/4k-clay-diyas-dark.webp",
+          "opacity": 0.16,
+          "blurPx": 26,
+          "brightness": 0.5
+        }
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 150,
+        "position": "center",
+        "offsetY": -110
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkDevanagari",
+          "text": "वृन्दोपनिषद्",
+          "font": "displayDevanagari",
+          "fontSizePx": 92,
+          "color": "#FFFDF9",
+          "enterAtSeconds": 230.2
+        },
+        {
+          "role": "domainLine",
+          "text": "BHAV.VRINDOPNISHAD.IN",
+          "font": "cinematicSerif",
+          "fontSizePx": 26,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 230.8
+        }
+      ]
+    }
+  ]
+}

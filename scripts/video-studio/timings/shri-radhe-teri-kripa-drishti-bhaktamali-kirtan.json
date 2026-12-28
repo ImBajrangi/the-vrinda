@@ -1,0 +1,136 @@
+{
+  "slug": "shri-radhe-teri-kripa-drishti-bhaktamali-kirtan",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 231.92,
+  "alignedAt": "2026-12-25T13:05:53.306Z",
+  "cueCount": 18,
+  "canonicalMatchCount": 18,
+  "cues": [
+    {
+      "startSec": 8.49,
+      "endSec": 15.99,
+      "devanagari": "श्री राधे तेरी कृपा दृष्टि कब पाऊँ।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 16.16,
+      "endSec": 25,
+      "devanagari": "मेरी और ठौर गति नाहीं तुम्हरोई दास कहाऊँ॥१॥",
+      "matchedCanonical": true,
+      "similarity": 0.88
+    },
+    {
+      "startSec": 38.84,
+      "endSec": 46.34,
+      "devanagari": "सदा-सदा मैं शरण तुम्हरी तुम्हरो जस नित गाऊँ।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 46.9,
+      "endSec": 55.9,
+      "devanagari": "तुम्हरे मृदुल चरण कमलन में निशिदिन शीश नवाऊँ॥२॥",
+      "matchedCanonical": true,
+      "similarity": 0.99
+    },
+    {
+      "startSec": 58.58,
+      "endSec": 66.1,
+      "devanagari": "श्री राधे तेरी कृपा दृष्टि कब पाऊँ।",
+      "matchedCanonical": true,
+      "similarity": 0.8
+    },
+    {
+      "startSec": 66.26,
+      "endSec": 74.22,
+      "devanagari": "मेरी और ठौर गति नाहीं तुम्हरोई दास कहाऊँ॥१॥",
+      "matchedCanonical": true,
+      "similarity": 0.84
+    },
+    {
+      "startSec": 105.18,
+      "endSec": 112.68,
+      "devanagari": "तुम्हरो नाम लेत ही स्वामिनि तुम्हरोई ध्यान धराऊँ।",
+      "matchedCanonical": true,
+      "similarity": 0.77
+    },
+    {
+      "startSec": 113.34,
+      "endSec": 122.34,
+      "devanagari": "तुम जानो सब उर अन्तर की मैं कहा विनय सुनाऊँ॥३॥",
+      "matchedCanonical": true,
+      "similarity": 0.76
+    },
+    {
+      "startSec": 124.97,
+      "endSec": 132.68,
+      "devanagari": "श्री राधे तेरी कृपा दृष्टि कब पाऊँ।",
+      "matchedCanonical": true,
+      "similarity": 0.93
+    },
+    {
+      "startSec": 133.12,
+      "endSec": 140.68,
+      "devanagari": "तुम्हरोई जय-जयकार होत जग महिमा कहि न अघाऊँ।",
+      "matchedCanonical": true,
+      "similarity": 0.9
+    },
+    {
+      "startSec": 141.49,
+      "endSec": 149.36,
+      "devanagari": "तुम्हरोई जय-जयकार होत जग महिमा कहि न अघाऊँ।",
+      "matchedCanonical": true,
+      "similarity": 0.54
+    },
+    {
+      "startSec": 149.59,
+      "endSec": 158.59,
+      "devanagari": "‘भक्तमालि’ को अब अपनाओ माया से छुटि जाऊँ॥४॥",
+      "matchedCanonical": true,
+      "similarity": 0.9
+    },
+    {
+      "startSec": 159.36,
+      "endSec": 163.37,
+      "devanagari": "‘भक्तमालि’ को अब अपनाओ माया से छुटि जाऊँ॥४॥",
+      "matchedCanonical": true,
+      "similarity": 0.65
+    },
+    {
+      "startSec": 164.53,
+      "endSec": 173.53,
+      "devanagari": "श्री राधे तेरी कृपा दृष्टि कब पाऊँ।",
+      "matchedCanonical": true,
+      "similarity": 0.93
+    },
+    {
+      "startSec": 174.34,
+      "endSec": 182.09,
+      "devanagari": "मेरी और ठौर गति नाहीं तुम्हरोई दास कहाऊँ॥१॥",
+      "matchedCanonical": true,
+      "similarity": 0.76
+    },
+    {
+      "startSec": 193.79,
+      "endSec": 201.29,
+      "devanagari": "राधे कृष्ण राधे कृष्ण, कृष्ण कृष्ण राधे राधे।",
+      "matchedCanonical": true,
+      "similarity": 0.83
+    },
+    {
+      "startSec": 204.81,
+      "endSec": 212.8,
+      "devanagari": "राधे श्याम राधे श्याम, श्याम श्याम राधे राधे॥",
+      "matchedCanonical": true,
+      "similarity": 0.83
+    },
+    {
+      "startSec": 213.09,
+      "endSec": 220.7,
+      "devanagari": "राधे श्याम राधे श्याम, श्याम श्याम राधे राधे॥",
+      "matchedCanonical": true,
+      "similarity": 0.77
+    }
+  ]
+}

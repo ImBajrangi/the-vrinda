@@ -1,0 +1,593 @@
+{
+  "project": "batch-khamosh-bansi-midnight-ghazal",
+  "mood": "mehfil_shama",
+  "alignmentSource": "whisper-cpp-large-v3-turbo-metal",
+  "title": "वृन्दोपनिषद् — ख़ामोश बंसी (निशीथ ग़ज़ल) • राग खमाज",
+  "brand": {
+    "nameDevanagari": "वृन्दोपनिषद्",
+    "nameLatin": "VRINDOPNISHAD",
+    "motto": "वृन्दावन नित्य निकुंज रस",
+    "url": "BHAV.VRINDOPNISHAD.IN",
+    "officialLogoPath": "public/assets/icons/official-logo.svg"
+  },
+  "specs": {
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": "16:9",
+    "anamorphicLetterbox": {
+      "enabled": false,
+      "barHeightPx": 0,
+      "activeWidth": 1920,
+      "activeHeight": 1080,
+      "barColor": "#000000"
+    },
+    "fps": 24,
+    "durationSeconds": 216.4,
+    "totalFrames": 5194,
+    "cinemaStyle": "poetic-silk",
+    "ragaWhisper": "राग खमाज • वृन्दोपनिषद् नाद स्टूडियो",
+    "watermark": {
+      "logoPath": "public/assets/icons/official-logo.svg",
+      "text": "वृन्दोपनिषद्",
+      "position": "top-left-inside-active-frame",
+      "borderless": true,
+      "topPx": 32,
+      "leftPx": 40,
+      "inkColorOnLight": "#241914",
+      "inkColorOnDark": "#FFF4E0",
+      "opacity": 0.62,
+      "alwaysVisibleOnScenes": true
+    }
+  },
+  "typography": {
+    "displayDevanagari": {
+      "fontFamily": "'Rozha One', 'Noto Serif Devanagari', serif",
+      "googleFont": "Rozha+One"
+    },
+    "verseDevanagari": {
+      "fontFamily": "'Laila', 'Noto Serif Devanagari', serif",
+      "googleFont": "Laila:wght@400;500;600;700",
+      "fontSizeRangePx": [
+        46,
+        50
+      ]
+    },
+    "cinematicSerif": {
+      "fontFamily": "'Cinzel', 'Playfair Display', Georgia, serif",
+      "googleFont": "Cinzel:wght@400;500;600"
+    }
+  },
+  "globalEffects": {
+    "filmGrain": {
+      "enabled": false
+    },
+    "dustParticles": {
+      "enabled": false
+    },
+    "foregroundBlurredFoliage": {
+      "enabled": false
+    },
+    "shiningJugnus": {
+      "enabled": true,
+      "mode": "moonlit-jugnus",
+      "count": 6,
+      "blendMode": "screen",
+      "coreColor": "#FFF8DC",
+      "haloColors": [
+        "rgba(254, 240, 138, 0.52)",
+        "rgba(245, 180, 60, 0.16)",
+        "rgba(245, 180, 60, 0)"
+      ],
+      "sizePxRange": [
+        2,
+        4.5
+      ],
+      "daylightSuppression": false,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    },
+    "driftingLeavesAndPetals": {
+      "enabled": true,
+      "count": 4,
+      "types": [
+        "lotus-petal"
+      ],
+      "colors": [
+        "#FDE68A",
+        "#E2E8F0"
+      ],
+      "opacityRange": [
+        0.16,
+        0.28
+      ],
+      "noGiantBlobs": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    }
+  },
+  "audio": {
+    "primaryTrack": {
+      "path": "public/audio/prem-mehfil-ghazal-shayari-mashup/w4-06-khamosh-bansi-ghazal.mp3",
+      "trackStartOffsetSeconds": 0,
+      "timelineStartSeconds": 3.4,
+      "timelineEndSeconds": 211.2,
+      "gain": 0.94,
+      "fadeInSeconds": 0.35,
+      "fadeOutSeconds": 1.8
+    }
+  },
+  "cues": [
+    {
+      "id": "cue-01",
+      "startSec": 15.6,
+      "endSec": 23.1,
+      "devanagari": "खामोश बंसी अब कोई\nतराना नहीं गाती,"
+    },
+    {
+      "id": "cue-02",
+      "startSec": 23.69,
+      "endSec": 32.69,
+      "devanagari": "यमुना की लहर पहले\nसा अफसाना नहीं गाती।"
+    },
+    {
+      "id": "cue-03",
+      "startSec": 52.41,
+      "endSec": 61.41,
+      "devanagari": "तारे तो वही हैं वही\nचांदनी है आंगन में,"
+    },
+    {
+      "id": "cue-04",
+      "startSec": 65.01,
+      "endSec": 72.58,
+      "devanagari": "पर हवा अब तेरी पायल\nका बहाना नहीं गाती।"
+    },
+    {
+      "id": "cue-05",
+      "startSec": 72.83,
+      "endSec": 81.83,
+      "devanagari": "सब लोग तो मिलते हैं\nमहफिल में हंसने को,"
+    },
+    {
+      "id": "cue-06",
+      "startSec": 83.73,
+      "endSec": 92.73,
+      "devanagari": "ये शाम किसी दिल का\nफसाना नहीं गाती।"
+    },
+    {
+      "id": "cue-07",
+      "startSec": 93.89,
+      "endSec": 102.89,
+      "devanagari": "खामोश बंसी अब कोई\nतराना नहीं गाती,"
+    },
+    {
+      "id": "cue-08",
+      "startSec": 104.32,
+      "endSec": 113.32,
+      "devanagari": "यमुना की लहर पहले\nसा अफसाना नहीं गाती।"
+    },
+    {
+      "id": "cue-09",
+      "startSec": 135.84,
+      "endSec": 143.34,
+      "devanagari": "मैंने खुद से छुपा रखी\nहैं वो सारी चिठ्ठियां,"
+    },
+    {
+      "id": "cue-10",
+      "startSec": 143.77,
+      "endSec": 152.77,
+      "devanagari": "जो रात के अंधेरे में\nजुबानें नहीं गातीं।"
+    },
+    {
+      "id": "cue-11",
+      "startSec": 153.81,
+      "endSec": 162.81,
+      "devanagari": "तेरे नाम पे अब कोई\nभी राहें नहीं गातीं,"
+    },
+    {
+      "id": "cue-12",
+      "startSec": 163.89,
+      "endSec": 172.89,
+      "devanagari": "ये आंख तेरे बिना\nकोई सबा नहीं गाती।"
+    },
+    {
+      "id": "cue-13",
+      "startSec": 174.27,
+      "endSec": 183.27,
+      "devanagari": "खामोश बंसी अब कोई\nतराना नहीं गाती,"
+    },
+    {
+      "id": "cue-14",
+      "startSec": 193.66,
+      "endSec": 201.16,
+      "devanagari": "यमुना की लहर पहले\nसा अफसाना नहीं गाती।"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-1-official-logo-intro",
+      "index": 1,
+      "startSeconds": 0,
+      "endSeconds": 3.8,
+      "background": {
+        "type": "pure-void-black",
+        "color": "#000000"
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 220,
+        "position": "center",
+        "offsetY": -72
+      },
+      "introParticles": {
+        "sweepInSeconds": [
+          0.65,
+          1.85
+        ],
+        "disperseOutSeconds": [
+          2.75,
+          3.8
+        ],
+        "colors": [
+          "#FFFBE6",
+          "#E8C97E",
+          "#C59B43"
+        ]
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkLatin",
+          "text": "VRINDOPNISHAD",
+          "font": "cinematicSerif",
+          "fontSizePx": 60,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 0.7,
+          "exitAtSeconds": 3.65
+        },
+        {
+          "role": "brandMottoDevanagari",
+          "text": "वृन्दावन नित्य निकुंज रस",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "color": "rgba(231, 213, 180, 0.82)",
+          "enterAtSeconds": 1.15,
+          "exitAtSeconds": 3.65
+        }
+      ]
+    },
+    {
+      "id": "scene-2-pin-b2-misty-lotus-lake-flute",
+      "index": 2,
+      "startSeconds": 3.3,
+      "endSeconds": 55.12,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b2-misty-lotus-lake-flute.webp",
+        "objectPosition": "50% 20%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "creditLabel",
+          "text": "वृन्दोपनिषद् नाद स्टूडियो (मूल ग़ज़ल)",
+          "font": "verseDevanagari",
+          "fontSizePx": 24,
+          "fontWeight": 600,
+          "color": "#E8C97E",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.1,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "creditName",
+          "text": "ख़ामोश बंसी (निशीथ ग़ज़ल) • राग खमाज • राग खमाज",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "fontWeight": 600,
+          "color": "#F2F8FF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.35,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "lyric-1",
+          "text": "खामोश बंसी अब कोई\nतराना नहीं गाती,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F2F8FF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 15.6,
+          "exitAtSeconds": 23.1
+        },
+        {
+          "role": "lyric-2",
+          "text": "यमुना की लहर पहले\nसा अफसाना नहीं गाती।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F2F8FF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 23.69,
+          "exitAtSeconds": 32.69
+        }
+      ]
+    },
+    {
+      "id": "scene-3-pin-b2-rose-moon-flute",
+      "index": 3,
+      "startSeconds": 53.92,
+      "endSeconds": 106.95,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b2-rose-moon-flute.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "तारे तो वही हैं वही\nचांदनी है आंगन में,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4EC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 54.07,
+          "exitAtSeconds": 61.41
+        },
+        {
+          "role": "lyric-2",
+          "text": "पर हवा अब तेरी पायल\nका बहाना नहीं गाती।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4EC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 65.01,
+          "exitAtSeconds": 72.58
+        },
+        {
+          "role": "lyric-3",
+          "text": "सब लोग तो मिलते हैं\nमहफिल में हंसने को,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4EC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 72.83,
+          "exitAtSeconds": 81.83
+        },
+        {
+          "role": "lyric-4",
+          "text": "ये शाम किसी दिल का\nफसाना नहीं गाती।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4EC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 83.73,
+          "exitAtSeconds": 92.73
+        },
+        {
+          "role": "lyric-5",
+          "text": "खामोश बंसी अब कोई\nतराना नहीं गाती,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4EC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 93.89,
+          "exitAtSeconds": 102.89
+        }
+      ]
+    },
+    {
+      "id": "scene-4-pin-b2-teal-flute-crimson",
+      "index": 4,
+      "startSeconds": 105.75,
+      "endSeconds": 158.78,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b2-teal-flute-crimson.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "यमुना की लहर पहले\nसा अफसाना नहीं गाती।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 105.9,
+          "exitAtSeconds": 113.32
+        },
+        {
+          "role": "lyric-2",
+          "text": "मैंने खुद से छुपा रखी\nहैं वो सारी चिठ्ठियां,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 135.84,
+          "exitAtSeconds": 143.34
+        },
+        {
+          "role": "lyric-3",
+          "text": "जो रात के अंधेरे में\nजुबानें नहीं गातीं।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 143.77,
+          "exitAtSeconds": 152.77
+        },
+        {
+          "role": "lyric-4",
+          "text": "तेरे नाम पे अब कोई\nभी राहें नहीं गातीं,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 153.81,
+          "exitAtSeconds": 158.63
+        }
+      ]
+    },
+    {
+      "id": "scene-5-yamuna-floating-leaf-diya",
+      "index": 5,
+      "startSeconds": 157.58,
+      "endSeconds": 211.2,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/yamuna-floating-leaf-diya.webp",
+        "objectPosition": "50% 25%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "ये आंख तेरे बिना\nकोई सबा नहीं गाती।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#EFE8D8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 163.89,
+          "exitAtSeconds": 172.89
+        },
+        {
+          "role": "lyric-2",
+          "text": "खामोश बंसी अब कोई\nतराना नहीं गाती,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#EFE8D8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 174.27,
+          "exitAtSeconds": 183.27
+        },
+        {
+          "role": "lyric-3",
+          "text": "यमुना की लहर पहले\nसा अफसाना नहीं गाती।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#EFE8D8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 193.66,
+          "exitAtSeconds": 201.16
+        }
+      ]
+    },
+    {
+      "id": "scene-6-clean-bhav-outro",
+      "index": 6,
+      "startSeconds": 210.6,
+      "endSeconds": 216.4,
+      "watermarkColor": "#E8C97E",
+      "background": {
+        "type": "serene-outro-void",
+        "color": "#10080C",
+        "softBokehImage": {
+          "path": "scratch/production-videos/assets/yamuna-floating-leaf-diya.webp",
+          "opacity": 0.16,
+          "blurPx": 26,
+          "brightness": 0.5
+        }
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 150,
+        "position": "center",
+        "offsetY": -110
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkDevanagari",
+          "text": "वृन्दोपनिषद्",
+          "font": "displayDevanagari",
+          "fontSizePx": 92,
+          "color": "#FFFDF9",
+          "enterAtSeconds": 211.8
+        },
+        {
+          "role": "domainLine",
+          "text": "BHAV.VRINDOPNISHAD.IN",
+          "font": "cinematicSerif",
+          "fontSizePx": 26,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 212.4
+        }
+      ]
+    }
+  ]
+}

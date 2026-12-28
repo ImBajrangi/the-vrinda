@@ -1,0 +1,627 @@
+{
+  "project": "batch-dil-e-nadaan-tujhe-hua-kya-hai-ghalib",
+  "mood": "mehfil_shama",
+  "alignmentSource": "whisper-cpp-large-v3-turbo-metal",
+  "title": "वृन्दोपनिषद् — दिल-ए-नादाँ तुझे हुआ क्या है (मिर्ज़ा ग़ालिब) • राग भीमपलासी",
+  "brand": {
+    "nameDevanagari": "वृन्दोपनिषद्",
+    "nameLatin": "VRINDOPNISHAD",
+    "motto": "वृन्दावन नित्य निकुंज रस",
+    "url": "BHAV.VRINDOPNISHAD.IN",
+    "officialLogoPath": "public/assets/icons/official-logo.svg"
+  },
+  "specs": {
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": "16:9",
+    "anamorphicLetterbox": {
+      "enabled": false,
+      "barHeightPx": 0,
+      "activeWidth": 1920,
+      "activeHeight": 1080,
+      "barColor": "#000000"
+    },
+    "fps": 24,
+    "durationSeconds": 248.7,
+    "totalFrames": 5969,
+    "cinemaStyle": "poetic-silk",
+    "ragaWhisper": "राग भीमपलासी • मिर्ज़ा ग़ालिब",
+    "watermark": {
+      "logoPath": "public/assets/icons/official-logo.svg",
+      "text": "वृन्दोपनिषद्",
+      "position": "top-left-inside-active-frame",
+      "borderless": true,
+      "topPx": 32,
+      "leftPx": 40,
+      "inkColorOnLight": "#241914",
+      "inkColorOnDark": "#FFF4E0",
+      "opacity": 0.62,
+      "alwaysVisibleOnScenes": true
+    }
+  },
+  "typography": {
+    "displayDevanagari": {
+      "fontFamily": "'Rozha One', 'Noto Serif Devanagari', serif",
+      "googleFont": "Rozha+One"
+    },
+    "verseDevanagari": {
+      "fontFamily": "'Laila', 'Noto Serif Devanagari', serif",
+      "googleFont": "Laila:wght@400;500;600;700",
+      "fontSizeRangePx": [
+        46,
+        50
+      ]
+    },
+    "cinematicSerif": {
+      "fontFamily": "'Cinzel', 'Playfair Display', Georgia, serif",
+      "googleFont": "Cinzel:wght@400;500;600"
+    }
+  },
+  "globalEffects": {
+    "filmGrain": {
+      "enabled": false
+    },
+    "dustParticles": {
+      "enabled": false
+    },
+    "foregroundBlurredFoliage": {
+      "enabled": false
+    },
+    "shiningJugnus": {
+      "enabled": true,
+      "mode": "moonlit-jugnus",
+      "count": 6,
+      "blendMode": "screen",
+      "coreColor": "#FFF8DC",
+      "haloColors": [
+        "rgba(254, 240, 138, 0.52)",
+        "rgba(245, 180, 60, 0.16)",
+        "rgba(245, 180, 60, 0)"
+      ],
+      "sizePxRange": [
+        2,
+        4.5
+      ],
+      "daylightSuppression": false,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    },
+    "driftingLeavesAndPetals": {
+      "enabled": true,
+      "count": 4,
+      "types": [
+        "lotus-petal"
+      ],
+      "colors": [
+        "#FDE68A",
+        "#E2E8F0"
+      ],
+      "opacityRange": [
+        0.16,
+        0.28
+      ],
+      "noGiantBlobs": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    }
+  },
+  "audio": {
+    "primaryTrack": {
+      "path": "public/audio/prem-mehfil-ghazal-shayari-mashup/w4-02-dil-e-nadaan-ghalib.mp3",
+      "trackStartOffsetSeconds": 0,
+      "timelineStartSeconds": 3.4,
+      "timelineEndSeconds": 243.5,
+      "gain": 0.94,
+      "fadeInSeconds": 0.35,
+      "fadeOutSeconds": 1.8
+    }
+  },
+  "cues": [
+    {
+      "id": "cue-01",
+      "startSec": 18.84,
+      "endSec": 26.34,
+      "devanagari": "दिल-ए-नादाँ तुझे\nहुआ क्या है,"
+    },
+    {
+      "id": "cue-02",
+      "startSec": 27.36,
+      "endSec": 36.36,
+      "devanagari": "आख़िर इस दर्द\nकी दवा क्या है।"
+    },
+    {
+      "id": "cue-03",
+      "startSec": 59.42,
+      "endSec": 66.92,
+      "devanagari": "हम हैं मुश्ताक़\nऔर वो बेज़ार,"
+    },
+    {
+      "id": "cue-04",
+      "startSec": 67.98,
+      "endSec": 76.82,
+      "devanagari": "मैं भी मुँह में\nज़बान रखता हूँ,"
+    },
+    {
+      "id": "cue-05",
+      "startSec": 77.84,
+      "endSec": 86.36,
+      "devanagari": "काश पूछो कि\nमुद्दआ क्या है।"
+    },
+    {
+      "id": "cue-06",
+      "startSec": 86.85,
+      "endSec": 95.85,
+      "devanagari": "दिल-ए-नादाँ तुझे\nहुआ क्या है,"
+    },
+    {
+      "id": "cue-07",
+      "startSec": 97.96,
+      "endSec": 106.96,
+      "devanagari": "आख़िर इस दर्द\nकी दवा क्या है।"
+    },
+    {
+      "id": "cue-08",
+      "startSec": 134.36,
+      "endSec": 141.74,
+      "devanagari": "जब कि तुझ बिन\nनहीं कोई मौजूद,"
+    },
+    {
+      "id": "cue-09",
+      "startSec": 141.86,
+      "endSec": 143.68,
+      "devanagari": "फिर ये हंगामा ऐ\nख़ुदा क्या है।"
+    },
+    {
+      "id": "cue-10",
+      "startSec": 143.8,
+      "endSec": 152.8,
+      "devanagari": "हम को उन से वफ़ा\nकी है उम्मीद,"
+    },
+    {
+      "id": "cue-11",
+      "startSec": 165.19,
+      "endSec": 172.69,
+      "devanagari": "हाँ भला कर\nतिरा भला होगा,"
+    },
+    {
+      "id": "cue-12",
+      "startSec": 175.37,
+      "endSec": 184.37,
+      "devanagari": "जान तुम पर\nनिसार करता हूँ,"
+    },
+    {
+      "id": "cue-13",
+      "startSec": 196.37,
+      "endSec": 203.75,
+      "devanagari": "मैंने माना कि\nकुछ नहीं ग़ालिब,"
+    },
+    {
+      "id": "cue-14",
+      "startSec": 203.87,
+      "endSec": 206.04,
+      "devanagari": "मुफ़्त हाथ आए\nतो बुरा क्या है।"
+    },
+    {
+      "id": "cue-15",
+      "startSec": 206.56,
+      "endSec": 215.56,
+      "devanagari": "दिल-ए-नादाँ तुझे\nहुआ क्या है,"
+    },
+    {
+      "id": "cue-16",
+      "startSec": 217.57,
+      "endSec": 226.57,
+      "devanagari": "आख़िर इस दर्द\nकी दवा क्या है।"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-1-official-logo-intro",
+      "index": 1,
+      "startSeconds": 0,
+      "endSeconds": 3.8,
+      "background": {
+        "type": "pure-void-black",
+        "color": "#000000"
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 220,
+        "position": "center",
+        "offsetY": -72
+      },
+      "introParticles": {
+        "sweepInSeconds": [
+          0.65,
+          1.85
+        ],
+        "disperseOutSeconds": [
+          2.75,
+          3.8
+        ],
+        "colors": [
+          "#FFFBE6",
+          "#E8C97E",
+          "#C59B43"
+        ]
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkLatin",
+          "text": "VRINDOPNISHAD",
+          "font": "cinematicSerif",
+          "fontSizePx": 60,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 0.7,
+          "exitAtSeconds": 3.65
+        },
+        {
+          "role": "brandMottoDevanagari",
+          "text": "वृन्दावन नित्य निकुंज रस",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "color": "rgba(231, 213, 180, 0.82)",
+          "enterAtSeconds": 1.15,
+          "exitAtSeconds": 3.65
+        }
+      ]
+    },
+    {
+      "id": "scene-2-pin-b3-moonlit-vrindavan-voyage",
+      "index": 2,
+      "startSeconds": 3.3,
+      "endSeconds": 63.2,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b3-moonlit-vrindavan-voyage.webp",
+        "objectPosition": "50% 20%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "creditLabel",
+          "text": "मिर्ज़ा ग़ालिब (१७९७–१८६९ ई.)",
+          "font": "verseDevanagari",
+          "fontSizePx": 24,
+          "fontWeight": 600,
+          "color": "#E8C97E",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.1,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "creditName",
+          "text": "दिल-ए-नादाँ तुझे हुआ क्या है (मिर्ज़ा ग़ालिब) • राग भीमपलासी • राग भीमपलासी",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "fontWeight": 600,
+          "color": "#F4F7FC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.35,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "lyric-1",
+          "text": "दिल-ए-नादाँ तुझे\nहुआ क्या है,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F4F7FC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 18.84,
+          "exitAtSeconds": 26.34
+        },
+        {
+          "role": "lyric-2",
+          "text": "आख़िर इस दर्द\nकी दवा क्या है।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F4F7FC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 27.36,
+          "exitAtSeconds": 36.36
+        },
+        {
+          "role": "lyric-3",
+          "text": "हम हैं मुश्ताक़\nऔर वो बेज़ार,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F4F7FC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 59.42,
+          "exitAtSeconds": 63.05
+        }
+      ]
+    },
+    {
+      "id": "scene-3-pin-b3-white-steed-forest-4k",
+      "index": 3,
+      "startSeconds": 62,
+      "endSeconds": 123.1,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b3-white-steed-forest-4k.webp",
+        "objectPosition": "50% 20%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "मैं भी मुँह में\nज़बान रखता हूँ,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F6F4EA",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 67.98,
+          "exitAtSeconds": 76.82
+        },
+        {
+          "role": "lyric-2",
+          "text": "काश पूछो कि\nमुद्दआ क्या है।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F6F4EA",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 77.84,
+          "exitAtSeconds": 86.36
+        },
+        {
+          "role": "lyric-3",
+          "text": "दिल-ए-नादाँ तुझे\nहुआ क्या है,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F6F4EA",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 86.85,
+          "exitAtSeconds": 95.85
+        },
+        {
+          "role": "lyric-4",
+          "text": "आख़िर इस दर्द\nकी दवा क्या है।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F6F4EA",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 97.96,
+          "exitAtSeconds": 106.96
+        }
+      ]
+    },
+    {
+      "id": "scene-4-pin-b2-saffron-turban-soulful",
+      "index": 4,
+      "startSeconds": 121.9,
+      "endSeconds": 183,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b2-saffron-turban-soulful.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "जब कि तुझ बिन\nनहीं कोई मौजूद,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 134.36,
+          "exitAtSeconds": 141.74
+        },
+        {
+          "role": "lyric-2",
+          "text": "फिर ये हंगामा ऐ\nख़ुदा क्या है।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 141.86,
+          "exitAtSeconds": 143.68
+        },
+        {
+          "role": "lyric-3",
+          "text": "हम को उन से वफ़ा\nकी है उम्मीद,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 143.8,
+          "exitAtSeconds": 152.8
+        },
+        {
+          "role": "lyric-4",
+          "text": "हाँ भला कर\nतिरा भला होगा,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 165.19,
+          "exitAtSeconds": 172.69
+        },
+        {
+          "role": "lyric-5",
+          "text": "जान तुम पर\nनिसार करता हूँ,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 175.37,
+          "exitAtSeconds": 182.85
+        }
+      ]
+    },
+    {
+      "id": "scene-5-4k-clay-diyas-dark",
+      "index": 5,
+      "startSeconds": 181.8,
+      "endSeconds": 243.5,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/uhd/4k-clay-diyas-dark.webp",
+        "objectPosition": "50% 35%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "right",
+        "rightPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "मैंने माना कि\nकुछ नहीं ग़ालिब,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 196.37,
+          "exitAtSeconds": 203.75
+        },
+        {
+          "role": "lyric-2",
+          "text": "मुफ़्त हाथ आए\nतो बुरा क्या है।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 203.87,
+          "exitAtSeconds": 206.04
+        },
+        {
+          "role": "lyric-3",
+          "text": "दिल-ए-नादाँ तुझे\nहुआ क्या है,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 206.56,
+          "exitAtSeconds": 215.56
+        },
+        {
+          "role": "lyric-4",
+          "text": "आख़िर इस दर्द\nकी दवा क्या है।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 217.57,
+          "exitAtSeconds": 226.57
+        }
+      ]
+    },
+    {
+      "id": "scene-6-clean-bhav-outro",
+      "index": 6,
+      "startSeconds": 242.9,
+      "endSeconds": 248.7,
+      "watermarkColor": "#E8C97E",
+      "background": {
+        "type": "serene-outro-void",
+        "color": "#10080C",
+        "softBokehImage": {
+          "path": "scratch/production-videos/assets/uhd/4k-clay-diyas-dark.webp",
+          "opacity": 0.16,
+          "blurPx": 26,
+          "brightness": 0.5
+        }
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 150,
+        "position": "center",
+        "offsetY": -110
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkDevanagari",
+          "text": "वृन्दोपनिषद्",
+          "font": "displayDevanagari",
+          "fontSizePx": 92,
+          "color": "#FFFDF9",
+          "enterAtSeconds": 244.1
+        },
+        {
+          "role": "domainLine",
+          "text": "BHAV.VRINDOPNISHAD.IN",
+          "font": "cinematicSerif",
+          "fontSizePx": 26,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 244.7
+        }
+      ]
+    }
+  ]
+}

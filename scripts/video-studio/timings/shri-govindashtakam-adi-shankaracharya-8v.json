@@ -1,0 +1,234 @@
+{
+  "slug": "shri-govindashtakam-adi-shankaracharya-8v",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 265.32,
+  "alignedAt": "2026-12-25T16:32:54.678Z",
+  "cueCount": 32,
+  "canonicalMatchCount": 9,
+  "cues": [
+    {
+      "startSec": 10.32,
+      "endSec": 17.82,
+      "devanagari": "सत्यं ज्ञानमनन्तं नित्यमनाकाशं परमाकाशं, गोष्ठप्राङ्गणरिङ्खणलोलमनायासं परमायासम्।",
+      "matchedCanonical": true,
+      "similarity": 0.58
+    },
+    {
+      "startSec": 18.07,
+      "endSec": 25.56,
+      "devanagari": "सत्यं ज्ञानमनन्तं नित्यमनाकाशं परमाकाशं, गोष्ठप्राङ्गणरिङ्खणलोलमनायासं परमायासम्।",
+      "matchedCanonical": true,
+      "similarity": 0.54
+    },
+    {
+      "startSec": 25.68,
+      "endSec": 33.29,
+      "devanagari": "मायाकल्पितनानाकारमनाकारं भुवनाकारं, क्ष्मामानाथमनाथं प्रणमत गोविन्दं परमानन्दम्॥",
+      "matchedCanonical": true,
+      "similarity": 0.65
+    },
+    {
+      "startSec": 33.55,
+      "endSec": 41.01,
+      "devanagari": "मायाकल्पितनानाकारमनाकारं भुवनाकारं, क्ष्मामानाथमनाथं प्रणमत गोविन्दं परमानन्दम्॥",
+      "matchedCanonical": true,
+      "similarity": 0.58
+    },
+    {
+      "startSec": 41.13,
+      "endSec": 48.76,
+      "devanagari": "मृत्सनामत्सीहेतियशोदाताडणशैशवसंत्रासं",
+      "matchedCanonical": false,
+      "similarity": 0.2
+    },
+    {
+      "startSec": 49.01,
+      "endSec": 56.4,
+      "devanagari": "व्यादित वक्त्रा लोकित लोका लोकच तुर्दश लोकालिं।",
+      "matchedCanonical": false,
+      "similarity": 0.17
+    },
+    {
+      "startSec": 57.31,
+      "endSec": 64.32,
+      "devanagari": "लोकत्रय पुरमूलस तंभं लोका लोकम अना लोकं।",
+      "matchedCanonical": false,
+      "similarity": 0.16
+    },
+    {
+      "startSec": 65.02,
+      "endSec": 71.27,
+      "devanagari": "मायाकल्पितनानाकारमनाकारं भुवनाकारं, क्ष्मामानाथमनाथं प्रणमत गोविन्दं परमानन्दम्॥",
+      "matchedCanonical": true,
+      "similarity": 0.49
+    },
+    {
+      "startSec": 72.01,
+      "endSec": 79.74,
+      "devanagari": "त्रै विष्ट परिपु वीरखनं, क्षिति भारगनं, भवरोगखनं",
+      "matchedCanonical": false,
+      "similarity": 0.22
+    },
+    {
+      "startSec": 79.86,
+      "endSec": 87.56,
+      "devanagari": "कै वल्यं नवनीता हारम नाहारं भुवनाहारं",
+      "matchedCanonical": false,
+      "similarity": 0.23
+    },
+    {
+      "startSec": 87.8,
+      "endSec": 95.23,
+      "devanagari": "वैमल्यस पुटचे तो व्रित्ति विशेशा भासम नाभासं",
+      "matchedCanonical": false,
+      "similarity": 0.15
+    },
+    {
+      "startSec": 95.49,
+      "endSec": 103,
+      "devanagari": "मायाकल्पितनानाकारमनाकारं भुवनाकारं, क्ष्मामानाथमनाथं प्रणमत गोविन्दं परमानन्दम्॥",
+      "matchedCanonical": true,
+      "similarity": 0.41
+    },
+    {
+      "startSec": 103.25,
+      "endSec": 110.6,
+      "devanagari": "गोपालं प्रभुलीला विग्रह गोपालं कुल गोपालं",
+      "matchedCanonical": false,
+      "similarity": 0.18
+    },
+    {
+      "startSec": 110.85,
+      "endSec": 118.5,
+      "devanagari": "गोपी खेलन गोवर्धन धृतिलीला लालित गोपालं",
+      "matchedCanonical": false,
+      "similarity": 0.25
+    },
+    {
+      "startSec": 118.74,
+      "endSec": 126.12,
+      "devanagari": "गोभिर निगदित गोविन्दस स्पुत नामानं बहु नामानं",
+      "matchedCanonical": false,
+      "similarity": 0.36
+    },
+    {
+      "startSec": 126.37,
+      "endSec": 133.85,
+      "devanagari": "मायाकल्पितनानाकारमनाकारं भुवनाकारं, क्ष्मामानाथमनाथं प्रणमत गोविन्दं परमानन्दम्॥",
+      "matchedCanonical": true,
+      "similarity": 0.42
+    },
+    {
+      "startSec": 134.11,
+      "endSec": 141.68,
+      "devanagari": "गोपी मंदल गोष्थी भेदं भेदा वस्थम भेदाभं",
+      "matchedCanonical": false,
+      "similarity": 0.1
+    },
+    {
+      "startSec": 142.25,
+      "endSec": 149.46,
+      "devanagari": "शवश्वत गोखुर निर्धू तोट्कत धूली थू सरसौ भाग्यं",
+      "matchedCanonical": false,
+      "similarity": 0.2
+    },
+    {
+      "startSec": 149.69,
+      "endSec": 157.08,
+      "devanagari": "श्रत्था भक्ति ग्रिहीता नंदम चिंत्यं चिंतितसत भावं",
+      "matchedCanonical": false,
+      "similarity": 0.2
+    },
+    {
+      "startSec": 157.33,
+      "endSec": 164.83,
+      "devanagari": "मायाकल्पितनानाकारमनाकारं भुवनाकारं, क्ष्मामानाथमनाथं प्रणमत गोविन्दं परमानन्दम्॥",
+      "matchedCanonical": true,
+      "similarity": 0.43
+    },
+    {
+      "startSec": 164.95,
+      "endSec": 172.68,
+      "devanagari": "स्नान व्याकुलयोशित्वस्त्रमु पादायागमु पारूधं।",
+      "matchedCanonical": false,
+      "similarity": 0.24
+    },
+    {
+      "startSec": 173.13,
+      "endSec": 180.9,
+      "devanagari": "व्यादित्संतीरथदिक्वस्त्रादातुमु पाकर्शंतं ताह।",
+      "matchedCanonical": false,
+      "similarity": 0.14
+    },
+    {
+      "startSec": 181.13,
+      "endSec": 187.38,
+      "devanagari": "निर्धुतत्वयशोक विमोहं बुद्धं बुद्धेरंतस्थं।",
+      "matchedCanonical": false,
+      "similarity": 0.17
+    },
+    {
+      "startSec": 187.96,
+      "endSec": 195.8,
+      "devanagari": "मायाकल्पितनानाकारमनाकारं भुवनाकारं, क्ष्मामानाथमनाथं प्रणमत गोविन्दं परमानन्दम्॥",
+      "matchedCanonical": true,
+      "similarity": 0.41
+    },
+    {
+      "startSec": 195.92,
+      "endSec": 203.45,
+      "devanagari": "कान्तं कारण कारण माधिमनाधिं कालगण भासं",
+      "matchedCanonical": false,
+      "similarity": 0.26
+    },
+    {
+      "startSec": 203.57,
+      "endSec": 211.34,
+      "devanagari": "कालिन्दीगत कालियशिरसि सुन्रत्यंतं मुहुरत्यंतं",
+      "matchedCanonical": false,
+      "similarity": 0.31
+    },
+    {
+      "startSec": 211.46,
+      "endSec": 219.02,
+      "devanagari": "कालं कालकलातीतं कलिताशेशं कलिदोशक्णं",
+      "matchedCanonical": false,
+      "similarity": 0.14
+    },
+    {
+      "startSec": 219.14,
+      "endSec": 226.8,
+      "devanagari": "कालत्रयगतिहेतुं प्रणमत गोविंधं परवानंदं",
+      "matchedCanonical": false,
+      "similarity": 0.36
+    },
+    {
+      "startSec": 227.06,
+      "endSec": 234.52,
+      "devanagari": "व्रिंदावनभु विविंदारक गण विंदाराध्यं वंदेहं",
+      "matchedCanonical": false,
+      "similarity": 0.17
+    },
+    {
+      "startSec": 234.64,
+      "endSec": 242.42,
+      "devanagari": "कुंदा भामलमंदस्मेर सुधानंदं सुहरतानंदं",
+      "matchedCanonical": false,
+      "similarity": 0.15
+    },
+    {
+      "startSec": 242.66,
+      "endSec": 250.06,
+      "devanagari": "वंध्याशेश महामुनिमानस वंध्यानंद पदत्वंधं",
+      "matchedCanonical": false,
+      "similarity": 0.25
+    },
+    {
+      "startSec": 250.3,
+      "endSec": 257.76,
+      "devanagari": "वंध्याशेश गुणाखिं प्रणमत गोविंदं परवानंदं",
+      "matchedCanonical": false,
+      "similarity": 0.37
+    }
+  ]
+}

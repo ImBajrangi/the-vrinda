@@ -1,0 +1,143 @@
+{
+  "slug": "talhati-sandhya-stuti-yaman",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 210.58,
+  "alignedAt": "2026-12-24T15:22:11.603Z",
+  "cueCount": 19,
+  "canonicalMatchCount": 18,
+  "cues": [
+    {
+      "startSec": 6.73,
+      "endSec": 14.23,
+      "devanagari": "जय राधे जय राधे राधे, जय राधे जय श्री राधे ।",
+      "matchedCanonical": true,
+      "similarity": 0.73
+    },
+    {
+      "startSec": 14.79,
+      "endSec": 23.79,
+      "devanagari": "जय कृष्ण जय कृष्ण कृष्ण, जय कृष्ण जय श्री कृष्ण ॥",
+      "matchedCanonical": true,
+      "similarity": 0.63
+    },
+    {
+      "startSec": 25.78,
+      "endSec": 28,
+      "devanagari": "जय कृष्ण जय कृष्ण कृष्ण, जय कृष्ण जय श्री कृष्ण ॥",
+      "matchedCanonical": true,
+      "similarity": 0.57
+    },
+    {
+      "startSec": 28.39,
+      "endSec": 37.39,
+      "devanagari": "जय राधे जय राधे राधे, जय राधे जय श्री राधे ।",
+      "matchedCanonical": true,
+      "similarity": 0.67
+    },
+    {
+      "startSec": 42.04,
+      "endSec": 51.04,
+      "devanagari": "जय कृष्ण जय कृष्ण कृष्ण, जय कृष्ण जय श्री कृष्ण ॥",
+      "matchedCanonical": true,
+      "similarity": 0.63
+    },
+    {
+      "startSec": 52.37,
+      "endSec": 56,
+      "devanagari": "जय कृष्ण जय कृष्ण कृष्ण, जय कृष्ण जय श्री कृष्ण ॥",
+      "matchedCanonical": true,
+      "similarity": 0.63
+    },
+    {
+      "startSec": 64.5,
+      "endSec": 72,
+      "devanagari": "राधा रमण राधा रमणा, वृन्दावन वारे राधा रमणा ॥",
+      "matchedCanonical": true,
+      "similarity": 0.97
+    },
+    {
+      "startSec": 72.61,
+      "endSec": 81.61,
+      "devanagari": "राधा रमण राधा रमणा, वृन्दावन वारे राधा रमणा ॥",
+      "matchedCanonical": true,
+      "similarity": 0.91
+    },
+    {
+      "startSec": 86.84,
+      "endSec": 95.84,
+      "devanagari": "राधा रमण राधा रमणा, वृन्दावन वारे राधा रमणा ॥",
+      "matchedCanonical": true,
+      "similarity": 0.82
+    },
+    {
+      "startSec": 105.55,
+      "endSec": 113.05,
+      "devanagari": "जय राधे जय राधे राधे, जय राधे जय श्री राधे ।",
+      "matchedCanonical": true,
+      "similarity": 0.56
+    },
+    {
+      "startSec": 113.45,
+      "endSec": 122.45,
+      "devanagari": "जय कृष्ण जय कृष्ण कृष्ण, जय कृष्ण जय श्री कृष्ण ॥",
+      "matchedCanonical": true,
+      "similarity": 0.62
+    },
+    {
+      "startSec": 124.58,
+      "endSec": 131.4,
+      "devanagari": "श्री कृष्ण गोविन्द हरे मुरारे, हे नाथ नारायण वासुदेव ॥",
+      "matchedCanonical": true,
+      "similarity": 0.43
+    },
+    {
+      "startSec": 144,
+      "endSec": 151.5,
+      "devanagari": "श्री कृष्ण गोविन्द हरे मुरारे, हे नाथ नारायण वासुदेव ॥",
+      "matchedCanonical": true,
+      "similarity": 0.51
+    },
+    {
+      "startSec": 153.13,
+      "endSec": 162.13,
+      "devanagari": "कृपानिधान दीन दयालु, छैल छबीले नन्द के लाला ।",
+      "matchedCanonical": true,
+      "similarity": 0.75
+    },
+    {
+      "startSec": 165.29,
+      "endSec": 172.26,
+      "devanagari": "जय राधे जय राधे राधे, जय राधे जय श्री राधे ॥",
+      "matchedCanonical": true,
+      "similarity": 0.56
+    },
+    {
+      "startSec": 172.83,
+      "endSec": 178.77,
+      "devanagari": "जय राधे जय राधे राधे, जय राधे जय श्री राधे ।",
+      "matchedCanonical": true,
+      "similarity": 0.57
+    },
+    {
+      "startSec": 179.23,
+      "endSec": 186.3,
+      "devanagari": "जय राधे जय राधे राधे, जय राधे जय श्री राधे ।",
+      "matchedCanonical": true,
+      "similarity": 0.5
+    },
+    {
+      "startSec": 186.73,
+      "endSec": 193.76,
+      "devanagari": "जय राधे जय राधे राधे, जय राधे जय श्री राधे ।",
+      "matchedCanonical": true,
+      "similarity": 0.57
+    },
+    {
+      "startSec": 202.87,
+      "endSec": 208.53,
+      "devanagari": "प्रहुर्ण प्रहुर्ण के लिए प्रहुर्ण के लिए प्रहुर्ण",
+      "matchedCanonical": false,
+      "similarity": 0.17
+    }
+  ]
+}

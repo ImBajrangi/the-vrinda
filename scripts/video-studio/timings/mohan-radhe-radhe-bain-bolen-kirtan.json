@@ -1,0 +1,157 @@
+{
+  "slug": "mohan-radhe-radhe-bain-bolen-kirtan",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 296.75,
+  "alignedAt": "2026-12-25T13:02:15.236Z",
+  "cueCount": 21,
+  "canonicalMatchCount": 17,
+  "cues": [
+    {
+      "startSec": 19.74,
+      "endSec": 27.24,
+      "devanagari": "मोहन राधे राधे बैन बोलें।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 27.49,
+      "endSec": 36.49,
+      "devanagari": "मोहन राधे राधे बैन बोलें।",
+      "matchedCanonical": true,
+      "similarity": 0.9
+    },
+    {
+      "startSec": 37.67,
+      "endSec": 46.67,
+      "devanagari": "मोहन राधे राधे बैन बोलें।",
+      "matchedCanonical": true,
+      "similarity": 0.56
+    },
+    {
+      "startSec": 48.07,
+      "endSec": 55.16,
+      "devanagari": "मोहन राधे राधे बैन बोलें।",
+      "matchedCanonical": true,
+      "similarity": 0.71
+    },
+    {
+      "startSec": 56.7,
+      "endSec": 65.7,
+      "devanagari": "श्री राधे, राधे, श्री राधे, राधे, प्रीती रिती रस",
+      "matchedCanonical": false,
+      "similarity": 0.37
+    },
+    {
+      "startSec": 66.18,
+      "endSec": 75.18,
+      "devanagari": "प्रीति रीति रस बस भये, जदपि मनोहर मैन।",
+      "matchedCanonical": true,
+      "similarity": 0.65
+    },
+    {
+      "startSec": 76.44,
+      "endSec": 84.03,
+      "devanagari": "तदपि रटैं निज मुख सदा, श्रीराधे राधे बैन॥",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 97.14,
+      "endSec": 104.55,
+      "devanagari": "प्रीति रीति रस बस नागरि हरि लियौ प्रेम के मोलैं॥१॥",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 104.67,
+      "endSec": 113.67,
+      "devanagari": "मोहन राधे राधे बैन बोलें।",
+      "matchedCanonical": true,
+      "similarity": 0.9
+    },
+    {
+      "startSec": 114.75,
+      "endSec": 121.94,
+      "devanagari": "जय जय श्री राधे, जय जय श्री राधे॥",
+      "matchedCanonical": true,
+      "similarity": 0.5
+    },
+    {
+      "startSec": 134.87,
+      "endSec": 143.87,
+      "devanagari": "हुआ हुआ है",
+      "matchedCanonical": false,
+      "similarity": 0
+    },
+    {
+      "startSec": 187.12,
+      "endSec": 194.62,
+      "devanagari": "कर दो दो दो कर दो",
+      "matchedCanonical": false,
+      "similarity": 0
+    },
+    {
+      "startSec": 194.83,
+      "endSec": 201.8,
+      "devanagari": "हास विलास रास राधे सँग, सील आपनौ तोलैं।",
+      "matchedCanonical": true,
+      "similarity": 0.81
+    },
+    {
+      "startSec": 202.07,
+      "endSec": 210.42,
+      "devanagari": "हास विलास रास राधे सँग, सील आपनौ तोलैं।",
+      "matchedCanonical": true,
+      "similarity": 0.81
+    },
+    {
+      "startSec": 210.82,
+      "endSec": 218.81,
+      "devanagari": "श्रीभट जदपि मदन मोहन तउ, हारि-हारि सिर डोलैं॥२॥",
+      "matchedCanonical": true,
+      "similarity": 0.77
+    },
+    {
+      "startSec": 218.93,
+      "endSec": 222.61,
+      "devanagari": "श्रीभट जदपि मदन मोहन तउ, हारि-हारि सिर डोलैं॥२॥",
+      "matchedCanonical": true,
+      "similarity": 0.46
+    },
+    {
+      "startSec": 222.73,
+      "endSec": 231.36,
+      "devanagari": "मोहन राधे राधे बैन बोलें।",
+      "matchedCanonical": true,
+      "similarity": 0.71
+    },
+    {
+      "startSec": 231.58,
+      "endSec": 239.72,
+      "devanagari": "जय जय श्री राधे, जय जय श्री राधे॥",
+      "matchedCanonical": true,
+      "similarity": 0.5
+    },
+    {
+      "startSec": 251.24,
+      "endSec": 258.74,
+      "devanagari": "मोहन राधे राधे बैन बोलें।",
+      "matchedCanonical": true,
+      "similarity": 0.4
+    },
+    {
+      "startSec": 259.16,
+      "endSec": 268.16,
+      "devanagari": "मोहन राधे राधे बैन बोलें।",
+      "matchedCanonical": true,
+      "similarity": 0.63
+    },
+    {
+      "startSec": 283.46,
+      "endSec": 290.96,
+      "devanagari": "राधे शी राधे, राधे, राधे.",
+      "matchedCanonical": false,
+      "similarity": 0.36
+    }
+  ]
+}

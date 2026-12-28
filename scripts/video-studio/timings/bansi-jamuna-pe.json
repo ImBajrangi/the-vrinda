@@ -1,0 +1,94 @@
+{
+  "slug": "bansi-jamuna-pe",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 144.73,
+  "alignedAt": "2026-12-24T15:21:38.583Z",
+  "cueCount": 12,
+  "canonicalMatchCount": 8,
+  "cues": [
+    {
+      "startSec": 21.5,
+      "endSec": 29,
+      "devanagari": "बंसी जमुना पै बाज रही रे लाल,",
+      "matchedCanonical": true,
+      "similarity": 1.02
+    },
+    {
+      "startSec": 30.5,
+      "endSec": 39.5,
+      "devanagari": "बंसी जमुना पै बाज रही रे लाल,",
+      "matchedCanonical": true,
+      "similarity": 0.47
+    },
+    {
+      "startSec": 41.22,
+      "endSec": 42.62,
+      "devanagari": "जब जब मुरली कान्ह बजावत,",
+      "matchedCanonical": true,
+      "similarity": 0.77
+    },
+    {
+      "startSec": 49.49,
+      "endSec": 56.99,
+      "devanagari": "बंसी की टेर सुनी मेरे श्रवनन, तनमन सुध बिसरी रेला",
+      "matchedCanonical": false,
+      "similarity": 0.24
+    },
+    {
+      "startSec": 57.14,
+      "endSec": 66.14,
+      "devanagari": "मूर मुकुट पीतां बरसो है चंदन खोर लगी रेला",
+      "matchedCanonical": false,
+      "similarity": 0.18
+    },
+    {
+      "startSec": 69.16,
+      "endSec": 78.16,
+      "devanagari": "तब तब राधा नाम उचारत, बारंबार रिझावत ॥",
+      "matchedCanonical": true,
+      "similarity": 0.67
+    },
+    {
+      "startSec": 80.53,
+      "endSec": 83.08,
+      "devanagari": "बार रिजाबत",
+      "matchedCanonical": false,
+      "similarity": 0.32
+    },
+    {
+      "startSec": 83.8,
+      "endSec": 92.8,
+      "devanagari": "तुम रमनीव रमन तुम्हारे वैसे ही मोही जनावत",
+      "matchedCanonical": false,
+      "similarity": 0.21
+    },
+    {
+      "startSec": 94.33,
+      "endSec": 103.33,
+      "devanagari": "चन्द्रसखी भज बालकृष्ण छबि, चरनन चेरी भई रे लाल ॥",
+      "matchedCanonical": true,
+      "similarity": 0.91
+    },
+    {
+      "startSec": 106.71,
+      "endSec": 113.16,
+      "devanagari": "बंसी जमुना पै बाज रही रे लाल,",
+      "matchedCanonical": true,
+      "similarity": 0.96
+    },
+    {
+      "startSec": 115.26,
+      "endSec": 119.94,
+      "devanagari": "तब तब राधा नाम उचारत, बारंबार रिझावत ॥",
+      "matchedCanonical": true,
+      "similarity": 0.89
+    },
+    {
+      "startSec": 120.46,
+      "endSec": 129.16,
+      "devanagari": "बंसी जमुना पै बाज रही रे लाल,",
+      "matchedCanonical": true,
+      "similarity": 0.58
+    }
+  ]
+}

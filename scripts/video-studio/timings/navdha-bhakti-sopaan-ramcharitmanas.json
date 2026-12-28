@@ -1,0 +1,157 @@
+{
+  "slug": "navdha-bhakti-sopaan-ramcharitmanas",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 236.46,
+  "alignedAt": "2026-12-24T15:54:17.885Z",
+  "cueCount": 21,
+  "canonicalMatchCount": 21,
+  "cues": [
+    {
+      "startSec": 13.32,
+      "endSec": 20.82,
+      "devanagari": "कह रघुपति सुनु भामिनि बाता।",
+      "matchedCanonical": true,
+      "similarity": 0.89
+    },
+    {
+      "startSec": 21.17,
+      "endSec": 27.68,
+      "devanagari": "मानउँ एक भगति कर नाता॥",
+      "matchedCanonical": true,
+      "similarity": 0.92
+    },
+    {
+      "startSec": 28.14,
+      "endSec": 37.14,
+      "devanagari": "जाति पाँति कुल धर्म बड़ाई।",
+      "matchedCanonical": true,
+      "similarity": 0.91
+    },
+    {
+      "startSec": 41.74,
+      "endSec": 50.74,
+      "devanagari": "भगति हीन नर सोहइ कैसा।",
+      "matchedCanonical": true,
+      "similarity": 0.53
+    },
+    {
+      "startSec": 57.15,
+      "endSec": 66.15,
+      "devanagari": "नवधा भगति कहउँ तोहि पाहीं।",
+      "matchedCanonical": true,
+      "similarity": 0.87
+    },
+    {
+      "startSec": 69.05,
+      "endSec": 75.52,
+      "devanagari": "सावधान सुनु धरु मन माहीं॥",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 75.84,
+      "endSec": 82.38,
+      "devanagari": "सावधान सुनु धरु मन माहीं॥",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 88.88,
+      "endSec": 96.38,
+      "devanagari": "दूसरि रति मम कथा प्रसंगा॥",
+      "matchedCanonical": true,
+      "similarity": 0.86
+    },
+    {
+      "startSec": 97.04,
+      "endSec": 106.04,
+      "devanagari": "गुर पद पंकज सेवा तीसरि भगति अमान।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 106.51,
+      "endSec": 115.51,
+      "devanagari": "चौथि भगति मम गुन गन करइ कपट तजि गान॥",
+      "matchedCanonical": true,
+      "similarity": 0.95
+    },
+    {
+      "startSec": 118.63,
+      "endSec": 127.32,
+      "devanagari": "मंत्र जाप मम दृढ़ बिस्वासा।",
+      "matchedCanonical": true,
+      "similarity": 0.88
+    },
+    {
+      "startSec": 127.79,
+      "endSec": 134.12,
+      "devanagari": "पंचम भजन सो बेद प्रकासा॥",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 134.72,
+      "endSec": 143.72,
+      "devanagari": "छठ दम सील बिरति बहु करमा।",
+      "matchedCanonical": true,
+      "similarity": 0.73
+    },
+    {
+      "startSec": 148.16,
+      "endSec": 157.16,
+      "devanagari": "सातवँ सम मोहि मय जग देखा।",
+      "matchedCanonical": true,
+      "similarity": 0.71
+    },
+    {
+      "startSec": 163.59,
+      "endSec": 172.59,
+      "devanagari": "आठवँ जथालाभ संतोषा।",
+      "matchedCanonical": true,
+      "similarity": 0.6
+    },
+    {
+      "startSec": 175.88,
+      "endSec": 184.88,
+      "devanagari": "नवम सरल सब सन छलहीना।",
+      "matchedCanonical": true,
+      "similarity": 0.72
+    },
+    {
+      "startSec": 189.96,
+      "endSec": 198.96,
+      "devanagari": "नारि पुरुष सचराचर कोई॥",
+      "matchedCanonical": true,
+      "similarity": 0.85
+    },
+    {
+      "startSec": 202.57,
+      "endSec": 209.32,
+      "devanagari": "सोइ अतिसय प्रिय भामिनि मोरे।",
+      "matchedCanonical": true,
+      "similarity": 0.91
+    },
+    {
+      "startSec": 209.77,
+      "endSec": 216.1,
+      "devanagari": "सोइ अतिसय प्रिय भामिनि मोरे।",
+      "matchedCanonical": true,
+      "similarity": 0.85
+    },
+    {
+      "startSec": 216.39,
+      "endSec": 222.86,
+      "devanagari": "सकल प्रकार भगति दृढ़ तोरें॥",
+      "matchedCanonical": true,
+      "similarity": 0.87
+    },
+    {
+      "startSec": 223.15,
+      "endSec": 229.82,
+      "devanagari": "सकल प्रकार भगति दृढ़ तोरें॥",
+      "matchedCanonical": true,
+      "similarity": 0.81
+    }
+  ]
+}

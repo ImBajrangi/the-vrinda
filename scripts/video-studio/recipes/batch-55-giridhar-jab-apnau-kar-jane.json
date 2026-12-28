@@ -1,0 +1,508 @@
+{
+  "project": "batch-giridhar-jab-apnau-kar-jane",
+  "mood": "moonlit",
+  "alignmentSource": "whisper-cpp-large-v3-turbo-metal",
+  "title": "वृन्दोपनिषद् — गिरिधर जब अपनौं कर जानें • राग भैरवी",
+  "brand": {
+    "nameDevanagari": "वृन्दोपनिषद्",
+    "nameLatin": "VRINDOPNISHAD",
+    "motto": "वृन्दावन नित्य निकुंज रस",
+    "url": "BHAV.VRINDOPNISHAD.IN",
+    "officialLogoPath": "public/assets/icons/official-logo.svg"
+  },
+  "specs": {
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": "16:9",
+    "anamorphicLetterbox": {
+      "enabled": false,
+      "barHeightPx": 0,
+      "activeWidth": 1920,
+      "activeHeight": 1080,
+      "barColor": "#000000"
+    },
+    "fps": 24,
+    "durationSeconds": 136.9,
+    "totalFrames": 3286,
+    "cinemaStyle": "classic",
+    "ragaWhisper": "",
+    "watermark": {
+      "logoPath": "public/assets/icons/official-logo.svg",
+      "text": "वृन्दोपनिषद्",
+      "position": "top-left-inside-active-frame",
+      "borderless": true,
+      "topPx": 32,
+      "leftPx": 40,
+      "inkColorOnLight": "#241914",
+      "inkColorOnDark": "#FFF4E0",
+      "opacity": 0.62,
+      "alwaysVisibleOnScenes": true
+    }
+  },
+  "typography": {
+    "displayDevanagari": {
+      "fontFamily": "'Rozha One', 'Noto Serif Devanagari', serif",
+      "googleFont": "Rozha+One"
+    },
+    "verseDevanagari": {
+      "fontFamily": "'Laila', 'Noto Serif Devanagari', serif",
+      "googleFont": "Laila:wght@400;500;600;700",
+      "fontSizeRangePx": [
+        46,
+        50
+      ]
+    },
+    "cinematicSerif": {
+      "fontFamily": "'Cinzel', 'Playfair Display', Georgia, serif",
+      "googleFont": "Cinzel:wght@400;500;600"
+    }
+  },
+  "globalEffects": {
+    "filmGrain": {
+      "enabled": false
+    },
+    "dustParticles": {
+      "enabled": false
+    },
+    "foregroundBlurredFoliage": {
+      "enabled": false
+    },
+    "shiningJugnus": {
+      "enabled": true,
+      "mode": "moonlit-jugnus",
+      "count": 6,
+      "blendMode": "screen",
+      "coreColor": "#FFF8DC",
+      "haloColors": [
+        "rgba(254, 240, 138, 0.52)",
+        "rgba(245, 180, 60, 0.16)",
+        "rgba(245, 180, 60, 0)"
+      ],
+      "sizePxRange": [
+        2,
+        4.5
+      ],
+      "daylightSuppression": false,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    },
+    "driftingLeavesAndPetals": {
+      "enabled": true,
+      "count": 4,
+      "types": [
+        "lotus-petal"
+      ],
+      "colors": [
+        "#FDE68A",
+        "#E2E8F0"
+      ],
+      "opacityRange": [
+        0.16,
+        0.28
+      ],
+      "noGiantBlobs": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    }
+  },
+  "audio": {
+    "primaryTrack": {
+      "path": "public/audio/navdha-bhakti-braj-ras/w2-08-giridhar-jab-apnau-kar-jane.mp3",
+      "trackStartOffsetSeconds": 0,
+      "timelineStartSeconds": 3.4,
+      "timelineEndSeconds": 131.7,
+      "gain": 0.94,
+      "fadeInSeconds": 0.35,
+      "fadeOutSeconds": 1.8
+    }
+  },
+  "cues": [
+    {
+      "id": "cue-01",
+      "startSec": 19.66,
+      "endSec": 27.16,
+      "devanagari": "गिरिधर जब\nअपनौं कर जानें।"
+    },
+    {
+      "id": "cue-02",
+      "startSec": 27.79,
+      "endSec": 36.79,
+      "devanagari": "गिरिधर जब\nअपनौं कर जानें।"
+    },
+    {
+      "id": "cue-03",
+      "startSec": 48,
+      "endSec": 55.5,
+      "devanagari": "ताको मन भक्तन की सेवा,\nभक्त चरन रज सदा लुभाने॥"
+    },
+    {
+      "id": "cue-04",
+      "startSec": 55.81,
+      "endSec": 64.81,
+      "devanagari": "भक्तन में मति भक्तन में\nगति, हरिजन हरि एक कर\nमानें।"
+    },
+    {
+      "id": "cue-05",
+      "startSec": 69.37,
+      "endSec": 78.37,
+      "devanagari": "कृष्णदास मन-वचन-क्रम करि,\nहरि जन संगे हरि उर आने॥"
+    },
+    {
+      "id": "cue-06",
+      "startSec": 80.98,
+      "endSec": 82.5,
+      "devanagari": "कृष्णदास मन-वचन-क्रम करि,\nहरि जन संगे हरि उर आने॥"
+    },
+    {
+      "id": "cue-07",
+      "startSec": 83.08,
+      "endSec": 92.08,
+      "devanagari": "गिरिधर जब\nअपनौं कर जानें।"
+    },
+    {
+      "id": "cue-08",
+      "startSec": 96.13,
+      "endSec": 105.13,
+      "devanagari": "गिरिधर जब\nअपनौं कर जानें।"
+    },
+    {
+      "id": "cue-09",
+      "startSec": 123.02,
+      "endSec": 130.52,
+      "devanagari": "कर दो कर दो"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-1-official-logo-intro",
+      "index": 1,
+      "startSeconds": 0,
+      "endSeconds": 3.8,
+      "background": {
+        "type": "pure-void-black",
+        "color": "#000000"
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 220,
+        "position": "center",
+        "offsetY": -72
+      },
+      "introParticles": {
+        "sweepInSeconds": [
+          0.65,
+          1.85
+        ],
+        "disperseOutSeconds": [
+          2.75,
+          3.8
+        ],
+        "colors": [
+          "#FFFBE6",
+          "#E8C97E",
+          "#C59B43"
+        ]
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkLatin",
+          "text": "VRINDOPNISHAD",
+          "font": "cinematicSerif",
+          "fontSizePx": 60,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 0.7,
+          "exitAtSeconds": 3.65
+        },
+        {
+          "role": "brandMottoDevanagari",
+          "text": "वृन्दावन नित्य निकुंज रस",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "color": "rgba(231, 213, 180, 0.82)",
+          "enterAtSeconds": 1.15,
+          "exitAtSeconds": 3.65
+        }
+      ]
+    },
+    {
+      "id": "scene-2-giridhar-govardhan-brajwasi-raksha-darshan",
+      "index": 2,
+      "startSeconds": 3.3,
+      "endSeconds": 35.25,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "public/media/darshan/giridhar-govardhan-brajwasi-raksha-darshan.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 560,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(6,13,34,0.58) 0%, rgba(6,13,34,0.28) 52%, rgba(6,13,34,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "creditLabel",
+          "text": "श्री कृष्णदास अधिकारी जी (अष्टछाप वाणी)",
+          "font": "verseDevanagari",
+          "fontSizePx": 24,
+          "fontWeight": 600,
+          "color": "#E8C97E",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.1,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "creditName",
+          "text": "गिरिधर जब अपनौं कर जानें • राग भैरवी • राग भैरवी",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "fontWeight": 600,
+          "color": "#EFE8D8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.35,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "lyric-1",
+          "text": "गिरिधर जब\nअपनौं कर जानें।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#EFE8D8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 19.66,
+          "exitAtSeconds": 27.16
+        },
+        {
+          "role": "lyric-2",
+          "text": "गिरिधर जब\nअपनौं कर जानें।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#EFE8D8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 27.79,
+          "exitAtSeconds": 35.1
+        }
+      ]
+    },
+    {
+      "id": "scene-3-pin-yashoda-vishwaroopa",
+      "index": 3,
+      "startSeconds": 34.05,
+      "endSeconds": 67.2,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-yashoda-vishwaroopa.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(6,13,34,0.58) 0%, rgba(6,13,34,0.28) 52%, rgba(6,13,34,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "ताको मन भक्तन की सेवा,\nभक्त चरन रज सदा लुभाने॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4E2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 48,
+          "exitAtSeconds": 55.5
+        },
+        {
+          "role": "lyric-2",
+          "text": "भक्तन में मति भक्तन में\nगति, हरिजन हरि एक कर\nमानें।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4E2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 55.81,
+          "exitAtSeconds": 64.81
+        }
+      ]
+    },
+    {
+      "id": "scene-4-4k-prem-mandir-twilight",
+      "index": 4,
+      "startSeconds": 66,
+      "endSeconds": 99.15,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/uhd/4k-prem-mandir-twilight.webp",
+        "objectPosition": "50% 25%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "right",
+        "rightPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(6,13,34,0.58) 0%, rgba(6,13,34,0.28) 52%, rgba(6,13,34,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "कृष्णदास मन-वचन-क्रम करि,\nहरि जन संगे हरि उर आने॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4E0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 69.37,
+          "exitAtSeconds": 78.37
+        },
+        {
+          "role": "lyric-2",
+          "text": "कृष्णदास मन-वचन-क्रम करि,\nहरि जन संगे हरि उर आने॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4E0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 80.98,
+          "exitAtSeconds": 82.5
+        },
+        {
+          "role": "lyric-3",
+          "text": "गिरिधर जब\nअपनौं कर जानें।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4E0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 83.08,
+          "exitAtSeconds": 92.08
+        }
+      ]
+    },
+    {
+      "id": "scene-5-4k-river-ghat-bluehour",
+      "index": 5,
+      "startSeconds": 97.95,
+      "endSeconds": 131.7,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/uhd/4k-river-ghat-bluehour.webp",
+        "objectPosition": "50% 30%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(6,13,34,0.58) 0%, rgba(6,13,34,0.28) 52%, rgba(6,13,34,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "गिरिधर जब\nअपनौं कर जानें।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F2EEE4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 98.1,
+          "exitAtSeconds": 105.13
+        },
+        {
+          "role": "lyric-2",
+          "text": "कर दो कर दो",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F2EEE4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 123.02,
+          "exitAtSeconds": 130.52
+        }
+      ]
+    },
+    {
+      "id": "scene-6-clean-bhav-outro",
+      "index": 6,
+      "startSeconds": 131.1,
+      "endSeconds": 136.9,
+      "watermarkColor": "#E8C97E",
+      "background": {
+        "type": "serene-outro-void",
+        "color": "#060812",
+        "softBokehImage": {
+          "path": "scratch/production-videos/assets/uhd/4k-river-ghat-bluehour.webp",
+          "opacity": 0.16,
+          "blurPx": 26,
+          "brightness": 0.5
+        }
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 150,
+        "position": "center",
+        "offsetY": -110
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkDevanagari",
+          "text": "वृन्दोपनिषद्",
+          "font": "displayDevanagari",
+          "fontSizePx": 92,
+          "color": "#FFFDF9",
+          "enterAtSeconds": 132.3
+        },
+        {
+          "role": "domainLine",
+          "text": "BHAV.VRINDOPNISHAD.IN",
+          "font": "cinematicSerif",
+          "fontSizePx": 26,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 132.9
+        }
+      ]
+    }
+  ]
+}

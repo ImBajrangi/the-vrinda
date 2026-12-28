@@ -1,0 +1,87 @@
+{
+  "slug": "mo-sam-kaun-kutil-khal-kami",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 181.58,
+  "alignedAt": "2026-12-24T15:51:40.078Z",
+  "cueCount": 11,
+  "canonicalMatchCount": 11,
+  "cues": [
+    {
+      "startSec": 17.5,
+      "endSec": 25,
+      "devanagari": "मो सम कौन कुटिल खल कामी।",
+      "matchedCanonical": true,
+      "similarity": 0.98
+    },
+    {
+      "startSec": 32.56,
+      "endSec": 40.06,
+      "devanagari": "मो सम कौन कुटिल खल कामी।",
+      "matchedCanonical": true,
+      "similarity": 0.92
+    },
+    {
+      "startSec": 46.94,
+      "endSec": 54.43,
+      "devanagari": "जेहिं तनु दियौ ताहिं बिसरायौ, ऐसौ नमकहरामी॥",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 54.55,
+      "endSec": 63.55,
+      "devanagari": "मो सम कौन कुटिल खल कामी।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 74.6,
+      "endSec": 82.1,
+      "devanagari": "भरि भरि उदर विषय कों धावौं, जैसे सूकर ग्रामी।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 88.44,
+      "endSec": 95.94,
+      "devanagari": "हरिजन छांड़ि हरी-विमुखन की, निसदिन करत गुलामी॥",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 112.5,
+      "endSec": 121.5,
+      "devanagari": "पापी कौन बड़ो है मोतें, सब पतितन में नामी।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 131.08,
+      "endSec": 138.57,
+      "devanagari": "सूर, पतित कों ठौर कहां है, सुनिए श्रीपति स्वामी॥",
+      "matchedCanonical": true,
+      "similarity": 0.86
+    },
+    {
+      "startSec": 138.69,
+      "endSec": 147.69,
+      "devanagari": "मो सम कौन कुटिल खल कामी।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 157.08,
+      "endSec": 164.56,
+      "devanagari": "मो सम कौन कुटिल खल कामी।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 164.68,
+      "endSec": 171.36,
+      "devanagari": "मो सम कौन कुटिल खल कामी।",
+      "matchedCanonical": true,
+      "similarity": 0.71
+    }
+  ]
+}

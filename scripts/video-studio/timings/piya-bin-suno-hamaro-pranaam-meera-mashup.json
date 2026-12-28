@@ -1,0 +1,108 @@
+{
+  "slug": "piya-bin-suno-hamaro-pranaam-meera-mashup",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 204.4,
+  "alignedAt": "2026-12-25T10:49:12.699Z",
+  "cueCount": 14,
+  "canonicalMatchCount": 13,
+  "cues": [
+    {
+      "startSec": 14.26,
+      "endSec": 21.76,
+      "devanagari": "पिय बिन सूनो छै जी म्हारो देस।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 22.32,
+      "endSec": 31.32,
+      "devanagari": "पिय बिन सूनो छै जी म्हारो देस।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 34.55,
+      "endSec": 43.55,
+      "devanagari": "ऐसो है कोई पिवकूँ मिलावै, तन मन करूं सब पेस॥",
+      "matchedCanonical": true,
+      "similarity": 0.96
+    },
+    {
+      "startSec": 47.16,
+      "endSec": 56.16,
+      "devanagari": "तेरे कारण बन बन डोलूं, कर जोगण को भेस।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 59.14,
+      "endSec": 68.14,
+      "devanagari": "अवधि बदीती अजहूँ न आए, पंडर हो गया केस॥",
+      "matchedCanonical": true,
+      "similarity": 0.85
+    },
+    {
+      "startSec": 71.65,
+      "endSec": 80.65,
+      "devanagari": "मीरा के प्रभु कब रे मिलोगे, तज दियो नगर नरेस॥",
+      "matchedCanonical": true,
+      "similarity": 1.04
+    },
+    {
+      "startSec": 100.87,
+      "endSec": 109.87,
+      "devanagari": "हमरो प्रणाम बांके बिहारी को।",
+      "matchedCanonical": true,
+      "similarity": 0.81
+    },
+    {
+      "startSec": 110.98,
+      "endSec": 119.98,
+      "devanagari": "हमरो प्रणाम बांके बिहारी को।",
+      "matchedCanonical": true,
+      "similarity": 0.75
+    },
+    {
+      "startSec": 129.38,
+      "endSec": 136.88,
+      "devanagari": "मोर मुकुट माथे तिलक बिराजै, कुंडल अलकाकारी को॥",
+      "matchedCanonical": true,
+      "similarity": 0.96
+    },
+    {
+      "startSec": 137.56,
+      "endSec": 146.56,
+      "devanagari": "अधर मधुर पर बंशी बजावै, रीझ रिझावै राधाप्यारी को।",
+      "matchedCanonical": true,
+      "similarity": 0.83
+    },
+    {
+      "startSec": 155.84,
+      "endSec": 163.27,
+      "devanagari": "यह छबि देख मगन भई मीराँ, मोहन गिरवरधारी को॥",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 163.39,
+      "endSec": 172.39,
+      "devanagari": "हमरो प्रणाम बांके बिहारी को।",
+      "matchedCanonical": true,
+      "similarity": 0.83
+    },
+    {
+      "startSec": 173.22,
+      "endSec": 182.22,
+      "devanagari": "हमरो प्रणाम बांके बिहारी को।",
+      "matchedCanonical": true,
+      "similarity": 0.83
+    },
+    {
+      "startSec": 203.28,
+      "endSec": 204.4,
+      "devanagari": "झाल",
+      "matchedCanonical": false,
+      "similarity": 0.06
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "slug": "vrindavan-renu-twin-female-duet",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 198.12,
+  "alignedAt": "2026-12-25T16:26:00.106Z",
+  "cueCount": 20,
+  "canonicalMatchCount": 15,
+  "cues": [
+    {
+      "startSec": 0.39,
+      "endSec": 9.39,
+      "devanagari": "केलैं जहं प्रिया लाल कुंजों रसमसे चूर, मेरी तो जीवन मूर वृन्दावन रेनु री।",
+      "matchedCanonical": true,
+      "similarity": 0.49
+    },
+    {
+      "startSec": 11.71,
+      "endSec": 20.71,
+      "devanagari": "केलैं जहं प्रिया लाल कुंजों रसमसे चूर, मेरी तो जीवन मूर वृन्दावन रेनु री।",
+      "matchedCanonical": true,
+      "similarity": 0.49
+    },
+    {
+      "startSec": 23.01,
+      "endSec": 31.93,
+      "devanagari": "शेष ओ सुरेश त्यों गणेश ईश आदि देव, गावत हैं ब्रह्म पद सर्व सुख देनुरी।",
+      "matchedCanonical": true,
+      "similarity": 0.76
+    },
+    {
+      "startSec": 32.31,
+      "endSec": 35.06,
+      "devanagari": "शेष ओ सुरेश त्यों गणेश ईश आदि देव, गावत हैं ब्रह्म पद सर्व सुख देनुरी।",
+      "matchedCanonical": true,
+      "similarity": 0.8
+    },
+    {
+      "startSec": 35.96,
+      "endSec": 44.96,
+      "devanagari": "चिंतामणि पाये तें चिंतामणि दूर होत, कामनाहूँ देत कल्प वृक्ष काम धेनुरी।",
+      "matchedCanonical": true,
+      "similarity": 0.6
+    },
+    {
+      "startSec": 46.72,
+      "endSec": 52.16,
+      "devanagari": "चिंतामणि पाये तें चिंतामणि दूर होत, कामनाहूँ देत कल्प वृक्ष काम धेनुरी।",
+      "matchedCanonical": true,
+      "similarity": 0.68
+    },
+    {
+      "startSec": 52.28,
+      "endSec": 57.71,
+      "devanagari": "कोटिन अनेक पद गाये जे पुरान वेद",
+      "matchedCanonical": false,
+      "similarity": 0.15
+    },
+    {
+      "startSec": 58.53,
+      "endSec": 63.66,
+      "devanagari": "एरी सब भले वे मोकों का हाले नुरी",
+      "matchedCanonical": false,
+      "similarity": 0.16
+    },
+    {
+      "startSec": 63.78,
+      "endSec": 70.72,
+      "devanagari": "केलैं जहं प्रिया लाल कुंजों रसमसे चूर, मेरी तो जीवन मूर वृन्दावन रेनु री।",
+      "matchedCanonical": true,
+      "similarity": 0.45
+    },
+    {
+      "startSec": 71.11,
+      "endSec": 79.61,
+      "devanagari": "मेरी तो जीवन मूर त्रेनो जीवन मूर",
+      "matchedCanonical": false,
+      "similarity": 0.38
+    },
+    {
+      "startSec": 80.02,
+      "endSec": 89.02,
+      "devanagari": "खास निवास मिले तो सही, वही कालिन्दी कूल कदम्ब की डारन।",
+      "matchedCanonical": true,
+      "similarity": 0.83
+    },
+    {
+      "startSec": 92.45,
+      "endSec": 101.45,
+      "devanagari": "केलैं जहं प्रिया लाल कुंजों रसमसे चूर, मेरी तो जीवन मूर वृन्दावन रेनु री।",
+      "matchedCanonical": true,
+      "similarity": 0.52
+    },
+    {
+      "startSec": 122.45,
+      "endSec": 131.45,
+      "devanagari": "जो रसना रस ना विलसै, तेहि देहु सदा निज नाम उच्चारन।",
+      "matchedCanonical": true,
+      "similarity": 0.82
+    },
+    {
+      "startSec": 133.67,
+      "endSec": 135.08,
+      "devanagari": "उच्छारन",
+      "matchedCanonical": false,
+      "similarity": 0.15
+    },
+    {
+      "startSec": 135.99,
+      "endSec": 144.99,
+      "devanagari": "मुपतनी की करे करनी जो पै कुंज कुटी रन देहो बोहारन",
+      "matchedCanonical": false,
+      "similarity": 0.21
+    },
+    {
+      "startSec": 146.52,
+      "endSec": 155.52,
+      "devanagari": "सिद्धि समृद्धि सबै रसखानि, नहौं ब्रज रेनुका संग सँवारन।",
+      "matchedCanonical": true,
+      "similarity": 0.84
+    },
+    {
+      "startSec": 156.7,
+      "endSec": 158.1,
+      "devanagari": "सिद्धि समृद्धि सबै रसखानि, नहौं ब्रज रेनुका संग सँवारन।",
+      "matchedCanonical": true,
+      "similarity": 0.77
+    },
+    {
+      "startSec": 158.43,
+      "endSec": 167.43,
+      "devanagari": "खास निवास मिले तो सही, वही कालिन्दी कूल कदम्ब की डारन।",
+      "matchedCanonical": true,
+      "similarity": 0.84
+    },
+    {
+      "startSec": 169.47,
+      "endSec": 178.47,
+      "devanagari": "केलैं जहं प्रिया लाल कुंजों रसमसे चूर, मेरी तो जीवन मूर वृन्दावन रेनु री।",
+      "matchedCanonical": true,
+      "similarity": 0.49
+    },
+    {
+      "startSec": 180.31,
+      "endSec": 189.31,
+      "devanagari": "केलैं जहं प्रिया लाल कुंजों रसमसे चूर, मेरी तो जीवन मूर वृन्दावन रेनु री।",
+      "matchedCanonical": true,
+      "similarity": 0.49
+    }
+  ]
+}

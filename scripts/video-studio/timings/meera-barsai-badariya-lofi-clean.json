@@ -1,0 +1,73 @@
+{
+  "slug": "meera-barsai-badariya-lofi-clean",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 172.69,
+  "alignedAt": "2026-12-24T15:36:16.641Z",
+  "cueCount": 9,
+  "canonicalMatchCount": 7,
+  "cues": [
+    {
+      "startSec": 13.28,
+      "endSec": 20.78,
+      "devanagari": "बरसै बदरिया सावन की, सावन की मनभावन की।",
+      "matchedCanonical": true,
+      "similarity": 0.92
+    },
+    {
+      "startSec": 21.28,
+      "endSec": 28.72,
+      "devanagari": "बरसै बदरिया सावन की, सावन की मनभावन की।",
+      "matchedCanonical": true,
+      "similarity": 0.67
+    },
+    {
+      "startSec": 43.22,
+      "endSec": 50.72,
+      "devanagari": "सावन में उमग्यो मेरो मनवा, भनक सुनी हरि आवन की।",
+      "matchedCanonical": true,
+      "similarity": 0.96
+    },
+    {
+      "startSec": 60.14,
+      "endSec": 67.64,
+      "devanagari": "उमड़ घुमड़ चहुँ दिसि से आयो, दामण दमके झर लावन की।",
+      "matchedCanonical": true,
+      "similarity": 0.9
+    },
+    {
+      "startSec": 105.2,
+      "endSec": 112.7,
+      "devanagari": "कर दो लिए आपने कर दो दो आपने कर दो आपने कर दो आपने",
+      "matchedCanonical": false,
+      "similarity": 0.13
+    },
+    {
+      "startSec": 124.22,
+      "endSec": 131.72,
+      "devanagari": "मीरा के प्रभु गिरिधर नागर, आनंद मंगल गावन की ॥",
+      "matchedCanonical": true,
+      "similarity": 0.76
+    },
+    {
+      "startSec": 132.48,
+      "endSec": 140.48,
+      "devanagari": "बरसै बदरिया सावन की, सावन की मनभावन की।",
+      "matchedCanonical": true,
+      "similarity": 0.86
+    },
+    {
+      "startSec": 141.01,
+      "endSec": 148.8,
+      "devanagari": "बरसै बदरिया सावन की, सावन की मनभावन की।",
+      "matchedCanonical": true,
+      "similarity": 0.85
+    },
+    {
+      "startSec": 163.55,
+      "endSec": 172.55,
+      "devanagari": "झाल झाल झाल",
+      "matchedCanonical": false,
+      "similarity": 0.06
+    }
+  ]
+}

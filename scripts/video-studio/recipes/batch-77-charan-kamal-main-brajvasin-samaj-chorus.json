@@ -1,0 +1,763 @@
+{
+  "project": "batch-charan-kamal-main-brajvasin-samaj-chorus",
+  "mood": "gokul_swarna",
+  "alignmentSource": "whisper-cpp-large-v3-turbo-metal",
+  "title": "वृन्दोपनिषद् — चरन कमल बंदौं × मैं ब्रजवासिन की बलिहारी (सूरदास वृंद) • बिलावल",
+  "brand": {
+    "nameDevanagari": "वृन्दोपनिषद्",
+    "nameLatin": "VRINDOPNISHAD",
+    "motto": "वृन्दावन नित्य निकुंज रस",
+    "url": "BHAV.VRINDOPNISHAD.IN",
+    "officialLogoPath": "public/assets/icons/official-logo.svg"
+  },
+  "specs": {
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": "16:9",
+    "anamorphicLetterbox": {
+      "enabled": false,
+      "barHeightPx": 0,
+      "activeWidth": 1920,
+      "activeHeight": 1080,
+      "barColor": "#000000"
+    },
+    "fps": 24,
+    "durationSeconds": 260.7,
+    "totalFrames": 6257,
+    "cinemaStyle": "poetic-silk",
+    "ragaWhisper": "राग बिलावल • महाकवि सूरदास जी",
+    "watermark": {
+      "logoPath": "public/assets/icons/official-logo.svg",
+      "text": "वृन्दोपनिषद्",
+      "position": "top-left-inside-active-frame",
+      "borderless": true,
+      "topPx": 32,
+      "leftPx": 40,
+      "inkColorOnLight": "#241914",
+      "inkColorOnDark": "#FFF4E0",
+      "opacity": 0.62,
+      "alwaysVisibleOnScenes": true
+    }
+  },
+  "typography": {
+    "displayDevanagari": {
+      "fontFamily": "'Rozha One', 'Noto Serif Devanagari', serif",
+      "googleFont": "Rozha+One"
+    },
+    "verseDevanagari": {
+      "fontFamily": "'Laila', 'Noto Serif Devanagari', serif",
+      "googleFont": "Laila:wght@400;500;600;700",
+      "fontSizeRangePx": [
+        46,
+        50
+      ]
+    },
+    "cinematicSerif": {
+      "fontFamily": "'Cinzel', 'Playfair Display', Georgia, serif",
+      "googleFont": "Cinzel:wght@400;500;600"
+    }
+  },
+  "globalEffects": {
+    "filmGrain": {
+      "enabled": false
+    },
+    "dustParticles": {
+      "enabled": false
+    },
+    "foregroundBlurredFoliage": {
+      "enabled": false
+    },
+    "shiningJugnus": {
+      "enabled": true,
+      "mode": "subtle-screen-glints",
+      "count": 5,
+      "blendMode": "screen",
+      "coreColor": "#FFF8DC",
+      "haloColors": [
+        "rgba(254, 240, 138, 0.52)",
+        "rgba(245, 180, 60, 0.16)",
+        "rgba(245, 180, 60, 0)"
+      ],
+      "sizePxRange": [
+        2,
+        4.5
+      ],
+      "daylightSuppression": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    },
+    "driftingLeavesAndPetals": {
+      "enabled": true,
+      "count": 4,
+      "types": [
+        "lotus-petal"
+      ],
+      "colors": [
+        "#FDE68A",
+        "#E2E8F0"
+      ],
+      "opacityRange": [
+        0.16,
+        0.28
+      ],
+      "noGiantBlobs": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    }
+  },
+  "audio": {
+    "primaryTrack": {
+      "path": "public/audio/samaj-gayan-shloka-chorus/w5-06-charan-kamal-bandau-chorus.mp3",
+      "trackStartOffsetSeconds": 0,
+      "timelineStartSeconds": 3.4,
+      "timelineEndSeconds": 255.5,
+      "gain": 0.94,
+      "fadeInSeconds": 0.35,
+      "fadeOutSeconds": 1.8
+    }
+  },
+  "cues": [
+    {
+      "id": "cue-01",
+      "startSec": 15.15,
+      "endSec": 22.65,
+      "devanagari": "चरन कमल बंदौं हरि राई।"
+    },
+    {
+      "id": "cue-02",
+      "startSec": 23.83,
+      "endSec": 32.83,
+      "devanagari": "चरन कमल बंदौं हरि राई।"
+    },
+    {
+      "id": "cue-03",
+      "startSec": 36.19,
+      "endSec": 45.19,
+      "devanagari": "जाकी कृपा पंगु गिरि लंघै,\nअंधे को सब कछु दरसाई॥"
+    },
+    {
+      "id": "cue-04",
+      "startSec": 50.28,
+      "endSec": 59.28,
+      "devanagari": "जाकी कृपा पंगु गिरि लंघै,\nअंधे को सब कछु दरसाई॥"
+    },
+    {
+      "id": "cue-05",
+      "startSec": 62.99,
+      "endSec": 71.99,
+      "devanagari": "बहिरौ सुनै मूक पुनि बोलै,\nरंक चलै सिर छत्र धराई।"
+    },
+    {
+      "id": "cue-06",
+      "startSec": 75.71,
+      "endSec": 81.28,
+      "devanagari": "सूरदास स्वामी करुनामय,\nबार-बार बंदौं तेहि पाई॥"
+    },
+    {
+      "id": "cue-07",
+      "startSec": 81.74,
+      "endSec": 87.17,
+      "devanagari": "सूरदास स्वामी करुनामय,\nबार-बार बंदौं तेहि पाई॥"
+    },
+    {
+      "id": "cue-08",
+      "startSec": 88.19,
+      "endSec": 93.58,
+      "devanagari": "चरन कमल बंदौं हरि राई।"
+    },
+    {
+      "id": "cue-09",
+      "startSec": 94.56,
+      "endSec": 103.56,
+      "devanagari": "चरन कमल बंदौं हरि राई।"
+    },
+    {
+      "id": "cue-10",
+      "startSec": 124.33,
+      "endSec": 132.34,
+      "devanagari": "मैं ब्रजवासिन\nकी बलिहारी।"
+    },
+    {
+      "id": "cue-11",
+      "startSec": 133.17,
+      "endSec": 142.17,
+      "devanagari": "जिनके संग सदा हैं\nक्रीडत श्री गोवर्धनधारी॥"
+    },
+    {
+      "id": "cue-12",
+      "startSec": 145.28,
+      "endSec": 151.08,
+      "devanagari": "जिनके संग सदा हैं\nक्रीडत श्री गोवर्धनधारी॥"
+    },
+    {
+      "id": "cue-13",
+      "startSec": 151.41,
+      "endSec": 157.42,
+      "devanagari": "किनहू के घर माखन चोरत\nकिनहूँ के संग दानी।"
+    },
+    {
+      "id": "cue-14",
+      "startSec": 157.75,
+      "endSec": 162.22,
+      "devanagari": "किनहू के घर माखन चोरत\nकिनहूँ के संग दानी।"
+    },
+    {
+      "id": "cue-15",
+      "startSec": 162.58,
+      "endSec": 169.96,
+      "devanagari": "किनहू के संग धेनु\nचरावत हरि की अकथ कहानी॥"
+    },
+    {
+      "id": "cue-16",
+      "startSec": 170.08,
+      "endSec": 177.59,
+      "devanagari": "हरी की संदे कांधी\nहरी की अकत काहाई"
+    },
+    {
+      "id": "cue-17",
+      "startSec": 178.43,
+      "endSec": 185.51,
+      "devanagari": "मैं ब्रजवासिन\nकी बलिहारी।"
+    },
+    {
+      "id": "cue-18",
+      "startSec": 186.49,
+      "endSec": 194.58,
+      "devanagari": "किनहूँ के संग यमुना\nके तट बंसी टेर सुनावत।"
+    },
+    {
+      "id": "cue-19",
+      "startSec": 195.81,
+      "endSec": 204.81,
+      "devanagari": "सूरदास बलि बलि चरनन\nपै आनंद मंगल गावत॥"
+    },
+    {
+      "id": "cue-20",
+      "startSec": 208.59,
+      "endSec": 217.59,
+      "devanagari": "सूरदास बलि बलि चरनन\nपै आनंद मंगल गावत॥"
+    },
+    {
+      "id": "cue-21",
+      "startSec": 220.85,
+      "endSec": 226.3,
+      "devanagari": "मैं ब्रजवासिन\nकी बलिहारी।"
+    },
+    {
+      "id": "cue-22",
+      "startSec": 227.25,
+      "endSec": 232.86,
+      "devanagari": "मैं ब्रजवासिन\nकी बलिहारी।"
+    },
+    {
+      "id": "cue-23",
+      "startSec": 233.92,
+      "endSec": 242.92,
+      "devanagari": "चरन कमल बंदौं हरि राई।"
+    },
+    {
+      "id": "cue-24",
+      "startSec": 251.22,
+      "endSec": 254.5,
+      "devanagari": "झाल झाल झाल झाल"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-1-official-logo-intro",
+      "index": 1,
+      "startSeconds": 0,
+      "endSeconds": 3.8,
+      "background": {
+        "type": "pure-void-black",
+        "color": "#000000"
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 220,
+        "position": "center",
+        "offsetY": -72
+      },
+      "introParticles": {
+        "sweepInSeconds": [
+          0.65,
+          1.85
+        ],
+        "disperseOutSeconds": [
+          2.75,
+          3.8
+        ],
+        "colors": [
+          "#FFFBE6",
+          "#E8C97E",
+          "#C59B43"
+        ]
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkLatin",
+          "text": "VRINDOPNISHAD",
+          "font": "cinematicSerif",
+          "fontSizePx": 60,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 0.7,
+          "exitAtSeconds": 3.65
+        },
+        {
+          "role": "brandMottoDevanagari",
+          "text": "वृन्दावन नित्य निकुंज रस",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "color": "rgba(231, 213, 180, 0.82)",
+          "enterAtSeconds": 1.15,
+          "exitAtSeconds": 3.65
+        }
+      ]
+    },
+    {
+      "id": "scene-2-pin-b4-bal-krishna-surabhi-cow",
+      "index": 2,
+      "startSeconds": 3.3,
+      "endSeconds": 66.2,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b4-bal-krishna-surabhi-cow.webp",
+        "objectPosition": "50% 25%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "creditLabel",
+          "text": "महाकवि सूरदास जी (समवेत महावृंद)",
+          "font": "verseDevanagari",
+          "fontSizePx": 24,
+          "fontWeight": 600,
+          "color": "#E8C97E",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.1,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "creditName",
+          "text": "चरन कमल बंदौं × मैं ब्रजवासिन की बलिहारी (सूरदास वृंद) • बिलावल • राग बिलावल",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "fontWeight": 600,
+          "color": "#FFF6E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.35,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "lyric-1",
+          "text": "चरन कमल बंदौं हरि राई।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 15.15,
+          "exitAtSeconds": 22.65
+        },
+        {
+          "role": "lyric-2",
+          "text": "चरन कमल बंदौं हरि राई।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 23.83,
+          "exitAtSeconds": 32.83
+        },
+        {
+          "role": "lyric-3",
+          "text": "जाकी कृपा पंगु गिरि लंघै,\nअंधे को सब कछु दरसाई॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 36.19,
+          "exitAtSeconds": 45.19
+        },
+        {
+          "role": "lyric-4",
+          "text": "जाकी कृपा पंगु गिरि लंघै,\nअंधे को सब कछु दरसाई॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 50.28,
+          "exitAtSeconds": 59.28
+        }
+      ]
+    },
+    {
+      "id": "scene-3-pin-b2-radha-charan-kamal-4k",
+      "index": 3,
+      "startSeconds": 65,
+      "endSeconds": 129.1,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b2-radha-charan-kamal-4k.webp",
+        "objectPosition": "50% 25%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "बहिरौ सुनै मूक पुनि बोलै,\nरंक चलै सिर छत्र धराई।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4EB",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 65.15,
+          "exitAtSeconds": 71.99
+        },
+        {
+          "role": "lyric-2",
+          "text": "सूरदास स्वामी करुनामय,\nबार-बार बंदौं तेहि पाई॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4EB",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 75.71,
+          "exitAtSeconds": 81.28
+        },
+        {
+          "role": "lyric-3",
+          "text": "सूरदास स्वामी करुनामय,\nबार-बार बंदौं तेहि पाई॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4EB",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 81.74,
+          "exitAtSeconds": 87.17
+        },
+        {
+          "role": "lyric-4",
+          "text": "चरन कमल बंदौं हरि राई।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4EB",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 88.19,
+          "exitAtSeconds": 93.58
+        },
+        {
+          "role": "lyric-5",
+          "text": "चरन कमल बंदौं हरि राई।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4EB",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 94.56,
+          "exitAtSeconds": 103.56
+        },
+        {
+          "role": "lyric-6",
+          "text": "मैं ब्रजवासिन\nकी बलिहारी।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4EB",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 124.33,
+          "exitAtSeconds": 128.95
+        }
+      ]
+    },
+    {
+      "id": "scene-4-pin-b2-charan-seva-hands",
+      "index": 4,
+      "startSeconds": 127.9,
+      "endSeconds": 192,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b2-charan-seva-hands.webp",
+        "objectPosition": "50% 25%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "जिनके संग सदा हैं\nक्रीडत श्री गोवर्धनधारी॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 133.17,
+          "exitAtSeconds": 142.17
+        },
+        {
+          "role": "lyric-2",
+          "text": "जिनके संग सदा हैं\nक्रीडत श्री गोवर्धनधारी॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 145.28,
+          "exitAtSeconds": 151.08
+        },
+        {
+          "role": "lyric-3",
+          "text": "किनहू के घर माखन चोरत\nकिनहूँ के संग दानी।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 151.41,
+          "exitAtSeconds": 157.42
+        },
+        {
+          "role": "lyric-4",
+          "text": "किनहू के घर माखन चोरत\nकिनहूँ के संग दानी।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 157.75,
+          "exitAtSeconds": 162.22
+        },
+        {
+          "role": "lyric-5",
+          "text": "किनहू के संग धेनु\nचरावत हरि की अकथ कहानी॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 162.58,
+          "exitAtSeconds": 169.96
+        },
+        {
+          "role": "lyric-6",
+          "text": "हरी की संदे कांधी\nहरी की अकत काहाई",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 170.08,
+          "exitAtSeconds": 177.59
+        },
+        {
+          "role": "lyric-7",
+          "text": "मैं ब्रजवासिन\nकी बलिहारी।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 178.43,
+          "exitAtSeconds": 185.51
+        },
+        {
+          "role": "lyric-8",
+          "text": "किनहूँ के संग यमुना\nके तट बंसी टेर सुनावत।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 186.49,
+          "exitAtSeconds": 191.85
+        }
+      ]
+    },
+    {
+      "id": "scene-5-pin-b4-krishna-nuzzling-calf",
+      "index": 5,
+      "startSeconds": 190.8,
+      "endSeconds": 255.5,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b4-krishna-nuzzling-calf.webp",
+        "objectPosition": "50% 20%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "सूरदास बलि बलि चरनन\nपै आनंद मंगल गावत॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4F6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 195.81,
+          "exitAtSeconds": 204.81
+        },
+        {
+          "role": "lyric-2",
+          "text": "सूरदास बलि बलि चरनन\nपै आनंद मंगल गावत॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4F6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 208.59,
+          "exitAtSeconds": 217.59
+        },
+        {
+          "role": "lyric-3",
+          "text": "मैं ब्रजवासिन\nकी बलिहारी।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4F6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 220.85,
+          "exitAtSeconds": 226.3
+        },
+        {
+          "role": "lyric-4",
+          "text": "मैं ब्रजवासिन\nकी बलिहारी।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4F6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 227.25,
+          "exitAtSeconds": 232.86
+        },
+        {
+          "role": "lyric-5",
+          "text": "चरन कमल बंदौं हरि राई।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4F6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 233.92,
+          "exitAtSeconds": 242.92
+        },
+        {
+          "role": "lyric-6",
+          "text": "झाल झाल झाल झाल",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4F6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 251.22,
+          "exitAtSeconds": 254.5
+        }
+      ]
+    },
+    {
+      "id": "scene-6-clean-bhav-outro",
+      "index": 6,
+      "startSeconds": 254.9,
+      "endSeconds": 260.7,
+      "watermarkColor": "#E8C97E",
+      "background": {
+        "type": "serene-outro-void",
+        "color": "#090705",
+        "softBokehImage": {
+          "path": "scratch/production-videos/assets/pinterest-plates/pin-b4-krishna-nuzzling-calf.webp",
+          "opacity": 0.16,
+          "blurPx": 26,
+          "brightness": 0.5
+        }
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 150,
+        "position": "center",
+        "offsetY": -110
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkDevanagari",
+          "text": "वृन्दोपनिषद्",
+          "font": "displayDevanagari",
+          "fontSizePx": 92,
+          "color": "#FFFDF9",
+          "enterAtSeconds": 256.1
+        },
+        {
+          "role": "domainLine",
+          "text": "BHAV.VRINDOPNISHAD.IN",
+          "font": "cinematicSerif",
+          "fontSizePx": 26,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 256.7
+        }
+      ]
+    }
+  ]
+}

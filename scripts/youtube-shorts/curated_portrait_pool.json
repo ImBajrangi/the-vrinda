@@ -1,0 +1,434 @@
+{
+  "version": "1.0.0",
+  "auditedCount": 84,
+  "buckets": {
+    "radha_krishna": [
+      {
+        "name": "p05-yugal-starry-sky.jpg",
+        "path": "scratch/production-videos/assets/pinterest-raw/p05-yugal-starry-sky.jpg",
+        "w": 993,
+        "h": 1338
+      },
+      {
+        "name": "p09-raas-moonlight.png",
+        "path": "scratch/production-videos/assets/pinterest-raw/p09-raas-moonlight.png",
+        "w": 1176,
+        "h": 1338
+      },
+      {
+        "name": "p12-devotion-lamp.png",
+        "path": "scratch/production-videos/assets/pinterest-raw/p12-devotion-lamp.png",
+        "w": 1024,
+        "h": 1536
+      },
+      {
+        "name": "p18-sakhis-yellow.jpg",
+        "path": "scratch/production-videos/assets/pinterest-raw/p18-sakhis-yellow.jpg",
+        "w": 768,
+        "h": 960
+      },
+      {
+        "name": "p26-radha-boat-moon.jpg",
+        "path": "scratch/production-videos/assets/pinterest-raw/p26-radha-boat-moon.jpg",
+        "w": 1080,
+        "h": 1221
+      },
+      {
+        "name": "p28-radha-krishna-divine.png",
+        "path": "scratch/production-videos/assets/pinterest-raw/p28-radha-krishna-divine.png",
+        "w": 928,
+        "h": 1232
+      },
+      {
+        "name": "p38-krishna-rose.jpg",
+        "path": "scratch/production-videos/assets/pinterest-raw/p38-krishna-rose.jpg",
+        "w": 1440,
+        "h": 2569
+      },
+      {
+        "name": "b2_12.jpg",
+        "path": "scratch/production-videos/assets/pinterest-raw-b2/b2_12.jpg",
+        "w": 1080,
+        "h": 1920
+      },
+      {
+        "name": "b2_15.jpg",
+        "path": "scratch/production-videos/assets/pinterest-raw-b2/b2_15.jpg",
+        "w": 736,
+        "h": 1308
+      },
+      {
+        "name": "b2_16.jpg",
+        "path": "scratch/production-videos/assets/pinterest-raw-b2/b2_16.jpg",
+        "w": 1169,
+        "h": 2170
+      },
+      {
+        "name": "b2_17.jpg",
+        "path": "scratch/production-videos/assets/pinterest-raw-b2/b2_17.jpg",
+        "w": 1080,
+        "h": 1440
+      },
+      {
+        "name": "b2_19.jpg",
+        "path": "scratch/production-videos/assets/pinterest-raw-b2/b2_19.jpg",
+        "w": 736,
+        "h": 939
+      },
+      {
+        "name": "b2_23.jpg",
+        "path": "scratch/production-videos/assets/pinterest-raw-b2/b2_23.jpg",
+        "w": 1080,
+        "h": 1920
+      },
+      {
+        "name": "b2_34.jpg",
+        "path": "scratch/production-videos/assets/pinterest-raw-b2/b2_34.jpg",
+        "w": 736,
+        "h": 871
+      },
+      {
+        "name": "b3_01.jpg",
+        "path": "scratch/production-videos/assets/pinterest-raw-b3/b3_01.jpg",
+        "w": 736,
+        "h": 1313
+      },
+      {
+        "name": "b3_04.jpg",
+        "path": "scratch/production-videos/assets/pinterest-raw-b3/b3_04.jpg",
+        "w": 928,
+        "h": 1695
+      },
+      {
+        "name": "b3_05.jpg",
+        "path": "scratch/production-videos/assets/pinterest-raw-b3/b3_05.jpg",
+        "w": 720,
+        "h": 902
+      },
+      {
+        "name": "b3_06.jpg",
+        "path": "scratch/production-videos/assets/pinterest-raw-b3/b3_06.jpg",
+        "w": 720,
+        "h": 1544
+      },
+      {
+        "name": "b3_07.jpg",
+        "path": "scratch/production-videos/assets/pinterest-raw-b3/b3_07.jpg",
+        "w": 1151,
+        "h": 1500
+      },
+      {
+        "name": "b3_15.jpg",
+        "path": "scratch/production-videos/assets/pinterest-raw-b3/b3_15.jpg",
+        "w": 736,
+        "h": 1274
+      },
+      {
+        "name": "b3_20.jpg",
+        "path": "scratch/production-videos/assets/pinterest-raw-b3/b3_20.jpg",
+        "w": 1419,
+        "h": 2522
+      },
+      {
+        "name": "b3_44.jpg",
+        "path": "scratch/production-videos/assets/pinterest-raw-b3/b3_44.jpg",
+        "w": 1080,
+        "h": 1368
+      },
+      {
+        "name": "b4-07-premanand-lotus-pond.png",
+        "path": "scratch/production-videos/assets/pinterest-raw-b4/b4-07-premanand-lotus-pond.png",
+        "w": 1024,
+        "h": 1536
+      },
+      {
+        "name": "b4-11-yugal-lotus-pond-swans.jpg",
+        "path": "scratch/production-videos/assets/pinterest-raw-b4/b4-11-yugal-lotus-pond-swans.jpg",
+        "w": 604,
+        "h": 1008
+      },
+      {
+        "name": "b4-15-krishna-radha-crimson-sari.jpg",
+        "path": "scratch/production-videos/assets/pinterest-raw-b4/b4-15-krishna-radha-crimson-sari.jpg",
+        "w": 736,
+        "h": 876
+      },
+      {
+        "name": "b4-17-yugal-hands-gold-blossoms.jpg",
+        "path": "scratch/production-videos/assets/pinterest-raw-b4/b4-17-yugal-hands-gold-blossoms.jpg",
+        "w": 1080,
+        "h": 1920
+      },
+      {
+        "name": "b4-18-yugal-ink-arch-flute.jpg",
+        "path": "scratch/production-videos/assets/pinterest-raw-b4/b4-18-yugal-ink-arch-flute.jpg",
+        "w": 736,
+        "h": 1119
+      },
+      {
+        "name": "b4-23-radha-sandstone-garden-arch.jpg",
+        "path": "scratch/production-videos/assets/pinterest-raw-b4/b4-23-radha-sandstone-garden-arch.jpg",
+        "w": 1080,
+        "h": 1920
+      }
+    ],
+    "bal_krishna": [
+      {
+        "name": "p16-yashoda-kanha.png",
+        "path": "scratch/production-videos/assets/pinterest-raw/p16-yashoda-kanha.png",
+        "w": 941,
+        "h": 1672
+      },
+      {
+        "name": "p27-yashoda-lap.jpg",
+        "path": "scratch/production-videos/assets/pinterest-raw/p27-yashoda-lap.jpg",
+        "w": 1080,
+        "h": 1440
+      },
+      {
+        "name": "b2_28.jpg",
+        "path": "scratch/production-videos/assets/pinterest-raw-b2/b2_28.jpg",
+        "w": 920,
+        "h": 1273
+      },
+      {
+        "name": "b3_10.jpg",
+        "path": "scratch/production-videos/assets/pinterest-raw-b3/b3_10.jpg",
+        "w": 720,
+        "h": 900
+      },
+      {
+        "name": "b3_11.jpg",
+        "path": "scratch/production-videos/assets/pinterest-raw-b3/b3_11.jpg",
+        "w": 768,
+        "h": 1365
+      },
+      {
+        "name": "b3_12.jpg",
+        "path": "scratch/production-videos/assets/pinterest-raw-b3/b3_12.jpg",
+        "w": 1649,
+        "h": 2945
+      },
+      {
+        "name": "b3_18.jpg",
+        "path": "scratch/production-videos/assets/pinterest-raw-b3/b3_18.jpg",
+        "w": 1080,
+        "h": 1392
+      },
+      {
+        "name": "b3_19.jpg",
+        "path": "scratch/production-videos/assets/pinterest-raw-b3/b3_19.jpg",
+        "w": 1712,
+        "h": 2848
+      },
+      {
+        "name": "b3_27.jpg",
+        "path": "scratch/production-videos/assets/pinterest-raw-b3/b3_27.jpg",
+        "w": 1168,
+        "h": 1549
+      },
+      {
+        "name": "b4-12-bal-krishna-emerald-lotus.jpg",
+        "path": "scratch/production-videos/assets/pinterest-raw-b4/b4-12-bal-krishna-emerald-lotus.jpg",
+        "w": 1080,
+        "h": 1920
+      },
+      {
+        "name": "b4-24-krishna-flute-cows-courtyard.jpg",
+        "path": "scratch/production-videos/assets/pinterest-raw-b4/b4-24-krishna-flute-cows-courtyard.jpg",
+        "w": 1792,
+        "h": 2400
+      },
+      {
+        "name": "b2_23.jpg",
+        "path": "scratch/production-videos/assets/pinterest-raw-b2/b2_23.jpg",
+        "w": 1080,
+        "h": 1920
+      },
+      {
+        "name": "b2_15.jpg",
+        "path": "scratch/production-videos/assets/pinterest-raw-b2/b2_15.jpg",
+        "w": 736,
+        "h": 1308
+      },
+      {
+        "name": "b2_34.jpg",
+        "path": "scratch/production-videos/assets/pinterest-raw-b2/b2_34.jpg",
+        "w": 736,
+        "h": 871
+      },
+      {
+        "name": "b3_15.jpg",
+        "path": "scratch/production-videos/assets/pinterest-raw-b3/b3_15.jpg",
+        "w": 736,
+        "h": 1274
+      }
+    ],
+    "shiva": [
+      {
+        "name": "p13-shiva-moon.jpg",
+        "path": "scratch/production-videos/assets/pinterest-raw/p13-shiva-moon.jpg",
+        "w": 1080,
+        "h": 1428
+      },
+      {
+        "name": "p20-shiv-shambhu.jpg",
+        "path": "scratch/production-videos/assets/pinterest-raw/p20-shiv-shambhu.jpg",
+        "w": 1200,
+        "h": 2133
+      },
+      {
+        "name": "p34-shiva-sanctum.jpg",
+        "path": "scratch/production-videos/assets/pinterest-raw/p34-shiva-sanctum.jpg",
+        "w": 736,
+        "h": 883
+      },
+      {
+        "name": "b3_16.png",
+        "path": "scratch/production-videos/assets/pinterest-raw-b3/b3_16.png",
+        "w": 1440,
+        "h": 2560
+      },
+      {
+        "name": "b3_17.jpg",
+        "path": "scratch/production-videos/assets/pinterest-raw-b3/b3_17.jpg",
+        "w": 736,
+        "h": 1306
+      },
+      {
+        "name": "b3_23.png",
+        "path": "scratch/production-videos/assets/pinterest-raw-b3/b3_23.png",
+        "w": 816,
+        "h": 1456
+      },
+      {
+        "name": "b4-31-shiva-floral-mountain-peak.jpg",
+        "path": "scratch/production-videos/assets/pinterest-raw-b4/b4-31-shiva-floral-mountain-peak.jpg",
+        "w": 640,
+        "h": 1136
+      }
+    ],
+    "temple_vrindavan": [
+      {
+        "name": "b2_03.jpg",
+        "path": "scratch/production-videos/assets/pinterest-raw-b2/b2_03.jpg",
+        "w": 1080,
+        "h": 1331
+      },
+      {
+        "name": "b2_21.jpg",
+        "path": "scratch/production-videos/assets/pinterest-raw-b2/b2_21.jpg",
+        "w": 900,
+        "h": 1599
+      },
+      {
+        "name": "b2_35.jpg",
+        "path": "scratch/production-videos/assets/pinterest-raw-b2/b2_35.jpg",
+        "w": 1080,
+        "h": 1442
+      },
+      {
+        "name": "b3_02.jpg",
+        "path": "scratch/production-videos/assets/pinterest-raw-b3/b3_02.jpg",
+        "w": 1080,
+        "h": 1920
+      },
+      {
+        "name": "b3_13.jpg",
+        "path": "scratch/production-videos/assets/pinterest-raw-b3/b3_13.jpg",
+        "w": 736,
+        "h": 977
+      },
+      {
+        "name": "b3_24.jpg",
+        "path": "scratch/production-videos/assets/pinterest-raw-b3/b3_24.jpg",
+        "w": 1272,
+        "h": 2268
+      },
+      {
+        "name": "b3_25.jpg",
+        "path": "scratch/production-videos/assets/pinterest-raw-b3/b3_25.jpg",
+        "w": 1440,
+        "h": 2560
+      },
+      {
+        "name": "b3_33.jpg",
+        "path": "scratch/production-videos/assets/pinterest-raw-b3/b3_33.jpg",
+        "w": 736,
+        "h": 1308
+      },
+      {
+        "name": "b3_41.jpg",
+        "path": "scratch/production-videos/assets/pinterest-raw-b3/b3_41.jpg",
+        "w": 3360,
+        "h": 5056
+      },
+      {
+        "name": "b4-05-chaitanya-sunset-boat.png",
+        "path": "scratch/production-videos/assets/pinterest-raw-b4/b4-05-chaitanya-sunset-boat.png",
+        "w": 1054,
+        "h": 1492
+      },
+      {
+        "name": "b4-06-rasik-sant-yamuna-moon.jpg",
+        "path": "scratch/production-videos/assets/pinterest-raw-b4/b4-06-rasik-sant-yamuna-moon.jpg",
+        "w": 713,
+        "h": 800
+      },
+      {
+        "name": "b4-14-krishna-giriraj-peak-flute.jpg",
+        "path": "scratch/production-videos/assets/pinterest-raw-b4/b4-14-krishna-giriraj-peak-flute.jpg",
+        "w": 1080,
+        "h": 1890
+      },
+      {
+        "name": "b4-22-krishna-white-lotus-glow.jpg",
+        "path": "scratch/production-videos/assets/pinterest-raw-b4/b4-22-krishna-white-lotus-glow.jpg",
+        "w": 736,
+        "h": 1308
+      },
+      {
+        "name": "b4-25-vishnu-sudarshan-halo.webp",
+        "path": "scratch/production-videos/assets/pinterest-raw-b4/b4-25-vishnu-sudarshan-halo.webp",
+        "w": 720,
+        "h": 958
+      },
+      {
+        "name": "b4-26-narasimha-hanuman-steps.jpg",
+        "path": "scratch/production-videos/assets/pinterest-raw-b4/b4-26-narasimha-hanuman-steps.jpg",
+        "w": 736,
+        "h": 1257
+      },
+      {
+        "name": "b4-28-vrindavan-shrine-hanuman.jpg",
+        "path": "scratch/production-videos/assets/pinterest-raw-b4/b4-28-vrindavan-shrine-hanuman.jpg",
+        "w": 720,
+        "h": 960
+      },
+      {
+        "name": "b2_23.jpg",
+        "path": "scratch/production-videos/assets/pinterest-raw-b2/b2_23.jpg",
+        "w": 1080,
+        "h": 1920
+      },
+      {
+        "name": "b2_34.jpg",
+        "path": "scratch/production-videos/assets/pinterest-raw-b2/b2_34.jpg",
+        "w": 736,
+        "h": 871
+      },
+      {
+        "name": "b3_06.jpg",
+        "path": "scratch/production-videos/assets/pinterest-raw-b3/b3_06.jpg",
+        "w": 720,
+        "h": 1544
+      },
+      {
+        "name": "b3_07.jpg",
+        "path": "scratch/production-videos/assets/pinterest-raw-b3/b3_07.jpg",
+        "w": 1151,
+        "h": 1500
+      }
+    ]
+  }
+}

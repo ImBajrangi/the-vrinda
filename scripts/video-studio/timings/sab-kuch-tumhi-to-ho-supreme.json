@@ -1,0 +1,157 @@
+{
+  "slug": "sab-kuch-tumhi-to-ho-supreme",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 297.16,
+  "alignedAt": "2026-12-25T10:47:10.208Z",
+  "cueCount": 21,
+  "canonicalMatchCount": 21,
+  "cues": [
+    {
+      "startSec": 13.38,
+      "endSec": 20.88,
+      "devanagari": "मेरा आसरा भी तुम्ही हो मेरा सहारा भी तुम्ही हो,",
+      "matchedCanonical": true,
+      "similarity": 0.91
+    },
+    {
+      "startSec": 21.48,
+      "endSec": 30.48,
+      "devanagari": "इस बेनाम से सफर में सब कुछ तुम्ही तो हो।",
+      "matchedCanonical": true,
+      "similarity": 0.97
+    },
+    {
+      "startSec": 63.78,
+      "endSec": 71.28,
+      "devanagari": "न जाने कितने रास्तों पे भटकी रही ये जिंदगी,",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 71.59,
+      "endSec": 80.59,
+      "devanagari": "जहां भी रुकी मैं थक कर तेरा ही दर मिला।",
+      "matchedCanonical": true,
+      "similarity": 0.94
+    },
+    {
+      "startSec": 82.86,
+      "endSec": 91.86,
+      "devanagari": "चमक उठी अंधेरी रात एक नाम की रोशनी से,",
+      "matchedCanonical": true,
+      "similarity": 0.92
+    },
+    {
+      "startSec": 94.7,
+      "endSec": 103.7,
+      "devanagari": "तेरी करुणा का समंदर हर खता से बड़ा निकला।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 106.87,
+      "endSec": 115.87,
+      "devanagari": "मेरा आसरा भी तुम्ही हो मेरा सहारा भी तुम्ही हो,",
+      "matchedCanonical": true,
+      "similarity": 0.85
+    },
+    {
+      "startSec": 119.44,
+      "endSec": 129.62,
+      "devanagari": "इस बेनाम से सफर में सब कुछ तुम्ही तो हो।",
+      "matchedCanonical": true,
+      "similarity": 0.87
+    },
+    {
+      "startSec": 165.8,
+      "endSec": 173.3,
+      "devanagari": "तेरे रंग में रंग कर दुनिया फीकी सी लगती है,",
+      "matchedCanonical": true,
+      "similarity": 0.54
+    },
+    {
+      "startSec": 173.73,
+      "endSec": 179.3,
+      "devanagari": "न शोहरत की तलब है न किसी ताज की चाहत।",
+      "matchedCanonical": true,
+      "similarity": 0.92
+    },
+    {
+      "startSec": 179.65,
+      "endSec": 188.65,
+      "devanagari": "न शोहरत की तलब है न किसी ताज की चाहत।",
+      "matchedCanonical": true,
+      "similarity": 0.53
+    },
+    {
+      "startSec": 190.7,
+      "endSec": 199.7,
+      "devanagari": "मेरे श्यामा मेरे मोहन ये सांसें तेरे हवाले,",
+      "matchedCanonical": true,
+      "similarity": 0.56
+    },
+    {
+      "startSec": 202.73,
+      "endSec": 211.73,
+      "devanagari": "तेरे नाम की हर धुन ही मेरी सबसे बड़ी राहत।",
+      "matchedCanonical": true,
+      "similarity": 0.77
+    },
+    {
+      "startSec": 221.8,
+      "endSec": 229.3,
+      "devanagari": "राधे राधे कहती रहे हर धड़कन मेरी,",
+      "matchedCanonical": true,
+      "similarity": 0.99
+    },
+    {
+      "startSec": 229.53,
+      "endSec": 238.53,
+      "devanagari": "मेरी सुबह मेरी शाम मेरी मंजिल तुम्ही हो।",
+      "matchedCanonical": true,
+      "similarity": 0.68
+    },
+    {
+      "startSec": 238.77,
+      "endSec": 247.77,
+      "devanagari": "मेरा आसरा भी तुम्ही हो मेरा सहारा भी तुम्ही हो,",
+      "matchedCanonical": true,
+      "similarity": 0.85
+    },
+    {
+      "startSec": 249.48,
+      "endSec": 254.8,
+      "devanagari": "मेरा आसरा भी तुम्ही हो मेरा सहारा भी तुम्ही हो,",
+      "matchedCanonical": true,
+      "similarity": 0.67
+    },
+    {
+      "startSec": 255.4,
+      "endSec": 263.8,
+      "devanagari": "इस बेनाम से सफर में सब कुछ तुम्ही तो हो।",
+      "matchedCanonical": true,
+      "similarity": 0.82
+    },
+    {
+      "startSec": 263.98,
+      "endSec": 273.8,
+      "devanagari": "इस बेनाम से सफर में सब कुछ तुम्ही तो हो।",
+      "matchedCanonical": true,
+      "similarity": 0.67
+    },
+    {
+      "startSec": 274.01,
+      "endSec": 279.36,
+      "devanagari": "इस बेनाम से सफर में सब कुछ तुम्ही तो हो।",
+      "matchedCanonical": true,
+      "similarity": 0.85
+    },
+    {
+      "startSec": 279.66,
+      "endSec": 287.84,
+      "devanagari": "इस बेनाम से सफर में सब कुछ तुम्ही तो हो।",
+      "matchedCanonical": true,
+      "similarity": 0.83
+    }
+  ]
+}

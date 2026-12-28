@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vaani Studio — Standalone Poster & Video Maker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Laila:wght@500;600;700&family=Noto+Serif+Devanagari:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/studio-ui/studio.css" />
+</head>
+<body>
+  <!-- CLEAN SINGLE-ROW HEADER -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">
+        <img src="/scratch/production-videos/assets/vrindopnishad-white-logo.png" alt="Logo" />
+      </div>
+      <span class="brand-name">Vaani Studio</span>
+    </div>
+
+    <nav class="sliding-track" id="mode-tabs" role="tablist" aria-label="Studio Mode">
+      <div class="sliding-pill"></div>
+      <button class="sliding-btn active" data-mode="poster" role="tab" aria-selected="true">Poster</button>
+      <button class="sliding-btn" data-mode="video" role="tab" aria-selected="false">Video</button>
+      <button class="sliding-btn" data-mode="srt" role="tab" aria-selected="false">Lyrics & SRT</button>
+    </nav>
+
+    <div class="topbar-right">
+      <select class="track-select" id="catalog-select" title="Load a saved song or start blank">
+        <option value="__new__">+ New Blank</option>
+      </select>
+      <button class="btn btn-icon" id="btn-theme-toggle" title="Light / Dark">◐</button>
+    </div>
+  </header>
+
+  <!-- CLEAN 2-COLUMN RESPONSIVE WORKSPACE -->
+  <main class="workspace">
+    <!-- LEFT: LIVE PREVIEW & ESSENTIAL ACTIONS -->
+    <section class="stage-col">
+      <div class="stage-card">
+        <div class="stage-viewport" id="stage-viewport">
+          <iframe id="poster-iframe" class="scaled-frame" width="1280" height="720" title="Poster Preview"></iframe>
+          <iframe id="cinema-iframe" class="scaled-frame hidden" width="1920" height="1080" src="/scripts/video-studio/template.html" title="Video Preview"></iframe>
+        </div>
+
+        <input type="file" id="file-image-input" accept="image/*" class="hidden" />
+        <input type="file" id="file-audio-input" accept="audio/*" class="hidden" />
+        <input type="file" id="file-srt-input" accept=".srt,.txt" class="hidden" />
+
+        <div class="action-bar">
+          <div class="action-group" id="poster-actions">
+            <button class="btn btn-primary" id="btn-export-jpg">Download JPG</button>
+            <button class="btn" id="btn-export-png">PNG</button>
+            <button class="btn" id="btn-copy-seo" title="Auto-generate & copy YouTube title, tags & hashtags">Copy SEO</button>
+          </div>
+          <div class="action-group hidden" id="video-actions">
+            <button class="btn btn-primary" id="btn-render-mp4">Render MP4 + SRT</button>
+            <button class="btn" id="btn-upload-audio">Upload Audio</button>
+            <a class="btn btn-gold hidden" id="link-download-mp4" download>Save MP4</a>
+            <a class="btn hidden" id="link-download-srt-file" download>Save .SRT</a>
+          </div>
+          <button class="btn btn-sm" id="btn-auto-magic" title="Auto-generate title, style, mood & SEO">✦ Auto</button>
+        </div>
+      </div>
+
+      <!-- MATERIAL-3 SCRUBBER (Video & Lyrics modes only) -->
+      <div class="transport-card hidden" id="cinema-transport">
+        <button class="btn btn-primary btn-sm" id="btn-play-pause">▶ Play</button>
+        <span class="time-readout" id="time-readout">00:00 / 00:00</span>
+        <div class="m3-scrubber" id="m3-scrubber" role="slider" aria-label="Timeline" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="m3-played" id="m3-played" style="width:0%"></div>
+          <div class="m3-handle"></div>
+          <div class="m3-remaining"></div>
+        </div>
+        <button class="btn btn-sm" data-jump="verse1">1st Verse</button>
+        <audio id="studio-audio" preload="metadata"></audio>
+      </div>
+
+      <!-- SIMPLE LYRICS & SRT EDITOR (SRT mode only) -->
+      <div class="card hidden" id="srt-workbench">
+        <div class="panel-head">
+          <span class="panel-title">Lyrics & SRT Timing</span>
+          <div class="action-group">
+            <button class="btn btn-sm btn-gold" id="btn-whisper-align">✦ Auto-Sync (Whisper)</button>
+            <button class="btn btn-sm" id="btn-import-srt">Import .SRT</button>
+            <button class="btn btn-sm" id="btn-export-srt">Export .SRT</button>
+            <button class="btn btn-sm" id="btn-add-cue">+ Line</button>
+          </div>
+        </div>
+        <div class="field">
+          <textarea id="input-canonical-lyrics" rows="3" class="hindi" placeholder="Paste Hindi / Urdu / Sanskrit lyrics here, then click Auto-Sync or Auto-Space..."></textarea>
+        </div>
+        <div class="action-group">
+          <button class="btn btn-sm" id="btn-even-cues">Auto-Space Evenly</button>
+          <button class="btn btn-sm" id="btn-nudge-minus">-0.2s</button>
+          <button class="btn btn-sm" id="btn-nudge-plus">+0.2s</button>
+          <span id="audio-file-label" style="font-size:12px;color:var(--ink-muted);">No audio loaded</span>
+        </div>
+        <div class="cue-list" id="cue-list"></div>
+      </div>
+
+      <!-- QUIET SINGLE-LINE STATUS -->
+      <div class="status-line">
+        <span id="status-text">Drop any photo on the preview to auto-fill 16:9.</span>
+        <div class="progress-wrap hidden" id="progress-wrap">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: FOCUSED, MINIMAL INSPECTOR -->
+    <aside class="sidebar">
+      <!-- 1. PICTURE (Always clean & compact) -->
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-title">Picture</span>
+          <button class="btn btn-sm btn-gold" id="btn-upload-img">⬆ Upload Photo</button>
+        </div>
+
+        <!-- Shown ONLY after user drops/uploads a custom photo -->
+        <div id="raw-master-controls" class="hidden" style="display:flex;flex-direction:column;gap:10px;">
+          <div class="swatch-row" id="swatch-row">
+            <input type="color" id="input-grad-hex" class="swatch-picker" value="#160C12" title="Custom gradient color" />
+          </div>
+          <div class="panel-head">
+            <div class="sliding-track compact dark-pill" id="hero-side-track">
+              <div class="sliding-pill"></div>
+              <button class="sliding-btn active" data-val="right">Art Right</button>
+              <button class="sliding-btn" data-val="left">Art Left</button>
+            </div>
+            <span id="raw-dims-label" style="font-size:11px;color:var(--ink-muted);"></span>
+          </div>
+          <details class="more-drawer">
+            <summary>Blend & Crop Settings</summary>
+            <div class="more-body">
+              <div class="field-grid">
+                <div class="field full">
+                  <label>Fill Mode</label>
+                  <select id="select-master-mode">
+                    <option value="auto">Auto (Smart)</option>
+                    <option value="portrait-blend">Portrait Blend</option>
+                    <option value="wide-veil">Wide Full-Bleed</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Gradient <span class="val" id="val-grad-alpha">90%</span></label>
+                  <input type="range" id="range-grad-alpha" min="20" max="98" value="90" />
+                </div>
+                <div class="field">
+                  <label>Softness <span class="val" id="val-feather">36%</span></label>
+                  <input type="range" id="range-feather" min="15" max="55" value="36" />
+                </div>
+                <div class="field">
+                  <label>Focus Y <span class="val" id="val-focal-y">22%</span></label>
+                  <input type="range" id="range-focal-y" min="0" max="80" value="22" />
+                </div>
+                <div class="field">
+                  <label>Trim Bottom <span class="val" id="val-crop-bot">0%</span></label>
+                  <input type="range" id="range-crop-bot" min="0" max="18" value="0" />
+                </div>
+              </div>
+              <button class="btn btn-sm btn-primary btn-full" id="btn-remaster-now">Apply Changes</button>
+            </div>
+          </details>
+        </div>
+
+        <!-- Collapsed by default to keep UI serene & uncluttered -->
+        <details class="more-drawer" id="library-drawer">
+          <summary><span>Choose from Library (<span id="plate-count">0</span>)</span></summary>
+          <div class="more-body">
+            <input type="text" id="plate-search" placeholder="Search radha, shiva, ram, monsoon..." />
+            <div class="plate-grid" id="plate-grid"></div>
+          </div>
+        </details>
+      </div>
+
+      <!-- 2. POSTER CONTROLS (Essential upfront, expert inside More Options) -->
+      <div class="panel" id="sec-poster">
+        <span class="panel-title">Poster Text & Style</span>
+        <div class="style-grid" id="style-grid"></div>
+
+        <div class="field">
+          <label>Line 1</label>
+          <input type="text" id="p-line1" class="hindi" placeholder="ज़े-हाल-ए-मिस्कीं" />
+        </div>
+        <div class="field">
+          <label>Line 2 (Main Title)</label>
+          <input type="text" id="p-line2" class="hindi" placeholder="मकुन तग़ाफ़ुल" />
+        </div>
+        <div class="field">
+          <label>Subtitle</label>
+          <input type="text" id="p-sub" class="hindi" placeholder="अमीर ख़ुसरो • राग यमन" />
+        </div>
+
+        <details class="more-drawer">
+          <summary>More Options (Font, Size, Position, Colors)</summary>
+          <div class="more-body">
+            <div class="field-grid">
+              <div class="field">
+                <label>Line 1 Font</label>
+                <select id="ov-font-l1"></select>
+              </div>
+              <div class="field">
+                <label>Line 2 Font</label>
+                <select id="ov-font-l2"></select>
+              </div>
+              <div class="field">
+                <label>Line 1 Size <span class="val" id="val-size-l1">Auto</span></label>
+                <input type="range" id="ov-size-l1" min="40" max="130" value="72" />
+              </div>
+              <div class="field">
+                <label>Line 2 Size <span class="val" id="val-size-l2">Auto</span></label>
+                <input type="range" id="ov-size-l2" min="56" max="155" value="106" />
+              </div>
+              <div class="field">
+                <label>Offset X <span class="val" id="val-off-x">0px</span></label>
+                <input type="range" id="ov-off-x" min="-120" max="120" value="0" />
+              </div>
+              <div class="field">
+                <label>Offset Y <span class="val" id="val-off-y">0px</span></label>
+                <input type="range" id="ov-off-y" min="-140" max="140" value="0" />
+              </div>
+              <div class="field full">
+                <label>Alignment</label>
+                <div class="sliding-track compact dark-pill" id="poster-align-track">
+                  <div class="sliding-pill"></div>
+                  <button class="sliding-btn" data-val="left">Left</button>
+                  <button class="sliding-btn active" data-val="center">Center</button>
+                  <button class="sliding-btn" data-val="right">Right</button>
+                </div>
+              </div>
+              <div class="field">
+                <label>Ink 1</label>
+                <input type="color" id="ov-l1-color" value="#FFFDF8" style="height:32px;padding:2px;" />
+              </div>
+              <div class="field">
+                <label>Gold Accent</label>
+                <input type="color" id="ov-l2-color" value="#FFE066" style="height:32px;padding:2px;" />
+              </div>
+              <div class="field full">
+                <label>Veil Strength <span class="val" id="val-veil-op">100%</span></label>
+                <input type="range" id="ov-veil-op" min="0" max="100" value="100" />
+              </div>
+              <div class="field">
+                <label>Invocation</label>
+                <select id="p-invocation"></select>
+              </div>
+              <div class="field">
+                <label>Brand</label>
+                <input type="text" id="p-brand-text" class="hindi" value="वृन्दोपनिषद्" />
+              </div>
+            </div>
+            <div class="toggle-grid">
+              <label class="toggle-chip"><input type="checkbox" id="p-show-brand" checked /> Show Logo</label>
+              <label class="toggle-chip"><input type="checkbox" id="p-show-inv" checked /> Invocation</label>
+            </div>
+            <button class="btn btn-sm btn-full" id="btn-reset-poster-ov">Reset Defaults</button>
+          </div>
+        </details>
+      </div>
+
+      <!-- 3. VIDEO & CAPTIONS CONTROLS (Essential upfront, expert inside More Options) -->
+      <div class="panel hidden" id="sec-video">
+        <span class="panel-title">Video & Captions</span>
+
+        <div class="field">
+          <label>Mood & Atmosphere</label>
+          <select id="c-mood"></select>
+        </div>
+
+        <div class="field">
+          <label>Caption Position</label>
+          <div class="sliding-track compact dark-pill" id="cap-side-track">
+            <div class="sliding-pill"></div>
+            <button class="sliding-btn active" data-val="auto">Auto</button>
+            <button class="sliding-btn" data-val="left">Left</button>
+            <button class="sliding-btn" data-val="right">Right</button>
+            <button class="sliding-btn" data-val="center-bottom">Bottom</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Caption Size <span class="val" id="val-cs-size">60px</span></label>
+          <input type="range" id="cs-size" min="40" max="76" value="60" />
+        </div>
+
+        <div class="toggle-grid">
+          <label class="toggle-chip"><input type="checkbox" id="cs-sweep" checked /> Vocal Sweep</label>
+          <label class="toggle-chip"><input type="checkbox" id="cs-prevnext" checked /> Next / Prev Line</label>
+        </div>
+
+        <details class="more-drawer">
+          <summary>More Options (Scenes, Font, Spacing, Intro)</summary>
+          <div class="more-body">
+            <div class="panel-head">
+              <span style="font-size:12px;font-weight:600;color:var(--ink-secondary);">Video Scenes</span>
+              <button class="btn btn-sm" id="btn-add-current-scene">+ Add Photo</button>
+            </div>
+            <div class="scene-deck" id="scene-deck"></div>
+            <div class="field-grid">
+              <div class="field full">
+                <label>Caption Font</label>
+                <select id="cs-font"></select>
+              </div>
+              <div class="field">
+                <label>Width <span class="val" id="val-cs-width">740px</span></label>
+                <input type="range" id="cs-width" min="480" max="860" value="740" />
+              </div>
+              <div class="field">
+                <label>Edge Margin <span class="val" id="val-cs-x">96px</span></label>
+                <input type="range" id="cs-x" min="48" max="220" value="96" />
+              </div>
+              <div class="field">
+                <label>Move Up/Down <span class="val" id="val-cs-y">0px</span></label>
+                <input type="range" id="cs-y" min="-180" max="180" value="0" />
+              </div>
+              <div class="field">
+                <label>Shade Contrast <span class="val" id="val-cs-scrim">62%</span></label>
+                <input type="range" id="cs-scrim" min="0" max="92" value="62" />
+              </div>
+            </div>
+            <div class="toggle-grid">
+              <label class="toggle-chip"><input type="checkbox" id="c-intro" checked /> Logo Intro</label>
+              <label class="toggle-chip"><input type="checkbox" id="c-outro" checked /> Clean Outro</label>
+              <label class="toggle-chip"><input type="checkbox" id="c-title-card" checked /> Title Card</label>
+              <label class="toggle-chip"><input type="checkbox" id="c-kenburns" checked /> Slow Zoom</label>
+              <label class="toggle-chip"><input type="checkbox" id="cs-accentbar" checked /> Progress Line</label>
+              <label class="toggle-chip"><input type="checkbox" id="cs-flourish" checked /> Lotus Accent</label>
+            </div>
+          </div>
+        </details>
+      </div>
+    </aside>
+  </main>
+
+  <script type="module" src="/studio-ui/studio.js"></script>
+</body>
+</html>

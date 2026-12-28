@@ -1,0 +1,157 @@
+{
+  "slug": "fagun-maas-suhayo-barsana-rasiya",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 185.39,
+  "alignedAt": "2026-12-25T16:05:43.987Z",
+  "cueCount": 21,
+  "canonicalMatchCount": 16,
+  "cues": [
+    {
+      "startSec": 0.35,
+      "endSec": 6.92,
+      "devanagari": "फागुन मास सुहायो रसिया, होरी खेलन आयो।",
+      "matchedCanonical": true,
+      "similarity": 0.88
+    },
+    {
+      "startSec": 14.06,
+      "endSec": 21.56,
+      "devanagari": "फागुन मास सुहायो रसिया, होरी खेलन आयो।",
+      "matchedCanonical": true,
+      "similarity": 0.82
+    },
+    {
+      "startSec": 22.03,
+      "endSec": 28.76,
+      "devanagari": "अबीर गुलाल भरे फेंटन में, दौरि बदन लपटायो॥",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 29.12,
+      "endSec": 35.94,
+      "devanagari": "गारिन गावै भाव बतावै, बातन ही भरमायो।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 36.06,
+      "endSec": 43.52,
+      "devanagari": "कृष्णजीवन भक्तन के प्रभु को, नाना भांत नचायो॥",
+      "matchedCanonical": true,
+      "similarity": 0.98
+    },
+    {
+      "startSec": 43.87,
+      "endSec": 50.72,
+      "devanagari": "फागुन मास सुहायो रसिया, होरी खेलन आयो।",
+      "matchedCanonical": true,
+      "similarity": 0.94
+    },
+    {
+      "startSec": 51.07,
+      "endSec": 57.84,
+      "devanagari": "अबीर गुलाल भरे फेंटन में, दौरि बदन लपटायो॥",
+      "matchedCanonical": true,
+      "similarity": 0.66
+    },
+    {
+      "startSec": 80.32,
+      "endSec": 87.82,
+      "devanagari": "कर दो",
+      "matchedCanonical": false,
+      "similarity": 0.11
+    },
+    {
+      "startSec": 88.45,
+      "endSec": 97.45,
+      "devanagari": "रंग रसिया खेलत होरी।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 98.13,
+      "endSec": 105.1,
+      "devanagari": "एक ओर राजकुँवर रघुनन्दन एक ओर जनक किशोरी॥",
+      "matchedCanonical": true,
+      "similarity": 0.75
+    },
+    {
+      "startSec": 105.45,
+      "endSec": 112.58,
+      "devanagari": "पिचकारी छोड़त नैनन में मुख सौं मीजत रोरी॥",
+      "matchedCanonical": true,
+      "similarity": 0.6
+    },
+    {
+      "startSec": 113.05,
+      "endSec": 116.66,
+      "devanagari": "अबिर गुलाल उडावत गावत",
+      "matchedCanonical": false,
+      "similarity": 0.32
+    },
+    {
+      "startSec": 116.78,
+      "endSec": 124.17,
+      "devanagari": "करत फिरत बर जोरी, ऐसे लाल सों को खेले सखी, मेरी",
+      "matchedCanonical": false,
+      "similarity": 0.31
+    },
+    {
+      "startSec": 124.29,
+      "endSec": 126.78,
+      "devanagari": "बहियां पकड जख जोरी",
+      "matchedCanonical": false,
+      "similarity": 0.08
+    },
+    {
+      "startSec": 126.9,
+      "endSec": 134.12,
+      "devanagari": "सरजू सखी यह छैल अनोखो मेरी चूँनर रंग में बोरी॥",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 134.58,
+      "endSec": 142.3,
+      "devanagari": "रंग रसिया खेलत होरी।",
+      "matchedCanonical": true,
+      "similarity": 0.83
+    },
+    {
+      "startSec": 142.68,
+      "endSec": 144.88,
+      "devanagari": "चुनर रंग मैं आयो",
+      "matchedCanonical": false,
+      "similarity": 0.36
+    },
+    {
+      "startSec": 145.24,
+      "endSec": 151.87,
+      "devanagari": "सरजू सखी यह छैल अनोखो मेरी चूँनर रंग में बोरी॥",
+      "matchedCanonical": true,
+      "similarity": 0.63
+    },
+    {
+      "startSec": 159.44,
+      "endSec": 166.94,
+      "devanagari": "फागुन मास सुहायो रसिया, होरी खेलन आयो।",
+      "matchedCanonical": true,
+      "similarity": 0.94
+    },
+    {
+      "startSec": 167.29,
+      "endSec": 174.4,
+      "devanagari": "फागुन मास सुहायो रसिया, होरी खेलन आयो।",
+      "matchedCanonical": true,
+      "similarity": 0.88
+    },
+    {
+      "startSec": 174.86,
+      "endSec": 181.28,
+      "devanagari": "फागुन मास सुहायो रसिया, होरी खेलन आयो।",
+      "matchedCanonical": true,
+      "similarity": 0.73
+    }
+  ]
+}

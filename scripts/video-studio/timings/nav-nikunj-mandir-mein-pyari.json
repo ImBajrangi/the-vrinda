@@ -1,0 +1,80 @@
+{
+  "slug": "nav-nikunj-mandir-mein-pyari",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 105.25,
+  "alignedAt": "2026-12-24T15:56:22.965Z",
+  "cueCount": 10,
+  "canonicalMatchCount": 9,
+  "cues": [
+    {
+      "startSec": 7.87,
+      "endSec": 18.18,
+      "devanagari": "नव निकुंज मंदिर में प्यारी, पियहिं सिखावति बीना।",
+      "matchedCanonical": true,
+      "similarity": 0.58
+    },
+    {
+      "startSec": 18.5,
+      "endSec": 23.46,
+      "devanagari": "नव निकुंज मंदिर में प्यारी, पियहिं सिखावति बीना।",
+      "matchedCanonical": true,
+      "similarity": 0.83
+    },
+    {
+      "startSec": 23.88,
+      "endSec": 31.48,
+      "devanagari": "ताँन बंधान कल्यान मनोहर, इत मनदेहु प्रवीना॥",
+      "matchedCanonical": true,
+      "similarity": 0.73
+    },
+    {
+      "startSec": 31.79,
+      "endSec": 36.52,
+      "devanagari": "ताँन बंधान कल्यान मनोहर, इत मनदेहु प्रवीना॥",
+      "matchedCanonical": true,
+      "similarity": 0.6
+    },
+    {
+      "startSec": 37,
+      "endSec": 43.42,
+      "devanagari": "ताँन बंधान कल्यान मनोहर, इत मनदेहु प्रवीना॥",
+      "matchedCanonical": true,
+      "similarity": 0.6
+    },
+    {
+      "startSec": 43.81,
+      "endSec": 52.81,
+      "devanagari": "लेत सँभारि-सँभारि सुघर वर, नागरि कहत फबीना।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 64.06,
+      "endSec": 71.54,
+      "devanagari": "श्रीबीठलबिपुल बिनोद बिहारी, कौ जानत भेद कवीना॥",
+      "matchedCanonical": true,
+      "similarity": 0.99
+    },
+    {
+      "startSec": 71.66,
+      "endSec": 78.02,
+      "devanagari": "श्रीबीठलबिपुल बिनोद बिहारी, कौ जानत भेद कवीना॥",
+      "matchedCanonical": true,
+      "similarity": 0.84
+    },
+    {
+      "startSec": 78.14,
+      "endSec": 84.74,
+      "devanagari": "श्रीबीठलबिपुल बिनोद बिहारी, कौ जानत भेद कवीना॥",
+      "matchedCanonical": true,
+      "similarity": 0.84
+    },
+    {
+      "startSec": 101.89,
+      "endSec": 103.29,
+      "devanagari": "झाल",
+      "matchedCanonical": false,
+      "similarity": 0
+    }
+  ]
+}

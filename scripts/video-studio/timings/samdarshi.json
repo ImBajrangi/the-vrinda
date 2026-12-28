@@ -1,0 +1,122 @@
+{
+  "slug": "samdarshi",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 191.51,
+  "alignedAt": "2026-12-24T15:28:04.320Z",
+  "cueCount": 16,
+  "canonicalMatchCount": 10,
+  "cues": [
+    {
+      "startSec": 12.12,
+      "endSec": 19.62,
+      "devanagari": "प्रभु मेरे अवगुण चित ना धरो,",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 23.7,
+      "endSec": 32.7,
+      "devanagari": "समदर्शी प्रभु नाम तिहारो, चाहो तो पार करो ।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 35.22,
+      "endSec": 44.22,
+      "devanagari": "प्रभु मेरे अवगुण चित ना धरो,",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 51.9,
+      "endSec": 59.38,
+      "devanagari": "एक लोहा पूजा मेरा खत एक घर बधिक परो",
+      "matchedCanonical": false,
+      "similarity": 0.13
+    },
+    {
+      "startSec": 59.5,
+      "endSec": 68.5,
+      "devanagari": "सोदु विधा पारस नहीं देखत कंचन करत खरो",
+      "matchedCanonical": false,
+      "similarity": 0.22
+    },
+    {
+      "startSec": 79.81,
+      "endSec": 87.31,
+      "devanagari": "एक नदिया एक नाल कहावत, मैलो नीर भरो,",
+      "matchedCanonical": true,
+      "similarity": 0.93
+    },
+    {
+      "startSec": 87.83,
+      "endSec": 96.28,
+      "devanagari": "जब मिलिके दोऊ एक बरन भये, सुरसरी नाम परो ॥",
+      "matchedCanonical": true,
+      "similarity": 0.81
+    },
+    {
+      "startSec": 96.67,
+      "endSec": 105.66,
+      "devanagari": "प्रभु मेरे अवगुण चित ना धरो,",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 105.79,
+      "endSec": 114.79,
+      "devanagari": "समदर्शी प्रभु नाम तिहारो, चाहो तो पार करो ।",
+      "matchedCanonical": true,
+      "similarity": 0.94
+    },
+    {
+      "startSec": 117.1,
+      "endSec": 121.28,
+      "devanagari": "समदर्शी प्रभु नाम तिहारो, चाहो तो पार करो ।",
+      "matchedCanonical": true,
+      "similarity": 0.83
+    },
+    {
+      "startSec": 121.51,
+      "endSec": 130.51,
+      "devanagari": "करनी कर लै, हरि गुन गा लै, एक दिन धोखे में लुट जाय ॥",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 135.12,
+      "endSec": 144.12,
+      "devanagari": "यह सनसार रैन का सुपना हरी चर्णन चितलाई",
+      "matchedCanonical": false,
+      "similarity": 0.16
+    },
+    {
+      "startSec": 146.3,
+      "endSec": 155.3,
+      "devanagari": "एक माया एक प्रम्ह कहावत सूर शाम जगरो",
+      "matchedCanonical": false,
+      "similarity": 0.29
+    },
+    {
+      "startSec": 158.73,
+      "endSec": 167.73,
+      "devanagari": "अब की बेर मोही पार उतारो धब की ने नार परो",
+      "matchedCanonical": false,
+      "similarity": 0.17
+    },
+    {
+      "startSec": 170.32,
+      "endSec": 178.92,
+      "devanagari": "प्रभु मेरे अवगुण चित ना धरो,",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 188.11,
+      "endSec": 189.94,
+      "devanagari": "प्रुटें प्रुटें प्राइब प्राइब करे दो करे दो करे",
+      "matchedCanonical": false,
+      "similarity": 0.2
+    }
+  ]
+}

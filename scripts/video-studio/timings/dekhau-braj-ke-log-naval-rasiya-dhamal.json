@@ -1,0 +1,115 @@
+{
+  "slug": "dekhau-braj-ke-log-naval-rasiya-dhamal",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 212.28,
+  "alignedAt": "2026-12-25T16:04:11.547Z",
+  "cueCount": 15,
+  "canonicalMatchCount": 15,
+  "cues": [
+    {
+      "startSec": 22.48,
+      "endSec": 29.98,
+      "devanagari": "देखौ ब्रज के लोग नवल रसिया।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 30.3,
+      "endSec": 36.64,
+      "devanagari": "डफ लिये फिरत गावत वन वीथिन, तारी देत रहे हँसिया॥",
+      "matchedCanonical": true,
+      "similarity": 0.94
+    },
+    {
+      "startSec": 45.46,
+      "endSec": 52.96,
+      "devanagari": "चाचरि देत करत कोलाहल, ब्रज जुवतिन सों मिलि रसिया।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 59.05,
+      "endSec": 66.79,
+      "devanagari": "किशोरी दास व्रजचंद्र राधे कौ, यह सुख नित्त हीय वसिया॥",
+      "matchedCanonical": true,
+      "similarity": 0.68
+    },
+    {
+      "startSec": 66.91,
+      "endSec": 75.04,
+      "devanagari": "किशोरी दास व्रजचंद्र राधे कौ, यह सुख नित्त हीय वसिया॥",
+      "matchedCanonical": true,
+      "similarity": 0.86
+    },
+    {
+      "startSec": 75.35,
+      "endSec": 81.88,
+      "devanagari": "देखौ ब्रज के लोग नवल रसिया।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 82.21,
+      "endSec": 89.01,
+      "devanagari": "देखौ ब्रज के लोग नवल रसिया।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 90.14,
+      "endSec": 99.14,
+      "devanagari": "डफ लिये फिरत गावत वन वीथिन, तारी देत रहे हँसिया॥",
+      "matchedCanonical": true,
+      "similarity": 0.88
+    },
+    {
+      "startSec": 106,
+      "endSec": 115,
+      "devanagari": "डफ लिये फिरत गावत वन वीथिन, तारी देत रहे हँसिया॥",
+      "matchedCanonical": true,
+      "similarity": 0.88
+    },
+    {
+      "startSec": 118.08,
+      "endSec": 126.86,
+      "devanagari": "चाचरि देत करत कोलाहल, ब्रज जुवतिन सों मिलि रसिया।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 132.95,
+      "endSec": 140.63,
+      "devanagari": "किशोरी दास व्रजचंद्र राधे कौ, यह सुख नित्त हीय वसिया॥",
+      "matchedCanonical": true,
+      "similarity": 0.77
+    },
+    {
+      "startSec": 140.75,
+      "endSec": 148.86,
+      "devanagari": "किशोरी दास व्रजचंद्र राधे कौ, यह सुख नित्त हीय वसिया॥",
+      "matchedCanonical": true,
+      "similarity": 0.88
+    },
+    {
+      "startSec": 163.64,
+      "endSec": 171.14,
+      "devanagari": "किशोरी दास व्रजचंद्र राधे कौ, यह सुख नित्त हीय वसिया॥",
+      "matchedCanonical": true,
+      "similarity": 0.81
+    },
+    {
+      "startSec": 171.47,
+      "endSec": 178.14,
+      "devanagari": "देखौ ब्रज के लोग नवल रसिया।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 193,
+      "endSec": 199.98,
+      "devanagari": "देखौ ब्रज के लोग नवल रसिया।",
+      "matchedCanonical": true,
+      "similarity": 0.87
+    }
+  ]
+}

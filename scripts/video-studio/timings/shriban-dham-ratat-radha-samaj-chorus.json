@@ -1,0 +1,164 @@
+{
+  "slug": "shriban-dham-ratat-radha-samaj-chorus",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 296.41,
+  "alignedAt": "2026-12-25T12:51:04.473Z",
+  "cueCount": 22,
+  "canonicalMatchCount": 22,
+  "cues": [
+    {
+      "startSec": 0.64,
+      "endSec": 9.64,
+      "devanagari": "श्रीबन धाम सबन तें नीकौं।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 12.34,
+      "endSec": 21.34,
+      "devanagari": "श्रीबन धाम सबन तें नीकौं।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 22.07,
+      "endSec": 31.07,
+      "devanagari": "जाकी रज दुर्लभ ब्रह्मादिक, सुर नर मुनि आदी कौं॥",
+      "matchedCanonical": true,
+      "similarity": 0.74
+    },
+    {
+      "startSec": 35.85,
+      "endSec": 41.44,
+      "devanagari": "श्रीबन धाम सबन तें नीकौं।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 41.56,
+      "endSec": 50.56,
+      "devanagari": "केलि विहार परस्पर होवत श्याम-भानुनन्दनी कौं।",
+      "matchedCanonical": true,
+      "similarity": 0.92
+    },
+    {
+      "startSec": 53.6,
+      "endSec": 62.6,
+      "devanagari": "जो रस निरखि देव वधुगन कौं सुरपुर लागत फीकौं॥",
+      "matchedCanonical": true,
+      "similarity": 0.96
+    },
+    {
+      "startSec": 65.78,
+      "endSec": 74.78,
+      "devanagari": "जहाँ दुख द्वन्द्व रहत नहीं कोऊ सुख उपजत है जीकौं।",
+      "matchedCanonical": true,
+      "similarity": 0.97
+    },
+    {
+      "startSec": 76.91,
+      "endSec": 85.91,
+      "devanagari": "ललित लड़ैती होय वास किम बिन सेवै प्रिया-पी कौं॥",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 88.76,
+      "endSec": 95.08,
+      "devanagari": "श्रीबन धाम सबन तें नीकौं।",
+      "matchedCanonical": true,
+      "similarity": 0.95
+    },
+    {
+      "startSec": 113.9,
+      "endSec": 122.9,
+      "devanagari": "रटत रटत राधा-मनमोहन अपनो जनम बितावेंगे।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 125.9,
+      "endSec": 134.9,
+      "devanagari": "रटत रटत राधा-मनमोहन अपनो जनम बितावेंगे।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 137.76,
+      "endSec": 146.76,
+      "devanagari": "लिखत लिखत लीला रस दम्पति नैनन नीर बहावेंगे॥",
+      "matchedCanonical": true,
+      "similarity": 0.97
+    },
+    {
+      "startSec": 149.42,
+      "endSec": 158.42,
+      "devanagari": "सुनत सुनत गुण छैल छबीली निशिदिन प्रेम बढ़ावेंगे।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 161.71,
+      "endSec": 170.71,
+      "devanagari": "ललित लड़ैती अचल वास व्रज ऐसे दिन कब आवेंगे॥",
+      "matchedCanonical": true,
+      "similarity": 0.88
+    },
+    {
+      "startSec": 174.66,
+      "endSec": 183.66,
+      "devanagari": "रटत रटत राधा-मनमोहन अपनो जनम बितावेंगे।",
+      "matchedCanonical": true,
+      "similarity": 0.65
+    },
+    {
+      "startSec": 213.88,
+      "endSec": 221.38,
+      "devanagari": "वृन्दावन सुख लूटैंगे हम वृन्दावन सुख लूटैंगे।",
+      "matchedCanonical": true,
+      "similarity": 0.87
+    },
+    {
+      "startSec": 221.73,
+      "endSec": 230.73,
+      "devanagari": "ललित लता कुंजन के नीचे रसिकन सो जा जूटैंगे॥",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 233.73,
+      "endSec": 242.73,
+      "devanagari": "छके रहे छवि ललित माधुरी लीला रस गुण गूटैंगे।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 245.73,
+      "endSec": 254.73,
+      "devanagari": "ललित लड़ैती युगल इश्क में नैन डिये के खूटैंगे॥",
+      "matchedCanonical": true,
+      "similarity": 0.96
+    },
+    {
+      "startSec": 257.67,
+      "endSec": 266.67,
+      "devanagari": "वृन्दावन सुख लूटैंगे हम वृन्दावन सुख लूटैंगे।",
+      "matchedCanonical": true,
+      "similarity": 0.73
+    },
+    {
+      "startSec": 269.76,
+      "endSec": 275.94,
+      "devanagari": "श्रीबन धाम सबन तें नीकौं।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 276.46,
+      "endSec": 282.26,
+      "devanagari": "श्रीबन धाम सबन तें नीकौं।",
+      "matchedCanonical": true,
+      "similarity": 0.82
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "slug": "ashta-rasik-mahamilan-grand-finale",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 210.96,
+  "alignedAt": "2026-12-25T16:27:28.308Z",
+  "cueCount": 19,
+  "canonicalMatchCount": 7,
+  "cues": [
+    {
+      "startSec": 7.49,
+      "endSec": 14.99,
+      "devanagari": "राज सबैं भुव मण्डल के, ब्रज मण्डल ऊपर वारि के डारौं।",
+      "matchedCanonical": true,
+      "similarity": 0.78
+    },
+    {
+      "startSec": 15.27,
+      "endSec": 24.27,
+      "devanagari": "मांगो नमोश भयो वास घोश और अबैन कच्छो जिय धारों",
+      "matchedCanonical": false,
+      "similarity": 0.09
+    },
+    {
+      "startSec": 29.33,
+      "endSec": 37.02,
+      "devanagari": "या रज कैबिन जो जग में सब सो सुख लोग ही तुच्छ विचारों",
+      "matchedCanonical": false,
+      "similarity": 0.18
+    },
+    {
+      "startSec": 37.4,
+      "endSec": 44.56,
+      "devanagari": "लच्छन छत्र पतीन की लच्छ मिनागर नै न निहू न निहारों",
+      "matchedCanonical": false,
+      "similarity": 0.24
+    },
+    {
+      "startSec": 51.06,
+      "endSec": 58.56,
+      "devanagari": "राज सबैं भुव मण्डल के, ब्रज मण्डल ऊपर वारि के डारौं।",
+      "matchedCanonical": true,
+      "similarity": 0.72
+    },
+    {
+      "startSec": 66.56,
+      "endSec": 74.06,
+      "devanagari": "करत इनी को भ्यान इस सन का दिक से",
+      "matchedCanonical": false,
+      "similarity": 0.16
+    },
+    {
+      "startSec": 74.56,
+      "endSec": 80.62,
+      "devanagari": "रटों जस संत के ते ज्ञाज ले करन है",
+      "matchedCanonical": false,
+      "similarity": 0.2
+    },
+    {
+      "startSec": 81.01,
+      "endSec": 88.88,
+      "devanagari": "लाडिले रसिक छेल लाडिली गयान दिये",
+      "matchedCanonical": false,
+      "similarity": 0.21
+    },
+    {
+      "startSec": 89.24,
+      "endSec": 95.04,
+      "devanagari": "लाल नंद लाल ही ये धी रज धरण है",
+      "matchedCanonical": false,
+      "similarity": 0.22
+    },
+    {
+      "startSec": 95.47,
+      "endSec": 103.64,
+      "devanagari": "दास चित आले है करत है निहाले हाले",
+      "matchedCanonical": false,
+      "similarity": 0.17
+    },
+    {
+      "startSec": 103.91,
+      "endSec": 110.66,
+      "devanagari": "सदाँ ही दयालै राधे तेरे चरन हैं।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 111.04,
+      "endSec": 120.04,
+      "devanagari": "प्रीति की रीति रंगीलीये जानें।",
+      "matchedCanonical": true,
+      "similarity": 1.01
+    },
+    {
+      "startSec": 122,
+      "endSec": 131,
+      "devanagari": "राज सबैं भुव मण्डल के, ब्रज मण्डल ऊपर वारि के डारौं।",
+      "matchedCanonical": true,
+      "similarity": 0.62
+    },
+    {
+      "startSec": 133.04,
+      "endSec": 142.04,
+      "devanagari": "प्रीति की रीति रंगीलीये जानें।",
+      "matchedCanonical": true,
+      "similarity": 0.71
+    },
+    {
+      "startSec": 143.1,
+      "endSec": 147.74,
+      "devanagari": "ललित पोतन मन धन इनी ही कौमाने",
+      "matchedCanonical": false,
+      "similarity": 0.23
+    },
+    {
+      "startSec": 148.03,
+      "endSec": 155.3,
+      "devanagari": "एसी ये ललित महा सुख दैनी अदभुत रूप रंग रस साने",
+      "matchedCanonical": false,
+      "similarity": 0.18
+    },
+    {
+      "startSec": 155.57,
+      "endSec": 164.57,
+      "devanagari": "मेरो सुभाव चितैबे को माई री, लाल निहार के बंसी बजाई।",
+      "matchedCanonical": true,
+      "similarity": 0.99
+    },
+    {
+      "startSec": 169.75,
+      "endSec": 178.75,
+      "devanagari": "बादिन ते मोही लागि ठगोरी सी लोग कहें कोई बावरी",
+      "matchedCanonical": false,
+      "similarity": 0.05
+    },
+    {
+      "startSec": 191.5,
+      "endSec": 199,
+      "devanagari": "राज सबै भुग मंदल के रज मंदल हो करमार के दारों",
+      "matchedCanonical": false,
+      "similarity": 0.37
+    }
+  ]
+}

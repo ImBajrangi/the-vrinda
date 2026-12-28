@@ -1,0 +1,101 @@
+{
+  "slug": "meera-banshi-chori-duet",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 193.69,
+  "alignedAt": "2026-12-24T15:38:18.214Z",
+  "cueCount": 13,
+  "canonicalMatchCount": 10,
+  "cues": [
+    {
+      "startSec": 22.48,
+      "endSec": 29.98,
+      "devanagari": "श्रीराधे रानी दे डारो बंशी मोरी, जा बंसी में मेरी प्राण बसत है सो बंसी गई चोरी।",
+      "matchedCanonical": true,
+      "similarity": 0.42
+    },
+    {
+      "startSec": 39.56,
+      "endSec": 47.06,
+      "devanagari": "श्रीराधे रानी दे डारो बंशी मोरी, जा बंसी में मेरी प्राण बसत है सो बंसी गई चोरी।",
+      "matchedCanonical": true,
+      "similarity": 0.62
+    },
+    {
+      "startSec": 60.44,
+      "endSec": 67.94,
+      "devanagari": "काहे से गाऊँ प्यारी काहे से बजाऊँ, काहे से लाऊँ गईयाँ फेरी।",
+      "matchedCanonical": true,
+      "similarity": 0.59
+    },
+    {
+      "startSec": 76.19,
+      "endSec": 83.69,
+      "devanagari": "काहे से गाऊँ प्यारी काहे से बजाऊँ, काहे से लाऊँ गईयाँ फेरी।",
+      "matchedCanonical": true,
+      "similarity": 0.5
+    },
+    {
+      "startSec": 84.03,
+      "endSec": 91.68,
+      "devanagari": "श्रीराधे रानी दे डारो बंशी मोरी, जा बंसी में मेरी प्राण बसत है सो बंसी गई चोरी।",
+      "matchedCanonical": true,
+      "similarity": 0.8
+    },
+    {
+      "startSec": 115.44,
+      "endSec": 122.94,
+      "devanagari": "मुख से गावो कान्हा हाथों से बजाओ, लकुटी से लाओ गईयाँ घेरी।",
+      "matchedCanonical": true,
+      "similarity": 0.45
+    },
+    {
+      "startSec": 133.19,
+      "endSec": 142.08,
+      "devanagari": "मुख से गावो कान्हा हाथों से बजाओ, लकुटी से लाओ गईयाँ घेरी।",
+      "matchedCanonical": true,
+      "similarity": 0.72
+    },
+    {
+      "startSec": 142.82,
+      "endSec": 151.82,
+      "devanagari": "श्रीराधे रानी दे डारो बंशी मोरी, जा बंसी में मेरी प्राण बसत है सो बंसी गई चोरी।",
+      "matchedCanonical": true,
+      "similarity": 0.5
+    },
+    {
+      "startSec": 154.53,
+      "endSec": 163.53,
+      "devanagari": "मीरा के प्रभु गिरधर नागर, बंसी लेकर छोरी ॥",
+      "matchedCanonical": true,
+      "similarity": 0.73
+    },
+    {
+      "startSec": 165.94,
+      "endSec": 167.32,
+      "devanagari": "मीरा के प्रभु गिरधर नागर, बंसी लेकर छोरी ॥",
+      "matchedCanonical": true,
+      "similarity": 0.77
+    },
+    {
+      "startSec": 167.44,
+      "endSec": 172.24,
+      "devanagari": "बन्शी ने कर छोरी",
+      "matchedCanonical": false,
+      "similarity": 0.24
+    },
+    {
+      "startSec": 172.71,
+      "endSec": 179.08,
+      "devanagari": "श्रीरा अधे रानी दे",
+      "matchedCanonical": false,
+      "similarity": 0.3
+    },
+    {
+      "startSec": 179.55,
+      "endSec": 184.66,
+      "devanagari": "दारो बन्शी मोरी",
+      "matchedCanonical": false,
+      "similarity": 0.19
+    }
+  ]
+}

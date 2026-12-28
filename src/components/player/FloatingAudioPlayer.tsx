@@ -414,20 +414,20 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
       className={`fixed ${dockBottomClass} left-2.5 right-2.5 sm:left-4 sm:right-4 md:left-auto md:right-5 max-w-[388px] md:max-w-[404px] md:w-[404px] mx-auto md:mx-0 z-[45] pointer-events-none transform-gpu will-change-transform ${effectiveDockOffsetClass} transition-[bottom,transform,opacity]`}
     >
       <div
-        className={`${hideCollapsedForKeyboard ? 'pointer-events-none md:pointer-events-auto' : 'pointer-events-auto'} relative bg-white border border-neutral-900/[0.08] shadow-[0_12px_34px_rgba(24,24,27,0.14),0_2px_8px_rgba(0,0,0,0.04)] text-[#18181B] overflow-hidden p-[6px] transition-[opacity,transform] duration-[180ms] ease-out ${
+        className={`${hideCollapsedForKeyboard ? 'pointer-events-none md:pointer-events-auto' : 'pointer-events-auto'} relative bg-white dark:bg-[#1E1914] border border-neutral-900/[0.08] dark:border-[#3A3024] shadow-[0_12px_34px_rgba(24,24,27,0.14),0_2px_8px_rgba(0,0,0,0.04)] text-[#18181B] dark:text-[#F5EFE6] overflow-hidden p-[6px] transition-[opacity,transform] duration-[180ms] ease-out ${
           isQueueOpen ? `rounded-[26px] ${expandedSheetHeightClass} md:max-h-[min(78dvh,580px)] flex flex-col` : 'rounded-full'
         } ${isClosing ? 'opacity-0 translate-y-2 pointer-events-none' : 'opacity-100 translate-y-0'}`}
       >
         {/* Soft Concentric Warm Sanctuary Queue & Music Studio Sheet (R_inner = 26 - 6 = 20px) */}
         {isQueueOpen && (
-          <div className="mb-1.5 rounded-[20px] bg-[#FAF8F4] border border-amber-900/[0.08] p-2.5 space-y-2 flex flex-col min-h-0 flex-1 overflow-hidden">
-            {/* Compact Top Header: Sliding Mode Switcher + Single-Tap Collapse Handle */}
+          <div className="mb-1.5 rounded-[20px] bg-[#FAF8F4] dark:bg-[#14110E] border border-amber-900/[0.08] dark:border-[#2E251C] p-2.5 space-y-2 flex flex-col min-h-0 flex-1 overflow-hidden">
+            {/* Compact Top Header: Sliding Mode Switcher + Single-Tap Collapse & Close */}
             <div className="flex items-center gap-1.5 shrink-0">
               <div
                 ref={sheetTabRef}
                 role="tablist"
                 aria-label="ऑडियो पैनल चुनें"
-                className="relative flex flex-1 min-w-0 p-0.5 rounded-full bg-white border border-amber-900/[0.08]"
+                className="relative flex flex-1 min-w-0 p-0.5 rounded-full bg-white dark:bg-[#221B14] border border-amber-900/[0.08] dark:border-[#3A3024]"
               >
                 {sheetPillStyle.ready && (
                   <span
@@ -445,11 +445,11 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
                   role="tab"
                   aria-selected={sheetView === 'recitation'}
                   onClick={() => setSheetView('recitation')}
-                  className={`relative z-10 flex-1 py-1.5 px-2 rounded-full text-[11.5px] font-serif font-semibold cursor-pointer truncate ${
+                  className={`relative z-10 flex-1 py-2 px-2 rounded-full text-[12px] font-serif font-semibold cursor-pointer truncate ${
                     sheetView === 'recitation' ? 'text-[#422006] font-bold vrind-on-gold' : 'text-[#5C4B3B] dark:text-[#D6CCBE]'
                   }`}
                 >
-                  स्वर पाठ व क्रम
+                  स्वर पाठ
                 </button>
                 <button
                   ref={setSheetTabRef('music')}
@@ -457,12 +457,12 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
                   role="tab"
                   aria-selected={sheetView === 'music'}
                   onClick={() => setSheetView('music')}
-                  className={`relative z-10 flex-1 py-1.5 px-2 rounded-full text-[11px] font-serif font-semibold inline-flex items-center justify-center gap-1 cursor-pointer truncate ${
+                  className={`relative z-10 flex-1 py-2 px-2 rounded-full text-[12px] font-serif font-semibold inline-flex items-center justify-center gap-1 cursor-pointer truncate ${
                     sheetView === 'music' ? 'text-[#422006] font-bold vrind-on-gold' : 'text-[#5C4B3B] dark:text-[#D6CCBE]'
                   }`}
                 >
-                  <Music2 className="w-3 h-3 shrink-0" />
-                  <span className="truncate">पठन संगीत व मिक्सर</span>
+                  <Music2 className="w-3.5 h-3.5 shrink-0" />
+                  <span className="truncate">ध्यान संगीत</span>
                   {musicSnap.isPlaying && <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 shrink-0" />}
                 </button>
               </div>
@@ -470,9 +470,17 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
                 type="button"
                 onClick={() => setIsQueueOpen(false)}
                 aria-label="ऑडियो पैनल संक्षिप्त करें"
-                className="w-8 h-8 rounded-full bg-white border border-amber-900/[0.08] text-[#5C4B3B] flex items-center justify-center shrink-0 cursor-pointer active:scale-95 transition-transform"
+                className="w-9 h-9 rounded-full bg-white dark:bg-[#221B14] border border-amber-900/[0.08] dark:border-[#3A3024] text-[#5C4B3B] dark:text-[#D6CCBE] flex items-center justify-center shrink-0 cursor-pointer active:scale-95 transition-transform"
               >
                 <ChevronDown className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={handleClose}
+                aria-label="Close audio player"
+                className="sm:hidden w-9 h-9 rounded-full bg-white dark:bg-[#221B14] border border-amber-900/[0.08] dark:border-[#3A3024] text-[#5C4B3B] dark:text-[#D6CCBE] flex items-center justify-center shrink-0 cursor-pointer active:scale-95 transition-transform"
+              >
+                <X className="w-4 h-4" />
               </button>
             </div>
 
@@ -491,15 +499,15 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
             <div className="flex items-center justify-between gap-2 px-1 shrink-0">
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-xs font-serif font-bold text-[#78350F] truncate max-w-[165px]">
+                  <span className="text-xs font-serif font-bold text-[#78350F] dark:text-[#FACC15] truncate max-w-[165px]">
                     {queueHeaderLabel}
                   </span>
-                  <span className="px-2 py-0.5 rounded-full bg-[#FEF08A] text-[#78350F] text-[10px] font-bold tabular-nums">
+                  <span className="px-2 py-0.5 rounded-full bg-[#FEF08A] text-[#78350F] vrind-on-gold text-[10px] font-bold tabular-nums">
                     {totalQueued > 0 ? `${toDevanagariDigits(totalQueued)} पद` : '८४ पद'}
                   </span>
                 </div>
                 {audioError && (
-                  <p className="text-[10px] text-rose-600 mt-0.5">
+                  <p className="text-[10px] text-rose-600 dark:text-rose-400 mt-0.5">
                     ऑडियो लोड नहीं हो सका — अगला पद चुनें
                   </p>
                 )}
@@ -512,13 +520,13 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
                     onClick={() => onToggleBookmark(currentPad)}
                     aria-label={isBookmarked ? 'Remove pad from bookmarks' : 'Bookmark pad'}
                     aria-pressed={isBookmarked}
-                    className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
+                    className={`w-9 h-9 rounded-full flex items-center justify-center transition-colors cursor-pointer active:scale-95 ${
                       isBookmarked
-                        ? 'bg-rose-50 text-rose-600 border border-rose-200'
-                        : 'bg-white text-neutral-500 hover:text-amber-700 border border-neutral-200/80'
+                        ? 'bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-300 border border-rose-200 dark:border-rose-800/50'
+                        : 'bg-white dark:bg-[#221B14] text-neutral-500 dark:text-[#C7BBAE] hover:text-amber-700 border border-neutral-200/80 dark:border-[#3A3024]'
                     }`}
                   >
-                    <Heart className={`w-3.5 h-3.5 ${isBookmarked ? 'fill-current' : ''}`} />
+                    <Heart className={`w-4 h-4 ${isBookmarked ? 'fill-current' : ''}`} />
                   </button>
                 )}
 
@@ -529,13 +537,13 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
                     repeatMode === 'one' ? 'Repeat current pad enabled' : 'Play queue sequentially in loop'
                   }
                   title={repeatMode === 'one' ? 'एक पद आवृत्ति (Loop One)' : 'क्रमशः पाठ (Loop All)'}
-                  className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors cursor-pointer border ${
+                  className={`w-9 h-9 rounded-full flex items-center justify-center transition-colors cursor-pointer border active:scale-95 ${
                     repeatMode === 'one'
-                      ? 'bg-[#FEF08A] text-[#78350F] border-amber-300'
-                      : 'bg-white text-neutral-600 hover:text-[#18181B] border-neutral-200/80'
+                      ? 'bg-[#FEF08A] text-[#78350F] border-amber-300 vrind-on-gold'
+                      : 'bg-white dark:bg-[#221B14] text-neutral-600 dark:text-[#C7BBAE] border-neutral-200/80 dark:border-[#3A3024]'
                   }`}
                 >
-                  {repeatMode === 'one' ? <Repeat1 className="w-3.5 h-3.5" /> : <Repeat className="w-3.5 h-3.5" />}
+                  {repeatMode === 'one' ? <Repeat1 className="w-4 h-4" /> : <Repeat className="w-4 h-4" />}
                 </button>
 
                 {onOpenLyrics && (
@@ -545,9 +553,9 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
                       onOpenLyrics(currentPad);
                       setIsQueueOpen(false);
                     }}
-                    className="h-8 px-3 rounded-full bg-[#1C140D] text-[#FEF08A] text-[11px] font-semibold flex items-center gap-1 cursor-pointer hover:opacity-90 transition-opacity"
+                    className="h-9 px-3 rounded-full bg-[#1C140D] dark:bg-[#FEF08A] text-[#FEF08A] dark:text-[#422006] dark:vrind-on-gold text-[11.5px] font-semibold flex items-center gap-1 cursor-pointer active:scale-95"
                   >
-                    <BookOpen className="w-3 h-3" />
+                    <BookOpen className="w-3.5 h-3.5" />
                     <span>पाठ</span>
                   </button>
                 )}
@@ -555,8 +563,8 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
             </div>
 
             {/* Expressive Material 3 Playbar Scrubber (0ms Flex-Split Handle & Gap — zero fill delay on drag) */}
-            <div className="px-3 py-1.5 rounded-full bg-white border border-amber-900/[0.06] flex items-center gap-2.5 shrink-0">
-              <span className="text-[10px] font-mono text-neutral-500 tabular-nums w-8 text-left shrink-0">
+            <div className="px-3 py-1.5 rounded-full bg-white dark:bg-[#221B14] border border-amber-900/[0.06] dark:border-[#3A3024] flex items-center gap-2.5 shrink-0">
+              <span className="text-[10.5px] font-mono text-neutral-500 dark:text-[#B8AE9F] tabular-nums w-8 text-left shrink-0">
                 {isSpeechMode ? `${Math.round(currentTime)}/${Math.round(duration)}` : formatAudioTime(currentTime)}
               </span>
 
@@ -584,7 +592,7 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
                 onPointerCancel={() => {
                   if (isScrubbing) finishScrub(false);
                 }}
-                className={`relative flex-1 h-7 flex items-center gap-1 touch-none select-none ${
+                className={`relative flex-1 h-8 flex items-center gap-1 touch-none select-none ${
                   duration > 0 ? 'cursor-pointer' : 'opacity-45 cursor-default'
                 }`}
               >
@@ -598,7 +606,7 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
                 {/* Material 3 Vertical Capsule Handle */}
                 <span
                   aria-hidden="true"
-                  className={`rounded-full bg-[#1C140D] shrink-0 transition-[width,height] duration-150 ${
+                  className={`rounded-full bg-[#1C140D] dark:bg-[#FEF08A] shrink-0 transition-[width,height] duration-150 ${
                     isScrubbing ? 'w-[6px] h-[20px]' : 'w-[4px] h-[16px]'
                   }`}
                 />
@@ -606,15 +614,15 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
                 {/* Unplayed Remaining Track Segment + M3 End-Stop Dot */}
                 <span
                   aria-hidden="true"
-                  className="relative flex-1 h-[6px] rounded-full bg-[#EAE4D9] min-w-0 flex items-center justify-end pr-[1.5px]"
+                  className="relative flex-1 h-[6px] rounded-full bg-[#EAE4D9] dark:bg-[#3A3024] min-w-0 flex items-center justify-end pr-[1.5px]"
                 >
                   {progressRatio < 96 && (
-                    <span className="w-[3px] h-[3px] rounded-full bg-[#B45309]/55 shrink-0" />
+                    <span className="w-[3px] h-[3px] rounded-full bg-[#B45309]/55 dark:bg-[#FEF08A]/55 shrink-0" />
                   )}
                 </span>
               </div>
 
-              <span className="text-[10px] font-mono text-neutral-500 tabular-nums w-8 text-right shrink-0">
+              <span className="text-[10.5px] font-mono text-neutral-500 dark:text-[#B8AE9F] tabular-nums w-8 text-right shrink-0">
                 {isNaadMode ? 'नाद' : isSpeechMode ? 'वाचन' : formatAudioTime(duration)}
               </span>
             </div>
@@ -625,12 +633,12 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
                 ref={modeTabRef}
                 role="tablist"
                 aria-label="Audio accompaniment mode"
-                className="relative flex items-center p-0.5 rounded-full bg-white border border-amber-900/[0.06]"
+                className="relative flex items-center p-0.5 rounded-full bg-white dark:bg-[#221B14] border border-amber-900/[0.06] dark:border-[#3A3024]"
               >
                 {modePillStyle.ready && (
                   <span
                     aria-hidden="true"
-                    className="absolute top-0.5 bottom-0.5 left-0 rounded-full bg-[#1C140D] pointer-events-none transition-[transform,width] duration-[300ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+                    className="absolute top-0.5 bottom-0.5 left-0 rounded-full bg-[#1C140D] dark:bg-[#FEF08A] pointer-events-none transition-[transform,width] duration-[300ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
                     style={{
                       width: `${modePillStyle.width}px`,
                       transform: `translate3d(${modePillStyle.left}px, 0, 0)`,
@@ -646,8 +654,8 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
                     primeSacredAudioOnGesture(audioSrc || null);
                     playPadNow(currentPad);
                   }}
-                  className={`relative z-10 px-3 py-1 rounded-full text-[11px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
-                    activePlayMode === 'vocal' ? 'text-[#FEF08A]' : 'text-[#5C4B3B] hover:text-[#1C140D]'
+                  className={`relative z-10 px-3 py-1.5 rounded-full text-[11px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                    activePlayMode === 'vocal' ? 'text-[#FEF08A] dark:text-[#422006] dark:vrind-on-gold' : 'text-[#5C4B3B] dark:text-[#C7BBAE]'
                   }`}
                 >
                   स्वर पाठ
@@ -661,8 +669,8 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
                     unlockWebAudioOnGesture();
                     startNaadMeditation(currentPad);
                   }}
-                  className={`relative z-10 px-3 py-1 rounded-full text-[11px] font-semibold flex items-center gap-1 transition-colors cursor-pointer whitespace-nowrap ${
-                    activePlayMode === 'naad' ? 'text-[#FEF08A]' : 'text-[#5C4B3B] hover:text-[#1C140D]'
+                  className={`relative z-10 px-3 py-1.5 rounded-full text-[11px] font-semibold flex items-center gap-1 transition-colors cursor-pointer whitespace-nowrap ${
+                    activePlayMode === 'naad' ? 'text-[#FEF08A] dark:text-[#422006] dark:vrind-on-gold' : 'text-[#5C4B3B] dark:text-[#C7BBAE]'
                   }`}
                 >
                   <Music2 className="w-3 h-3" />
@@ -677,10 +685,10 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
                   naadAcoustics.toggleTanpura(currentPad.rag);
                 }}
                 aria-pressed={naadSnap.tanpuraActive}
-                className={`h-7 px-3 rounded-full text-[11px] font-serif font-semibold flex items-center gap-1.5 transition-colors cursor-pointer active:scale-95 shrink-0 border ${
+                className={`h-8 px-3 rounded-full text-[11px] font-serif font-semibold flex items-center gap-1.5 transition-colors cursor-pointer active:scale-95 shrink-0 border ${
                   naadSnap.tanpuraActive
-                    ? 'bg-[#1C140D] border-[#1C140D] text-[#FEF08A]'
-                    : 'bg-white border-amber-900/[0.06] text-[#78350F] hover:bg-[#F5EFE3]'
+                    ? 'bg-[#1C140D] border-[#1C140D] text-[#FEF08A] dark:bg-[#FEF08A] dark:border-[#FEF08A] dark:text-[#422006]'
+                    : 'bg-white dark:bg-[#221B14] border-amber-900/[0.06] dark:border-[#3A3024] text-[#78350F] dark:text-[#FACC15]'
                 }`}
               >
                 <Radio className="w-3 h-3 shrink-0" />
@@ -698,7 +706,7 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
                 onChange={(e) => setQueueFilter(e.target.value)}
                 placeholder="पद नं. (1–84), शीर्षक या राग खोजें..."
                 aria-label="Filter audio queue"
-                className="w-full h-9 sm:h-8 pl-8 pr-7 rounded-full bg-white border border-amber-900/[0.08] text-base sm:text-xs text-[#18181B] placeholder:text-neutral-400 focus:border-amber-600"
+                className="w-full h-9 sm:h-8 pl-8 pr-7 rounded-full bg-white dark:bg-[#221B14] border border-amber-900/[0.08] dark:border-[#3A3024] text-base sm:text-xs text-[#18181B] dark:text-[#F5EFE6] placeholder:text-neutral-400 dark:placeholder:text-[#8E8273] focus:border-amber-600"
               />
               {queueFilter && (
                 <button
@@ -721,12 +729,12 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
                 ref={ragaTabListRef}
                 role="tablist"
                 aria-label="Filter queue by Raga"
-                className="relative flex items-center gap-1 p-1 rounded-full bg-white border border-amber-900/[0.06] overflow-x-auto no-scrollbar shrink-0"
+                className="relative flex items-center gap-1 p-1 rounded-full bg-white dark:bg-[#221B14] border border-amber-900/[0.06] dark:border-[#3A3024] overflow-x-auto no-scrollbar shrink-0"
               >
                 {ragaPillStyle.ready && (
                   <span
                     aria-hidden="true"
-                    className="absolute top-1 bottom-1 left-0 rounded-full bg-[#1C140D] pointer-events-none transition-[transform,width] duration-[300ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+                    className="absolute top-1 bottom-1 left-0 rounded-full bg-[#1C140D] dark:bg-[#FEF08A] pointer-events-none transition-[transform,width] duration-[300ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
                     style={{
                       width: `${ragaPillStyle.width}px`,
                       transform: `translate3d(${ragaPillStyle.left}px, 0, 0)`,
@@ -741,7 +749,7 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
                   aria-selected={selectedRaga === 'ALL'}
                   onClick={() => setSelectedRaga('ALL')}
                   className={`relative z-10 px-2.5 py-1 rounded-full text-[10.5px] font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                    selectedRaga === 'ALL' ? 'text-[#FFFDF9] vrind-on-obsidian' : 'text-[#5C4B3B] hover:text-[#1C140D]'
+                    selectedRaga === 'ALL' ? 'text-[#FFFDF9] dark:text-[#422006] vrind-on-obsidian' : 'text-[#5C4B3B] dark:text-[#C7BBAE]'
                   }`}
                 >
                   सभी ({toDevanagariDigits(totalQueued)})
@@ -755,7 +763,7 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
                     aria-selected={selectedRaga === 'FAV'}
                     onClick={() => setSelectedRaga((prev) => (prev === 'FAV' ? 'ALL' : 'FAV'))}
                     className={`relative z-10 px-2.5 py-1 rounded-full text-[10.5px] font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer flex items-center gap-1 ${
-                      selectedRaga === 'FAV' ? 'text-[#FEF08A]' : 'text-rose-700 hover:text-rose-900'
+                      selectedRaga === 'FAV' ? 'text-[#FEF08A] dark:text-[#422006]' : 'text-rose-700 dark:text-rose-300'
                     }`}
                   >
                     <Heart className="w-2.5 h-2.5 fill-current" />
@@ -772,7 +780,7 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
                     aria-selected={selectedRaga === raga}
                     onClick={() => setSelectedRaga((prev) => (prev === raga ? 'ALL' : raga))}
                     className={`relative z-10 px-2.5 py-1 rounded-full text-[10.5px] font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                      selectedRaga === raga ? 'text-[#FFFDF9] font-semibold vrind-on-obsidian' : 'text-[#5C4B3B] hover:text-[#1C140D]'
+                      selectedRaga === raga ? 'text-[#FFFDF9] dark:text-[#422006] font-semibold vrind-on-obsidian' : 'text-[#5C4B3B] dark:text-[#C7BBAE]'
                     }`}
                   >
                     {raga} · {toDevanagariDigits(count)}
@@ -788,12 +796,12 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
               className={`${isKeyboardOpen ? 'max-h-[min(22dvh,136px)]' : 'max-h-[min(34dvh,240px)]'} flex-1 min-h-0 overflow-y-auto overscroll-contain space-y-1.5 pr-0.5`}
             >
               {queueLoading && queue.length === 0 ? (
-                <div className="py-5 flex items-center justify-center gap-2 text-xs text-neutral-500">
+                <div className="py-5 flex items-center justify-center gap-2 text-xs text-neutral-500 dark:text-[#B8AE9F]">
                   <Loader2 className="w-3.5 h-3.5 animate-spin text-amber-700" />
                   <span>चौरासी जी क्रम लोड हो रहा है...</span>
                 </div>
               ) : filteredQueue.length === 0 ? (
-                <div className="py-4 text-center text-xs text-neutral-500">कोई पद नहीं मिला।</div>
+                <div className="py-4 text-center text-xs text-neutral-500 dark:text-[#B8AE9F]">कोई पद नहीं मिला।</div>
               ) : (
                 filteredQueue.map((pad) => {
                   const padNum = getHitChaurasiPadNumber(pad);
@@ -810,14 +818,14 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
                       className={`w-full flex items-center gap-2.5 p-1.5 pr-3 rounded-full text-left transition-colors cursor-pointer ${
                         isActive
                           ? 'bg-[#FEF08A] text-[#422006] vrind-on-gold'
-                          : 'bg-white hover:bg-amber-50/70 text-[#18181B]'
+                          : 'bg-white dark:bg-[#221B14] hover:bg-amber-50/70 dark:hover:bg-[#2D241C] text-[#18181B] dark:text-[#F5EFE6]'
                       }`}
                     >
                       <span
                         className={`w-8 h-8 rounded-full shrink-0 flex items-center justify-center text-[11px] font-bold tabular-nums ${
                           isActive
                             ? 'bg-[#1C140D] text-[#FEF08A]'
-                            : 'bg-[#FAF6EE] text-[#78350F]'
+                            : 'bg-[#FAF6EE] dark:bg-[#2D241C] text-[#78350F] dark:text-[#FACC15]'
                         }`}
                       >
                         {isActive && isPlaying ? (
@@ -834,10 +842,10 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
                       </span>
 
                       <div className="flex-1 min-w-0">
-                        <div className="font-serif font-semibold text-xs truncate text-[#18181B]">
+                        <div className={`font-serif font-semibold text-xs truncate ${isActive ? 'text-[#422006]' : 'text-[#18181B] dark:text-[#F5EFE6]'}`}>
                           {rowTitle}
                         </div>
-                        <div className="text-[10px] text-neutral-500 truncate">
+                        <div className={`text-[10px] truncate ${isActive ? 'text-[#78350F]' : 'text-neutral-500 dark:text-[#A39887]'}`}>
                           {pad.rag || 'राग'} {padNum !== null ? `• पद ${toDevanagariDigits(padNum)}` : ''}
                         </div>
                       </div>
@@ -848,15 +856,15 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
             </div>
               </>
             ) : (
-              <p className="text-xs font-serif text-center py-6 text-neutral-500">
-                स्वर पाठ सुनने के लिए कोई भी पद चुनें या ऊपर "पठन संगीत व मिक्सर" खोलें।
+              <p className="text-xs font-serif text-center py-6 text-neutral-500 dark:text-[#B8AE9F]">
+                स्वर पाठ सुनने के लिए कोई भी पद चुनें या ऊपर "ध्यान संगीत" खोलें।
               </p>
             )}
           </div>
         )}
 
-        {/* Calm Primary Cylindrical Bar (Exact 56px sibling to bottom nav dock, always pinned & accessible) */}
-        <div className="flex items-center justify-between gap-2 min-h-[44px] pt-0.5 shrink-0 relative z-20">
+        {/* Calm Primary Cylindrical Bar (Uncluttered on 360px Mobile: Art + Title + Play + Next + Queue) */}
+        <div className="flex items-center justify-between gap-2 min-h-[44px] shrink-0 relative z-20">
           {/* Material 3 Circular Progress Track Framing Inner Sunlit Coin -> Tap opens Full Pad Lyrics */}
           <button
             type="button"
@@ -870,7 +878,7 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
             }}
             title={isAmbientPrimaryMode ? 'Open Music Studio & Mixer' : 'Open Pad & Lyrics'}
             aria-label={isAmbientPrimaryMode ? 'Open Music Studio' : 'Open Pad Lyrics'}
-            className="w-[44px] h-[44px] rounded-full bg-[#FAF6EE] flex items-center justify-center shrink-0 relative cursor-pointer select-none active:scale-95 transition-transform"
+            className="w-[44px] h-[44px] rounded-full bg-[#FAF6EE] dark:bg-[#2A221A] flex items-center justify-center shrink-0 relative cursor-pointer select-none active:scale-95 transition-transform"
           >
             <svg
               viewBox="0 0 44 44"
@@ -878,7 +886,7 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
               aria-hidden="true"
             >
               {/* Material 3 Circular Track Underlay */}
-              <circle cx="22" cy="22" r="19" fill="none" stroke="#E8DFCD" strokeWidth="3" />
+              <circle cx="22" cy="22" r="19" fill="none" stroke="currentColor" className="text-[#E8DFCD] dark:text-[#3E3328]" strokeWidth="3" />
               {/* Material 3 Rounded Active Indicator Arc (direct DOM ref for ambient -> 0 React re-renders) */}
               {displayDuration > 0 && (displayCurrentTime > 0 || isAmbientPrimaryMode) && (
                 <circle
@@ -923,33 +931,33 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
             className="flex flex-col flex-1 min-w-0 pr-0.5 text-left cursor-pointer select-none"
           >
             <div className="flex items-center gap-1.5 min-w-0">
-              <span className="text-[10px] font-bold tracking-wide text-[#B45309] truncate tabular-nums">
+              <span className="text-[10.5px] font-bold tracking-wide text-[#B45309] dark:text-[#FACC15] truncate tabular-nums">
                 {subtitleText}
               </span>
               {duration > 0 && !isSpeechMode && (
-                <span className="hidden sm:inline text-[10px] font-mono text-neutral-600 tabular-nums shrink-0">
+                <span className="hidden sm:inline text-[10px] font-mono text-neutral-600 dark:text-[#B8AE9F] tabular-nums shrink-0">
                   {formatAudioTime(currentTime)}
                 </span>
               )}
             </div>
-            <span className="font-serif font-bold text-[13px] sm:text-sm truncate text-[#18181B] mt-0.5">
+            <span className="font-serif font-bold text-[13.5px] sm:text-sm truncate text-[#18181B] dark:text-[#F5EFE6] mt-0.5">
               {pureTitle}
             </span>
           </button>
 
-          {/* Clean Uncluttered Circular Controls */}
-          <div className="flex items-center gap-0.5 sm:gap-1 shrink-0">
-            {/* Quick Background Music Mute / Voice-Only Toggle when ambient music is enabled */}
+          {/* Uncluttered Circular Controls (3 crisp buttons on mobile; full row on sm+/desktop) */}
+          <div className="flex items-center gap-1 shrink-0">
+            {/* Quick Background Music Mute / Voice-Only Toggle (desktop / wide mobile) */}
             {!isAmbientPrimaryMode && (musicSnap.isPlaying || musicSnap.preferences.musicEnabled) && (
               <button
                 type="button"
                 onClick={() => void musicEngine.setVoiceOnly(!musicSnap.preferences.voiceOnly)}
                 aria-label={musicSnap.preferences.voiceOnly ? 'पृष्ठभूमि संगीत चालू करें' : 'केवल स्वर — पृष्ठभूमि संगीत बंद करें'}
                 title={musicSnap.preferences.voiceOnly ? 'Enable Background Music' : 'Voice Only (Mute Background Music)'}
-                className={`w-7 h-7 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
+                className={`hidden sm:flex w-8 h-8 rounded-full items-center justify-center transition-colors cursor-pointer ${
                   musicSnap.preferences.voiceOnly
                     ? 'bg-amber-100 text-[#78350F]'
-                    : 'text-amber-700 hover:bg-[#FAF8F4]'
+                    : 'text-amber-700 dark:text-[#FACC15] hover:bg-[#FAF8F4] dark:hover:bg-[#2A221A]'
                 }`}
               >
                 {musicSnap.preferences.voiceOnly ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
@@ -961,7 +969,7 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
                 type="button"
                 onClick={() => (isAmbientPrimaryMode ? void musicEngine.previousTrack() : onPrev?.())}
                 aria-label={isAmbientPrimaryMode ? 'Previous ambient track' : 'Previous Hit Chaurasi pad'}
-                className="w-8 h-8 rounded-full flex items-center justify-center text-neutral-600 hover:text-[#18181B] hover:bg-[#FAF8F4] active:scale-95 transition-colors cursor-pointer"
+                className="hidden sm:flex w-8 h-8 rounded-full items-center justify-center text-neutral-600 dark:text-[#D6CCBE] hover:text-[#18181B] hover:bg-[#FAF8F4] dark:hover:bg-[#2A221A] active:scale-95 transition-colors cursor-pointer"
               >
                 <SkipBack className="w-3.5 h-3.5" />
               </button>
@@ -997,9 +1005,9 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
                 type="button"
                 onClick={() => (isAmbientPrimaryMode ? void musicEngine.nextTrack() : onNext?.())}
                 aria-label={isAmbientPrimaryMode ? 'Next ambient track' : 'Next Hit Chaurasi pad'}
-                className="w-8 h-8 rounded-full flex items-center justify-center text-neutral-600 hover:text-[#18181B] hover:bg-[#FAF8F4] active:scale-95 transition-colors cursor-pointer"
+                className="w-9 h-9 rounded-full flex items-center justify-center text-neutral-600 dark:text-[#D6CCBE] hover:text-[#18181B] hover:bg-[#FAF8F4] dark:hover:bg-[#2A221A] active:scale-95 transition-colors cursor-pointer"
               >
-                <SkipForward className="w-3.5 h-3.5" />
+                <SkipForward className="w-4 h-4" />
               </button>
             )}
 
@@ -1008,10 +1016,10 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
               onClick={() => setIsQueueOpen((prev) => !prev)}
               aria-expanded={isQueueOpen}
               aria-label={isQueueOpen ? 'Hide Hit Chaurasi Queue' : 'Open Hit Chaurasi Queue'}
-              className={`w-8 h-8 rounded-full flex items-center justify-center active:scale-95 transition-colors cursor-pointer ${
+              className={`w-9 h-9 rounded-full flex items-center justify-center active:scale-95 transition-colors cursor-pointer ${
                 isQueueOpen
-                  ? 'bg-[#1C140D] text-[#FEF08A]'
-                  : 'text-neutral-600 hover:text-[#18181B] hover:bg-[#FAF8F4]'
+                  ? 'bg-[#1C140D] dark:bg-[#FEF08A] text-[#FEF08A] dark:text-[#422006]'
+                  : 'text-neutral-600 dark:text-[#D6CCBE] hover:text-[#18181B] hover:bg-[#FAF8F4] dark:hover:bg-[#2A221A]'
               }`}
             >
               {isQueueOpen ? <ChevronDown className="w-4 h-4" /> : <ListMusic className="w-4 h-4" />}
@@ -1021,7 +1029,7 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
               type="button"
               onClick={handleClose}
               aria-label="Close audio player"
-              className="w-8 h-8 rounded-full flex items-center justify-center text-neutral-500 hover:text-[#18181B] hover:bg-[#FAF8F4] active:scale-95 transition-colors cursor-pointer"
+              className="hidden sm:flex w-8 h-8 rounded-full items-center justify-center text-neutral-500 dark:text-[#B8AE9F] hover:text-[#18181B] hover:bg-[#FAF8F4] dark:hover:bg-[#2A221A] active:scale-95 transition-colors cursor-pointer"
             >
               <X className="w-3.5 h-3.5" />
             </button>

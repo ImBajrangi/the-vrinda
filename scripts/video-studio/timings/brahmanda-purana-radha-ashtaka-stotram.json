@@ -1,0 +1,129 @@
+{
+  "slug": "brahmanda-purana-radha-ashtaka-stotram",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 213.49,
+  "alignedAt": "2026-12-25T16:37:50.136Z",
+  "cueCount": 17,
+  "canonicalMatchCount": 13,
+  "cues": [
+    {
+      "startSec": 13.5,
+      "endSec": 20.95,
+      "devanagari": "जिह्वा राधा श्रुतौ राधा राधा नेत्रे हृदि स्थिता।",
+      "matchedCanonical": true,
+      "similarity": 0.69
+    },
+    {
+      "startSec": 21.07,
+      "endSec": 30.07,
+      "devanagari": "सर्वाङ्गव्यापिनी राधा राधैवाराध्यते मया॥",
+      "matchedCanonical": true,
+      "similarity": 0.79
+    },
+    {
+      "startSec": 32.65,
+      "endSec": 41.65,
+      "devanagari": "राधा कृष्नात्मिका नित्यम, कृष्नु राधात्मको ध्रुवं",
+      "matchedCanonical": false,
+      "similarity": 0.33
+    },
+    {
+      "startSec": 44.46,
+      "endSec": 53.46,
+      "devanagari": "रात्रौ राधा दिवा राधा राधैवाराध्यते मया॥",
+      "matchedCanonical": true,
+      "similarity": 0.71
+    },
+    {
+      "startSec": 66.49,
+      "endSec": 75.49,
+      "devanagari": "जिवाग्रे राधिका नाम, नेत्राग्रे राधिका तनुभून,",
+      "matchedCanonical": false,
+      "similarity": 0.26
+    },
+    {
+      "startSec": 78.57,
+      "endSec": 87.57,
+      "devanagari": "करणेच राधिका कीर्थिर, मानसे राधिका सरा",
+      "matchedCanonical": false,
+      "similarity": 0.16
+    },
+    {
+      "startSec": 90.05,
+      "endSec": 99.05,
+      "devanagari": "माधुर्ये मधुरा राधा महत्त्वे राधिका गुरुः।",
+      "matchedCanonical": true,
+      "similarity": 0.8
+    },
+    {
+      "startSec": 101.75,
+      "endSec": 110.75,
+      "devanagari": "सौन्दर्ये सुन्दरी राधा राधैवाराध्यते मया॥",
+      "matchedCanonical": true,
+      "similarity": 0.9
+    },
+    {
+      "startSec": 114.07,
+      "endSec": 123.07,
+      "devanagari": "पूजा राधा जपो राधा राधिका चाभिवन्दने।",
+      "matchedCanonical": true,
+      "similarity": 0.95
+    },
+    {
+      "startSec": 124.9,
+      "endSec": 133.9,
+      "devanagari": "श्रुतौ राधा स्तुतौ राधा राधैवाराध्यते मया॥",
+      "matchedCanonical": true,
+      "similarity": 0.86
+    },
+    {
+      "startSec": 136.44,
+      "endSec": 145.44,
+      "devanagari": "राधा रससुधासिन्धु राधा सौभाग्यमञ्जरी।",
+      "matchedCanonical": true,
+      "similarity": 0.77
+    },
+    {
+      "startSec": 148.24,
+      "endSec": 157.24,
+      "devanagari": "राधा व्रजाङ्गनामुख्या राधैवाराध्यते मया॥",
+      "matchedCanonical": true,
+      "similarity": 0.89
+    },
+    {
+      "startSec": 165.85,
+      "endSec": 173.35,
+      "devanagari": "राधा पद्मानना पद्मा पद्मोद्भवसुपूजिता।",
+      "matchedCanonical": true,
+      "similarity": 0.73
+    },
+    {
+      "startSec": 173.7,
+      "endSec": 181.7,
+      "devanagari": "पद्मे विवेचिता राधा राधैवाराध्यते मया॥",
+      "matchedCanonical": true,
+      "similarity": 0.86
+    },
+    {
+      "startSec": 182.24,
+      "endSec": 191.24,
+      "devanagari": "गाने राधा गुणे राधा राधिका भोजने गतौ।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 195.46,
+      "endSec": 204.46,
+      "devanagari": "रात्रौ राधा दिवा राधा राधैवाराध्यते मया॥",
+      "matchedCanonical": true,
+      "similarity": 0.93
+    },
+    {
+      "startSec": 212.22,
+      "endSec": 213.49,
+      "devanagari": "झाल झाल",
+      "matchedCanonical": false,
+      "similarity": 0
+    }
+  ]
+}

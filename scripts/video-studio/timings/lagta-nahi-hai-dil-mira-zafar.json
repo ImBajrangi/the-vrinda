@@ -1,0 +1,115 @@
+{
+  "slug": "lagta-nahi-hai-dil-mira-zafar",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 215.68,
+  "alignedAt": "2026-12-25T11:17:41.737Z",
+  "cueCount": 15,
+  "canonicalMatchCount": 14,
+  "cues": [
+    {
+      "startSec": 13.95,
+      "endSec": 21.45,
+      "devanagari": "लगता नहीं है दिल मिरा उजड़े दयार में,",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 21.78,
+      "endSec": 30.78,
+      "devanagari": "किस की बनी है आलम-ए-ना-पाएदार में।",
+      "matchedCanonical": true,
+      "similarity": 0.82
+    },
+    {
+      "startSec": 46.1,
+      "endSec": 55.1,
+      "devanagari": "इन हसरतों से कह दो कहीं और जा बसें,",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 57.11,
+      "endSec": 66.11,
+      "devanagari": "इतनी जगह कहाँ है दिल-ए-दाग़दार में।",
+      "matchedCanonical": true,
+      "similarity": 0.86
+    },
+    {
+      "startSec": 76.66,
+      "endSec": 84.04,
+      "devanagari": "काँटों को मत निकाल चमन से ओ बाग़बाँ,",
+      "matchedCanonical": true,
+      "similarity": 0.97
+    },
+    {
+      "startSec": 84.16,
+      "endSec": 90.01,
+      "devanagari": "ये भी गुलों के साथ पले हैं बहार में।",
+      "matchedCanonical": true,
+      "similarity": 0.63
+    },
+    {
+      "startSec": 90.83,
+      "endSec": 99.83,
+      "devanagari": "लगता नहीं है दिल मिरा उजड़े दयार में,",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 101.62,
+      "endSec": 110.62,
+      "devanagari": "किस की बनी है आलम-ए-ना-पाएदार में।",
+      "matchedCanonical": true,
+      "similarity": 0.82
+    },
+    {
+      "startSec": 121.46,
+      "endSec": 130.46,
+      "devanagari": "बुलबुल को बाग़बाँ से न सय्याद से गिला,",
+      "matchedCanonical": true,
+      "similarity": 0.97
+    },
+    {
+      "startSec": 135.01,
+      "endSec": 144.01,
+      "devanagari": "क़िस्मत में क़ैद लिक्खी थी फ़स्ल-ए-बहार में।",
+      "matchedCanonical": true,
+      "similarity": 0.88
+    },
+    {
+      "startSec": 146.02,
+      "endSec": 155.02,
+      "devanagari": "कितना है बदनसीब ज़फ़र दफ़्न के लिए,",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 157.12,
+      "endSec": 166.12,
+      "devanagari": "दो गज़ ज़मीन भी न मिली कू-ए-यार में।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 168.42,
+      "endSec": 177.42,
+      "devanagari": "लगता नहीं है दिल मिरा उजड़े दयार में,",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 179.15,
+      "endSec": 188.15,
+      "devanagari": "किस की बनी है आलम-ए-ना-पाएदार में।",
+      "matchedCanonical": true,
+      "similarity": 0.96
+    },
+    {
+      "startSec": 208.02,
+      "endSec": 215.52,
+      "devanagari": "कर दो कर दो",
+      "matchedCanonical": false,
+      "similarity": 0.17
+    }
+  ]
+}

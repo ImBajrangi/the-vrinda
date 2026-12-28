@@ -1,0 +1,150 @@
+{
+  "slug": "man-mein-basi-lalan-ek-vinay-savaiya-chorus",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 255.04,
+  "alignedAt": "2026-12-25T12:57:00.595Z",
+  "cueCount": 20,
+  "canonicalMatchCount": 19,
+  "cues": [
+    {
+      "startSec": 21.56,
+      "endSec": 29.06,
+      "devanagari": "मन में बसी बस चाह यही, पिय नाम तुम्हारा उचारा करूँ।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 30.28,
+      "endSec": 39.28,
+      "devanagari": "बिठला के तुम्हें मन मंदिर में, मन मोहिनी रूप निहारा करूँ॥",
+      "matchedCanonical": true,
+      "similarity": 1.02
+    },
+    {
+      "startSec": 41.64,
+      "endSec": 50.64,
+      "devanagari": "भर के दृग पात्र में प्रेम का जल, पद पंकज नाथ पखारा करूँ।",
+      "matchedCanonical": true,
+      "similarity": 0.8
+    },
+    {
+      "startSec": 52.52,
+      "endSec": 55,
+      "devanagari": "भर के दृग पात्र में प्रेम का जल, पद पंकज नाथ पखारा करूँ।",
+      "matchedCanonical": true,
+      "similarity": 0.78
+    },
+    {
+      "startSec": 55.23,
+      "endSec": 64.23,
+      "devanagari": "बन प्रेम पुजारी तुम्हारा प्रभु, नित आरती भव्य उतारा करूँ॥",
+      "matchedCanonical": true,
+      "similarity": 1.02
+    },
+    {
+      "startSec": 65.96,
+      "endSec": 67.36,
+      "devanagari": "आइये तो तुम करुणा करिकै, हँसि टेरि सुनाइये गाइये ना॥",
+      "matchedCanonical": true,
+      "similarity": 0.75
+    },
+    {
+      "startSec": 68.03,
+      "endSec": 77.03,
+      "devanagari": "मन में बसी बस चाह यही, पिय नाम तुम्हारा उचारा करूँ।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 96.28,
+      "endSec": 103.78,
+      "devanagari": "लालन एक विनय सुनिये, अब मेरी गलिन में आइये ना।",
+      "matchedCanonical": true,
+      "similarity": 0.85
+    },
+    {
+      "startSec": 104.57,
+      "endSec": 113.57,
+      "devanagari": "लालन एक विनय सुनिये, अब मेरी गलिन में आइये ना।",
+      "matchedCanonical": true,
+      "similarity": 0.77
+    },
+    {
+      "startSec": 116.57,
+      "endSec": 125.57,
+      "devanagari": "आइये तो तुम करुणा करिकै, हँसि टेरि सुनाइये गाइये ना॥",
+      "matchedCanonical": true,
+      "similarity": 0.68
+    },
+    {
+      "startSec": 128.03,
+      "endSec": 137.03,
+      "devanagari": "गाइये तो अधरन धरि कै, मुरली यह मन्द बजाइये ना।",
+      "matchedCanonical": true,
+      "similarity": 0.84
+    },
+    {
+      "startSec": 137.83,
+      "endSec": 143.47,
+      "devanagari": "तरसाइये ना उर प्रेम बिथा, पुनि आइये तो फिर जाइये ना॥",
+      "matchedCanonical": true,
+      "similarity": 0.56
+    },
+    {
+      "startSec": 143.59,
+      "endSec": 149.66,
+      "devanagari": "हुनियाईये तो फिर जाईये ना",
+      "matchedCanonical": false,
+      "similarity": 0.32
+    },
+    {
+      "startSec": 150.45,
+      "endSec": 159.45,
+      "devanagari": "लालन एक विनय सुनिये, अब मेरी गलिन में आइये ना।",
+      "matchedCanonical": true,
+      "similarity": 0.82
+    },
+    {
+      "startSec": 174.85,
+      "endSec": 183.85,
+      "devanagari": "काहू लियौ जप, काहू लियौ तप, काहू महाव्रत साध लियौ है।",
+      "matchedCanonical": true,
+      "similarity": 0.79
+    },
+    {
+      "startSec": 187.83,
+      "endSec": 196.83,
+      "devanagari": "काहू लियौ गुन, काहू लियौ धन, काहू महा उन्माद हियो है॥",
+      "matchedCanonical": true,
+      "similarity": 0.91
+    },
+    {
+      "startSec": 201.03,
+      "endSec": 210.03,
+      "devanagari": "रंचक चारू चकोरिन दंपति, सम्पति प्रेम-पियूष पियौ है।",
+      "matchedCanonical": true,
+      "similarity": 1.03
+    },
+    {
+      "startSec": 212.86,
+      "endSec": 221.86,
+      "devanagari": "राधिका-वल्लभ लाल के थार कौ, श्री हरिवंश प्रसाद लियौ है॥",
+      "matchedCanonical": true,
+      "similarity": 0.9
+    },
+    {
+      "startSec": 225.22,
+      "endSec": 234.22,
+      "devanagari": "राधिका-वल्लभ लाल के थार कौ, श्री हरिवंश प्रसाद लियौ है॥",
+      "matchedCanonical": true,
+      "similarity": 0.77
+    },
+    {
+      "startSec": 236.57,
+      "endSec": 245.57,
+      "devanagari": "मन में बसी बस चाह यही, पिय नाम तुम्हारा उचारा करूँ।",
+      "matchedCanonical": true,
+      "similarity": 0.93
+    }
+  ]
+}

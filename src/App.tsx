@@ -13,7 +13,7 @@ import { ArtworkGraphicSlot } from './components/common/ArtworkGraphicSlot';
 import type { PillarType } from './components/smaran/SadhanaPillarModal';
 import { SadhanaRingProgress } from './components/smaran/SadhanaRingProgress';
 import { AshtayamaTimelineDeck } from './components/smaran/AshtayamaTimelineDeck';
-import { IOSTopProgressBar, IOSSpinner, navigationProgress } from './components/common/IOSActivityIndicator';
+import { IOSTopProgressBar, navigationProgress } from './components/common/IOSActivityIndicator';
 import { SACRED_FEED_POSTS } from './data/feed';
 import { SacredPad, SadhanaState, DhyanaImpactState, DhyanaSessionRecord } from './types/devotional';
 import { SacredDatabase, CanonicalSaint, CanonicalGrantha, mapPadToEpicChapter } from './services/sacredDatabase';
@@ -225,39 +225,131 @@ const TOPICAL_GUIDE_SLUGS = new Set([
   'barsana', 'hit-chaurasi', 'author', 'privacy', 'terms', 'references',
 ]);
 
-function ReaderLoadingSkeleton() {
+function ReaderLoadingSkeleton({ variant = 'reader' }: { variant?: 'reader' | 'music' }) {
+  if (variant === 'music') {
+    return (
+      <div
+        role="status"
+        aria-busy="true"
+        aria-label="संगीत मंदिर लोड हो रहा है"
+        className="w-full max-w-[1440px] mx-auto px-2.5 sm:px-5 pt-2 sm:pt-4 pb-28 select-none animate-pulse"
+      >
+        <div className="lg:grid lg:grid-cols-[216px_minmax(0,1fr)] xl:grid-cols-[236px_minmax(0,1fr)_328px] lg:gap-4 xl:gap-5 items-start">
+          {/* Left Rail Skeleton */}
+          <div className="hidden lg:flex flex-col gap-3 rounded-[24px] bg-white dark:bg-[#1E1914] border border-amber-900/10 dark:border-[#362C22] p-4">
+            <div className="w-28 h-5 rounded-full bg-amber-900/10 dark:bg-white/[0.08]" />
+            <div className="space-y-2 pt-2">
+              {[1, 2, 3, 4, 5, 6].map((i) => (
+                <div key={i} className={`h-8 rounded-[12px] ${i === 1 ? 'bg-[#FEF08A]/50 dark:bg-[#FEF08A]/20' : 'bg-amber-900/[0.06] dark:bg-white/[0.05]'}`} />
+              ))}
+            </div>
+            <div className="pt-3 border-t border-amber-900/10 dark:border-white/[0.06] space-y-2.5">
+              {[1, 2, 3].map((i) => (
+                <div key={i} className="flex items-center gap-2.5">
+                  <div className="w-9 h-9 rounded-[8px] bg-amber-900/10 dark:bg-white/[0.07] shrink-0" />
+                  <div className="flex-1 space-y-1.5">
+                    <div className="h-3 w-4/5 rounded-full bg-amber-900/10 dark:bg-white/[0.07]" />
+                    <div className="h-2.5 w-1/2 rounded-full bg-amber-900/[0.06] dark:bg-white/[0.04]" />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Center Skeleton: Search + Hero + Albums + Tracks */}
+          <div className="space-y-4">
+            <div className="flex items-center gap-2">
+              <div className="flex-1 h-11 rounded-full bg-white dark:bg-[#1E1914] border border-amber-900/10 dark:border-[#362C22]" />
+              <div className="w-20 h-11 rounded-full bg-amber-900/[0.06] dark:bg-white/[0.06]" />
+              <div className="w-16 h-11 rounded-full bg-[#FEF08A]/60 dark:bg-[#FEF08A]/20" />
+            </div>
+
+            <div className="rounded-[24px] bg-white dark:bg-[#1E1914] border border-amber-900/10 dark:border-[#362C22] p-3.5 sm:p-4 grid grid-cols-1 md:grid-cols-[0.92fr_1.08fr] gap-4 items-center">
+              <div className="aspect-[21/9] md:aspect-[16/9] rounded-[12px] bg-amber-900/[0.08] dark:bg-white/[0.06]" />
+              <div className="space-y-3">
+                <div className="w-24 h-5 rounded-full bg-[#FEF08A]/50 dark:bg-[#FEF08A]/20" />
+                <div className="w-3/4 h-7 rounded-[10px] bg-amber-900/10 dark:bg-white/[0.08]" />
+                <div className="w-full h-3.5 rounded-full bg-amber-900/[0.06] dark:bg-white/[0.05]" />
+                <div className="flex gap-2 pt-1">
+                  <div className="w-32 h-11 rounded-full bg-amber-900/12 dark:bg-white/[0.1]" />
+                  <div className="w-24 h-11 rounded-full bg-amber-900/[0.06] dark:bg-white/[0.05]" />
+                </div>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 md:grid-cols-2 xl:grid-cols-3 gap-3">
+              {[1, 2, 3].map((i) => (
+                <div key={i} className={`${i === 3 ? 'hidden xl:flex' : 'flex'} flex-col gap-2.5 rounded-[20px] bg-white dark:bg-[#1E1914] border border-amber-900/10 dark:border-[#362C22] p-2.5`}>
+                  <div className="aspect-square rounded-[10px] bg-amber-900/[0.08] dark:bg-white/[0.06]" />
+                  <div className="w-3/4 h-3.5 rounded-full bg-amber-900/10 dark:bg-white/[0.07]" />
+                  <div className="w-1/2 h-2.5 rounded-full bg-amber-900/[0.06] dark:bg-white/[0.04]" />
+                </div>
+              ))}
+            </div>
+
+            <div className="space-y-2">
+              {[1, 2, 3, 4].map((i) => (
+                <div key={i} className="h-[68px] rounded-[18px] bg-white dark:bg-[#1E1914] border border-amber-900/10 dark:border-[#362C22] px-3 flex items-center gap-3">
+                  <div className="w-12 h-12 rounded-[8px] bg-amber-900/[0.08] dark:bg-white/[0.06] shrink-0" />
+                  <div className="flex-1 space-y-2">
+                    <div className="w-2/5 h-3.5 rounded-full bg-amber-900/10 dark:bg-white/[0.08]" />
+                    <div className="w-1/4 h-2.5 rounded-full bg-amber-900/[0.06] dark:bg-white/[0.05]" />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Right Lyrics Panel Skeleton */}
+          <div className="hidden xl:flex flex-col gap-3 rounded-[24px] bg-white dark:bg-[#1E1914] border border-amber-900/10 dark:border-[#362C22] p-3.5">
+            <div className="aspect-[16/10] rounded-[12px] bg-amber-900/[0.08] dark:bg-white/[0.06]" />
+            <div className="w-3/4 h-4 rounded-full bg-amber-900/10 dark:bg-white/[0.08]" />
+            <div className="w-1/2 h-3 rounded-full bg-amber-900/[0.06] dark:bg-white/[0.05]" />
+            <div className="h-9 rounded-full bg-amber-900/[0.06] dark:bg-white/[0.05]" />
+            <div className="space-y-2.5 pt-2">
+              {[1, 2, 3, 4].map((i) => (
+                <div key={i} className={`h-4 rounded-full bg-amber-900/[0.06] dark:bg-white/[0.05] ${i % 2 === 0 ? 'w-5/6' : 'w-full'}`} />
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <div className="w-full max-w-4xl mx-auto py-4 sm:py-8 px-2 select-none">
-      {/* Top Selector Bar Placeholder */}
-      <div className="w-full max-w-xs mx-auto h-10 rounded-full bg-amber-50/90 border border-amber-200/70 shadow-2xs mb-6 flex items-center justify-center gap-2 px-4 animate-pulse">
-        <div className="w-3.5 h-3.5 rounded-full bg-amber-300/80" />
-        <div className="w-24 h-3 rounded-full bg-amber-200/90" />
-        <div className="w-1.5 h-1.5 rounded-full bg-amber-400" />
-        <div className="w-12 h-3 rounded-full bg-amber-300/80" />
+    <div
+      role="status"
+      aria-busy="true"
+      aria-label="पावन सामग्री लोड हो रही है"
+      className="w-full max-w-4xl mx-auto py-4 sm:py-6 px-1 sm:px-2 select-none animate-pulse space-y-5"
+    >
+      {/* Breadcrumb & Control Pills Skeleton matching real readers */}
+      <div className="flex items-center justify-between gap-3">
+        <div className="w-44 h-9 rounded-full bg-amber-900/[0.07] dark:bg-white/[0.06]" />
+        <div className="flex items-center gap-2">
+          <div className="w-20 h-9 rounded-full bg-amber-900/[0.06] dark:bg-white/[0.05]" />
+          <div className="w-16 h-9 rounded-full bg-[#FEF08A]/50 dark:bg-[#FEF08A]/20" />
+        </div>
       </div>
 
-      {/* Sacred Scripture Canvas Card Skeleton */}
-      <div className="w-full rounded-2xl sm:rounded-3xl bg-[#FFFDF9] border border-amber-200/60 p-5 sm:p-9 shadow-2xs space-y-6">
-        {/* Header Skeleton */}
-        <div role="status" aria-busy="true" aria-live="polite" className="flex items-center justify-between pb-4 border-b border-amber-100">
-          <div className="space-y-2">
-            <div className="w-32 h-3 rounded-full bg-amber-200/60 animate-pulse" />
-            <div className="w-56 h-6 rounded-lg bg-amber-300/40 animate-pulse" />
+      {/* Main Reader Sheet Skeleton */}
+      <div className="w-full rounded-[24px] bg-[#FFFDF9] dark:bg-[#1E1914] border border-amber-900/10 dark:border-[#362C22] p-5 sm:p-8 space-y-6">
+        <div className="space-y-2.5 pb-5 border-b border-amber-900/10 dark:border-white/[0.06]">
+          <div className="w-28 h-4 rounded-full bg-[#FEF08A]/50 dark:bg-[#FEF08A]/20" />
+          <div className="w-3/5 h-7 rounded-[10px] bg-amber-900/10 dark:bg-white/[0.08]" />
+          <div className="w-2/5 h-3.5 rounded-full bg-amber-900/[0.06] dark:bg-white/[0.05]" />
+        </div>
+
+        {/* 3 Verse / Stanza Card Skeletons */}
+        {[1, 2, 3].map((idx) => (
+          <div key={idx} className="rounded-[18px] bg-[#FAF8F4] dark:bg-[#16120E] border border-amber-900/[0.06] dark:border-white/[0.05] p-5 space-y-3">
+            <div className="w-4/5 mx-auto h-4 rounded-full bg-amber-900/10 dark:bg-white/[0.07]" />
+            <div className="w-3/5 mx-auto h-4 rounded-full bg-amber-900/[0.08] dark:bg-white/[0.06]" />
+            <div className="w-11/12 h-3 rounded-full bg-amber-900/[0.05] dark:bg-white/[0.04] mt-2" />
+            <div className="w-3/4 h-3 rounded-full bg-amber-900/[0.05] dark:bg-white/[0.04]" />
           </div>
-          <IOSSpinner size="lg" theme="amber" />
-        </div>
-
-        {/* Shimmering Stanzas Placeholder */}
-        <div className="space-y-4 py-4">
-          <div className="w-full h-4 rounded-full bg-neutral-200/60 animate-pulse" />
-          <div className="w-11/12 mx-auto h-4 rounded-full bg-neutral-200/50 animate-pulse" />
-          <div className="w-4/5 mx-auto h-4 rounded-full bg-neutral-200/40 animate-pulse" />
-        </div>
-
-        <div className="pt-4 border-t border-amber-100/80 text-center">
-          <p className="font-serif font-bold text-sm text-amber-900">पावन ग्रन्थावली संकलित हो रही है...</p>
-          <p className="text-[11px] text-neutral-400 font-mono mt-0.5">Vrindopnisad 2.0 • 0ms Cache Hydration</p>
-        </div>
+        ))}
       </div>
     </div>
   );
@@ -2158,7 +2250,7 @@ export function App({
       />
 
       {/* Outer Adaptive Wrapper (overflow-x-clip keeps position:sticky smooth on Safari/WebKit) */}
-      <div className={`w-full max-w-full overflow-x-clip md:max-w-6xl xl:max-w-[1440px] 2xl:max-w-[1680px] flex-1 relative px-3 sm:px-6 lg:px-8 2xl:px-12 ${isReaderTab ? 'pt-2 sm:pt-4 pb-24 md:pb-16' : 'pt-3 sm:pt-4 pb-36 md:pb-24'} box-border`}>
+      <div className={`w-full max-w-full overflow-x-clip md:max-w-6xl xl:max-w-[1440px] 2xl:max-w-[1680px] flex-1 relative px-3 sm:px-6 lg:px-8 2xl:px-12 ${isReaderTab ? 'pt-2 sm:pt-4 pb-24 md:pb-16' : 'pt-3 sm:pt-4 pb-10 md:pb-12'} box-border`}>
         {/* Main Tab Content */}
         <main className="w-full max-w-full">
           {/* Calm Non-Autoplay Reading Mode Ambience Prompt / Sacred Silence Banner (Client-only post-hydration) */}
@@ -2216,10 +2308,11 @@ export function App({
               </Suspense>
             </div>
           ) : specialView?.type === 'music' ? (
-            <div className="w-full pb-28 md:pb-16">
-              <Suspense fallback={<ReaderLoadingSkeleton />}>
+            <div className="w-full pb-12 md:pb-8">
+              <Suspense fallback={<ReaderLoadingSkeleton variant="music" />}>
                 <MusicSanctuaryViewComp
                   initialAlbumSlug={specialView.albumSlug}
+                  isNavVisible={showChrome}
                   onSelectAlbum={(slug: string | null) =>
                     handleNavigatePath(slug ? `/music/${encodeURIComponent(slug)}` : '/music')
                   }
@@ -3489,15 +3582,6 @@ export function App({
               </Suspense>
             </div>
           )}
-
-          {(!isReaderTab || Boolean(activeGuideSlug) || Boolean(specialView)) && (activeGuideSlug || specialView || activeTab !== 'feed') && (
-            <div className="pb-20 md:pb-8">
-              <SacredFooter
-                onSelectTab={handleTabSwitch}
-                onNavigatePath={handleNavigatePath}
-              />
-            </div>
-          )}
         </main>
 
         {/* Floating Ambient Shravan & In-House Music Player (Unified Persistent Dock) */}
@@ -3686,11 +3770,19 @@ export function App({
             <LazyAgentHubModal />
             <LazyAnalyticsConsentManager
               isChromeVisible={showChrome}
-              isAudioDockOpen={showPlayer}
+              isAudioDockOpen={showPlayer || specialView?.type === 'music' || Boolean(musicSnap?.isPlaying)}
             />
           </Suspense>
         )}
       </div>
+
+      {/* Full-Bleed Flush-Bottom Editorial Footer (Zero floating margins on left/right/bottom) */}
+      {(!isReaderTab || Boolean(activeGuideSlug) || Boolean(specialView)) && (activeGuideSlug || specialView || activeTab !== 'feed') && (
+        <SacredFooter
+          onSelectTab={handleTabSwitch}
+          onNavigatePath={handleNavigatePath}
+        />
+      )}
     </div>
   );
 }

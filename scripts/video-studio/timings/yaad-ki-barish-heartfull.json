@@ -1,0 +1,129 @@
+{
+  "slug": "yaad-ki-barish-heartfull",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 226.2,
+  "alignedAt": "2026-12-25T10:45:31.692Z",
+  "cueCount": 17,
+  "canonicalMatchCount": 16,
+  "cues": [
+    {
+      "startSec": 10.65,
+      "endSec": 18.15,
+      "devanagari": "आज फिर दिल में तेरी याद की बारिश आई,",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 20.14,
+      "endSec": 29.14,
+      "devanagari": "भीगती रही पलकें पर नींद नहीं आई।",
+      "matchedCanonical": true,
+      "similarity": 0.99
+    },
+    {
+      "startSec": 50.95,
+      "endSec": 58.45,
+      "devanagari": "कितनी ही बार चाहा तुझे भूल कर जी लूं,",
+      "matchedCanonical": true,
+      "similarity": 0.89
+    },
+    {
+      "startSec": 58.92,
+      "endSec": 66.61,
+      "devanagari": "पर हर सांस ने तेरी ही गवाही दे दी।",
+      "matchedCanonical": true,
+      "similarity": 0.63
+    },
+    {
+      "startSec": 66.73,
+      "endSec": 75.73,
+      "devanagari": "सूना था कमरा और ढल चुकी थी आधी रात,",
+      "matchedCanonical": true,
+      "similarity": 0.79
+    },
+    {
+      "startSec": 78.12,
+      "endSec": 87.12,
+      "devanagari": "बस एक दीया जला रहा तेरे आने की आस में।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 89.66,
+      "endSec": 98.22,
+      "devanagari": "आज फिर दिल में तेरी याद की बारिश आई,",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 100.44,
+      "endSec": 109.44,
+      "devanagari": "भीगती रही पलकें पर नींद नहीं आई।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 128.95,
+      "endSec": 136.37,
+      "devanagari": "तू तो सबका है मोहन फिर तन्हा क्यों हूं मैं,",
+      "matchedCanonical": true,
+      "similarity": 0.94
+    },
+    {
+      "startSec": 136.49,
+      "endSec": 145.49,
+      "devanagari": "सारी दुनिया हंस रही है मेरी खामोशी देखकर।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 148.09,
+      "endSec": 157.09,
+      "devanagari": "तेरे चरणों के सिवा कोई ठिकाना नहीं मेरा,",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 158.84,
+      "endSec": 167.84,
+      "devanagari": "थाम लो हाथ मेरे अब और रहा नहीं जाता।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 170.54,
+      "endSec": 179.54,
+      "devanagari": "आंसू जो गिरें तो बस तेरी गोद में गिरें,",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 182.7,
+      "endSec": 189.94,
+      "devanagari": "तुझ बिन ये उम्र जैसे कोई अधूरी दुआ।",
+      "matchedCanonical": true,
+      "similarity": 0.94
+    },
+    {
+      "startSec": 192.4,
+      "endSec": 201.4,
+      "devanagari": "आज फिर दिल में तेरी याद की बारिश आई,",
+      "matchedCanonical": true,
+      "similarity": 0.94
+    },
+    {
+      "startSec": 204.74,
+      "endSec": 213.74,
+      "devanagari": "भीगती रही पलकें पर नींद नहीं आई।",
+      "matchedCanonical": true,
+      "similarity": 0.99
+    },
+    {
+      "startSec": 222.62,
+      "endSec": 225.96,
+      "devanagari": "झाल",
+      "matchedCanonical": false,
+      "similarity": 0.06
+    }
+  ]
+}

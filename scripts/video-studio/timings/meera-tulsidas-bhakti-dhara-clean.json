@@ -1,0 +1,115 @@
+{
+  "slug": "meera-tulsidas-bhakti-dhara-clean",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 205.87,
+  "alignedAt": "2026-12-24T15:34:35.849Z",
+  "cueCount": 15,
+  "canonicalMatchCount": 9,
+  "cues": [
+    {
+      "startSec": 11.48,
+      "endSec": 18.98,
+      "devanagari": "मेरे गिरिधर गुपाल दूसरो न कोई, जाके शिर मोर मुकुट मेरो पति सोई।",
+      "matchedCanonical": true,
+      "similarity": 0.91
+    },
+    {
+      "startSec": 20.38,
+      "endSec": 29.38,
+      "devanagari": "मेरे गिरिधर गुपाल दूसरो न कोई, जाके शिर मोर मुकुट मेरो पति सोई।",
+      "matchedCanonical": true,
+      "similarity": 0.56
+    },
+    {
+      "startSec": 34.14,
+      "endSec": 43.14,
+      "devanagari": "तात मात भ्यात बन्धु आपनों न कोई",
+      "matchedCanonical": false,
+      "similarity": 0.1
+    },
+    {
+      "startSec": 47.71,
+      "endSec": 56.71,
+      "devanagari": "संतन सँग बैठ बैठ लोक लाज खोई, अँसुअन जल सींच सींच प्रेम बेलि बोई।",
+      "matchedCanonical": true,
+      "similarity": 0.91
+    },
+    {
+      "startSec": 61.43,
+      "endSec": 70.43,
+      "devanagari": "संतन सँग बैठ बैठ लोक लाज खोई, अँसुअन जल सींच सींच प्रेम बेलि बोई।",
+      "matchedCanonical": true,
+      "similarity": 0.59
+    },
+    {
+      "startSec": 75.3,
+      "endSec": 84.3,
+      "devanagari": "मीरा प्रभु लगन लगी हो नी हो सो होई",
+      "matchedCanonical": false,
+      "similarity": 0.16
+    },
+    {
+      "startSec": 116.4,
+      "endSec": 123.9,
+      "devanagari": "जाके प्रिय न राम वैदेही, तजिये ताहि कोटि बैरी सम जद्यपि परम सनेही।",
+      "matchedCanonical": true,
+      "similarity": 0.57
+    },
+    {
+      "startSec": 124.68,
+      "endSec": 130.28,
+      "devanagari": "जाके प्रिय न राम वैदेही, तजिये ताहि कोटि बैरी सम जद्यपि परम सनेही।",
+      "matchedCanonical": true,
+      "similarity": 0.81
+    },
+    {
+      "startSec": 130.4,
+      "endSec": 137.44,
+      "devanagari": "जाके प्रिय न राम वैदेही, तजिये ताहि कोटि बैरी सम जद्यपि परम सनेही।",
+      "matchedCanonical": true,
+      "similarity": 0.49
+    },
+    {
+      "startSec": 138.05,
+      "endSec": 144.1,
+      "devanagari": "ना तेने हराम के मनियत",
+      "matchedCanonical": false,
+      "similarity": 0.24
+    },
+    {
+      "startSec": 144.22,
+      "endSec": 150.36,
+      "devanagari": "सुहरिद सुसेव्य जाहा लो",
+      "matchedCanonical": false,
+      "similarity": 0.24
+    },
+    {
+      "startSec": 151.17,
+      "endSec": 156.96,
+      "devanagari": "तुलसी सो सब भाँति परम हित पूज्य प्रानते प्यारो, जासों होय सनेह राम पद एतो मतो हमारो ॥",
+      "matchedCanonical": true,
+      "similarity": 0.86
+    },
+    {
+      "startSec": 157.08,
+      "endSec": 164.08,
+      "devanagari": "हित पूज प्रान ते प्यारो",
+      "matchedCanonical": false,
+      "similarity": 0.36
+    },
+    {
+      "startSec": 164.78,
+      "endSec": 173.78,
+      "devanagari": "तुलसी सो सब भाँति परम हित पूज्य प्रानते प्यारो, जासों होय सनेह राम पद एतो मतो हमारो ॥",
+      "matchedCanonical": true,
+      "similarity": 0.51
+    },
+    {
+      "startSec": 198.34,
+      "endSec": 205.84,
+      "devanagari": "प्यूब प्यूब प्यूब झाल",
+      "matchedCanonical": false,
+      "similarity": 0.05
+    }
+  ]
+}

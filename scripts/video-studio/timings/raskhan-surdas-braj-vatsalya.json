@@ -1,0 +1,101 @@
+{
+  "slug": "raskhan-surdas-braj-vatsalya",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 158.29,
+  "alignedAt": "2026-12-24T15:37:35.562Z",
+  "cueCount": 13,
+  "canonicalMatchCount": 7,
+  "cues": [
+    {
+      "startSec": 13.96,
+      "endSec": 21.46,
+      "devanagari": "धूरि भरे अति शोभित स्यामजु, तैसी बनी सिर सुन्दर चोटी।",
+      "matchedCanonical": true,
+      "similarity": 0.99
+    },
+    {
+      "startSec": 21.73,
+      "endSec": 22.82,
+      "devanagari": "खेलत खात फिरें अंगना, पग पैजनी बाजती पीरी कछोटी।",
+      "matchedCanonical": true,
+      "similarity": 0.82
+    },
+    {
+      "startSec": 22.94,
+      "endSec": 31.94,
+      "devanagari": "खेलत खात फिरें अंगना, पग पैजनी बाजती पीरी कछोटी।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 45.48,
+      "endSec": 54.48,
+      "devanagari": "वाच्छ विकोरस खान विलोकत वारत काम कलानी धी कोटी",
+      "matchedCanonical": false,
+      "similarity": 0.11
+    },
+    {
+      "startSec": 56.99,
+      "endSec": 65.99,
+      "devanagari": "काग के भाग कहा कहिए, हरि हाथ सों लै गयो माखन रोटी।",
+      "matchedCanonical": true,
+      "similarity": 0.91
+    },
+    {
+      "startSec": 83.07,
+      "endSec": 90.57,
+      "devanagari": "मैया मेरी कब बाढेगी चोटी, किती बेर मोहि दूध पियत भई यह अजहुँ है छोटी ॥",
+      "matchedCanonical": true,
+      "similarity": 0.83
+    },
+    {
+      "startSec": 91.56,
+      "endSec": 95.72,
+      "devanagari": "भई यहां जबू है छोटी",
+      "matchedCanonical": false,
+      "similarity": 0.26
+    },
+    {
+      "startSec": 97.43,
+      "endSec": 106.43,
+      "devanagari": "तू जो कहक बलकी बेनी जो हो है लामी मोटी",
+      "matchedCanonical": false,
+      "similarity": 0.13
+    },
+    {
+      "startSec": 107.41,
+      "endSec": 116.41,
+      "devanagari": "काचो दूध पियावत मोहन देती माखन रोटी",
+      "matchedCanonical": false,
+      "similarity": 0.22
+    },
+    {
+      "startSec": 119.53,
+      "endSec": 128.53,
+      "devanagari": "काग के भाग कहा कहिए, हरि हाथ सों लै गयो माखन रोटी।",
+      "matchedCanonical": true,
+      "similarity": 0.5
+    },
+    {
+      "startSec": 130.24,
+      "endSec": 131.5,
+      "devanagari": "रोती",
+      "matchedCanonical": false,
+      "similarity": 0.06
+    },
+    {
+      "startSec": 131.62,
+      "endSec": 140.62,
+      "devanagari": "खेलत खात फिरें अंगना, पग पैजनी बाजती पीरी कछोटी।",
+      "matchedCanonical": true,
+      "similarity": 0.79
+    },
+    {
+      "startSec": 149.65,
+      "endSec": 156.01,
+      "devanagari": "प्रुट प्रुट प्रुट लुट लिए प्रुट लिए्ट लिए्टार्वाट",
+      "matchedCanonical": false,
+      "similarity": 0.12
+    }
+  ]
+}

@@ -29,7 +29,6 @@
     "/rss-path.xml",
     "/*.html",
     "/ritual/*",
-    "/story/*",
     "/place/*",
     "/bio/*",
     "/festivals/*",

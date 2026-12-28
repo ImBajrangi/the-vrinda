@@ -1,0 +1,164 @@
+{
+  "slug": "hum-braj-mandal-ke-rasiya-dhamal",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 198.95,
+  "alignedAt": "2026-12-25T16:13:15.051Z",
+  "cueCount": 22,
+  "canonicalMatchCount": 13,
+  "cues": [
+    {
+      "startSec": 22.48,
+      "endSec": 29.98,
+      "devanagari": "हम ब्रज मंडल के रसिया, नित प्रेम करें हरि सौ मनमानी।",
+      "matchedCanonical": true,
+      "similarity": 0.61
+    },
+    {
+      "startSec": 30.5,
+      "endSec": 37.12,
+      "devanagari": "दोलत कुंजन कुंजन में गुलगान करे रस प्रेम कहानी",
+      "matchedCanonical": false,
+      "similarity": 0.29
+    },
+    {
+      "startSec": 37.62,
+      "endSec": 44.5,
+      "devanagari": "जो मन मोहन संग रहे वो जिश्वान उलली हमने पहचानी",
+      "matchedCanonical": false,
+      "similarity": 0.22
+    },
+    {
+      "startSec": 45.01,
+      "endSec": 51.88,
+      "devanagari": "औरन की परवाह नहीं, अपनी ठकुरानी राधिका रानी॥",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 52.39,
+      "endSec": 59.92,
+      "devanagari": "औरन की परवाह नहीं, अपनी ठकुरानी राधिका रानी॥",
+      "matchedCanonical": true,
+      "similarity": 0.91
+    },
+    {
+      "startSec": 60.42,
+      "endSec": 69.42,
+      "devanagari": "हम ब्रज मंडल के रसिया, नित प्रेम करें हरि सौ मनमानी।",
+      "matchedCanonical": true,
+      "similarity": 0.67
+    },
+    {
+      "startSec": 69.96,
+      "endSec": 79.92,
+      "devanagari": "चिरजीवो होरी के रसिया।",
+      "matchedCanonical": true,
+      "similarity": 0.4
+    },
+    {
+      "startSec": 80.42,
+      "endSec": 85.14,
+      "devanagari": "नित प्रतिया वो मेरे होरी",
+      "matchedCanonical": false,
+      "similarity": 0.31
+    },
+    {
+      "startSec": 85.65,
+      "endSec": 88.78,
+      "devanagari": "हरि रसिया खेलत हैं होरी।",
+      "matchedCanonical": true,
+      "similarity": 0.4
+    },
+    {
+      "startSec": 88.9,
+      "endSec": 92.64,
+      "devanagari": "माथे मुकुटल कुटली ने कर",
+      "matchedCanonical": false,
+      "similarity": 0.19
+    },
+    {
+      "startSec": 93.14,
+      "endSec": 95.88,
+      "devanagari": "पीत पिछाओरी कटी कसिया",
+      "matchedCanonical": false,
+      "similarity": 0.21
+    },
+    {
+      "startSec": 96,
+      "endSec": 103.8,
+      "devanagari": "हरीचन्द्र के नैंन सिरावो, राधा प्यारी कौ ये रसिया॥",
+      "matchedCanonical": true,
+      "similarity": 0.92
+    },
+    {
+      "startSec": 103.92,
+      "endSec": 108.74,
+      "devanagari": "हरि रसिया खेलत हैं होरी।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 118.28,
+      "endSec": 125.7,
+      "devanagari": "मोर पखा मूठा सिर डोलत जूमक देना चत गोरी",
+      "matchedCanonical": false,
+      "similarity": 0.15
+    },
+    {
+      "startSec": 125.82,
+      "endSec": 134.4,
+      "devanagari": "कनकल कुटली ये ब्रजनागरी मुसकत है थोरी थोरी करजेरी",
+      "matchedCanonical": false,
+      "similarity": 0.22
+    },
+    {
+      "startSec": 135.24,
+      "endSec": 140.24,
+      "devanagari": "नग जटित शाम के अवीर गुलाल भरे जोरी",
+      "matchedCanonical": false,
+      "similarity": 0.21
+    },
+    {
+      "startSec": 140.74,
+      "endSec": 149.07,
+      "devanagari": "खेलत श्री ब्रज राज पोरी पैं पोत परस परवर जोरी ब्रिंदावन",
+      "matchedCanonical": false,
+      "similarity": 0.24
+    },
+    {
+      "startSec": 149.19,
+      "endSec": 154.24,
+      "devanagari": "वृन्दावन हित धाई-धाई, धरत भरत रंग दुहूँ ओरी॥",
+      "matchedCanonical": true,
+      "similarity": 0.83
+    },
+    {
+      "startSec": 154.75,
+      "endSec": 162.24,
+      "devanagari": "हम ब्रज मंडल के रसिया, नित प्रेम करें हरि सौ मनमानी।",
+      "matchedCanonical": true,
+      "similarity": 0.52
+    },
+    {
+      "startSec": 169.16,
+      "endSec": 177.1,
+      "devanagari": "हम ब्रज मंडल के रसिया, नित प्रेम करें हरि सौ मनमानी।",
+      "matchedCanonical": true,
+      "similarity": 0.55
+    },
+    {
+      "startSec": 177.6,
+      "endSec": 186.6,
+      "devanagari": "हम ब्रज मंडल के रसिया, नित प्रेम करें हरि सौ मनमानी।",
+      "matchedCanonical": true,
+      "similarity": 0.55
+    },
+    {
+      "startSec": 188.06,
+      "endSec": 192.08,
+      "devanagari": "हम ब्रज मंडल के रसिया, नित प्रेम करें हरि सौ मनमानी।",
+      "matchedCanonical": true,
+      "similarity": 0.55
+    }
+  ]
+}

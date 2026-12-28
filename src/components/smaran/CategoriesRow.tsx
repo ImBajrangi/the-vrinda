@@ -477,48 +477,49 @@ export const CategoriesRow: React.FC<CategoriesRowProps> = ({
               tabIndex={0}
               onClick={() => handleAuthorClick(author.name)}
               onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && handleAuthorClick(author.name)}
-              className="group w-full p-4 sm:p-5 flex items-center justify-between gap-4 sm:gap-6 hover:bg-[#FAF8F5]/80 transition-colors duration-150 cursor-pointer select-none"
+              className="group w-full p-3.5 sm:p-5 flex items-center justify-between gap-2.5 sm:gap-6 hover:bg-[#FAF8F5]/80 transition-colors duration-150 cursor-pointer select-none"
             >
-              <div className="flex items-center gap-4 sm:gap-5 flex-1 min-w-0">
+              <div className="flex items-center gap-3 sm:gap-5 flex-1 min-w-0">
                 {/* Saint Medallion Emblems */}
-                <div className="w-12 h-12 sm:w-14 sm:h-14 shrink-0">
-                  <ArtworkGraphicSlot
-                    src={author.imageUrl || null}
-                    aspectRatio="square"
-                    theme="amber"
-                    placeholderCategory="saint"
-                    roundedClassName="rounded-full"
-                    customFallback={
-                      <div className="w-full h-full rounded-full bg-amber-50 flex items-center justify-center relative overflow-hidden transition-colors">
-                        <Feather className="w-5 h-5 text-amber-800" />
-                      </div>
-                    }
-                  />
+                <div className="w-12 h-12 sm:w-14 sm:h-14 shrink-0 rounded-full ring-1 ring-amber-900/10 dark:ring-white/15 overflow-hidden bg-amber-50 dark:bg-[#26201A]">
+                  {author.imageUrl ? (
+                    <img
+                      src={author.imageUrl}
+                      alt={author.devanagari}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover object-top"
+                    />
+                  ) : (
+                    <div className="w-full h-full rounded-full bg-amber-50 dark:bg-[#26201A] flex items-center justify-center">
+                      <Feather className="w-5 h-5 text-amber-800 dark:text-[#FACC15]" />
+                    </div>
+                  )}
                 </div>
 
                 {/* Information Stack */}
                 <div className="flex flex-col min-w-0 flex-1 justify-center">
-                  <div className="text-xs font-laila font-semibold text-amber-800 tracking-wider mb-0.5 truncate">
-                    {author.tradition} &nbsp; रसिक आचार्य
+                  <div className="text-[11px] sm:text-xs font-laila font-semibold text-amber-800 tracking-wider mb-0.5 truncate">
+                    {author.tradition}<span className="hidden sm:inline">&nbsp;• रसिक आचार्य</span>
                   </div>
 
-                  <h4 className="font-rozha text-xl sm:text-2xl text-[#18181B] group-hover:text-amber-950 transition-colors leading-tight truncate">
+                  <h4 className="font-rozha text-[17px] sm:text-2xl text-[#18181B] group-hover:text-amber-950 transition-colors leading-snug">
                     {author.devanagari}
                   </h4>
 
-                  <p className="text-xs sm:text-[13px] font-laila text-neutral-500 line-clamp-1 mt-1 leading-relaxed">
+                  <p className="text-xs sm:text-[13px] font-laila text-neutral-500 line-clamp-1 mt-0.5 sm:mt-1 leading-relaxed">
                     {author.significance}
                   </p>
 
                   <div className="text-[11px] font-mono text-neutral-400 mt-1">
-                    {author.totalCompositions} पद उपलब्ध • रसिक वाणी
+                    {author.totalCompositions} पद उपलब्ध<span className="hidden sm:inline"> • रसिक वाणी</span>
                   </div>
                 </div>
               </div>
 
               {/* Right Action Affordance (Company Underline Animation) */}
-              <div className="company-link group-company-link text-xs sm:text-sm font-laila font-semibold text-neutral-600 group-hover:text-amber-900 transition-colors shrink-0 pl-2 flex items-center gap-1.5">
-                <span>रसिक वाणी</span>
+              <div className="company-link group-company-link text-xs sm:text-sm font-laila font-semibold text-neutral-600 group-hover:text-amber-900 transition-colors shrink-0 pl-1 sm:pl-2 flex items-center gap-1.5">
+                <span className="hidden sm:inline">रसिक वाणी</span>
                 {loadingItemId === author.name ? (
                   <IOSSpinner size="xs" theme="amber" />
                 ) : (

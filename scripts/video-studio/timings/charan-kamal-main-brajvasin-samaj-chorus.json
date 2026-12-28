@@ -1,0 +1,178 @@
+{
+  "slug": "charan-kamal-main-brajvasin-samaj-chorus",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 252.06,
+  "alignedAt": "2026-12-25T12:55:47.176Z",
+  "cueCount": 24,
+  "canonicalMatchCount": 22,
+  "cues": [
+    {
+      "startSec": 11.75,
+      "endSec": 19.25,
+      "devanagari": "चरन कमल बंदौं हरि राई।",
+      "matchedCanonical": true,
+      "similarity": 0.78
+    },
+    {
+      "startSec": 20.43,
+      "endSec": 29.43,
+      "devanagari": "चरन कमल बंदौं हरि राई।",
+      "matchedCanonical": true,
+      "similarity": 0.75
+    },
+    {
+      "startSec": 32.79,
+      "endSec": 41.79,
+      "devanagari": "जाकी कृपा पंगु गिरि लंघै, अंधे को सब कछु दरसाई॥",
+      "matchedCanonical": true,
+      "similarity": 0.77
+    },
+    {
+      "startSec": 46.88,
+      "endSec": 55.88,
+      "devanagari": "जाकी कृपा पंगु गिरि लंघै, अंधे को सब कछु दरसाई॥",
+      "matchedCanonical": true,
+      "similarity": 0.71
+    },
+    {
+      "startSec": 59.59,
+      "endSec": 68.59,
+      "devanagari": "बहिरौ सुनै मूक पुनि बोलै, रंक चलै सिर छत्र धराई।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 72.31,
+      "endSec": 77.88,
+      "devanagari": "सूरदास स्वामी करुनामय, बार-बार बंदौं तेहि पाई॥",
+      "matchedCanonical": true,
+      "similarity": 0.79
+    },
+    {
+      "startSec": 78.34,
+      "endSec": 83.77,
+      "devanagari": "सूरदास स्वामी करुनामय, बार-बार बंदौं तेहि पाई॥",
+      "matchedCanonical": true,
+      "similarity": 0.38
+    },
+    {
+      "startSec": 84.79,
+      "endSec": 90.18,
+      "devanagari": "चरन कमल बंदौं हरि राई।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 91.16,
+      "endSec": 100.16,
+      "devanagari": "चरन कमल बंदौं हरि राई।",
+      "matchedCanonical": true,
+      "similarity": 0.58
+    },
+    {
+      "startSec": 120.93,
+      "endSec": 128.94,
+      "devanagari": "मैं ब्रजवासिन की बलिहारी।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 129.77,
+      "endSec": 138.77,
+      "devanagari": "जिनके संग सदा हैं क्रीडत श्री गोवर्धनधारी॥",
+      "matchedCanonical": true,
+      "similarity": 0.77
+    },
+    {
+      "startSec": 141.88,
+      "endSec": 147.68,
+      "devanagari": "जिनके संग सदा हैं क्रीडत श्री गोवर्धनधारी॥",
+      "matchedCanonical": true,
+      "similarity": 0.6
+    },
+    {
+      "startSec": 148.01,
+      "endSec": 154.02,
+      "devanagari": "किनहू के घर माखन चोरत किनहूँ के संग दानी।",
+      "matchedCanonical": true,
+      "similarity": 0.94
+    },
+    {
+      "startSec": 154.35,
+      "endSec": 158.82,
+      "devanagari": "किनहू के घर माखन चोरत किनहूँ के संग दानी।",
+      "matchedCanonical": true,
+      "similarity": 0.83
+    },
+    {
+      "startSec": 159.18,
+      "endSec": 166.56,
+      "devanagari": "किनहू के संग धेनु चरावत हरि की अकथ कहानी॥",
+      "matchedCanonical": true,
+      "similarity": 0.93
+    },
+    {
+      "startSec": 166.68,
+      "endSec": 174.19,
+      "devanagari": "हरी की संदे कांधी हरी की अकत काहाई",
+      "matchedCanonical": false,
+      "similarity": 0.36
+    },
+    {
+      "startSec": 175.03,
+      "endSec": 182.11,
+      "devanagari": "मैं ब्रजवासिन की बलिहारी।",
+      "matchedCanonical": true,
+      "similarity": 0.91
+    },
+    {
+      "startSec": 183.09,
+      "endSec": 191.18,
+      "devanagari": "किनहूँ के संग यमुना के तट बंसी टेर सुनावत।",
+      "matchedCanonical": true,
+      "similarity": 0.73
+    },
+    {
+      "startSec": 192.41,
+      "endSec": 201.41,
+      "devanagari": "सूरदास बलि बलि चरनन पै आनंद मंगल गावत॥",
+      "matchedCanonical": true,
+      "similarity": 0.61
+    },
+    {
+      "startSec": 205.19,
+      "endSec": 214.19,
+      "devanagari": "सूरदास बलि बलि चरनन पै आनंद मंगल गावत॥",
+      "matchedCanonical": true,
+      "similarity": 0.57
+    },
+    {
+      "startSec": 217.45,
+      "endSec": 222.9,
+      "devanagari": "मैं ब्रजवासिन की बलिहारी।",
+      "matchedCanonical": true,
+      "similarity": 0.91
+    },
+    {
+      "startSec": 223.85,
+      "endSec": 229.46,
+      "devanagari": "मैं ब्रजवासिन की बलिहारी।",
+      "matchedCanonical": true,
+      "similarity": 0.91
+    },
+    {
+      "startSec": 230.52,
+      "endSec": 239.52,
+      "devanagari": "चरन कमल बंदौं हरि राई।",
+      "matchedCanonical": true,
+      "similarity": 0.83
+    },
+    {
+      "startSec": 247.82,
+      "endSec": 251.99,
+      "devanagari": "झाल झाल झाल झाल",
+      "matchedCanonical": false,
+      "similarity": 0.06
+    }
+  ]
+}

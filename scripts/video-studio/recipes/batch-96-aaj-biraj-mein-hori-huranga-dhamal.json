@@ -1,0 +1,775 @@
+{
+  "project": "batch-aaj-biraj-mein-hori-huranga-dhamal",
+  "mood": "barsana_sandhya",
+  "alignmentSource": "whisper-cpp-large-v3-turbo-metal",
+  "title": "वृन्दोपनिषद् — आज बिरज में होरी रे रसिया",
+  "brand": {
+    "nameDevanagari": "वृन्दोपनिषद्",
+    "nameLatin": "VRINDOPNISHAD",
+    "motto": "वृन्दावन नित्य निकुंज रस",
+    "url": "BHAV.VRINDOPNISHAD.IN",
+    "officialLogoPath": "public/assets/icons/official-logo.svg"
+  },
+  "specs": {
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": "16:9",
+    "anamorphicLetterbox": {
+      "enabled": false,
+      "barHeightPx": 0,
+      "activeWidth": 1920,
+      "activeHeight": 1080,
+      "barColor": "#000000"
+    },
+    "fps": 24,
+    "durationSeconds": 226.2,
+    "totalFrames": 5429,
+    "cinemaStyle": "poetic-silk",
+    "ragaWhisper": "राग बरसाना हुरंगा • विविध रसिक संत",
+    "watermark": {
+      "logoPath": "public/assets/icons/official-logo.svg",
+      "text": "वृन्दोपनिषद्",
+      "position": "top-left-inside-active-frame",
+      "borderless": true,
+      "topPx": 32,
+      "leftPx": 40,
+      "inkColorOnLight": "#241914",
+      "inkColorOnDark": "#FFF4E0",
+      "opacity": 0.62,
+      "alwaysVisibleOnScenes": true
+    }
+  },
+  "typography": {
+    "displayDevanagari": {
+      "fontFamily": "'Rozha One', 'Noto Serif Devanagari', serif",
+      "googleFont": "Rozha+One"
+    },
+    "verseDevanagari": {
+      "fontFamily": "'Laila', 'Noto Serif Devanagari', serif",
+      "googleFont": "Laila:wght@400;500;600;700",
+      "fontSizeRangePx": [
+        46,
+        50
+      ]
+    },
+    "cinematicSerif": {
+      "fontFamily": "'Cinzel', 'Playfair Display', Georgia, serif",
+      "googleFont": "Cinzel:wght@400;500;600"
+    }
+  },
+  "globalEffects": {
+    "filmGrain": {
+      "enabled": false
+    },
+    "dustParticles": {
+      "enabled": false
+    },
+    "foregroundBlurredFoliage": {
+      "enabled": false
+    },
+    "shiningJugnus": {
+      "enabled": true,
+      "mode": "subtle-screen-glints",
+      "count": 5,
+      "blendMode": "screen",
+      "coreColor": "#FFF8DC",
+      "haloColors": [
+        "rgba(254, 240, 138, 0.52)",
+        "rgba(245, 180, 60, 0.16)",
+        "rgba(245, 180, 60, 0)"
+      ],
+      "sizePxRange": [
+        2,
+        4.5
+      ],
+      "daylightSuppression": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    },
+    "driftingLeavesAndPetals": {
+      "enabled": true,
+      "count": 4,
+      "types": [
+        "lotus-petal"
+      ],
+      "colors": [
+        "#F9A8D4",
+        "#FDE2E4"
+      ],
+      "opacityRange": [
+        0.16,
+        0.28
+      ],
+      "noGiantBlobs": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    }
+  },
+  "audio": {
+    "primaryTrack": {
+      "path": "public/audio/braj-rasiya-mahadhamal/w8c-04-aaj-biraj-mein-hori-huranga-dhamal.mp3",
+      "trackStartOffsetSeconds": 0,
+      "timelineStartSeconds": 3.4,
+      "timelineEndSeconds": 221,
+      "gain": 0.94,
+      "fadeInSeconds": 0.35,
+      "fadeOutSeconds": 1.8
+    }
+  },
+  "cues": [
+    {
+      "id": "cue-01",
+      "startSec": 4.06,
+      "endSec": 7.42,
+      "devanagari": "आज बिरज में\nहोरी रे रसिया॥"
+    },
+    {
+      "id": "cue-02",
+      "startSec": 8.8,
+      "endSec": 16.8,
+      "devanagari": "आज बिरज में\nहोरी रे रसिया॥"
+    },
+    {
+      "id": "cue-03",
+      "startSec": 28.3,
+      "endSec": 35.8,
+      "devanagari": "उतते आये कुंवर कन्हैया,\nइतते राधा गोरी रे रसिया।"
+    },
+    {
+      "id": "cue-04",
+      "startSec": 50.8,
+      "endSec": 58.3,
+      "devanagari": "प्रिश्न जीवन लच्छी\nराम के प्रभुसों"
+    },
+    {
+      "id": "cue-05",
+      "startSec": 58.96,
+      "endSec": 62.94,
+      "devanagari": "आज बिरज में\nहोरी रे रसिया॥"
+    },
+    {
+      "id": "cue-06",
+      "startSec": 63.6,
+      "endSec": 70.79,
+      "devanagari": "हग वालियों भीराव\nवालियों भर जेरी रनिमा"
+    },
+    {
+      "id": "cue-07",
+      "startSec": 71.5,
+      "endSec": 74.68,
+      "devanagari": "आज बिरज में\nहोरी रे रसिया॥"
+    },
+    {
+      "id": "cue-08",
+      "startSec": 74.8,
+      "endSec": 78.3,
+      "devanagari": "ओ ओ ओ ओ ओ ओ ओ हाँ"
+    },
+    {
+      "id": "cue-09",
+      "startSec": 78.96,
+      "endSec": 82.26,
+      "devanagari": "आज बिरज में\nहोरी रे रसिया॥"
+    },
+    {
+      "id": "cue-10",
+      "startSec": 82.49,
+      "endSec": 92.48,
+      "devanagari": "उतते आये कुंवर कन्हैया,\nइतते राधा गोरी रे रसिया।"
+    },
+    {
+      "id": "cue-11",
+      "startSec": 92.71,
+      "endSec": 99.08,
+      "devanagari": "ऐसो भयो होरंगो ब्रज\nमें गावै दुनिया।"
+    },
+    {
+      "id": "cue-12",
+      "startSec": 99.32,
+      "endSec": 106.91,
+      "devanagari": "पल्ले पर गई रंग में\nरंग दई होरी खेलत रसिया॥"
+    },
+    {
+      "id": "cue-13",
+      "startSec": 107.14,
+      "endSec": 113.66,
+      "devanagari": "लेहंगा सबरों रंग में\nकर दियो रंग दई अंगिया"
+    },
+    {
+      "id": "cue-14",
+      "startSec": 114.13,
+      "endSec": 121.7,
+      "devanagari": "रंग विरंगी करके\nछोड़ी रंग दई भरिया"
+    },
+    {
+      "id": "cue-15",
+      "startSec": 122.3,
+      "endSec": 128.48,
+      "devanagari": "दफले होरी गावन\nलाग्यों दै दै के हसिया"
+    },
+    {
+      "id": "cue-16",
+      "startSec": 128.69,
+      "endSec": 136.33,
+      "devanagari": "हासी सुन रिसला गय\nबदलो लूंगी मन बसिया"
+    },
+    {
+      "id": "cue-17",
+      "startSec": 136.58,
+      "endSec": 142.78,
+      "devanagari": "रसिया की धोती पकड़ी\nमैंने मूठन ते कसिया।"
+    },
+    {
+      "id": "cue-18",
+      "startSec": 143.02,
+      "endSec": 150.22,
+      "devanagari": "धोती फाड बनायों कोड़ा\nपीट्यों मन भरिया"
+    },
+    {
+      "id": "cue-19",
+      "startSec": 150.46,
+      "endSec": 157.6,
+      "devanagari": "धोती फाड बनायों कोड़ा\nपीट्यों मन भरिया"
+    },
+    {
+      "id": "cue-20",
+      "startSec": 157.84,
+      "endSec": 164.72,
+      "devanagari": "पिट पिट के हूँ फाग\nसुना वैं दाओ को भईया"
+    },
+    {
+      "id": "cue-21",
+      "startSec": 165.02,
+      "endSec": 172.42,
+      "devanagari": "ऐसो भयो होरंगो ब्रज\nमें गावै दुनिया।"
+    },
+    {
+      "id": "cue-22",
+      "startSec": 173.08,
+      "endSec": 176.59,
+      "devanagari": "आज बिरज में\nहोरी रे रसिया॥"
+    },
+    {
+      "id": "cue-23",
+      "startSec": 186.72,
+      "endSec": 194.22,
+      "devanagari": "उतते आये कुंवर कन्हैया,\nइतते राधा गोरी रे रसिया।"
+    },
+    {
+      "id": "cue-24",
+      "startSec": 194.46,
+      "endSec": 201.34,
+      "devanagari": "ऐसो भयो होरंगो ब्रज\nमें गावै दुनिया।"
+    },
+    {
+      "id": "cue-25",
+      "startSec": 202,
+      "endSec": 205.7,
+      "devanagari": "आज बिरज में\nहोरी रे रसिया॥"
+    },
+    {
+      "id": "cue-26",
+      "startSec": 206.78,
+      "endSec": 213.14,
+      "devanagari": "आज बिरज में\nहोरी रे रसिया॥"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-1-official-logo-intro",
+      "index": 1,
+      "startSeconds": 0,
+      "endSeconds": 3.8,
+      "background": {
+        "type": "pure-void-black",
+        "color": "#000000"
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 220,
+        "position": "center",
+        "offsetY": -72
+      },
+      "introParticles": {
+        "sweepInSeconds": [
+          0.65,
+          1.85
+        ],
+        "disperseOutSeconds": [
+          2.75,
+          3.8
+        ],
+        "colors": [
+          "#FFFBE6",
+          "#E8C97E",
+          "#C59B43"
+        ]
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkLatin",
+          "text": "VRINDOPNISHAD",
+          "font": "cinematicSerif",
+          "fontSizePx": 60,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 0.7,
+          "exitAtSeconds": 3.65
+        },
+        {
+          "role": "brandMottoDevanagari",
+          "text": "वृन्दावन नित्य निकुंज रस",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "color": "rgba(231, 213, 180, 0.82)",
+          "enterAtSeconds": 1.15,
+          "exitAtSeconds": 3.65
+        }
+      ]
+    },
+    {
+      "id": "scene-2-pin-b4-oil-krishna-friends-meadow",
+      "index": 2,
+      "startSeconds": 3.3,
+      "endSeconds": 57.57,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b4-oil-krishna-friends-meadow.webp",
+        "objectPosition": "50% 25%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "आज बिरज में\nहोरी रे रसिया॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F8F9F0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.06,
+          "exitAtSeconds": 7.42
+        },
+        {
+          "role": "lyric-2",
+          "text": "आज बिरज में\nहोरी रे रसिया॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F8F9F0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 8.8,
+          "exitAtSeconds": 16.8
+        },
+        {
+          "role": "lyric-3",
+          "text": "उतते आये कुंवर कन्हैया,\nइतते राधा गोरी रे रसिया।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F8F9F0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 28.3,
+          "exitAtSeconds": 35.8
+        },
+        {
+          "role": "lyric-4",
+          "text": "प्रिश्न जीवन लच्छी\nराम के प्रभुसों",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F8F9F0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 50.8,
+          "exitAtSeconds": 57.42
+        }
+      ]
+    },
+    {
+      "id": "scene-3-barsana-kishori-courtyard-dance",
+      "index": 3,
+      "startSeconds": 56.37,
+      "endSeconds": 111.85,
+      "textTone": "dark",
+      "watermarkColor": "#241914",
+      "image": {
+        "path": "scratch/production-videos/assets/barsana-kishori-courtyard-dance.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(255,249,240,0.68) 0%, rgba(255,249,240,0.32) 52%, rgba(255,249,240,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "आज बिरज में\nहोरी रे रसिया॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2A161E",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 58.96,
+          "exitAtSeconds": 62.94
+        },
+        {
+          "role": "lyric-2",
+          "text": "हग वालियों भीराव\nवालियों भर जेरी रनिमा",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2A161E",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 63.6,
+          "exitAtSeconds": 70.79
+        },
+        {
+          "role": "lyric-3",
+          "text": "आज बिरज में\nहोरी रे रसिया॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2A161E",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 71.5,
+          "exitAtSeconds": 74.68
+        },
+        {
+          "role": "lyric-4",
+          "text": "ओ ओ ओ ओ ओ ओ ओ हाँ",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2A161E",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 74.8,
+          "exitAtSeconds": 78.3
+        },
+        {
+          "role": "lyric-5",
+          "text": "आज बिरज में\nहोरी रे रसिया॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2A161E",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 78.96,
+          "exitAtSeconds": 82.26
+        },
+        {
+          "role": "lyric-6",
+          "text": "उतते आये कुंवर कन्हैया,\nइतते राधा गोरी रे रसिया।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2A161E",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 82.49,
+          "exitAtSeconds": 92.48
+        },
+        {
+          "role": "lyric-7",
+          "text": "ऐसो भयो होरंगो ब्रज\nमें गावै दुनिया।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2A161E",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 92.71,
+          "exitAtSeconds": 99.08
+        },
+        {
+          "role": "lyric-8",
+          "text": "पल्ले पर गई रंग में\nरंग दई होरी खेलत रसिया॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2A161E",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 99.32,
+          "exitAtSeconds": 106.91
+        },
+        {
+          "role": "lyric-9",
+          "text": "लेहंगा सबरों रंग में\nकर दियो रंग दई अंगिया",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2A161E",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 107.14,
+          "exitAtSeconds": 111.7
+        }
+      ]
+    },
+    {
+      "id": "scene-4-pin-b4-braj-holi-gulal",
+      "index": 4,
+      "startSeconds": 110.65,
+      "endSeconds": 166.13,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b4-braj-holi-gulal.webp",
+        "objectPosition": "50% 20%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "right",
+        "rightPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "रंग विरंगी करके\nछोड़ी रंग दई भरिया",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 114.13,
+          "exitAtSeconds": 121.7
+        },
+        {
+          "role": "lyric-2",
+          "text": "दफले होरी गावन\nलाग्यों दै दै के हसिया",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 122.3,
+          "exitAtSeconds": 128.48
+        },
+        {
+          "role": "lyric-3",
+          "text": "हासी सुन रिसला गय\nबदलो लूंगी मन बसिया",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 128.69,
+          "exitAtSeconds": 136.33
+        },
+        {
+          "role": "lyric-4",
+          "text": "रसिया की धोती पकड़ी\nमैंने मूठन ते कसिया।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 136.58,
+          "exitAtSeconds": 142.78
+        },
+        {
+          "role": "lyric-5",
+          "text": "धोती फाड बनायों कोड़ा\nपीट्यों मन भरिया",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 143.02,
+          "exitAtSeconds": 150.22
+        },
+        {
+          "role": "lyric-6",
+          "text": "धोती फाड बनायों कोड़ा\nपीट्यों मन भरिया",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 150.46,
+          "exitAtSeconds": 157.6
+        },
+        {
+          "role": "lyric-7",
+          "text": "पिट पिट के हूँ फाग\nसुना वैं दाओ को भईया",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 157.84,
+          "exitAtSeconds": 164.72
+        }
+      ]
+    },
+    {
+      "id": "scene-5-pin-radha-twirl-festive",
+      "index": 5,
+      "startSeconds": 164.93,
+      "endSeconds": 221,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-radha-twirl-festive.webp",
+        "objectPosition": "50% 25%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "ऐसो भयो होरंगो ब्रज\nमें गावै दुनिया।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5EB",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 165.08,
+          "exitAtSeconds": 172.42
+        },
+        {
+          "role": "lyric-2",
+          "text": "आज बिरज में\nहोरी रे रसिया॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5EB",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 173.08,
+          "exitAtSeconds": 176.59
+        },
+        {
+          "role": "lyric-3",
+          "text": "उतते आये कुंवर कन्हैया,\nइतते राधा गोरी रे रसिया।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5EB",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 186.72,
+          "exitAtSeconds": 194.22
+        },
+        {
+          "role": "lyric-4",
+          "text": "ऐसो भयो होरंगो ब्रज\nमें गावै दुनिया।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5EB",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 194.46,
+          "exitAtSeconds": 201.34
+        },
+        {
+          "role": "lyric-5",
+          "text": "आज बिरज में\nहोरी रे रसिया॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5EB",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 202,
+          "exitAtSeconds": 205.7
+        },
+        {
+          "role": "lyric-6",
+          "text": "आज बिरज में\nहोरी रे रसिया॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5EB",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 206.78,
+          "exitAtSeconds": 213.14
+        }
+      ]
+    },
+    {
+      "id": "scene-6-clean-bhav-outro",
+      "index": 6,
+      "startSeconds": 220.4,
+      "endSeconds": 226.2,
+      "watermarkColor": "#E8C97E",
+      "background": {
+        "type": "serene-outro-void",
+        "color": "#12080B",
+        "softBokehImage": {
+          "path": "scratch/production-videos/assets/pinterest-plates/pin-radha-twirl-festive.webp",
+          "opacity": 0.16,
+          "blurPx": 26,
+          "brightness": 0.5
+        }
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 150,
+        "position": "center",
+        "offsetY": -110
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkDevanagari",
+          "text": "वृन्दोपनिषद्",
+          "font": "displayDevanagari",
+          "fontSizePx": 92,
+          "color": "#FFFDF9",
+          "enterAtSeconds": 221.6
+        },
+        {
+          "role": "domainLine",
+          "text": "BHAV.VRINDOPNISHAD.IN",
+          "font": "cinematicSerif",
+          "fontSizePx": 26,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 222.2
+        }
+      ]
+    }
+  ]
+}

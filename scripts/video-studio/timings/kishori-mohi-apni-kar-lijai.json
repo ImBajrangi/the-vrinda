@@ -1,0 +1,80 @@
+{
+  "slug": "kishori-mohi-apni-kar-lijai",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 144.2,
+  "alignedAt": "2026-12-24T15:52:57.126Z",
+  "cueCount": 10,
+  "canonicalMatchCount": 10,
+  "cues": [
+    {
+      "startSec": 10.5,
+      "endSec": 18,
+      "devanagari": "किशोरी मोहि अपनी कर लीजै।",
+      "matchedCanonical": true,
+      "similarity": 1.02
+    },
+    {
+      "startSec": 18.14,
+      "endSec": 27.14,
+      "devanagari": "किशोरी मोहि अपनी कर लीजै।",
+      "matchedCanonical": true,
+      "similarity": 0.92
+    },
+    {
+      "startSec": 39.48,
+      "endSec": 46.98,
+      "devanagari": "और दिये कछु भावत नाहीं, श्री वृन्दावन रज दीजै॥",
+      "matchedCanonical": true,
+      "similarity": 0.94
+    },
+    {
+      "startSec": 47.64,
+      "endSec": 56.64,
+      "devanagari": "खग मृग पशु पंछी या बनके, चरन सरन रख लीजै।",
+      "matchedCanonical": true,
+      "similarity": 0.92
+    },
+    {
+      "startSec": 60.94,
+      "endSec": 69.94,
+      "devanagari": "किशोरी मोहि अपनी कर लीजै।",
+      "matchedCanonical": true,
+      "similarity": 0.96
+    },
+    {
+      "startSec": 73.36,
+      "endSec": 82.36,
+      "devanagari": "किशोरी मोहि अपनी कर लीजै।",
+      "matchedCanonical": true,
+      "similarity": 0.96
+    },
+    {
+      "startSec": 94.73,
+      "endSec": 102.23,
+      "devanagari": "व्यास स्वामिनी की छवि निरखत, महल टहलनी कीजै॥",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 110.47,
+      "endSec": 117.85,
+      "devanagari": "व्यास स्वामिनी की छवि निरखत, महल टहलनी कीजै॥",
+      "matchedCanonical": true,
+      "similarity": 0.91
+    },
+    {
+      "startSec": 117.97,
+      "endSec": 122.48,
+      "devanagari": "किशोरी मोहि अपनी कर लीजै।",
+      "matchedCanonical": true,
+      "similarity": 0.83
+    },
+    {
+      "startSec": 122.62,
+      "endSec": 131.62,
+      "devanagari": "किशोरी मोहि अपनी कर लीजै।",
+      "matchedCanonical": true,
+      "similarity": 0.92
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "slug": "aarti-kije-yugalkisor-basibo-chorus",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 296.43,
+  "alignedAt": "2026-12-25T13:10:59.466Z",
+  "cueCount": 21,
+  "canonicalMatchCount": 20,
+  "cues": [
+    {
+      "startSec": 21.5,
+      "endSec": 29,
+      "devanagari": "आरती कीजै जुगलकिसोर की।",
+      "matchedCanonical": true,
+      "similarity": 0.81
+    },
+    {
+      "startSec": 29.78,
+      "endSec": 38.78,
+      "devanagari": "नखसिख अंग बलैया लीजै, साँझ दुपहरी भोर की॥१॥",
+      "matchedCanonical": true,
+      "similarity": 0.95
+    },
+    {
+      "startSec": 42.58,
+      "endSec": 51.58,
+      "devanagari": "भूषण पट नागरि नट अद्भुत, चितवनि चंचल कोर की।",
+      "matchedCanonical": true,
+      "similarity": 0.89
+    },
+    {
+      "startSec": 53.78,
+      "endSec": 62.78,
+      "devanagari": "व्यासदासि छबि नैंननि फबि रही, अंचल चंचल छोर की॥२॥",
+      "matchedCanonical": true,
+      "similarity": 0.96
+    },
+    {
+      "startSec": 65.7,
+      "endSec": 74.7,
+      "devanagari": "आरती कीजै जुगलकिसोर की।",
+      "matchedCanonical": true,
+      "similarity": 0.75
+    },
+    {
+      "startSec": 92.33,
+      "endSec": 99.83,
+      "devanagari": "बसीवो श्री वृन्दावन को नीकौ,",
+      "matchedCanonical": true,
+      "similarity": 0.7
+    },
+    {
+      "startSec": 100.58,
+      "endSec": 109.58,
+      "devanagari": "बसीवो श्री वृन्दावन को नीकौ,",
+      "matchedCanonical": true,
+      "similarity": 0.7
+    },
+    {
+      "startSec": 112.51,
+      "endSec": 121.51,
+      "devanagari": "छिन्न छिन्न प्रति अनुराग बढ़त दिन, दरस बिहारीजी कौ॥",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 125.7,
+      "endSec": 134.7,
+      "devanagari": "नैंन श्रवण रसना रस अँचवत, अंग संग प्यारी पी कौ।",
+      "matchedCanonical": true,
+      "similarity": 0.96
+    },
+    {
+      "startSec": 137.62,
+      "endSec": 146.62,
+      "devanagari": "श्री बिहारी बिहारिनि दासी, अंग संग बिछुरत नाहीं कौ॥",
+      "matchedCanonical": true,
+      "similarity": 0.95
+    },
+    {
+      "startSec": 149.62,
+      "endSec": 158.62,
+      "devanagari": "बसीवो श्री वृन्दावन को नीकौ,",
+      "matchedCanonical": true,
+      "similarity": 0.55
+    },
+    {
+      "startSec": 188.72,
+      "endSec": 196.22,
+      "devanagari": "प्यारी जू मोकों कृपा करो, ऐसी रूचि उपजै जिए मेरे तुम्हीं न छिन्न बिसरो।",
+      "matchedCanonical": true,
+      "similarity": 0.41
+    },
+    {
+      "startSec": 196.61,
+      "endSec": 205.61,
+      "devanagari": "प्यारी जू मोकों कृपा करो, ऐसी रूचि उपजै जिए मेरे तुम्हीं न छिन्न बिसरो।",
+      "matchedCanonical": true,
+      "similarity": 0.41
+    },
+    {
+      "startSec": 208.07,
+      "endSec": 217.07,
+      "devanagari": "प्यारी जू मोकों कृपा करो, ऐसी रूचि उपजै जिए मेरे तुम्हीं न छिन्न बिसरो।",
+      "matchedCanonical": true,
+      "similarity": 0.71
+    },
+    {
+      "startSec": 221.88,
+      "endSec": 230.88,
+      "devanagari": "आपुन अपनी करि प्रेम बढ़ावहु, निज रस रीति सौं हियौ भरो॥",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 233.66,
+      "endSec": 242.66,
+      "devanagari": "श्री बिहारी बिहारिनि दासी, अंग संग बिछुरत नाहीं कौ॥",
+      "matchedCanonical": true,
+      "similarity": 0.4
+    },
+    {
+      "startSec": 245.54,
+      "endSec": 252.58,
+      "devanagari": "प्यारी जू मोकों कृपा करो, ऐसी रूचि उपजै जिए मेरे तुम्हीं न छिन्न बिसरो।",
+      "matchedCanonical": true,
+      "similarity": 0.48
+    },
+    {
+      "startSec": 252.79,
+      "endSec": 261.79,
+      "devanagari": "आरती कीजै जुगलकिसोर की।",
+      "matchedCanonical": true,
+      "similarity": 0.67
+    },
+    {
+      "startSec": 263.86,
+      "endSec": 270.66,
+      "devanagari": "बसीवो श्री वृन्दावन को नीकौ,",
+      "matchedCanonical": true,
+      "similarity": 0.84
+    },
+    {
+      "startSec": 270.92,
+      "endSec": 274.86,
+      "devanagari": "क्रिपामनी को",
+      "matchedCanonical": false,
+      "similarity": 0.21
+    },
+    {
+      "startSec": 275.21,
+      "endSec": 284.21,
+      "devanagari": "बसीवो श्री वृन्दावन को नीकौ,",
+      "matchedCanonical": true,
+      "similarity": 0.5
+    }
+  ]
+}

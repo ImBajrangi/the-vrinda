@@ -1,0 +1,115 @@
+{
+  "slug": "payo-ji-maine-ram-ratan-samaj-chorus",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 243.08,
+  "alignedAt": "2026-12-25T12:52:48.178Z",
+  "cueCount": 15,
+  "canonicalMatchCount": 13,
+  "cues": [
+    {
+      "startSec": 22.48,
+      "endSec": 29.98,
+      "devanagari": "पायो जी म्हें तो राम रतन धन पायो।",
+      "matchedCanonical": true,
+      "similarity": 0.94
+    },
+    {
+      "startSec": 30.28,
+      "endSec": 39.16,
+      "devanagari": "पायो जी म्हें तो राम रतन धन पायो।",
+      "matchedCanonical": true,
+      "similarity": 0.67
+    },
+    {
+      "startSec": 50.86,
+      "endSec": 58.27,
+      "devanagari": "वस्तु अमोलक दी म्हारे सतगुरु, किरपा कर अपनायो॥",
+      "matchedCanonical": true,
+      "similarity": 0.56
+    },
+    {
+      "startSec": 58.39,
+      "endSec": 67.39,
+      "devanagari": "वस्तु अमोलक दी म्हारे सतगुरु, किरपा कर अपनायो॥",
+      "matchedCanonical": true,
+      "similarity": 0.88
+    },
+    {
+      "startSec": 70.11,
+      "endSec": 79.11,
+      "devanagari": "वस्तु अमोलक दी म्हारे सतगुरु, किरपा कर अपनायो॥",
+      "matchedCanonical": true,
+      "similarity": 0.52
+    },
+    {
+      "startSec": 82.78,
+      "endSec": 88.34,
+      "devanagari": "जी मैं पायो",
+      "matchedCanonical": false,
+      "similarity": 0.25
+    },
+    {
+      "startSec": 105.82,
+      "endSec": 113.32,
+      "devanagari": "आनु आनु आनु",
+      "matchedCanonical": false,
+      "similarity": 0.06
+    },
+    {
+      "startSec": 119.35,
+      "endSec": 127.68,
+      "devanagari": "जनम-जनम की पूँजी पाई, जग में सभी खोवायो।",
+      "matchedCanonical": true,
+      "similarity": 0.95
+    },
+    {
+      "startSec": 128.07,
+      "endSec": 137.07,
+      "devanagari": "खरच न खूटै चोर न लूटै, दिन-दिन बढ़त सवायो॥",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 139.99,
+      "endSec": 148.99,
+      "devanagari": "पायो जी म्हें तो राम रतन धन पायो।",
+      "matchedCanonical": true,
+      "similarity": 0.88
+    },
+    {
+      "startSec": 150.9,
+      "endSec": 159.9,
+      "devanagari": "पायो जी म्हें तो राम रतन धन पायो।",
+      "matchedCanonical": true,
+      "similarity": 0.88
+    },
+    {
+      "startSec": 190.42,
+      "endSec": 197.83,
+      "devanagari": "सत की नाँव खेवटिया सतगुरु, भवसागर तर आयो।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 197.95,
+      "endSec": 206.95,
+      "devanagari": "मीरा के प्रभु गिरिधर नागर, हरख-हरख जस पायो॥",
+      "matchedCanonical": true,
+      "similarity": 1.02
+    },
+    {
+      "startSec": 211.19,
+      "endSec": 220.19,
+      "devanagari": "पायो जी म्हें तो राम रतन धन पायो।",
+      "matchedCanonical": true,
+      "similarity": 0.83
+    },
+    {
+      "startSec": 222.2,
+      "endSec": 231.2,
+      "devanagari": "पायो जी म्हें तो राम रतन धन पायो।",
+      "matchedCanonical": true,
+      "similarity": 0.88
+    }
+  ]
+}

@@ -1,0 +1,678 @@
+{
+  "project": "batch-talhati-shiv-stuti-bhairav",
+  "mood": "moonlit",
+  "alignmentSource": "whisper-cpp-large-v3-turbo-metal",
+  "title": "वृन्दोपनिषद् — शंकरं शंप्रदं (तुलसीदास शिव स्तुति) • राग भैरव",
+  "brand": {
+    "nameDevanagari": "वृन्दोपनिषद्",
+    "nameLatin": "VRINDOPNISHAD",
+    "motto": "वृन्दावन नित्य निकुंज रस",
+    "url": "BHAV.VRINDOPNISHAD.IN",
+    "officialLogoPath": "public/assets/icons/official-logo.svg"
+  },
+  "specs": {
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": "16:9",
+    "anamorphicLetterbox": {
+      "enabled": false,
+      "barHeightPx": 0,
+      "activeWidth": 1920,
+      "activeHeight": 1080,
+      "barColor": "#000000"
+    },
+    "fps": 24,
+    "durationSeconds": 222.9,
+    "totalFrames": 5350,
+    "cinemaStyle": "classic",
+    "ragaWhisper": "",
+    "watermark": {
+      "logoPath": "public/assets/icons/official-logo.svg",
+      "text": "वृन्दोपनिषद्",
+      "position": "top-left-inside-active-frame",
+      "borderless": true,
+      "topPx": 32,
+      "leftPx": 40,
+      "inkColorOnLight": "#241914",
+      "inkColorOnDark": "#FFF4E0",
+      "opacity": 0.62,
+      "alwaysVisibleOnScenes": true
+    }
+  },
+  "typography": {
+    "displayDevanagari": {
+      "fontFamily": "'Rozha One', 'Noto Serif Devanagari', serif",
+      "googleFont": "Rozha+One"
+    },
+    "verseDevanagari": {
+      "fontFamily": "'Laila', 'Noto Serif Devanagari', serif",
+      "googleFont": "Laila:wght@400;500;600;700",
+      "fontSizeRangePx": [
+        46,
+        50
+      ]
+    },
+    "cinematicSerif": {
+      "fontFamily": "'Cinzel', 'Playfair Display', Georgia, serif",
+      "googleFont": "Cinzel:wght@400;500;600"
+    }
+  },
+  "globalEffects": {
+    "filmGrain": {
+      "enabled": false
+    },
+    "dustParticles": {
+      "enabled": false
+    },
+    "foregroundBlurredFoliage": {
+      "enabled": false
+    },
+    "shiningJugnus": {
+      "enabled": true,
+      "mode": "moonlit-jugnus",
+      "count": 6,
+      "blendMode": "screen",
+      "coreColor": "#FFF8DC",
+      "haloColors": [
+        "rgba(254, 240, 138, 0.52)",
+        "rgba(245, 180, 60, 0.16)",
+        "rgba(245, 180, 60, 0)"
+      ],
+      "sizePxRange": [
+        2,
+        4.5
+      ],
+      "daylightSuppression": false,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    },
+    "driftingLeavesAndPetals": {
+      "enabled": true,
+      "count": 4,
+      "types": [
+        "lotus-petal"
+      ],
+      "colors": [
+        "#FDE68A",
+        "#E2E8F0"
+      ],
+      "opacityRange": [
+        0.16,
+        0.28
+      ],
+      "noGiantBlobs": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    }
+  },
+  "audio": {
+    "primaryTrack": {
+      "path": "public/audio/albums/talhati-shiv-stuti-bhairav.mp3",
+      "trackStartOffsetSeconds": 0,
+      "timelineStartSeconds": 3.4,
+      "timelineEndSeconds": 217.7,
+      "gain": 0.94,
+      "fadeInSeconds": 0.35,
+      "fadeOutSeconds": 1.8
+    }
+  },
+  "cues": [
+    {
+      "id": "cue-01",
+      "startSec": 12.17,
+      "endSec": 19.67,
+      "devanagari": "शंकरं शंप्रदं\nसज्जनानंददं शैल कन्या\nवरं परमरम्यं ।"
+    },
+    {
+      "id": "cue-02",
+      "startSec": 20.02,
+      "endSec": 26.36,
+      "devanagari": "शंकरं शंप्रदं\nसज्जनानंददं शैल कन्या\nवरं परमरम्यं ।"
+    },
+    {
+      "id": "cue-03",
+      "startSec": 26.48,
+      "endSec": 32.4,
+      "devanagari": "काम मद मोचनं तामरस लोचनं\nवामदेवं भजे भावगम्यं ॥"
+    },
+    {
+      "id": "cue-04",
+      "startSec": 42.9,
+      "endSec": 50.4,
+      "devanagari": "शंकरं शंप्रदं\nसज्जनानंददं शैल कन्या\nवरं परमरम्यं ।"
+    },
+    {
+      "id": "cue-05",
+      "startSec": 50.89,
+      "endSec": 59.36,
+      "devanagari": "काम मद मोचनं तामरस लोचनं\nवामदेवं भजे भावगम्यं ॥"
+    },
+    {
+      "id": "cue-06",
+      "startSec": 59.48,
+      "endSec": 68.48,
+      "devanagari": "कंबु कुंदेंदु कर्पूर\nगौरं शिवं सुंदरं\nसच्चिदानंदकंदं ।"
+    },
+    {
+      "id": "cue-07",
+      "startSec": 70.41,
+      "endSec": 71.86,
+      "devanagari": "सिद्ध सनकादि योगीन्द्र\nवृन्दारका विष्णु विधि\nवन्द्य चरणारविंदं ॥"
+    },
+    {
+      "id": "cue-08",
+      "startSec": 71.98,
+      "endSec": 80.98,
+      "devanagari": "सिद्ध सनकादि योगीन्द्र\nवृन्दारका विष्णु विधि\nवन्द्य चरणारविंदं ॥"
+    },
+    {
+      "id": "cue-09",
+      "startSec": 84.21,
+      "endSec": 87.6,
+      "devanagari": "चरनार विंदं"
+    },
+    {
+      "id": "cue-10",
+      "startSec": 89.79,
+      "endSec": 98.79,
+      "devanagari": "शंकरं शंप्रदं\nसज्जनानंददं शैल कन्या\nवरं परमरम्यं ।"
+    },
+    {
+      "id": "cue-11",
+      "startSec": 107.08,
+      "endSec": 114.58,
+      "devanagari": "ब्रह्म कुल वल्लभं सुलभ\nमति दुर्लभं विकट वेषं\nविभुं वेदपारं ।"
+    },
+    {
+      "id": "cue-12",
+      "startSec": 115.28,
+      "endSec": 117.88,
+      "devanagari": "ब्रह्म कुल वल्लभं सुलभ\nमति दुर्लभं विकट वेषं\nविभुं वेदपारं ।"
+    },
+    {
+      "id": "cue-13",
+      "startSec": 119.96,
+      "endSec": 128.96,
+      "devanagari": "नौमि करुणाकरं गरल\nगंगाधरं निर्मलं\nनिर्गुणं निर्विकारं ॥"
+    },
+    {
+      "id": "cue-14",
+      "startSec": 140.36,
+      "endSec": 147.86,
+      "devanagari": "लोकनाथं शोक शूल\nनिर्मूलिनं शूलिनं मोह\nतम भूरि भानुं ।"
+    },
+    {
+      "id": "cue-15",
+      "startSec": 156.06,
+      "endSec": 163.52,
+      "devanagari": "कालकालं कलातीतमजरं हरं\nकठिन कलिकाल कानन\nकृशानुं ॥"
+    },
+    {
+      "id": "cue-16",
+      "startSec": 163.64,
+      "endSec": 172.64,
+      "devanagari": "तज्ञम् अज्ञान पाथोधि\nघटसंभवं सर्वगं\nसर्वसौभाग्यमूलं ।"
+    },
+    {
+      "id": "cue-17",
+      "startSec": 176.46,
+      "endSec": 185.46,
+      "devanagari": "प्रचुर भव भंजनं प्रणत\nजन रंजनं दास तुलसी शरण\nसानुकूलं ॥"
+    },
+    {
+      "id": "cue-18",
+      "startSec": 188.55,
+      "endSec": 197.55,
+      "devanagari": "शंकरं शंप्रदं\nसज्जनानंददं शैल कन्या\nवरं परमरम्यं ।"
+    },
+    {
+      "id": "cue-19",
+      "startSec": 200.69,
+      "endSec": 209.69,
+      "devanagari": "शंकरं शंप्रदं\nसज्जनानंददं शैल कन्या\nवरं परमरम्यं ।"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-1-official-logo-intro",
+      "index": 1,
+      "startSeconds": 0,
+      "endSeconds": 3.8,
+      "background": {
+        "type": "pure-void-black",
+        "color": "#000000"
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 220,
+        "position": "center",
+        "offsetY": -72
+      },
+      "introParticles": {
+        "sweepInSeconds": [
+          0.65,
+          1.85
+        ],
+        "disperseOutSeconds": [
+          2.75,
+          3.8
+        ],
+        "colors": [
+          "#FFFBE6",
+          "#E8C97E",
+          "#C59B43"
+        ]
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkLatin",
+          "text": "VRINDOPNISHAD",
+          "font": "cinematicSerif",
+          "fontSizePx": 60,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 0.7,
+          "exitAtSeconds": 3.65
+        },
+        {
+          "role": "brandMottoDevanagari",
+          "text": "वृन्दावन नित्य निकुंज रस",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "color": "rgba(231, 213, 180, 0.82)",
+          "enterAtSeconds": 1.15,
+          "exitAtSeconds": 3.65
+        }
+      ]
+    },
+    {
+      "id": "scene-2-pin-shiva-moon-watercolor",
+      "index": 2,
+      "startSeconds": 3.3,
+      "endSeconds": 56.75,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-shiva-moon-watercolor.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(6,13,34,0.58) 0%, rgba(6,13,34,0.28) 52%, rgba(6,13,34,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "creditLabel",
+          "text": "गोस्वामी तुलसीदास जी (विनयपत्रिका)",
+          "font": "verseDevanagari",
+          "fontSizePx": 24,
+          "fontWeight": 600,
+          "color": "#E8C97E",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.1,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "creditName",
+          "text": "शंकरं शंप्रदं (तुलसीदास शिव स्तुति) • राग भैरव • राग भैरव",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "fontWeight": 600,
+          "color": "#F4F2EA",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.35,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "lyric-1",
+          "text": "शंकरं शंप्रदं\nसज्जनानंददं शैल कन्या\nवरं परमरम्यं ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F4F2EA",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 12.17,
+          "exitAtSeconds": 19.67
+        },
+        {
+          "role": "lyric-2",
+          "text": "शंकरं शंप्रदं\nसज्जनानंददं शैल कन्या\nवरं परमरम्यं ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F4F2EA",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 20.02,
+          "exitAtSeconds": 26.36
+        },
+        {
+          "role": "lyric-3",
+          "text": "काम मद मोचनं तामरस लोचनं\nवामदेवं भजे भावगम्यं ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F4F2EA",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 26.48,
+          "exitAtSeconds": 32.4
+        },
+        {
+          "role": "lyric-4",
+          "text": "शंकरं शंप्रदं\nसज्जनानंददं शैल कन्या\nवरं परमरम्यं ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F4F2EA",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 42.9,
+          "exitAtSeconds": 50.4
+        },
+        {
+          "role": "lyric-5",
+          "text": "काम मद मोचनं तामरस लोचनं\nवामदेवं भजे भावगम्यं ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F4F2EA",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 50.89,
+          "exitAtSeconds": 56.6
+        }
+      ]
+    },
+    {
+      "id": "scene-3-pin-shiva-starry-nandi",
+      "index": 3,
+      "startSeconds": 55.55,
+      "endSeconds": 110.2,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-shiva-starry-nandi.webp",
+        "objectPosition": "50% 20%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(6,13,34,0.58) 0%, rgba(6,13,34,0.28) 52%, rgba(6,13,34,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "कंबु कुंदेंदु कर्पूर\nगौरं शिवं सुंदरं\nसच्चिदानंदकंदं ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F2F5FA",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 59.48,
+          "exitAtSeconds": 68.48
+        },
+        {
+          "role": "lyric-2",
+          "text": "सिद्ध सनकादि योगीन्द्र\nवृन्दारका विष्णु विधि\nवन्द्य चरणारविंदं ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F2F5FA",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 70.41,
+          "exitAtSeconds": 71.86
+        },
+        {
+          "role": "lyric-3",
+          "text": "सिद्ध सनकादि योगीन्द्र\nवृन्दारका विष्णु विधि\nवन्द्य चरणारविंदं ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F2F5FA",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 71.98,
+          "exitAtSeconds": 80.98
+        },
+        {
+          "role": "lyric-4",
+          "text": "चरनार विंदं",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F2F5FA",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 84.21,
+          "exitAtSeconds": 87.6
+        },
+        {
+          "role": "lyric-5",
+          "text": "शंकरं शंप्रदं\nसज्जनानंददं शैल कन्या\nवरं परमरम्यं ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F2F5FA",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 89.79,
+          "exitAtSeconds": 98.79
+        }
+      ]
+    },
+    {
+      "id": "scene-4-4k-ganga-aarti-brass",
+      "index": 4,
+      "startSeconds": 109,
+      "endSeconds": 163.65,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/uhd/4k-ganga-aarti-brass.webp",
+        "objectPosition": "50% 25%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(6,13,34,0.58) 0%, rgba(6,13,34,0.28) 52%, rgba(6,13,34,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "ब्रह्म कुल वल्लभं सुलभ\nमति दुर्लभं विकट वेषं\nविभुं वेदपारं ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 109.15,
+          "exitAtSeconds": 114.58
+        },
+        {
+          "role": "lyric-2",
+          "text": "ब्रह्म कुल वल्लभं सुलभ\nमति दुर्लभं विकट वेषं\nविभुं वेदपारं ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 115.28,
+          "exitAtSeconds": 117.88
+        },
+        {
+          "role": "lyric-3",
+          "text": "नौमि करुणाकरं गरल\nगंगाधरं निर्मलं\nनिर्गुणं निर्विकारं ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 119.96,
+          "exitAtSeconds": 128.96
+        },
+        {
+          "role": "lyric-4",
+          "text": "लोकनाथं शोक शूल\nनिर्मूलिनं शूलिनं मोह\nतम भूरि भानुं ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 140.36,
+          "exitAtSeconds": 147.86
+        },
+        {
+          "role": "lyric-5",
+          "text": "कालकालं कलातीतमजरं हरं\nकठिन कलिकाल कानन\nकृशानुं ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 156.06,
+          "exitAtSeconds": 163.5
+        }
+      ]
+    },
+    {
+      "id": "scene-5-4k-river-ghat-bluehour",
+      "index": 5,
+      "startSeconds": 162.45,
+      "endSeconds": 217.7,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/uhd/4k-river-ghat-bluehour.webp",
+        "objectPosition": "50% 30%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(6,13,34,0.58) 0%, rgba(6,13,34,0.28) 52%, rgba(6,13,34,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "तज्ञम् अज्ञान पाथोधि\nघटसंभवं सर्वगं\nसर्वसौभाग्यमूलं ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F2EEE4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 163.64,
+          "exitAtSeconds": 172.64
+        },
+        {
+          "role": "lyric-2",
+          "text": "प्रचुर भव भंजनं प्रणत\nजन रंजनं दास तुलसी शरण\nसानुकूलं ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F2EEE4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 176.46,
+          "exitAtSeconds": 185.46
+        },
+        {
+          "role": "lyric-3",
+          "text": "शंकरं शंप्रदं\nसज्जनानंददं शैल कन्या\nवरं परमरम्यं ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F2EEE4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 188.55,
+          "exitAtSeconds": 197.55
+        },
+        {
+          "role": "lyric-4",
+          "text": "शंकरं शंप्रदं\nसज्जनानंददं शैल कन्या\nवरं परमरम्यं ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F2EEE4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 200.69,
+          "exitAtSeconds": 209.69
+        }
+      ]
+    },
+    {
+      "id": "scene-6-clean-bhav-outro",
+      "index": 6,
+      "startSeconds": 217.1,
+      "endSeconds": 222.9,
+      "watermarkColor": "#E8C97E",
+      "background": {
+        "type": "serene-outro-void",
+        "color": "#060812",
+        "softBokehImage": {
+          "path": "scratch/production-videos/assets/uhd/4k-river-ghat-bluehour.webp",
+          "opacity": 0.16,
+          "blurPx": 26,
+          "brightness": 0.5
+        }
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 150,
+        "position": "center",
+        "offsetY": -110
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkDevanagari",
+          "text": "वृन्दोपनिषद्",
+          "font": "displayDevanagari",
+          "fontSizePx": 92,
+          "color": "#FFFDF9",
+          "enterAtSeconds": 218.3
+        },
+        {
+          "role": "domainLine",
+          "text": "BHAV.VRINDOPNISHAD.IN",
+          "font": "cinematicSerif",
+          "fontSizePx": 26,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 218.9
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "slug": "zihaal-e-miskeen-khusrau-ghazal",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 251.56,
+  "alignedAt": "2026-12-25T11:10:28.877Z",
+  "cueCount": 22,
+  "canonicalMatchCount": 19,
+  "cues": [
+    {
+      "startSec": 11.32,
+      "endSec": 18.82,
+      "devanagari": "ज़े-हाल-ए-मिस्कीं मकुन तग़ाफ़ुल दुराय नैनाँ बनाए बतियाँ।",
+      "matchedCanonical": true,
+      "similarity": 0.91
+    },
+    {
+      "startSec": 19.21,
+      "endSec": 28.21,
+      "devanagari": "कि ताब-ए-हिज्राँ नदारम ऐ जाँ न लेहू काहे लगाए छतियाँ॥",
+      "matchedCanonical": true,
+      "similarity": 0.82
+    },
+    {
+      "startSec": 45.01,
+      "endSec": 54.01,
+      "devanagari": "शबान-ए-हिज्राँ दराज़ चूँ ज़ुल्फ़ ओ रोज़-ए-वसलत चूँ उम्र-ए-कोताह।",
+      "matchedCanonical": true,
+      "similarity": 0.71
+    },
+    {
+      "startSec": 56.37,
+      "endSec": 57.77,
+      "devanagari": "कि ताब-ए-हिज्राँ नदारम ऐ जाँ न लेहू काहे लगाए छतियाँ॥",
+      "matchedCanonical": true,
+      "similarity": 0.76
+    },
+    {
+      "startSec": 58.41,
+      "endSec": 67.41,
+      "devanagari": "सखी पिया को जो मैं न देखूँ तो कैसे काटूँ अँधेरी रतियाँ॥",
+      "matchedCanonical": true,
+      "similarity": 0.81
+    },
+    {
+      "startSec": 69.02,
+      "endSec": 70.62,
+      "devanagari": "सखी पिया को जो मैं न देखूँ तो कैसे काटूँ अँधेरी रतियाँ॥",
+      "matchedCanonical": true,
+      "similarity": 0.76
+    },
+    {
+      "startSec": 71.01,
+      "endSec": 80.01,
+      "devanagari": "ज़े-हाल-ए-मिस्कीं मकुन तग़ाफ़ुल दुराय नैनाँ बनाए बतियाँ।",
+      "matchedCanonical": true,
+      "similarity": 0.85
+    },
+    {
+      "startSec": 108.36,
+      "endSec": 115.86,
+      "devanagari": "हुआ हुआ हुआ हुआ हुआ हुआ हुआ हुआ हुआ हुआ हुआ हुआ",
+      "matchedCanonical": false,
+      "similarity": 0.06
+    },
+    {
+      "startSec": 115.98,
+      "endSec": 120.15,
+      "devanagari": "यकायक अज़ दिल दो चश्म-ए-जादू ब-सद फ़रेबम ब-बुर्द तस्कीं।",
+      "matchedCanonical": true,
+      "similarity": 0.39
+    },
+    {
+      "startSec": 121.26,
+      "endSec": 122.66,
+      "devanagari": "चशम जादू",
+      "matchedCanonical": false,
+      "similarity": 0.2
+    },
+    {
+      "startSec": 123.67,
+      "endSec": 128.76,
+      "devanagari": "यकायक अज़ दिल दो चश्म-ए-जादू ब-सद फ़रेबम ब-बुर्द तस्कीं।",
+      "matchedCanonical": true,
+      "similarity": 0.59
+    },
+    {
+      "startSec": 129.61,
+      "endSec": 135.94,
+      "devanagari": "किसे पड़ी है जो जा सुनावे पियारे पी को हमारी बतियाँ॥",
+      "matchedCanonical": true,
+      "similarity": 0.92
+    },
+    {
+      "startSec": 136.33,
+      "endSec": 142.04,
+      "devanagari": "किसे पड़ी है जो जा सुनावे पियारे पी को हमारी बतियाँ॥",
+      "matchedCanonical": true,
+      "similarity": 0.86
+    },
+    {
+      "startSec": 142.85,
+      "endSec": 148.64,
+      "devanagari": "चूँ शम-ए-सोज़ाँ चूँ ज़र्रा हैराँ ज़े-मेहर-ए-आँ मह बगश्तम आख़िर।",
+      "matchedCanonical": true,
+      "similarity": 0.57
+    },
+    {
+      "startSec": 149.37,
+      "endSec": 154.79,
+      "devanagari": "चूँ शम-ए-सोज़ाँ चूँ ज़र्रा हैराँ ज़े-मेहर-ए-आँ मह बगश्तम आख़िर।",
+      "matchedCanonical": true,
+      "similarity": 0.59
+    },
+    {
+      "startSec": 155.91,
+      "endSec": 161.62,
+      "devanagari": "न नींद नैनाँ न अंग चैना न आप आवे न भेजे पतियाँ॥",
+      "matchedCanonical": true,
+      "similarity": 0.91
+    },
+    {
+      "startSec": 163.66,
+      "endSec": 167.9,
+      "devanagari": "न नींद नैनाँ न अंग चैना न आप आवे न भेजे पतियाँ॥",
+      "matchedCanonical": true,
+      "similarity": 0.67
+    },
+    {
+      "startSec": 179.78,
+      "endSec": 188.78,
+      "devanagari": "ब-हक़्क़-ए-रोज़-ए-विसाल-ए-दिलबर कि दाद मारा ग़रीब ख़ुसरव।",
+      "matchedCanonical": true,
+      "similarity": 0.85
+    },
+    {
+      "startSec": 194.65,
+      "endSec": 203.65,
+      "devanagari": "सो पीत मन के दुराय रखूँ जो जा के पाऊँ पिया की ख़तियाँ॥",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 207.21,
+      "endSec": 216.21,
+      "devanagari": "ज़े-हाल-ए-मिस्कीं मकुन तग़ाफ़ुल दुराय नैनाँ बनाए बतियाँ।",
+      "matchedCanonical": true,
+      "similarity": 0.85
+    },
+    {
+      "startSec": 220.65,
+      "endSec": 229.65,
+      "devanagari": "कि ताब-ए-हिज्राँ नदारम ऐ जाँ न लेहू काहे लगाए छतियाँ॥",
+      "matchedCanonical": true,
+      "similarity": 0.9
+    },
+    {
+      "startSec": 244.06,
+      "endSec": 251.56,
+      "devanagari": "लुट लुट लुट",
+      "matchedCanonical": false,
+      "similarity": 0.06
+    }
+  ]
+}

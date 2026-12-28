@@ -1,0 +1,576 @@
+{
+  "project": "batch-raskhan-surdas-braj-vatsalya",
+  "mood": "prabhat",
+  "alignmentSource": "whisper-cpp-large-v3-turbo-metal",
+  "title": "वृन्दोपनिषद् — ब्रज वात्सल्य • धूरि भरे स्यामजु × मैया मेरी कब बाढेगी चोटी",
+  "brand": {
+    "nameDevanagari": "वृन्दोपनिषद्",
+    "nameLatin": "VRINDOPNISHAD",
+    "motto": "वृन्दावन नित्य निकुंज रस",
+    "url": "BHAV.VRINDOPNISHAD.IN",
+    "officialLogoPath": "public/assets/icons/official-logo.svg"
+  },
+  "specs": {
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": "16:9",
+    "anamorphicLetterbox": {
+      "enabled": false,
+      "barHeightPx": 0,
+      "activeWidth": 1920,
+      "activeHeight": 1080,
+      "barColor": "#000000"
+    },
+    "fps": 24,
+    "durationSeconds": 166.9,
+    "totalFrames": 4006,
+    "cinemaStyle": "classic",
+    "ragaWhisper": "",
+    "watermark": {
+      "logoPath": "public/assets/icons/official-logo.svg",
+      "text": "वृन्दोपनिषद्",
+      "position": "top-left-inside-active-frame",
+      "borderless": true,
+      "topPx": 32,
+      "leftPx": 40,
+      "inkColorOnLight": "#241914",
+      "inkColorOnDark": "#FFF4E0",
+      "opacity": 0.62,
+      "alwaysVisibleOnScenes": true
+    }
+  },
+  "typography": {
+    "displayDevanagari": {
+      "fontFamily": "'Rozha One', 'Noto Serif Devanagari', serif",
+      "googleFont": "Rozha+One"
+    },
+    "verseDevanagari": {
+      "fontFamily": "'Laila', 'Noto Serif Devanagari', serif",
+      "googleFont": "Laila:wght@400;500;600;700",
+      "fontSizeRangePx": [
+        46,
+        50
+      ]
+    },
+    "cinematicSerif": {
+      "fontFamily": "'Cinzel', 'Playfair Display', Georgia, serif",
+      "googleFont": "Cinzel:wght@400;500;600"
+    }
+  },
+  "globalEffects": {
+    "filmGrain": {
+      "enabled": false
+    },
+    "dustParticles": {
+      "enabled": false
+    },
+    "foregroundBlurredFoliage": {
+      "enabled": false
+    },
+    "shiningJugnus": {
+      "enabled": true,
+      "mode": "subtle-screen-glints",
+      "count": 5,
+      "blendMode": "screen",
+      "coreColor": "#FFF8DC",
+      "haloColors": [
+        "rgba(254, 240, 138, 0.52)",
+        "rgba(245, 180, 60, 0.16)",
+        "rgba(245, 180, 60, 0)"
+      ],
+      "sizePxRange": [
+        2,
+        4.5
+      ],
+      "daylightSuppression": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    },
+    "driftingLeavesAndPetals": {
+      "enabled": true,
+      "count": 4,
+      "types": [
+        "lotus-petal"
+      ],
+      "colors": [
+        "#FDE68A",
+        "#E2E8F0"
+      ],
+      "opacityRange": [
+        0.16,
+        0.28
+      ],
+      "noGiantBlobs": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    }
+  },
+  "audio": {
+    "primaryTrack": {
+      "path": "public/audio/albums/raskhan-surdas-braj-vatsalya.mp3",
+      "trackStartOffsetSeconds": 0,
+      "timelineStartSeconds": 3.4,
+      "timelineEndSeconds": 161.7,
+      "gain": 0.94,
+      "fadeInSeconds": 0.35,
+      "fadeOutSeconds": 1.8
+    }
+  },
+  "cues": [
+    {
+      "id": "cue-01",
+      "startSec": 17.36,
+      "endSec": 24.86,
+      "devanagari": "धूरि भरे अति शोभित\nस्यामजु, तैसी बनी सिर\nसुन्दर चोटी।"
+    },
+    {
+      "id": "cue-02",
+      "startSec": 25.13,
+      "endSec": 26.22,
+      "devanagari": "खेलत खात फिरें अंगना,\nपग पैजनी बाजती पीरी कछोटी।"
+    },
+    {
+      "id": "cue-03",
+      "startSec": 26.34,
+      "endSec": 35.34,
+      "devanagari": "खेलत खात फिरें अंगना,\nपग पैजनी बाजती पीरी कछोटी।"
+    },
+    {
+      "id": "cue-04",
+      "startSec": 48.88,
+      "endSec": 57.88,
+      "devanagari": "वाच्छ विकोरस खान विलोकत\nवारत काम कलानी धी कोटी"
+    },
+    {
+      "id": "cue-05",
+      "startSec": 60.39,
+      "endSec": 69.39,
+      "devanagari": "काग के भाग कहा कहिए,\nहरि हाथ सों लै गयो माखन\nरोटी।"
+    },
+    {
+      "id": "cue-06",
+      "startSec": 86.47,
+      "endSec": 93.97,
+      "devanagari": "मैया मेरी कब बाढेगी\nचोटी, किती बेर मोहि दूध\nपियत भई यह अजहुँ है"
+    },
+    {
+      "id": "cue-07",
+      "startSec": 94.96,
+      "endSec": 99.12,
+      "devanagari": "भई यहां जबू है छोटी"
+    },
+    {
+      "id": "cue-08",
+      "startSec": 100.83,
+      "endSec": 109.83,
+      "devanagari": "तू जो कहक बलकी बेनी\nजो हो है लामी मोटी"
+    },
+    {
+      "id": "cue-09",
+      "startSec": 110.81,
+      "endSec": 119.81,
+      "devanagari": "काचो दूध पियावत\nमोहन देती माखन रोटी"
+    },
+    {
+      "id": "cue-10",
+      "startSec": 122.93,
+      "endSec": 131.93,
+      "devanagari": "काग के भाग कहा कहिए,\nहरि हाथ सों लै गयो माखन\nरोटी।"
+    },
+    {
+      "id": "cue-11",
+      "startSec": 133.64,
+      "endSec": 134.9,
+      "devanagari": "रोती"
+    },
+    {
+      "id": "cue-12",
+      "startSec": 135.02,
+      "endSec": 144.02,
+      "devanagari": "खेलत खात फिरें अंगना,\nपग पैजनी बाजती पीरी कछोटी।"
+    },
+    {
+      "id": "cue-13",
+      "startSec": 153.05,
+      "endSec": 159.41,
+      "devanagari": "प्रुट प्रुट प्रुट लुट\nलिए प्रुट लिए्ट\nलिए्टार्वाट"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-1-official-logo-intro",
+      "index": 1,
+      "startSeconds": 0,
+      "endSeconds": 3.8,
+      "background": {
+        "type": "pure-void-black",
+        "color": "#000000"
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 220,
+        "position": "center",
+        "offsetY": -72
+      },
+      "introParticles": {
+        "sweepInSeconds": [
+          0.65,
+          1.85
+        ],
+        "disperseOutSeconds": [
+          2.75,
+          3.8
+        ],
+        "colors": [
+          "#FFFBE6",
+          "#E8C97E",
+          "#C59B43"
+        ]
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkLatin",
+          "text": "VRINDOPNISHAD",
+          "font": "cinematicSerif",
+          "fontSizePx": 60,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 0.7,
+          "exitAtSeconds": 3.65
+        },
+        {
+          "role": "brandMottoDevanagari",
+          "text": "वृन्दावन नित्य निकुंज रस",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "color": "rgba(231, 213, 180, 0.82)",
+          "enterAtSeconds": 1.15,
+          "exitAtSeconds": 3.65
+        }
+      ]
+    },
+    {
+      "id": "scene-2-pin-kanha-flute-cows-4k",
+      "index": 2,
+      "startSeconds": 3.3,
+      "endSeconds": 42.75,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-kanha-flute-cows-4k.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "creditLabel",
+          "text": "श्री रसखान एवं महाकवि सूरदास",
+          "font": "verseDevanagari",
+          "fontSizePx": 24,
+          "fontWeight": 600,
+          "color": "#E8C97E",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.1,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "creditName",
+          "text": "ब्रज वात्सल्य • धूरि भरे स्यामजु × मैया मेरी कब बाढेगी चोटी • राग भोपाली",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "fontWeight": 600,
+          "color": "#FFF7E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.35,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "lyric-1",
+          "text": "धूरि भरे अति शोभित\nस्यामजु, तैसी बनी सिर\nसुन्दर चोटी।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF7E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 17.36,
+          "exitAtSeconds": 24.86
+        },
+        {
+          "role": "lyric-2",
+          "text": "खेलत खात फिरें अंगना,\nपग पैजनी बाजती पीरी कछोटी।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF7E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 25.13,
+          "exitAtSeconds": 26.22
+        },
+        {
+          "role": "lyric-3",
+          "text": "खेलत खात फिरें अंगना,\nपग पैजनी बाजती पीरी कछोटी।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF7E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 26.34,
+          "exitAtSeconds": 35.34
+        }
+      ]
+    },
+    {
+      "id": "scene-3-pin-yashoda-calf-courtyard",
+      "index": 3,
+      "startSeconds": 41.55,
+      "endSeconds": 82.2,
+      "textTone": "dark",
+      "watermarkColor": "#241914",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-yashoda-calf-courtyard.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(255,249,240,0.68) 0%, rgba(255,249,240,0.32) 52%, rgba(255,249,240,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "वाच्छ विकोरस खान विलोकत\nवारत काम कलानी धी कोटी",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#29170F",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 48.88,
+          "exitAtSeconds": 57.88
+        },
+        {
+          "role": "lyric-2",
+          "text": "काग के भाग कहा कहिए,\nहरि हाथ सों लै गयो माखन\nरोटी।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#29170F",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 60.39,
+          "exitAtSeconds": 69.39
+        }
+      ]
+    },
+    {
+      "id": "scene-4-pin-yashoda-vishwaroopa",
+      "index": 4,
+      "startSeconds": 81,
+      "endSeconds": 121.65,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-yashoda-vishwaroopa.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "मैया मेरी कब बाढेगी\nचोटी, किती बेर मोहि दूध\nपियत भई यह अजहुँ है",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4E2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 86.47,
+          "exitAtSeconds": 93.97
+        },
+        {
+          "role": "lyric-2",
+          "text": "भई यहां जबू है छोटी",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4E2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 94.96,
+          "exitAtSeconds": 99.12
+        },
+        {
+          "role": "lyric-3",
+          "text": "तू जो कहक बलकी बेनी\nजो हो है लामी मोटी",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4E2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 100.83,
+          "exitAtSeconds": 109.83
+        },
+        {
+          "role": "lyric-4",
+          "text": "काचो दूध पियावत\nमोहन देती माखन रोटी",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4E2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 110.81,
+          "exitAtSeconds": 119.81
+        }
+      ]
+    },
+    {
+      "id": "scene-5-pavan-lahar-mayur-pankh-sparsh-krishna",
+      "index": 5,
+      "startSeconds": 120.45,
+      "endSeconds": 161.7,
+      "textTone": "dark",
+      "watermarkColor": "#241914",
+      "image": {
+        "path": "public/media/darshan/pavan-lahar-mayur-pankh-sparsh-krishna.webp",
+        "objectPosition": "50% 20%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(255,249,240,0.68) 0%, rgba(255,249,240,0.32) 52%, rgba(255,249,240,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "काग के भाग कहा कहिए,\nहरि हाथ सों लै गयो माखन\nरोटी।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#1A1B32",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 122.93,
+          "exitAtSeconds": 131.93
+        },
+        {
+          "role": "lyric-2",
+          "text": "रोती",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#1A1B32",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 133.64,
+          "exitAtSeconds": 134.9
+        },
+        {
+          "role": "lyric-3",
+          "text": "खेलत खात फिरें अंगना,\nपग पैजनी बाजती पीरी कछोटी।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#1A1B32",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 135.02,
+          "exitAtSeconds": 144.02
+        },
+        {
+          "role": "lyric-4",
+          "text": "प्रुट प्रुट प्रुट लुट\nलिए प्रुट लिए्ट\nलिए्टार्वाट",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#1A1B32",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 153.05,
+          "exitAtSeconds": 159.41
+        }
+      ]
+    },
+    {
+      "id": "scene-6-clean-bhav-outro",
+      "index": 6,
+      "startSeconds": 161.1,
+      "endSeconds": 166.9,
+      "watermarkColor": "#E8C97E",
+      "background": {
+        "type": "serene-outro-void",
+        "color": "#090705",
+        "softBokehImage": {
+          "path": "public/media/darshan/pavan-lahar-mayur-pankh-sparsh-krishna.webp",
+          "opacity": 0.16,
+          "blurPx": 26,
+          "brightness": 0.5
+        }
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 150,
+        "position": "center",
+        "offsetY": -110
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkDevanagari",
+          "text": "वृन्दोपनिषद्",
+          "font": "displayDevanagari",
+          "fontSizePx": 92,
+          "color": "#FFFDF9",
+          "enterAtSeconds": 162.3
+        },
+        {
+          "role": "domainLine",
+          "text": "BHAV.VRINDOPNISHAD.IN",
+          "font": "cinematicSerif",
+          "fontSizePx": 26,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 162.9
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "slug": "braj-ki-raj-rangilo-kanh-chandrasakhi-chorus",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 203.24,
+  "alignedAt": "2026-12-25T13:11:48.045Z",
+  "cueCount": 17,
+  "canonicalMatchCount": 15,
+  "cues": [
+    {
+      "startSec": 14.5,
+      "endSec": 22,
+      "devanagari": "ब्रज की रज मैं भई क्यों न बीर।",
+      "matchedCanonical": true,
+      "similarity": 0.87
+    },
+    {
+      "startSec": 24.51,
+      "endSec": 33.51,
+      "devanagari": "ब्रज की रज मैं भई क्यों न बीर।",
+      "matchedCanonical": true,
+      "similarity": 0.81
+    },
+    {
+      "startSec": 35.58,
+      "endSec": 44.58,
+      "devanagari": "परी रहत गोकुल की डगर में उड़ उड़ लागत स्याम सरीर॥१॥",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 49.06,
+      "endSec": 58.06,
+      "devanagari": "सुर नर मुनि ब्रह्मादि दुर्लभ श्रवण सुनत बंसीवट तीर।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 61.46,
+      "endSec": 70.46,
+      "devanagari": "चन्द्रसखी भज बालकृष्ण छबि मिल गए मोहन मिट गई पीर॥२॥",
+      "matchedCanonical": true,
+      "similarity": 0.74
+    },
+    {
+      "startSec": 72.98,
+      "endSec": 74.26,
+      "devanagari": "परी रहत गोकुल की डगर में उड़ उड़ लागत स्याम सरीर॥१॥",
+      "matchedCanonical": true,
+      "similarity": 0.75
+    },
+    {
+      "startSec": 74.38,
+      "endSec": 83.18,
+      "devanagari": "ब्रज की रज मैं भई क्यों न बीर।",
+      "matchedCanonical": true,
+      "similarity": 0.88
+    },
+    {
+      "startSec": 98.48,
+      "endSec": 107.48,
+      "devanagari": "रंगीलौ रुमानी कान्ह हियरे बस्यौ।",
+      "matchedCanonical": true,
+      "similarity": 0.81
+    },
+    {
+      "startSec": 109.61,
+      "endSec": 118.61,
+      "devanagari": "रंगीलौ रुमानी कान्ह हियरे बस्यौ।",
+      "matchedCanonical": true,
+      "similarity": 0.81
+    },
+    {
+      "startSec": 123.39,
+      "endSec": 132.39,
+      "devanagari": "पीताम्बर कटि काछें काछनी, हीरा मोती जरयो माथे मुकुट कस्यौ॥",
+      "matchedCanonical": true,
+      "similarity": 0.56
+    },
+    {
+      "startSec": 133.45,
+      "endSec": 142.45,
+      "devanagari": "गहि द्रुम डार कदम तरुवर की, मंद मुसकाय म्हारी ओर हँस्यौ।",
+      "matchedCanonical": true,
+      "similarity": 0.83
+    },
+    {
+      "startSec": 145.67,
+      "endSec": 147.9,
+      "devanagari": "और हस्यों",
+      "matchedCanonical": false,
+      "similarity": 0.2
+    },
+    {
+      "startSec": 148.38,
+      "endSec": 157.38,
+      "devanagari": "चन्द्रसखी हित बालकृष्ण प्रभु, निरख दृगन म्हारो जियरो फँस्यौ॥",
+      "matchedCanonical": true,
+      "similarity": 0.71
+    },
+    {
+      "startSec": 158.4,
+      "endSec": 159.8,
+      "devanagari": "भस्यो",
+      "matchedCanonical": false,
+      "similarity": 0.13
+    },
+    {
+      "startSec": 160.04,
+      "endSec": 169.04,
+      "devanagari": "रंगीलौ रुमानी कान्ह हियरे बस्यौ।",
+      "matchedCanonical": true,
+      "similarity": 0.86
+    },
+    {
+      "startSec": 170.92,
+      "endSec": 179.92,
+      "devanagari": "रंगीलौ रुमानी कान्ह हियरे बस्यौ।",
+      "matchedCanonical": true,
+      "similarity": 0.86
+    },
+    {
+      "startSec": 183.21,
+      "endSec": 192.21,
+      "devanagari": "ब्रज की रज मैं भई क्यों न बीर।",
+      "matchedCanonical": true,
+      "similarity": 0.85
+    }
+  ]
+}

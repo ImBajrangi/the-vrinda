@@ -1,0 +1,220 @@
+{
+  "slug": "kunti-stuti-part-1",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 274.41,
+  "alignedAt": "2026-12-24T15:41:47.855Z",
+  "cueCount": 30,
+  "canonicalMatchCount": 8,
+  "cues": [
+    {
+      "startSec": 6.93,
+      "endSec": 14.4,
+      "devanagari": "नमस्ये पुरुषं त्वाद्यमीश्वरं प्रकृतेः परम् ।",
+      "matchedCanonical": true,
+      "similarity": 0.83
+    },
+    {
+      "startSec": 14.52,
+      "endSec": 19.28,
+      "devanagari": "सर्वभूताना मंतर बहिरवस्तितं",
+      "matchedCanonical": false,
+      "similarity": 0.17
+    },
+    {
+      "startSec": 19.4,
+      "endSec": 28.29,
+      "devanagari": "माया जवनिकाच्छन्न मग्न्याधोक्ष जमव्ययं मग्न्याधोक्ष",
+      "matchedCanonical": false,
+      "similarity": 0.3
+    },
+    {
+      "startSec": 28.73,
+      "endSec": 30.2,
+      "devanagari": "जमव्ययं",
+      "matchedCanonical": false,
+      "similarity": 0.12
+    },
+    {
+      "startSec": 30.47,
+      "endSec": 38.74,
+      "devanagari": "ना लक्ष से मूढ द्रशा ना तो नाट्य धरो यथा",
+      "matchedCanonical": false,
+      "similarity": 0.2
+    },
+    {
+      "startSec": 44.24,
+      "endSec": 53.24,
+      "devanagari": "तथा परमहंसाना मुनीना ममनात्मनाम भक्तियोग विधारार्थं",
+      "matchedCanonical": false,
+      "similarity": 0.29
+    },
+    {
+      "startSec": 53.92,
+      "endSec": 57.11,
+      "devanagari": "कथं पर्षे महिस्त्रियह",
+      "matchedCanonical": false,
+      "similarity": 0.21
+    },
+    {
+      "startSec": 57.23,
+      "endSec": 66.23,
+      "devanagari": "कृष्णाय वासुदेवाय देवकीनन्दनाय च, नन्दगोपकुमाराय गोविन्दाय नमो नमः ॥",
+      "matchedCanonical": true,
+      "similarity": 0.65
+    },
+    {
+      "startSec": 69.09,
+      "endSec": 76.54,
+      "devanagari": "कृष्णाय वासुदेवाय देवकीनन्दनाय च, नन्दगोपकुमाराय गोविन्दाय नमो नमः ॥",
+      "matchedCanonical": true,
+      "similarity": 0.64
+    },
+    {
+      "startSec": 81.5,
+      "endSec": 90.5,
+      "devanagari": "नमः पङ्कजनाभाय नमः पङ्कजमालिने, नमः पङ्कजनेत्राय नमस्ते पङ्कजाङ्घ्रये ॥",
+      "matchedCanonical": true,
+      "similarity": 0.64
+    },
+    {
+      "startSec": 91.79,
+      "endSec": 96.46,
+      "devanagari": "नमः पङ्कजनाभाय नमः पङ्कजमालिने, नमः पङ्कजनेत्राय नमस्ते पङ्कजाङ्घ्रये ॥",
+      "matchedCanonical": true,
+      "similarity": 0.39
+    },
+    {
+      "startSec": 97.33,
+      "endSec": 106.16,
+      "devanagari": "यथा हृशी के शखलेन, देवकी कंसेन, रुद्धाती चिरम्षु",
+      "matchedCanonical": false,
+      "similarity": 0.2
+    },
+    {
+      "startSec": 106.7,
+      "endSec": 115.65,
+      "devanagari": "चार्पिता, विवोची ताहंच, सहात्मजा विभोदो, त्वयाई",
+      "matchedCanonical": false,
+      "similarity": 0.11
+    },
+    {
+      "startSec": 116.07,
+      "endSec": 120.46,
+      "devanagari": "वनाथेन, मुहोर्विपर्गना",
+      "matchedCanonical": false,
+      "similarity": 0.16
+    },
+    {
+      "startSec": 123.73,
+      "endSec": 132.73,
+      "devanagari": "विशार महागने पुरुशादर शनाद सच्छ भाया वनवास क्रच्छत",
+      "matchedCanonical": false,
+      "similarity": 0.22
+    },
+    {
+      "startSec": 134.46,
+      "endSec": 141.46,
+      "devanagari": "हा ब्रधे म्रधे रनेक महारता स्त्रतो द्राउन्यस्त्रत",
+      "matchedCanonical": false,
+      "similarity": 0.29
+    },
+    {
+      "startSec": 141.61,
+      "endSec": 149.74,
+      "devanagari": "श्चास्महरे भिरक्षिता हा विपदह संतुता हा शवश्वत",
+      "matchedCanonical": false,
+      "similarity": 0.3
+    },
+    {
+      "startSec": 149.95,
+      "endSec": 152.8,
+      "devanagari": "तत्र तत्र जगत",
+      "matchedCanonical": false,
+      "similarity": 0.33
+    },
+    {
+      "startSec": 153.28,
+      "endSec": 161.8,
+      "devanagari": "विपदः सन्तु ताः शश्वत्तत्र तत्र जगद्गुरो, भवतो दर्शनं यत्स्यादपुनर्भवदर्शनम् ॥",
+      "matchedCanonical": true,
+      "similarity": 0.64
+    },
+    {
+      "startSec": 168.52,
+      "endSec": 176.02,
+      "devanagari": "जन्वैश्वर्यश्रुतस्री भिरेधमानमद, कुमान्नै वारहत्प्य",
+      "matchedCanonical": false,
+      "similarity": 0.23
+    },
+    {
+      "startSec": 176.18,
+      "endSec": 180.38,
+      "devanagari": "भिधात्म, वैत्वामकिंचन गोचरं,",
+      "matchedCanonical": false,
+      "similarity": 0.21
+    },
+    {
+      "startSec": 180.5,
+      "endSec": 188.6,
+      "devanagari": "नमोऽकिञ्चनवित्ताय निवृत्तगुणवृत्तये, आत्मारामाय शान्ताय कैवल्यपतये नमः ॥",
+      "matchedCanonical": true,
+      "similarity": 0.63
+    },
+    {
+      "startSec": 188.79,
+      "endSec": 193.42,
+      "devanagari": "नमोऽकिञ्चनवित्ताय निवृत्तगुणवृत्तये, आत्मारामाय शान्ताय कैवल्यपतये नमः ॥",
+      "matchedCanonical": true,
+      "similarity": 0.55
+    },
+    {
+      "startSec": 205.56,
+      "endSec": 214.06,
+      "devanagari": "मन्नेत्वां कालमीशानम नादिनिधनम् विभुं समंचरंतम्",
+      "matchedCanonical": false,
+      "similarity": 0.27
+    },
+    {
+      "startSec": 214.18,
+      "endSec": 218.7,
+      "devanagari": "सर्वत्रभुतानाम् यनिथरकली",
+      "matchedCanonical": false,
+      "similarity": 0.19
+    },
+    {
+      "startSec": 219.16,
+      "endSec": 228.16,
+      "devanagari": "नवेदकश्चित भगवंश्चि केशितम् तवेहमानस्यन नाम विडंबनम्",
+      "matchedCanonical": false,
+      "similarity": 0.29
+    },
+    {
+      "startSec": 230.82,
+      "endSec": 239.82,
+      "devanagari": "नायस्यकस्चित्धई तोस्ति कर्हिचित्वेश्यस्च यस्मिन्",
+      "matchedCanonical": false,
+      "similarity": 0.16
+    },
+    {
+      "startSec": 240.54,
+      "endSec": 243.8,
+      "devanagari": "विशमामच नना",
+      "matchedCanonical": false,
+      "similarity": 0.17
+    },
+    {
+      "startSec": 251.66,
+      "endSec": 259.16,
+      "devanagari": "जन्मकर्मचविष्वात्मन जस्याकर्तुरात्मन पिर्यंगाशिशुयादहसु",
+      "matchedCanonical": false,
+      "similarity": 0.28
+    },
+    {
+      "startSec": 259.89,
+      "endSec": 262.8,
+      "devanagari": "तदत्यंतविदंवनं",
+      "matchedCanonical": false,
+      "similarity": 0.15
+    }
+  ]
+}

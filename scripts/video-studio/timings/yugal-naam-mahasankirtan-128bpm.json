@@ -1,0 +1,157 @@
+{
+  "slug": "yugal-naam-mahasankirtan-128bpm",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 227.2,
+  "alignedAt": "2026-12-25T13:00:56.593Z",
+  "cueCount": 21,
+  "canonicalMatchCount": 19,
+  "cues": [
+    {
+      "startSec": 15.26,
+      "endSec": 22.76,
+      "devanagari": "जय राधे जय कृष्ण जय वृन्दावन,",
+      "matchedCanonical": true,
+      "similarity": 0.54
+    },
+    {
+      "startSec": 30.36,
+      "endSec": 39.36,
+      "devanagari": "श्री राधा वल्लभ श्री हरिवंश॥",
+      "matchedCanonical": true,
+      "similarity": 0.75
+    },
+    {
+      "startSec": 43.2,
+      "endSec": 44.88,
+      "devanagari": "हरी वन्ष",
+      "matchedCanonical": false,
+      "similarity": 0.25
+    },
+    {
+      "startSec": 53.56,
+      "endSec": 61.06,
+      "devanagari": "राधे श्याम राधे श्याम राधे राधे श्याम,",
+      "matchedCanonical": true,
+      "similarity": 0.79
+    },
+    {
+      "startSec": 61.24,
+      "endSec": 67.31,
+      "devanagari": "श्यामा श्याम श्यामा श्याम प्यारी प्यारे श्याम।",
+      "matchedCanonical": true,
+      "similarity": 0.66
+    },
+    {
+      "startSec": 67.6,
+      "endSec": 76.6,
+      "devanagari": "जय राधे जय कृष्ण जय वृन्दावन,",
+      "matchedCanonical": true,
+      "similarity": 0.53
+    },
+    {
+      "startSec": 78.82,
+      "endSec": 87.82,
+      "devanagari": "तेरे चरणों में प्राण समपूं मैं, राधे राधे श्री राधे राधे॥",
+      "matchedCanonical": true,
+      "similarity": 0.5
+    },
+    {
+      "startSec": 99.12,
+      "endSec": 108.12,
+      "devanagari": "लाड़िली लाल की जै जै बोलो, बांके बिहारी की जै जै बोलो,",
+      "matchedCanonical": true,
+      "similarity": 0.73
+    },
+    {
+      "startSec": 112.32,
+      "endSec": 119.34,
+      "devanagari": "लाड़िली लाल की जै जै बोलो, बांके बिहारी की जै जै बोलो,",
+      "matchedCanonical": true,
+      "similarity": 0.86
+    },
+    {
+      "startSec": 119.55,
+      "endSec": 127.22,
+      "devanagari": "बरसाने वाली की जै जै बोलो, नंदलाल की जै जै बोलो।",
+      "matchedCanonical": true,
+      "similarity": 0.93
+    },
+    {
+      "startSec": 127.44,
+      "endSec": 133.81,
+      "devanagari": "राधे श्याम राधे श्याम राधे राधे श्याम,",
+      "matchedCanonical": true,
+      "similarity": 0.55
+    },
+    {
+      "startSec": 134.03,
+      "endSec": 141.22,
+      "devanagari": "राधे श्याम राधे श्याम राधे राधे श्याम,",
+      "matchedCanonical": true,
+      "similarity": 0.55
+    },
+    {
+      "startSec": 141.58,
+      "endSec": 148.19,
+      "devanagari": "श्री राधा वल्लभ श्री हरिवंश॥",
+      "matchedCanonical": true,
+      "similarity": 0.87
+    },
+    {
+      "startSec": 148.94,
+      "endSec": 154.65,
+      "devanagari": "जय राधे जय कृष्ण जय वृन्दावन,",
+      "matchedCanonical": true,
+      "similarity": 0.55
+    },
+    {
+      "startSec": 155.33,
+      "endSec": 164.33,
+      "devanagari": "हे राधे हे राधे हे राधे मेरी राधे, अब तो दर्श दिखाओ श्यामा प्यारी,",
+      "matchedCanonical": true,
+      "similarity": 0.91
+    },
+    {
+      "startSec": 166.29,
+      "endSec": 175.02,
+      "devanagari": "तेरे चरणों में प्राण समपूं मैं, राधे राधे श्री राधे राधे॥",
+      "matchedCanonical": true,
+      "similarity": 0.62
+    },
+    {
+      "startSec": 175.14,
+      "endSec": 181.5,
+      "devanagari": "राधे श्याम राधे श्याम राधे राधे श्याम,",
+      "matchedCanonical": true,
+      "similarity": 0.67
+    },
+    {
+      "startSec": 182.51,
+      "endSec": 191.51,
+      "devanagari": "राधे राधे राधे जै जै श्री राधे, जै जै श्री राधे,",
+      "matchedCanonical": false,
+      "similarity": 0.35
+    },
+    {
+      "startSec": 193,
+      "endSec": 200.04,
+      "devanagari": "जय राधे जय कृष्ण जय वृन्दावन,",
+      "matchedCanonical": true,
+      "similarity": 0.5
+    },
+    {
+      "startSec": 200.59,
+      "endSec": 208.26,
+      "devanagari": "श्री राधा वल्लभ श्री हरिवंश॥",
+      "matchedCanonical": true,
+      "similarity": 0.7
+    },
+    {
+      "startSec": 208.51,
+      "endSec": 215.04,
+      "devanagari": "राधे श्याम राधे श्याम राधे राधे श्याम,",
+      "matchedCanonical": true,
+      "similarity": 0.66
+    }
+  ]
+}

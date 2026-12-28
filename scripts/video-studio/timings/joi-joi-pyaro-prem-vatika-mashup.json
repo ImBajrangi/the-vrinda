@@ -1,0 +1,157 @@
+{
+  "slug": "joi-joi-pyaro-prem-vatika-mashup",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 259.17,
+  "alignedAt": "2026-12-25T10:44:19.683Z",
+  "cueCount": 21,
+  "canonicalMatchCount": 21,
+  "cues": [
+    {
+      "startSec": 17.68,
+      "endSec": 25.06,
+      "devanagari": "प्रेम अयनि श्री राधिका, प्रेम-बरन नंदनन्द।",
+      "matchedCanonical": true,
+      "similarity": 0.87
+    },
+    {
+      "startSec": 25.18,
+      "endSec": 31.98,
+      "devanagari": "प्रेम-वाटिका के दोऊ, माली मालिन द्वन्द्व॥१॥",
+      "matchedCanonical": true,
+      "similarity": 0.83
+    },
+    {
+      "startSec": 32.93,
+      "endSec": 39.69,
+      "devanagari": "प्रेम-प्रेम सब कोउ कहत, प्रेम न जानत कोय।",
+      "matchedCanonical": true,
+      "similarity": 0.68
+    },
+    {
+      "startSec": 40.17,
+      "endSec": 43.91,
+      "devanagari": "प्रेम-प्रेम सब कोउ कहत, प्रेम न जानत कोय।",
+      "matchedCanonical": true,
+      "similarity": 0.56
+    },
+    {
+      "startSec": 44.98,
+      "endSec": 51.54,
+      "devanagari": "जो जन जानै प्रेम तो, मरै जगत क्यौं रोय॥२॥",
+      "matchedCanonical": true,
+      "similarity": 0.92
+    },
+    {
+      "startSec": 51.71,
+      "endSec": 56.02,
+      "devanagari": "जो जन जानै प्रेम तो, मरै जगत क्यौं रोय॥२॥",
+      "matchedCanonical": true,
+      "similarity": 0.58
+    },
+    {
+      "startSec": 68.94,
+      "endSec": 76.44,
+      "devanagari": "जोई-जोई प्यारौ करै सोई मोहि भावै,",
+      "matchedCanonical": true,
+      "similarity": 0.94
+    },
+    {
+      "startSec": 76.66,
+      "endSec": 81.9,
+      "devanagari": "जोई-जोई प्यारौ करै सोई मोहि भावै,",
+      "matchedCanonical": true,
+      "similarity": 0.83
+    },
+    {
+      "startSec": 82.53,
+      "endSec": 91.53,
+      "devanagari": "भावै मोहि जोई सोई-सोई करैं प्यारे।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 94.57,
+      "endSec": 103.57,
+      "devanagari": "मोकों तौ भावती ठौर प्यारे के नैनन में,",
+      "matchedCanonical": true,
+      "similarity": 0.96
+    },
+    {
+      "startSec": 107.43,
+      "endSec": 116.43,
+      "devanagari": "प्यारौ भयौ चाहै मेरे नैनन के तारे॥",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 118.88,
+      "endSec": 125.88,
+      "devanagari": "मेरे तन मन प्राण हूँ ते प्रीतम प्रिय,",
+      "matchedCanonical": true,
+      "similarity": 0.77
+    },
+    {
+      "startSec": 126.47,
+      "endSec": 131.64,
+      "devanagari": "अपने कोटिक प्राण प्रीतम मोसों हारे।",
+      "matchedCanonical": true,
+      "similarity": 0.97
+    },
+    {
+      "startSec": 131.81,
+      "endSec": 140.81,
+      "devanagari": "हित हरिवंश हंस-हंसिनी साँवल-गौर,",
+      "matchedCanonical": true,
+      "similarity": 0.85
+    },
+    {
+      "startSec": 143.15,
+      "endSec": 152.15,
+      "devanagari": "कहौ कौन करै जल-तरंगनि न्यारे॥",
+      "matchedCanonical": true,
+      "similarity": 0.83
+    },
+    {
+      "startSec": 180.14,
+      "endSec": 187.64,
+      "devanagari": "या लकुटी अरु कामरिया पर राज तिहूँ पुर को तजि डारौं।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 188.23,
+      "endSec": 197.23,
+      "devanagari": "आठहुँ सिद्धि नवौ निधि के सुख नंद की गाइ चराइ बिसारौं॥",
+      "matchedCanonical": true,
+      "similarity": 0.77
+    },
+    {
+      "startSec": 200.05,
+      "endSec": 209.05,
+      "devanagari": "रसखान कबौं इन आँखिन सौं ब्रज के बन बाग तड़ाग निहारौं।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 211.81,
+      "endSec": 220.81,
+      "devanagari": "कोटिक कलधौत के धाम करील के कुंजन ऊपर वारौं॥",
+      "matchedCanonical": true,
+      "similarity": 0.89
+    },
+    {
+      "startSec": 223.55,
+      "endSec": 232.55,
+      "devanagari": "प्रेम अयनि श्री राधिका, प्रेम-बरन नंदनन्द।",
+      "matchedCanonical": true,
+      "similarity": 0.82
+    },
+    {
+      "startSec": 236.12,
+      "endSec": 245.12,
+      "devanagari": "जोई-जोई प्यारौ करै सोई मोहि भावै,",
+      "matchedCanonical": true,
+      "similarity": 0.85
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "slug": "hamarein-mayi-radha-naam-ki-tek-mahakirtan",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 224.32,
+  "alignedAt": "2026-12-25T12:59:11.272Z",
+  "cueCount": 18,
+  "canonicalMatchCount": 17,
+  "cues": [
+    {
+      "startSec": 19.28,
+      "endSec": 26.78,
+      "devanagari": "हमारैं माई राधा नाम की टेक।",
+      "matchedCanonical": true,
+      "similarity": 0.98
+    },
+    {
+      "startSec": 35.64,
+      "endSec": 43.14,
+      "devanagari": "हमारैं माई राधा नाम की टेक।",
+      "matchedCanonical": true,
+      "similarity": 0.83
+    },
+    {
+      "startSec": 43.47,
+      "endSec": 47.22,
+      "devanagari": "राधे राधे श्री राधे राधे॥",
+      "matchedCanonical": true,
+      "similarity": 0.94
+    },
+    {
+      "startSec": 47.59,
+      "endSec": 56.58,
+      "devanagari": "श्रीराधा के नाम की रटना रखै जो नित्त।",
+      "matchedCanonical": true,
+      "similarity": 1.03
+    },
+    {
+      "startSec": 57.6,
+      "endSec": 64.86,
+      "devanagari": "रूप माधुरी तासु को सहजहि थिर हो चित्त॥",
+      "matchedCanonical": true,
+      "similarity": 1.03
+    },
+    {
+      "startSec": 65.16,
+      "endSec": 73.64,
+      "devanagari": "राधा नाम उचारत मुख ते जद्यपि ललित अनेक।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 73.76,
+      "endSec": 81.68,
+      "devanagari": "हमारैं माई राधा नाम की टेक।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 82.02,
+      "endSec": 88.68,
+      "devanagari": "राधे राधे श्री राधे राधे॥",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 115.36,
+      "endSec": 122.86,
+      "devanagari": "राधा नाम होहिं जिहिं ग्रन्थहि पढ़त और नहीं नेक॥",
+      "matchedCanonical": true,
+      "similarity": 0.9
+    },
+    {
+      "startSec": 123.11,
+      "endSec": 131.58,
+      "devanagari": "राधा नाम सुनैं निजु श्रवननि कहै जु कोउ कितेक।",
+      "matchedCanonical": true,
+      "similarity": 0.98
+    },
+    {
+      "startSec": 131.86,
+      "endSec": 138.06,
+      "devanagari": "राधे राधे श्री राधे राधे॥",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 138.18,
+      "endSec": 147.18,
+      "devanagari": "हमारैं माई राधा नाम की टेक।",
+      "matchedCanonical": true,
+      "similarity": 0.82
+    },
+    {
+      "startSec": 147.58,
+      "endSec": 156.24,
+      "devanagari": "राधा नाम जपैं हम निशिदिन और दिए सब छेक॥",
+      "matchedCanonical": true,
+      "similarity": 0.89
+    },
+    {
+      "startSec": 156.54,
+      "endSec": 165.54,
+      "devanagari": "अली किशोरी राधा गावैं लीनौं व्रत यह एक।",
+      "matchedCanonical": true,
+      "similarity": 0.99
+    },
+    {
+      "startSec": 167.64,
+      "endSec": 176.64,
+      "devanagari": "राधे राधे श्री राधे राधे॥",
+      "matchedCanonical": true,
+      "similarity": 0.67
+    },
+    {
+      "startSec": 179.66,
+      "endSec": 188.66,
+      "devanagari": "हमारैं माई राधा नाम की टेक।",
+      "matchedCanonical": true,
+      "similarity": 0.78
+    },
+    {
+      "startSec": 213.78,
+      "endSec": 221.27,
+      "devanagari": "राधे राधे श्री राधे राधे॥",
+      "matchedCanonical": true,
+      "similarity": 0.81
+    },
+    {
+      "startSec": 221.39,
+      "endSec": 223.45,
+      "devanagari": "हुआ हुआ हुआ हुआ है",
+      "matchedCanonical": false,
+      "similarity": 0.06
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "slug": "shyama-ju-ke-charnan-ki-balihari",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 214.45,
+  "alignedAt": "2026-12-25T10:27:29.237Z",
+  "cueCount": 17,
+  "canonicalMatchCount": 17,
+  "cues": [
+    {
+      "startSec": 16.1,
+      "endSec": 23.6,
+      "devanagari": "स्यामा जू के चरणनि की बलिहारी।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 23.93,
+      "endSec": 32.93,
+      "devanagari": "स्यामा जू के चरणनि की बलिहारी।",
+      "matchedCanonical": true,
+      "similarity": 0.96
+    },
+    {
+      "startSec": 40.86,
+      "endSec": 48.36,
+      "devanagari": "जे हैं बसत किशोर लाल के, प्राणनि मध्य सदा री॥",
+      "matchedCanonical": true,
+      "similarity": 0.84
+    },
+    {
+      "startSec": 48.85,
+      "endSec": 57.85,
+      "devanagari": "जे हैं बसत किशोर लाल के, प्राणनि मध्य सदा री॥",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 60.85,
+      "endSec": 69.85,
+      "devanagari": "स्यामा जू के चरणनि की बलिहारी।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 94.2,
+      "endSec": 101.58,
+      "devanagari": "विहरत कुसुम पराग लगत जब, पीत वसन लै झारत।",
+      "matchedCanonical": true,
+      "similarity": 0.79
+    },
+    {
+      "startSec": 101.7,
+      "endSec": 106.36,
+      "devanagari": "लुठत मयूर चंद्रिका तिन पर, अद्भुत छबिहि निहारत॥",
+      "matchedCanonical": true,
+      "similarity": 0.65
+    },
+    {
+      "startSec": 106.85,
+      "endSec": 115.85,
+      "devanagari": "लुठत मयूर चंद्रिका तिन पर, अद्भुत छबिहि निहारत॥",
+      "matchedCanonical": true,
+      "similarity": 0.39
+    },
+    {
+      "startSec": 125.86,
+      "endSec": 133.36,
+      "devanagari": "स्यामा जू के चरणनि की बलिहारी।",
+      "matchedCanonical": true,
+      "similarity": 0.58
+    },
+    {
+      "startSec": 147.64,
+      "endSec": 155.14,
+      "devanagari": "जावक चित्र बनाइ सँवारत, करनि सफल तब मानत।",
+      "matchedCanonical": true,
+      "similarity": 0.5
+    },
+    {
+      "startSec": 155.47,
+      "endSec": 160.2,
+      "devanagari": "जावक चित्र बनाइ सँवारत, करनि सफल तब मानत।",
+      "matchedCanonical": true,
+      "similarity": 0.85
+    },
+    {
+      "startSec": 160.69,
+      "endSec": 167.08,
+      "devanagari": "हित ध्रुव ते दुर्लभ सबहिनु तें, रसिक मरम पै जानत॥७२॥",
+      "matchedCanonical": true,
+      "similarity": 0.61
+    },
+    {
+      "startSec": 167.57,
+      "endSec": 172.26,
+      "devanagari": "हित ध्रुव ते दुर्लभ सबहिनु तें, रसिक मरम पै जानत॥७२॥",
+      "matchedCanonical": true,
+      "similarity": 0.83
+    },
+    {
+      "startSec": 172.73,
+      "endSec": 181.73,
+      "devanagari": "स्यामा जू के चरणनि की बलिहारी।",
+      "matchedCanonical": true,
+      "similarity": 0.76
+    },
+    {
+      "startSec": 183.93,
+      "endSec": 190.22,
+      "devanagari": "स्यामा जू के चरणनि की बलिहारी।",
+      "matchedCanonical": true,
+      "similarity": 0.44
+    },
+    {
+      "startSec": 190.61,
+      "endSec": 197.02,
+      "devanagari": "स्यामा जू के चरणनि की बलिहारी।",
+      "matchedCanonical": true,
+      "similarity": 0.76
+    },
+    {
+      "startSec": 197.37,
+      "endSec": 203.78,
+      "devanagari": "स्यामा जू के चरणनि की बलिहारी।",
+      "matchedCanonical": true,
+      "similarity": 0.44
+    }
+  ]
+}

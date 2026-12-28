@@ -1,0 +1,171 @@
+{
+  "slug": "din-dulah-mero-kunwar-kanhaiya",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 218.53,
+  "alignedAt": "2026-12-24T15:55:12.990Z",
+  "cueCount": 23,
+  "canonicalMatchCount": 22,
+  "cues": [
+    {
+      "startSec": 18.92,
+      "endSec": 26.42,
+      "devanagari": "दिन दूलह मेरो कुँवर कन्हैया।",
+      "matchedCanonical": true,
+      "similarity": 0.79
+    },
+    {
+      "startSec": 26.79,
+      "endSec": 32.89,
+      "devanagari": "दिन दूलह मेरो कुँवर कन्हैया।",
+      "matchedCanonical": true,
+      "similarity": 0.61
+    },
+    {
+      "startSec": 33.29,
+      "endSec": 39.6,
+      "devanagari": "दिन दूलह मेरो कुँवर कन्हैया।",
+      "matchedCanonical": true,
+      "similarity": 0.61
+    },
+    {
+      "startSec": 39.85,
+      "endSec": 45.84,
+      "devanagari": "नितप्रति सखा सिंगार सँवारत, नित आरती उतारति मैया॥",
+      "matchedCanonical": true,
+      "similarity": 0.73
+    },
+    {
+      "startSec": 46.2,
+      "endSec": 52.18,
+      "devanagari": "नितप्रति सखा सिंगार सँवारत, नित आरती उतारति मैया॥",
+      "matchedCanonical": true,
+      "similarity": 0.84
+    },
+    {
+      "startSec": 52.36,
+      "endSec": 61.36,
+      "devanagari": "नितप्रति सखा सिंगार सँवारत, नित आरती उतारति मैया॥",
+      "matchedCanonical": true,
+      "similarity": 0.83
+    },
+    {
+      "startSec": 64.67,
+      "endSec": 73.67,
+      "devanagari": "नितप्रति गीत बाद्यमंगल धुनि, नित सुर मुनिवर बिरद कहैया।",
+      "matchedCanonical": true,
+      "similarity": 0.92
+    },
+    {
+      "startSec": 75.54,
+      "endSec": 76.94,
+      "devanagari": "नितप्रति गीत बाद्यमंगल धुनि, नित सुर मुनिवर बिरद कहैया।",
+      "matchedCanonical": true,
+      "similarity": 0.76
+    },
+    {
+      "startSec": 77.09,
+      "endSec": 86.09,
+      "devanagari": "दिन दूलह मेरो कुँवर कन्हैया।",
+      "matchedCanonical": true,
+      "similarity": 0.53
+    },
+    {
+      "startSec": 89.07,
+      "endSec": 94.8,
+      "devanagari": "दिन दूलह मेरो कुँवर कन्हैया।",
+      "matchedCanonical": true,
+      "similarity": 0.73
+    },
+    {
+      "startSec": 95.11,
+      "endSec": 100.8,
+      "devanagari": "दिन दूलह मेरो कुँवर कन्हैया।",
+      "matchedCanonical": true,
+      "similarity": 0.73
+    },
+    {
+      "startSec": 100.92,
+      "endSec": 109.92,
+      "devanagari": "सिरपर श्रीब्रजराज राजबित, तैसेई ढिग बलनिधि बल भैया॥",
+      "matchedCanonical": true,
+      "similarity": 0.83
+    },
+    {
+      "startSec": 112.79,
+      "endSec": 114.11,
+      "devanagari": "सिरपर श्रीब्रजराज राजबित, तैसेई ढिग बलनिधि बल भैया॥",
+      "matchedCanonical": true,
+      "similarity": 0.75
+    },
+    {
+      "startSec": 114.23,
+      "endSec": 123.23,
+      "devanagari": "सिरपर श्रीब्रजराज राजबित, तैसेई ढिग बलनिधि बल भैया॥",
+      "matchedCanonical": true,
+      "similarity": 0.83
+    },
+    {
+      "startSec": 125.52,
+      "endSec": 126.62,
+      "devanagari": "सिरपर श्रीब्रजराज राजबित, तैसेई ढिग बलनिधि बल भैया॥",
+      "matchedCanonical": true,
+      "similarity": 0.75
+    },
+    {
+      "startSec": 126.74,
+      "endSec": 135.64,
+      "devanagari": "नितप्रति रासबिलास ब्याहबिधि, नित सुर-तिय सुमननि बरसैया।",
+      "matchedCanonical": true,
+      "similarity": 0.77
+    },
+    {
+      "startSec": 135.88,
+      "endSec": 144.88,
+      "devanagari": "नितप्रति रासबिलास ब्याहबिधि, नित सुर-तिय सुमननि बरसैया।",
+      "matchedCanonical": true,
+      "similarity": 0.82
+    },
+    {
+      "startSec": 145.76,
+      "endSec": 147.48,
+      "devanagari": "निपरसया",
+      "matchedCanonical": false,
+      "similarity": 0.21
+    },
+    {
+      "startSec": 147.85,
+      "endSec": 156.85,
+      "devanagari": "नित नव नव आनंद बारिनिधि, नित ही गदाधर लेत बलैया॥",
+      "matchedCanonical": true,
+      "similarity": 0.99
+    },
+    {
+      "startSec": 160.91,
+      "endSec": 169.32,
+      "devanagari": "नित नव नव आनंद बारिनिधि, नित ही गदाधर लेत बलैया॥",
+      "matchedCanonical": true,
+      "similarity": 0.59
+    },
+    {
+      "startSec": 176.2,
+      "endSec": 183.7,
+      "devanagari": "दिन दूलह मेरो कुँवर कन्हैया।",
+      "matchedCanonical": true,
+      "similarity": 0.73
+    },
+    {
+      "startSec": 184.22,
+      "endSec": 193.22,
+      "devanagari": "दिन दूलह मेरो कुँवर कन्हैया।",
+      "matchedCanonical": true,
+      "similarity": 0.73
+    },
+    {
+      "startSec": 194.27,
+      "endSec": 200.16,
+      "devanagari": "दिन दूलह मेरो कुँवर कन्हैया।",
+      "matchedCanonical": true,
+      "similarity": 0.73
+    }
+  ]
+}

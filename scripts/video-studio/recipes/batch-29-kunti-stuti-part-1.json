@@ -1,0 +1,865 @@
+{
+  "project": "batch-kunti-stuti-part-1",
+  "mood": "prabhat",
+  "alignmentSource": "whisper-cpp-large-v3-turbo-metal",
+  "title": "वृन्दोपनिषद् — कुन्ती स्तुति (भाग १ · श्लोक १८–३०) • राग देश",
+  "brand": {
+    "nameDevanagari": "वृन्दोपनिषद्",
+    "nameLatin": "VRINDOPNISHAD",
+    "motto": "वृन्दावन नित्य निकुंज रस",
+    "url": "BHAV.VRINDOPNISHAD.IN",
+    "officialLogoPath": "public/assets/icons/official-logo.svg"
+  },
+  "specs": {
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": "16:9",
+    "anamorphicLetterbox": {
+      "enabled": false,
+      "barHeightPx": 0,
+      "activeWidth": 1920,
+      "activeHeight": 1080,
+      "barColor": "#000000"
+    },
+    "fps": 24,
+    "durationSeconds": 283,
+    "totalFrames": 6792,
+    "cinemaStyle": "classic",
+    "ragaWhisper": "",
+    "watermark": {
+      "logoPath": "public/assets/icons/official-logo.svg",
+      "text": "वृन्दोपनिषद्",
+      "position": "top-left-inside-active-frame",
+      "borderless": true,
+      "topPx": 32,
+      "leftPx": 40,
+      "inkColorOnLight": "#241914",
+      "inkColorOnDark": "#FFF4E0",
+      "opacity": 0.62,
+      "alwaysVisibleOnScenes": true
+    }
+  },
+  "typography": {
+    "displayDevanagari": {
+      "fontFamily": "'Rozha One', 'Noto Serif Devanagari', serif",
+      "googleFont": "Rozha+One"
+    },
+    "verseDevanagari": {
+      "fontFamily": "'Laila', 'Noto Serif Devanagari', serif",
+      "googleFont": "Laila:wght@400;500;600;700",
+      "fontSizeRangePx": [
+        46,
+        50
+      ]
+    },
+    "cinematicSerif": {
+      "fontFamily": "'Cinzel', 'Playfair Display', Georgia, serif",
+      "googleFont": "Cinzel:wght@400;500;600"
+    }
+  },
+  "globalEffects": {
+    "filmGrain": {
+      "enabled": false
+    },
+    "dustParticles": {
+      "enabled": false
+    },
+    "foregroundBlurredFoliage": {
+      "enabled": false
+    },
+    "shiningJugnus": {
+      "enabled": true,
+      "mode": "subtle-screen-glints",
+      "count": 5,
+      "blendMode": "screen",
+      "coreColor": "#FFF8DC",
+      "haloColors": [
+        "rgba(254, 240, 138, 0.52)",
+        "rgba(245, 180, 60, 0.16)",
+        "rgba(245, 180, 60, 0)"
+      ],
+      "sizePxRange": [
+        2,
+        4.5
+      ],
+      "daylightSuppression": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    },
+    "driftingLeavesAndPetals": {
+      "enabled": true,
+      "count": 4,
+      "types": [
+        "lotus-petal"
+      ],
+      "colors": [
+        "#FDE68A",
+        "#E2E8F0"
+      ],
+      "opacityRange": [
+        0.16,
+        0.28
+      ],
+      "noGiantBlobs": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    }
+  },
+  "audio": {
+    "primaryTrack": {
+      "path": "public/audio/albums/kunti-stuti-part-1-desh.mp3",
+      "trackStartOffsetSeconds": 0,
+      "timelineStartSeconds": 3.4,
+      "timelineEndSeconds": 277.8,
+      "gain": 0.94,
+      "fadeInSeconds": 0.35,
+      "fadeOutSeconds": 1.8
+    }
+  },
+  "cues": [
+    {
+      "id": "cue-01",
+      "startSec": 10.33,
+      "endSec": 17.8,
+      "devanagari": "नमस्ये पुरुषं त्वाद्यमीश्वरं\nप्रकृतेः परम् ।"
+    },
+    {
+      "id": "cue-02",
+      "startSec": 17.92,
+      "endSec": 22.68,
+      "devanagari": "सर्वभूताना मंतर\nबहिरवस्तितं"
+    },
+    {
+      "id": "cue-03",
+      "startSec": 22.8,
+      "endSec": 31.69,
+      "devanagari": "माया जवनिकाच्छन्न\nमग्न्याधोक्ष जमव्ययं\nमग्न्याधोक्ष"
+    },
+    {
+      "id": "cue-04",
+      "startSec": 32.13,
+      "endSec": 33.6,
+      "devanagari": "जमव्ययं"
+    },
+    {
+      "id": "cue-05",
+      "startSec": 33.87,
+      "endSec": 42.14,
+      "devanagari": "ना लक्ष से मूढ द्रशा\nना तो नाट्य धरो यथा"
+    },
+    {
+      "id": "cue-06",
+      "startSec": 47.64,
+      "endSec": 56.64,
+      "devanagari": "तथा परमहंसाना मुनीना\nममनात्मनाम भक्तियोग\nविधारार्थं"
+    },
+    {
+      "id": "cue-07",
+      "startSec": 57.32,
+      "endSec": 60.51,
+      "devanagari": "कथं पर्षे महिस्त्रियह"
+    },
+    {
+      "id": "cue-08",
+      "startSec": 60.63,
+      "endSec": 69.63,
+      "devanagari": "कृष्णाय वासुदेवाय\nदेवकीनन्दनाय च,\nनन्दगोपकुमाराय"
+    },
+    {
+      "id": "cue-09",
+      "startSec": 72.49,
+      "endSec": 79.94,
+      "devanagari": "कृष्णाय वासुदेवाय\nदेवकीनन्दनाय च,\nनन्दगोपकुमाराय"
+    },
+    {
+      "id": "cue-10",
+      "startSec": 84.9,
+      "endSec": 93.9,
+      "devanagari": "नमः पङ्कजनाभाय नमः\nपङ्कजमालिने, नमः\nपङ्कजनेत्राय नमस्ते"
+    },
+    {
+      "id": "cue-11",
+      "startSec": 95.19,
+      "endSec": 99.86,
+      "devanagari": "नमः पङ्कजनाभाय नमः\nपङ्कजमालिने, नमः\nपङ्कजनेत्राय नमस्ते"
+    },
+    {
+      "id": "cue-12",
+      "startSec": 100.73,
+      "endSec": 109.56,
+      "devanagari": "यथा हृशी के शखलेन, देवकी\nकंसेन, रुद्धाती चिरम्षु"
+    },
+    {
+      "id": "cue-13",
+      "startSec": 110.1,
+      "endSec": 119.05,
+      "devanagari": "चार्पिता, विवोची ताहंच,\nसहात्मजा विभोदो, त्वयाई"
+    },
+    {
+      "id": "cue-14",
+      "startSec": 119.47,
+      "endSec": 123.86,
+      "devanagari": "वनाथेन, मुहोर्विपर्गना"
+    },
+    {
+      "id": "cue-15",
+      "startSec": 127.13,
+      "endSec": 136.13,
+      "devanagari": "विशार महागने पुरुशादर\nशनाद सच्छ भाया वनवास\nक्रच्छत"
+    },
+    {
+      "id": "cue-16",
+      "startSec": 137.86,
+      "endSec": 144.86,
+      "devanagari": "हा ब्रधे म्रधे रनेक\nमहारता स्त्रतो\nद्राउन्यस्त्रत"
+    },
+    {
+      "id": "cue-17",
+      "startSec": 145.01,
+      "endSec": 153.14,
+      "devanagari": "श्चास्महरे भिरक्षिता हा\nविपदह संतुता हा शवश्वत"
+    },
+    {
+      "id": "cue-18",
+      "startSec": 153.35,
+      "endSec": 156.2,
+      "devanagari": "तत्र तत्र जगत"
+    },
+    {
+      "id": "cue-19",
+      "startSec": 156.68,
+      "endSec": 165.2,
+      "devanagari": "विपदः सन्तु ताः\nशश्वत्तत्र तत्र\nजगद्गुरो, भवतो दर्शनं"
+    },
+    {
+      "id": "cue-20",
+      "startSec": 171.92,
+      "endSec": 179.42,
+      "devanagari": "जन्वैश्वर्यश्रुतस्री\nभिरेधमानमद, कुमान्नै\nवारहत्प्य"
+    },
+    {
+      "id": "cue-21",
+      "startSec": 179.58,
+      "endSec": 183.78,
+      "devanagari": "भिधात्म,\nवैत्वामकिंचन गोचरं,"
+    },
+    {
+      "id": "cue-22",
+      "startSec": 183.9,
+      "endSec": 192,
+      "devanagari": "नमोऽकिञ्चनवित्ताय\nनिवृत्तगुणवृत्तये,\nआत्मारामाय शान्ताय"
+    },
+    {
+      "id": "cue-23",
+      "startSec": 192.19,
+      "endSec": 196.82,
+      "devanagari": "नमोऽकिञ्चनवित्ताय\nनिवृत्तगुणवृत्तये,\nआत्मारामाय शान्ताय"
+    },
+    {
+      "id": "cue-24",
+      "startSec": 208.96,
+      "endSec": 217.46,
+      "devanagari": "मन्नेत्वां कालमीशानम\nनादिनिधनम् विभुं समंचरंतम्"
+    },
+    {
+      "id": "cue-25",
+      "startSec": 217.58,
+      "endSec": 222.1,
+      "devanagari": "सर्वत्रभुतानाम्\nयनिथरकली"
+    },
+    {
+      "id": "cue-26",
+      "startSec": 222.56,
+      "endSec": 231.56,
+      "devanagari": "नवेदकश्चित भगवंश्चि\nकेशितम् तवेहमानस्यन नाम\nविडंबनम्"
+    },
+    {
+      "id": "cue-27",
+      "startSec": 234.22,
+      "endSec": 243.22,
+      "devanagari": "नायस्यकस्चित्धई तोस्ति\nकर्हिचित्वेश्यस्च यस्मिन्"
+    },
+    {
+      "id": "cue-28",
+      "startSec": 243.94,
+      "endSec": 247.2,
+      "devanagari": "विशमामच नना"
+    },
+    {
+      "id": "cue-29",
+      "startSec": 255.06,
+      "endSec": 262.56,
+      "devanagari": "जन्मकर्मचविष्वात्मन\nजस्याकर्तुरात्मन\nपिर्यंगाशिशुयादहसु"
+    },
+    {
+      "id": "cue-30",
+      "startSec": 263.29,
+      "endSec": 266.2,
+      "devanagari": "तदत्यंतविदंवनं"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-1-official-logo-intro",
+      "index": 1,
+      "startSeconds": 0,
+      "endSeconds": 3.8,
+      "background": {
+        "type": "pure-void-black",
+        "color": "#000000"
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 220,
+        "position": "center",
+        "offsetY": -72
+      },
+      "introParticles": {
+        "sweepInSeconds": [
+          0.65,
+          1.85
+        ],
+        "disperseOutSeconds": [
+          2.75,
+          3.8
+        ],
+        "colors": [
+          "#FFFBE6",
+          "#E8C97E",
+          "#C59B43"
+        ]
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkLatin",
+          "text": "VRINDOPNISHAD",
+          "font": "cinematicSerif",
+          "fontSizePx": 60,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 0.7,
+          "exitAtSeconds": 3.65
+        },
+        {
+          "role": "brandMottoDevanagari",
+          "text": "वृन्दावन नित्य निकुंज रस",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "color": "rgba(231, 213, 180, 0.82)",
+          "enterAtSeconds": 1.15,
+          "exitAtSeconds": 3.65
+        }
+      ]
+    },
+    {
+      "id": "scene-2-pin-yashoda-vishwaroopa",
+      "index": 2,
+      "startSeconds": 3.3,
+      "endSeconds": 71.77,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-yashoda-vishwaroopa.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "creditLabel",
+          "text": "माता कुन्ती (श्रीमद्भागवत १.८)",
+          "font": "verseDevanagari",
+          "fontSizePx": 24,
+          "fontWeight": 600,
+          "color": "#E8C97E",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.1,
+          "exitAtSeconds": 9.78
+        },
+        {
+          "role": "creditName",
+          "text": "कुन्ती स्तुति (भाग १ · श्लोक १८–३०) • राग देश • राग देश",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "fontWeight": 600,
+          "color": "#FFF4E2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.35,
+          "exitAtSeconds": 9.78
+        },
+        {
+          "role": "lyric-1",
+          "text": "नमस्ये पुरुषं त्वाद्यमीश्वरं\nप्रकृतेः परम् ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4E2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 10.33,
+          "exitAtSeconds": 17.8
+        },
+        {
+          "role": "lyric-2",
+          "text": "सर्वभूताना मंतर\nबहिरवस्तितं",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4E2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 17.92,
+          "exitAtSeconds": 22.68
+        },
+        {
+          "role": "lyric-3",
+          "text": "माया जवनिकाच्छन्न\nमग्न्याधोक्ष जमव्ययं\nमग्न्याधोक्ष",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4E2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 22.8,
+          "exitAtSeconds": 31.69
+        },
+        {
+          "role": "lyric-4",
+          "text": "जमव्ययं",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4E2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 32.13,
+          "exitAtSeconds": 33.6
+        },
+        {
+          "role": "lyric-5",
+          "text": "ना लक्ष से मूढ द्रशा\nना तो नाट्य धरो यथा",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4E2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 33.87,
+          "exitAtSeconds": 42.14
+        },
+        {
+          "role": "lyric-6",
+          "text": "तथा परमहंसाना मुनीना\nममनात्मनाम भक्तियोग\nविधारार्थं",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4E2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 47.64,
+          "exitAtSeconds": 56.64
+        },
+        {
+          "role": "lyric-7",
+          "text": "कथं पर्षे महिस्त्रियह",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4E2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 57.32,
+          "exitAtSeconds": 60.51
+        },
+        {
+          "role": "lyric-8",
+          "text": "कृष्णाय वासुदेवाय\nदेवकीनन्दनाय च,\nनन्दगोपकुमाराय",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4E2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 60.63,
+          "exitAtSeconds": 69.63
+        }
+      ]
+    },
+    {
+      "id": "scene-3-pin-krishna-dawn-halo",
+      "index": 3,
+      "startSeconds": 70.57,
+      "endSeconds": 140.25,
+      "textTone": "dark",
+      "watermarkColor": "#241914",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-krishna-dawn-halo.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(255,249,240,0.68) 0%, rgba(255,249,240,0.32) 52%, rgba(255,249,240,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "कृष्णाय वासुदेवाय\nदेवकीनन्दनाय च,\nनन्दगोपकुमाराय",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2A192A",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 72.49,
+          "exitAtSeconds": 79.94
+        },
+        {
+          "role": "lyric-2",
+          "text": "नमः पङ्कजनाभाय नमः\nपङ्कजमालिने, नमः\nपङ्कजनेत्राय नमस्ते",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2A192A",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 84.9,
+          "exitAtSeconds": 93.9
+        },
+        {
+          "role": "lyric-3",
+          "text": "नमः पङ्कजनाभाय नमः\nपङ्कजमालिने, नमः\nपङ्कजनेत्राय नमस्ते",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2A192A",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 95.19,
+          "exitAtSeconds": 99.86
+        },
+        {
+          "role": "lyric-4",
+          "text": "यथा हृशी के शखलेन, देवकी\nकंसेन, रुद्धाती चिरम्षु",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2A192A",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 100.73,
+          "exitAtSeconds": 109.56
+        },
+        {
+          "role": "lyric-5",
+          "text": "चार्पिता, विवोची ताहंच,\nसहात्मजा विभोदो, त्वयाई",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2A192A",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 110.1,
+          "exitAtSeconds": 119.05
+        },
+        {
+          "role": "lyric-6",
+          "text": "वनाथेन, मुहोर्विपर्गना",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2A192A",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 119.47,
+          "exitAtSeconds": 123.86
+        },
+        {
+          "role": "lyric-7",
+          "text": "विशार महागने पुरुशादर\nशनाद सच्छ भाया वनवास\nक्रच्छत",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2A192A",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 127.13,
+          "exitAtSeconds": 136.13
+        }
+      ]
+    },
+    {
+      "id": "scene-4-pin-yashoda-calf-courtyard",
+      "index": 4,
+      "startSeconds": 139.05,
+      "endSeconds": 208.72,
+      "textTone": "dark",
+      "watermarkColor": "#241914",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-yashoda-calf-courtyard.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(255,249,240,0.68) 0%, rgba(255,249,240,0.32) 52%, rgba(255,249,240,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "हा ब्रधे म्रधे रनेक\nमहारता स्त्रतो\nद्राउन्यस्त्रत",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#29170F",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 139.2,
+          "exitAtSeconds": 144.86
+        },
+        {
+          "role": "lyric-2",
+          "text": "श्चास्महरे भिरक्षिता हा\nविपदह संतुता हा शवश्वत",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#29170F",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 145.01,
+          "exitAtSeconds": 153.14
+        },
+        {
+          "role": "lyric-3",
+          "text": "तत्र तत्र जगत",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#29170F",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 153.35,
+          "exitAtSeconds": 156.2
+        },
+        {
+          "role": "lyric-4",
+          "text": "विपदः सन्तु ताः\nशश्वत्तत्र तत्र\nजगद्गुरो, भवतो दर्शनं",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#29170F",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 156.68,
+          "exitAtSeconds": 165.2
+        },
+        {
+          "role": "lyric-5",
+          "text": "जन्वैश्वर्यश्रुतस्री\nभिरेधमानमद, कुमान्नै\nवारहत्प्य",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#29170F",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 171.92,
+          "exitAtSeconds": 179.42
+        },
+        {
+          "role": "lyric-6",
+          "text": "भिधात्म,\nवैत्वामकिंचन गोचरं,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#29170F",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 179.58,
+          "exitAtSeconds": 183.78
+        },
+        {
+          "role": "lyric-7",
+          "text": "नमोऽकिञ्चनवित्ताय\nनिवृत्तगुणवृत्तये,\nआत्मारामाय शान्ताय",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#29170F",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 183.9,
+          "exitAtSeconds": 192
+        },
+        {
+          "role": "lyric-8",
+          "text": "नमोऽकिञ्चनवित्ताय\nनिवृत्तगुणवृत्तये,\nआत्मारामाय शान्ताय",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#29170F",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 192.19,
+          "exitAtSeconds": 196.82
+        }
+      ]
+    },
+    {
+      "id": "scene-5-4k-pink-lotus-sunrise",
+      "index": 5,
+      "startSeconds": 207.53,
+      "endSeconds": 277.8,
+      "textTone": "dark",
+      "watermarkColor": "#241914",
+      "image": {
+        "path": "scratch/production-videos/assets/uhd/4k-pink-lotus-sunrise.webp",
+        "objectPosition": "50% 40%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(255,249,240,0.68) 0%, rgba(255,249,240,0.32) 52%, rgba(255,249,240,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "मन्नेत्वां कालमीशानम\nनादिनिधनम् विभुं समंचरंतम्",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2A1822",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 208.96,
+          "exitAtSeconds": 217.46
+        },
+        {
+          "role": "lyric-2",
+          "text": "सर्वत्रभुतानाम्\nयनिथरकली",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2A1822",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 217.58,
+          "exitAtSeconds": 222.1
+        },
+        {
+          "role": "lyric-3",
+          "text": "नवेदकश्चित भगवंश्चि\nकेशितम् तवेहमानस्यन नाम\nविडंबनम्",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2A1822",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 222.56,
+          "exitAtSeconds": 231.56
+        },
+        {
+          "role": "lyric-4",
+          "text": "नायस्यकस्चित्धई तोस्ति\nकर्हिचित्वेश्यस्च यस्मिन्",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2A1822",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 234.22,
+          "exitAtSeconds": 243.22
+        },
+        {
+          "role": "lyric-5",
+          "text": "विशमामच नना",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2A1822",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 243.94,
+          "exitAtSeconds": 247.2
+        },
+        {
+          "role": "lyric-6",
+          "text": "जन्मकर्मचविष्वात्मन\nजस्याकर्तुरात्मन\nपिर्यंगाशिशुयादहसु",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2A1822",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 255.06,
+          "exitAtSeconds": 262.56
+        },
+        {
+          "role": "lyric-7",
+          "text": "तदत्यंतविदंवनं",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2A1822",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 263.29,
+          "exitAtSeconds": 266.2
+        }
+      ]
+    },
+    {
+      "id": "scene-6-clean-bhav-outro",
+      "index": 6,
+      "startSeconds": 277.2,
+      "endSeconds": 283,
+      "watermarkColor": "#E8C97E",
+      "background": {
+        "type": "serene-outro-void",
+        "color": "#090705",
+        "softBokehImage": {
+          "path": "scratch/production-videos/assets/uhd/4k-pink-lotus-sunrise.webp",
+          "opacity": 0.16,
+          "blurPx": 26,
+          "brightness": 0.5
+        }
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 150,
+        "position": "center",
+        "offsetY": -110
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkDevanagari",
+          "text": "वृन्दोपनिषद्",
+          "font": "displayDevanagari",
+          "fontSizePx": 92,
+          "color": "#FFFDF9",
+          "enterAtSeconds": 278.4
+        },
+        {
+          "role": "domainLine",
+          "text": "BHAV.VRINDOPNISHAD.IN",
+          "font": "cinematicSerif",
+          "fontSizePx": 26,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 279
+        }
+      ]
+    }
+  ]
+}

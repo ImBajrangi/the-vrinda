@@ -1,0 +1,94 @@
+{
+  "slug": "yah-tan-naval-kunwar-par-varon",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 185.29,
+  "alignedAt": "2026-12-25T10:12:51.855Z",
+  "cueCount": 12,
+  "canonicalMatchCount": 11,
+  "cues": [
+    {
+      "startSec": 11.99,
+      "endSec": 19.49,
+      "devanagari": "यह तन नवल कुँवर पर वारौं।",
+      "matchedCanonical": true,
+      "similarity": 0.86
+    },
+    {
+      "startSec": 19.96,
+      "endSec": 28.86,
+      "devanagari": "यह तन नवल कुँवर पर वारौं।",
+      "matchedCanonical": true,
+      "similarity": 0.8
+    },
+    {
+      "startSec": 38.36,
+      "endSec": 45.86,
+      "devanagari": "नव निकुंज में गौर श्याम तन बारम्बार निहारौं॥१॥",
+      "matchedCanonical": true,
+      "similarity": 0.97
+    },
+    {
+      "startSec": 55.18,
+      "endSec": 62.68,
+      "devanagari": "नव निकुंज में गौर श्याम तन बारम्बार निहारौं॥१॥",
+      "matchedCanonical": true,
+      "similarity": 0.83
+    },
+    {
+      "startSec": 63.14,
+      "endSec": 72.14,
+      "devanagari": "यह तन नवल कुँवर पर वारौं।",
+      "matchedCanonical": true,
+      "similarity": 0.75
+    },
+    {
+      "startSec": 95.36,
+      "endSec": 102.86,
+      "devanagari": "इतनी टहल कृपा करि दीजै संग मिल जीव उधारों।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 111.36,
+      "endSec": 118.86,
+      "devanagari": "इतनी टहल कृपा करि दीजै संग मिल जीव उधारों।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 128.12,
+      "endSec": 135.62,
+      "devanagari": "परमानन्द स्वामी के मिले बिन और काज सब वारौं॥२॥",
+      "matchedCanonical": true,
+      "similarity": 1.03
+    },
+    {
+      "startSec": 145.36,
+      "endSec": 152.86,
+      "devanagari": "परमानन्द स्वामी के मिले बिन और काज सब वारौं॥२॥",
+      "matchedCanonical": true,
+      "similarity": 0.97
+    },
+    {
+      "startSec": 153.25,
+      "endSec": 162.25,
+      "devanagari": "यह तन नवल कुँवर पर वारौं।",
+      "matchedCanonical": true,
+      "similarity": 0.88
+    },
+    {
+      "startSec": 166.63,
+      "endSec": 175.63,
+      "devanagari": "यह तन नवल कुँवर पर वारौं।",
+      "matchedCanonical": true,
+      "similarity": 0.88
+    },
+    {
+      "startSec": 183.19,
+      "endSec": 184.59,
+      "devanagari": "झाल",
+      "matchedCanonical": false,
+      "similarity": 0.06
+    }
+  ]
+}

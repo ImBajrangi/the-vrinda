@@ -68,6 +68,9 @@ import { MobileScriptureDrawer } from './MobileScriptureDrawer';
 import { useScrollDirection } from '../../hooks/useScrollDirection';
 import { SacredDiscoveryShelf } from '../common/SacredDiscoveryShelf';
 import { transliterateDevanagari, cleanVerseDisplayLines } from '../../utils/transliterate';
+import { IndicScriptSwitcher } from '../common/IndicScriptSwitcher';
+import { useIndicScript } from '../../hooks/useIndicScript';
+import { formatNumeralsForScript } from '../../utils/indicScript';
 import { matchesBilingualSearch } from '../../utils/searchPhonetics';
 import {
   formatPadSeoTitle,
@@ -1217,6 +1220,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
     }
   }, [isActiveTab, selectedPad, selectedGrantha]);
 
+  const { script: indicScript, tamilSuperscripts } = useIndicScript();
   const [showTransliteration, setShowTransliteration] = useState(
     initialReader.showTransliteration ?? true
   );
@@ -3143,8 +3147,8 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                   title="ब्रज शब्दार्थ"
                   className={`h-8 rounded-full inline-flex items-center justify-center shrink-0 transition-[min-width,background-color,color,padding] duration-200 cursor-pointer active:scale-95 ${
                     isWordStudyOpen
-                      ? 'min-w-[44px] px-3 bg-[#1C140D] text-[#FEF08A]'
-                      : 'w-8 text-[#78350F] hover:bg-white'
+                      ? 'min-w-[44px] px-3 bg-[#1C140D] text-[#FEF08A] dark:bg-[#FEF08A] dark:text-[#1C140D]'
+                      : 'w-8 text-[#78350F] hover:bg-white dark:text-[#FDE68A] dark:hover:bg-[#241D15]'
                   }`}
                 >
                   <BookOpen className="w-3.5 h-3.5 shrink-0" />
@@ -3328,6 +3332,9 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
               <BookOpenCheck className="w-3.5 h-3.5 text-[#CA8A04]" />
               <span>Lexicon</span>
             </button>
+
+            {/* Pan-India Script Switcher */}
+            <IndicScriptSwitcher />
 
             {/* IAST Transliteration Toggle */}
             <button
@@ -4358,73 +4365,72 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                             : `${currentTheme.cardHoverBg} sm:border-transparent hover:sm:border-amber-900/[0.08]`
                         }`}
                       >
-                        {/* Verse Header Line */}
-                        <div className={`flex items-center justify-between pb-2.5 mb-3.5 border-b ${currentTheme.borderColor} gap-2 flex-nowrap`}>
-                          <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 truncate">
-                            <span className={`px-2.5 py-0.5 rounded-[6px] text-xs font-serif font-bold transition-colors shrink-0 ${
+                        {/* Verse Header Line (Breathable 2-Row Metadata — Zero Crushed Truncation) */}
+                        <div className={`flex flex-col sm:flex-row sm:items-center sm:justify-between pb-3 mb-3.5 border-b ${currentTheme.borderColor} gap-2.5`}>
+                          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0">
+                            <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-serif font-bold shrink-0 whitespace-nowrap ${
                               selectedPad.id === pad.id
-                                ? 'bg-amber-100 text-amber-950 border border-amber-300/60 shadow-2xs'
-                                : 'bg-amber-100/40 text-amber-900 border border-amber-200/40'
+                                ? 'bg-[#FEF08A] text-[#422006] vrind-on-gold'
+                                : 'bg-amber-100/50 dark:bg-white/[0.06] text-amber-900 dark:text-[#FACC15]'
                             }`}>
                               ॥ पद {pIdx + 1} ॥
                             </span>
-                            {selectedGrantha === 'all' && (
-                              <span className="text-[11px] font-serif font-bold text-amber-900 bg-amber-100/70 px-2.5 py-0.5 rounded-full border border-amber-300/60 hidden sm:inline truncate">
-                                {allGranthas.find((g) => g.id === pad.collectionId)?.name || pad.collectionId}
+                            {pad.author && (
+                              <span className={`text-[12.5px] font-serif font-bold ${currentTheme.titleColor}`}>
+                                {pad.author}
                               </span>
                             )}
-                            <span className={`text-xs font-serif font-bold ${currentTheme.titleColor} hidden sm:inline truncate`}>
-                              {pad.author}
-                            </span>
                             {pad.rag && (
-                              <span className="text-[11px] text-[#B45309] font-serif sm:font-mono truncate">
-                                <span className="hidden sm:inline">• राग </span>{pad.rag}
+                              <span className="text-[11.5px] text-[#B45309] dark:text-[#FACC15]/90 font-laila whitespace-nowrap">
+                                · राग {pad.rag}
                               </span>
                             )}
                           </div>
 
-                          <div className="flex items-center gap-1.5">
+                          <div className="flex items-center gap-1.5 shrink-0">
                             <button
                               type="button"
                               onClick={() => onPlayPad(pad)}
                               aria-label={isPadPlaying ? `विराम करें — ${pad.titleDevanagari}` : `श्रवण करें — ${pad.titleDevanagari}`}
                               aria-pressed={isPadPlaying}
-                              className="w-7 h-7 rounded-full bg-[#FEF08A] hover:bg-amber-300 text-[#78350F] flex items-center justify-center cursor-pointer transition-transform active:scale-95"
+                              className="w-8 h-8 rounded-full bg-[#FEF08A] hover:bg-amber-300 text-[#422006] vrind-on-gold flex items-center justify-center cursor-pointer active:scale-95"
                               title={isPadPlaying ? 'विराम करें' : 'पावन वाणी श्रवण'}
                             >
-                              {isPadPlaying ? <Pause className="w-3 h-3 fill-current" /> : <Play className="w-3 h-3 fill-current ml-0.5" />}
+                              {isPadPlaying ? <Pause className="w-3.5 h-3.5 fill-current" /> : <Play className="w-3.5 h-3.5 fill-current ml-0.5" />}
                             </button>
                             <button
                               type="button"
                               disabled={busyBookmarkPadId === pad.id}
                               aria-busy={busyBookmarkPadId === pad.id}
                               onClick={() => toggleUnifiedPadBookmark(pad, 0)}
-                              className={`w-7 h-7 rounded-full flex items-center justify-center cursor-pointer transition-colors disabled:opacity-60 ${isPadBookmarked ? 'bg-[#FEF08A] text-[#78350F]' : 'bg-neutral-100 text-neutral-500 hover:bg-neutral-200'
-                                }`}
+                              className={`w-8 h-8 rounded-full flex items-center justify-center cursor-pointer transition-colors disabled:opacity-60 ${isPadBookmarked ? 'bg-[#FEF08A] text-[#422006] vrind-on-gold' : 'bg-[#FAF6EE] dark:bg-white/[0.06] text-neutral-600 dark:text-[#D6CCBE]'}`}
                               title="Bookmark Verse"
                             >
                               {busyBookmarkPadId === pad.id ? (
                                 <IOSSpinner size="xs" theme="current" />
                               ) : (
-                                <Bookmark className={`w-3.5 h-3.5 ${isPadBookmarked ? 'fill-[#CA8A04] text-[#CA8A04]' : ''}`} />
+                                <Bookmark className={`w-3.5 h-3.5 ${isPadBookmarked ? 'fill-current' : ''}`} />
                               )}
                             </button>
                             <button
                               type="button"
                               onClick={() => openShareStudioForPad(pad)}
-                              className="w-7 h-7 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200/60 flex items-center justify-center cursor-pointer transition-colors"
+                              className="w-8 h-8 rounded-full bg-[#FAF6EE] dark:bg-white/[0.06] text-emerald-700 dark:text-emerald-400 flex items-center justify-center cursor-pointer transition-colors"
                               title="चित्र (JPG) या संपूर्ण PDF साझा करें"
                             >
-                              <Share2 className="w-3.5 h-3.5 text-emerald-600" />
+                              <Share2 className="w-3.5 h-3.5" />
                             </button>
                             <button
                               type="button"
                               onClick={() => toggleInlinePurport(pad.id)}
-                              className={`px-2.5 py-1 rounded-full text-xs font-medium flex items-center gap-1 cursor-pointer transition-colors ${isPurportOpen ? 'bg-amber-200 text-amber-950 font-bold' : 'bg-neutral-100 hover:bg-neutral-200 text-neutral-700'
-                                }`}
+                              className={`h-8 px-3 rounded-full text-xs font-serif font-semibold flex items-center gap-1 cursor-pointer transition-colors whitespace-nowrap ${
+                                isPurportOpen
+                                  ? 'bg-[#FEF08A] text-[#422006] vrind-on-gold font-bold'
+                                  : 'bg-[#FAF6EE] dark:bg-white/[0.06] text-neutral-700 dark:text-[#E5DCCF]'
+                              }`}
                             >
-                              <Sparkles className="w-3 h-3 text-amber-700" />
-                              <span className="whitespace-nowrap">भावार्थ ▾</span>
+                              <Sparkles className="w-3 h-3" />
+                              <span>भावार्थ ▾</span>
                             </button>
                           </div>
                         </div>
@@ -4466,6 +4472,8 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                                   textAlignClass={textAlignClass}
                                   currentTheme={currentTheme}
                                   hideToolbar={true}
+                                  script={indicScript}
+                                  tamilSuperscripts={tamilSuperscripts}
                                 />
                                 {showTransliteration && (v.linesDevanagari?.length ?? 0) > 0 && (
                                   <div className={`space-y-1 pt-2 mt-2 ${textAlignClass}`}>
@@ -4488,7 +4496,7 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                                           : currentTheme.metaColor
                                       }`}
                                     >
-                                      ॥ {formatDevanagariNumerals(v.stanzaNumber || vIdx + 1)} ॥
+                                      ॥ {formatNumeralsForScript(v.stanzaNumber || vIdx + 1, indicScript)} ॥
                                     </span>
                                   </div>
                                 )}
@@ -4962,13 +4970,15 @@ export const PadavaliReader: React.FC<PadavaliReaderProps> = ({
                             textAlignClass={textAlignClass}
                             currentTheme={currentTheme}
                             hideToolbar={true}
+                            script={indicScript}
+                            tamilSuperscripts={tamilSuperscripts}
                           />
                         </div>
 
                         {/* Simple Dignified Delimiter */}
                         <div className="flex items-center justify-center my-4 select-none">
                           <span className={`${fontClass} font-bold text-xs tracking-widest ${currentTheme.metaColor}`}>
-                            ॥ {formatDevanagariNumerals(verse.stanzaNumber)} ॥
+                            ॥ {formatNumeralsForScript(verse.stanzaNumber, indicScript)} ॥
                           </span>
                         </div>
 

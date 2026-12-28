@@ -1,0 +1,678 @@
+{
+  "project": "batch-jashoda-tere-bhagya-ki-kahi-na-jaai",
+  "mood": "prabhat",
+  "alignmentSource": "whisper-cpp-large-v3-turbo-metal",
+  "title": "वृन्दोपनिषद् — जसोदा तेरे भाग्य की कही न जाई • राग भैरवी",
+  "brand": {
+    "nameDevanagari": "वृन्दोपनिषद्",
+    "nameLatin": "VRINDOPNISHAD",
+    "motto": "वृन्दावन नित्य निकुंज रस",
+    "url": "BHAV.VRINDOPNISHAD.IN",
+    "officialLogoPath": "public/assets/icons/official-logo.svg"
+  },
+  "specs": {
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": "16:9",
+    "anamorphicLetterbox": {
+      "enabled": false,
+      "barHeightPx": 0,
+      "activeWidth": 1920,
+      "activeHeight": 1080,
+      "barColor": "#000000"
+    },
+    "fps": 24,
+    "durationSeconds": 183.5,
+    "totalFrames": 4404,
+    "cinemaStyle": "classic",
+    "ragaWhisper": "",
+    "watermark": {
+      "logoPath": "public/assets/icons/official-logo.svg",
+      "text": "वृन्दोपनिषद्",
+      "position": "top-left-inside-active-frame",
+      "borderless": true,
+      "topPx": 32,
+      "leftPx": 40,
+      "inkColorOnLight": "#241914",
+      "inkColorOnDark": "#FFF4E0",
+      "opacity": 0.62,
+      "alwaysVisibleOnScenes": true
+    }
+  },
+  "typography": {
+    "displayDevanagari": {
+      "fontFamily": "'Rozha One', 'Noto Serif Devanagari', serif",
+      "googleFont": "Rozha+One"
+    },
+    "verseDevanagari": {
+      "fontFamily": "'Laila', 'Noto Serif Devanagari', serif",
+      "googleFont": "Laila:wght@400;500;600;700",
+      "fontSizeRangePx": [
+        46,
+        50
+      ]
+    },
+    "cinematicSerif": {
+      "fontFamily": "'Cinzel', 'Playfair Display', Georgia, serif",
+      "googleFont": "Cinzel:wght@400;500;600"
+    }
+  },
+  "globalEffects": {
+    "filmGrain": {
+      "enabled": false
+    },
+    "dustParticles": {
+      "enabled": false
+    },
+    "foregroundBlurredFoliage": {
+      "enabled": false
+    },
+    "shiningJugnus": {
+      "enabled": true,
+      "mode": "subtle-screen-glints",
+      "count": 5,
+      "blendMode": "screen",
+      "coreColor": "#FFF8DC",
+      "haloColors": [
+        "rgba(254, 240, 138, 0.52)",
+        "rgba(245, 180, 60, 0.16)",
+        "rgba(245, 180, 60, 0)"
+      ],
+      "sizePxRange": [
+        2,
+        4.5
+      ],
+      "daylightSuppression": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    },
+    "driftingLeavesAndPetals": {
+      "enabled": true,
+      "count": 4,
+      "types": [
+        "lotus-petal"
+      ],
+      "colors": [
+        "#FDE68A",
+        "#E2E8F0"
+      ],
+      "opacityRange": [
+        0.16,
+        0.28
+      ],
+      "noGiantBlobs": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    }
+  },
+  "audio": {
+    "primaryTrack": {
+      "path": "public/audio/navdha-bhakti-braj-ras/w2-04-jashoda-tere-bhagya-ki.mp3",
+      "trackStartOffsetSeconds": 0,
+      "timelineStartSeconds": 3.4,
+      "timelineEndSeconds": 178.3,
+      "gain": 0.94,
+      "fadeInSeconds": 0.35,
+      "fadeOutSeconds": 1.8
+    }
+  },
+  "cues": [
+    {
+      "id": "cue-01",
+      "startSec": 14.79,
+      "endSec": 22.29,
+      "devanagari": "जसोदा तेरे भाग्य\nकी कही न जाई।"
+    },
+    {
+      "id": "cue-02",
+      "startSec": 23.33,
+      "endSec": 32.33,
+      "devanagari": "जसोदा तेरे भाग्य\nकी कही न जाई।"
+    },
+    {
+      "id": "cue-03",
+      "startSec": 36.1,
+      "endSec": 45.1,
+      "devanagari": "जो मूरत ब्रह्मादिक मुनि\nदुर्लभ, सो प्रगटे हैं\nआई॥"
+    },
+    {
+      "id": "cue-04",
+      "startSec": 48.84,
+      "endSec": 57.84,
+      "devanagari": "शिव नारद सनकादि महामुनि,\nमिलवे करत उपाई।"
+    },
+    {
+      "id": "cue-05",
+      "startSec": 61.79,
+      "endSec": 67.62,
+      "devanagari": "शिव नारद सनकादि महामुनि,\nमिलवे करत उपाई।"
+    },
+    {
+      "id": "cue-06",
+      "startSec": 68.63,
+      "endSec": 75.57,
+      "devanagari": "जसोदा तेरे भाग्य\nकी कही न जाई।"
+    },
+    {
+      "id": "cue-07",
+      "startSec": 75.69,
+      "endSec": 80.53,
+      "devanagari": "जसोदा तेरे भाग्य\nकी कही न जाई।"
+    },
+    {
+      "id": "cue-08",
+      "startSec": 81.51,
+      "endSec": 88.82,
+      "devanagari": "ते नंदलाल धूलि धूसरित हैं,\nयशोदा कण्ठ लपटाई॥"
+    },
+    {
+      "id": "cue-09",
+      "startSec": 89.56,
+      "endSec": 93.31,
+      "devanagari": "ते नंदलाल धूलि धूसरित हैं,\nयशोदा कण्ठ लपटाई॥"
+    },
+    {
+      "id": "cue-10",
+      "startSec": 94.28,
+      "endSec": 102.04,
+      "devanagari": "रत्न जटित पौढ़ाय पालने,\nबदन देख मुसकाई।"
+    },
+    {
+      "id": "cue-11",
+      "startSec": 102.82,
+      "endSec": 107.54,
+      "devanagari": "रत्न जटित पौढ़ाय पालने,\nबदन देख मुसकाई।"
+    },
+    {
+      "id": "cue-12",
+      "startSec": 108.22,
+      "endSec": 114.92,
+      "devanagari": "झूलो मेरे लाल जाऊ बलिहारी,\nदेखि देखि मुसकाई॥"
+    },
+    {
+      "id": "cue-13",
+      "startSec": 115.26,
+      "endSec": 119.34,
+      "devanagari": "झूलो मेरे लाल जाऊ बलिहारी,\nदेखि देखि मुसकाई॥"
+    },
+    {
+      "id": "cue-14",
+      "startSec": 120.59,
+      "endSec": 127.88,
+      "devanagari": "झूलो मेरे लाल जाऊ बलिहारी,\nदेखि देखि मुसकाई॥"
+    },
+    {
+      "id": "cue-15",
+      "startSec": 128.27,
+      "endSec": 132.56,
+      "devanagari": "परमानंद बलि जाई यशोदा,\nतोरी भाग्य की कहि न जाई॥"
+    },
+    {
+      "id": "cue-16",
+      "startSec": 133.55,
+      "endSec": 139.16,
+      "devanagari": "परमानंद बलि जाई यशोदा,\nतोरी भाग्य की कहि न जाई॥"
+    },
+    {
+      "id": "cue-17",
+      "startSec": 140.18,
+      "endSec": 149.18,
+      "devanagari": "जसोदा तेरे भाग्य\nकी कही न जाई।"
+    },
+    {
+      "id": "cue-18",
+      "startSec": 153.05,
+      "endSec": 162.05,
+      "devanagari": "जसोदा तेरे भाग्य\nकी कही न जाई।"
+    },
+    {
+      "id": "cue-19",
+      "startSec": 169.9,
+      "endSec": 177.3,
+      "devanagari": "हुआ हुआ हुआ हुआ हुआ है"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-1-official-logo-intro",
+      "index": 1,
+      "startSeconds": 0,
+      "endSeconds": 3.8,
+      "background": {
+        "type": "pure-void-black",
+        "color": "#000000"
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 220,
+        "position": "center",
+        "offsetY": -72
+      },
+      "introParticles": {
+        "sweepInSeconds": [
+          0.65,
+          1.85
+        ],
+        "disperseOutSeconds": [
+          2.75,
+          3.8
+        ],
+        "colors": [
+          "#FFFBE6",
+          "#E8C97E",
+          "#C59B43"
+        ]
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkLatin",
+          "text": "VRINDOPNISHAD",
+          "font": "cinematicSerif",
+          "fontSizePx": 60,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 0.7,
+          "exitAtSeconds": 3.65
+        },
+        {
+          "role": "brandMottoDevanagari",
+          "text": "वृन्दावन नित्य निकुंज रस",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "color": "rgba(231, 213, 180, 0.82)",
+          "enterAtSeconds": 1.15,
+          "exitAtSeconds": 3.65
+        }
+      ]
+    },
+    {
+      "id": "scene-2-pin-yashoda-vishwaroopa",
+      "index": 2,
+      "startSeconds": 3.3,
+      "endSeconds": 46.9,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-yashoda-vishwaroopa.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "creditLabel",
+          "text": "श्री परमानन्ददास जी (परमानन्द सागर ११५)",
+          "font": "verseDevanagari",
+          "fontSizePx": 24,
+          "fontWeight": 600,
+          "color": "#E8C97E",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.1,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "creditName",
+          "text": "जसोदा तेरे भाग्य की कही न जाई • राग भैरवी • राग भैरवी",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "fontWeight": 600,
+          "color": "#FFF4E2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.35,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "lyric-1",
+          "text": "जसोदा तेरे भाग्य\nकी कही न जाई।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4E2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 14.79,
+          "exitAtSeconds": 22.29
+        },
+        {
+          "role": "lyric-2",
+          "text": "जसोदा तेरे भाग्य\nकी कही न जाई।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4E2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 23.33,
+          "exitAtSeconds": 32.33
+        },
+        {
+          "role": "lyric-3",
+          "text": "जो मूरत ब्रह्मादिक मुनि\nदुर्लभ, सो प्रगटे हैं\nआई॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4E2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 36.1,
+          "exitAtSeconds": 45.1
+        }
+      ]
+    },
+    {
+      "id": "scene-3-pin-yashoda-calf-courtyard",
+      "index": 3,
+      "startSeconds": 45.7,
+      "endSeconds": 90.5,
+      "textTone": "dark",
+      "watermarkColor": "#241914",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-yashoda-calf-courtyard.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(255,249,240,0.68) 0%, rgba(255,249,240,0.32) 52%, rgba(255,249,240,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "शिव नारद सनकादि महामुनि,\nमिलवे करत उपाई।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#29170F",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 48.84,
+          "exitAtSeconds": 57.84
+        },
+        {
+          "role": "lyric-2",
+          "text": "शिव नारद सनकादि महामुनि,\nमिलवे करत उपाई।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#29170F",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 61.79,
+          "exitAtSeconds": 67.62
+        },
+        {
+          "role": "lyric-3",
+          "text": "जसोदा तेरे भाग्य\nकी कही न जाई।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#29170F",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 68.63,
+          "exitAtSeconds": 75.57
+        },
+        {
+          "role": "lyric-4",
+          "text": "जसोदा तेरे भाग्य\nकी कही न जाई।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#29170F",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 75.69,
+          "exitAtSeconds": 80.53
+        },
+        {
+          "role": "lyric-5",
+          "text": "ते नंदलाल धूलि धूसरित हैं,\nयशोदा कण्ठ लपटाई॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#29170F",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 81.51,
+          "exitAtSeconds": 88.82
+        }
+      ]
+    },
+    {
+      "id": "scene-4-pin-kanha-flute-cows-4k",
+      "index": 4,
+      "startSeconds": 89.3,
+      "endSeconds": 134.1,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-kanha-flute-cows-4k.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "ते नंदलाल धूलि धूसरित हैं,\nयशोदा कण्ठ लपटाई॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF7E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 89.56,
+          "exitAtSeconds": 93.31
+        },
+        {
+          "role": "lyric-2",
+          "text": "रत्न जटित पौढ़ाय पालने,\nबदन देख मुसकाई।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF7E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 94.28,
+          "exitAtSeconds": 102.04
+        },
+        {
+          "role": "lyric-3",
+          "text": "रत्न जटित पौढ़ाय पालने,\nबदन देख मुसकाई।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF7E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 102.82,
+          "exitAtSeconds": 107.54
+        },
+        {
+          "role": "lyric-4",
+          "text": "झूलो मेरे लाल जाऊ बलिहारी,\nदेखि देखि मुसकाई॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF7E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 108.22,
+          "exitAtSeconds": 114.92
+        },
+        {
+          "role": "lyric-5",
+          "text": "झूलो मेरे लाल जाऊ बलिहारी,\nदेखि देखि मुसकाई॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF7E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 115.26,
+          "exitAtSeconds": 119.34
+        },
+        {
+          "role": "lyric-6",
+          "text": "झूलो मेरे लाल जाऊ बलिहारी,\nदेखि देखि मुसकाई॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF7E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 120.59,
+          "exitAtSeconds": 127.88
+        },
+        {
+          "role": "lyric-7",
+          "text": "परमानंद बलि जाई यशोदा,\nतोरी भाग्य की कहि न जाई॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF7E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 128.27,
+          "exitAtSeconds": 132.56
+        }
+      ]
+    },
+    {
+      "id": "scene-5-4k-pink-lotus-sunrise",
+      "index": 5,
+      "startSeconds": 132.9,
+      "endSeconds": 178.3,
+      "textTone": "dark",
+      "watermarkColor": "#241914",
+      "image": {
+        "path": "scratch/production-videos/assets/uhd/4k-pink-lotus-sunrise.webp",
+        "objectPosition": "50% 40%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(255,249,240,0.68) 0%, rgba(255,249,240,0.32) 52%, rgba(255,249,240,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "परमानंद बलि जाई यशोदा,\nतोरी भाग्य की कहि न जाई॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2A1822",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 133.55,
+          "exitAtSeconds": 139.16
+        },
+        {
+          "role": "lyric-2",
+          "text": "जसोदा तेरे भाग्य\nकी कही न जाई।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2A1822",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 140.18,
+          "exitAtSeconds": 149.18
+        },
+        {
+          "role": "lyric-3",
+          "text": "जसोदा तेरे भाग्य\nकी कही न जाई।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2A1822",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 153.05,
+          "exitAtSeconds": 162.05
+        },
+        {
+          "role": "lyric-4",
+          "text": "हुआ हुआ हुआ हुआ हुआ है",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2A1822",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 169.9,
+          "exitAtSeconds": 177.3
+        }
+      ]
+    },
+    {
+      "id": "scene-6-clean-bhav-outro",
+      "index": 6,
+      "startSeconds": 177.7,
+      "endSeconds": 183.5,
+      "watermarkColor": "#E8C97E",
+      "background": {
+        "type": "serene-outro-void",
+        "color": "#090705",
+        "softBokehImage": {
+          "path": "scratch/production-videos/assets/uhd/4k-pink-lotus-sunrise.webp",
+          "opacity": 0.16,
+          "blurPx": 26,
+          "brightness": 0.5
+        }
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 150,
+        "position": "center",
+        "offsetY": -110
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkDevanagari",
+          "text": "वृन्दोपनिषद्",
+          "font": "displayDevanagari",
+          "fontSizePx": 92,
+          "color": "#FFFDF9",
+          "enterAtSeconds": 178.9
+        },
+        {
+          "role": "domainLine",
+          "text": "BHAV.VRINDOPNISHAD.IN",
+          "font": "cinematicSerif",
+          "fontSizePx": 26,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 179.5
+        }
+      ]
+    }
+  ]
+}

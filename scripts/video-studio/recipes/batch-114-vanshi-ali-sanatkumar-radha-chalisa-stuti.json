@@ -1,0 +1,678 @@
+{
+  "project": "batch-vanshi-ali-sanatkumar-radha-chalisa-stuti",
+  "mood": "nikunj_bihag",
+  "alignmentSource": "whisper-cpp-large-v3-turbo-metal",
+  "title": "वृन्दोपनिषद् — सनत्कुमार संहिता × वंशी अलि × राधा चालीसा",
+  "brand": {
+    "nameDevanagari": "वृन्दोपनिषद्",
+    "nameLatin": "VRINDOPNISHAD",
+    "motto": "वृन्दावन नित्य निकुंज रस",
+    "url": "BHAV.VRINDOPNISHAD.IN",
+    "officialLogoPath": "public/assets/icons/official-logo.svg"
+  },
+  "specs": {
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": "16:9",
+    "anamorphicLetterbox": {
+      "enabled": false,
+      "barHeightPx": 0,
+      "activeWidth": 1920,
+      "activeHeight": 1080,
+      "barColor": "#000000"
+    },
+    "fps": 24,
+    "durationSeconds": 213.5,
+    "totalFrames": 5124,
+    "cinemaStyle": "poetic-silk",
+    "ragaWhisper": "राग पहाड़ी-देश • सनत्कुमार संहिता · श्री वंशी अलि जी · श्री रसिक परंपरा",
+    "watermark": {
+      "logoPath": "public/assets/icons/official-logo.svg",
+      "text": "वृन्दोपनिषद्",
+      "position": "top-left-inside-active-frame",
+      "borderless": true,
+      "topPx": 32,
+      "leftPx": 40,
+      "inkColorOnLight": "#241914",
+      "inkColorOnDark": "#FFF4E0",
+      "opacity": 0.62,
+      "alwaysVisibleOnScenes": true
+    }
+  },
+  "typography": {
+    "displayDevanagari": {
+      "fontFamily": "'Rozha One', 'Noto Serif Devanagari', serif",
+      "googleFont": "Rozha+One"
+    },
+    "verseDevanagari": {
+      "fontFamily": "'Laila', 'Noto Serif Devanagari', serif",
+      "googleFont": "Laila:wght@400;500;600;700",
+      "fontSizeRangePx": [
+        46,
+        50
+      ]
+    },
+    "cinematicSerif": {
+      "fontFamily": "'Cinzel', 'Playfair Display', Georgia, serif",
+      "googleFont": "Cinzel:wght@400;500;600"
+    }
+  },
+  "globalEffects": {
+    "filmGrain": {
+      "enabled": false
+    },
+    "dustParticles": {
+      "enabled": false
+    },
+    "foregroundBlurredFoliage": {
+      "enabled": false
+    },
+    "shiningJugnus": {
+      "enabled": true,
+      "mode": "moonlit-jugnus",
+      "count": 6,
+      "blendMode": "screen",
+      "coreColor": "#FFF8DC",
+      "haloColors": [
+        "rgba(254, 240, 138, 0.52)",
+        "rgba(245, 180, 60, 0.16)",
+        "rgba(245, 180, 60, 0)"
+      ],
+      "sizePxRange": [
+        2,
+        4.5
+      ],
+      "daylightSuppression": false,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    },
+    "driftingLeavesAndPetals": {
+      "enabled": true,
+      "count": 4,
+      "types": [
+        "lotus-petal"
+      ],
+      "colors": [
+        "#FDE68A",
+        "#E2E8F0"
+      ],
+      "opacityRange": [
+        0.16,
+        0.28
+      ],
+      "noGiantBlobs": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    }
+  },
+  "audio": {
+    "primaryTrack": {
+      "path": "public/audio/divya-ashtakam-mahasankalan/w10-09-vanshi-ali-sanatkumar-stuti.mp3",
+      "trackStartOffsetSeconds": 0,
+      "timelineStartSeconds": 3.4,
+      "timelineEndSeconds": 208.3,
+      "gain": 0.94,
+      "fadeInSeconds": 0.35,
+      "fadeOutSeconds": 1.8
+    }
+  },
+  "cues": [
+    {
+      "id": "cue-01",
+      "startSec": 19.18,
+      "endSec": 26.61,
+      "devanagari": "भक्तानानन्दसंदोहवर्द्धिनि\nज्येष्ठचिन्तने,\nकोटिचन्द्रार्कसंहर्त्री"
+    },
+    {
+      "id": "cue-02",
+      "startSec": 26.73,
+      "endSec": 35.73,
+      "devanagari": "भक्तानानन्दसंदोहवर्द्धिनि\nज्येष्ठचिन्तने,\nकोटिचन्द्रार्कसंहर्त्री"
+    },
+    {
+      "id": "cue-03",
+      "startSec": 39.3,
+      "endSec": 48.3,
+      "devanagari": "राधे राधे च कृष्णेशे\nकृष्णप्राणे मनोहरे,\nभक्तधामप्रदे देवि"
+    },
+    {
+      "id": "cue-04",
+      "startSec": 51.05,
+      "endSec": 60.05,
+      "devanagari": "राधे राधे च कृष्णेशे\nकृष्णप्राणे मनोहरे,\nभक्तधामप्रदे देवि"
+    },
+    {
+      "id": "cue-05",
+      "startSec": 62.94,
+      "endSec": 71.94,
+      "devanagari": "नमो नमस्तेस्तु\nपरात्परायै राधाभिधायै\nनिखिलाश्रयायै।"
+    },
+    {
+      "id": "cue-06",
+      "startSec": 75.19,
+      "endSec": 84.19,
+      "devanagari": "सक्रत्क्रनांतस्तवनामय\nवैतेत्वांगतिम्यांति\nअवप्रमुक्ताहा"
+    },
+    {
+      "id": "cue-07",
+      "startSec": 87.78,
+      "endSec": 95.38,
+      "devanagari": "विशोकजे भानुसुते\nकिशोरिके, राधे\nस्वभक्ताभयदेति वत्सले।"
+    },
+    {
+      "id": "cue-08",
+      "startSec": 95.62,
+      "endSec": 101.44,
+      "devanagari": "विशोकजे भानुसुते\nकिशोरिके, राधे\nस्वभक्ताभयदेति वत्सले।"
+    },
+    {
+      "id": "cue-09",
+      "startSec": 101.75,
+      "endSec": 110.75,
+      "devanagari": "एकात्व मेवासी गतिर मदिया,\nमतिर मदिया तव पादयोर्भवे,"
+    },
+    {
+      "id": "cue-10",
+      "startSec": 113.46,
+      "endSec": 119.44,
+      "devanagari": "मतिर मदिया\nतव पादयोर्भवे"
+    },
+    {
+      "id": "cue-11",
+      "startSec": 119.73,
+      "endSec": 128.73,
+      "devanagari": "नाना वतारस्तव देविमा\nमायया यो नंद सूनुस्तव\nपादपान्शुजह"
+    },
+    {
+      "id": "cue-12",
+      "startSec": 132.18,
+      "endSec": 141.18,
+      "devanagari": "लालित्य सीमा लालिता\nपदान्विता राधा सुसाधारण\nजीववत्सला"
+    },
+    {
+      "id": "cue-13",
+      "startSec": 154.11,
+      "endSec": 161.55,
+      "devanagari": "कीरति कुंवरी लाड़िली राधा,\nसुमिरत सकल मिटहिं भव बाधा।"
+    },
+    {
+      "id": "cue-14",
+      "startSec": 161.67,
+      "endSec": 164.94,
+      "devanagari": "कीरति कुंवरी लाड़िली राधा,\nसुमिरत सकल मिटहिं भव बाधा।"
+    },
+    {
+      "id": "cue-15",
+      "startSec": 165.45,
+      "endSec": 170.93,
+      "devanagari": "ब्रज जीवन धन राधा रानी,\nमहिमा अमित न जाय बखानी।"
+    },
+    {
+      "id": "cue-16",
+      "startSec": 171.05,
+      "endSec": 177,
+      "devanagari": "ब्रज जीवन धन राधा रानी,\nमहिमा अमित न जाय बखानी।"
+    },
+    {
+      "id": "cue-17",
+      "startSec": 177.31,
+      "endSec": 182.68,
+      "devanagari": "श्री राधा सर्वेश्वरी\nरसिकेश्वर धनश्याम,\nकरहूँ निरंतर बास मैं"
+    },
+    {
+      "id": "cue-18",
+      "startSec": 183.05,
+      "endSec": 188.35,
+      "devanagari": "श्री राधा सर्वेश्वरी\nरसिकेश्वर धनश्याम,\nकरहूँ निरंतर बास मैं"
+    },
+    {
+      "id": "cue-19",
+      "startSec": 188.47,
+      "endSec": 197.47,
+      "devanagari": "श्री राधा सर्वेश्वरी\nरसिकेश्वर धनश्याम,\nकरहूँ निरंतर बास मैं"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-1-official-logo-intro",
+      "index": 1,
+      "startSeconds": 0,
+      "endSeconds": 3.8,
+      "background": {
+        "type": "pure-void-black",
+        "color": "#000000"
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 220,
+        "position": "center",
+        "offsetY": -72
+      },
+      "introParticles": {
+        "sweepInSeconds": [
+          0.65,
+          1.85
+        ],
+        "disperseOutSeconds": [
+          2.75,
+          3.8
+        ],
+        "colors": [
+          "#FFFBE6",
+          "#E8C97E",
+          "#C59B43"
+        ]
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkLatin",
+          "text": "VRINDOPNISHAD",
+          "font": "cinematicSerif",
+          "fontSizePx": 60,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 0.7,
+          "exitAtSeconds": 3.65
+        },
+        {
+          "role": "brandMottoDevanagari",
+          "text": "वृन्दावन नित्य निकुंज रस",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "color": "rgba(231, 213, 180, 0.82)",
+          "enterAtSeconds": 1.15,
+          "exitAtSeconds": 3.65
+        }
+      ]
+    },
+    {
+      "id": "scene-2-pin-b2-nikunj-seva-moon",
+      "index": 2,
+      "startSeconds": 3.3,
+      "endSeconds": 54.4,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b2-nikunj-seva-moon.webp",
+        "objectPosition": "50% 20%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "creditLabel",
+          "text": "सनत्कुमार संहिता · श्री वंशी अलि जी · श्री रसिक परंपरा",
+          "font": "verseDevanagari",
+          "fontSizePx": 24,
+          "fontWeight": 600,
+          "color": "#E8C97E",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.1,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "creditName",
+          "text": "सनत्कुमार संहिता × वंशी अलि × राधा चालीसा • राग पहाड़ी-देश",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "fontWeight": 600,
+          "color": "#FFF6E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.35,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "lyric-1",
+          "text": "भक्तानानन्दसंदोहवर्द्धिनि\nज्येष्ठचिन्तने,\nकोटिचन्द्रार्कसंहर्त्री",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 19.18,
+          "exitAtSeconds": 26.61
+        },
+        {
+          "role": "lyric-2",
+          "text": "भक्तानानन्दसंदोहवर्द्धिनि\nज्येष्ठचिन्तने,\nकोटिचन्द्रार्कसंहर्त्री",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 26.73,
+          "exitAtSeconds": 35.73
+        },
+        {
+          "role": "lyric-3",
+          "text": "राधे राधे च कृष्णेशे\nकृष्णप्राणे मनोहरे,\nभक्तधामप्रदे देवि",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 39.3,
+          "exitAtSeconds": 48.3
+        }
+      ]
+    },
+    {
+      "id": "scene-3-pin-b4-premanand-lotus-pond",
+      "index": 3,
+      "startSeconds": 53.2,
+      "endSeconds": 105.5,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b4-premanand-lotus-pond.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "राधे राधे च कृष्णेशे\nकृष्णप्राणे मनोहरे,\nभक्तधामप्रदे देवि",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 53.35,
+          "exitAtSeconds": 60.05
+        },
+        {
+          "role": "lyric-2",
+          "text": "नमो नमस्तेस्तु\nपरात्परायै राधाभिधायै\nनिखिलाश्रयायै।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 62.94,
+          "exitAtSeconds": 71.94
+        },
+        {
+          "role": "lyric-3",
+          "text": "सक्रत्क्रनांतस्तवनामय\nवैतेत्वांगतिम्यांति\nअवप्रमुक्ताहा",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 75.19,
+          "exitAtSeconds": 84.19
+        },
+        {
+          "role": "lyric-4",
+          "text": "विशोकजे भानुसुते\nकिशोरिके, राधे\nस्वभक्ताभयदेति वत्सले।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 87.78,
+          "exitAtSeconds": 95.38
+        },
+        {
+          "role": "lyric-5",
+          "text": "विशोकजे भानुसुते\nकिशोरिके, राधे\nस्वभक्ताभयदेति वत्सले।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 95.62,
+          "exitAtSeconds": 101.44
+        }
+      ]
+    },
+    {
+      "id": "scene-4-pin-b3-temple-arch-devotion",
+      "index": 4,
+      "startSeconds": 104.3,
+      "endSeconds": 156.6,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b3-temple-arch-devotion.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "एकात्व मेवासी गतिर मदिया,\nमतिर मदिया तव पादयोर्भवे,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 104.45,
+          "exitAtSeconds": 110.75
+        },
+        {
+          "role": "lyric-2",
+          "text": "मतिर मदिया\nतव पादयोर्भवे",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 113.46,
+          "exitAtSeconds": 119.44
+        },
+        {
+          "role": "lyric-3",
+          "text": "नाना वतारस्तव देविमा\nमायया यो नंद सूनुस्तव\nपादपान्शुजह",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 119.73,
+          "exitAtSeconds": 128.73
+        },
+        {
+          "role": "lyric-4",
+          "text": "लालित्य सीमा लालिता\nपदान्विता राधा सुसाधारण\nजीववत्सला",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 132.18,
+          "exitAtSeconds": 141.18
+        }
+      ]
+    },
+    {
+      "id": "scene-5-pin-b2-radha-charan-kamal-4k",
+      "index": 5,
+      "startSeconds": 155.4,
+      "endSeconds": 208.3,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b2-radha-charan-kamal-4k.webp",
+        "objectPosition": "50% 25%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "कीरति कुंवरी लाड़िली राधा,\nसुमिरत सकल मिटहिं भव बाधा।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4EB",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 155.55,
+          "exitAtSeconds": 161.55
+        },
+        {
+          "role": "lyric-2",
+          "text": "कीरति कुंवरी लाड़िली राधा,\nसुमिरत सकल मिटहिं भव बाधा।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4EB",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 161.67,
+          "exitAtSeconds": 164.94
+        },
+        {
+          "role": "lyric-3",
+          "text": "ब्रज जीवन धन राधा रानी,\nमहिमा अमित न जाय बखानी।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4EB",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 165.45,
+          "exitAtSeconds": 170.93
+        },
+        {
+          "role": "lyric-4",
+          "text": "ब्रज जीवन धन राधा रानी,\nमहिमा अमित न जाय बखानी।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4EB",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 171.05,
+          "exitAtSeconds": 177
+        },
+        {
+          "role": "lyric-5",
+          "text": "श्री राधा सर्वेश्वरी\nरसिकेश्वर धनश्याम,\nकरहूँ निरंतर बास मैं",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4EB",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 177.31,
+          "exitAtSeconds": 182.68
+        },
+        {
+          "role": "lyric-6",
+          "text": "श्री राधा सर्वेश्वरी\nरसिकेश्वर धनश्याम,\nकरहूँ निरंतर बास मैं",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4EB",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 183.05,
+          "exitAtSeconds": 188.35
+        },
+        {
+          "role": "lyric-7",
+          "text": "श्री राधा सर्वेश्वरी\nरसिकेश्वर धनश्याम,\nकरहूँ निरंतर बास मैं",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4EB",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 188.47,
+          "exitAtSeconds": 197.47
+        }
+      ]
+    },
+    {
+      "id": "scene-6-clean-bhav-outro",
+      "index": 6,
+      "startSeconds": 207.7,
+      "endSeconds": 213.5,
+      "watermarkColor": "#E8C97E",
+      "background": {
+        "type": "serene-outro-void",
+        "color": "#14080F",
+        "softBokehImage": {
+          "path": "scratch/production-videos/assets/pinterest-plates/pin-b2-radha-charan-kamal-4k.webp",
+          "opacity": 0.16,
+          "blurPx": 26,
+          "brightness": 0.5
+        }
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 150,
+        "position": "center",
+        "offsetY": -110
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkDevanagari",
+          "text": "वृन्दोपनिषद्",
+          "font": "displayDevanagari",
+          "fontSizePx": 92,
+          "color": "#FFFDF9",
+          "enterAtSeconds": 208.9
+        },
+        {
+          "role": "domainLine",
+          "text": "BHAV.VRINDOPNISHAD.IN",
+          "font": "cinematicSerif",
+          "fontSizePx": 26,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 209.5
+        }
+      ]
+    }
+  ]
+}

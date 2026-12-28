@@ -1,0 +1,712 @@
+{
+  "project": "batch-sab-kuch-tumhi-to-ho-supreme",
+  "mood": "mehfil_shama",
+  "alignmentSource": "whisper-cpp-large-v3-turbo-metal",
+  "title": "वृन्दोपनिषद् — सब कुछ तुम्ही तो हो (महाप्रेम) • देश-यमन",
+  "brand": {
+    "nameDevanagari": "वृन्दोपनिषद्",
+    "nameLatin": "VRINDOPNISHAD",
+    "motto": "वृन्दावन नित्य निकुंज रस",
+    "url": "BHAV.VRINDOPNISHAD.IN",
+    "officialLogoPath": "public/assets/icons/official-logo.svg"
+  },
+  "specs": {
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": "16:9",
+    "anamorphicLetterbox": {
+      "enabled": false,
+      "barHeightPx": 0,
+      "activeWidth": 1920,
+      "activeHeight": 1080,
+      "barColor": "#000000"
+    },
+    "fps": 24,
+    "durationSeconds": 305.8,
+    "totalFrames": 7339,
+    "cinemaStyle": "poetic-silk",
+    "ragaWhisper": "राग यमन • वृन्दोपनिषद् नाद स्टूडियो",
+    "watermark": {
+      "logoPath": "public/assets/icons/official-logo.svg",
+      "text": "वृन्दोपनिषद्",
+      "position": "top-left-inside-active-frame",
+      "borderless": true,
+      "topPx": 32,
+      "leftPx": 40,
+      "inkColorOnLight": "#241914",
+      "inkColorOnDark": "#FFF4E0",
+      "opacity": 0.62,
+      "alwaysVisibleOnScenes": true
+    }
+  },
+  "typography": {
+    "displayDevanagari": {
+      "fontFamily": "'Rozha One', 'Noto Serif Devanagari', serif",
+      "googleFont": "Rozha+One"
+    },
+    "verseDevanagari": {
+      "fontFamily": "'Laila', 'Noto Serif Devanagari', serif",
+      "googleFont": "Laila:wght@400;500;600;700",
+      "fontSizeRangePx": [
+        46,
+        50
+      ]
+    },
+    "cinematicSerif": {
+      "fontFamily": "'Cinzel', 'Playfair Display', Georgia, serif",
+      "googleFont": "Cinzel:wght@400;500;600"
+    }
+  },
+  "globalEffects": {
+    "filmGrain": {
+      "enabled": false
+    },
+    "dustParticles": {
+      "enabled": false
+    },
+    "foregroundBlurredFoliage": {
+      "enabled": false
+    },
+    "shiningJugnus": {
+      "enabled": true,
+      "mode": "moonlit-jugnus",
+      "count": 6,
+      "blendMode": "screen",
+      "coreColor": "#FFF8DC",
+      "haloColors": [
+        "rgba(254, 240, 138, 0.52)",
+        "rgba(245, 180, 60, 0.16)",
+        "rgba(245, 180, 60, 0)"
+      ],
+      "sizePxRange": [
+        2,
+        4.5
+      ],
+      "daylightSuppression": false,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    },
+    "driftingLeavesAndPetals": {
+      "enabled": true,
+      "count": 4,
+      "types": [
+        "lotus-petal"
+      ],
+      "colors": [
+        "#FDE68A",
+        "#E2E8F0"
+      ],
+      "opacityRange": [
+        0.16,
+        0.28
+      ],
+      "noGiantBlobs": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    }
+  },
+  "audio": {
+    "primaryTrack": {
+      "path": "public/audio/prem-mehfil-ghazal-shayari-mashup/w4-05-vrindavan-ishq-supreme.mp3",
+      "trackStartOffsetSeconds": 0,
+      "timelineStartSeconds": 3.4,
+      "timelineEndSeconds": 300.6,
+      "gain": 0.94,
+      "fadeInSeconds": 0.35,
+      "fadeOutSeconds": 1.8
+    }
+  },
+  "cues": [
+    {
+      "id": "cue-01",
+      "startSec": 16.78,
+      "endSec": 24.28,
+      "devanagari": "मेरा आसरा भी तुम्ही हो\nमेरा सहारा भी तुम्ही हो,"
+    },
+    {
+      "id": "cue-02",
+      "startSec": 24.88,
+      "endSec": 33.88,
+      "devanagari": "इस बेनाम से सफर में\nसब कुछ तुम्ही तो हो।"
+    },
+    {
+      "id": "cue-03",
+      "startSec": 67.18,
+      "endSec": 74.68,
+      "devanagari": "न जाने कितने रास्तों\nपे भटकी रही ये जिंदगी,"
+    },
+    {
+      "id": "cue-04",
+      "startSec": 74.99,
+      "endSec": 83.99,
+      "devanagari": "जहां भी रुकी मैं थक\nकर तेरा ही दर मिला।"
+    },
+    {
+      "id": "cue-05",
+      "startSec": 86.26,
+      "endSec": 95.26,
+      "devanagari": "चमक उठी अंधेरी रात\nएक नाम की रोशनी से,"
+    },
+    {
+      "id": "cue-06",
+      "startSec": 98.1,
+      "endSec": 107.1,
+      "devanagari": "तेरी करुणा का समंदर\nहर खता से बड़ा निकला।"
+    },
+    {
+      "id": "cue-07",
+      "startSec": 110.27,
+      "endSec": 119.27,
+      "devanagari": "मेरा आसरा भी तुम्ही हो\nमेरा सहारा भी तुम्ही हो,"
+    },
+    {
+      "id": "cue-08",
+      "startSec": 122.84,
+      "endSec": 133.02,
+      "devanagari": "इस बेनाम से सफर में\nसब कुछ तुम्ही तो हो।"
+    },
+    {
+      "id": "cue-09",
+      "startSec": 169.2,
+      "endSec": 176.7,
+      "devanagari": "तेरे रंग में रंग कर\nदुनिया फीकी सी लगती है,"
+    },
+    {
+      "id": "cue-10",
+      "startSec": 177.13,
+      "endSec": 182.7,
+      "devanagari": "न शोहरत की तलब है\nन किसी ताज की चाहत।"
+    },
+    {
+      "id": "cue-11",
+      "startSec": 183.05,
+      "endSec": 192.05,
+      "devanagari": "न शोहरत की तलब है\nन किसी ताज की चाहत।"
+    },
+    {
+      "id": "cue-12",
+      "startSec": 194.1,
+      "endSec": 203.1,
+      "devanagari": "मेरे श्यामा मेरे मोहन\nये सांसें तेरे हवाले,"
+    },
+    {
+      "id": "cue-13",
+      "startSec": 206.13,
+      "endSec": 215.13,
+      "devanagari": "तेरे नाम की हर धुन ही\nमेरी सबसे बड़ी राहत।"
+    },
+    {
+      "id": "cue-14",
+      "startSec": 225.2,
+      "endSec": 232.7,
+      "devanagari": "राधे राधे कहती\nरहे हर धड़कन मेरी,"
+    },
+    {
+      "id": "cue-15",
+      "startSec": 232.93,
+      "endSec": 241.93,
+      "devanagari": "मेरी सुबह मेरी शाम\nमेरी मंजिल तुम्ही हो।"
+    },
+    {
+      "id": "cue-16",
+      "startSec": 242.17,
+      "endSec": 251.17,
+      "devanagari": "मेरा आसरा भी तुम्ही हो\nमेरा सहारा भी तुम्ही हो,"
+    },
+    {
+      "id": "cue-17",
+      "startSec": 252.88,
+      "endSec": 258.2,
+      "devanagari": "मेरा आसरा भी तुम्ही हो\nमेरा सहारा भी तुम्ही हो,"
+    },
+    {
+      "id": "cue-18",
+      "startSec": 258.8,
+      "endSec": 267.2,
+      "devanagari": "इस बेनाम से सफर में\nसब कुछ तुम्ही तो हो।"
+    },
+    {
+      "id": "cue-19",
+      "startSec": 267.38,
+      "endSec": 277.2,
+      "devanagari": "इस बेनाम से सफर में\nसब कुछ तुम्ही तो हो।"
+    },
+    {
+      "id": "cue-20",
+      "startSec": 277.41,
+      "endSec": 282.76,
+      "devanagari": "इस बेनाम से सफर में\nसब कुछ तुम्ही तो हो।"
+    },
+    {
+      "id": "cue-21",
+      "startSec": 283.06,
+      "endSec": 291.24,
+      "devanagari": "इस बेनाम से सफर में\nसब कुछ तुम्ही तो हो।"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-1-official-logo-intro",
+      "index": 1,
+      "startSeconds": 0,
+      "endSeconds": 3.8,
+      "background": {
+        "type": "pure-void-black",
+        "color": "#000000"
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 220,
+        "position": "center",
+        "offsetY": -72
+      },
+      "introParticles": {
+        "sweepInSeconds": [
+          0.65,
+          1.85
+        ],
+        "disperseOutSeconds": [
+          2.75,
+          3.8
+        ],
+        "colors": [
+          "#FFFBE6",
+          "#E8C97E",
+          "#C59B43"
+        ]
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkLatin",
+          "text": "VRINDOPNISHAD",
+          "font": "cinematicSerif",
+          "fontSizePx": 60,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 0.7,
+          "exitAtSeconds": 3.65
+        },
+        {
+          "role": "brandMottoDevanagari",
+          "text": "वृन्दावन नित्य निकुंज रस",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "color": "rgba(231, 213, 180, 0.82)",
+          "enterAtSeconds": 1.15,
+          "exitAtSeconds": 3.65
+        }
+      ]
+    },
+    {
+      "id": "scene-2-dl-kadamba-moon-flute",
+      "index": 2,
+      "startSeconds": 3.3,
+      "endSeconds": 77.47,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/dl-kadamba-moon-flute.webp",
+        "objectPosition": "50% 25%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "creditLabel",
+          "text": "वृन्दोपनिषद् नाद स्टूडियो (भक्ति-सूफ़ी महागीत)",
+          "font": "verseDevanagari",
+          "fontSizePx": 24,
+          "fontWeight": 600,
+          "color": "#E8C97E",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.1,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "creditName",
+          "text": "सब कुछ तुम्ही तो हो (महाप्रेम) • देश-यमन • राग यमन",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "fontWeight": 600,
+          "color": "#F2F7FF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.35,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "lyric-1",
+          "text": "मेरा आसरा भी तुम्ही हो\nमेरा सहारा भी तुम्ही हो,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F2F7FF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 16.78,
+          "exitAtSeconds": 24.28
+        },
+        {
+          "role": "lyric-2",
+          "text": "इस बेनाम से सफर में\nसब कुछ तुम्ही तो हो।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F2F7FF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 24.88,
+          "exitAtSeconds": 33.88
+        },
+        {
+          "role": "lyric-3",
+          "text": "न जाने कितने रास्तों\nपे भटकी रही ये जिंदगी,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F2F7FF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 67.18,
+          "exitAtSeconds": 74.68
+        }
+      ]
+    },
+    {
+      "id": "scene-3-pin-b2-shyam-golden-halo",
+      "index": 3,
+      "startSeconds": 76.27,
+      "endSeconds": 151.65,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b2-shyam-golden-halo.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "जहां भी रुकी मैं थक\nकर तेरा ही दर मिला।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4DF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 76.42,
+          "exitAtSeconds": 83.99
+        },
+        {
+          "role": "lyric-2",
+          "text": "चमक उठी अंधेरी रात\nएक नाम की रोशनी से,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4DF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 86.26,
+          "exitAtSeconds": 95.26
+        },
+        {
+          "role": "lyric-3",
+          "text": "तेरी करुणा का समंदर\nहर खता से बड़ा निकला।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4DF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 98.1,
+          "exitAtSeconds": 107.1
+        },
+        {
+          "role": "lyric-4",
+          "text": "मेरा आसरा भी तुम्ही हो\nमेरा सहारा भी तुम्ही हो,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4DF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 110.27,
+          "exitAtSeconds": 119.27
+        },
+        {
+          "role": "lyric-5",
+          "text": "इस बेनाम से सफर में\nसब कुछ तुम्ही तो हो।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4DF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 122.84,
+          "exitAtSeconds": 133.02
+        }
+      ]
+    },
+    {
+      "id": "scene-4-pin-b2-nikunj-moon-gaze",
+      "index": 4,
+      "startSeconds": 150.45,
+      "endSeconds": 225.82,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b2-nikunj-moon-gaze.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "तेरे रंग में रंग कर\nदुनिया फीकी सी लगती है,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 169.2,
+          "exitAtSeconds": 176.7
+        },
+        {
+          "role": "lyric-2",
+          "text": "न शोहरत की तलब है\nन किसी ताज की चाहत।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 177.13,
+          "exitAtSeconds": 182.7
+        },
+        {
+          "role": "lyric-3",
+          "text": "न शोहरत की तलब है\nन किसी ताज की चाहत।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 183.05,
+          "exitAtSeconds": 192.05
+        },
+        {
+          "role": "lyric-4",
+          "text": "मेरे श्यामा मेरे मोहन\nये सांसें तेरे हवाले,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 194.1,
+          "exitAtSeconds": 203.1
+        },
+        {
+          "role": "lyric-5",
+          "text": "तेरे नाम की हर धुन ही\nमेरी सबसे बड़ी राहत।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 206.13,
+          "exitAtSeconds": 215.13
+        }
+      ]
+    },
+    {
+      "id": "scene-5-4k-ganga-aarti-brass",
+      "index": 5,
+      "startSeconds": 224.63,
+      "endSeconds": 300.6,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/uhd/4k-ganga-aarti-brass.webp",
+        "objectPosition": "50% 25%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "राधे राधे कहती\nरहे हर धड़कन मेरी,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 225.2,
+          "exitAtSeconds": 232.7
+        },
+        {
+          "role": "lyric-2",
+          "text": "मेरी सुबह मेरी शाम\nमेरी मंजिल तुम्ही हो।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 232.93,
+          "exitAtSeconds": 241.93
+        },
+        {
+          "role": "lyric-3",
+          "text": "मेरा आसरा भी तुम्ही हो\nमेरा सहारा भी तुम्ही हो,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 242.17,
+          "exitAtSeconds": 251.17
+        },
+        {
+          "role": "lyric-4",
+          "text": "मेरा आसरा भी तुम्ही हो\nमेरा सहारा भी तुम्ही हो,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 252.88,
+          "exitAtSeconds": 258.2
+        },
+        {
+          "role": "lyric-5",
+          "text": "इस बेनाम से सफर में\nसब कुछ तुम्ही तो हो।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 258.8,
+          "exitAtSeconds": 267.2
+        },
+        {
+          "role": "lyric-6",
+          "text": "इस बेनाम से सफर में\nसब कुछ तुम्ही तो हो।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 267.38,
+          "exitAtSeconds": 277.2
+        },
+        {
+          "role": "lyric-7",
+          "text": "इस बेनाम से सफर में\nसब कुछ तुम्ही तो हो।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 277.41,
+          "exitAtSeconds": 282.76
+        },
+        {
+          "role": "lyric-8",
+          "text": "इस बेनाम से सफर में\nसब कुछ तुम्ही तो हो।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 283.06,
+          "exitAtSeconds": 291.24
+        }
+      ]
+    },
+    {
+      "id": "scene-6-clean-bhav-outro",
+      "index": 6,
+      "startSeconds": 300,
+      "endSeconds": 305.8,
+      "watermarkColor": "#E8C97E",
+      "background": {
+        "type": "serene-outro-void",
+        "color": "#10080C",
+        "softBokehImage": {
+          "path": "scratch/production-videos/assets/uhd/4k-ganga-aarti-brass.webp",
+          "opacity": 0.16,
+          "blurPx": 26,
+          "brightness": 0.5
+        }
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 150,
+        "position": "center",
+        "offsetY": -110
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkDevanagari",
+          "text": "वृन्दोपनिषद्",
+          "font": "displayDevanagari",
+          "fontSizePx": 92,
+          "color": "#FFFDF9",
+          "enterAtSeconds": 301.2
+        },
+        {
+          "role": "domainLine",
+          "text": "BHAV.VRINDOPNISHAD.IN",
+          "font": "cinematicSerif",
+          "fontSizePx": 26,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 301.8
+        }
+      ]
+    }
+  ]
+}

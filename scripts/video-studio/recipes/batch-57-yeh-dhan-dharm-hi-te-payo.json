@@ -1,0 +1,695 @@
+{
+  "project": "batch-yeh-dhan-dharm-hi-te-payo",
+  "mood": "gokul_swarna",
+  "alignmentSource": "whisper-cpp-large-v3-turbo-metal",
+  "title": "वृन्दोपनिषद् — यह धन धर्म ही तें पायो • राग बिलावल",
+  "brand": {
+    "nameDevanagari": "वृन्दोपनिषद्",
+    "nameLatin": "VRINDOPNISHAD",
+    "motto": "वृन्दावन नित्य निकुंज रस",
+    "url": "BHAV.VRINDOPNISHAD.IN",
+    "officialLogoPath": "public/assets/icons/official-logo.svg"
+  },
+  "specs": {
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": "16:9",
+    "anamorphicLetterbox": {
+      "enabled": false,
+      "barHeightPx": 0,
+      "activeWidth": 1920,
+      "activeHeight": 1080,
+      "barColor": "#000000"
+    },
+    "fps": 24,
+    "durationSeconds": 243.5,
+    "totalFrames": 5844,
+    "cinemaStyle": "poetic-silk",
+    "ragaWhisper": "राग बिलावल • श्री परमानन्ददास जी",
+    "watermark": {
+      "logoPath": "public/assets/icons/official-logo.svg",
+      "text": "वृन्दोपनिषद्",
+      "position": "top-left-inside-active-frame",
+      "borderless": true,
+      "topPx": 32,
+      "leftPx": 40,
+      "inkColorOnLight": "#241914",
+      "inkColorOnDark": "#FFF4E0",
+      "opacity": 0.62,
+      "alwaysVisibleOnScenes": true
+    }
+  },
+  "typography": {
+    "displayDevanagari": {
+      "fontFamily": "'Rozha One', 'Noto Serif Devanagari', serif",
+      "googleFont": "Rozha+One"
+    },
+    "verseDevanagari": {
+      "fontFamily": "'Laila', 'Noto Serif Devanagari', serif",
+      "googleFont": "Laila:wght@400;500;600;700",
+      "fontSizeRangePx": [
+        46,
+        50
+      ]
+    },
+    "cinematicSerif": {
+      "fontFamily": "'Cinzel', 'Playfair Display', Georgia, serif",
+      "googleFont": "Cinzel:wght@400;500;600"
+    }
+  },
+  "globalEffects": {
+    "filmGrain": {
+      "enabled": false
+    },
+    "dustParticles": {
+      "enabled": false
+    },
+    "foregroundBlurredFoliage": {
+      "enabled": false
+    },
+    "shiningJugnus": {
+      "enabled": true,
+      "mode": "subtle-screen-glints",
+      "count": 5,
+      "blendMode": "screen",
+      "coreColor": "#FFF8DC",
+      "haloColors": [
+        "rgba(254, 240, 138, 0.52)",
+        "rgba(245, 180, 60, 0.16)",
+        "rgba(245, 180, 60, 0)"
+      ],
+      "sizePxRange": [
+        2,
+        4.5
+      ],
+      "daylightSuppression": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    },
+    "driftingLeavesAndPetals": {
+      "enabled": true,
+      "count": 4,
+      "types": [
+        "lotus-petal"
+      ],
+      "colors": [
+        "#FDE68A",
+        "#E2E8F0"
+      ],
+      "opacityRange": [
+        0.16,
+        0.28
+      ],
+      "noGiantBlobs": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    }
+  },
+  "audio": {
+    "primaryTrack": {
+      "path": "public/audio/ashtachhap-nikunj-ras-dhara/w3-02-yeh-dhan-dharm-hi-te.mp3",
+      "trackStartOffsetSeconds": 0,
+      "timelineStartSeconds": 3.4,
+      "timelineEndSeconds": 238.3,
+      "gain": 0.94,
+      "fadeInSeconds": 0.35,
+      "fadeOutSeconds": 1.8
+    }
+  },
+  "cues": [
+    {
+      "id": "cue-01",
+      "startSec": 13.18,
+      "endSec": 20.68,
+      "devanagari": "यह धन धर्म ही तें पायो।"
+    },
+    {
+      "id": "cue-02",
+      "startSec": 21.38,
+      "endSec": 30.38,
+      "devanagari": "यह धन धर्म ही तें पायो।"
+    },
+    {
+      "id": "cue-03",
+      "startSec": 45.38,
+      "endSec": 52.88,
+      "devanagari": "नीके राखि जसोदा मैया\nनारायण ब्रज आयो॥"
+    },
+    {
+      "id": "cue-04",
+      "startSec": 53.4,
+      "endSec": 60.78,
+      "devanagari": "नीके राखि जसोदा मैया\nनारायण ब्रज आयो॥"
+    },
+    {
+      "id": "cue-05",
+      "startSec": 61.14,
+      "endSec": 67.42,
+      "devanagari": "नीके राखि जसोदा मैया\nनारायण ब्रज आयो॥"
+    },
+    {
+      "id": "cue-06",
+      "startSec": 67.76,
+      "endSec": 72.7,
+      "devanagari": "नीके राखि जसोदा मैया\nनारायण ब्रज आयो॥"
+    },
+    {
+      "id": "cue-07",
+      "startSec": 73.96,
+      "endSec": 81.7,
+      "devanagari": "यह धन धर्म ही तें पायो।"
+    },
+    {
+      "id": "cue-08",
+      "startSec": 94.96,
+      "endSec": 102.46,
+      "devanagari": "जा धन को मुनि जप तप\nखोजत वेदहुं पार न पायो।"
+    },
+    {
+      "id": "cue-09",
+      "startSec": 102.8,
+      "endSec": 108.88,
+      "devanagari": "जा धन को मुनि जप तप\nखोजत वेदहुं पार न पायो।"
+    },
+    {
+      "id": "cue-10",
+      "startSec": 109.24,
+      "endSec": 113.68,
+      "devanagari": "जा धन को मुनि जप तप\nखोजत वेदहुं पार न पायो।"
+    },
+    {
+      "id": "cue-11",
+      "startSec": 113.84,
+      "endSec": 121.78,
+      "devanagari": "सो धन धर्यो क्षीर सागर\nमें ब्रह्मा जाय जगायो॥"
+    },
+    {
+      "id": "cue-12",
+      "startSec": 121.94,
+      "endSec": 128.3,
+      "devanagari": "सो धन धर्यो क्षीर सागर\nमें ब्रह्मा जाय जगायो॥"
+    },
+    {
+      "id": "cue-13",
+      "startSec": 128.63,
+      "endSec": 133.31,
+      "devanagari": "सो धन धर्यो क्षीर सागर\nमें ब्रह्मा जाय जगायो॥"
+    },
+    {
+      "id": "cue-14",
+      "startSec": 134.58,
+      "endSec": 143.58,
+      "devanagari": "यह धन धर्म ही तें पायो।"
+    },
+    {
+      "id": "cue-15",
+      "startSec": 163.78,
+      "endSec": 172.78,
+      "devanagari": "जा धन तें गोकुल सुख लहियत,\nसगरे काज संवारे।"
+    },
+    {
+      "id": "cue-16",
+      "startSec": 173.02,
+      "endSec": 182.02,
+      "devanagari": "जा धन तें गोकुल सुख लहियत,\nसगरे काज संवारे।"
+    },
+    {
+      "id": "cue-17",
+      "startSec": 183.88,
+      "endSec": 192.01,
+      "devanagari": "सो धन वार वार उर अंतर,\nपरमानंद विचारे॥"
+    },
+    {
+      "id": "cue-18",
+      "startSec": 192.22,
+      "endSec": 201.22,
+      "devanagari": "सो धन वार वार उर अंतर,\nपरमानंद विचारे॥"
+    },
+    {
+      "id": "cue-19",
+      "startSec": 204.76,
+      "endSec": 213.76,
+      "devanagari": "यह धन धर्म ही तें पायो।"
+    },
+    {
+      "id": "cue-20",
+      "startSec": 216.81,
+      "endSec": 225.81,
+      "devanagari": "यह धन धर्म ही तें पायो।"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-1-official-logo-intro",
+      "index": 1,
+      "startSeconds": 0,
+      "endSeconds": 3.8,
+      "background": {
+        "type": "pure-void-black",
+        "color": "#000000"
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 220,
+        "position": "center",
+        "offsetY": -72
+      },
+      "introParticles": {
+        "sweepInSeconds": [
+          0.65,
+          1.85
+        ],
+        "disperseOutSeconds": [
+          2.75,
+          3.8
+        ],
+        "colors": [
+          "#FFFBE6",
+          "#E8C97E",
+          "#C59B43"
+        ]
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkLatin",
+          "text": "VRINDOPNISHAD",
+          "font": "cinematicSerif",
+          "fontSizePx": 60,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 0.7,
+          "exitAtSeconds": 3.65
+        },
+        {
+          "role": "brandMottoDevanagari",
+          "text": "वृन्दावन नित्य निकुंज रस",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "color": "rgba(231, 213, 180, 0.82)",
+          "enterAtSeconds": 1.15,
+          "exitAtSeconds": 3.65
+        }
+      ]
+    },
+    {
+      "id": "scene-2-pin-b2-courtyard-flute-sunlight",
+      "index": 2,
+      "startSeconds": 3.3,
+      "endSeconds": 61.9,
+      "textTone": "dark",
+      "watermarkColor": "#241914",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b2-courtyard-flute-sunlight.webp",
+        "objectPosition": "50% 20%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(255,249,240,0.68) 0%, rgba(255,249,240,0.32) 52%, rgba(255,249,240,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "creditLabel",
+          "text": "श्री परमानन्ददास जी (परमानन्द सागर ८४)",
+          "font": "verseDevanagari",
+          "fontSizePx": 24,
+          "fontWeight": 600,
+          "color": "#6A3A1E",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 4.1,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "creditName",
+          "text": "यह धन धर्म ही तें पायो • राग बिलावल • राग बिलावल",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "fontWeight": 600,
+          "color": "#2B160D",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 4.35,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "lyric-1",
+          "text": "यह धन धर्म ही तें पायो।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2B160D",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 13.18,
+          "exitAtSeconds": 20.68
+        },
+        {
+          "role": "lyric-2",
+          "text": "यह धन धर्म ही तें पायो।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2B160D",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 21.38,
+          "exitAtSeconds": 30.38
+        },
+        {
+          "role": "lyric-3",
+          "text": "नीके राखि जसोदा मैया\nनारायण ब्रज आयो॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2B160D",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 45.38,
+          "exitAtSeconds": 52.88
+        },
+        {
+          "role": "lyric-4",
+          "text": "नीके राखि जसोदा मैया\nनारायण ब्रज आयो॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2B160D",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 53.4,
+          "exitAtSeconds": 60.78
+        }
+      ]
+    },
+    {
+      "id": "scene-3-pin-b2-young-krishna-calves",
+      "index": 3,
+      "startSeconds": 60.7,
+      "endSeconds": 120.5,
+      "textTone": "dark",
+      "watermarkColor": "#241914",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b2-young-krishna-calves.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(255,249,240,0.68) 0%, rgba(255,249,240,0.32) 52%, rgba(255,249,240,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "नीके राखि जसोदा मैया\nनारायण ब्रज आयो॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2B160C",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 61.14,
+          "exitAtSeconds": 67.42
+        },
+        {
+          "role": "lyric-2",
+          "text": "नीके राखि जसोदा मैया\nनारायण ब्रज आयो॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2B160C",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 67.76,
+          "exitAtSeconds": 72.7
+        },
+        {
+          "role": "lyric-3",
+          "text": "यह धन धर्म ही तें पायो।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2B160C",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 73.96,
+          "exitAtSeconds": 81.7
+        },
+        {
+          "role": "lyric-4",
+          "text": "जा धन को मुनि जप तप\nखोजत वेदहुं पार न पायो।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2B160C",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 94.96,
+          "exitAtSeconds": 102.46
+        },
+        {
+          "role": "lyric-5",
+          "text": "जा धन को मुनि जप तप\nखोजत वेदहुं पार न पायो।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2B160C",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 102.8,
+          "exitAtSeconds": 108.88
+        },
+        {
+          "role": "lyric-6",
+          "text": "जा धन को मुनि जप तप\nखोजत वेदहुं पार न पायो।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2B160C",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 109.24,
+          "exitAtSeconds": 113.68
+        },
+        {
+          "role": "lyric-7",
+          "text": "सो धन धर्यो क्षीर सागर\nमें ब्रह्मा जाय जगायो॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2B160C",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 113.84,
+          "exitAtSeconds": 120.35
+        }
+      ]
+    },
+    {
+      "id": "scene-4-pin-b2-calf-charan-yamuna",
+      "index": 4,
+      "startSeconds": 119.3,
+      "endSeconds": 179.1,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b2-calf-charan-yamuna.webp",
+        "objectPosition": "50% 25%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "सो धन धर्यो क्षीर सागर\nमें ब्रह्मा जाय जगायो॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 121.94,
+          "exitAtSeconds": 128.3
+        },
+        {
+          "role": "lyric-2",
+          "text": "सो धन धर्यो क्षीर सागर\nमें ब्रह्मा जाय जगायो॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 128.63,
+          "exitAtSeconds": 133.31
+        },
+        {
+          "role": "lyric-3",
+          "text": "यह धन धर्म ही तें पायो।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 134.58,
+          "exitAtSeconds": 143.58
+        },
+        {
+          "role": "lyric-4",
+          "text": "जा धन तें गोकुल सुख लहियत,\nसगरे काज संवारे।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 163.78,
+          "exitAtSeconds": 172.78
+        },
+        {
+          "role": "lyric-5",
+          "text": "जा धन तें गोकुल सुख लहियत,\nसगरे काज संवारे।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 173.02,
+          "exitAtSeconds": 178.95
+        }
+      ]
+    },
+    {
+      "id": "scene-5-pin-b2-bal-krishna-meadow",
+      "index": 5,
+      "startSeconds": 177.9,
+      "endSeconds": 238.3,
+      "textTone": "dark",
+      "watermarkColor": "#241914",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b2-bal-krishna-meadow.webp",
+        "objectPosition": "50% 35%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(255,249,240,0.68) 0%, rgba(255,249,240,0.32) 52%, rgba(255,249,240,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "सो धन वार वार उर अंतर,\nपरमानंद विचारे॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#25180E",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 183.88,
+          "exitAtSeconds": 192.01
+        },
+        {
+          "role": "lyric-2",
+          "text": "सो धन वार वार उर अंतर,\nपरमानंद विचारे॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#25180E",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 192.22,
+          "exitAtSeconds": 201.22
+        },
+        {
+          "role": "lyric-3",
+          "text": "यह धन धर्म ही तें पायो।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#25180E",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 204.76,
+          "exitAtSeconds": 213.76
+        },
+        {
+          "role": "lyric-4",
+          "text": "यह धन धर्म ही तें पायो।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#25180E",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 216.81,
+          "exitAtSeconds": 225.81
+        }
+      ]
+    },
+    {
+      "id": "scene-6-clean-bhav-outro",
+      "index": 6,
+      "startSeconds": 237.7,
+      "endSeconds": 243.5,
+      "watermarkColor": "#E8C97E",
+      "background": {
+        "type": "serene-outro-void",
+        "color": "#090705",
+        "softBokehImage": {
+          "path": "scratch/production-videos/assets/pinterest-plates/pin-b2-bal-krishna-meadow.webp",
+          "opacity": 0.16,
+          "blurPx": 26,
+          "brightness": 0.5
+        }
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 150,
+        "position": "center",
+        "offsetY": -110
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkDevanagari",
+          "text": "वृन्दोपनिषद्",
+          "font": "displayDevanagari",
+          "fontSizePx": 92,
+          "color": "#FFFDF9",
+          "enterAtSeconds": 238.9
+        },
+        {
+          "role": "domainLine",
+          "text": "BHAV.VRINDOPNISHAD.IN",
+          "font": "cinematicSerif",
+          "fontSizePx": 26,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 239.5
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,338 @@
+{
+  "project": "vrindopnishad-cinematic-v7",
+  "title": "वृन्दोपनिषद् — सहज जोरी (Cinematic Light-Flare v7)",
+  "brand": {
+    "nameDevanagari": "वृन्दोपनिषद्",
+    "nameLatin": "VRINDOPNISHAD",
+    "url": "BHAV.VRINDOPNISHAD.IN",
+    "officialLogoPath": "public/assets/icons/official-logo.svg"
+  },
+  "specs": {
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": "16:9",
+    "anamorphicLetterbox": {
+      "enabled": true,
+      "barHeightPx": 138,
+      "barColor": "#000000"
+    },
+    "fps": 24,
+    "durationSeconds": 24.0,
+    "watermark": {
+      "logoPath": "public/assets/icons/official-logo.svg",
+      "text": "वृन्दोपनिषद्",
+      "topPx": 156,
+      "leftPx": 48,
+      "opacity": 0.85
+    }
+  },
+  "globalEffects": {
+    "shiningJugnus": {
+      "enabled": true,
+      "count": 20,
+      "deterministicSeed": 108
+    },
+    "driftingLeavesAndPetals": {
+      "enabled": true,
+      "count": 12,
+      "colors": ["#FDBA74", "#F9A8D4", "#FEF08A", "#86EFAC"],
+      "deterministicSeed": 216
+    }
+  },
+  "audio": {
+    "primaryTrack": {
+      "path": "public/audio/albums/haridas-sahaj-jori-samaj-clean.mp3",
+      "trackStartOffsetSeconds": 0.0,
+      "timelineStartSeconds": 0.0,
+      "timelineEndSeconds": 24.0,
+      "gain": 0.94,
+      "fadeInSeconds": 0.8,
+      "fadeOutSeconds": 2.6
+    },
+    "accentChime": {
+      "path": "public/audio/chimes/temple-bell.mp3",
+      "trackStartOffsetSeconds": 0.0,
+      "timelineStartSeconds": 0.20,
+      "timelineEndSeconds": 3.80,
+      "gain": 0.16,
+      "fadeInSeconds": 0.10,
+      "fadeOutSeconds": 1.60
+    }
+  },
+  "cues": [
+    {
+      "id": "cue-1",
+      "startSec": 6.00,
+      "endSec": 11.40,
+      "devanagari": "माई री सहज जोरी"
+    },
+    {
+      "id": "cue-2",
+      "startSec": 11.50,
+      "endSec": 17.50,
+      "devanagari": "प्रगट भई री सहज जोरी"
+    },
+    {
+      "id": "cue-3",
+      "startSec": 17.85,
+      "endSec": 20.65,
+      "devanagari": "जु रंग की गौर स्याम"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-1-official-logo-intro",
+      "index": 1,
+      "startSeconds": 0.0,
+      "endSeconds": 4.4,
+      "transitionOut": { "durationSeconds": 1.1 },
+      "background": { "type": "pure-void-black", "color": "#000000" },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 220,
+        "offsetY": -72,
+        "enterAtSeconds": 0.25,
+        "fullAtSeconds": 1.35
+      },
+      "introParticles": {
+        "sweepInSeconds": [0.80, 2.20],
+        "disperseOutSeconds": [3.20, 4.40],
+        "colors": ["#FFFBE6", "#E8C97E", "#C59B43"]
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkLatin",
+          "text": "VRINDOPNISHAD",
+          "font": "cinematicSerif",
+          "fontSizePx": 60,
+          "fontWeight": 500,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "position": "center",
+          "offsetY": 105,
+          "animation": "metallic-sweep-reveal",
+          "enterAtSeconds": 0.85,
+          "exitAtSeconds": 4.20
+        },
+        {
+          "role": "brandMottoDevanagari",
+          "text": "वृन्दावन नित्य निकुंज रस",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "fontWeight": 500,
+          "color": "rgba(231, 213, 180, 0.82)",
+          "position": "center",
+          "offsetY": 168,
+          "animation": "soft-blur-reveal",
+          "enterAtSeconds": 1.35,
+          "exitAtSeconds": 4.20
+        }
+      ]
+    },
+    {
+      "id": "scene-2-bansivat-dawn",
+      "index": 2,
+      "startSeconds": 3.3,
+      "endSeconds": 11.45,
+      "transitionIn": { "durationSeconds": 1.1 },
+      "transitionOut": { "durationSeconds": 1.1 },
+      "image": {
+        "path": "public/media/darshan/bansivat-prabhat-murali-naad-krishna.webp",
+        "objectPosition": "35% 48%",
+        "colorGrade": "brightness(1.02) contrast(1.05) saturate(1.10)"
+      },
+      "cameraMotion": {
+        "scaleStart": 1.00,
+        "scaleEnd": 1.04,
+        "translateXStartPct": -0.6,
+        "translateXEndPct": 0.6,
+        "translateYStartPct": 0.2,
+        "translateYEndPct": -0.4
+      },
+      "textRegion": {
+        "side": "right",
+        "leftPx": 1100,
+        "topPx": 465,
+        "sunlitFlare": "radial-gradient(ellipse at 74% 52%, rgba(255,251,244,0.82) 0%, rgba(255,245,228,0.44) 48%, rgba(255,245,228,0) 76%)"
+      },
+      "typography": [
+        {
+          "role": "creditLabel",
+          "text": "स्वामी हरिदास • केलिमाल",
+          "font": "verseDevanagari",
+          "fontSizePx": 26,
+          "fontWeight": 500,
+          "color": "#4A252C",
+          "textGlow": "0 0 18px rgba(255, 252, 244, 0.72)",
+          "leftPx": 1100,
+          "topPx": 445,
+          "enterAtSeconds": 3.90,
+          "exitAtSeconds": 5.85
+        },
+        {
+          "role": "creditName",
+          "text": "सहज जोरी समाज गायन",
+          "font": "verseDevanagari",
+          "fontSizePx": 34,
+          "fontWeight": 600,
+          "color": "#33171C",
+          "textGlow": "0 0 20px rgba(255, 252, 244, 0.75)",
+          "leftPx": 1100,
+          "topPx": 488,
+          "enterAtSeconds": 4.05,
+          "exitAtSeconds": 5.85
+        },
+        {
+          "role": "vocalLyric1",
+          "text": "माई री सहज जोरी",
+          "font": "verseDevanagari",
+          "fontSizePx": 68,
+          "fontWeight": 600,
+          "color": "#33171C",
+          "textGlow": "0 0 24px rgba(255, 252, 244, 0.78)",
+          "leftPx": 1100,
+          "topPx": 465,
+          "enterAtSeconds": 6.00,
+          "exitAtSeconds": 11.40
+        }
+      ]
+    },
+    {
+      "id": "scene-3-divya-jyoti",
+      "index": 3,
+      "startSeconds": 10.4,
+      "endSeconds": 17.55,
+      "transitionIn": { "durationSeconds": 1.1 },
+      "transitionOut": { "durationSeconds": 1.1 },
+      "image": {
+        "path": "public/media/darshan/divya-jyoti-kiran-kautuk-prabhat-krishna.webp",
+        "objectPosition": "68% 52%",
+        "colorGrade": "brightness(1.02) contrast(1.05) saturate(1.10)"
+      },
+      "cameraMotion": {
+        "scaleStart": 1.00,
+        "scaleEnd": 1.04,
+        "translateXStartPct": 0.6,
+        "translateXEndPct": -0.6,
+        "translateYStartPct": 0.2,
+        "translateYEndPct": -0.4
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 130,
+        "topPx": 465,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(255,251,244,0.82) 0%, rgba(255,245,228,0.46) 48%, rgba(255,245,228,0) 76%)"
+      },
+      "typography": [
+        {
+          "role": "vocalLyric2",
+          "text": "प्रगट भई री सहज जोरी",
+          "font": "verseDevanagari",
+          "fontSizePx": 64,
+          "fontWeight": 600,
+          "color": "#141838",
+          "textGlow": "0 0 24px rgba(255, 252, 244, 0.78)",
+          "leftPx": 130,
+          "topPx": 465,
+          "enterAtSeconds": 11.50,
+          "exitAtSeconds": 17.50
+        }
+      ]
+    },
+    {
+      "id": "scene-4-pavan-lahar",
+      "index": 4,
+      "startSeconds": 16.6,
+      "endSeconds": 21.0,
+      "transitionIn": { "durationSeconds": 1.1 },
+      "transitionOut": { "durationSeconds": 1.1 },
+      "image": {
+        "path": "public/media/darshan/pavan-lahar-mayur-pankh-sparsh-krishna.webp",
+        "objectPosition": "65% 48%",
+        "colorGrade": "brightness(1.02) contrast(1.05) saturate(1.10)"
+      },
+      "cameraMotion": {
+        "scaleStart": 1.00,
+        "scaleEnd": 1.04,
+        "translateXStartPct": -0.5,
+        "translateXEndPct": 0.6,
+        "translateYStartPct": 0.2,
+        "translateYEndPct": -0.3
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 130,
+        "topPx": 465,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(255,251,244,0.82) 0%, rgba(255,245,228,0.46) 48%, rgba(255,245,228,0) 76%)"
+      },
+      "typography": [
+        {
+          "role": "vocalLyric3",
+          "text": "जु रंग की गौर स्याम",
+          "font": "verseDevanagari",
+          "fontSizePx": 68,
+          "fontWeight": 600,
+          "color": "#1A1B32",
+          "textGlow": "0 0 24px rgba(255, 252, 244, 0.78)",
+          "leftPx": 130,
+          "topPx": 465,
+          "enterAtSeconds": 17.85,
+          "exitAtSeconds": 20.65
+        }
+      ]
+    },
+    {
+      "id": "scene-5-clean-bhav-outro",
+      "index": 5,
+      "startSeconds": 20.0,
+      "endSeconds": 24.0,
+      "transitionIn": { "durationSeconds": 1.1 },
+      "transitionOut": { "durationSeconds": 0.9 },
+      "background": {
+        "type": "serene-outro-void",
+        "color": "#080604",
+        "softBokehImage": {
+          "path": "public/media/darshan/bansivat-prabhat-murali-naad-krishna.webp",
+          "opacity": 0.14,
+          "blurPx": 26,
+          "brightness": 0.50
+        },
+        "radialHalo": {
+          "color": "radial-gradient(circle, rgba(217,119,6,0.18) 0%, rgba(8,6,4,0) 62%)"
+        }
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 150,
+        "offsetY": -110,
+        "enterAtSeconds": 20.25,
+        "fullAtSeconds": 21.15
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkDevanagari",
+          "text": "वृन्दोपनिषद्",
+          "font": "displayDevanagari",
+          "fontSizePx": 92,
+          "color": "#FFFDF9",
+          "textShadow": "0 0 34px rgba(254,240,138,0.52), 0 0 76px rgba(217,119,6,0.34)",
+          "position": "center",
+          "offsetY": 32,
+          "enterAtSeconds": 20.55
+        },
+        {
+          "role": "domainLine",
+          "text": "BHAV.VRINDOPNISHAD.IN",
+          "font": "cinematicSerif",
+          "fontSizePx": 26,
+          "fontWeight": 500,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "position": "center",
+          "offsetY": 120,
+          "enterAtSeconds": 20.95
+        }
+      ]
+    }
+  ]
+}

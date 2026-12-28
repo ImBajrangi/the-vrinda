@@ -1,0 +1,94 @@
+{
+  "slug": "hamare-mai-shyama-ju-kau-raj",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 145.01,
+  "alignedAt": "2026-12-24T15:53:18.252Z",
+  "cueCount": 12,
+  "canonicalMatchCount": 11,
+  "cues": [
+    {
+      "startSec": 0.11,
+      "endSec": 9.11,
+      "devanagari": "हमारें माई स्यामा जू कौ राज।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 12.61,
+      "endSec": 21.61,
+      "devanagari": "हमारें माई स्यामा जू कौ राज।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 23.18,
+      "endSec": 32.18,
+      "devanagari": "जाके अधीन सदाई साँवरौ या ब्रज कौ सिरताज॥",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 36.8,
+      "endSec": 45.8,
+      "devanagari": "जाके अधीन सदाई साँवरौ या ब्रज कौ सिरताज॥",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 49.59,
+      "endSec": 58.04,
+      "devanagari": "हमारें माई स्यामा जू कौ राज।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 58.63,
+      "endSec": 67.63,
+      "devanagari": "हमारें माई स्यामा जू कौ राज।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 68.51,
+      "endSec": 77.51,
+      "devanagari": "हमारें माई स्यामा जू कौ राज।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 78.78,
+      "endSec": 87.78,
+      "devanagari": "यह जोरी अविचल वृन्दावन नाहिं आन सों काज।",
+      "matchedCanonical": true,
+      "similarity": 0.81
+    },
+    {
+      "startSec": 92.54,
+      "endSec": 101.45,
+      "devanagari": "यह जोरी अविचल वृन्दावन नाहिं आन सों काज।",
+      "matchedCanonical": true,
+      "similarity": 0.81
+    },
+    {
+      "startSec": 102.36,
+      "endSec": 111.36,
+      "devanagari": "श्री विट्ठल विपुल बिहारिनि के बल दिन जलधर ज्यौ गाज॥",
+      "matchedCanonical": true,
+      "similarity": 0.87
+    },
+    {
+      "startSec": 122.8,
+      "endSec": 130.3,
+      "devanagari": "हमारें माई स्यामा जू कौ राज।",
+      "matchedCanonical": true,
+      "similarity": 0.78
+    },
+    {
+      "startSec": 132.41,
+      "endSec": 136.68,
+      "devanagari": "जुकोडा",
+      "matchedCanonical": false,
+      "similarity": 0.17
+    }
+  ]
+}

@@ -1,0 +1,916 @@
+{
+  "project": "batch-jab-dant-na-the-barsane-ladili-savaiya-chorus",
+  "mood": "barsana_sandhya",
+  "alignmentSource": "whisper-cpp-large-v3-turbo-metal",
+  "title": "वृन्दोपनिषद् — जब दांत न थे × लाड़िली लाल की जै (भैरवी सवैया वृंद) • भैरवी",
+  "brand": {
+    "nameDevanagari": "वृन्दोपनिषद्",
+    "nameLatin": "VRINDOPNISHAD",
+    "motto": "वृन्दावन नित्य निकुंज रस",
+    "url": "BHAV.VRINDOPNISHAD.IN",
+    "officialLogoPath": "public/assets/icons/official-logo.svg"
+  },
+  "specs": {
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": "16:9",
+    "anamorphicLetterbox": {
+      "enabled": false,
+      "barHeightPx": 0,
+      "activeWidth": 1920,
+      "activeHeight": 1080,
+      "barColor": "#000000"
+    },
+    "fps": 24,
+    "durationSeconds": 284.4,
+    "totalFrames": 6826,
+    "cinemaStyle": "poetic-silk",
+    "ragaWhisper": "राग भैरवी • ब्रज के सवैया",
+    "watermark": {
+      "logoPath": "public/assets/icons/official-logo.svg",
+      "text": "वृन्दोपनिषद्",
+      "position": "top-left-inside-active-frame",
+      "borderless": true,
+      "topPx": 32,
+      "leftPx": 40,
+      "inkColorOnLight": "#241914",
+      "inkColorOnDark": "#FFF4E0",
+      "opacity": 0.62,
+      "alwaysVisibleOnScenes": true
+    }
+  },
+  "typography": {
+    "displayDevanagari": {
+      "fontFamily": "'Rozha One', 'Noto Serif Devanagari', serif",
+      "googleFont": "Rozha+One"
+    },
+    "verseDevanagari": {
+      "fontFamily": "'Laila', 'Noto Serif Devanagari', serif",
+      "googleFont": "Laila:wght@400;500;600;700",
+      "fontSizeRangePx": [
+        46,
+        50
+      ]
+    },
+    "cinematicSerif": {
+      "fontFamily": "'Cinzel', 'Playfair Display', Georgia, serif",
+      "googleFont": "Cinzel:wght@400;500;600"
+    }
+  },
+  "globalEffects": {
+    "filmGrain": {
+      "enabled": false
+    },
+    "dustParticles": {
+      "enabled": false
+    },
+    "foregroundBlurredFoliage": {
+      "enabled": false
+    },
+    "shiningJugnus": {
+      "enabled": true,
+      "mode": "subtle-screen-glints",
+      "count": 5,
+      "blendMode": "screen",
+      "coreColor": "#FFF8DC",
+      "haloColors": [
+        "rgba(254, 240, 138, 0.52)",
+        "rgba(245, 180, 60, 0.16)",
+        "rgba(245, 180, 60, 0)"
+      ],
+      "sizePxRange": [
+        2,
+        4.5
+      ],
+      "daylightSuppression": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    },
+    "driftingLeavesAndPetals": {
+      "enabled": true,
+      "count": 4,
+      "types": [
+        "lotus-petal"
+      ],
+      "colors": [
+        "#F9A8D4",
+        "#FDE2E4"
+      ],
+      "opacityRange": [
+        0.16,
+        0.28
+      ],
+      "noGiantBlobs": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    }
+  },
+  "audio": {
+    "primaryTrack": {
+      "path": "public/audio/samaj-gayan-shloka-chorus/w5-08-jab-dant-na-the-savaiya-chorus.mp3",
+      "trackStartOffsetSeconds": 0,
+      "timelineStartSeconds": 3.4,
+      "timelineEndSeconds": 279.2,
+      "gain": 0.94,
+      "fadeInSeconds": 0.35,
+      "fadeOutSeconds": 1.8
+    }
+  },
+  "cues": [
+    {
+      "id": "cue-01",
+      "startSec": 14.16,
+      "endSec": 21.66,
+      "devanagari": "जब दांत न थे तब दूध\nदियो, दांत दिये तो कों\nअन्न हू देहै।"
+    },
+    {
+      "id": "cue-02",
+      "startSec": 22,
+      "endSec": 28.94,
+      "devanagari": "जब दांत न थे तब दूध\nदियो, दांत दिये तो कों\nअन्न हू देहै।"
+    },
+    {
+      "id": "cue-03",
+      "startSec": 29.78,
+      "endSec": 38.78,
+      "devanagari": "जब दांत न थे तब दूध\nदियो, दांत दिये तो कों\nअन्न हू देहै।"
+    },
+    {
+      "id": "cue-04",
+      "startSec": 41.1,
+      "endSec": 42.19,
+      "devanagari": "दे है"
+    },
+    {
+      "id": "cue-05",
+      "startSec": 42.31,
+      "endSec": 51.31,
+      "devanagari": "जल में थल में पशु\nपक्षिन में, सबकी सुधि\nलेत वो तेरी हू लैहै॥"
+    },
+    {
+      "id": "cue-06",
+      "startSec": 53.11,
+      "endSec": 54.82,
+      "devanagari": "गुले है"
+    },
+    {
+      "id": "cue-07",
+      "startSec": 55.18,
+      "endSec": 64.18,
+      "devanagari": "जान को देत अजान को देत,\nजहान को देत वे तोकों भी\nदैहै।"
+    },
+    {
+      "id": "cue-08",
+      "startSec": 66.84,
+      "endSec": 68.24,
+      "devanagari": "दै है"
+    },
+    {
+      "id": "cue-09",
+      "startSec": 68.43,
+      "endSec": 77.43,
+      "devanagari": "रे मनमूरख सोच करै क्यूं,\nसोच करे कछू हाथ न ऐहै॥"
+    },
+    {
+      "id": "cue-10",
+      "startSec": 80.2,
+      "endSec": 81.47,
+      "devanagari": "ए है"
+    },
+    {
+      "id": "cue-11",
+      "startSec": 81.59,
+      "endSec": 90.59,
+      "devanagari": "जब दांत न थे तब दूध\nदियो, दांत दिये तो कों\nअन्न हू देहै।"
+    },
+    {
+      "id": "cue-12",
+      "startSec": 121.37,
+      "endSec": 128.75,
+      "devanagari": "अपने प्रभु को हम ढूँढ\nलियो, जैसे लाल अमोलक\nलाखन में।"
+    },
+    {
+      "id": "cue-13",
+      "startSec": 128.87,
+      "endSec": 132.76,
+      "devanagari": "प्रभु के अंग में नरमी\nहै जिती, नरमी नहीं ऐसी\nहै माखन में॥"
+    },
+    {
+      "id": "cue-14",
+      "startSec": 133.03,
+      "endSec": 142.03,
+      "devanagari": "प्रभु के अंग में नरमी\nहै जिती, नरमी नहीं ऐसी\nहै माखन में॥"
+    },
+    {
+      "id": "cue-15",
+      "startSec": 143.39,
+      "endSec": 145.84,
+      "devanagari": "प्रभु के अंग में नरमी\nहै जिती, नरमी नहीं ऐसी\nहै माखन में॥"
+    },
+    {
+      "id": "cue-16",
+      "startSec": 146.34,
+      "endSec": 155.34,
+      "devanagari": "छवि देखत ही मैं तो छाकि\nरही, मेरो चित चुरा लियो\nझाँकन में।"
+    },
+    {
+      "id": "cue-17",
+      "startSec": 156.99,
+      "endSec": 157.92,
+      "devanagari": "हियरा में बसो जियरा में\nबसो, प्यारी प्यारे बसो\nदोऊ आँखन में॥"
+    },
+    {
+      "id": "cue-18",
+      "startSec": 158.04,
+      "endSec": 167.04,
+      "devanagari": "हियरा में बसो जियरा में\nबसो, प्यारी प्यारे बसो\nदोऊ आँखन में॥"
+    },
+    {
+      "id": "cue-19",
+      "startSec": 168.98,
+      "endSec": 170.92,
+      "devanagari": "दो आखन में"
+    },
+    {
+      "id": "cue-20",
+      "startSec": 171.04,
+      "endSec": 180.04,
+      "devanagari": "हियरा में बसो जियरा में\nबसो, प्यारी प्यारे बसो\nदोऊ आँखन में॥"
+    },
+    {
+      "id": "cue-21",
+      "startSec": 181.84,
+      "endSec": 184.04,
+      "devanagari": "दो आखन में"
+    },
+    {
+      "id": "cue-22",
+      "startSec": 196.88,
+      "endSec": 204.26,
+      "devanagari": "पूरन प्रेम सुधानिधि सार\nकी मूरति मंजु बनी इक\nराजै।"
+    },
+    {
+      "id": "cue-23",
+      "startSec": 204.38,
+      "endSec": 210.68,
+      "devanagari": "पूरन प्रेम सुधानिधि सार\nकी मूरति मंजु बनी इक\nराजै।"
+    },
+    {
+      "id": "cue-24",
+      "startSec": 210.8,
+      "endSec": 217.18,
+      "devanagari": "केलि महोत्सव में हुलसी\nरस की घन मूरति दूजी\nविराजै॥"
+    },
+    {
+      "id": "cue-25",
+      "startSec": 217.55,
+      "endSec": 222.82,
+      "devanagari": "केलि महोत्सव में हुलसी\nरस की घन मूरति दूजी\nविराजै॥"
+    },
+    {
+      "id": "cue-26",
+      "startSec": 223.67,
+      "endSec": 230.02,
+      "devanagari": "राधिका के पद-कञ्ज विलोड़त\nमोरपखा अतिही छवि छाजै।"
+    },
+    {
+      "id": "cue-27",
+      "startSec": 230.14,
+      "endSec": 235.79,
+      "devanagari": "राधिका के पद-कञ्ज विलोड़त\nमोरपखा अतिही छवि छाजै।"
+    },
+    {
+      "id": "cue-28",
+      "startSec": 236.57,
+      "endSec": 243.34,
+      "devanagari": "श्री बरसाने सुमन्दिर\nराजत लाड़िली लाल की\nबोलो सदा जै॥"
+    },
+    {
+      "id": "cue-29",
+      "startSec": 243.68,
+      "endSec": 252.8,
+      "devanagari": "श्री बरसाने सुमन्दिर\nराजत लाड़िली लाल की\nबोलो सदा जै॥"
+    },
+    {
+      "id": "cue-30",
+      "startSec": 253.13,
+      "endSec": 260.46,
+      "devanagari": "श्री बरसाने सुमन्दिर\nराजत लाड़िली लाल की\nबोलो सदा जै॥"
+    },
+    {
+      "id": "cue-31",
+      "startSec": 261.12,
+      "endSec": 265.8,
+      "devanagari": "श्री बरसाने सुमन्दिर\nराजत लाड़िली लाल की\nबोलो सदा जै॥"
+    },
+    {
+      "id": "cue-32",
+      "startSec": 266.14,
+      "endSec": 273.22,
+      "devanagari": "श्री बरसाने सुमन्दिर\nराजत लाड़िली लाल की\nबोलो सदा जै॥"
+    },
+    {
+      "id": "cue-33",
+      "startSec": 273.34,
+      "endSec": 278.2,
+      "devanagari": "कर दो, कर दो, कर दो"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-1-official-logo-intro",
+      "index": 1,
+      "startSeconds": 0,
+      "endSeconds": 3.8,
+      "background": {
+        "type": "pure-void-black",
+        "color": "#000000"
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 220,
+        "position": "center",
+        "offsetY": -72
+      },
+      "introParticles": {
+        "sweepInSeconds": [
+          0.65,
+          1.85
+        ],
+        "disperseOutSeconds": [
+          2.75,
+          3.8
+        ],
+        "colors": [
+          "#FFFBE6",
+          "#E8C97E",
+          "#C59B43"
+        ]
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkLatin",
+          "text": "VRINDOPNISHAD",
+          "font": "cinematicSerif",
+          "fontSizePx": 60,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 0.7,
+          "exitAtSeconds": 3.65
+        },
+        {
+          "role": "brandMottoDevanagari",
+          "text": "वृन्दावन नित्य निकुंज रस",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "color": "rgba(231, 213, 180, 0.82)",
+          "enterAtSeconds": 1.15,
+          "exitAtSeconds": 3.65
+        }
+      ]
+    },
+    {
+      "id": "scene-2-pin-b4-radha-sandstone-garden-arch",
+      "index": 2,
+      "startSeconds": 3.3,
+      "endSeconds": 72.13,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b4-radha-sandstone-garden-arch.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "creditLabel",
+          "text": "ब्रज के सवैया (समवेत महावृंद)",
+          "font": "verseDevanagari",
+          "fontSizePx": 24,
+          "fontWeight": 600,
+          "color": "#E8C97E",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.1,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "creditName",
+          "text": "जब दांत न थे × लाड़िली लाल की जै (भैरवी सवैया वृंद) • भैरवी • राग भैरवी",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "fontWeight": 600,
+          "color": "#FFF5E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.35,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "lyric-1",
+          "text": "जब दांत न थे तब दूध\nदियो, दांत दिये तो कों\nअन्न हू देहै।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 14.16,
+          "exitAtSeconds": 21.66
+        },
+        {
+          "role": "lyric-2",
+          "text": "जब दांत न थे तब दूध\nदियो, दांत दिये तो कों\nअन्न हू देहै।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 22,
+          "exitAtSeconds": 28.94
+        },
+        {
+          "role": "lyric-3",
+          "text": "जब दांत न थे तब दूध\nदियो, दांत दिये तो कों\nअन्न हू देहै।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 29.78,
+          "exitAtSeconds": 38.78
+        },
+        {
+          "role": "lyric-4",
+          "text": "दे है",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 41.1,
+          "exitAtSeconds": 42.19
+        },
+        {
+          "role": "lyric-5",
+          "text": "जल में थल में पशु\nपक्षिन में, सबकी सुधि\nलेत वो तेरी हू लैहै॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 42.31,
+          "exitAtSeconds": 51.31
+        },
+        {
+          "role": "lyric-6",
+          "text": "गुले है",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 53.11,
+          "exitAtSeconds": 54.82
+        },
+        {
+          "role": "lyric-7",
+          "text": "जान को देत अजान को देत,\nजहान को देत वे तोकों भी\nदैहै।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 55.18,
+          "exitAtSeconds": 64.18
+        },
+        {
+          "role": "lyric-8",
+          "text": "दै है",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 66.84,
+          "exitAtSeconds": 68.24
+        }
+      ]
+    },
+    {
+      "id": "scene-3-pin-b3-radha-pink-matki-glow",
+      "index": 3,
+      "startSeconds": 70.92,
+      "endSeconds": 140.95,
+      "textTone": "dark",
+      "watermarkColor": "#241914",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b3-radha-pink-matki-glow.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(255,249,240,0.68) 0%, rgba(255,249,240,0.32) 52%, rgba(255,249,240,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "रे मनमूरख सोच करै क्यूं,\nसोच करे कछू हाथ न ऐहै॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#3D1024",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 71.07,
+          "exitAtSeconds": 77.43
+        },
+        {
+          "role": "lyric-2",
+          "text": "ए है",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#3D1024",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 80.2,
+          "exitAtSeconds": 81.47
+        },
+        {
+          "role": "lyric-3",
+          "text": "जब दांत न थे तब दूध\nदियो, दांत दिये तो कों\nअन्न हू देहै।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#3D1024",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 81.59,
+          "exitAtSeconds": 90.59
+        },
+        {
+          "role": "lyric-4",
+          "text": "अपने प्रभु को हम ढूँढ\nलियो, जैसे लाल अमोलक\nलाखन में।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#3D1024",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 121.37,
+          "exitAtSeconds": 128.75
+        },
+        {
+          "role": "lyric-5",
+          "text": "प्रभु के अंग में नरमी\nहै जिती, नरमी नहीं ऐसी\nहै माखन में॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#3D1024",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 128.87,
+          "exitAtSeconds": 132.76
+        },
+        {
+          "role": "lyric-6",
+          "text": "प्रभु के अंग में नरमी\nहै जिती, नरमी नहीं ऐसी\nहै माखन में॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#3D1024",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 133.03,
+          "exitAtSeconds": 140.8
+        }
+      ]
+    },
+    {
+      "id": "scene-4-barsana-shriji-mahal-sunrise",
+      "index": 4,
+      "startSeconds": 139.75,
+      "endSeconds": 209.78,
+      "textTone": "dark",
+      "watermarkColor": "#241914",
+      "image": {
+        "path": "scratch/production-videos/assets/barsana-shriji-mahal-sunrise.webp",
+        "objectPosition": "50% 20%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(255,249,240,0.68) 0%, rgba(255,249,240,0.32) 52%, rgba(255,249,240,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "प्रभु के अंग में नरमी\nहै जिती, नरमी नहीं ऐसी\nहै माखन में॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2E1118",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 143.39,
+          "exitAtSeconds": 145.84
+        },
+        {
+          "role": "lyric-2",
+          "text": "छवि देखत ही मैं तो छाकि\nरही, मेरो चित चुरा लियो\nझाँकन में।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2E1118",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 146.34,
+          "exitAtSeconds": 155.34
+        },
+        {
+          "role": "lyric-3",
+          "text": "हियरा में बसो जियरा में\nबसो, प्यारी प्यारे बसो\nदोऊ आँखन में॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2E1118",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 156.99,
+          "exitAtSeconds": 157.99
+        },
+        {
+          "role": "lyric-4",
+          "text": "हियरा में बसो जियरा में\nबसो, प्यारी प्यारे बसो\nदोऊ आँखन में॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2E1118",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 158.04,
+          "exitAtSeconds": 167.04
+        },
+        {
+          "role": "lyric-5",
+          "text": "दो आखन में",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2E1118",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 168.98,
+          "exitAtSeconds": 170.92
+        },
+        {
+          "role": "lyric-6",
+          "text": "हियरा में बसो जियरा में\nबसो, प्यारी प्यारे बसो\nदोऊ आँखन में॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2E1118",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 171.04,
+          "exitAtSeconds": 180.04
+        },
+        {
+          "role": "lyric-7",
+          "text": "दो आखन में",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2E1118",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 181.84,
+          "exitAtSeconds": 184.04
+        },
+        {
+          "role": "lyric-8",
+          "text": "पूरन प्रेम सुधानिधि सार\nकी मूरति मंजु बनी इक\nराजै।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2E1118",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 196.88,
+          "exitAtSeconds": 204.26
+        },
+        {
+          "role": "lyric-9",
+          "text": "पूरन प्रेम सुधानिधि सार\nकी मूरति मंजु बनी इक\nराजै।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2E1118",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 204.38,
+          "exitAtSeconds": 209.63
+        }
+      ]
+    },
+    {
+      "id": "scene-5-pin-b4-pichwai-pink-lotus-flute",
+      "index": 5,
+      "startSeconds": 208.58,
+      "endSeconds": 279.2,
+      "textTone": "dark",
+      "watermarkColor": "#241914",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b4-pichwai-pink-lotus-flute.webp",
+        "objectPosition": "50% 25%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(255,249,240,0.68) 0%, rgba(255,249,240,0.32) 52%, rgba(255,249,240,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "केलि महोत्सव में हुलसी\nरस की घन मूरति दूजी\nविराजै॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#3B1224",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 210.8,
+          "exitAtSeconds": 217.18
+        },
+        {
+          "role": "lyric-2",
+          "text": "केलि महोत्सव में हुलसी\nरस की घन मूरति दूजी\nविराजै॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#3B1224",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 217.55,
+          "exitAtSeconds": 222.82
+        },
+        {
+          "role": "lyric-3",
+          "text": "राधिका के पद-कञ्ज विलोड़त\nमोरपखा अतिही छवि छाजै।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#3B1224",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 223.67,
+          "exitAtSeconds": 230.02
+        },
+        {
+          "role": "lyric-4",
+          "text": "राधिका के पद-कञ्ज विलोड़त\nमोरपखा अतिही छवि छाजै।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#3B1224",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 230.14,
+          "exitAtSeconds": 235.79
+        },
+        {
+          "role": "lyric-5",
+          "text": "श्री बरसाने सुमन्दिर\nराजत लाड़िली लाल की\nबोलो सदा जै॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#3B1224",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 236.57,
+          "exitAtSeconds": 243.34
+        },
+        {
+          "role": "lyric-6",
+          "text": "श्री बरसाने सुमन्दिर\nराजत लाड़िली लाल की\nबोलो सदा जै॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#3B1224",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 243.68,
+          "exitAtSeconds": 252.8
+        },
+        {
+          "role": "lyric-7",
+          "text": "श्री बरसाने सुमन्दिर\nराजत लाड़िली लाल की\nबोलो सदा जै॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#3B1224",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 253.13,
+          "exitAtSeconds": 260.46
+        },
+        {
+          "role": "lyric-8",
+          "text": "श्री बरसाने सुमन्दिर\nराजत लाड़िली लाल की\nबोलो सदा जै॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#3B1224",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 261.12,
+          "exitAtSeconds": 265.8
+        },
+        {
+          "role": "lyric-9",
+          "text": "श्री बरसाने सुमन्दिर\nराजत लाड़िली लाल की\nबोलो सदा जै॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#3B1224",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 266.14,
+          "exitAtSeconds": 273.22
+        },
+        {
+          "role": "lyric-10",
+          "text": "कर दो, कर दो, कर दो",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#3B1224",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 273.34,
+          "exitAtSeconds": 278.2
+        }
+      ]
+    },
+    {
+      "id": "scene-6-clean-bhav-outro",
+      "index": 6,
+      "startSeconds": 278.6,
+      "endSeconds": 284.4,
+      "watermarkColor": "#E8C97E",
+      "background": {
+        "type": "serene-outro-void",
+        "color": "#12080B",
+        "softBokehImage": {
+          "path": "scratch/production-videos/assets/pinterest-plates/pin-b4-pichwai-pink-lotus-flute.webp",
+          "opacity": 0.16,
+          "blurPx": 26,
+          "brightness": 0.5
+        }
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 150,
+        "position": "center",
+        "offsetY": -110
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkDevanagari",
+          "text": "वृन्दोपनिषद्",
+          "font": "displayDevanagari",
+          "fontSizePx": 92,
+          "color": "#FFFDF9",
+          "enterAtSeconds": 279.8
+        },
+        {
+          "role": "domainLine",
+          "text": "BHAV.VRINDOPNISHAD.IN",
+          "font": "cinematicSerif",
+          "fontSizePx": 26,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 280.4
+        }
+      ]
+    }
+  ]
+}

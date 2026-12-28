@@ -1,0 +1,644 @@
+{
+  "project": "batch-braj-ki-raj-rangilo-kanh-chandrasakhi-chorus",
+  "mood": "gokul_swarna",
+  "alignmentSource": "whisper-cpp-large-v3-turbo-metal",
+  "title": "वृन्दोपनिषद् — ब्रज की रज × रंगीलौ रुमानी कान्ह (चन्द्रसखी) • पहाड़ी-देश",
+  "brand": {
+    "nameDevanagari": "वृन्दोपनिषद्",
+    "nameLatin": "VRINDOPNISHAD",
+    "motto": "वृन्दावन नित्य निकुंज रस",
+    "url": "BHAV.VRINDOPNISHAD.IN",
+    "officialLogoPath": "public/assets/icons/official-logo.svg"
+  },
+  "specs": {
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": "16:9",
+    "anamorphicLetterbox": {
+      "enabled": false,
+      "barHeightPx": 0,
+      "activeWidth": 1920,
+      "activeHeight": 1080,
+      "barColor": "#000000"
+    },
+    "fps": 24,
+    "durationSeconds": 211.8,
+    "totalFrames": 5083,
+    "cinemaStyle": "poetic-silk",
+    "ragaWhisper": "राग पहाड़ी • श्री चन्द्रसखी जी",
+    "watermark": {
+      "logoPath": "public/assets/icons/official-logo.svg",
+      "text": "वृन्दोपनिषद्",
+      "position": "top-left-inside-active-frame",
+      "borderless": true,
+      "topPx": 32,
+      "leftPx": 40,
+      "inkColorOnLight": "#241914",
+      "inkColorOnDark": "#FFF4E0",
+      "opacity": 0.62,
+      "alwaysVisibleOnScenes": true
+    }
+  },
+  "typography": {
+    "displayDevanagari": {
+      "fontFamily": "'Rozha One', 'Noto Serif Devanagari', serif",
+      "googleFont": "Rozha+One"
+    },
+    "verseDevanagari": {
+      "fontFamily": "'Laila', 'Noto Serif Devanagari', serif",
+      "googleFont": "Laila:wght@400;500;600;700",
+      "fontSizeRangePx": [
+        46,
+        50
+      ]
+    },
+    "cinematicSerif": {
+      "fontFamily": "'Cinzel', 'Playfair Display', Georgia, serif",
+      "googleFont": "Cinzel:wght@400;500;600"
+    }
+  },
+  "globalEffects": {
+    "filmGrain": {
+      "enabled": false
+    },
+    "dustParticles": {
+      "enabled": false
+    },
+    "foregroundBlurredFoliage": {
+      "enabled": false
+    },
+    "shiningJugnus": {
+      "enabled": true,
+      "mode": "subtle-screen-glints",
+      "count": 5,
+      "blendMode": "screen",
+      "coreColor": "#FFF8DC",
+      "haloColors": [
+        "rgba(254, 240, 138, 0.52)",
+        "rgba(245, 180, 60, 0.16)",
+        "rgba(245, 180, 60, 0)"
+      ],
+      "sizePxRange": [
+        2,
+        4.5
+      ],
+      "daylightSuppression": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    },
+    "driftingLeavesAndPetals": {
+      "enabled": true,
+      "count": 4,
+      "types": [
+        "lotus-petal"
+      ],
+      "colors": [
+        "#FDE68A",
+        "#E2E8F0"
+      ],
+      "opacityRange": [
+        0.16,
+        0.28
+      ],
+      "noGiantBlobs": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    }
+  },
+  "audio": {
+    "primaryTrack": {
+      "path": "public/audio/rasik-yugal-mahavrund/w6-04-braj-ki-raj-rangilo-kanh-chorus.mp3",
+      "trackStartOffsetSeconds": 0,
+      "timelineStartSeconds": 3.4,
+      "timelineEndSeconds": 206.6,
+      "gain": 0.94,
+      "fadeInSeconds": 0.35,
+      "fadeOutSeconds": 1.8
+    }
+  },
+  "cues": [
+    {
+      "id": "cue-01",
+      "startSec": 17.9,
+      "endSec": 25.4,
+      "devanagari": "ब्रज की रज मैं\nभई क्यों न बीर।"
+    },
+    {
+      "id": "cue-02",
+      "startSec": 27.91,
+      "endSec": 36.91,
+      "devanagari": "ब्रज की रज मैं\nभई क्यों न बीर।"
+    },
+    {
+      "id": "cue-03",
+      "startSec": 38.98,
+      "endSec": 47.98,
+      "devanagari": "परी रहत गोकुल की डगर\nमें उड़ उड़ लागत स्याम\nसरीर॥१॥"
+    },
+    {
+      "id": "cue-04",
+      "startSec": 52.46,
+      "endSec": 61.46,
+      "devanagari": "सुर नर मुनि ब्रह्मादि\nदुर्लभ श्रवण सुनत\nबंसीवट तीर।"
+    },
+    {
+      "id": "cue-05",
+      "startSec": 64.86,
+      "endSec": 73.86,
+      "devanagari": "चन्द्रसखी भज बालकृष्ण\nछबि मिल गए मोहन मिट गई\nपीर॥२॥"
+    },
+    {
+      "id": "cue-06",
+      "startSec": 76.38,
+      "endSec": 77.66,
+      "devanagari": "परी रहत गोकुल की डगर\nमें उड़ उड़ लागत स्याम\nसरीर॥१॥"
+    },
+    {
+      "id": "cue-07",
+      "startSec": 77.78,
+      "endSec": 86.58,
+      "devanagari": "ब्रज की रज मैं\nभई क्यों न बीर।"
+    },
+    {
+      "id": "cue-08",
+      "startSec": 101.88,
+      "endSec": 110.88,
+      "devanagari": "रंगीलौ रुमानी\nकान्ह हियरे बस्यौ।"
+    },
+    {
+      "id": "cue-09",
+      "startSec": 113.01,
+      "endSec": 122.01,
+      "devanagari": "रंगीलौ रुमानी\nकान्ह हियरे बस्यौ।"
+    },
+    {
+      "id": "cue-10",
+      "startSec": 126.79,
+      "endSec": 135.79,
+      "devanagari": "पीताम्बर कटि काछें\nकाछनी, हीरा मोती जरयो\nमाथे मुकुट कस्यौ॥"
+    },
+    {
+      "id": "cue-11",
+      "startSec": 136.85,
+      "endSec": 145.85,
+      "devanagari": "गहि द्रुम डार कदम तरुवर\nकी, मंद मुसकाय म्हारी\nओर हँस्यौ।"
+    },
+    {
+      "id": "cue-12",
+      "startSec": 149.07,
+      "endSec": 151.3,
+      "devanagari": "और हस्यों"
+    },
+    {
+      "id": "cue-13",
+      "startSec": 151.78,
+      "endSec": 160.78,
+      "devanagari": "चन्द्रसखी हित बालकृष्ण\nप्रभु, निरख दृगन म्हारो\nजियरो फँस्यौ॥"
+    },
+    {
+      "id": "cue-14",
+      "startSec": 161.8,
+      "endSec": 163.2,
+      "devanagari": "भस्यो"
+    },
+    {
+      "id": "cue-15",
+      "startSec": 163.44,
+      "endSec": 172.44,
+      "devanagari": "रंगीलौ रुमानी\nकान्ह हियरे बस्यौ।"
+    },
+    {
+      "id": "cue-16",
+      "startSec": 174.32,
+      "endSec": 183.32,
+      "devanagari": "रंगीलौ रुमानी\nकान्ह हियरे बस्यौ।"
+    },
+    {
+      "id": "cue-17",
+      "startSec": 186.61,
+      "endSec": 195.61,
+      "devanagari": "ब्रज की रज मैं\nभई क्यों न बीर।"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-1-official-logo-intro",
+      "index": 1,
+      "startSeconds": 0,
+      "endSeconds": 3.8,
+      "background": {
+        "type": "pure-void-black",
+        "color": "#000000"
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 220,
+        "position": "center",
+        "offsetY": -72
+      },
+      "introParticles": {
+        "sweepInSeconds": [
+          0.65,
+          1.85
+        ],
+        "disperseOutSeconds": [
+          2.75,
+          3.8
+        ],
+        "colors": [
+          "#FFFBE6",
+          "#E8C97E",
+          "#C59B43"
+        ]
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkLatin",
+          "text": "VRINDOPNISHAD",
+          "font": "cinematicSerif",
+          "fontSizePx": 60,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 0.7,
+          "exitAtSeconds": 3.65
+        },
+        {
+          "role": "brandMottoDevanagari",
+          "text": "वृन्दावन नित्य निकुंज रस",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "color": "rgba(231, 213, 180, 0.82)",
+          "enterAtSeconds": 1.15,
+          "exitAtSeconds": 3.65
+        }
+      ]
+    },
+    {
+      "id": "scene-2-pin-b4-bal-krishna-emerald-lotus",
+      "index": 2,
+      "startSeconds": 3.3,
+      "endSeconds": 53.97,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b4-bal-krishna-emerald-lotus.webp",
+        "objectPosition": "50% 25%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "creditLabel",
+          "text": "श्री चन्द्रसखी जी (समवेत महावृंद)",
+          "font": "verseDevanagari",
+          "fontSizePx": 24,
+          "fontWeight": 600,
+          "color": "#E8C97E",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.1,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "creditName",
+          "text": "ब्रज की रज × रंगीलौ रुमानी कान्ह (चन्द्रसखी) • पहाड़ी-देश • राग पहाड़ी",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "fontWeight": 600,
+          "color": "#ECFDF5",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.35,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "lyric-1",
+          "text": "ब्रज की रज मैं\nभई क्यों न बीर।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#ECFDF5",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 17.9,
+          "exitAtSeconds": 25.4
+        },
+        {
+          "role": "lyric-2",
+          "text": "ब्रज की रज मैं\nभई क्यों न बीर।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#ECFDF5",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 27.91,
+          "exitAtSeconds": 36.91
+        },
+        {
+          "role": "lyric-3",
+          "text": "परी रहत गोकुल की डगर\nमें उड़ उड़ लागत स्याम\nसरीर॥१॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#ECFDF5",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 38.98,
+          "exitAtSeconds": 47.98
+        }
+      ]
+    },
+    {
+      "id": "scene-3-pin-b3-emerald-lotus-pond",
+      "index": 3,
+      "startSeconds": 52.77,
+      "endSeconds": 104.65,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b3-emerald-lotus-pond.webp",
+        "objectPosition": "50% 20%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "सुर नर मुनि ब्रह्मादि\nदुर्लभ श्रवण सुनत\nबंसीवट तीर।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F0FDF9",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 52.92,
+          "exitAtSeconds": 61.46
+        },
+        {
+          "role": "lyric-2",
+          "text": "चन्द्रसखी भज बालकृष्ण\nछबि मिल गए मोहन मिट गई\nपीर॥२॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F0FDF9",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 64.86,
+          "exitAtSeconds": 73.86
+        },
+        {
+          "role": "lyric-3",
+          "text": "परी रहत गोकुल की डगर\nमें उड़ उड़ लागत स्याम\nसरीर॥१॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F0FDF9",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 76.38,
+          "exitAtSeconds": 77.66
+        },
+        {
+          "role": "lyric-4",
+          "text": "ब्रज की रज मैं\nभई क्यों न बीर।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F0FDF9",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 77.78,
+          "exitAtSeconds": 86.58
+        }
+      ]
+    },
+    {
+      "id": "scene-4-pin-b4-krishna-nuzzling-calf",
+      "index": 4,
+      "startSeconds": 103.45,
+      "endSeconds": 155.32,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b4-krishna-nuzzling-calf.webp",
+        "objectPosition": "50% 20%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "रंगीलौ रुमानी\nकान्ह हियरे बस्यौ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4F6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 103.6,
+          "exitAtSeconds": 110.88
+        },
+        {
+          "role": "lyric-2",
+          "text": "रंगीलौ रुमानी\nकान्ह हियरे बस्यौ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4F6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 113.01,
+          "exitAtSeconds": 122.01
+        },
+        {
+          "role": "lyric-3",
+          "text": "पीताम्बर कटि काछें\nकाछनी, हीरा मोती जरयो\nमाथे मुकुट कस्यौ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4F6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 126.79,
+          "exitAtSeconds": 135.79
+        },
+        {
+          "role": "lyric-4",
+          "text": "गहि द्रुम डार कदम तरुवर\nकी, मंद मुसकाय म्हारी\nओर हँस्यौ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4F6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 136.85,
+          "exitAtSeconds": 145.85
+        },
+        {
+          "role": "lyric-5",
+          "text": "और हस्यों",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4F6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 149.07,
+          "exitAtSeconds": 151.3
+        }
+      ]
+    },
+    {
+      "id": "scene-5-pin-b2-bal-krishna-meadow",
+      "index": 5,
+      "startSeconds": 154.13,
+      "endSeconds": 206.6,
+      "textTone": "dark",
+      "watermarkColor": "#241914",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b2-bal-krishna-meadow.webp",
+        "objectPosition": "50% 35%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(255,249,240,0.68) 0%, rgba(255,249,240,0.32) 52%, rgba(255,249,240,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "चन्द्रसखी हित बालकृष्ण\nप्रभु, निरख दृगन म्हारो\nजियरो फँस्यौ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#25180E",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 154.28,
+          "exitAtSeconds": 160.78
+        },
+        {
+          "role": "lyric-2",
+          "text": "भस्यो",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#25180E",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 161.8,
+          "exitAtSeconds": 163.2
+        },
+        {
+          "role": "lyric-3",
+          "text": "रंगीलौ रुमानी\nकान्ह हियरे बस्यौ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#25180E",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 163.44,
+          "exitAtSeconds": 172.44
+        },
+        {
+          "role": "lyric-4",
+          "text": "रंगीलौ रुमानी\nकान्ह हियरे बस्यौ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#25180E",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 174.32,
+          "exitAtSeconds": 183.32
+        },
+        {
+          "role": "lyric-5",
+          "text": "ब्रज की रज मैं\nभई क्यों न बीर।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#25180E",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 186.61,
+          "exitAtSeconds": 195.61
+        }
+      ]
+    },
+    {
+      "id": "scene-6-clean-bhav-outro",
+      "index": 6,
+      "startSeconds": 206,
+      "endSeconds": 211.8,
+      "watermarkColor": "#E8C97E",
+      "background": {
+        "type": "serene-outro-void",
+        "color": "#090705",
+        "softBokehImage": {
+          "path": "scratch/production-videos/assets/pinterest-plates/pin-b2-bal-krishna-meadow.webp",
+          "opacity": 0.16,
+          "blurPx": 26,
+          "brightness": 0.5
+        }
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 150,
+        "position": "center",
+        "offsetY": -110
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkDevanagari",
+          "text": "वृन्दोपनिषद्",
+          "font": "displayDevanagari",
+          "fontSizePx": 92,
+          "color": "#FFFDF9",
+          "enterAtSeconds": 207.2
+        },
+        {
+          "role": "domainLine",
+          "text": "BHAV.VRINDOPNISHAD.IN",
+          "font": "cinematicSerif",
+          "fontSizePx": 26,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 207.8
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,627 @@
+{
+  "project": "batch-shri-yugalashtakam-jiva-goswami-8v",
+  "mood": "nikunj_bihag",
+  "alignmentSource": "whisper-cpp-large-v3-turbo-metal",
+  "title": "वृन्दोपनिषद् — श्री युगलाष्टकम् (श्री जीव गोस्वामी)",
+  "brand": {
+    "nameDevanagari": "वृन्दोपनिषद्",
+    "nameLatin": "VRINDOPNISHAD",
+    "motto": "वृन्दावन नित्य निकुंज रस",
+    "url": "BHAV.VRINDOPNISHAD.IN",
+    "officialLogoPath": "public/assets/icons/official-logo.svg"
+  },
+  "specs": {
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": "16:9",
+    "anamorphicLetterbox": {
+      "enabled": false,
+      "barHeightPx": 0,
+      "activeWidth": 1920,
+      "activeHeight": 1080,
+      "barColor": "#000000"
+    },
+    "fps": 24,
+    "durationSeconds": 218.9,
+    "totalFrames": 5254,
+    "cinemaStyle": "poetic-silk",
+    "ragaWhisper": "राग यमन-कल्याण • श्री जीव गोस्वामी जी",
+    "watermark": {
+      "logoPath": "public/assets/icons/official-logo.svg",
+      "text": "वृन्दोपनिषद्",
+      "position": "top-left-inside-active-frame",
+      "borderless": true,
+      "topPx": 32,
+      "leftPx": 40,
+      "inkColorOnLight": "#241914",
+      "inkColorOnDark": "#FFF4E0",
+      "opacity": 0.62,
+      "alwaysVisibleOnScenes": true
+    }
+  },
+  "typography": {
+    "displayDevanagari": {
+      "fontFamily": "'Rozha One', 'Noto Serif Devanagari', serif",
+      "googleFont": "Rozha+One"
+    },
+    "verseDevanagari": {
+      "fontFamily": "'Laila', 'Noto Serif Devanagari', serif",
+      "googleFont": "Laila:wght@400;500;600;700",
+      "fontSizeRangePx": [
+        46,
+        50
+      ]
+    },
+    "cinematicSerif": {
+      "fontFamily": "'Cinzel', 'Playfair Display', Georgia, serif",
+      "googleFont": "Cinzel:wght@400;500;600"
+    }
+  },
+  "globalEffects": {
+    "filmGrain": {
+      "enabled": false
+    },
+    "dustParticles": {
+      "enabled": false
+    },
+    "foregroundBlurredFoliage": {
+      "enabled": false
+    },
+    "shiningJugnus": {
+      "enabled": true,
+      "mode": "moonlit-jugnus",
+      "count": 6,
+      "blendMode": "screen",
+      "coreColor": "#FFF8DC",
+      "haloColors": [
+        "rgba(254, 240, 138, 0.52)",
+        "rgba(245, 180, 60, 0.16)",
+        "rgba(245, 180, 60, 0)"
+      ],
+      "sizePxRange": [
+        2,
+        4.5
+      ],
+      "daylightSuppression": false,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    },
+    "driftingLeavesAndPetals": {
+      "enabled": true,
+      "count": 4,
+      "types": [
+        "lotus-petal"
+      ],
+      "colors": [
+        "#FDE68A",
+        "#E2E8F0"
+      ],
+      "opacityRange": [
+        0.16,
+        0.28
+      ],
+      "noGiantBlobs": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    }
+  },
+  "audio": {
+    "primaryTrack": {
+      "path": "public/audio/divya-ashtakam-mahasankalan/w10-02-yugalashtakam-8v.mp3",
+      "trackStartOffsetSeconds": 0,
+      "timelineStartSeconds": 3.4,
+      "timelineEndSeconds": 213.7,
+      "gain": 0.94,
+      "fadeInSeconds": 0.35,
+      "fadeOutSeconds": 1.8
+    }
+  },
+  "cues": [
+    {
+      "id": "cue-01",
+      "startSec": 18.76,
+      "endSec": 26.26,
+      "devanagari": "कृष्णप्रेममयी राधा\nराधाप्रेममयो हरिः।"
+    },
+    {
+      "id": "cue-02",
+      "startSec": 26.54,
+      "endSec": 35.54,
+      "devanagari": "जीवने निधने नित्यं\nराधाकृष्णौ गतिर्मम॥"
+    },
+    {
+      "id": "cue-03",
+      "startSec": 36.91,
+      "endSec": 45.91,
+      "devanagari": "कृष्णस्य द्रविणं राधा\nराधाया द्रविणं हरिः।"
+    },
+    {
+      "id": "cue-04",
+      "startSec": 49.6,
+      "endSec": 58.6,
+      "devanagari": "जीवने निधने नित्यं\nराधाकृष्णौ गतिर्मम॥"
+    },
+    {
+      "id": "cue-05",
+      "startSec": 59.03,
+      "endSec": 68.03,
+      "devanagari": "कृष्णप्राणमयी राधा\nराधाप्राणमयो हरिः।"
+    },
+    {
+      "id": "cue-06",
+      "startSec": 70.65,
+      "endSec": 79.65,
+      "devanagari": "जीवने निधने नित्यं\nराधाकृष्णौ गतिर्मम॥"
+    },
+    {
+      "id": "cue-07",
+      "startSec": 82.35,
+      "endSec": 91.35,
+      "devanagari": "कृष्णप्रेममयी राधा\nराधाप्रेममयो हरिः।"
+    },
+    {
+      "id": "cue-08",
+      "startSec": 94.81,
+      "endSec": 103.81,
+      "devanagari": "जीवने निधने नित्यं\nराधाकृष्णौ गतिर्मम॥"
+    },
+    {
+      "id": "cue-09",
+      "startSec": 107.19,
+      "endSec": 116.19,
+      "devanagari": "क्रिश्ण गेह स्थिता राधा\nराधा गेह स्थितो हरी"
+    },
+    {
+      "id": "cue-10",
+      "startSec": 118.69,
+      "endSec": 127.69,
+      "devanagari": "जीवने निधने नित्यं\nराधाकृष्णौ गतिर्मम॥"
+    },
+    {
+      "id": "cue-11",
+      "startSec": 130.39,
+      "endSec": 139.39,
+      "devanagari": "क्रिश्न चित्त स्थिता राधा\nराधा चित्त स्थितो हरी"
+    },
+    {
+      "id": "cue-12",
+      "startSec": 142.85,
+      "endSec": 151.85,
+      "devanagari": "जीवने निधने नित्यं\nराधाकृष्णौ गतिर्मम॥"
+    },
+    {
+      "id": "cue-13",
+      "startSec": 154.67,
+      "endSec": 163.67,
+      "devanagari": "नीलां बरधरा राधा\nतीतां बरधरों हरे"
+    },
+    {
+      "id": "cue-14",
+      "startSec": 166.69,
+      "endSec": 175.69,
+      "devanagari": "जीवने निधने नित्यं\nराधाकृष्णौ गतिर्मम॥"
+    },
+    {
+      "id": "cue-15",
+      "startSec": 178.54,
+      "endSec": 187.54,
+      "devanagari": "कृष्णस्य द्रविणं राधा\nराधाया द्रविणं हरिः।"
+    },
+    {
+      "id": "cue-16",
+      "startSec": 190.85,
+      "endSec": 199.85,
+      "devanagari": "जीवने निधने नित्यं\nराधाकृष्णौ गतिर्मम॥"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-1-official-logo-intro",
+      "index": 1,
+      "startSeconds": 0,
+      "endSeconds": 3.8,
+      "background": {
+        "type": "pure-void-black",
+        "color": "#000000"
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 220,
+        "position": "center",
+        "offsetY": -72
+      },
+      "introParticles": {
+        "sweepInSeconds": [
+          0.65,
+          1.85
+        ],
+        "disperseOutSeconds": [
+          2.75,
+          3.8
+        ],
+        "colors": [
+          "#FFFBE6",
+          "#E8C97E",
+          "#C59B43"
+        ]
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkLatin",
+          "text": "VRINDOPNISHAD",
+          "font": "cinematicSerif",
+          "fontSizePx": 60,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 0.7,
+          "exitAtSeconds": 3.65
+        },
+        {
+          "role": "brandMottoDevanagari",
+          "text": "वृन्दावन नित्य निकुंज रस",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "color": "rgba(231, 213, 180, 0.82)",
+          "enterAtSeconds": 1.15,
+          "exitAtSeconds": 3.65
+        }
+      ]
+    },
+    {
+      "id": "scene-2-pin-b3-sunset-blossom-yugal",
+      "index": 2,
+      "startSeconds": 3.3,
+      "endSeconds": 55.75,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b3-sunset-blossom-yugal.webp",
+        "objectPosition": "50% 20%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "creditLabel",
+          "text": "श्री जीव गोस्वामी जी",
+          "font": "verseDevanagari",
+          "fontSizePx": 24,
+          "fontWeight": 600,
+          "color": "#E8C97E",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.1,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "creditName",
+          "text": "श्री युगलाष्टकम् (श्री जीव गोस्वामी) • राग यमन-कल्याण",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "fontWeight": 600,
+          "color": "#FFF5EB",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.35,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "lyric-1",
+          "text": "कृष्णप्रेममयी राधा\nराधाप्रेममयो हरिः।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5EB",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 18.76,
+          "exitAtSeconds": 26.26
+        },
+        {
+          "role": "lyric-2",
+          "text": "जीवने निधने नित्यं\nराधाकृष्णौ गतिर्मम॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5EB",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 26.54,
+          "exitAtSeconds": 35.54
+        },
+        {
+          "role": "lyric-3",
+          "text": "कृष्णस्य द्रविणं राधा\nराधाया द्रविणं हरिः।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5EB",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 36.91,
+          "exitAtSeconds": 45.91
+        },
+        {
+          "role": "lyric-4",
+          "text": "जीवने निधने नित्यं\nराधाकृष्णौ गतिर्मम॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5EB",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 49.6,
+          "exitAtSeconds": 55.6
+        }
+      ]
+    },
+    {
+      "id": "scene-3-pin-b4-yugal-floral-jhula-forest",
+      "index": 3,
+      "startSeconds": 54.55,
+      "endSeconds": 108.2,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b4-yugal-floral-jhula-forest.webp",
+        "objectPosition": "50% 20%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "कृष्णप्राणमयी राधा\nराधाप्राणमयो हरिः।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F2FDF7",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 59.03,
+          "exitAtSeconds": 68.03
+        },
+        {
+          "role": "lyric-2",
+          "text": "जीवने निधने नित्यं\nराधाकृष्णौ गतिर्मम॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F2FDF7",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 70.65,
+          "exitAtSeconds": 79.65
+        },
+        {
+          "role": "lyric-3",
+          "text": "कृष्णप्रेममयी राधा\nराधाप्रेममयो हरिः।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F2FDF7",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 82.35,
+          "exitAtSeconds": 91.35
+        },
+        {
+          "role": "lyric-4",
+          "text": "जीवने निधने नित्यं\nराधाकृष्णौ गतिर्मम॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F2FDF7",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 94.81,
+          "exitAtSeconds": 103.81
+        }
+      ]
+    },
+    {
+      "id": "scene-4-pin-b3-moon-boat-nikunj-embrace",
+      "index": 4,
+      "startSeconds": 107,
+      "endSeconds": 160.65,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b3-moon-boat-nikunj-embrace.webp",
+        "objectPosition": "50% 25%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "क्रिश्ण गेह स्थिता राधा\nराधा गेह स्थितो हरी",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 107.19,
+          "exitAtSeconds": 116.19
+        },
+        {
+          "role": "lyric-2",
+          "text": "जीवने निधने नित्यं\nराधाकृष्णौ गतिर्मम॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 118.69,
+          "exitAtSeconds": 127.69
+        },
+        {
+          "role": "lyric-3",
+          "text": "क्रिश्न चित्त स्थिता राधा\nराधा चित्त स्थितो हरी",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 130.39,
+          "exitAtSeconds": 139.39
+        },
+        {
+          "role": "lyric-4",
+          "text": "जीवने निधने नित्यं\nराधाकृष्णौ गतिर्मम॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 142.85,
+          "exitAtSeconds": 151.85
+        },
+        {
+          "role": "lyric-5",
+          "text": "नीलां बरधरा राधा\nतीतां बरधरों हरे",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 154.67,
+          "exitAtSeconds": 160.5
+        }
+      ]
+    },
+    {
+      "id": "scene-5-pin-b2-nikunj-moon-gaze",
+      "index": 5,
+      "startSeconds": 159.45,
+      "endSeconds": 213.7,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b2-nikunj-moon-gaze.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "जीवने निधने नित्यं\nराधाकृष्णौ गतिर्मम॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 166.69,
+          "exitAtSeconds": 175.69
+        },
+        {
+          "role": "lyric-2",
+          "text": "कृष्णस्य द्रविणं राधा\nराधाया द्रविणं हरिः।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 178.54,
+          "exitAtSeconds": 187.54
+        },
+        {
+          "role": "lyric-3",
+          "text": "जीवने निधने नित्यं\nराधाकृष्णौ गतिर्मम॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 190.85,
+          "exitAtSeconds": 199.85
+        }
+      ]
+    },
+    {
+      "id": "scene-6-clean-bhav-outro",
+      "index": 6,
+      "startSeconds": 213.1,
+      "endSeconds": 218.9,
+      "watermarkColor": "#E8C97E",
+      "background": {
+        "type": "serene-outro-void",
+        "color": "#14080F",
+        "softBokehImage": {
+          "path": "scratch/production-videos/assets/pinterest-plates/pin-b2-nikunj-moon-gaze.webp",
+          "opacity": 0.16,
+          "blurPx": 26,
+          "brightness": 0.5
+        }
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 150,
+        "position": "center",
+        "offsetY": -110
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkDevanagari",
+          "text": "वृन्दोपनिषद्",
+          "font": "displayDevanagari",
+          "fontSizePx": 92,
+          "color": "#FFFDF9",
+          "enterAtSeconds": 214.3
+        },
+        {
+          "role": "domainLine",
+          "text": "BHAV.VRINDOPNISHAD.IN",
+          "font": "cinematicSerif",
+          "fontSizePx": 26,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 214.9
+        }
+      ]
+    }
+  ]
+}

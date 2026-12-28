@@ -1,0 +1,276 @@
+{
+  "slug": "govinda-damodara-part-2",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 275.84,
+  "alignedAt": "2026-12-24T15:45:26.450Z",
+  "cueCount": 38,
+  "canonicalMatchCount": 17,
+  "cues": [
+    {
+      "startSec": 9.9,
+      "endSec": 17.4,
+      "devanagari": "जग्धोऽथ दत्तो नवनीतपिण्डो गृहे यशोदा विचिकित्सयन्ती ।",
+      "matchedCanonical": true,
+      "similarity": 0.84
+    },
+    {
+      "startSec": 17.88,
+      "endSec": 26.88,
+      "devanagari": "उवाच सत्यं वद हे मुरारे गोविन्द दामोदर माधवेति ॥",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 27.58,
+      "endSec": 32.88,
+      "devanagari": "अभ्यर्च्य गेहं युवति प्रवृध्ध प्रेम प्रवाह दधि",
+      "matchedCanonical": false,
+      "similarity": 0.22
+    },
+    {
+      "startSec": 33,
+      "endSec": 39.43,
+      "devanagari": "निर्म मन्थ गायंति गोप्योथ सकी समेता गोविन्द दामो",
+      "matchedCanonical": false,
+      "similarity": 0.3
+    },
+    {
+      "startSec": 39.79,
+      "endSec": 41.6,
+      "devanagari": "दर्माध वेती",
+      "matchedCanonical": false,
+      "similarity": 0.36
+    },
+    {
+      "startSec": 41.72,
+      "endSec": 46.98,
+      "devanagari": "क्वचित प्रभाते दधि पूर्ण पात्रे निक्षित्य मन्थं",
+      "matchedCanonical": false,
+      "similarity": 0.14
+    },
+    {
+      "startSec": 47.18,
+      "endSec": 52.72,
+      "devanagari": "वृन्दावने गोपगणाश्च गोप्यो विलोक्य गोविन्दवियोगखिन्नाम् ।",
+      "matchedCanonical": true,
+      "similarity": 0.39
+    },
+    {
+      "startSec": 53.2,
+      "endSec": 56.56,
+      "devanagari": "राधां जगुः साश्रुविलोचनाभ्यां गोविन्द दामोदर माधवेति ॥",
+      "matchedCanonical": true,
+      "similarity": 0.51
+    },
+    {
+      "startSec": 65.02,
+      "endSec": 70.8,
+      "devanagari": "क्रीडा परंभो जनम जनार्थं हितैशिनी स्त्री तनुजम्य",
+      "matchedCanonical": false,
+      "similarity": 0.1
+    },
+    {
+      "startSec": 70.93,
+      "endSec": 76.09,
+      "devanagari": "शोधा आजुह वत प्रेम परिप्लु ताक्षी गूविंदर दामो",
+      "matchedCanonical": false,
+      "similarity": 0.33
+    },
+    {
+      "startSec": 76.22,
+      "endSec": 78.48,
+      "devanagari": "आनन्दकन्द व्रजचन्द्र कृष्ण गोविन्द दामोदर माधवेति ॥",
+      "matchedCanonical": true,
+      "similarity": 0.4
+    },
+    {
+      "startSec": 78.6,
+      "endSec": 85.15,
+      "devanagari": "सुखंशयानं निलयेच विष्णुं देवर्शि मुख्या मुनय प्रपन्नाह",
+      "matchedCanonical": false,
+      "similarity": 0.2
+    },
+    {
+      "startSec": 85.28,
+      "endSec": 88.52,
+      "devanagari": "जेनाचुते तन्मयताम्रजंती",
+      "matchedCanonical": false,
+      "similarity": 0.11
+    },
+    {
+      "startSec": 88.73,
+      "endSec": 92.84,
+      "devanagari": "उवाच सत्यं वद हे मुरारे गोविन्द दामोदर माधवेति ॥",
+      "matchedCanonical": true,
+      "similarity": 0.65
+    },
+    {
+      "startSec": 93.03,
+      "endSec": 99.8,
+      "devanagari": "विहाय नित्रा मरुनो दयेच विधाय कृत्यानिच विप्रमुख्याह",
+      "matchedCanonical": false,
+      "similarity": 0.17
+    },
+    {
+      "startSec": 99.92,
+      "endSec": 107.78,
+      "devanagari": "उवाच सत्यं वद हे मुरारे गोविन्द दामोदर माधवेति ॥",
+      "matchedCanonical": true,
+      "similarity": 0.54
+    },
+    {
+      "startSec": 118.7,
+      "endSec": 125.63,
+      "devanagari": "वृन्दावने गोपगणाश्च गोप्यो विलोक्य गोविन्दवियोगखिन्नाम् ।",
+      "matchedCanonical": true,
+      "similarity": 0.92
+    },
+    {
+      "startSec": 125.75,
+      "endSec": 132.84,
+      "devanagari": "राधां जगुः साश्रुविलोचनाभ्यां गोविन्द दामोदर माधवेति ॥",
+      "matchedCanonical": true,
+      "similarity": 0.78
+    },
+    {
+      "startSec": 132.99,
+      "endSec": 139.82,
+      "devanagari": "प्रभात संचार गतानुगावस्त द्रक्षनार्थं तनयम्य शोदा",
+      "matchedCanonical": false,
+      "similarity": 0.3
+    },
+    {
+      "startSec": 139.95,
+      "endSec": 142.72,
+      "devanagari": "प्राभोधयत पानितले नमंदं",
+      "matchedCanonical": false,
+      "similarity": 0.16
+    },
+    {
+      "startSec": 142.92,
+      "endSec": 147.34,
+      "devanagari": "आनन्दकन्द व्रजचन्द्र कृष्ण गोविन्द दामोदर माधवेति ॥",
+      "matchedCanonical": true,
+      "similarity": 0.59
+    },
+    {
+      "startSec": 147.52,
+      "endSec": 151.3,
+      "devanagari": "प्रवाल शोभाईव दिर्ह केशा",
+      "matchedCanonical": false,
+      "similarity": 0.17
+    },
+    {
+      "startSec": 151.43,
+      "endSec": 154.06,
+      "devanagari": "वातां भुपर्नाशन पूत देहा",
+      "matchedCanonical": false,
+      "similarity": 0.12
+    },
+    {
+      "startSec": 154.18,
+      "endSec": 156.96,
+      "devanagari": "मूले तरूना मुनय पठन्ती",
+      "matchedCanonical": false,
+      "similarity": 0.06
+    },
+    {
+      "startSec": 157.2,
+      "endSec": 162.44,
+      "devanagari": "आनन्दकन्द व्रजचन्द्र कृष्ण गोविन्द दामोदर माधवेति ॥",
+      "matchedCanonical": true,
+      "similarity": 0.53
+    },
+    {
+      "startSec": 163.87,
+      "endSec": 172.87,
+      "devanagari": "एवं ब्रुवाना विरहातुरा भृषम् प्रजस्त्रियक्रिष्ण",
+      "matchedCanonical": false,
+      "similarity": 0.17
+    },
+    {
+      "startSec": 176.01,
+      "endSec": 179.94,
+      "devanagari": "विशक्तमानसाह विश्रिज्यलज्याम् रुरुदुक्स्मसुस्वरं",
+      "matchedCanonical": false,
+      "similarity": 0.17
+    },
+    {
+      "startSec": 180.13,
+      "endSec": 184.44,
+      "devanagari": "उवाच सत्यं वद हे मुरारे गोविन्द दामोदर माधवेति ॥",
+      "matchedCanonical": true,
+      "similarity": 0.55
+    },
+    {
+      "startSec": 185.27,
+      "endSec": 191.26,
+      "devanagari": "गोपी कदाचिन मनि पिंज रस्थम शुकं वचोवा जय तुम् प्रवृत्ता",
+      "matchedCanonical": false,
+      "similarity": 0.14
+    },
+    {
+      "startSec": 191.38,
+      "endSec": 198.42,
+      "devanagari": "आनन्दकन्द व्रजचन्द्र कृष्ण गोविन्द दामोदर माधवेति ॥",
+      "matchedCanonical": true,
+      "similarity": 0.71
+    },
+    {
+      "startSec": 198.61,
+      "endSec": 205.58,
+      "devanagari": "गोवद्सवालै शिशुकाक पक्षम बध्नन्तमं हो जदलायताक्षम",
+      "matchedCanonical": false,
+      "similarity": 0.13
+    },
+    {
+      "startSec": 205.79,
+      "endSec": 213.42,
+      "devanagari": "उवाच सत्यं वद हे मुरारे गोविन्द दामोदर माधवेति ॥",
+      "matchedCanonical": true,
+      "similarity": 0.55
+    },
+    {
+      "startSec": 225.55,
+      "endSec": 231.38,
+      "devanagari": "प्रभात काले वरवल्ल वाउगा, गोरक्षनार्थम भृतवेत्रदंडाह,",
+      "matchedCanonical": false,
+      "similarity": 0.2
+    },
+    {
+      "startSec": 231.6,
+      "endSec": 238.54,
+      "devanagari": "राधां जगुः साश्रुविलोचनाभ्यां गोविन्द दामोदर माधवेति ॥",
+      "matchedCanonical": true,
+      "similarity": 0.43
+    },
+    {
+      "startSec": 238.87,
+      "endSec": 245.29,
+      "devanagari": "जलाशये कालियमर्धनाय, यदा कदंबादपतन मुरारी,",
+      "matchedCanonical": false,
+      "similarity": 0.15
+    },
+    {
+      "startSec": 247.97,
+      "endSec": 255.7,
+      "devanagari": "राधां जगुः साश्रुविलोचनाभ्यां गोविन्द दामोदर माधवेति ॥",
+      "matchedCanonical": true,
+      "similarity": 0.47
+    },
+    {
+      "startSec": 255.83,
+      "endSec": 262.78,
+      "devanagari": "अक्रूर मासाध्यय दामु पुन्दश चापोच सबार्थम्म थुराप्रविष्टह",
+      "matchedCanonical": false,
+      "similarity": 0.21
+    },
+    {
+      "startSec": 263.04,
+      "endSec": 270.84,
+      "devanagari": "आनन्दकन्द व्रजचन्द्र कृष्ण गोविन्द दामोदर माधवेति ॥",
+      "matchedCanonical": true,
+      "similarity": 0.48
+    }
+  ]
+}

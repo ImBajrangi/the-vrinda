@@ -1,0 +1,115 @@
+{
+  "slug": "hare-krishna-radha-raman-hari-bol-mahakirtan",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 220.96,
+  "alignedAt": "2026-12-25T13:04:34.643Z",
+  "cueCount": 15,
+  "canonicalMatchCount": 12,
+  "cues": [
+    {
+      "startSec": 11.89,
+      "endSec": 21.44,
+      "devanagari": "हरे कृष्ण हरे कृष्ण, कृष्ण कृष्ण हरे हरे।",
+      "matchedCanonical": true,
+      "similarity": 0.77
+    },
+    {
+      "startSec": 28.91,
+      "endSec": 35.18,
+      "devanagari": "राधे श्याम राधे श्याम, राधे राधे श्याम।",
+      "matchedCanonical": true,
+      "similarity": 0.73
+    },
+    {
+      "startSec": 35.49,
+      "endSec": 43.64,
+      "devanagari": "राधे श्याम राधे श्याम, राधे राधे श्याम।",
+      "matchedCanonical": true,
+      "similarity": 0.73
+    },
+    {
+      "startSec": 43.91,
+      "endSec": 50.85,
+      "devanagari": "राधा रमण हरि बोल, गोविन्द बोलो हरि गोपाल बोलो॥",
+      "matchedCanonical": true,
+      "similarity": 0.65
+    },
+    {
+      "startSec": 51.17,
+      "endSec": 60.17,
+      "devanagari": "राधा रमण हरि बोल, गोविन्द बोलो हरि गोपाल बोलो॥",
+      "matchedCanonical": true,
+      "similarity": 0.82
+    },
+    {
+      "startSec": 63.83,
+      "endSec": 72.83,
+      "devanagari": "राधा रमण हरि बोल, गोविन्द बोलो हरि गोपाल बोलो॥",
+      "matchedCanonical": true,
+      "similarity": 0.59
+    },
+    {
+      "startSec": 127,
+      "endSec": 134.5,
+      "devanagari": "जय जय श्री राधे श्याम, बोलो राधे राधे श्याम।",
+      "matchedCanonical": true,
+      "similarity": 0.48
+    },
+    {
+      "startSec": 134.74,
+      "endSec": 143.74,
+      "devanagari": "जय जय श्री राधे श्याम, बोलो राधे राधे श्याम।",
+      "matchedCanonical": true,
+      "similarity": 0.67
+    },
+    {
+      "startSec": 146.12,
+      "endSec": 153.14,
+      "devanagari": "जय जय श्री राधे श्याम, बोलो राधे राधे श्याम।",
+      "matchedCanonical": true,
+      "similarity": 0.6
+    },
+    {
+      "startSec": 153.43,
+      "endSec": 162.43,
+      "devanagari": "राधा रमण हरि बोल, गोविन्द बोलो हरि गोपाल बोलो॥",
+      "matchedCanonical": true,
+      "similarity": 0.45
+    },
+    {
+      "startSec": 165.03,
+      "endSec": 174.03,
+      "devanagari": "प्रमन खरी बो, राधेशा, राधेशा, चाधा रमन राधेशा",
+      "matchedCanonical": false,
+      "similarity": 0.36
+    },
+    {
+      "startSec": 174.83,
+      "endSec": 183.83,
+      "devanagari": "हरे कृष्ण हरे कृष्ण, कृष्ण कृष्ण हरे हरे।",
+      "matchedCanonical": true,
+      "similarity": 0.4
+    },
+    {
+      "startSec": 187.2,
+      "endSec": 188.78,
+      "devanagari": "बढ़े बढ़े.",
+      "matchedCanonical": false,
+      "similarity": 0.06
+    },
+    {
+      "startSec": 204.74,
+      "endSec": 212.24,
+      "devanagari": "जय जय श्री राधे, जय जय श्री राधे॥",
+      "matchedCanonical": true,
+      "similarity": 0.67
+    },
+    {
+      "startSec": 218.86,
+      "endSec": 220.78,
+      "devanagari": "कर दो",
+      "matchedCanonical": false,
+      "similarity": 0
+    }
+  ]
+}

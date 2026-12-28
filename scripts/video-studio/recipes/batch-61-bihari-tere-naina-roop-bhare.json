@@ -1,0 +1,610 @@
+{
+  "project": "batch-bihari-tere-naina-roop-bhare",
+  "mood": "nikunj_bihag",
+  "alignmentSource": "whisper-cpp-large-v3-turbo-metal",
+  "title": "वृन्दोपनिषद् — बिहारी तेरे नैना रूप भरे • राग बिलावल",
+  "brand": {
+    "nameDevanagari": "वृन्दोपनिषद्",
+    "nameLatin": "VRINDOPNISHAD",
+    "motto": "वृन्दावन नित्य निकुंज रस",
+    "url": "BHAV.VRINDOPNISHAD.IN",
+    "officialLogoPath": "public/assets/icons/official-logo.svg"
+  },
+  "specs": {
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": "16:9",
+    "anamorphicLetterbox": {
+      "enabled": false,
+      "barHeightPx": 0,
+      "activeWidth": 1920,
+      "activeHeight": 1080,
+      "barColor": "#000000"
+    },
+    "fps": 24,
+    "durationSeconds": 180.2,
+    "totalFrames": 4325,
+    "cinemaStyle": "poetic-silk",
+    "ragaWhisper": "राग बिलावल • श्री ललित मोहिनी देव जी",
+    "watermark": {
+      "logoPath": "public/assets/icons/official-logo.svg",
+      "text": "वृन्दोपनिषद्",
+      "position": "top-left-inside-active-frame",
+      "borderless": true,
+      "topPx": 32,
+      "leftPx": 40,
+      "inkColorOnLight": "#241914",
+      "inkColorOnDark": "#FFF4E0",
+      "opacity": 0.62,
+      "alwaysVisibleOnScenes": true
+    }
+  },
+  "typography": {
+    "displayDevanagari": {
+      "fontFamily": "'Rozha One', 'Noto Serif Devanagari', serif",
+      "googleFont": "Rozha+One"
+    },
+    "verseDevanagari": {
+      "fontFamily": "'Laila', 'Noto Serif Devanagari', serif",
+      "googleFont": "Laila:wght@400;500;600;700",
+      "fontSizeRangePx": [
+        46,
+        50
+      ]
+    },
+    "cinematicSerif": {
+      "fontFamily": "'Cinzel', 'Playfair Display', Georgia, serif",
+      "googleFont": "Cinzel:wght@400;500;600"
+    }
+  },
+  "globalEffects": {
+    "filmGrain": {
+      "enabled": false
+    },
+    "dustParticles": {
+      "enabled": false
+    },
+    "foregroundBlurredFoliage": {
+      "enabled": false
+    },
+    "shiningJugnus": {
+      "enabled": true,
+      "mode": "moonlit-jugnus",
+      "count": 6,
+      "blendMode": "screen",
+      "coreColor": "#FFF8DC",
+      "haloColors": [
+        "rgba(254, 240, 138, 0.52)",
+        "rgba(245, 180, 60, 0.16)",
+        "rgba(245, 180, 60, 0)"
+      ],
+      "sizePxRange": [
+        2,
+        4.5
+      ],
+      "daylightSuppression": false,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    },
+    "driftingLeavesAndPetals": {
+      "enabled": true,
+      "count": 4,
+      "types": [
+        "lotus-petal"
+      ],
+      "colors": [
+        "#FDE68A",
+        "#E2E8F0"
+      ],
+      "opacityRange": [
+        0.16,
+        0.28
+      ],
+      "noGiantBlobs": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    }
+  },
+  "audio": {
+    "primaryTrack": {
+      "path": "public/audio/ashtachhap-nikunj-ras-dhara/w3-06-bihari-tere-naina.mp3",
+      "trackStartOffsetSeconds": 0,
+      "timelineStartSeconds": 3.4,
+      "timelineEndSeconds": 175,
+      "gain": 0.94,
+      "fadeInSeconds": 0.35,
+      "fadeOutSeconds": 1.8
+    }
+  },
+  "cues": [
+    {
+      "id": "cue-01",
+      "startSec": 15.12,
+      "endSec": 22.62,
+      "devanagari": "बिहारी तेरे\nनैना रूप भरे।"
+    },
+    {
+      "id": "cue-02",
+      "startSec": 22.96,
+      "endSec": 29.62,
+      "devanagari": "बिहारी तेरे\nनैना रूप भरे।"
+    },
+    {
+      "id": "cue-03",
+      "startSec": 36.12,
+      "endSec": 43.62,
+      "devanagari": "निरखि निरखि प्यारी राधे\nकों अनत न कहूँ टरे॥१॥"
+    },
+    {
+      "id": "cue-04",
+      "startSec": 43.93,
+      "endSec": 52.93,
+      "devanagari": "निरखि निरखि प्यारी राधे\nकों अनत न कहूँ टरे॥१॥"
+    },
+    {
+      "id": "cue-05",
+      "startSec": 56.96,
+      "endSec": 63.78,
+      "devanagari": "बिहारी तेरे\nनैना रूप भरे।"
+    },
+    {
+      "id": "cue-06",
+      "startSec": 64.12,
+      "endSec": 70.84,
+      "devanagari": "बिहारी तेरे\nनैना रूप भरे।"
+    },
+    {
+      "id": "cue-07",
+      "startSec": 84.56,
+      "endSec": 92.06,
+      "devanagari": "सुख कौ सार समूह किसोरी\nउमगि उमगि अंक भरै।"
+    },
+    {
+      "id": "cue-08",
+      "startSec": 92.51,
+      "endSec": 101.51,
+      "devanagari": "सुख कौ सार समूह किसोरी\nउमगि उमगि अंक भरै।"
+    },
+    {
+      "id": "cue-09",
+      "startSec": 106.24,
+      "endSec": 112.28,
+      "devanagari": "सुख कौ सार समूह किसोरी\nउमगि उमगि अंक भरै।"
+    },
+    {
+      "id": "cue-10",
+      "startSec": 112.55,
+      "endSec": 121.55,
+      "devanagari": "श्री ललित मोहिनी की निज\nजीवनि उर सों उरजि अरे॥२॥"
+    },
+    {
+      "id": "cue-11",
+      "startSec": 124.38,
+      "endSec": 133.37,
+      "devanagari": "बिहारी तेरे\nनैना रूप भरे।"
+    },
+    {
+      "id": "cue-12",
+      "startSec": 133.54,
+      "endSec": 140.32,
+      "devanagari": "बिहारी तेरे\nनैना रूप भरे।"
+    },
+    {
+      "id": "cue-13",
+      "startSec": 155.78,
+      "endSec": 163.28,
+      "devanagari": "बिहारी तेरे\nनैना रूप भरे।"
+    },
+    {
+      "id": "cue-14",
+      "startSec": 163.62,
+      "endSec": 170.28,
+      "devanagari": "बिहारी तेरे\nनैना रूप भरे।"
+    },
+    {
+      "id": "cue-15",
+      "startSec": 172.61,
+      "endSec": 174,
+      "devanagari": "झाल"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-1-official-logo-intro",
+      "index": 1,
+      "startSeconds": 0,
+      "endSeconds": 3.8,
+      "background": {
+        "type": "pure-void-black",
+        "color": "#000000"
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 220,
+        "position": "center",
+        "offsetY": -72
+      },
+      "introParticles": {
+        "sweepInSeconds": [
+          0.65,
+          1.85
+        ],
+        "disperseOutSeconds": [
+          2.75,
+          3.8
+        ],
+        "colors": [
+          "#FFFBE6",
+          "#E8C97E",
+          "#C59B43"
+        ]
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkLatin",
+          "text": "VRINDOPNISHAD",
+          "font": "cinematicSerif",
+          "fontSizePx": 60,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 0.7,
+          "exitAtSeconds": 3.65
+        },
+        {
+          "role": "brandMottoDevanagari",
+          "text": "वृन्दावन नित्य निकुंज रस",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "color": "rgba(231, 213, 180, 0.82)",
+          "enterAtSeconds": 1.15,
+          "exitAtSeconds": 3.65
+        }
+      ]
+    },
+    {
+      "id": "scene-2-pin-b2-eyes-locked-devotion",
+      "index": 2,
+      "startSeconds": 3.3,
+      "endSeconds": 46.07,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b2-eyes-locked-devotion.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "creditLabel",
+          "text": "श्री ललित मोहिनी देव जी (वाणी पद ४३)",
+          "font": "verseDevanagari",
+          "fontSizePx": 24,
+          "fontWeight": 600,
+          "color": "#E8C97E",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.1,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "creditName",
+          "text": "बिहारी तेरे नैना रूप भरे • राग बिलावल • राग बिलावल",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "fontWeight": 600,
+          "color": "#FFF5EB",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.35,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "lyric-1",
+          "text": "बिहारी तेरे\nनैना रूप भरे।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5EB",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 15.12,
+          "exitAtSeconds": 22.62
+        },
+        {
+          "role": "lyric-2",
+          "text": "बिहारी तेरे\nनैना रूप भरे।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5EB",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 22.96,
+          "exitAtSeconds": 29.62
+        },
+        {
+          "role": "lyric-3",
+          "text": "निरखि निरखि प्यारी राधे\nकों अनत न कहूँ टरे॥१॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5EB",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 36.12,
+          "exitAtSeconds": 43.62
+        }
+      ]
+    },
+    {
+      "id": "scene-3-pin-b2-nikunj-moon-gaze",
+      "index": 3,
+      "startSeconds": 44.87,
+      "endSeconds": 88.85,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b2-nikunj-moon-gaze.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "निरखि निरखि प्यारी राधे\nकों अनत न कहूँ टरे॥१॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 45.02,
+          "exitAtSeconds": 52.93
+        },
+        {
+          "role": "lyric-2",
+          "text": "बिहारी तेरे\nनैना रूप भरे।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 56.96,
+          "exitAtSeconds": 63.78
+        },
+        {
+          "role": "lyric-3",
+          "text": "बिहारी तेरे\nनैना रूप भरे।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 64.12,
+          "exitAtSeconds": 70.84
+        },
+        {
+          "role": "lyric-4",
+          "text": "सुख कौ सार समूह किसोरी\nउमगि उमगि अंक भरै।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 84.56,
+          "exitAtSeconds": 88.7
+        }
+      ]
+    },
+    {
+      "id": "scene-4-pin-b2-moonlit-silk-embrace",
+      "index": 4,
+      "startSeconds": 87.65,
+      "endSeconds": 131.63,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b2-moonlit-silk-embrace.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "सुख कौ सार समूह किसोरी\nउमगि उमगि अंक भरै।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 92.51,
+          "exitAtSeconds": 101.51
+        },
+        {
+          "role": "lyric-2",
+          "text": "सुख कौ सार समूह किसोरी\nउमगि उमगि अंक भरै।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 106.24,
+          "exitAtSeconds": 112.28
+        },
+        {
+          "role": "lyric-3",
+          "text": "श्री ललित मोहिनी की निज\nजीवनि उर सों उरजि अरे॥२॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 112.55,
+          "exitAtSeconds": 121.55
+        },
+        {
+          "role": "lyric-4",
+          "text": "बिहारी तेरे\nनैना रूप भरे।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 124.38,
+          "exitAtSeconds": 131.48
+        }
+      ]
+    },
+    {
+      "id": "scene-5-pin-b2-lotus-hands-twilight",
+      "index": 5,
+      "startSeconds": 130.43,
+      "endSeconds": 175,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b2-lotus-hands-twilight.webp",
+        "objectPosition": "50% 30%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "बिहारी तेरे\nनैना रूप भरे।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4EC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 133.54,
+          "exitAtSeconds": 140.32
+        },
+        {
+          "role": "lyric-2",
+          "text": "बिहारी तेरे\nनैना रूप भरे।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4EC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 155.78,
+          "exitAtSeconds": 163.28
+        },
+        {
+          "role": "lyric-3",
+          "text": "बिहारी तेरे\nनैना रूप भरे।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4EC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 163.62,
+          "exitAtSeconds": 170.28
+        },
+        {
+          "role": "lyric-4",
+          "text": "झाल",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4EC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 172.61,
+          "exitAtSeconds": 174
+        }
+      ]
+    },
+    {
+      "id": "scene-6-clean-bhav-outro",
+      "index": 6,
+      "startSeconds": 174.4,
+      "endSeconds": 180.2,
+      "watermarkColor": "#E8C97E",
+      "background": {
+        "type": "serene-outro-void",
+        "color": "#14080F",
+        "softBokehImage": {
+          "path": "scratch/production-videos/assets/pinterest-plates/pin-b2-lotus-hands-twilight.webp",
+          "opacity": 0.16,
+          "blurPx": 26,
+          "brightness": 0.5
+        }
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 150,
+        "position": "center",
+        "offsetY": -110
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkDevanagari",
+          "text": "वृन्दोपनिषद्",
+          "font": "displayDevanagari",
+          "fontSizePx": 92,
+          "color": "#FFFDF9",
+          "enterAtSeconds": 175.6
+        },
+        {
+          "role": "domainLine",
+          "text": "BHAV.VRINDOPNISHAD.IN",
+          "font": "cinematicSerif",
+          "fontSizePx": 26,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 176.2
+        }
+      ]
+    }
+  ]
+}

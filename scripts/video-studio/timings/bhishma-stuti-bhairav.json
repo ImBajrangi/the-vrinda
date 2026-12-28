@@ -1,0 +1,276 @@
+{
+  "slug": "bhishma-stuti-bhairav",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 281.26,
+  "alignedAt": "2026-12-24T15:40:40.562Z",
+  "cueCount": 38,
+  "canonicalMatchCount": 10,
+  "cues": [
+    {
+      "startSec": 8.77,
+      "endSec": 18,
+      "devanagari": "इति मतिरुपकल्पिता वितृष्णा भगवति सात्वतपुङ्गवे विभूम्नि ।",
+      "matchedCanonical": true,
+      "similarity": 0.88
+    },
+    {
+      "startSec": 18.25,
+      "endSec": 27.25,
+      "devanagari": "स्वसुखमु पगते वचिद्विहतुं प्रकृतिमु पेयुशी यद्भव",
+      "matchedCanonical": false,
+      "similarity": 0.2
+    },
+    {
+      "startSec": 27.88,
+      "endSec": 29.2,
+      "devanagari": "प्रवाहा",
+      "matchedCanonical": false,
+      "similarity": 0.13
+    },
+    {
+      "startSec": 29.32,
+      "endSec": 38.32,
+      "devanagari": "त्रिभुवनकमनं तमालवर्णं रविकरगौरवराम्बरं दधाने ॥",
+      "matchedCanonical": true,
+      "similarity": 0.97
+    },
+    {
+      "startSec": 39.38,
+      "endSec": 47.78,
+      "devanagari": "वपुरलक कुला वृतान नाप्जं विजय सखेरति रस्तुमे नवत्या",
+      "matchedCanonical": false,
+      "similarity": 0.24
+    },
+    {
+      "startSec": 48.64,
+      "endSec": 57.64,
+      "devanagari": "युधि तुरगरजोविधूम्रविष्वक्कचलुलितश्रमवार्यलङ्कृतास्ये ।",
+      "matchedCanonical": true,
+      "similarity": 0.9
+    },
+    {
+      "startSec": 59.08,
+      "endSec": 60.54,
+      "devanagari": "लंक्र तासे",
+      "matchedCanonical": false,
+      "similarity": 0.13
+    },
+    {
+      "startSec": 60.81,
+      "endSec": 67.9,
+      "devanagari": "मामा निशित शराईर्विभित्यमाना निशिपजे विलसक्क वचेस्टु",
+      "matchedCanonical": false,
+      "similarity": 0.29
+    },
+    {
+      "startSec": 68.58,
+      "endSec": 69.98,
+      "devanagari": "प्रिष्णा",
+      "matchedCanonical": false,
+      "similarity": 0.13
+    },
+    {
+      "startSec": 70.41,
+      "endSec": 73.02,
+      "devanagari": "आत्मा अचेस्तु क्रिश्ना",
+      "matchedCanonical": false,
+      "similarity": 0.18
+    },
+    {
+      "startSec": 73.58,
+      "endSec": 74.98,
+      "devanagari": "सब अधी सखिवा जो",
+      "matchedCanonical": false,
+      "similarity": 0.18
+    },
+    {
+      "startSec": 75.13,
+      "endSec": 81.9,
+      "devanagari": "सपदि सखिवचो निशम्य मध्ये निजपरयोर्बलयो रथं निवेश्य ॥",
+      "matchedCanonical": true,
+      "similarity": 0.41
+    },
+    {
+      "startSec": 82.18,
+      "endSec": 86.67,
+      "devanagari": "सितवती परसैनिकायु रक्ष्ना",
+      "matchedCanonical": false,
+      "similarity": 0.28
+    },
+    {
+      "startSec": 87.16,
+      "endSec": 91.71,
+      "devanagari": "खृतवती पार्थ सखेर तिर्मास्तु",
+      "matchedCanonical": false,
+      "similarity": 0.35
+    },
+    {
+      "startSec": 100.46,
+      "endSec": 109.46,
+      "devanagari": "यवहित प्रतना मुखम नीरेक्ष्य स्वजनवधात्वि मुखस्य",
+      "matchedCanonical": false,
+      "similarity": 0.24
+    },
+    {
+      "startSec": 110.03,
+      "endSec": 111.82,
+      "devanagari": "दोशबुध्या",
+      "matchedCanonical": false,
+      "similarity": 0.14
+    },
+    {
+      "startSec": 112.23,
+      "endSec": 119.39,
+      "devanagari": "पुमति महरात्म वित्यया यश्चरनरति परमस्य तस्यमेस्तू",
+      "matchedCanonical": false,
+      "similarity": 0.33
+    },
+    {
+      "startSec": 120.1,
+      "endSec": 129.1,
+      "devanagari": "स्वनिगममपहाय मत्प्रतिज्ञामृतमधिकर्तुमवप्लुतो रथस्थः ।",
+      "matchedCanonical": true,
+      "similarity": 0.83
+    },
+    {
+      "startSec": 130.18,
+      "endSec": 138.33,
+      "devanagari": "हा धृतरथ चरणो अभ्यया चलत कुर्थ भरिरिवहन तुमिभं",
+      "matchedCanonical": false,
+      "similarity": 0.24
+    },
+    {
+      "startSec": 138.49,
+      "endSec": 140.84,
+      "devanagari": "गतो तीर्या हा",
+      "matchedCanonical": false,
+      "similarity": 0.24
+    },
+    {
+      "startSec": 147.16,
+      "endSec": 154.96,
+      "devanagari": "शित विशिखह तो विशीर्ण दंश ख्षत जपरिप्लुता आतता",
+      "matchedCanonical": false,
+      "similarity": 0.21
+    },
+    {
+      "startSec": 155.14,
+      "endSec": 156.54,
+      "devanagari": "इनों में",
+      "matchedCanonical": false,
+      "similarity": 0.08
+    },
+    {
+      "startSec": 156.71,
+      "endSec": 164.84,
+      "devanagari": "प्रसभम भिससार मत्वधार्थम सभवतु में भगवान गतिर्मुकुंदः",
+      "matchedCanonical": false,
+      "similarity": 0.31
+    },
+    {
+      "startSec": 165.84,
+      "endSec": 174.74,
+      "devanagari": "विजयरथकुटुम्ब आत्ततोत्रे धृतहयरश्मिनि तच्छ्रियेक्षणीये ॥",
+      "matchedCanonical": true,
+      "similarity": 0.92
+    },
+    {
+      "startSec": 174.92,
+      "endSec": 176.96,
+      "devanagari": "एक्षणी एक्षणी ए",
+      "matchedCanonical": false,
+      "similarity": 0.13
+    },
+    {
+      "startSec": 177.85,
+      "endSec": 185.7,
+      "devanagari": "भगवती रती रस्तुवे मुमूर्शो यमिहनी रेक्ष्य भता गता",
+      "matchedCanonical": false,
+      "similarity": 0.26
+    },
+    {
+      "startSec": 185.82,
+      "endSec": 187.98,
+      "devanagari": "स्वलूपम",
+      "matchedCanonical": false,
+      "similarity": 0.13
+    },
+    {
+      "startSec": 196.08,
+      "endSec": 205.08,
+      "devanagari": "ललित गति विलास वल्गुहास प्रणय निरीक्षण कल्पितो",
+      "matchedCanonical": false,
+      "similarity": 0.21
+    },
+    {
+      "startSec": 207.82,
+      "endSec": 209.58,
+      "devanagari": "रुमाना",
+      "matchedCanonical": false,
+      "similarity": 0.15
+    },
+    {
+      "startSec": 209.83,
+      "endSec": 218.83,
+      "devanagari": "कृत मनु कृत वत्य उन्मदांधा प्रकृति मगन्किल यस्य",
+      "matchedCanonical": false,
+      "similarity": 0.24
+    },
+    {
+      "startSec": 219.33,
+      "endSec": 220.73,
+      "devanagari": "गोप वत्व",
+      "matchedCanonical": false,
+      "similarity": 0.14
+    },
+    {
+      "startSec": 221.03,
+      "endSec": 230.03,
+      "devanagari": "मुनि गणर रुप वर्य संकुले अंतह सदसी उधिश्ठिर राजसुय",
+      "matchedCanonical": false,
+      "similarity": 0.26
+    },
+    {
+      "startSec": 232.53,
+      "endSec": 233.86,
+      "devanagari": "येशा",
+      "matchedCanonical": false,
+      "similarity": 0.06
+    },
+    {
+      "startSec": 233.98,
+      "endSec": 242.98,
+      "devanagari": "अरहन मुप पेदाई इक्षणियो ममद्रशिगोचर थेशा विराधमा",
+      "matchedCanonical": false,
+      "similarity": 0.22
+    },
+    {
+      "startSec": 251.33,
+      "endSec": 260.33,
+      "devanagari": "तमिममहमजं शरीरभाजां हृदि हृदि धिष्ठितमात्मकल्पितानाम् ।",
+      "matchedCanonical": true,
+      "similarity": 0.89
+    },
+    {
+      "startSec": 262.69,
+      "endSec": 264.09,
+      "devanagari": "तमिममहमजं शरीरभाजां हृदि हृदि धिष्ठितमात्मकल्पितानाम् ।",
+      "matchedCanonical": true,
+      "similarity": 0.76
+    },
+    {
+      "startSec": 264.31,
+      "endSec": 273.31,
+      "devanagari": "प्रतिदृशमिव नैकधार्कमेकं समधिगतोऽस्मि विधूतभेदमोहः ॥",
+      "matchedCanonical": true,
+      "similarity": 0.89
+    },
+    {
+      "startSec": 274.06,
+      "endSec": 275.46,
+      "devanagari": "प्रतिदृशमिव नैकधार्कमेकं समधिगतोऽस्मि विधूतभेदमोहः ॥",
+      "matchedCanonical": true,
+      "similarity": 0.76
+    }
+  ]
+}

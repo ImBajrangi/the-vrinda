@@ -1,0 +1,644 @@
+{
+  "project": "batch-gita-awakening",
+  "mood": "prabhat",
+  "alignmentSource": "whisper-cpp-large-v3-turbo-metal",
+  "title": "वृन्दोपनिषद् — गीता उद्बोधन × मानुष हौं गोकुल गान",
+  "brand": {
+    "nameDevanagari": "वृन्दोपनिषद्",
+    "nameLatin": "VRINDOPNISHAD",
+    "motto": "वृन्दावन नित्य निकुंज रस",
+    "url": "BHAV.VRINDOPNISHAD.IN",
+    "officialLogoPath": "public/assets/icons/official-logo.svg"
+  },
+  "specs": {
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": "16:9",
+    "anamorphicLetterbox": {
+      "enabled": false,
+      "barHeightPx": 0,
+      "activeWidth": 1920,
+      "activeHeight": 1080,
+      "barColor": "#000000"
+    },
+    "fps": 24,
+    "durationSeconds": 214.5,
+    "totalFrames": 5148,
+    "cinemaStyle": "classic",
+    "ragaWhisper": "",
+    "watermark": {
+      "logoPath": "public/assets/icons/official-logo.svg",
+      "text": "वृन्दोपनिषद्",
+      "position": "top-left-inside-active-frame",
+      "borderless": true,
+      "topPx": 32,
+      "leftPx": 40,
+      "inkColorOnLight": "#241914",
+      "inkColorOnDark": "#FFF4E0",
+      "opacity": 0.62,
+      "alwaysVisibleOnScenes": true
+    }
+  },
+  "typography": {
+    "displayDevanagari": {
+      "fontFamily": "'Rozha One', 'Noto Serif Devanagari', serif",
+      "googleFont": "Rozha+One"
+    },
+    "verseDevanagari": {
+      "fontFamily": "'Laila', 'Noto Serif Devanagari', serif",
+      "googleFont": "Laila:wght@400;500;600;700",
+      "fontSizeRangePx": [
+        46,
+        50
+      ]
+    },
+    "cinematicSerif": {
+      "fontFamily": "'Cinzel', 'Playfair Display', Georgia, serif",
+      "googleFont": "Cinzel:wght@400;500;600"
+    }
+  },
+  "globalEffects": {
+    "filmGrain": {
+      "enabled": false
+    },
+    "dustParticles": {
+      "enabled": false
+    },
+    "foregroundBlurredFoliage": {
+      "enabled": false
+    },
+    "shiningJugnus": {
+      "enabled": true,
+      "mode": "subtle-screen-glints",
+      "count": 5,
+      "blendMode": "screen",
+      "coreColor": "#FFF8DC",
+      "haloColors": [
+        "rgba(254, 240, 138, 0.52)",
+        "rgba(245, 180, 60, 0.16)",
+        "rgba(245, 180, 60, 0)"
+      ],
+      "sizePxRange": [
+        2,
+        4.5
+      ],
+      "daylightSuppression": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    },
+    "driftingLeavesAndPetals": {
+      "enabled": true,
+      "count": 4,
+      "types": [
+        "lotus-petal"
+      ],
+      "colors": [
+        "#FDE68A",
+        "#E2E8F0"
+      ],
+      "opacityRange": [
+        0.16,
+        0.28
+      ],
+      "noGiantBlobs": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    }
+  },
+  "audio": {
+    "primaryTrack": {
+      "path": "public/audio/albums/gita-awakening.mp3",
+      "trackStartOffsetSeconds": 0,
+      "timelineStartSeconds": 3.4,
+      "timelineEndSeconds": 209.3,
+      "gain": 0.94,
+      "fadeInSeconds": 0.35,
+      "fadeOutSeconds": 1.8
+    }
+  },
+  "cues": [
+    {
+      "id": "cue-01",
+      "startSec": 14.2,
+      "endSec": 21.7,
+      "devanagari": "कर्मण्येवाधिकारस्ते मा\nफलेषु कदाचन,"
+    },
+    {
+      "id": "cue-02",
+      "startSec": 27.8,
+      "endSec": 35.3,
+      "devanagari": "मा कर्म फलहे तुर्भूर्मा\nते संगोस्त्व कर्मणी"
+    },
+    {
+      "id": "cue-03",
+      "startSec": 36.21,
+      "endSec": 45.21,
+      "devanagari": "यदा यदा हि धर्मस्य\nग्लानिर्भवति भारत ।"
+    },
+    {
+      "id": "cue-04",
+      "startSec": 48.54,
+      "endSec": 57.54,
+      "devanagari": "अभ्युत्थानम धर्मस्य\nतदात्मानं स्रजाम्यःं"
+    },
+    {
+      "id": "cue-05",
+      "startSec": 61.14,
+      "endSec": 70.14,
+      "devanagari": "परित्राणाय साधूनां\nविनाशाय च दुष्कृताम्,"
+    },
+    {
+      "id": "cue-06",
+      "startSec": 73.11,
+      "endSec": 82.11,
+      "devanagari": "धर्मसंस्थापनार्थाय\nसम्भवामि युगे युगे ॥"
+    },
+    {
+      "id": "cue-07",
+      "startSec": 84.6,
+      "endSec": 93.6,
+      "devanagari": "मानुष हौं तो वही\nरसखानि, बसौं ब्रज गोकुल\nगाँव के ग्वारन ॥"
+    },
+    {
+      "id": "cue-08",
+      "startSec": 96.8,
+      "endSec": 98.56,
+      "devanagari": "क्वारन"
+    },
+    {
+      "id": "cue-09",
+      "startSec": 98.9,
+      "endSec": 107.9,
+      "devanagari": "जो उपसु हों तो कहां बस\nमेरो चरों नितनंद की देनु"
+    },
+    {
+      "id": "cue-10",
+      "startSec": 110.58,
+      "endSec": 112.34,
+      "devanagari": "मंझारन"
+    },
+    {
+      "id": "cue-11",
+      "startSec": 112.64,
+      "endSec": 121.64,
+      "devanagari": "पाहन हों तो वही गिरिको\nजो धर्यो कर छत्र पूरंदर"
+    },
+    {
+      "id": "cue-12",
+      "startSec": 123.51,
+      "endSec": 124.84,
+      "devanagari": "धारन"
+    },
+    {
+      "id": "cue-13",
+      "startSec": 124.96,
+      "endSec": 133.96,
+      "devanagari": "जो खग हों तो बसे रो कराऊं\nमिलि कालिंदी पूल कदंब"
+    },
+    {
+      "id": "cue-14",
+      "startSec": 135.3,
+      "endSec": 136.93,
+      "devanagari": "की डारन"
+    },
+    {
+      "id": "cue-15",
+      "startSec": 137.05,
+      "endSec": 146.05,
+      "devanagari": "मानुष हौं तो वही\nरसखानि, बसौं ब्रज गोकुल\nगाँव के ग्वारन ॥"
+    },
+    {
+      "id": "cue-16",
+      "startSec": 177.15,
+      "endSec": 184.65,
+      "devanagari": "झाल झाल"
+    },
+    {
+      "id": "cue-17",
+      "startSec": 201.79,
+      "endSec": 208.3,
+      "devanagari": "झालब झालब झालब झाल"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-1-official-logo-intro",
+      "index": 1,
+      "startSeconds": 0,
+      "endSeconds": 3.8,
+      "background": {
+        "type": "pure-void-black",
+        "color": "#000000"
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 220,
+        "position": "center",
+        "offsetY": -72
+      },
+      "introParticles": {
+        "sweepInSeconds": [
+          0.65,
+          1.85
+        ],
+        "disperseOutSeconds": [
+          2.75,
+          3.8
+        ],
+        "colors": [
+          "#FFFBE6",
+          "#E8C97E",
+          "#C59B43"
+        ]
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkLatin",
+          "text": "VRINDOPNISHAD",
+          "font": "cinematicSerif",
+          "fontSizePx": 60,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 0.7,
+          "exitAtSeconds": 3.65
+        },
+        {
+          "role": "brandMottoDevanagari",
+          "text": "वृन्दावन नित्य निकुंज रस",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "color": "rgba(231, 213, 180, 0.82)",
+          "enterAtSeconds": 1.15,
+          "exitAtSeconds": 3.65
+        }
+      ]
+    },
+    {
+      "id": "scene-2-pin-yashoda-vishwaroopa",
+      "index": 2,
+      "startSeconds": 3.3,
+      "endSeconds": 54.65,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-yashoda-vishwaroopa.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "creditLabel",
+          "text": "श्रीमद्भगवद्गीता एवं श्री रसखान",
+          "font": "verseDevanagari",
+          "fontSizePx": 24,
+          "fontWeight": 600,
+          "color": "#E8C97E",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.1,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "creditName",
+          "text": "गीता उद्बोधन × मानुष हौं गोकुल गान • राग देश",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "fontWeight": 600,
+          "color": "#FFF4E2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.35,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "lyric-1",
+          "text": "कर्मण्येवाधिकारस्ते मा\nफलेषु कदाचन,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4E2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 14.2,
+          "exitAtSeconds": 21.7
+        },
+        {
+          "role": "lyric-2",
+          "text": "मा कर्म फलहे तुर्भूर्मा\nते संगोस्त्व कर्मणी",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4E2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 27.8,
+          "exitAtSeconds": 35.3
+        },
+        {
+          "role": "lyric-3",
+          "text": "यदा यदा हि धर्मस्य\nग्लानिर्भवति भारत ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4E2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 36.21,
+          "exitAtSeconds": 45.21
+        },
+        {
+          "role": "lyric-4",
+          "text": "अभ्युत्थानम धर्मस्य\nतदात्मानं स्रजाम्यःं",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4E2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 48.54,
+          "exitAtSeconds": 54.5
+        }
+      ]
+    },
+    {
+      "id": "scene-3-giridhar-govardhan-brajwasi-raksha-darshan",
+      "index": 3,
+      "startSeconds": 53.45,
+      "endSeconds": 106,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "public/media/darshan/giridhar-govardhan-brajwasi-raksha-darshan.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 560,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "परित्राणाय साधूनां\nविनाशाय च दुष्कृताम्,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#EFE8D8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 61.14,
+          "exitAtSeconds": 70.14
+        },
+        {
+          "role": "lyric-2",
+          "text": "धर्मसंस्थापनार्थाय\nसम्भवामि युगे युगे ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#EFE8D8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 73.11,
+          "exitAtSeconds": 82.11
+        },
+        {
+          "role": "lyric-3",
+          "text": "मानुष हौं तो वही\nरसखानि, बसौं ब्रज गोकुल\nगाँव के ग्वारन ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#EFE8D8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 84.6,
+          "exitAtSeconds": 93.6
+        },
+        {
+          "role": "lyric-4",
+          "text": "क्वारन",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#EFE8D8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 96.8,
+          "exitAtSeconds": 98.56
+        },
+        {
+          "role": "lyric-5",
+          "text": "जो उपसु हों तो कहां बस\nमेरो चरों नितनंद की देनु",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#EFE8D8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 98.9,
+          "exitAtSeconds": 105.85
+        }
+      ]
+    },
+    {
+      "id": "scene-4-pin-peacock-ocean",
+      "index": 4,
+      "startSeconds": 104.8,
+      "endSeconds": 157.35,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-peacock-ocean.webp",
+        "objectPosition": "50% 25%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "मंझारन",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F3FAFF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 110.58,
+          "exitAtSeconds": 112.34
+        },
+        {
+          "role": "lyric-2",
+          "text": "पाहन हों तो वही गिरिको\nजो धर्यो कर छत्र पूरंदर",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F3FAFF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 112.64,
+          "exitAtSeconds": 121.64
+        },
+        {
+          "role": "lyric-3",
+          "text": "धारन",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F3FAFF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 123.51,
+          "exitAtSeconds": 124.84
+        },
+        {
+          "role": "lyric-4",
+          "text": "जो खग हों तो बसे रो कराऊं\nमिलि कालिंदी पूल कदंब",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F3FAFF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 124.96,
+          "exitAtSeconds": 133.96
+        },
+        {
+          "role": "lyric-5",
+          "text": "की डारन",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F3FAFF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 135.3,
+          "exitAtSeconds": 136.93
+        },
+        {
+          "role": "lyric-6",
+          "text": "मानुष हौं तो वही\nरसखानि, बसौं ब्रज गोकुल\nगाँव के ग्वारन ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F3FAFF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 137.05,
+          "exitAtSeconds": 146.05
+        }
+      ]
+    },
+    {
+      "id": "scene-5-4k-prem-mandir-twilight",
+      "index": 5,
+      "startSeconds": 156.15,
+      "endSeconds": 209.3,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/uhd/4k-prem-mandir-twilight.webp",
+        "objectPosition": "50% 25%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "right",
+        "rightPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "झाल झाल",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4E0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 177.15,
+          "exitAtSeconds": 184.65
+        },
+        {
+          "role": "lyric-2",
+          "text": "झालब झालब झालब झाल",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4E0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 201.79,
+          "exitAtSeconds": 208.3
+        }
+      ]
+    },
+    {
+      "id": "scene-6-clean-bhav-outro",
+      "index": 6,
+      "startSeconds": 208.7,
+      "endSeconds": 214.5,
+      "watermarkColor": "#E8C97E",
+      "background": {
+        "type": "serene-outro-void",
+        "color": "#090705",
+        "softBokehImage": {
+          "path": "scratch/production-videos/assets/uhd/4k-prem-mandir-twilight.webp",
+          "opacity": 0.16,
+          "blurPx": 26,
+          "brightness": 0.5
+        }
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 150,
+        "position": "center",
+        "offsetY": -110
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkDevanagari",
+          "text": "वृन्दोपनिषद्",
+          "font": "displayDevanagari",
+          "fontSizePx": 92,
+          "color": "#FFFDF9",
+          "enterAtSeconds": 209.9
+        },
+        {
+          "role": "domainLine",
+          "text": "BHAV.VRINDOPNISHAD.IN",
+          "font": "cinematicSerif",
+          "fontSizePx": 26,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 210.5
+        }
+      ]
+    }
+  ]
+}

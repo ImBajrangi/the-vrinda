@@ -1,0 +1,108 @@
+{
+  "slug": "nam-nahin-laiti-shayari",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 188.51,
+  "alignedAt": "2026-12-25T10:43:19.018Z",
+  "cueCount": 14,
+  "canonicalMatchCount": 14,
+  "cues": [
+    {
+      "startSec": 14.86,
+      "endSec": 22.36,
+      "devanagari": "सुना है इश्क में रोने से दिल हल्का होता है,",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 23.68,
+      "endSec": 32.68,
+      "devanagari": "पर मेरी आँख तो तेरा नाम लेके भी थमती नहीं।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 33.82,
+      "endSec": 42.82,
+      "devanagari": "लोग मंदिर में मांगते हैं सुख चैन और दुआएं,",
+      "matchedCanonical": true,
+      "similarity": 0.95
+    },
+    {
+      "startSec": 44.89,
+      "endSec": 53.76,
+      "devanagari": "मैं बस चौखट पे बैठ कर खामोशी चुनती हूं।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 71.86,
+      "endSec": 80.86,
+      "devanagari": "तू दूर सही पर सांसों में अब भी वही यमुना है,",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 82.63,
+      "endSec": 91.63,
+      "devanagari": "तेरे बिना इस शहर की कोई शाम उतरती नहीं।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 94.59,
+      "endSec": 103.59,
+      "devanagari": "कुछ रिश्ते लफ्जों के मोहताज नहीं होते,",
+      "matchedCanonical": true,
+      "similarity": 0.93
+    },
+    {
+      "startSec": 103.97,
+      "endSec": 110.82,
+      "devanagari": "मैं आज भी तुझे पुकारती हूं मगर नाम नहीं लेती।",
+      "matchedCanonical": true,
+      "similarity": 0.93
+    },
+    {
+      "startSec": 111.97,
+      "endSec": 116.43,
+      "devanagari": "मैं आज भी तुझे पुकारती हूं मगर नाम नहीं लेती।",
+      "matchedCanonical": true,
+      "similarity": 0.84
+    },
+    {
+      "startSec": 134.1,
+      "endSec": 141.6,
+      "devanagari": "कभी थक कर गिरूं तो बस इतनी मेहरबानी रखना,",
+      "matchedCanonical": true,
+      "similarity": 0.96
+    },
+    {
+      "startSec": 143.89,
+      "endSec": 152.89,
+      "devanagari": "मेरे अश्कों के बीच तेरी बंसी की छांव बनी रहे।",
+      "matchedCanonical": true,
+      "similarity": 0.88
+    },
+    {
+      "startSec": 156.69,
+      "endSec": 161.4,
+      "devanagari": "मुझे जन्नत नहीं चाहिए मुझे बस वृन्दावन की धूल दे दे,",
+      "matchedCanonical": true,
+      "similarity": 0.62
+    },
+    {
+      "startSec": 161.69,
+      "endSec": 169.1,
+      "devanagari": "मुझे जन्नत नहीं चाहिए मुझे बस वृन्दावन की धूल दे दे,",
+      "matchedCanonical": true,
+      "similarity": 0.57
+    },
+    {
+      "startSec": 169.44,
+      "endSec": 178.44,
+      "devanagari": "तेरे द्वार की ये देहली अब मुझसे छूटती नहीं।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    }
+  ]
+}

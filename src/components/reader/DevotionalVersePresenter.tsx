@@ -11,6 +11,11 @@ import {
 } from 'lucide-react';
 import { parseDevotionalContent } from '../../utils/devotionalContentParser';
 import { formatDevanagariNumerals } from '../../services/cacheService';
+import {
+  transliterateToIndicScript,
+  getIndicScriptStyle,
+  type IndicScriptId,
+} from '../../utils/indicScript';
 
 interface DevotionalVersePresenterProps {
   lines: string[];
@@ -25,6 +30,10 @@ interface DevotionalVersePresenterProps {
   hideToolbar?: boolean;
   /** 'padavali' (default) preserves Braj Padavali rendering; 'shloka' renders Sanskrit epics cleanly without chorus pills */
   variant?: 'padavali' | 'shloka';
+  /** Optional Pan-India Indic script for lossless phonetic rendering (defaults to 'dev') */
+  script?: IndicScriptId;
+  /** Optional Tamil consonant-class superscripts (e.g. க² க³ க⁴) for exact Sanskrit chanting */
+  tamilSuperscripts?: boolean;
 }
 
 const SHLOKA_SPEAKER_RE =
@@ -39,8 +48,14 @@ function renderShlokaLayout(
   fontClass: string,
   lineColor: string,
   verseSizeClass: string,
-  textAlignClass: string
+  textAlignClass: string,
+  script: IndicScriptId = 'dev',
+  tamilSuperscripts: boolean = true
 ) {
+  const toScript = (s: string) =>
+    script === 'dev' ? s : transliterateToIndicScript(s, script, { tamilSuperscripts });
+  const scriptStyle = getIndicScriptStyle(script);
+  const resolvedFontClass = script === 'dev' ? fontClass : '';
   const cleaned = rawLines
     .map((l) => String(l || '').replace(/\s+/g, ' ').trim())
     .filter((l) => l && !SHLOKA_STRAY_LINE_RE.test(l));
@@ -125,16 +140,20 @@ function renderShlokaLayout(
             <p
               key={bIdx}
               className="text-xs sm:text-sm font-serif font-semibold text-amber-800 tracking-wide pt-0.5"
+              style={scriptStyle}
             >
-              — {blk.text} —
+              — {toScript(blk.text)} —
             </p>
           );
         }
         if (blk.kind === 'meter') {
           return (
             <div key={bIdx} className="pt-1 select-none">
-              <span className="inline-block px-3 py-0.5 rounded-full text-[11px] font-serif font-bold bg-[#FAF8F4] text-[#78350F] border border-amber-900/10">
-                {blk.text}
+              <span
+                className="inline-block px-3 py-0.5 rounded-full text-[11px] font-serif font-bold bg-[#FAF8F4] text-[#78350F] border border-amber-900/10"
+                style={scriptStyle}
+              >
+                {toScript(blk.text)}
               </span>
             </div>
           );
@@ -150,14 +169,18 @@ function renderShlokaLayout(
             {blk.lines.map((ln, lIdx) => (
               <p
                 key={lIdx}
-                className={`${fontClass} ${lIdx === 0 ? 'font-semibold' : 'font-normal sm:font-medium'} tracking-normal ${lineColor} ${verseSizeClass}`}
+                className={`${resolvedFontClass} ${lIdx === 0 ? 'font-semibold' : 'font-normal sm:font-medium'} tracking-normal ${lineColor} ${verseSizeClass}`}
+                style={scriptStyle}
               >
-                {ln}
+                {toScript(ln)}
               </p>
             ))}
             {citationLabel && (
-              <p className="pt-1.5 text-center font-serif text-xs sm:text-sm font-semibold tracking-wider text-amber-800/85 select-none">
-                {citationLabel}
+              <p
+                className="pt-1.5 text-center font-serif text-xs sm:text-sm font-semibold tracking-wider text-amber-800/85 select-none"
+                style={scriptStyle}
+              >
+                {toScript(citationLabel)}
               </p>
             )}
           </div>
@@ -175,8 +198,14 @@ export const DevotionalVersePresenter: React.FC<DevotionalVersePresenterProps> =
   currentTheme,
   hideToolbar = false,
   variant = 'padavali',
+  script = 'dev',
+  tamilSuperscripts = true,
 }) => {
   const parsed = parseDevotionalContent(lines);
+  const toScript = (s: string) =>
+    script === 'dev' ? s : transliterateToIndicScript(s, script, { tamilSuperscripts });
+  const scriptStyle = getIndicScriptStyle(script);
+  const resolvedFontClass = script === 'dev' ? fontClass : '';
 
   // Reader Preferences: Default to centered alignment for classical rhythmic poetry
   const [alignment, setAlignment] = useState<'center' | 'left'>(() => {
@@ -239,7 +268,9 @@ export const DevotionalVersePresenter: React.FC<DevotionalVersePresenterProps> =
       fontClass,
       currentTheme.lineColor,
       verseSizeClass,
-      textAlignClassProp || 'text-center'
+      textAlignClassProp || 'text-center',
+      script,
+      tamilSuperscripts
     );
   }
 
@@ -414,10 +445,11 @@ export const DevotionalVersePresenter: React.FC<DevotionalVersePresenterProps> =
                   {unit.lines.map((line, lIdx) => (
                     <p
                       key={lIdx}
-                      className={`${fontClass} ${lIdx === 0 ? 'font-semibold' : 'font-normal sm:font-medium'
+                      className={`${resolvedFontClass} ${lIdx === 0 ? 'font-semibold' : 'font-normal sm:font-medium'
                         } tracking-normal ${currentTheme.lineColor} ${verseSizeClass}`}
+                      style={scriptStyle}
                     >
-                      {line}
+                      {toScript(line)}
                     </p>
                   ))}
                 </div>
@@ -436,9 +468,10 @@ export const DevotionalVersePresenter: React.FC<DevotionalVersePresenterProps> =
               <div key={idx} className="space-y-2 py-1">
                 {/* Sacred Metric Verse Line (मूल पद) */}
                 <p
-                  className={`${fontClass} font-semibold tracking-wide ${currentTheme.lineColor} ${verseSizeClass}`}
+                  className={`${resolvedFontClass} font-semibold tracking-wide ${currentTheme.lineColor} ${verseSizeClass}`}
+                  style={scriptStyle}
                 >
-                  {unit.verse}
+                  {toScript(unit.verse)}
                 </p>
 
                 {/* Inherent Line-by-Line Meaning / Commentary (अन्वय / भावार्थ) */}
@@ -493,9 +526,10 @@ export const DevotionalVersePresenter: React.FC<DevotionalVersePresenterProps> =
           return (
             <p
               key={idx}
-              className={`${fontClass} font-normal tracking-normal ${currentTheme.lineColor} ${verseSizeClass}`}
+              className={`${resolvedFontClass} font-normal tracking-normal ${currentTheme.lineColor} ${verseSizeClass}`}
+              style={scriptStyle}
             >
-              {unit.text}
+              {toScript(unit.text)}
             </p>
           );
         })}

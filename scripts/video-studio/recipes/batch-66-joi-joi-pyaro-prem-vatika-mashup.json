@@ -1,0 +1,712 @@
+{
+  "project": "batch-joi-joi-pyaro-prem-vatika-mashup",
+  "mood": "nikunj_bihag",
+  "alignmentSource": "whisper-cpp-large-v3-turbo-metal",
+  "title": "वृन्दोपनिषद् — जोई जोई प्यारो × प्रेम वाटिका (महासंगम) • विभास-बिलावल",
+  "brand": {
+    "nameDevanagari": "वृन्दोपनिषद्",
+    "nameLatin": "VRINDOPNISHAD",
+    "motto": "वृन्दावन नित्य निकुंज रस",
+    "url": "BHAV.VRINDOPNISHAD.IN",
+    "officialLogoPath": "public/assets/icons/official-logo.svg"
+  },
+  "specs": {
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": "16:9",
+    "anamorphicLetterbox": {
+      "enabled": false,
+      "barHeightPx": 0,
+      "activeWidth": 1920,
+      "activeHeight": 1080,
+      "barColor": "#000000"
+    },
+    "fps": 24,
+    "durationSeconds": 267.8,
+    "totalFrames": 6427,
+    "cinemaStyle": "poetic-silk",
+    "ragaWhisper": "राग बिलावल • श्री हित हरिवंश महाप्रभु एवं श्री रसखान",
+    "watermark": {
+      "logoPath": "public/assets/icons/official-logo.svg",
+      "text": "वृन्दोपनिषद्",
+      "position": "top-left-inside-active-frame",
+      "borderless": true,
+      "topPx": 32,
+      "leftPx": 40,
+      "inkColorOnLight": "#241914",
+      "inkColorOnDark": "#FFF4E0",
+      "opacity": 0.62,
+      "alwaysVisibleOnScenes": true
+    }
+  },
+  "typography": {
+    "displayDevanagari": {
+      "fontFamily": "'Rozha One', 'Noto Serif Devanagari', serif",
+      "googleFont": "Rozha+One"
+    },
+    "verseDevanagari": {
+      "fontFamily": "'Laila', 'Noto Serif Devanagari', serif",
+      "googleFont": "Laila:wght@400;500;600;700",
+      "fontSizeRangePx": [
+        46,
+        50
+      ]
+    },
+    "cinematicSerif": {
+      "fontFamily": "'Cinzel', 'Playfair Display', Georgia, serif",
+      "googleFont": "Cinzel:wght@400;500;600"
+    }
+  },
+  "globalEffects": {
+    "filmGrain": {
+      "enabled": false
+    },
+    "dustParticles": {
+      "enabled": false
+    },
+    "foregroundBlurredFoliage": {
+      "enabled": false
+    },
+    "shiningJugnus": {
+      "enabled": true,
+      "mode": "moonlit-jugnus",
+      "count": 6,
+      "blendMode": "screen",
+      "coreColor": "#FFF8DC",
+      "haloColors": [
+        "rgba(254, 240, 138, 0.52)",
+        "rgba(245, 180, 60, 0.16)",
+        "rgba(245, 180, 60, 0)"
+      ],
+      "sizePxRange": [
+        2,
+        4.5
+      ],
+      "daylightSuppression": false,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    },
+    "driftingLeavesAndPetals": {
+      "enabled": true,
+      "count": 4,
+      "types": [
+        "lotus-petal"
+      ],
+      "colors": [
+        "#FDE68A",
+        "#E2E8F0"
+      ],
+      "opacityRange": [
+        0.16,
+        0.28
+      ],
+      "noGiantBlobs": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    }
+  },
+  "audio": {
+    "primaryTrack": {
+      "path": "public/audio/prem-mehfil-ghazal-shayari-mashup/w4-03-radhika-prem-mashup.mp3",
+      "trackStartOffsetSeconds": 0,
+      "timelineStartSeconds": 3.4,
+      "timelineEndSeconds": 262.6,
+      "gain": 0.94,
+      "fadeInSeconds": 0.35,
+      "fadeOutSeconds": 1.8
+    }
+  },
+  "cues": [
+    {
+      "id": "cue-01",
+      "startSec": 21.08,
+      "endSec": 28.46,
+      "devanagari": "प्रेम अयनि श्री राधिका,\nप्रेम-बरन नंदनन्द।"
+    },
+    {
+      "id": "cue-02",
+      "startSec": 28.58,
+      "endSec": 35.38,
+      "devanagari": "प्रेम-वाटिका के दोऊ,\nमाली मालिन द्वन्द्व॥१॥"
+    },
+    {
+      "id": "cue-03",
+      "startSec": 36.33,
+      "endSec": 43.09,
+      "devanagari": "प्रेम-प्रेम सब कोउ कहत,\nप्रेम न जानत कोय।"
+    },
+    {
+      "id": "cue-04",
+      "startSec": 43.57,
+      "endSec": 47.31,
+      "devanagari": "प्रेम-प्रेम सब कोउ कहत,\nप्रेम न जानत कोय।"
+    },
+    {
+      "id": "cue-05",
+      "startSec": 48.38,
+      "endSec": 54.94,
+      "devanagari": "जो जन जानै प्रेम तो,\nमरै जगत क्यौं रोय॥२॥"
+    },
+    {
+      "id": "cue-06",
+      "startSec": 55.11,
+      "endSec": 59.42,
+      "devanagari": "जो जन जानै प्रेम तो,\nमरै जगत क्यौं रोय॥२॥"
+    },
+    {
+      "id": "cue-07",
+      "startSec": 72.34,
+      "endSec": 79.84,
+      "devanagari": "जोई-जोई प्यारौ\nकरै सोई मोहि भावै,"
+    },
+    {
+      "id": "cue-08",
+      "startSec": 80.06,
+      "endSec": 85.3,
+      "devanagari": "जोई-जोई प्यारौ\nकरै सोई मोहि भावै,"
+    },
+    {
+      "id": "cue-09",
+      "startSec": 85.93,
+      "endSec": 94.93,
+      "devanagari": "भावै मोहि जोई\nसोई-सोई करैं प्यारे।"
+    },
+    {
+      "id": "cue-10",
+      "startSec": 97.97,
+      "endSec": 106.97,
+      "devanagari": "मोकों तौ भावती ठौर\nप्यारे के नैनन में,"
+    },
+    {
+      "id": "cue-11",
+      "startSec": 110.83,
+      "endSec": 119.83,
+      "devanagari": "प्यारौ भयौ चाहै\nमेरे नैनन के तारे॥"
+    },
+    {
+      "id": "cue-12",
+      "startSec": 122.28,
+      "endSec": 129.28,
+      "devanagari": "मेरे तन मन प्राण\nहूँ ते प्रीतम प्रिय,"
+    },
+    {
+      "id": "cue-13",
+      "startSec": 129.87,
+      "endSec": 135.04,
+      "devanagari": "अपने कोटिक प्राण\nप्रीतम मोसों हारे।"
+    },
+    {
+      "id": "cue-14",
+      "startSec": 135.21,
+      "endSec": 144.21,
+      "devanagari": "हित हरिवंश\nहंस-हंसिनी साँवल-गौर,"
+    },
+    {
+      "id": "cue-15",
+      "startSec": 146.55,
+      "endSec": 155.55,
+      "devanagari": "कहौ कौन करै\nजल-तरंगनि न्यारे॥"
+    },
+    {
+      "id": "cue-16",
+      "startSec": 183.54,
+      "endSec": 191.04,
+      "devanagari": "या लकुटी अरु कामरिया पर\nराज तिहूँ पुर को तजि\nडारौं।"
+    },
+    {
+      "id": "cue-17",
+      "startSec": 191.63,
+      "endSec": 200.63,
+      "devanagari": "आठहुँ सिद्धि नवौ निधि\nके सुख नंद की गाइ चराइ\nबिसारौं॥"
+    },
+    {
+      "id": "cue-18",
+      "startSec": 203.45,
+      "endSec": 212.45,
+      "devanagari": "रसखान कबौं इन आँखिन सौं\nब्रज के बन बाग तड़ाग\nनिहारौं।"
+    },
+    {
+      "id": "cue-19",
+      "startSec": 215.21,
+      "endSec": 224.21,
+      "devanagari": "कोटिक कलधौत के धाम करील\nके कुंजन ऊपर वारौं॥"
+    },
+    {
+      "id": "cue-20",
+      "startSec": 226.95,
+      "endSec": 235.95,
+      "devanagari": "प्रेम अयनि श्री राधिका,\nप्रेम-बरन नंदनन्द।"
+    },
+    {
+      "id": "cue-21",
+      "startSec": 239.52,
+      "endSec": 248.52,
+      "devanagari": "जोई-जोई प्यारौ\nकरै सोई मोहि भावै,"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-1-official-logo-intro",
+      "index": 1,
+      "startSeconds": 0,
+      "endSeconds": 3.8,
+      "background": {
+        "type": "pure-void-black",
+        "color": "#000000"
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 220,
+        "position": "center",
+        "offsetY": -72
+      },
+      "introParticles": {
+        "sweepInSeconds": [
+          0.65,
+          1.85
+        ],
+        "disperseOutSeconds": [
+          2.75,
+          3.8
+        ],
+        "colors": [
+          "#FFFBE6",
+          "#E8C97E",
+          "#C59B43"
+        ]
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkLatin",
+          "text": "VRINDOPNISHAD",
+          "font": "cinematicSerif",
+          "fontSizePx": 60,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 0.7,
+          "exitAtSeconds": 3.65
+        },
+        {
+          "role": "brandMottoDevanagari",
+          "text": "वृन्दावन नित्य निकुंज रस",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "color": "rgba(231, 213, 180, 0.82)",
+          "enterAtSeconds": 1.15,
+          "exitAtSeconds": 3.65
+        }
+      ]
+    },
+    {
+      "id": "scene-2-pin-b2-nikunj-moon-gaze",
+      "index": 2,
+      "startSeconds": 3.3,
+      "endSeconds": 67.97,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b2-nikunj-moon-gaze.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "creditLabel",
+          "text": "श्री हित हरिवंश महाप्रभु एवं श्री रसखान (महासंगम)",
+          "font": "verseDevanagari",
+          "fontSizePx": 24,
+          "fontWeight": 600,
+          "color": "#E8C97E",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.1,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "creditName",
+          "text": "जोई जोई प्यारो × प्रेम वाटिका (महासंगम) • विभास-बिलावल • राग बिलावल",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "fontWeight": 600,
+          "color": "#FFF6E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.35,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "lyric-1",
+          "text": "प्रेम अयनि श्री राधिका,\nप्रेम-बरन नंदनन्द।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 21.08,
+          "exitAtSeconds": 28.46
+        },
+        {
+          "role": "lyric-2",
+          "text": "प्रेम-वाटिका के दोऊ,\nमाली मालिन द्वन्द्व॥१॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 28.58,
+          "exitAtSeconds": 35.38
+        },
+        {
+          "role": "lyric-3",
+          "text": "प्रेम-प्रेम सब कोउ कहत,\nप्रेम न जानत कोय।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 36.33,
+          "exitAtSeconds": 43.09
+        },
+        {
+          "role": "lyric-4",
+          "text": "प्रेम-प्रेम सब कोउ कहत,\nप्रेम न जानत कोय।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 43.57,
+          "exitAtSeconds": 47.31
+        },
+        {
+          "role": "lyric-5",
+          "text": "जो जन जानै प्रेम तो,\nमरै जगत क्यौं रोय॥२॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 48.38,
+          "exitAtSeconds": 54.94
+        },
+        {
+          "role": "lyric-6",
+          "text": "जो जन जानै प्रेम तो,\nमरै जगत क्यौं रोय॥२॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 55.11,
+          "exitAtSeconds": 59.42
+        }
+      ]
+    },
+    {
+      "id": "scene-3-pin-b3-moon-boat-nikunj-embrace",
+      "index": 3,
+      "startSeconds": 66.77,
+      "endSeconds": 132.65,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b3-moon-boat-nikunj-embrace.webp",
+        "objectPosition": "50% 25%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "जोई-जोई प्यारौ\nकरै सोई मोहि भावै,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 72.34,
+          "exitAtSeconds": 79.84
+        },
+        {
+          "role": "lyric-2",
+          "text": "जोई-जोई प्यारौ\nकरै सोई मोहि भावै,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 80.06,
+          "exitAtSeconds": 85.3
+        },
+        {
+          "role": "lyric-3",
+          "text": "भावै मोहि जोई\nसोई-सोई करैं प्यारे।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 85.93,
+          "exitAtSeconds": 94.93
+        },
+        {
+          "role": "lyric-4",
+          "text": "मोकों तौ भावती ठौर\nप्यारे के नैनन में,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 97.97,
+          "exitAtSeconds": 106.97
+        },
+        {
+          "role": "lyric-5",
+          "text": "प्यारौ भयौ चाहै\nमेरे नैनन के तारे॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 110.83,
+          "exitAtSeconds": 119.83
+        },
+        {
+          "role": "lyric-6",
+          "text": "मेरे तन मन प्राण\nहूँ ते प्रीतम प्रिय,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 122.28,
+          "exitAtSeconds": 129.28
+        },
+        {
+          "role": "lyric-7",
+          "text": "अपने कोटिक प्राण\nप्रीतम मोसों हारे।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 129.87,
+          "exitAtSeconds": 132.5
+        }
+      ]
+    },
+    {
+      "id": "scene-4-pin-b2-eyes-locked-devotion",
+      "index": 4,
+      "startSeconds": 131.45,
+      "endSeconds": 197.32,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b2-eyes-locked-devotion.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "हित हरिवंश\nहंस-हंसिनी साँवल-गौर,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5EB",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 135.21,
+          "exitAtSeconds": 144.21
+        },
+        {
+          "role": "lyric-2",
+          "text": "कहौ कौन करै\nजल-तरंगनि न्यारे॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5EB",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 146.55,
+          "exitAtSeconds": 155.55
+        },
+        {
+          "role": "lyric-3",
+          "text": "या लकुटी अरु कामरिया पर\nराज तिहूँ पुर को तजि\nडारौं।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5EB",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 183.54,
+          "exitAtSeconds": 191.04
+        },
+        {
+          "role": "lyric-4",
+          "text": "आठहुँ सिद्धि नवौ निधि\nके सुख नंद की गाइ चराइ\nबिसारौं॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5EB",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 191.63,
+          "exitAtSeconds": 197.17
+        }
+      ]
+    },
+    {
+      "id": "scene-5-pin-b2-radha-charan-kamal-4k",
+      "index": 5,
+      "startSeconds": 196.13,
+      "endSeconds": 262.6,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b2-radha-charan-kamal-4k.webp",
+        "objectPosition": "50% 25%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "रसखान कबौं इन आँखिन सौं\nब्रज के बन बाग तड़ाग\nनिहारौं।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4EB",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 203.45,
+          "exitAtSeconds": 212.45
+        },
+        {
+          "role": "lyric-2",
+          "text": "कोटिक कलधौत के धाम करील\nके कुंजन ऊपर वारौं॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4EB",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 215.21,
+          "exitAtSeconds": 224.21
+        },
+        {
+          "role": "lyric-3",
+          "text": "प्रेम अयनि श्री राधिका,\nप्रेम-बरन नंदनन्द।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4EB",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 226.95,
+          "exitAtSeconds": 235.95
+        },
+        {
+          "role": "lyric-4",
+          "text": "जोई-जोई प्यारौ\nकरै सोई मोहि भावै,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4EB",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 239.52,
+          "exitAtSeconds": 248.52
+        }
+      ]
+    },
+    {
+      "id": "scene-6-clean-bhav-outro",
+      "index": 6,
+      "startSeconds": 262,
+      "endSeconds": 267.8,
+      "watermarkColor": "#E8C97E",
+      "background": {
+        "type": "serene-outro-void",
+        "color": "#14080F",
+        "softBokehImage": {
+          "path": "scratch/production-videos/assets/pinterest-plates/pin-b2-radha-charan-kamal-4k.webp",
+          "opacity": 0.16,
+          "blurPx": 26,
+          "brightness": 0.5
+        }
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 150,
+        "position": "center",
+        "offsetY": -110
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkDevanagari",
+          "text": "वृन्दोपनिषद्",
+          "font": "displayDevanagari",
+          "fontSizePx": 92,
+          "color": "#FFFDF9",
+          "enterAtSeconds": 263.2
+        },
+        {
+          "role": "domainLine",
+          "text": "BHAV.VRINDOPNISHAD.IN",
+          "font": "cinematicSerif",
+          "fontSizePx": 26,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 263.8
+        }
+      ]
+    }
+  ]
+}

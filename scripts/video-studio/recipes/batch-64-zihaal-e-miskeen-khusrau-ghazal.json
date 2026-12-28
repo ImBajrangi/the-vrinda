@@ -1,0 +1,729 @@
+{
+  "project": "batch-zihaal-e-miskeen-khusrau-ghazal",
+  "mood": "mehfil_shama",
+  "alignmentSource": "whisper-cpp-large-v3-turbo-metal",
+  "title": "वृन्दोपनिषद् — ज़े-हाल-ए-मिस्कीं मकुन तग़ाफ़ुल (अमीर ख़ुसरो) • राग यमन",
+  "brand": {
+    "nameDevanagari": "वृन्दोपनिषद्",
+    "nameLatin": "VRINDOPNISHAD",
+    "motto": "वृन्दावन नित्य निकुंज रस",
+    "url": "BHAV.VRINDOPNISHAD.IN",
+    "officialLogoPath": "public/assets/icons/official-logo.svg"
+  },
+  "specs": {
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": "16:9",
+    "anamorphicLetterbox": {
+      "enabled": false,
+      "barHeightPx": 0,
+      "activeWidth": 1920,
+      "activeHeight": 1080,
+      "barColor": "#000000"
+    },
+    "fps": 24,
+    "durationSeconds": 260.2,
+    "totalFrames": 6245,
+    "cinemaStyle": "poetic-silk",
+    "ragaWhisper": "राग यमन • हज़रत अमीर ख़ुसरो",
+    "watermark": {
+      "logoPath": "public/assets/icons/official-logo.svg",
+      "text": "वृन्दोपनिषद्",
+      "position": "top-left-inside-active-frame",
+      "borderless": true,
+      "topPx": 32,
+      "leftPx": 40,
+      "inkColorOnLight": "#241914",
+      "inkColorOnDark": "#FFF4E0",
+      "opacity": 0.62,
+      "alwaysVisibleOnScenes": true
+    }
+  },
+  "typography": {
+    "displayDevanagari": {
+      "fontFamily": "'Rozha One', 'Noto Serif Devanagari', serif",
+      "googleFont": "Rozha+One"
+    },
+    "verseDevanagari": {
+      "fontFamily": "'Laila', 'Noto Serif Devanagari', serif",
+      "googleFont": "Laila:wght@400;500;600;700",
+      "fontSizeRangePx": [
+        46,
+        50
+      ]
+    },
+    "cinematicSerif": {
+      "fontFamily": "'Cinzel', 'Playfair Display', Georgia, serif",
+      "googleFont": "Cinzel:wght@400;500;600"
+    }
+  },
+  "globalEffects": {
+    "filmGrain": {
+      "enabled": false
+    },
+    "dustParticles": {
+      "enabled": false
+    },
+    "foregroundBlurredFoliage": {
+      "enabled": false
+    },
+    "shiningJugnus": {
+      "enabled": true,
+      "mode": "moonlit-jugnus",
+      "count": 6,
+      "blendMode": "screen",
+      "coreColor": "#FFF8DC",
+      "haloColors": [
+        "rgba(254, 240, 138, 0.52)",
+        "rgba(245, 180, 60, 0.16)",
+        "rgba(245, 180, 60, 0)"
+      ],
+      "sizePxRange": [
+        2,
+        4.5
+      ],
+      "daylightSuppression": false,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    },
+    "driftingLeavesAndPetals": {
+      "enabled": true,
+      "count": 4,
+      "types": [
+        "lotus-petal"
+      ],
+      "colors": [
+        "#FDE68A",
+        "#E2E8F0"
+      ],
+      "opacityRange": [
+        0.16,
+        0.28
+      ],
+      "noGiantBlobs": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    }
+  },
+  "audio": {
+    "primaryTrack": {
+      "path": "public/audio/prem-mehfil-ghazal-shayari-mashup/w4-01-zihaal-e-miskeen-khusrau.mp3",
+      "trackStartOffsetSeconds": 0,
+      "timelineStartSeconds": 3.4,
+      "timelineEndSeconds": 255,
+      "gain": 0.94,
+      "fadeInSeconds": 0.35,
+      "fadeOutSeconds": 1.8
+    }
+  },
+  "cues": [
+    {
+      "id": "cue-01",
+      "startSec": 14.72,
+      "endSec": 22.22,
+      "devanagari": "ज़े-हाल-ए-मिस्कीं मकुन\nतग़ाफ़ुल दुराय नैनाँ\nबनाए बतियाँ।"
+    },
+    {
+      "id": "cue-02",
+      "startSec": 22.61,
+      "endSec": 31.61,
+      "devanagari": "कि ताब-ए-हिज्राँ नदारम\nऐ जाँ न लेहू काहे लगाए\nछतियाँ॥"
+    },
+    {
+      "id": "cue-03",
+      "startSec": 48.41,
+      "endSec": 57.41,
+      "devanagari": "शबान-ए-हिज्राँ दराज़\nचूँ ज़ुल्फ़ ओ\nरोज़-ए-वसलत चूँ"
+    },
+    {
+      "id": "cue-04",
+      "startSec": 59.77,
+      "endSec": 61.17,
+      "devanagari": "कि ताब-ए-हिज्राँ नदारम\nऐ जाँ न लेहू काहे लगाए\nछतियाँ॥"
+    },
+    {
+      "id": "cue-05",
+      "startSec": 61.81,
+      "endSec": 70.81,
+      "devanagari": "सखी पिया को जो मैं न\nदेखूँ तो कैसे काटूँ\nअँधेरी रतियाँ॥"
+    },
+    {
+      "id": "cue-06",
+      "startSec": 72.42,
+      "endSec": 74.02,
+      "devanagari": "सखी पिया को जो मैं न\nदेखूँ तो कैसे काटूँ\nअँधेरी रतियाँ॥"
+    },
+    {
+      "id": "cue-07",
+      "startSec": 74.41,
+      "endSec": 83.41,
+      "devanagari": "ज़े-हाल-ए-मिस्कीं मकुन\nतग़ाफ़ुल दुराय नैनाँ\nबनाए बतियाँ।"
+    },
+    {
+      "id": "cue-08",
+      "startSec": 111.76,
+      "endSec": 119.26,
+      "devanagari": "हुआ हुआ हुआ हुआ हुआ हुआ\nहुआ हुआ हुआ हुआ हुआ हुआ"
+    },
+    {
+      "id": "cue-09",
+      "startSec": 119.38,
+      "endSec": 123.55,
+      "devanagari": "यकायक अज़ दिल दो\nचश्म-ए-जादू ब-सद फ़रेबम\nब-बुर्द तस्कीं।"
+    },
+    {
+      "id": "cue-10",
+      "startSec": 124.66,
+      "endSec": 126.06,
+      "devanagari": "चशम जादू"
+    },
+    {
+      "id": "cue-11",
+      "startSec": 127.07,
+      "endSec": 132.16,
+      "devanagari": "यकायक अज़ दिल दो\nचश्म-ए-जादू ब-सद फ़रेबम\nब-बुर्द तस्कीं।"
+    },
+    {
+      "id": "cue-12",
+      "startSec": 133.01,
+      "endSec": 139.34,
+      "devanagari": "किसे पड़ी है जो जा\nसुनावे पियारे पी को\nहमारी बतियाँ॥"
+    },
+    {
+      "id": "cue-13",
+      "startSec": 139.73,
+      "endSec": 145.44,
+      "devanagari": "किसे पड़ी है जो जा\nसुनावे पियारे पी को\nहमारी बतियाँ॥"
+    },
+    {
+      "id": "cue-14",
+      "startSec": 146.25,
+      "endSec": 152.04,
+      "devanagari": "चूँ शम-ए-सोज़ाँ चूँ\nज़र्रा हैराँ\nज़े-मेहर-ए-आँ मह बगश्तम"
+    },
+    {
+      "id": "cue-15",
+      "startSec": 152.77,
+      "endSec": 158.19,
+      "devanagari": "चूँ शम-ए-सोज़ाँ चूँ\nज़र्रा हैराँ\nज़े-मेहर-ए-आँ मह बगश्तम"
+    },
+    {
+      "id": "cue-16",
+      "startSec": 159.31,
+      "endSec": 165.02,
+      "devanagari": "न नींद नैनाँ न अंग चैना\nन आप आवे न भेजे पतियाँ॥"
+    },
+    {
+      "id": "cue-17",
+      "startSec": 167.06,
+      "endSec": 171.3,
+      "devanagari": "न नींद नैनाँ न अंग चैना\nन आप आवे न भेजे पतियाँ॥"
+    },
+    {
+      "id": "cue-18",
+      "startSec": 183.18,
+      "endSec": 192.18,
+      "devanagari": "ब-हक़्क़-ए-रोज़-ए-विसाल-ए-दिलबर\nकि दाद मारा ग़रीब\nख़ुसरव।"
+    },
+    {
+      "id": "cue-19",
+      "startSec": 198.05,
+      "endSec": 207.05,
+      "devanagari": "सो पीत मन के दुराय रखूँ\nजो जा के पाऊँ पिया की\nख़तियाँ॥"
+    },
+    {
+      "id": "cue-20",
+      "startSec": 210.61,
+      "endSec": 219.61,
+      "devanagari": "ज़े-हाल-ए-मिस्कीं मकुन\nतग़ाफ़ुल दुराय नैनाँ\nबनाए बतियाँ।"
+    },
+    {
+      "id": "cue-21",
+      "startSec": 224.05,
+      "endSec": 233.05,
+      "devanagari": "कि ताब-ए-हिज्राँ नदारम\nऐ जाँ न लेहू काहे लगाए\nछतियाँ॥"
+    },
+    {
+      "id": "cue-22",
+      "startSec": 247.46,
+      "endSec": 254,
+      "devanagari": "लुट लुट लुट"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-1-official-logo-intro",
+      "index": 1,
+      "startSeconds": 0,
+      "endSeconds": 3.8,
+      "background": {
+        "type": "pure-void-black",
+        "color": "#000000"
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 220,
+        "position": "center",
+        "offsetY": -72
+      },
+      "introParticles": {
+        "sweepInSeconds": [
+          0.65,
+          1.85
+        ],
+        "disperseOutSeconds": [
+          2.75,
+          3.8
+        ],
+        "colors": [
+          "#FFFBE6",
+          "#E8C97E",
+          "#C59B43"
+        ]
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkLatin",
+          "text": "VRINDOPNISHAD",
+          "font": "cinematicSerif",
+          "fontSizePx": 60,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 0.7,
+          "exitAtSeconds": 3.65
+        },
+        {
+          "role": "brandMottoDevanagari",
+          "text": "वृन्दावन नित्य निकुंज रस",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "color": "rgba(231, 213, 180, 0.82)",
+          "enterAtSeconds": 1.15,
+          "exitAtSeconds": 3.65
+        }
+      ]
+    },
+    {
+      "id": "scene-2-pin-b3-temple-arch-devotion",
+      "index": 2,
+      "startSeconds": 3.3,
+      "endSeconds": 66.08,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b3-temple-arch-devotion.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "creditLabel",
+          "text": "हज़रत अमीर ख़ुसरो (१२५३–१३२५ ई.)",
+          "font": "verseDevanagari",
+          "fontSizePx": 24,
+          "fontWeight": 600,
+          "color": "#E8C97E",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.1,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "creditName",
+          "text": "ज़े-हाल-ए-मिस्कीं मकुन तग़ाफ़ुल (अमीर ख़ुसरो) • राग यमन • राग यमन",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "fontWeight": 600,
+          "color": "#FFF6E4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.35,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "lyric-1",
+          "text": "ज़े-हाल-ए-मिस्कीं मकुन\nतग़ाफ़ुल दुराय नैनाँ\nबनाए बतियाँ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 14.72,
+          "exitAtSeconds": 22.22
+        },
+        {
+          "role": "lyric-2",
+          "text": "कि ताब-ए-हिज्राँ नदारम\nऐ जाँ न लेहू काहे लगाए\nछतियाँ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 22.61,
+          "exitAtSeconds": 31.61
+        },
+        {
+          "role": "lyric-3",
+          "text": "शबान-ए-हिज्राँ दराज़\nचूँ ज़ुल्फ़ ओ\nरोज़-ए-वसलत चूँ",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 48.41,
+          "exitAtSeconds": 57.41
+        },
+        {
+          "role": "lyric-4",
+          "text": "कि ताब-ए-हिज्राँ नदारम\nऐ जाँ न लेहू काहे लगाए\nछतियाँ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 59.77,
+          "exitAtSeconds": 61.17
+        }
+      ]
+    },
+    {
+      "id": "scene-3-pin-b3-moon-boat-nikunj-embrace",
+      "index": 3,
+      "startSeconds": 64.88,
+      "endSeconds": 128.85,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b3-moon-boat-nikunj-embrace.webp",
+        "objectPosition": "50% 25%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "सखी पिया को जो मैं न\nदेखूँ तो कैसे काटूँ\nअँधेरी रतियाँ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 65.03,
+          "exitAtSeconds": 70.81
+        },
+        {
+          "role": "lyric-2",
+          "text": "सखी पिया को जो मैं न\nदेखूँ तो कैसे काटूँ\nअँधेरी रतियाँ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 72.42,
+          "exitAtSeconds": 74.02
+        },
+        {
+          "role": "lyric-3",
+          "text": "ज़े-हाल-ए-मिस्कीं मकुन\nतग़ाफ़ुल दुराय नैनाँ\nबनाए बतियाँ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 74.41,
+          "exitAtSeconds": 83.41
+        },
+        {
+          "role": "lyric-4",
+          "text": "हुआ हुआ हुआ हुआ हुआ हुआ\nहुआ हुआ हुआ हुआ हुआ हुआ",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 111.76,
+          "exitAtSeconds": 119.26
+        },
+        {
+          "role": "lyric-5",
+          "text": "यकायक अज़ दिल दो\nचश्म-ए-जादू ब-सद फ़रेबम\nब-बुर्द तस्कीं।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 119.38,
+          "exitAtSeconds": 123.55
+        },
+        {
+          "role": "lyric-6",
+          "text": "चशम जादू",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 124.66,
+          "exitAtSeconds": 126.06
+        }
+      ]
+    },
+    {
+      "id": "scene-4-pin-b3-sunset-blossom-yugal",
+      "index": 4,
+      "startSeconds": 127.65,
+      "endSeconds": 191.63,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b3-sunset-blossom-yugal.webp",
+        "objectPosition": "50% 20%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "यकायक अज़ दिल दो\nचश्म-ए-जादू ब-सद फ़रेबम\nब-बुर्द तस्कीं।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5EB",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 127.8,
+          "exitAtSeconds": 132.16
+        },
+        {
+          "role": "lyric-2",
+          "text": "किसे पड़ी है जो जा\nसुनावे पियारे पी को\nहमारी बतियाँ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5EB",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 133.01,
+          "exitAtSeconds": 139.34
+        },
+        {
+          "role": "lyric-3",
+          "text": "किसे पड़ी है जो जा\nसुनावे पियारे पी को\nहमारी बतियाँ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5EB",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 139.73,
+          "exitAtSeconds": 145.44
+        },
+        {
+          "role": "lyric-4",
+          "text": "चूँ शम-ए-सोज़ाँ चूँ\nज़र्रा हैराँ\nज़े-मेहर-ए-आँ मह बगश्तम",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5EB",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 146.25,
+          "exitAtSeconds": 152.04
+        },
+        {
+          "role": "lyric-5",
+          "text": "चूँ शम-ए-सोज़ाँ चूँ\nज़र्रा हैराँ\nज़े-मेहर-ए-आँ मह बगश्तम",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5EB",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 152.77,
+          "exitAtSeconds": 158.19
+        },
+        {
+          "role": "lyric-6",
+          "text": "न नींद नैनाँ न अंग चैना\nन आप आवे न भेजे पतियाँ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5EB",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 159.31,
+          "exitAtSeconds": 165.02
+        },
+        {
+          "role": "lyric-7",
+          "text": "न नींद नैनाँ न अंग चैना\nन आप आवे न भेजे पतियाँ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5EB",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 167.06,
+          "exitAtSeconds": 171.3
+        },
+        {
+          "role": "lyric-8",
+          "text": "ब-हक़्क़-ए-रोज़-ए-विसाल-ए-दिलबर\nकि दाद मारा ग़रीब\nख़ुसरव।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5EB",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 183.18,
+          "exitAtSeconds": 191.48
+        }
+      ]
+    },
+    {
+      "id": "scene-5-pin-b2-rose-moon-flute",
+      "index": 5,
+      "startSeconds": 190.43,
+      "endSeconds": 255,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b2-rose-moon-flute.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "सो पीत मन के दुराय रखूँ\nजो जा के पाऊँ पिया की\nख़तियाँ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4EC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 198.05,
+          "exitAtSeconds": 207.05
+        },
+        {
+          "role": "lyric-2",
+          "text": "ज़े-हाल-ए-मिस्कीं मकुन\nतग़ाफ़ुल दुराय नैनाँ\nबनाए बतियाँ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4EC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 210.61,
+          "exitAtSeconds": 219.61
+        },
+        {
+          "role": "lyric-3",
+          "text": "कि ताब-ए-हिज्राँ नदारम\nऐ जाँ न लेहू काहे लगाए\nछतियाँ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4EC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 224.05,
+          "exitAtSeconds": 233.05
+        },
+        {
+          "role": "lyric-4",
+          "text": "लुट लुट लुट",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4EC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 247.46,
+          "exitAtSeconds": 254
+        }
+      ]
+    },
+    {
+      "id": "scene-6-clean-bhav-outro",
+      "index": 6,
+      "startSeconds": 254.4,
+      "endSeconds": 260.2,
+      "watermarkColor": "#E8C97E",
+      "background": {
+        "type": "serene-outro-void",
+        "color": "#10080C",
+        "softBokehImage": {
+          "path": "scratch/production-videos/assets/pinterest-plates/pin-b2-rose-moon-flute.webp",
+          "opacity": 0.16,
+          "blurPx": 26,
+          "brightness": 0.5
+        }
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 150,
+        "position": "center",
+        "offsetY": -110
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkDevanagari",
+          "text": "वृन्दोपनिषद्",
+          "font": "displayDevanagari",
+          "fontSizePx": 92,
+          "color": "#FFFDF9",
+          "enterAtSeconds": 255.6
+        },
+        {
+          "role": "domainLine",
+          "text": "BHAV.VRINDOPNISHAD.IN",
+          "font": "cinematicSerif",
+          "fontSizePx": 26,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 256.2
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,712 @@
+{
+  "project": "batch-aarti-kije-yugalkisor-basibo-chorus",
+  "mood": "mehfil_shama",
+  "alignmentSource": "whisper-cpp-large-v3-turbo-metal",
+  "title": "वृन्दोपनिषद् — आरती कीजै जुगलकिसोर की × बसीवो श्री वृन्दावन • यमन",
+  "brand": {
+    "nameDevanagari": "वृन्दोपनिषद्",
+    "nameLatin": "VRINDOPNISHAD",
+    "motto": "वृन्दावन नित्य निकुंज रस",
+    "url": "BHAV.VRINDOPNISHAD.IN",
+    "officialLogoPath": "public/assets/icons/official-logo.svg"
+  },
+  "specs": {
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": "16:9",
+    "anamorphicLetterbox": {
+      "enabled": false,
+      "barHeightPx": 0,
+      "activeWidth": 1920,
+      "activeHeight": 1080,
+      "barColor": "#000000"
+    },
+    "fps": 24,
+    "durationSeconds": 305,
+    "totalFrames": 7320,
+    "cinemaStyle": "poetic-silk",
+    "ragaWhisper": "राग यमन • श्री हरिराम व्यास एवं श्री बिहारिन देव जी",
+    "watermark": {
+      "logoPath": "public/assets/icons/official-logo.svg",
+      "text": "वृन्दोपनिषद्",
+      "position": "top-left-inside-active-frame",
+      "borderless": true,
+      "topPx": 32,
+      "leftPx": 40,
+      "inkColorOnLight": "#241914",
+      "inkColorOnDark": "#FFF4E0",
+      "opacity": 0.62,
+      "alwaysVisibleOnScenes": true
+    }
+  },
+  "typography": {
+    "displayDevanagari": {
+      "fontFamily": "'Rozha One', 'Noto Serif Devanagari', serif",
+      "googleFont": "Rozha+One"
+    },
+    "verseDevanagari": {
+      "fontFamily": "'Laila', 'Noto Serif Devanagari', serif",
+      "googleFont": "Laila:wght@400;500;600;700",
+      "fontSizeRangePx": [
+        46,
+        50
+      ]
+    },
+    "cinematicSerif": {
+      "fontFamily": "'Cinzel', 'Playfair Display', Georgia, serif",
+      "googleFont": "Cinzel:wght@400;500;600"
+    }
+  },
+  "globalEffects": {
+    "filmGrain": {
+      "enabled": false
+    },
+    "dustParticles": {
+      "enabled": false
+    },
+    "foregroundBlurredFoliage": {
+      "enabled": false
+    },
+    "shiningJugnus": {
+      "enabled": true,
+      "mode": "moonlit-jugnus",
+      "count": 6,
+      "blendMode": "screen",
+      "coreColor": "#FFF8DC",
+      "haloColors": [
+        "rgba(254, 240, 138, 0.52)",
+        "rgba(245, 180, 60, 0.16)",
+        "rgba(245, 180, 60, 0)"
+      ],
+      "sizePxRange": [
+        2,
+        4.5
+      ],
+      "daylightSuppression": false,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    },
+    "driftingLeavesAndPetals": {
+      "enabled": true,
+      "count": 4,
+      "types": [
+        "lotus-petal"
+      ],
+      "colors": [
+        "#FDE68A",
+        "#E2E8F0"
+      ],
+      "opacityRange": [
+        0.16,
+        0.28
+      ],
+      "noGiantBlobs": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    }
+  },
+  "audio": {
+    "primaryTrack": {
+      "path": "public/audio/rasik-yugal-mahavrund/w6-03-aarti-kije-yugalkisor-basibo-chorus.mp3",
+      "trackStartOffsetSeconds": 0,
+      "timelineStartSeconds": 3.4,
+      "timelineEndSeconds": 299.8,
+      "gain": 0.94,
+      "fadeInSeconds": 0.35,
+      "fadeOutSeconds": 1.8
+    }
+  },
+  "cues": [
+    {
+      "id": "cue-01",
+      "startSec": 24.9,
+      "endSec": 32.4,
+      "devanagari": "आरती कीजै जुगलकिसोर की।"
+    },
+    {
+      "id": "cue-02",
+      "startSec": 33.18,
+      "endSec": 42.18,
+      "devanagari": "नखसिख अंग बलैया लीजै,\nसाँझ दुपहरी भोर की॥१॥"
+    },
+    {
+      "id": "cue-03",
+      "startSec": 45.98,
+      "endSec": 54.98,
+      "devanagari": "भूषण पट नागरि नट अद्भुत,\nचितवनि चंचल कोर की।"
+    },
+    {
+      "id": "cue-04",
+      "startSec": 57.18,
+      "endSec": 66.18,
+      "devanagari": "व्यासदासि छबि नैंननि\nफबि रही, अंचल चंचल छोर\nकी॥२॥"
+    },
+    {
+      "id": "cue-05",
+      "startSec": 69.1,
+      "endSec": 78.1,
+      "devanagari": "आरती कीजै जुगलकिसोर की।"
+    },
+    {
+      "id": "cue-06",
+      "startSec": 95.73,
+      "endSec": 103.23,
+      "devanagari": "बसीवो श्री\nवृन्दावन को नीकौ,"
+    },
+    {
+      "id": "cue-07",
+      "startSec": 103.98,
+      "endSec": 112.98,
+      "devanagari": "बसीवो श्री\nवृन्दावन को नीकौ,"
+    },
+    {
+      "id": "cue-08",
+      "startSec": 115.91,
+      "endSec": 124.91,
+      "devanagari": "छिन्न छिन्न प्रति\nअनुराग बढ़त दिन, दरस\nबिहारीजी कौ॥"
+    },
+    {
+      "id": "cue-09",
+      "startSec": 129.1,
+      "endSec": 138.1,
+      "devanagari": "नैंन श्रवण रसना रस अँचवत,\nअंग संग प्यारी पी कौ।"
+    },
+    {
+      "id": "cue-10",
+      "startSec": 141.02,
+      "endSec": 150.02,
+      "devanagari": "श्री बिहारी बिहारिनि दासी,\nअंग संग बिछुरत नाहीं कौ॥"
+    },
+    {
+      "id": "cue-11",
+      "startSec": 153.02,
+      "endSec": 162.02,
+      "devanagari": "बसीवो श्री\nवृन्दावन को नीकौ,"
+    },
+    {
+      "id": "cue-12",
+      "startSec": 192.12,
+      "endSec": 199.62,
+      "devanagari": "प्यारी जू मोकों कृपा\nकरो, ऐसी रूचि उपजै जिए\nमेरे तुम्हीं न छिन्न"
+    },
+    {
+      "id": "cue-13",
+      "startSec": 200.01,
+      "endSec": 209.01,
+      "devanagari": "प्यारी जू मोकों कृपा\nकरो, ऐसी रूचि उपजै जिए\nमेरे तुम्हीं न छिन्न"
+    },
+    {
+      "id": "cue-14",
+      "startSec": 211.47,
+      "endSec": 220.47,
+      "devanagari": "प्यारी जू मोकों कृपा\nकरो, ऐसी रूचि उपजै जिए\nमेरे तुम्हीं न छिन्न"
+    },
+    {
+      "id": "cue-15",
+      "startSec": 225.28,
+      "endSec": 234.28,
+      "devanagari": "आपुन अपनी करि प्रेम\nबढ़ावहु, निज रस रीति\nसौं हियौ भरो॥"
+    },
+    {
+      "id": "cue-16",
+      "startSec": 237.06,
+      "endSec": 246.06,
+      "devanagari": "श्री बिहारी बिहारिनि दासी,\nअंग संग बिछुरत नाहीं कौ॥"
+    },
+    {
+      "id": "cue-17",
+      "startSec": 248.94,
+      "endSec": 255.98,
+      "devanagari": "प्यारी जू मोकों कृपा\nकरो, ऐसी रूचि उपजै जिए\nमेरे तुम्हीं न छिन्न"
+    },
+    {
+      "id": "cue-18",
+      "startSec": 256.19,
+      "endSec": 265.19,
+      "devanagari": "आरती कीजै जुगलकिसोर की।"
+    },
+    {
+      "id": "cue-19",
+      "startSec": 267.26,
+      "endSec": 274.06,
+      "devanagari": "बसीवो श्री\nवृन्दावन को नीकौ,"
+    },
+    {
+      "id": "cue-20",
+      "startSec": 274.32,
+      "endSec": 278.26,
+      "devanagari": "क्रिपामनी को"
+    },
+    {
+      "id": "cue-21",
+      "startSec": 278.61,
+      "endSec": 287.61,
+      "devanagari": "बसीवो श्री\nवृन्दावन को नीकौ,"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-1-official-logo-intro",
+      "index": 1,
+      "startSeconds": 0,
+      "endSeconds": 3.8,
+      "background": {
+        "type": "pure-void-black",
+        "color": "#000000"
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 220,
+        "position": "center",
+        "offsetY": -72
+      },
+      "introParticles": {
+        "sweepInSeconds": [
+          0.65,
+          1.85
+        ],
+        "disperseOutSeconds": [
+          2.75,
+          3.8
+        ],
+        "colors": [
+          "#FFFBE6",
+          "#E8C97E",
+          "#C59B43"
+        ]
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkLatin",
+          "text": "VRINDOPNISHAD",
+          "font": "cinematicSerif",
+          "fontSizePx": 60,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 0.7,
+          "exitAtSeconds": 3.65
+        },
+        {
+          "role": "brandMottoDevanagari",
+          "text": "वृन्दावन नित्य निकुंज रस",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "color": "rgba(231, 213, 180, 0.82)",
+          "enterAtSeconds": 1.15,
+          "exitAtSeconds": 3.65
+        }
+      ]
+    },
+    {
+      "id": "scene-2-pin-b4-krishna-white-lotus-glow",
+      "index": 2,
+      "startSeconds": 3.3,
+      "endSeconds": 77.27,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b4-krishna-white-lotus-glow.webp",
+        "objectPosition": "50% 20%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "creditLabel",
+          "text": "श्री हरिराम व्यास एवं श्री बिहारिन देव जी (आरती वृंद)",
+          "font": "verseDevanagari",
+          "fontSizePx": 24,
+          "fontWeight": 600,
+          "color": "#E8C97E",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.1,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "creditName",
+          "text": "आरती कीजै जुगलकिसोर की × बसीवो श्री वृन्दावन • यमन • राग यमन",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "fontWeight": 600,
+          "color": "#FFF6E0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.35,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "lyric-1",
+          "text": "आरती कीजै जुगलकिसोर की।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 24.9,
+          "exitAtSeconds": 32.4
+        },
+        {
+          "role": "lyric-2",
+          "text": "नखसिख अंग बलैया लीजै,\nसाँझ दुपहरी भोर की॥१॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 33.18,
+          "exitAtSeconds": 42.18
+        },
+        {
+          "role": "lyric-3",
+          "text": "भूषण पट नागरि नट अद्भुत,\nचितवनि चंचल कोर की।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 45.98,
+          "exitAtSeconds": 54.98
+        },
+        {
+          "role": "lyric-4",
+          "text": "व्यासदासि छबि नैंननि\nफबि रही, अंचल चंचल छोर\nकी॥२॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 57.18,
+          "exitAtSeconds": 66.18
+        },
+        {
+          "role": "lyric-5",
+          "text": "आरती कीजै जुगलकिसोर की।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 69.1,
+          "exitAtSeconds": 77.12
+        }
+      ]
+    },
+    {
+      "id": "scene-3-4k-ganga-aarti-brass",
+      "index": 3,
+      "startSeconds": 76.07,
+      "endSeconds": 151.25,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/uhd/4k-ganga-aarti-brass.webp",
+        "objectPosition": "50% 25%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "बसीवो श्री\nवृन्दावन को नीकौ,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 95.73,
+          "exitAtSeconds": 103.23
+        },
+        {
+          "role": "lyric-2",
+          "text": "बसीवो श्री\nवृन्दावन को नीकौ,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 103.98,
+          "exitAtSeconds": 112.98
+        },
+        {
+          "role": "lyric-3",
+          "text": "छिन्न छिन्न प्रति\nअनुराग बढ़त दिन, दरस\nबिहारीजी कौ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 115.91,
+          "exitAtSeconds": 124.91
+        },
+        {
+          "role": "lyric-4",
+          "text": "नैंन श्रवण रसना रस अँचवत,\nअंग संग प्यारी पी कौ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 129.1,
+          "exitAtSeconds": 138.1
+        },
+        {
+          "role": "lyric-5",
+          "text": "श्री बिहारी बिहारिनि दासी,\nअंग संग बिछुरत नाहीं कौ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 141.02,
+          "exitAtSeconds": 150.02
+        }
+      ]
+    },
+    {
+      "id": "scene-4-pin-b2-shrinathji-pichwai",
+      "index": 4,
+      "startSeconds": 150.05,
+      "endSeconds": 225.22,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b2-shrinathji-pichwai.webp",
+        "objectPosition": "50% 20%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "बसीवो श्री\nवृन्दावन को नीकौ,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4DC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 153.02,
+          "exitAtSeconds": 162.02
+        },
+        {
+          "role": "lyric-2",
+          "text": "प्यारी जू मोकों कृपा\nकरो, ऐसी रूचि उपजै जिए\nमेरे तुम्हीं न छिन्न",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4DC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 192.12,
+          "exitAtSeconds": 199.62
+        },
+        {
+          "role": "lyric-3",
+          "text": "प्यारी जू मोकों कृपा\nकरो, ऐसी रूचि उपजै जिए\nमेरे तुम्हीं न छिन्न",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4DC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 200.01,
+          "exitAtSeconds": 209.01
+        },
+        {
+          "role": "lyric-4",
+          "text": "प्यारी जू मोकों कृपा\nकरो, ऐसी रूचि उपजै जिए\nमेरे तुम्हीं न छिन्न",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4DC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 211.47,
+          "exitAtSeconds": 220.47
+        }
+      ]
+    },
+    {
+      "id": "scene-5-pin-b4-narasimha-hanuman-steps",
+      "index": 5,
+      "startSeconds": 224.03,
+      "endSeconds": 299.8,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b4-narasimha-hanuman-steps.webp",
+        "objectPosition": "50% 20%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "आपुन अपनी करि प्रेम\nबढ़ावहु, निज रस रीति\nसौं हियौ भरो॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4E0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 225.28,
+          "exitAtSeconds": 234.28
+        },
+        {
+          "role": "lyric-2",
+          "text": "श्री बिहारी बिहारिनि दासी,\nअंग संग बिछुरत नाहीं कौ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4E0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 237.06,
+          "exitAtSeconds": 246.06
+        },
+        {
+          "role": "lyric-3",
+          "text": "प्यारी जू मोकों कृपा\nकरो, ऐसी रूचि उपजै जिए\nमेरे तुम्हीं न छिन्न",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4E0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 248.94,
+          "exitAtSeconds": 255.98
+        },
+        {
+          "role": "lyric-4",
+          "text": "आरती कीजै जुगलकिसोर की।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4E0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 256.19,
+          "exitAtSeconds": 265.19
+        },
+        {
+          "role": "lyric-5",
+          "text": "बसीवो श्री\nवृन्दावन को नीकौ,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4E0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 267.26,
+          "exitAtSeconds": 274.06
+        },
+        {
+          "role": "lyric-6",
+          "text": "क्रिपामनी को",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4E0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 274.32,
+          "exitAtSeconds": 278.26
+        },
+        {
+          "role": "lyric-7",
+          "text": "बसीवो श्री\nवृन्दावन को नीकौ,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4E0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 278.61,
+          "exitAtSeconds": 287.61
+        }
+      ]
+    },
+    {
+      "id": "scene-6-clean-bhav-outro",
+      "index": 6,
+      "startSeconds": 299.2,
+      "endSeconds": 305,
+      "watermarkColor": "#E8C97E",
+      "background": {
+        "type": "serene-outro-void",
+        "color": "#10080C",
+        "softBokehImage": {
+          "path": "scratch/production-videos/assets/pinterest-plates/pin-b4-narasimha-hanuman-steps.webp",
+          "opacity": 0.16,
+          "blurPx": 26,
+          "brightness": 0.5
+        }
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 150,
+        "position": "center",
+        "offsetY": -110
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkDevanagari",
+          "text": "वृन्दोपनिषद्",
+          "font": "displayDevanagari",
+          "fontSizePx": 92,
+          "color": "#FFFDF9",
+          "enterAtSeconds": 300.4
+        },
+        {
+          "role": "domainLine",
+          "text": "BHAV.VRINDOPNISHAD.IN",
+          "font": "cinematicSerif",
+          "fontSizePx": 26,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 301
+        }
+      ]
+    }
+  ]
+}

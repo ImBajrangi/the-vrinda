@@ -1,0 +1,73 @@
+{
+  "slug": "giridhar-jab-apnau-kar-jane",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 128.3,
+  "alignedAt": "2026-12-24T15:57:20.792Z",
+  "cueCount": 9,
+  "canonicalMatchCount": 8,
+  "cues": [
+    {
+      "startSec": 16.26,
+      "endSec": 23.76,
+      "devanagari": "गिरिधर जब अपनौं कर जानें।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 24.39,
+      "endSec": 33.39,
+      "devanagari": "गिरिधर जब अपनौं कर जानें।",
+      "matchedCanonical": true,
+      "similarity": 0.94
+    },
+    {
+      "startSec": 44.6,
+      "endSec": 52.1,
+      "devanagari": "ताको मन भक्तन की सेवा, भक्त चरन रज सदा लुभाने॥",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 52.41,
+      "endSec": 61.41,
+      "devanagari": "भक्तन में मति भक्तन में गति, हरिजन हरि एक कर मानें।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 65.97,
+      "endSec": 74.97,
+      "devanagari": "कृष्णदास मन-वचन-क्रम करि, हरि जन संगे हरि उर आने॥",
+      "matchedCanonical": true,
+      "similarity": 0.92
+    },
+    {
+      "startSec": 77.58,
+      "endSec": 79.1,
+      "devanagari": "कृष्णदास मन-वचन-क्रम करि, हरि जन संगे हरि उर आने॥",
+      "matchedCanonical": true,
+      "similarity": 0.77
+    },
+    {
+      "startSec": 79.68,
+      "endSec": 88.68,
+      "devanagari": "गिरिधर जब अपनौं कर जानें।",
+      "matchedCanonical": true,
+      "similarity": 0.94
+    },
+    {
+      "startSec": 92.73,
+      "endSec": 101.73,
+      "devanagari": "गिरिधर जब अपनौं कर जानें।",
+      "matchedCanonical": true,
+      "similarity": 0.94
+    },
+    {
+      "startSec": 119.62,
+      "endSec": 127.12,
+      "devanagari": "कर दो कर दो",
+      "matchedCanonical": false,
+      "similarity": 0.14
+    }
+  ]
+}

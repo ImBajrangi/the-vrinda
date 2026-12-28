@@ -1,0 +1,108 @@
+{
+  "slug": "aaju-gopal-raas-ras-khelat",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 127.98,
+  "alignedAt": "2026-12-24T15:52:04.397Z",
+  "cueCount": 14,
+  "canonicalMatchCount": 13,
+  "cues": [
+    {
+      "startSec": 10.88,
+      "endSec": 18.26,
+      "devanagari": "आजु गोपाल रास रस खेलत, पुलिन कल्पतरु तीर री सजनी।",
+      "matchedCanonical": true,
+      "similarity": 1.04
+    },
+    {
+      "startSec": 18.38,
+      "endSec": 19.82,
+      "devanagari": "सरद विमल नभ चन्द्र विराजत, रोचक त्रिविध समीर री सजनी॥",
+      "matchedCanonical": true,
+      "similarity": 0.82
+    },
+    {
+      "startSec": 20.17,
+      "endSec": 29.17,
+      "devanagari": "सरद विमल नभ चन्द्र विराजत, रोचक त्रिविध समीर री सजनी॥",
+      "matchedCanonical": true,
+      "similarity": 0.94
+    },
+    {
+      "startSec": 32.24,
+      "endSec": 35.68,
+      "devanagari": "आजु गोपाल रास रस खेलत, पुलिन कल्पतरु तीर री सजनी।",
+      "matchedCanonical": true,
+      "similarity": 0.38
+    },
+    {
+      "startSec": 36.03,
+      "endSec": 45.03,
+      "devanagari": "चंपक बकुल मालती मुकुलित, मत्त मुदित पिक कीर री सजनी।",
+      "matchedCanonical": true,
+      "similarity": 0.88
+    },
+    {
+      "startSec": 56.4,
+      "endSec": 63.9,
+      "devanagari": "देसी सुधंग राग रँग नीकौ, ब्रज-जुवतिन की भीर री सजनी॥",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 64.28,
+      "endSec": 67.18,
+      "devanagari": "देसी सुधंग राग रँग नीकौ, ब्रज-जुवतिन की भीर री सजनी॥",
+      "matchedCanonical": true,
+      "similarity": 0.38
+    },
+    {
+      "startSec": 68.17,
+      "endSec": 73.62,
+      "devanagari": "मघवा मुदित निसान बजायौ, व्रत छाँड्यौ मुनि धीर री सजनी।",
+      "matchedCanonical": true,
+      "similarity": 0.9
+    },
+    {
+      "startSec": 73.97,
+      "endSec": 80.62,
+      "devanagari": "मघवा मुदित निसान बजायौ, व्रत छाँड्यौ मुनि धीर री सजनी।",
+      "matchedCanonical": true,
+      "similarity": 0.84
+    },
+    {
+      "startSec": 80.99,
+      "endSec": 89.32,
+      "devanagari": "मघवा मुदित निसान बजायौ, व्रत छाँड्यौ मुनि धीर री सजनी।",
+      "matchedCanonical": true,
+      "similarity": 0.68
+    },
+    {
+      "startSec": 89.67,
+      "endSec": 95.56,
+      "devanagari": "मघवा मुदित निसान बजायौ, व्रत छाँड्यौ मुनि धीर री सजनी।",
+      "matchedCanonical": true,
+      "similarity": 0.68
+    },
+    {
+      "startSec": 95.91,
+      "endSec": 102,
+      "devanagari": "जै श्री हित हरिवंश मगन मन श्यामा, हरत मदन घन पीर री सजनी॥",
+      "matchedCanonical": true,
+      "similarity": 0.63
+    },
+    {
+      "startSec": 102.35,
+      "endSec": 111.35,
+      "devanagari": "जै श्री हित हरिवंश मगन मन श्यामा, हरत मदन घन पीर री सजनी॥",
+      "matchedCanonical": true,
+      "similarity": 0.62
+    },
+    {
+      "startSec": 114.97,
+      "endSec": 118.52,
+      "devanagari": "पिर दिसे दिन",
+      "matchedCanonical": false,
+      "similarity": 0.12
+    }
+  ]
+}

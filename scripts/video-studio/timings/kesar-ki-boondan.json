@@ -1,0 +1,73 @@
+{
+  "slug": "kesar-ki-boondan",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 156.78,
+  "alignedAt": "2026-12-24T15:28:55.241Z",
+  "cueCount": 9,
+  "canonicalMatchCount": 9,
+  "cues": [
+    {
+      "startSec": 21.66,
+      "endSec": 29.16,
+      "devanagari": "किन रंग दीनीं रे रसिया केसर की बूँदन में,",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 39.62,
+      "endSec": 47.12,
+      "devanagari": "किन रंग दीनीं रे रसिया केसर की बूँदन में,",
+      "matchedCanonical": true,
+      "similarity": 0.77
+    },
+    {
+      "startSec": 49.43,
+      "endSec": 58.43,
+      "devanagari": "देखेंगी मेरी सास ननदिया, यह कहा कीनी रे,",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 70.62,
+      "endSec": 78.12,
+      "devanagari": "चोवा चन्दन और अरगजा, सौंधै भीनी रे ॥",
+      "matchedCanonical": true,
+      "similarity": 0.96
+    },
+    {
+      "startSec": 88,
+      "endSec": 95.5,
+      "devanagari": "किन रंग दीनीं रे रसिया केसर की बूँदन में,",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 105.42,
+      "endSec": 112.92,
+      "devanagari": "अँगिया किन रंग दीनी रे ।",
+      "matchedCanonical": true,
+      "similarity": 0.67
+    },
+    {
+      "startSec": 122.6,
+      "endSec": 130.1,
+      "devanagari": "आँगन में बरसे रंग गुलाल, भज मन श्री नन्दलाल।",
+      "matchedCanonical": true,
+      "similarity": 0.78
+    },
+    {
+      "startSec": 130.38,
+      "endSec": 139.38,
+      "devanagari": "किन रंग दीनीं रे रसिया केसर की बूँदन में,",
+      "matchedCanonical": true,
+      "similarity": 0.88
+    },
+    {
+      "startSec": 141.93,
+      "endSec": 147.1,
+      "devanagari": "किन रंग दीनीं रे रसिया केसर की बूँदन में,",
+      "matchedCanonical": true,
+      "similarity": 0.8
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "slug": "hare-krishna-kirtan-ke-yuth-samaj-chorus",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 217.79,
+  "alignedAt": "2026-12-25T12:51:39.687Z",
+  "cueCount": 26,
+  "canonicalMatchCount": 21,
+  "cues": [
+    {
+      "startSec": 11.76,
+      "endSec": 19.26,
+      "devanagari": "हरेकृष्ण ही कृष्ण का कीर्तन में, मचता रहे घनघोर यहाँ।",
+      "matchedCanonical": true,
+      "similarity": 0.86
+    },
+    {
+      "startSec": 19.56,
+      "endSec": 21.73,
+      "devanagari": "घन घोर यहां",
+      "matchedCanonical": false,
+      "similarity": 0.36
+    },
+    {
+      "startSec": 21.85,
+      "endSec": 30.85,
+      "devanagari": "हरेकृष्ण ही कृष्ण का कीर्तन में, मचता रहे घनघोर यहाँ।",
+      "matchedCanonical": true,
+      "similarity": 0.8
+    },
+    {
+      "startSec": 31.33,
+      "endSec": 33.73,
+      "devanagari": "घन घोर यहां",
+      "matchedCanonical": false,
+      "similarity": 0.36
+    },
+    {
+      "startSec": 33.85,
+      "endSec": 42.85,
+      "devanagari": "सुनलो सुनलो यमुनाजल में, मुरली ध्वनि का वह शोर यहाँ॥",
+      "matchedCanonical": true,
+      "similarity": 1.01
+    },
+    {
+      "startSec": 43.68,
+      "endSec": 44.73,
+      "devanagari": "तरु राधे ही राधे पुकार रहे, खिंचता मन है बरजोर यहाँ।",
+      "matchedCanonical": true,
+      "similarity": 0.81
+    },
+    {
+      "startSec": 44.85,
+      "endSec": 53.85,
+      "devanagari": "सुनलो सुनलो यमुनाजल में, मुरली ध्वनि का वह शोर यहाँ॥",
+      "matchedCanonical": true,
+      "similarity": 0.95
+    },
+    {
+      "startSec": 55.58,
+      "endSec": 56.94,
+      "devanagari": "तरु राधे ही राधे पुकार रहे, खिंचता मन है बरजोर यहाँ।",
+      "matchedCanonical": true,
+      "similarity": 0.81
+    },
+    {
+      "startSec": 57.06,
+      "endSec": 66.06,
+      "devanagari": "तरु राधे ही राधे पुकार रहे, खिंचता मन है बरजोर यहाँ।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 67.85,
+      "endSec": 76.85,
+      "devanagari": "कर प्रेम कोई लख ले उसको, रहता अब भी चितचोर यहाँ॥",
+      "matchedCanonical": true,
+      "similarity": 0.97
+    },
+    {
+      "startSec": 79.09,
+      "endSec": 88.03,
+      "devanagari": "हरेकृष्ण ही कृष्ण का कीर्तन में, मचता रहे घनघोर यहाँ।",
+      "matchedCanonical": true,
+      "similarity": 0.8
+    },
+    {
+      "startSec": 88.31,
+      "endSec": 90.78,
+      "devanagari": "घन घोर यहां",
+      "matchedCanonical": false,
+      "similarity": 0.36
+    },
+    {
+      "startSec": 112.49,
+      "endSec": 121.98,
+      "devanagari": "कीर्तन के यूथ देख उठती उमंग एक, गोबर्द्धन को देख गोवर्द्धन धरैया की।",
+      "matchedCanonical": true,
+      "similarity": 0.78
+    },
+    {
+      "startSec": 122.32,
+      "endSec": 130.62,
+      "devanagari": "कीर्तन के यूथ देख उठती उमंग एक, गोबर्द्धन को देख गोवर्द्धन धरैया की।",
+      "matchedCanonical": true,
+      "similarity": 0.55
+    },
+    {
+      "startSec": 131.1,
+      "endSec": 137.04,
+      "devanagari": "भूल जाता ज्ञान सभी देख ज्ञान गुदड़ी को, चीरघाट देखकर चीर के चुरैया की॥",
+      "matchedCanonical": true,
+      "similarity": 0.6
+    },
+    {
+      "startSec": 137.28,
+      "endSec": 142.77,
+      "devanagari": "भूल जाता ज्ञान सभी देख ज्ञान गुदड़ी को, चीरघाट देखकर चीर के चुरैया की॥",
+      "matchedCanonical": true,
+      "similarity": 0.63
+    },
+    {
+      "startSec": 142.89,
+      "endSec": 150.02,
+      "devanagari": "सेवा कुंज देख सुध होती श्यामसुन्दर की, वंशीवट देख देख वंशी के बजैया की।",
+      "matchedCanonical": true,
+      "similarity": 0.76
+    },
+    {
+      "startSec": 150.27,
+      "endSec": 157.06,
+      "devanagari": "सेवा कुंज देख सुध होती श्यामसुन्दर की, वंशीवट देख देख वंशी के बजैया की।",
+      "matchedCanonical": true,
+      "similarity": 0.49
+    },
+    {
+      "startSec": 157.25,
+      "endSec": 165.26,
+      "devanagari": "यमुना हिलोरें देख हिलता हृदय हाय, कालीदह देख याद आती है कन्हैया की॥",
+      "matchedCanonical": true,
+      "similarity": 0.73
+    },
+    {
+      "startSec": 165.88,
+      "endSec": 170.39,
+      "devanagari": "यमुना हिलोरें देख हिलता हृदय हाय, कालीदह देख याद आती है कन्हैया की॥",
+      "matchedCanonical": true,
+      "similarity": 0.82
+    },
+    {
+      "startSec": 170.51,
+      "endSec": 179.45,
+      "devanagari": "हरेकृष्ण ही कृष्ण का कीर्तन में, मचता रहे घनघोर यहाँ।",
+      "matchedCanonical": true,
+      "similarity": 0.72
+    },
+    {
+      "startSec": 179.73,
+      "endSec": 181.66,
+      "devanagari": "घन घोर यहाँ",
+      "matchedCanonical": false,
+      "similarity": 0.36
+    },
+    {
+      "startSec": 182.51,
+      "endSec": 191.51,
+      "devanagari": "सुनलो सुनलो यमुनाजल में, मुरली ध्वनि का वह शोर यहाँ॥",
+      "matchedCanonical": true,
+      "similarity": 0.99
+    },
+    {
+      "startSec": 192.34,
+      "endSec": 193.39,
+      "devanagari": "तरु राधे ही राधे पुकार रहे, खिंचता मन है बरजोर यहाँ।",
+      "matchedCanonical": true,
+      "similarity": 0.81
+    },
+    {
+      "startSec": 193.51,
+      "endSec": 201.82,
+      "devanagari": "हरेकृष्ण ही कृष्ण का कीर्तन में, मचता रहे घनघोर यहाँ।",
+      "matchedCanonical": true,
+      "similarity": 0.8
+    },
+    {
+      "startSec": 202.16,
+      "endSec": 205.66,
+      "devanagari": "घन गोर यहां",
+      "matchedCanonical": false,
+      "similarity": 0.21
+    }
+  ]
+}

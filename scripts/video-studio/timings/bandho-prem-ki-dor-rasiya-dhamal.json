@@ -1,0 +1,178 @@
+{
+  "slug": "bandho-prem-ki-dor-rasiya-dhamal",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 209.44,
+  "alignedAt": "2026-12-25T16:15:31.488Z",
+  "cueCount": 24,
+  "canonicalMatchCount": 13,
+  "cues": [
+    {
+      "startSec": 0.01,
+      "endSec": 7.94,
+      "devanagari": "कैसेहुं छूटे नाहि छुटायो रसिया बंधौ प्रेम की डोर।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 14.84,
+      "endSec": 22.34,
+      "devanagari": "कैसेहुं छूटे नाहि छुटायो रसिया बंधौ प्रेम की डोर।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 22.82,
+      "endSec": 29.64,
+      "devanagari": "ऐसी प्रेममयी ब्रज छटा-घटा लख नाचे मो मन मोर॥",
+      "matchedCanonical": true,
+      "similarity": 0.96
+    },
+    {
+      "startSec": 30.12,
+      "endSec": 38.82,
+      "devanagari": "मन मोर स्वच्छंद फसो प्रेमिन के फंद",
+      "matchedCanonical": false,
+      "similarity": 0.32
+    },
+    {
+      "startSec": 39.39,
+      "endSec": 46.1,
+      "devanagari": "सब कहें ब्रज चंद कोई आनंद को कंद",
+      "matchedCanonical": false,
+      "similarity": 0.18
+    },
+    {
+      "startSec": 47.05,
+      "endSec": 56.05,
+      "devanagari": "नंद जसुदा को लाल, कोई ग्वारियां गोपाल, कोई जग प्रतिपाल,",
+      "matchedCanonical": false,
+      "similarity": 0.11
+    },
+    {
+      "startSec": 57.76,
+      "endSec": 65.92,
+      "devanagari": "कंद हू ते प्यारी एक नाम कहें प्यारौ माखन चोर॥",
+      "matchedCanonical": true,
+      "similarity": 0.71
+    },
+    {
+      "startSec": 66.11,
+      "endSec": 71.47,
+      "devanagari": "कंद हू ते प्यारी एक नाम कहें प्यारौ माखन चोर॥",
+      "matchedCanonical": true,
+      "similarity": 0.92
+    },
+    {
+      "startSec": 71.59,
+      "endSec": 80.08,
+      "devanagari": "कैसेहुं छूटे नाहि छुटायो रसिया बंधौ प्रेम की डोर।",
+      "matchedCanonical": true,
+      "similarity": 0.89
+    },
+    {
+      "startSec": 80.29,
+      "endSec": 87.38,
+      "devanagari": "ऐसी प्रेममयी ब्रज छटा-घटा लख नाचे मो मन मोर॥",
+      "matchedCanonical": true,
+      "similarity": 0.87
+    },
+    {
+      "startSec": 90.84,
+      "endSec": 99,
+      "devanagari": "गिरिन को पुजाया, इंद्रय अग्य को मिटाया, लियो ब्रज",
+      "matchedCanonical": false,
+      "similarity": 0.14
+    },
+    {
+      "startSec": 99.22,
+      "endSec": 107.15,
+      "devanagari": "को बचाया, मैंट व्याल अगिन व्याधी, व्याधी मैंट गर्व",
+      "matchedCanonical": false,
+      "similarity": 0.11
+    },
+    {
+      "startSec": 107.53,
+      "endSec": 116.45,
+      "devanagari": "आया, मैंने गिरी को उठाया, एक गोपी ने सुनाया, तेरी",
+      "matchedCanonical": false,
+      "similarity": 0.11
+    },
+    {
+      "startSec": 117.22,
+      "endSec": 118.62,
+      "devanagari": "जूठी सब साध,",
+      "matchedCanonical": false,
+      "similarity": 0.14
+    },
+    {
+      "startSec": 119.84,
+      "endSec": 126,
+      "devanagari": "राधा ने गिरधर गिरि समेत लियो धारि भोंह की कोर॥",
+      "matchedCanonical": true,
+      "similarity": 0.97
+    },
+    {
+      "startSec": 126.48,
+      "endSec": 134.96,
+      "devanagari": "भाव में बंधाऊं प्रेम प्रीति में बिकाऊं नहीं धन",
+      "matchedCanonical": false,
+      "similarity": 0.23
+    },
+    {
+      "startSec": 135.08,
+      "endSec": 140.44,
+      "devanagari": "से अगाऊं भक्ति चाहूं में अनन्य",
+      "matchedCanonical": false,
+      "similarity": 0.12
+    },
+    {
+      "startSec": 140.89,
+      "endSec": 149.42,
+      "devanagari": "अन्य भाव में नने हां तजी भूपती को गेहां साग पात",
+      "matchedCanonical": false,
+      "similarity": 0.11
+    },
+    {
+      "startSec": 149.54,
+      "endSec": 156,
+      "devanagari": "सोसने हां पत्र पुश्प फल कन कन",
+      "matchedCanonical": false,
+      "similarity": 0.17
+    },
+    {
+      "startSec": 156.89,
+      "endSec": 165.49,
+      "devanagari": "कन अनुदित रज सेवी श्याम तुम्हारे आगे लाख करोर॥",
+      "matchedCanonical": true,
+      "similarity": 0.74
+    },
+    {
+      "startSec": 165.61,
+      "endSec": 173.85,
+      "devanagari": "कैसेहुं छूटे नाहि छुटायो रसिया बंधौ प्रेम की डोर।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 173.97,
+      "endSec": 181.08,
+      "devanagari": "कैसेहुं छूटे नाहि छुटायो रसिया बंधौ प्रेम की डोर।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 181.56,
+      "endSec": 188.33,
+      "devanagari": "ऐसी प्रेममयी ब्रज छटा-घटा लख नाचे मो मन मोर॥",
+      "matchedCanonical": true,
+      "similarity": 0.87
+    },
+    {
+      "startSec": 188.45,
+      "endSec": 195.5,
+      "devanagari": "कैसेहुं छूटे नाहि छुटायो रसिया बंधौ प्रेम की डोर।",
+      "matchedCanonical": true,
+      "similarity": 0.94
+    }
+  ]
+}

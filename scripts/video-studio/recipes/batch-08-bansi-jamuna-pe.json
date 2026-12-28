@@ -1,0 +1,559 @@
+{
+  "project": "batch-bansi-jamuna-pe",
+  "mood": "moonlit",
+  "alignmentSource": "whisper-cpp-large-v3-turbo-metal",
+  "title": "वृन्दोपनिषद् — बंसी जमुना पै × जब जब मुरली कान्ह बजावत",
+  "brand": {
+    "nameDevanagari": "वृन्दोपनिषद्",
+    "nameLatin": "VRINDOPNISHAD",
+    "motto": "वृन्दावन नित्य निकुंज रस",
+    "url": "BHAV.VRINDOPNISHAD.IN",
+    "officialLogoPath": "public/assets/icons/official-logo.svg"
+  },
+  "specs": {
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": "16:9",
+    "anamorphicLetterbox": {
+      "enabled": false,
+      "barHeightPx": 0,
+      "activeWidth": 1920,
+      "activeHeight": 1080,
+      "barColor": "#000000"
+    },
+    "fps": 24,
+    "durationSeconds": 153.3,
+    "totalFrames": 3679,
+    "cinemaStyle": "classic",
+    "ragaWhisper": "",
+    "watermark": {
+      "logoPath": "public/assets/icons/official-logo.svg",
+      "text": "वृन्दोपनिषद्",
+      "position": "top-left-inside-active-frame",
+      "borderless": true,
+      "topPx": 32,
+      "leftPx": 40,
+      "inkColorOnLight": "#241914",
+      "inkColorOnDark": "#FFF4E0",
+      "opacity": 0.62,
+      "alwaysVisibleOnScenes": true
+    }
+  },
+  "typography": {
+    "displayDevanagari": {
+      "fontFamily": "'Rozha One', 'Noto Serif Devanagari', serif",
+      "googleFont": "Rozha+One"
+    },
+    "verseDevanagari": {
+      "fontFamily": "'Laila', 'Noto Serif Devanagari', serif",
+      "googleFont": "Laila:wght@400;500;600;700",
+      "fontSizeRangePx": [
+        46,
+        50
+      ]
+    },
+    "cinematicSerif": {
+      "fontFamily": "'Cinzel', 'Playfair Display', Georgia, serif",
+      "googleFont": "Cinzel:wght@400;500;600"
+    }
+  },
+  "globalEffects": {
+    "filmGrain": {
+      "enabled": false
+    },
+    "dustParticles": {
+      "enabled": false
+    },
+    "foregroundBlurredFoliage": {
+      "enabled": false
+    },
+    "shiningJugnus": {
+      "enabled": true,
+      "mode": "moonlit-jugnus",
+      "count": 6,
+      "blendMode": "screen",
+      "coreColor": "#FFF8DC",
+      "haloColors": [
+        "rgba(254, 240, 138, 0.52)",
+        "rgba(245, 180, 60, 0.16)",
+        "rgba(245, 180, 60, 0)"
+      ],
+      "sizePxRange": [
+        2,
+        4.5
+      ],
+      "daylightSuppression": false,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    },
+    "driftingLeavesAndPetals": {
+      "enabled": true,
+      "count": 4,
+      "types": [
+        "lotus-petal"
+      ],
+      "colors": [
+        "#FDE68A",
+        "#E2E8F0"
+      ],
+      "opacityRange": [
+        0.16,
+        0.28
+      ],
+      "noGiantBlobs": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    }
+  },
+  "audio": {
+    "primaryTrack": {
+      "path": "public/audio/albums/bansi-jamuna-pe.mp3",
+      "trackStartOffsetSeconds": 0,
+      "timelineStartSeconds": 3.4,
+      "timelineEndSeconds": 148.1,
+      "gain": 0.94,
+      "fadeInSeconds": 0.35,
+      "fadeOutSeconds": 1.8
+    }
+  },
+  "cues": [
+    {
+      "id": "cue-01",
+      "startSec": 24.9,
+      "endSec": 32.4,
+      "devanagari": "बंसी जमुना पै\nबाज रही रे लाल,"
+    },
+    {
+      "id": "cue-02",
+      "startSec": 33.9,
+      "endSec": 42.9,
+      "devanagari": "बंसी जमुना पै\nबाज रही रे लाल,"
+    },
+    {
+      "id": "cue-03",
+      "startSec": 44.62,
+      "endSec": 46.02,
+      "devanagari": "जब जब मुरली\nकान्ह बजावत,"
+    },
+    {
+      "id": "cue-04",
+      "startSec": 52.89,
+      "endSec": 60.39,
+      "devanagari": "बंसी की टेर सुनी मेरे\nश्रवनन, तनमन सुध बिसरी\nरेला"
+    },
+    {
+      "id": "cue-05",
+      "startSec": 60.54,
+      "endSec": 69.54,
+      "devanagari": "मूर मुकुट पीतां बरसो\nहै चंदन खोर लगी रेला"
+    },
+    {
+      "id": "cue-06",
+      "startSec": 72.56,
+      "endSec": 81.56,
+      "devanagari": "तब तब राधा नाम उचारत,\nबारंबार रिझावत ॥"
+    },
+    {
+      "id": "cue-07",
+      "startSec": 83.93,
+      "endSec": 86.48,
+      "devanagari": "बार रिजाबत"
+    },
+    {
+      "id": "cue-08",
+      "startSec": 87.2,
+      "endSec": 96.2,
+      "devanagari": "तुम रमनीव रमन तुम्हारे\nवैसे ही मोही जनावत"
+    },
+    {
+      "id": "cue-09",
+      "startSec": 97.73,
+      "endSec": 106.73,
+      "devanagari": "चन्द्रसखी भज बालकृष्ण छबि,\nचरनन चेरी भई रे लाल ॥"
+    },
+    {
+      "id": "cue-10",
+      "startSec": 110.11,
+      "endSec": 116.56,
+      "devanagari": "बंसी जमुना पै\nबाज रही रे लाल,"
+    },
+    {
+      "id": "cue-11",
+      "startSec": 118.66,
+      "endSec": 123.34,
+      "devanagari": "तब तब राधा नाम उचारत,\nबारंबार रिझावत ॥"
+    },
+    {
+      "id": "cue-12",
+      "startSec": 123.86,
+      "endSec": 132.56,
+      "devanagari": "बंसी जमुना पै\nबाज रही रे लाल,"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-1-official-logo-intro",
+      "index": 1,
+      "startSeconds": 0,
+      "endSeconds": 3.8,
+      "background": {
+        "type": "pure-void-black",
+        "color": "#000000"
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 220,
+        "position": "center",
+        "offsetY": -72
+      },
+      "introParticles": {
+        "sweepInSeconds": [
+          0.65,
+          1.85
+        ],
+        "disperseOutSeconds": [
+          2.75,
+          3.8
+        ],
+        "colors": [
+          "#FFFBE6",
+          "#E8C97E",
+          "#C59B43"
+        ]
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkLatin",
+          "text": "VRINDOPNISHAD",
+          "font": "cinematicSerif",
+          "fontSizePx": 60,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 0.7,
+          "exitAtSeconds": 3.65
+        },
+        {
+          "role": "brandMottoDevanagari",
+          "text": "वृन्दावन नित्य निकुंज रस",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "color": "rgba(231, 213, 180, 0.82)",
+          "enterAtSeconds": 1.15,
+          "exitAtSeconds": 3.65
+        }
+      ]
+    },
+    {
+      "id": "scene-2-pin-yugal-moon-boat",
+      "index": 2,
+      "startSeconds": 3.3,
+      "endSeconds": 39.35,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-yugal-moon-boat.webp",
+        "objectPosition": "50% 25%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(6,13,34,0.58) 0%, rgba(6,13,34,0.28) 52%, rgba(6,13,34,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "creditLabel",
+          "text": "चन्द्रसखी एवं महाकवि सूरदास",
+          "font": "verseDevanagari",
+          "fontSizePx": 24,
+          "fontWeight": 600,
+          "color": "#E8C97E",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.1,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "creditName",
+          "text": "बंसी जमुना पै × जब जब मुरली कान्ह बजावत • राग देस",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "fontWeight": 600,
+          "color": "#F5EFE2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.35,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "lyric-1",
+          "text": "बंसी जमुना पै\nबाज रही रे लाल,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F5EFE2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 24.9,
+          "exitAtSeconds": 32.4
+        },
+        {
+          "role": "lyric-2",
+          "text": "बंसी जमुना पै\nबाज रही रे लाल,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F5EFE2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 33.9,
+          "exitAtSeconds": 39.2
+        }
+      ]
+    },
+    {
+      "id": "scene-3-yamuna-sacred-lake-diya",
+      "index": 3,
+      "startSeconds": 38.15,
+      "endSeconds": 75.4,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/yamuna-sacred-lake-diya.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(6,13,34,0.58) 0%, rgba(6,13,34,0.28) 52%, rgba(6,13,34,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "जब जब मुरली\nकान्ह बजावत,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#EFE8D8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 44.62,
+          "exitAtSeconds": 46.02
+        },
+        {
+          "role": "lyric-2",
+          "text": "बंसी की टेर सुनी मेरे\nश्रवनन, तनमन सुध बिसरी\nरेला",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#EFE8D8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 52.89,
+          "exitAtSeconds": 60.39
+        },
+        {
+          "role": "lyric-3",
+          "text": "मूर मुकुट पीतां बरसो\nहै चंदन खोर लगी रेला",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#EFE8D8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 60.54,
+          "exitAtSeconds": 69.54
+        }
+      ]
+    },
+    {
+      "id": "scene-4-yamuna-riverside-ghat-peacock",
+      "index": 4,
+      "startSeconds": 74.2,
+      "endSeconds": 111.45,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/yamuna-riverside-ghat-peacock.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(6,13,34,0.58) 0%, rgba(6,13,34,0.28) 52%, rgba(6,13,34,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "तब तब राधा नाम उचारत,\nबारंबार रिझावत ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#EFE8D8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 74.35,
+          "exitAtSeconds": 81.56
+        },
+        {
+          "role": "lyric-2",
+          "text": "बार रिजाबत",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#EFE8D8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 83.93,
+          "exitAtSeconds": 86.48
+        },
+        {
+          "role": "lyric-3",
+          "text": "तुम रमनीव रमन तुम्हारे\nवैसे ही मोही जनावत",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#EFE8D8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 87.2,
+          "exitAtSeconds": 96.2
+        },
+        {
+          "role": "lyric-4",
+          "text": "चन्द्रसखी भज बालकृष्ण छबि,\nचरनन चेरी भई रे लाल ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#EFE8D8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 97.73,
+          "exitAtSeconds": 106.73
+        }
+      ]
+    },
+    {
+      "id": "scene-5-yamuna-floating-leaf-diya",
+      "index": 5,
+      "startSeconds": 110.25,
+      "endSeconds": 148.1,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/yamuna-floating-leaf-diya.webp",
+        "objectPosition": "50% 25%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(6,13,34,0.58) 0%, rgba(6,13,34,0.28) 52%, rgba(6,13,34,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "बंसी जमुना पै\nबाज रही रे लाल,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#EFE8D8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 110.4,
+          "exitAtSeconds": 116.56
+        },
+        {
+          "role": "lyric-2",
+          "text": "तब तब राधा नाम उचारत,\nबारंबार रिझावत ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#EFE8D8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 118.66,
+          "exitAtSeconds": 123.34
+        },
+        {
+          "role": "lyric-3",
+          "text": "बंसी जमुना पै\nबाज रही रे लाल,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#EFE8D8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 123.86,
+          "exitAtSeconds": 132.56
+        }
+      ]
+    },
+    {
+      "id": "scene-6-clean-bhav-outro",
+      "index": 6,
+      "startSeconds": 147.5,
+      "endSeconds": 153.3,
+      "watermarkColor": "#E8C97E",
+      "background": {
+        "type": "serene-outro-void",
+        "color": "#060812",
+        "softBokehImage": {
+          "path": "scratch/production-videos/assets/yamuna-floating-leaf-diya.webp",
+          "opacity": 0.16,
+          "blurPx": 26,
+          "brightness": 0.5
+        }
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 150,
+        "position": "center",
+        "offsetY": -110
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkDevanagari",
+          "text": "वृन्दोपनिषद्",
+          "font": "displayDevanagari",
+          "fontSizePx": 92,
+          "color": "#FFFDF9",
+          "enterAtSeconds": 148.7
+        },
+        {
+          "role": "domainLine",
+          "text": "BHAV.VRINDOPNISHAD.IN",
+          "font": "cinematicSerif",
+          "fontSizePx": 26,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 149.3
+        }
+      ]
+    }
+  ]
+}

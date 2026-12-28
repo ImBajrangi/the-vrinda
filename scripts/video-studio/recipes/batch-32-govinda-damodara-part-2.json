@@ -1,0 +1,1001 @@
+{
+  "project": "batch-govinda-damodara-part-2",
+  "mood": "prabhat",
+  "alignmentSource": "whisper-cpp-large-v3-turbo-metal",
+  "title": "वृन्दोपनिषद् — गोविन्द दामोदर माधवेति (भाग २ · १६–३०) • राग भोपाली",
+  "brand": {
+    "nameDevanagari": "वृन्दोपनिषद्",
+    "nameLatin": "VRINDOPNISHAD",
+    "motto": "वृन्दावन नित्य निकुंज रस",
+    "url": "BHAV.VRINDOPNISHAD.IN",
+    "officialLogoPath": "public/assets/icons/official-logo.svg"
+  },
+  "specs": {
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": "16:9",
+    "anamorphicLetterbox": {
+      "enabled": false,
+      "barHeightPx": 0,
+      "activeWidth": 1920,
+      "activeHeight": 1080,
+      "barColor": "#000000"
+    },
+    "fps": 24,
+    "durationSeconds": 284.4,
+    "totalFrames": 6826,
+    "cinemaStyle": "classic",
+    "ragaWhisper": "",
+    "watermark": {
+      "logoPath": "public/assets/icons/official-logo.svg",
+      "text": "वृन्दोपनिषद्",
+      "position": "top-left-inside-active-frame",
+      "borderless": true,
+      "topPx": 32,
+      "leftPx": 40,
+      "inkColorOnLight": "#241914",
+      "inkColorOnDark": "#FFF4E0",
+      "opacity": 0.62,
+      "alwaysVisibleOnScenes": true
+    }
+  },
+  "typography": {
+    "displayDevanagari": {
+      "fontFamily": "'Rozha One', 'Noto Serif Devanagari', serif",
+      "googleFont": "Rozha+One"
+    },
+    "verseDevanagari": {
+      "fontFamily": "'Laila', 'Noto Serif Devanagari', serif",
+      "googleFont": "Laila:wght@400;500;600;700",
+      "fontSizeRangePx": [
+        46,
+        50
+      ]
+    },
+    "cinematicSerif": {
+      "fontFamily": "'Cinzel', 'Playfair Display', Georgia, serif",
+      "googleFont": "Cinzel:wght@400;500;600"
+    }
+  },
+  "globalEffects": {
+    "filmGrain": {
+      "enabled": false
+    },
+    "dustParticles": {
+      "enabled": false
+    },
+    "foregroundBlurredFoliage": {
+      "enabled": false
+    },
+    "shiningJugnus": {
+      "enabled": true,
+      "mode": "subtle-screen-glints",
+      "count": 5,
+      "blendMode": "screen",
+      "coreColor": "#FFF8DC",
+      "haloColors": [
+        "rgba(254, 240, 138, 0.52)",
+        "rgba(245, 180, 60, 0.16)",
+        "rgba(245, 180, 60, 0)"
+      ],
+      "sizePxRange": [
+        2,
+        4.5
+      ],
+      "daylightSuppression": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    },
+    "driftingLeavesAndPetals": {
+      "enabled": true,
+      "count": 4,
+      "types": [
+        "lotus-petal"
+      ],
+      "colors": [
+        "#FDE68A",
+        "#E2E8F0"
+      ],
+      "opacityRange": [
+        0.16,
+        0.28
+      ],
+      "noGiantBlobs": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    }
+  },
+  "audio": {
+    "primaryTrack": {
+      "path": "public/audio/albums/govinda-damodara-part-2-bhupali.mp3",
+      "trackStartOffsetSeconds": 0,
+      "timelineStartSeconds": 3.4,
+      "timelineEndSeconds": 279.2,
+      "gain": 0.94,
+      "fadeInSeconds": 0.35,
+      "fadeOutSeconds": 1.8
+    }
+  },
+  "cues": [
+    {
+      "id": "cue-01",
+      "startSec": 13.3,
+      "endSec": 20.8,
+      "devanagari": "जग्धोऽथ दत्तो\nनवनीतपिण्डो गृहे यशोदा\nविचिकित्सयन्ती ।"
+    },
+    {
+      "id": "cue-02",
+      "startSec": 21.28,
+      "endSec": 30.28,
+      "devanagari": "उवाच सत्यं वद हे मुरारे\nगोविन्द दामोदर माधवेति ॥"
+    },
+    {
+      "id": "cue-03",
+      "startSec": 30.98,
+      "endSec": 36.28,
+      "devanagari": "अभ्यर्च्य गेहं युवति\nप्रवृध्ध प्रेम प्रवाह दधि"
+    },
+    {
+      "id": "cue-04",
+      "startSec": 36.4,
+      "endSec": 42.83,
+      "devanagari": "निर्म मन्थ गायंति गोप्योथ\nसकी समेता गोविन्द दामो"
+    },
+    {
+      "id": "cue-05",
+      "startSec": 43.19,
+      "endSec": 45,
+      "devanagari": "दर्माध वेती"
+    },
+    {
+      "id": "cue-06",
+      "startSec": 45.12,
+      "endSec": 50.38,
+      "devanagari": "क्वचित प्रभाते दधि पूर्ण\nपात्रे निक्षित्य मन्थं"
+    },
+    {
+      "id": "cue-07",
+      "startSec": 50.58,
+      "endSec": 56.12,
+      "devanagari": "वृन्दावने गोपगणाश्च\nगोप्यो विलोक्य\nगोविन्दवियोगखिन्नाम् ।"
+    },
+    {
+      "id": "cue-08",
+      "startSec": 56.6,
+      "endSec": 59.96,
+      "devanagari": "राधां जगुः\nसाश्रुविलोचनाभ्यां\nगोविन्द दामोदर माधवेति"
+    },
+    {
+      "id": "cue-09",
+      "startSec": 68.42,
+      "endSec": 74.2,
+      "devanagari": "क्रीडा परंभो जनम जनार्थं\nहितैशिनी स्त्री तनुजम्य"
+    },
+    {
+      "id": "cue-10",
+      "startSec": 74.33,
+      "endSec": 79.49,
+      "devanagari": "शोधा आजुह वत प्रेम परिप्लु\nताक्षी गूविंदर दामो"
+    },
+    {
+      "id": "cue-11",
+      "startSec": 79.62,
+      "endSec": 81.88,
+      "devanagari": "आनन्दकन्द व्रजचन्द्र\nकृष्ण गोविन्द दामोदर\nमाधवेति ॥"
+    },
+    {
+      "id": "cue-12",
+      "startSec": 82,
+      "endSec": 88.55,
+      "devanagari": "सुखंशयानं निलयेच\nविष्णुं देवर्शि मुख्या\nमुनय प्रपन्नाह"
+    },
+    {
+      "id": "cue-13",
+      "startSec": 88.68,
+      "endSec": 91.92,
+      "devanagari": "जेनाचुते तन्मयताम्रजंती"
+    },
+    {
+      "id": "cue-14",
+      "startSec": 92.13,
+      "endSec": 96.24,
+      "devanagari": "उवाच सत्यं वद हे मुरारे\nगोविन्द दामोदर माधवेति ॥"
+    },
+    {
+      "id": "cue-15",
+      "startSec": 96.43,
+      "endSec": 103.2,
+      "devanagari": "विहाय नित्रा मरुनो दयेच\nविधाय कृत्यानिच\nविप्रमुख्याह"
+    },
+    {
+      "id": "cue-16",
+      "startSec": 103.32,
+      "endSec": 111.18,
+      "devanagari": "उवाच सत्यं वद हे मुरारे\nगोविन्द दामोदर माधवेति ॥"
+    },
+    {
+      "id": "cue-17",
+      "startSec": 122.1,
+      "endSec": 129.03,
+      "devanagari": "वृन्दावने गोपगणाश्च\nगोप्यो विलोक्य\nगोविन्दवियोगखिन्नाम् ।"
+    },
+    {
+      "id": "cue-18",
+      "startSec": 129.15,
+      "endSec": 136.24,
+      "devanagari": "राधां जगुः\nसाश्रुविलोचनाभ्यां\nगोविन्द दामोदर माधवेति"
+    },
+    {
+      "id": "cue-19",
+      "startSec": 136.39,
+      "endSec": 143.22,
+      "devanagari": "प्रभात संचार\nगतानुगावस्त\nद्रक्षनार्थं तनयम्य"
+    },
+    {
+      "id": "cue-20",
+      "startSec": 143.35,
+      "endSec": 146.12,
+      "devanagari": "प्राभोधयत पानितले नमंदं"
+    },
+    {
+      "id": "cue-21",
+      "startSec": 146.32,
+      "endSec": 150.74,
+      "devanagari": "आनन्दकन्द व्रजचन्द्र\nकृष्ण गोविन्द दामोदर\nमाधवेति ॥"
+    },
+    {
+      "id": "cue-22",
+      "startSec": 150.92,
+      "endSec": 154.7,
+      "devanagari": "प्रवाल शोभाईव\nदिर्ह केशा"
+    },
+    {
+      "id": "cue-23",
+      "startSec": 154.83,
+      "endSec": 157.46,
+      "devanagari": "वातां भुपर्नाशन\nपूत देहा"
+    },
+    {
+      "id": "cue-24",
+      "startSec": 157.58,
+      "endSec": 160.36,
+      "devanagari": "मूले तरूना मुनय पठन्ती"
+    },
+    {
+      "id": "cue-25",
+      "startSec": 160.6,
+      "endSec": 165.84,
+      "devanagari": "आनन्दकन्द व्रजचन्द्र\nकृष्ण गोविन्द दामोदर\nमाधवेति ॥"
+    },
+    {
+      "id": "cue-26",
+      "startSec": 167.27,
+      "endSec": 176.27,
+      "devanagari": "एवं ब्रुवाना विरहातुरा\nभृषम् प्रजस्त्रियक्रिष्ण"
+    },
+    {
+      "id": "cue-27",
+      "startSec": 179.41,
+      "endSec": 183.34,
+      "devanagari": "विशक्तमानसाह विश्रिज्यलज्याम्\nरुरुदुक्स्मसुस्वरं"
+    },
+    {
+      "id": "cue-28",
+      "startSec": 183.53,
+      "endSec": 187.84,
+      "devanagari": "उवाच सत्यं वद हे मुरारे\nगोविन्द दामोदर माधवेति ॥"
+    },
+    {
+      "id": "cue-29",
+      "startSec": 188.67,
+      "endSec": 194.66,
+      "devanagari": "गोपी कदाचिन मनि पिंज\nरस्थम शुकं वचोवा जय\nतुम् प्रवृत्ता"
+    },
+    {
+      "id": "cue-30",
+      "startSec": 194.78,
+      "endSec": 201.82,
+      "devanagari": "आनन्दकन्द व्रजचन्द्र\nकृष्ण गोविन्द दामोदर\nमाधवेति ॥"
+    },
+    {
+      "id": "cue-31",
+      "startSec": 202.01,
+      "endSec": 208.98,
+      "devanagari": "गोवद्सवालै शिशुकाक\nपक्षम बध्नन्तमं हो\nजदलायताक्षम"
+    },
+    {
+      "id": "cue-32",
+      "startSec": 209.19,
+      "endSec": 216.82,
+      "devanagari": "उवाच सत्यं वद हे मुरारे\nगोविन्द दामोदर माधवेति ॥"
+    },
+    {
+      "id": "cue-33",
+      "startSec": 228.95,
+      "endSec": 234.78,
+      "devanagari": "प्रभात काले वरवल्ल\nवाउगा, गोरक्षनार्थम\nभृतवेत्रदंडाह,"
+    },
+    {
+      "id": "cue-34",
+      "startSec": 235,
+      "endSec": 241.94,
+      "devanagari": "राधां जगुः\nसाश्रुविलोचनाभ्यां\nगोविन्द दामोदर माधवेति"
+    },
+    {
+      "id": "cue-35",
+      "startSec": 242.27,
+      "endSec": 248.69,
+      "devanagari": "जलाशये कालियमर्धनाय,\nयदा कदंबादपतन मुरारी,"
+    },
+    {
+      "id": "cue-36",
+      "startSec": 251.37,
+      "endSec": 259.1,
+      "devanagari": "राधां जगुः\nसाश्रुविलोचनाभ्यां\nगोविन्द दामोदर माधवेति"
+    },
+    {
+      "id": "cue-37",
+      "startSec": 259.23,
+      "endSec": 266.18,
+      "devanagari": "अक्रूर मासाध्यय दामु\nपुन्दश चापोच सबार्थम्म\nथुराप्रविष्टह"
+    },
+    {
+      "id": "cue-38",
+      "startSec": 266.44,
+      "endSec": 274.24,
+      "devanagari": "आनन्दकन्द व्रजचन्द्र\nकृष्ण गोविन्द दामोदर\nमाधवेति ॥"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-1-official-logo-intro",
+      "index": 1,
+      "startSeconds": 0,
+      "endSeconds": 3.8,
+      "background": {
+        "type": "pure-void-black",
+        "color": "#000000"
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 220,
+        "position": "center",
+        "offsetY": -72
+      },
+      "introParticles": {
+        "sweepInSeconds": [
+          0.65,
+          1.85
+        ],
+        "disperseOutSeconds": [
+          2.75,
+          3.8
+        ],
+        "colors": [
+          "#FFFBE6",
+          "#E8C97E",
+          "#C59B43"
+        ]
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkLatin",
+          "text": "VRINDOPNISHAD",
+          "font": "cinematicSerif",
+          "fontSizePx": 60,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 0.7,
+          "exitAtSeconds": 3.65
+        },
+        {
+          "role": "brandMottoDevanagari",
+          "text": "वृन्दावन नित्य निकुंज रस",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "color": "rgba(231, 213, 180, 0.82)",
+          "enterAtSeconds": 1.15,
+          "exitAtSeconds": 3.65
+        }
+      ]
+    },
+    {
+      "id": "scene-2-pin-yashoda-vishwaroopa",
+      "index": 2,
+      "startSeconds": 3.3,
+      "endSeconds": 72.13,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-yashoda-vishwaroopa.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "creditLabel",
+          "text": "श्री बिल्वमङ्गल ठाकुर",
+          "font": "verseDevanagari",
+          "fontSizePx": 24,
+          "fontWeight": 600,
+          "color": "#E8C97E",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.1,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "creditName",
+          "text": "गोविन्द दामोदर माधवेति (भाग २ · १६–३०) • राग भोपाली • राग भोपाली",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "fontWeight": 600,
+          "color": "#FFF4E2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.35,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "lyric-1",
+          "text": "जग्धोऽथ दत्तो\nनवनीतपिण्डो गृहे यशोदा\nविचिकित्सयन्ती ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4E2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 13.3,
+          "exitAtSeconds": 20.8
+        },
+        {
+          "role": "lyric-2",
+          "text": "उवाच सत्यं वद हे मुरारे\nगोविन्द दामोदर माधवेति ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4E2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 21.28,
+          "exitAtSeconds": 30.28
+        },
+        {
+          "role": "lyric-3",
+          "text": "अभ्यर्च्य गेहं युवति\nप्रवृध्ध प्रेम प्रवाह दधि",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4E2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 30.98,
+          "exitAtSeconds": 36.28
+        },
+        {
+          "role": "lyric-4",
+          "text": "निर्म मन्थ गायंति गोप्योथ\nसकी समेता गोविन्द दामो",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4E2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 36.4,
+          "exitAtSeconds": 42.83
+        },
+        {
+          "role": "lyric-5",
+          "text": "दर्माध वेती",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4E2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 43.19,
+          "exitAtSeconds": 45
+        },
+        {
+          "role": "lyric-6",
+          "text": "क्वचित प्रभाते दधि पूर्ण\nपात्रे निक्षित्य मन्थं",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4E2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 45.12,
+          "exitAtSeconds": 50.38
+        },
+        {
+          "role": "lyric-7",
+          "text": "वृन्दावने गोपगणाश्च\nगोप्यो विलोक्य\nगोविन्दवियोगखिन्नाम् ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4E2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 50.58,
+          "exitAtSeconds": 56.12
+        },
+        {
+          "role": "lyric-8",
+          "text": "राधां जगुः\nसाश्रुविलोचनाभ्यां\nगोविन्द दामोदर माधवेति",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4E2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 56.6,
+          "exitAtSeconds": 59.96
+        },
+        {
+          "role": "lyric-9",
+          "text": "क्रीडा परंभो जनम जनार्थं\nहितैशिनी स्त्री तनुजम्य",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4E2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 68.42,
+          "exitAtSeconds": 71.98
+        }
+      ]
+    },
+    {
+      "id": "scene-3-pin-kanha-flute-cows-4k",
+      "index": 3,
+      "startSeconds": 70.92,
+      "endSeconds": 140.95,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-kanha-flute-cows-4k.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "शोधा आजुह वत प्रेम परिप्लु\nताक्षी गूविंदर दामो",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF7E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 74.33,
+          "exitAtSeconds": 79.49
+        },
+        {
+          "role": "lyric-2",
+          "text": "आनन्दकन्द व्रजचन्द्र\nकृष्ण गोविन्द दामोदर\nमाधवेति ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF7E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 79.62,
+          "exitAtSeconds": 81.88
+        },
+        {
+          "role": "lyric-3",
+          "text": "सुखंशयानं निलयेच\nविष्णुं देवर्शि मुख्या\nमुनय प्रपन्नाह",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF7E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 82,
+          "exitAtSeconds": 88.55
+        },
+        {
+          "role": "lyric-4",
+          "text": "जेनाचुते तन्मयताम्रजंती",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF7E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 88.68,
+          "exitAtSeconds": 91.92
+        },
+        {
+          "role": "lyric-5",
+          "text": "उवाच सत्यं वद हे मुरारे\nगोविन्द दामोदर माधवेति ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF7E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 92.13,
+          "exitAtSeconds": 96.24
+        },
+        {
+          "role": "lyric-6",
+          "text": "विहाय नित्रा मरुनो दयेच\nविधाय कृत्यानिच\nविप्रमुख्याह",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF7E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 96.43,
+          "exitAtSeconds": 103.2
+        },
+        {
+          "role": "lyric-7",
+          "text": "उवाच सत्यं वद हे मुरारे\nगोविन्द दामोदर माधवेति ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF7E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 103.32,
+          "exitAtSeconds": 111.18
+        },
+        {
+          "role": "lyric-8",
+          "text": "वृन्दावने गोपगणाश्च\nगोप्यो विलोक्य\nगोविन्दवियोगखिन्नाम् ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF7E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 122.1,
+          "exitAtSeconds": 129.03
+        },
+        {
+          "role": "lyric-9",
+          "text": "राधां जगुः\nसाश्रुविलोचनाभ्यां\nगोविन्द दामोदर माधवेति",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF7E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 129.15,
+          "exitAtSeconds": 136.24
+        },
+        {
+          "role": "lyric-10",
+          "text": "प्रभात संचार\nगतानुगावस्त\nद्रक्षनार्थं तनयम्य",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF7E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 136.39,
+          "exitAtSeconds": 140.8
+        }
+      ]
+    },
+    {
+      "id": "scene-4-pin-yashoda-calf-courtyard",
+      "index": 4,
+      "startSeconds": 139.75,
+      "endSeconds": 209.78,
+      "textTone": "dark",
+      "watermarkColor": "#241914",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-yashoda-calf-courtyard.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(255,249,240,0.68) 0%, rgba(255,249,240,0.32) 52%, rgba(255,249,240,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "प्राभोधयत पानितले नमंदं",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#29170F",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 143.35,
+          "exitAtSeconds": 146.12
+        },
+        {
+          "role": "lyric-2",
+          "text": "आनन्दकन्द व्रजचन्द्र\nकृष्ण गोविन्द दामोदर\nमाधवेति ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#29170F",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 146.32,
+          "exitAtSeconds": 150.74
+        },
+        {
+          "role": "lyric-3",
+          "text": "प्रवाल शोभाईव\nदिर्ह केशा",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#29170F",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 150.92,
+          "exitAtSeconds": 154.7
+        },
+        {
+          "role": "lyric-4",
+          "text": "वातां भुपर्नाशन\nपूत देहा",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#29170F",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 154.83,
+          "exitAtSeconds": 157.46
+        },
+        {
+          "role": "lyric-5",
+          "text": "मूले तरूना मुनय पठन्ती",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#29170F",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 157.58,
+          "exitAtSeconds": 160.36
+        },
+        {
+          "role": "lyric-6",
+          "text": "आनन्दकन्द व्रजचन्द्र\nकृष्ण गोविन्द दामोदर\nमाधवेति ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#29170F",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 160.6,
+          "exitAtSeconds": 165.84
+        },
+        {
+          "role": "lyric-7",
+          "text": "एवं ब्रुवाना विरहातुरा\nभृषम् प्रजस्त्रियक्रिष्ण",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#29170F",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 167.27,
+          "exitAtSeconds": 176.27
+        },
+        {
+          "role": "lyric-8",
+          "text": "विशक्तमानसाह विश्रिज्यलज्याम्\nरुरुदुक्स्मसुस्वरं",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#29170F",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 179.41,
+          "exitAtSeconds": 183.34
+        },
+        {
+          "role": "lyric-9",
+          "text": "उवाच सत्यं वद हे मुरारे\nगोविन्द दामोदर माधवेति ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#29170F",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 183.53,
+          "exitAtSeconds": 187.84
+        },
+        {
+          "role": "lyric-10",
+          "text": "गोपी कदाचिन मनि पिंज\nरस्थम शुकं वचोवा जय\nतुम् प्रवृत्ता",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#29170F",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 188.67,
+          "exitAtSeconds": 194.66
+        },
+        {
+          "role": "lyric-11",
+          "text": "आनन्दकन्द व्रजचन्द्र\nकृष्ण गोविन्द दामोदर\nमाधवेति ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#29170F",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 194.78,
+          "exitAtSeconds": 201.82
+        },
+        {
+          "role": "lyric-12",
+          "text": "गोवद्सवालै शिशुकाक\nपक्षम बध्नन्तमं हो\nजदलायताक्षम",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#29170F",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 202.01,
+          "exitAtSeconds": 208.98
+        }
+      ]
+    },
+    {
+      "id": "scene-5-4k-pink-lotus-sunrise",
+      "index": 5,
+      "startSeconds": 208.58,
+      "endSeconds": 279.2,
+      "textTone": "dark",
+      "watermarkColor": "#241914",
+      "image": {
+        "path": "scratch/production-videos/assets/uhd/4k-pink-lotus-sunrise.webp",
+        "objectPosition": "50% 40%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(255,249,240,0.68) 0%, rgba(255,249,240,0.32) 52%, rgba(255,249,240,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "उवाच सत्यं वद हे मुरारे\nगोविन्द दामोदर माधवेति ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2A1822",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 209.19,
+          "exitAtSeconds": 216.82
+        },
+        {
+          "role": "lyric-2",
+          "text": "प्रभात काले वरवल्ल\nवाउगा, गोरक्षनार्थम\nभृतवेत्रदंडाह,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2A1822",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 228.95,
+          "exitAtSeconds": 234.78
+        },
+        {
+          "role": "lyric-3",
+          "text": "राधां जगुः\nसाश्रुविलोचनाभ्यां\nगोविन्द दामोदर माधवेति",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2A1822",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 235,
+          "exitAtSeconds": 241.94
+        },
+        {
+          "role": "lyric-4",
+          "text": "जलाशये कालियमर्धनाय,\nयदा कदंबादपतन मुरारी,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2A1822",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 242.27,
+          "exitAtSeconds": 248.69
+        },
+        {
+          "role": "lyric-5",
+          "text": "राधां जगुः\nसाश्रुविलोचनाभ्यां\nगोविन्द दामोदर माधवेति",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2A1822",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 251.37,
+          "exitAtSeconds": 259.1
+        },
+        {
+          "role": "lyric-6",
+          "text": "अक्रूर मासाध्यय दामु\nपुन्दश चापोच सबार्थम्म\nथुराप्रविष्टह",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2A1822",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 259.23,
+          "exitAtSeconds": 266.18
+        },
+        {
+          "role": "lyric-7",
+          "text": "आनन्दकन्द व्रजचन्द्र\nकृष्ण गोविन्द दामोदर\nमाधवेति ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2A1822",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 266.44,
+          "exitAtSeconds": 274.24
+        }
+      ]
+    },
+    {
+      "id": "scene-6-clean-bhav-outro",
+      "index": 6,
+      "startSeconds": 278.6,
+      "endSeconds": 284.4,
+      "watermarkColor": "#E8C97E",
+      "background": {
+        "type": "serene-outro-void",
+        "color": "#090705",
+        "softBokehImage": {
+          "path": "scratch/production-videos/assets/uhd/4k-pink-lotus-sunrise.webp",
+          "opacity": 0.16,
+          "blurPx": 26,
+          "brightness": 0.5
+        }
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 150,
+        "position": "center",
+        "offsetY": -110
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkDevanagari",
+          "text": "वृन्दोपनिषद्",
+          "font": "displayDevanagari",
+          "fontSizePx": 92,
+          "color": "#FFFDF9",
+          "enterAtSeconds": 279.8
+        },
+        {
+          "role": "domainLine",
+          "text": "BHAV.VRINDOPNISHAD.IN",
+          "font": "cinematicSerif",
+          "fontSizePx": 26,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 280.4
+        }
+      ]
+    }
+  ]
+}

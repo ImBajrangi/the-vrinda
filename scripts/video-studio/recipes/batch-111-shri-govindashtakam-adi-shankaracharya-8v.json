@@ -1,0 +1,899 @@
+{
+  "project": "batch-shri-govindashtakam-adi-shankaracharya-8v",
+  "mood": "gokul_swarna",
+  "alignmentSource": "whisper-cpp-large-v3-turbo-metal",
+  "title": "वृन्दोपनिषद् — श्री गोविन्दाष्टकम् (आदि शंकराचार्य)",
+  "brand": {
+    "nameDevanagari": "वृन्दोपनिषद्",
+    "nameLatin": "VRINDOPNISHAD",
+    "motto": "वृन्दावन नित्य निकुंज रस",
+    "url": "BHAV.VRINDOPNISHAD.IN",
+    "officialLogoPath": "public/assets/icons/official-logo.svg"
+  },
+  "specs": {
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": "16:9",
+    "anamorphicLetterbox": {
+      "enabled": false,
+      "barHeightPx": 0,
+      "activeWidth": 1920,
+      "activeHeight": 1080,
+      "barColor": "#000000"
+    },
+    "fps": 24,
+    "durationSeconds": 273.9,
+    "totalFrames": 6574,
+    "cinemaStyle": "poetic-silk",
+    "ragaWhisper": "राग भैरवी-यमन • जगद्गुरु आदि शंकराचार्य जी",
+    "watermark": {
+      "logoPath": "public/assets/icons/official-logo.svg",
+      "text": "वृन्दोपनिषद्",
+      "position": "top-left-inside-active-frame",
+      "borderless": true,
+      "topPx": 32,
+      "leftPx": 40,
+      "inkColorOnLight": "#241914",
+      "inkColorOnDark": "#FFF4E0",
+      "opacity": 0.62,
+      "alwaysVisibleOnScenes": true
+    }
+  },
+  "typography": {
+    "displayDevanagari": {
+      "fontFamily": "'Rozha One', 'Noto Serif Devanagari', serif",
+      "googleFont": "Rozha+One"
+    },
+    "verseDevanagari": {
+      "fontFamily": "'Laila', 'Noto Serif Devanagari', serif",
+      "googleFont": "Laila:wght@400;500;600;700",
+      "fontSizeRangePx": [
+        46,
+        50
+      ]
+    },
+    "cinematicSerif": {
+      "fontFamily": "'Cinzel', 'Playfair Display', Georgia, serif",
+      "googleFont": "Cinzel:wght@400;500;600"
+    }
+  },
+  "globalEffects": {
+    "filmGrain": {
+      "enabled": false
+    },
+    "dustParticles": {
+      "enabled": false
+    },
+    "foregroundBlurredFoliage": {
+      "enabled": false
+    },
+    "shiningJugnus": {
+      "enabled": true,
+      "mode": "subtle-screen-glints",
+      "count": 5,
+      "blendMode": "screen",
+      "coreColor": "#FFF8DC",
+      "haloColors": [
+        "rgba(254, 240, 138, 0.52)",
+        "rgba(245, 180, 60, 0.16)",
+        "rgba(245, 180, 60, 0)"
+      ],
+      "sizePxRange": [
+        2,
+        4.5
+      ],
+      "daylightSuppression": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    },
+    "driftingLeavesAndPetals": {
+      "enabled": true,
+      "count": 4,
+      "types": [
+        "lotus-petal"
+      ],
+      "colors": [
+        "#FDE68A",
+        "#E2E8F0"
+      ],
+      "opacityRange": [
+        0.16,
+        0.28
+      ],
+      "noGiantBlobs": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    }
+  },
+  "audio": {
+    "primaryTrack": {
+      "path": "public/audio/divya-ashtakam-mahasankalan/w10-06-govindashtakam-8v.mp3",
+      "trackStartOffsetSeconds": 0,
+      "timelineStartSeconds": 3.4,
+      "timelineEndSeconds": 268.7,
+      "gain": 0.94,
+      "fadeInSeconds": 0.35,
+      "fadeOutSeconds": 1.8
+    }
+  },
+  "cues": [
+    {
+      "id": "cue-01",
+      "startSec": 13.72,
+      "endSec": 21.22,
+      "devanagari": "सत्यं ज्ञानमनन्तं\nनित्यमनाकाशं परमाकाशं,\nगोष्ठप्राङ्गणरिङ्खणलोलमनायासं"
+    },
+    {
+      "id": "cue-02",
+      "startSec": 21.47,
+      "endSec": 28.96,
+      "devanagari": "सत्यं ज्ञानमनन्तं\nनित्यमनाकाशं परमाकाशं,\nगोष्ठप्राङ्गणरिङ्खणलोलमनायासं"
+    },
+    {
+      "id": "cue-03",
+      "startSec": 29.08,
+      "endSec": 36.69,
+      "devanagari": "मायाकल्पितनानाकारमनाकारं\nभुवनाकारं,\nक्ष्मामानाथमनाथं प्रणमत"
+    },
+    {
+      "id": "cue-04",
+      "startSec": 36.95,
+      "endSec": 44.41,
+      "devanagari": "मायाकल्पितनानाकारमनाकारं\nभुवनाकारं,\nक्ष्मामानाथमनाथं प्रणमत"
+    },
+    {
+      "id": "cue-05",
+      "startSec": 44.53,
+      "endSec": 52.16,
+      "devanagari": "मृत्सनामत्सीहेतियशोदाताडणशैशवसंत्रासं"
+    },
+    {
+      "id": "cue-06",
+      "startSec": 52.41,
+      "endSec": 59.8,
+      "devanagari": "व्यादित वक्त्रा लोकित\nलोका लोकच तुर्दश लोकालिं।"
+    },
+    {
+      "id": "cue-07",
+      "startSec": 60.71,
+      "endSec": 67.72,
+      "devanagari": "लोकत्रय पुरमूलस तंभं\nलोका लोकम अना लोकं।"
+    },
+    {
+      "id": "cue-08",
+      "startSec": 68.42,
+      "endSec": 74.67,
+      "devanagari": "मायाकल्पितनानाकारमनाकारं\nभुवनाकारं,\nक्ष्मामानाथमनाथं प्रणमत"
+    },
+    {
+      "id": "cue-09",
+      "startSec": 75.41,
+      "endSec": 83.14,
+      "devanagari": "त्रै विष्ट परिपु वीरखनं,\nक्षिति भारगनं, भवरोगखनं"
+    },
+    {
+      "id": "cue-10",
+      "startSec": 83.26,
+      "endSec": 90.96,
+      "devanagari": "कै वल्यं नवनीता हारम\nनाहारं भुवनाहारं"
+    },
+    {
+      "id": "cue-11",
+      "startSec": 91.2,
+      "endSec": 98.63,
+      "devanagari": "वैमल्यस पुटचे तो व्रित्ति\nविशेशा भासम नाभासं"
+    },
+    {
+      "id": "cue-12",
+      "startSec": 98.89,
+      "endSec": 106.4,
+      "devanagari": "मायाकल्पितनानाकारमनाकारं\nभुवनाकारं,\nक्ष्मामानाथमनाथं प्रणमत"
+    },
+    {
+      "id": "cue-13",
+      "startSec": 106.65,
+      "endSec": 114,
+      "devanagari": "गोपालं प्रभुलीला विग्रह\nगोपालं कुल गोपालं"
+    },
+    {
+      "id": "cue-14",
+      "startSec": 114.25,
+      "endSec": 121.9,
+      "devanagari": "गोपी खेलन गोवर्धन\nधृतिलीला लालित गोपालं"
+    },
+    {
+      "id": "cue-15",
+      "startSec": 122.14,
+      "endSec": 129.52,
+      "devanagari": "गोभिर निगदित गोविन्दस\nस्पुत नामानं बहु नामानं"
+    },
+    {
+      "id": "cue-16",
+      "startSec": 129.77,
+      "endSec": 137.25,
+      "devanagari": "मायाकल्पितनानाकारमनाकारं\nभुवनाकारं,\nक्ष्मामानाथमनाथं प्रणमत"
+    },
+    {
+      "id": "cue-17",
+      "startSec": 137.51,
+      "endSec": 145.08,
+      "devanagari": "गोपी मंदल गोष्थी भेदं\nभेदा वस्थम भेदाभं"
+    },
+    {
+      "id": "cue-18",
+      "startSec": 145.65,
+      "endSec": 152.86,
+      "devanagari": "शवश्वत गोखुर निर्धू\nतोट्कत धूली थू सरसौ भाग्यं"
+    },
+    {
+      "id": "cue-19",
+      "startSec": 153.09,
+      "endSec": 160.48,
+      "devanagari": "श्रत्था भक्ति ग्रिहीता\nनंदम चिंत्यं चिंतितसत\nभावं"
+    },
+    {
+      "id": "cue-20",
+      "startSec": 160.73,
+      "endSec": 168.23,
+      "devanagari": "मायाकल्पितनानाकारमनाकारं\nभुवनाकारं,\nक्ष्मामानाथमनाथं प्रणमत"
+    },
+    {
+      "id": "cue-21",
+      "startSec": 168.35,
+      "endSec": 176.08,
+      "devanagari": "स्नान व्याकुलयोशित्वस्त्रमु\nपादायागमु पारूधं।"
+    },
+    {
+      "id": "cue-22",
+      "startSec": 176.53,
+      "endSec": 184.3,
+      "devanagari": "व्यादित्संतीरथदिक्वस्त्रादातुमु\nपाकर्शंतं ताह।"
+    },
+    {
+      "id": "cue-23",
+      "startSec": 184.53,
+      "endSec": 190.78,
+      "devanagari": "निर्धुतत्वयशोक विमोहं\nबुद्धं बुद्धेरंतस्थं।"
+    },
+    {
+      "id": "cue-24",
+      "startSec": 191.36,
+      "endSec": 199.2,
+      "devanagari": "मायाकल्पितनानाकारमनाकारं\nभुवनाकारं,\nक्ष्मामानाथमनाथं प्रणमत"
+    },
+    {
+      "id": "cue-25",
+      "startSec": 199.32,
+      "endSec": 206.85,
+      "devanagari": "कान्तं कारण कारण\nमाधिमनाधिं कालगण भासं"
+    },
+    {
+      "id": "cue-26",
+      "startSec": 206.97,
+      "endSec": 214.74,
+      "devanagari": "कालिन्दीगत कालियशिरसि\nसुन्रत्यंतं मुहुरत्यंतं"
+    },
+    {
+      "id": "cue-27",
+      "startSec": 214.86,
+      "endSec": 222.42,
+      "devanagari": "कालं कालकलातीतं\nकलिताशेशं कलिदोशक्णं"
+    },
+    {
+      "id": "cue-28",
+      "startSec": 222.54,
+      "endSec": 230.2,
+      "devanagari": "कालत्रयगतिहेतुं प्रणमत\nगोविंधं परवानंदं"
+    },
+    {
+      "id": "cue-29",
+      "startSec": 230.46,
+      "endSec": 237.92,
+      "devanagari": "व्रिंदावनभु विविंदारक\nगण विंदाराध्यं वंदेहं"
+    },
+    {
+      "id": "cue-30",
+      "startSec": 238.04,
+      "endSec": 245.82,
+      "devanagari": "कुंदा भामलमंदस्मेर\nसुधानंदं सुहरतानंदं"
+    },
+    {
+      "id": "cue-31",
+      "startSec": 246.06,
+      "endSec": 253.46,
+      "devanagari": "वंध्याशेश महामुनिमानस\nवंध्यानंद पदत्वंधं"
+    },
+    {
+      "id": "cue-32",
+      "startSec": 253.7,
+      "endSec": 261.16,
+      "devanagari": "वंध्याशेश गुणाखिं\nप्रणमत गोविंदं परवानंदं"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-1-official-logo-intro",
+      "index": 1,
+      "startSeconds": 0,
+      "endSeconds": 3.8,
+      "background": {
+        "type": "pure-void-black",
+        "color": "#000000"
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 220,
+        "position": "center",
+        "offsetY": -72
+      },
+      "introParticles": {
+        "sweepInSeconds": [
+          0.65,
+          1.85
+        ],
+        "disperseOutSeconds": [
+          2.75,
+          3.8
+        ],
+        "colors": [
+          "#FFFBE6",
+          "#E8C97E",
+          "#C59B43"
+        ]
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkLatin",
+          "text": "VRINDOPNISHAD",
+          "font": "cinematicSerif",
+          "fontSizePx": 60,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 0.7,
+          "exitAtSeconds": 3.65
+        },
+        {
+          "role": "brandMottoDevanagari",
+          "text": "वृन्दावन नित्य निकुंज रस",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "color": "rgba(231, 213, 180, 0.82)",
+          "enterAtSeconds": 1.15,
+          "exitAtSeconds": 3.65
+        }
+      ]
+    },
+    {
+      "id": "scene-2-pin-b3-sudarshan-gold-oil-4k",
+      "index": 2,
+      "startSeconds": 3.3,
+      "endSeconds": 69.5,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b3-sudarshan-gold-oil-4k.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "creditLabel",
+          "text": "जगद्गुरु आदि शंकराचार्य जी",
+          "font": "verseDevanagari",
+          "fontSizePx": 24,
+          "fontWeight": 600,
+          "color": "#E8C97E",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.1,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "creditName",
+          "text": "श्री गोविन्दाष्टकम् (आदि शंकराचार्य) • राग भैरवी-यमन",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "fontWeight": 600,
+          "color": "#FFF6DE",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.35,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "lyric-1",
+          "text": "सत्यं ज्ञानमनन्तं\nनित्यमनाकाशं परमाकाशं,\nगोष्ठप्राङ्गणरिङ्खणलोलमनायासं",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6DE",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 13.72,
+          "exitAtSeconds": 21.22
+        },
+        {
+          "role": "lyric-2",
+          "text": "सत्यं ज्ञानमनन्तं\nनित्यमनाकाशं परमाकाशं,\nगोष्ठप्राङ्गणरिङ्खणलोलमनायासं",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6DE",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 21.47,
+          "exitAtSeconds": 28.96
+        },
+        {
+          "role": "lyric-3",
+          "text": "मायाकल्पितनानाकारमनाकारं\nभुवनाकारं,\nक्ष्मामानाथमनाथं प्रणमत",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6DE",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 29.08,
+          "exitAtSeconds": 36.69
+        },
+        {
+          "role": "lyric-4",
+          "text": "मायाकल्पितनानाकारमनाकारं\nभुवनाकारं,\nक्ष्मामानाथमनाथं प्रणमत",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6DE",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 36.95,
+          "exitAtSeconds": 44.41
+        },
+        {
+          "role": "lyric-5",
+          "text": "मृत्सनामत्सीहेतियशोदाताडणशैशवसंत्रासं",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6DE",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 44.53,
+          "exitAtSeconds": 52.16
+        },
+        {
+          "role": "lyric-6",
+          "text": "व्यादित वक्त्रा लोकित\nलोका लोकच तुर्दश लोकालिं।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6DE",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 52.41,
+          "exitAtSeconds": 59.8
+        },
+        {
+          "role": "lyric-7",
+          "text": "लोकत्रय पुरमूलस तंभं\nलोका लोकम अना लोकं।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6DE",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 60.71,
+          "exitAtSeconds": 67.72
+        }
+      ]
+    },
+    {
+      "id": "scene-3-pin-b4-vishnu-sudarshan-halo",
+      "index": 3,
+      "startSeconds": 68.3,
+      "endSeconds": 135.7,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b4-vishnu-sudarshan-halo.webp",
+        "objectPosition": "50% 20%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "मायाकल्पितनानाकारमनाकारं\nभुवनाकारं,\nक्ष्मामानाथमनाथं प्रणमत",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F5F3FF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 68.45,
+          "exitAtSeconds": 74.67
+        },
+        {
+          "role": "lyric-2",
+          "text": "त्रै विष्ट परिपु वीरखनं,\nक्षिति भारगनं, भवरोगखनं",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F5F3FF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 75.41,
+          "exitAtSeconds": 83.14
+        },
+        {
+          "role": "lyric-3",
+          "text": "कै वल्यं नवनीता हारम\nनाहारं भुवनाहारं",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F5F3FF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 83.26,
+          "exitAtSeconds": 90.96
+        },
+        {
+          "role": "lyric-4",
+          "text": "वैमल्यस पुटचे तो व्रित्ति\nविशेशा भासम नाभासं",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F5F3FF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 91.2,
+          "exitAtSeconds": 98.63
+        },
+        {
+          "role": "lyric-5",
+          "text": "मायाकल्पितनानाकारमनाकारं\nभुवनाकारं,\nक्ष्मामानाथमनाथं प्रणमत",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F5F3FF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 98.89,
+          "exitAtSeconds": 106.4
+        },
+        {
+          "role": "lyric-6",
+          "text": "गोपालं प्रभुलीला विग्रह\nगोपालं कुल गोपालं",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F5F3FF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 106.65,
+          "exitAtSeconds": 114
+        },
+        {
+          "role": "lyric-7",
+          "text": "गोपी खेलन गोवर्धन\nधृतिलीला लालित गोपालं",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F5F3FF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 114.25,
+          "exitAtSeconds": 121.9
+        },
+        {
+          "role": "lyric-8",
+          "text": "गोभिर निगदित गोविन्दस\nस्पुत नामानं बहु नामानं",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F5F3FF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 122.14,
+          "exitAtSeconds": 129.52
+        },
+        {
+          "role": "lyric-9",
+          "text": "मायाकल्पितनानाकारमनाकारं\nभुवनाकारं,\nक्ष्मामानाथमनाथं प्रणमत",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F5F3FF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 129.77,
+          "exitAtSeconds": 135.55
+        }
+      ]
+    },
+    {
+      "id": "scene-4-pin-b3-cosmic-sudarshan-5k",
+      "index": 4,
+      "startSeconds": 134.5,
+      "endSeconds": 201.9,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b3-cosmic-sudarshan-5k.webp",
+        "objectPosition": "50% 20%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "गोपी मंदल गोष्थी भेदं\nभेदा वस्थम भेदाभं",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F3F2FF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 137.51,
+          "exitAtSeconds": 145.08
+        },
+        {
+          "role": "lyric-2",
+          "text": "शवश्वत गोखुर निर्धू\nतोट्कत धूली थू सरसौ भाग्यं",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F3F2FF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 145.65,
+          "exitAtSeconds": 152.86
+        },
+        {
+          "role": "lyric-3",
+          "text": "श्रत्था भक्ति ग्रिहीता\nनंदम चिंत्यं चिंतितसत\nभावं",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F3F2FF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 153.09,
+          "exitAtSeconds": 160.48
+        },
+        {
+          "role": "lyric-4",
+          "text": "मायाकल्पितनानाकारमनाकारं\nभुवनाकारं,\nक्ष्मामानाथमनाथं प्रणमत",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F3F2FF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 160.73,
+          "exitAtSeconds": 168.23
+        },
+        {
+          "role": "lyric-5",
+          "text": "स्नान व्याकुलयोशित्वस्त्रमु\nपादायागमु पारूधं।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F3F2FF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 168.35,
+          "exitAtSeconds": 176.08
+        },
+        {
+          "role": "lyric-6",
+          "text": "व्यादित्संतीरथदिक्वस्त्रादातुमु\nपाकर्शंतं ताह।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F3F2FF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 176.53,
+          "exitAtSeconds": 184.3
+        },
+        {
+          "role": "lyric-7",
+          "text": "निर्धुतत्वयशोक विमोहं\nबुद्धं बुद्धेरंतस्थं।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F3F2FF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 184.53,
+          "exitAtSeconds": 190.78
+        },
+        {
+          "role": "lyric-8",
+          "text": "मायाकल्पितनानाकारमनाकारं\nभुवनाकारं,\nक्ष्मामानाथमनाथं प्रणमत",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F3F2FF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 191.36,
+          "exitAtSeconds": 199.2
+        }
+      ]
+    },
+    {
+      "id": "scene-5-pin-b4-vishnu-garuda-dawn-sky",
+      "index": 5,
+      "startSeconds": 200.7,
+      "endSeconds": 268.7,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b4-vishnu-garuda-dawn-sky.webp",
+        "objectPosition": "50% 20%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "कान्तं कारण कारण\nमाधिमनाधिं कालगण भासं",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 200.85,
+          "exitAtSeconds": 206.85
+        },
+        {
+          "role": "lyric-2",
+          "text": "कालिन्दीगत कालियशिरसि\nसुन्रत्यंतं मुहुरत्यंतं",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 206.97,
+          "exitAtSeconds": 214.74
+        },
+        {
+          "role": "lyric-3",
+          "text": "कालं कालकलातीतं\nकलिताशेशं कलिदोशक्णं",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 214.86,
+          "exitAtSeconds": 222.42
+        },
+        {
+          "role": "lyric-4",
+          "text": "कालत्रयगतिहेतुं प्रणमत\nगोविंधं परवानंदं",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 222.54,
+          "exitAtSeconds": 230.2
+        },
+        {
+          "role": "lyric-5",
+          "text": "व्रिंदावनभु विविंदारक\nगण विंदाराध्यं वंदेहं",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 230.46,
+          "exitAtSeconds": 237.92
+        },
+        {
+          "role": "lyric-6",
+          "text": "कुंदा भामलमंदस्मेर\nसुधानंदं सुहरतानंदं",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 238.04,
+          "exitAtSeconds": 245.82
+        },
+        {
+          "role": "lyric-7",
+          "text": "वंध्याशेश महामुनिमानस\nवंध्यानंद पदत्वंधं",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 246.06,
+          "exitAtSeconds": 253.46
+        },
+        {
+          "role": "lyric-8",
+          "text": "वंध्याशेश गुणाखिं\nप्रणमत गोविंदं परवानंदं",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 253.7,
+          "exitAtSeconds": 261.16
+        }
+      ]
+    },
+    {
+      "id": "scene-6-clean-bhav-outro",
+      "index": 6,
+      "startSeconds": 268.1,
+      "endSeconds": 273.9,
+      "watermarkColor": "#E8C97E",
+      "background": {
+        "type": "serene-outro-void",
+        "color": "#090705",
+        "softBokehImage": {
+          "path": "scratch/production-videos/assets/pinterest-plates/pin-b4-vishnu-garuda-dawn-sky.webp",
+          "opacity": 0.16,
+          "blurPx": 26,
+          "brightness": 0.5
+        }
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 150,
+        "position": "center",
+        "offsetY": -110
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkDevanagari",
+          "text": "वृन्दोपनिषद्",
+          "font": "displayDevanagari",
+          "fontSizePx": 92,
+          "color": "#FFFDF9",
+          "enterAtSeconds": 269.3
+        },
+        {
+          "role": "domainLine",
+          "text": "BHAV.VRINDOPNISHAD.IN",
+          "font": "cinematicSerif",
+          "fontSizePx": 26,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 269.9
+        }
+      ]
+    }
+  ]
+}

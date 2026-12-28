@@ -1,0 +1,80 @@
+{
+  "slug": "pragatyo-sab-braj-ko-singar",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 134.46,
+  "alignedAt": "2026-12-24T15:55:59.373Z",
+  "cueCount": 10,
+  "canonicalMatchCount": 10,
+  "cues": [
+    {
+      "startSec": 9.16,
+      "endSec": 16.66,
+      "devanagari": "प्रगट्यो सब व्रज को सिंगार।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 38.06,
+      "endSec": 45.56,
+      "devanagari": "कीरती कूख अवतरी कन्या, सुन्दरता को सार॥",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 46.28,
+      "endSec": 55.28,
+      "devanagari": "नखसिक रूप कहाँ लों बरनो, कोटिक मन बलिहार।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 58.24,
+      "endSec": 64.72,
+      "devanagari": "प्रगट्यो सब व्रज को सिंगार।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 65.28,
+      "endSec": 74.28,
+      "devanagari": "प्रगट्यो सब व्रज को सिंगार।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 77,
+      "endSec": 82.68,
+      "devanagari": "प्रगट्यो सब व्रज को सिंगार।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 82.99,
+      "endSec": 91.99,
+      "devanagari": "परमानन्द वृषभानु नन्दनी, जोरी नंददुलार॥",
+      "matchedCanonical": true,
+      "similarity": 0.88
+    },
+    {
+      "startSec": 94.71,
+      "endSec": 103.71,
+      "devanagari": "परमानन्द वृषभानु नन्दनी, जोरी नंददुलार॥",
+      "matchedCanonical": true,
+      "similarity": 0.91
+    },
+    {
+      "startSec": 105.71,
+      "endSec": 112.72,
+      "devanagari": "प्रगट्यो सब व्रज को सिंगार।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 112.96,
+      "endSec": 118.56,
+      "devanagari": "प्रगट्यो सब व्रज को सिंगार।",
+      "matchedCanonical": true,
+      "similarity": 1
+    }
+  ]
+}

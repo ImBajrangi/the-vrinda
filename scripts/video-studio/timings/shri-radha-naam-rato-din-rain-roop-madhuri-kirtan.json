@@ -1,0 +1,129 @@
+{
+  "slug": "shri-radha-naam-rato-din-rain-roop-madhuri-kirtan",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 196.67,
+  "alignedAt": "2026-12-25T13:07:06.999Z",
+  "cueCount": 17,
+  "canonicalMatchCount": 16,
+  "cues": [
+    {
+      "startSec": 7.84,
+      "endSec": 15.34,
+      "devanagari": "श्री राधा नाम रटो दिन रैन॥१॥",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 17.41,
+      "endSec": 26.41,
+      "devanagari": "भव बाधा मिट जावे सारी, उपजै चित में चैन।",
+      "matchedCanonical": true,
+      "similarity": 0.93
+    },
+    {
+      "startSec": 27.75,
+      "endSec": 29.97,
+      "devanagari": "भव बाधा मिट जावे सारी, उपजै चित में चैन।",
+      "matchedCanonical": true,
+      "similarity": 0.58
+    },
+    {
+      "startSec": 30.09,
+      "endSec": 38.4,
+      "devanagari": "सहज मिटे चंचलता मन की, नशै मोह मद मैन॥२॥",
+      "matchedCanonical": true,
+      "similarity": 0.95
+    },
+    {
+      "startSec": 39.03,
+      "endSec": 46.48,
+      "devanagari": "उज्वल रस हिय माहिं भरेगी, प्रिया कृपा सुख दैन।",
+      "matchedCanonical": true,
+      "similarity": 0.99
+    },
+    {
+      "startSec": 47.15,
+      "endSec": 53.44,
+      "devanagari": "“रूपमाधुरी” रूप छटा में, छकै रहै नित नैन॥३॥",
+      "matchedCanonical": true,
+      "similarity": 0.79
+    },
+    {
+      "startSec": 53.86,
+      "endSec": 62.14,
+      "devanagari": "श्री राधा नाम रटो दिन रैन॥१॥",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 62.5,
+      "endSec": 69.44,
+      "devanagari": "श्री राधा नाम रटो दिन रैन॥१॥",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 100.82,
+      "endSec": 108.32,
+      "devanagari": "श्री राधा नाम रटो सुखकारी।",
+      "matchedCanonical": true,
+      "similarity": 0.82
+    },
+    {
+      "startSec": 108.57,
+      "endSec": 116.28,
+      "devanagari": "श्यामा प्यारी रूप उजारी सखियन की सरदारी॥१॥",
+      "matchedCanonical": true,
+      "similarity": 0.87
+    },
+    {
+      "startSec": 124.88,
+      "endSec": 132.36,
+      "devanagari": "चंदा बदनी शोभा सदनी छवि पै जाऊँ बलिहारी।",
+      "matchedCanonical": true,
+      "similarity": 0.94
+    },
+    {
+      "startSec": 132.48,
+      "endSec": 141.48,
+      "devanagari": "मोहन मोहन नख सिख सोहन रूप माधुरी वारी॥२॥",
+      "matchedCanonical": true,
+      "similarity": 1.02
+    },
+    {
+      "startSec": 142.05,
+      "endSec": 151.05,
+      "devanagari": "श्री राधा नाम रटो सुखकारी।",
+      "matchedCanonical": true,
+      "similarity": 0.81
+    },
+    {
+      "startSec": 164,
+      "endSec": 171.62,
+      "devanagari": "राधे कृष्ण राधे कृष्ण, कृष्ण कृष्ण राधे राधे।",
+      "matchedCanonical": true,
+      "similarity": 0.53
+    },
+    {
+      "startSec": 178.32,
+      "endSec": 185.82,
+      "devanagari": "राधे श्याम राधे श्याम, श्याम श्याम राधे राधे॥",
+      "matchedCanonical": true,
+      "similarity": 0.83
+    },
+    {
+      "startSec": 186.47,
+      "endSec": 191.3,
+      "devanagari": "राधे श्याम राधे श्याम, श्याम श्याम राधे राधे॥",
+      "matchedCanonical": true,
+      "similarity": 0.67
+    },
+    {
+      "startSec": 194.15,
+      "endSec": 195.55,
+      "devanagari": "झाल",
+      "matchedCanonical": false,
+      "similarity": 0
+    }
+  ]
+}

@@ -1,0 +1,627 @@
+{
+  "project": "batch-hari-gun-ga-lay",
+  "mood": "moonlit",
+  "alignmentSource": "whisper-cpp-large-v3-turbo-metal",
+  "title": "वृन्दोपनिषद् — हरि गुन गा लै • ध्वनिक भक्ति संस्करण",
+  "brand": {
+    "nameDevanagari": "वृन्दोपनिषद्",
+    "nameLatin": "VRINDOPNISHAD",
+    "motto": "वृन्दावन नित्य निकुंज रस",
+    "url": "BHAV.VRINDOPNISHAD.IN",
+    "officialLogoPath": "public/assets/icons/official-logo.svg"
+  },
+  "specs": {
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": "16:9",
+    "anamorphicLetterbox": {
+      "enabled": false,
+      "barHeightPx": 0,
+      "activeWidth": 1920,
+      "activeHeight": 1080,
+      "barColor": "#000000"
+    },
+    "fps": 24,
+    "durationSeconds": 249.9,
+    "totalFrames": 5998,
+    "cinemaStyle": "classic",
+    "ragaWhisper": "",
+    "watermark": {
+      "logoPath": "public/assets/icons/official-logo.svg",
+      "text": "वृन्दोपनिषद्",
+      "position": "top-left-inside-active-frame",
+      "borderless": true,
+      "topPx": 32,
+      "leftPx": 40,
+      "inkColorOnLight": "#241914",
+      "inkColorOnDark": "#FFF4E0",
+      "opacity": 0.62,
+      "alwaysVisibleOnScenes": true
+    }
+  },
+  "typography": {
+    "displayDevanagari": {
+      "fontFamily": "'Rozha One', 'Noto Serif Devanagari', serif",
+      "googleFont": "Rozha+One"
+    },
+    "verseDevanagari": {
+      "fontFamily": "'Laila', 'Noto Serif Devanagari', serif",
+      "googleFont": "Laila:wght@400;500;600;700",
+      "fontSizeRangePx": [
+        46,
+        50
+      ]
+    },
+    "cinematicSerif": {
+      "fontFamily": "'Cinzel', 'Playfair Display', Georgia, serif",
+      "googleFont": "Cinzel:wght@400;500;600"
+    }
+  },
+  "globalEffects": {
+    "filmGrain": {
+      "enabled": false
+    },
+    "dustParticles": {
+      "enabled": false
+    },
+    "foregroundBlurredFoliage": {
+      "enabled": false
+    },
+    "shiningJugnus": {
+      "enabled": true,
+      "mode": "moonlit-jugnus",
+      "count": 6,
+      "blendMode": "screen",
+      "coreColor": "#FFF8DC",
+      "haloColors": [
+        "rgba(254, 240, 138, 0.52)",
+        "rgba(245, 180, 60, 0.16)",
+        "rgba(245, 180, 60, 0)"
+      ],
+      "sizePxRange": [
+        2,
+        4.5
+      ],
+      "daylightSuppression": false,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    },
+    "driftingLeavesAndPetals": {
+      "enabled": true,
+      "count": 4,
+      "types": [
+        "lotus-petal"
+      ],
+      "colors": [
+        "#FDE68A",
+        "#E2E8F0"
+      ],
+      "opacityRange": [
+        0.16,
+        0.28
+      ],
+      "noGiantBlobs": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    }
+  },
+  "audio": {
+    "primaryTrack": {
+      "path": "public/audio/albums/hari-gun-ga-lay.mp3",
+      "trackStartOffsetSeconds": 0,
+      "timelineStartSeconds": 3.4,
+      "timelineEndSeconds": 244.7,
+      "gain": 0.94,
+      "fadeInSeconds": 0.35,
+      "fadeOutSeconds": 1.8
+    }
+  },
+  "cues": [
+    {
+      "id": "cue-01",
+      "startSec": 20.66,
+      "endSec": 28.16,
+      "devanagari": "करनी कर ले हर गुन गाले\nएक दिन धोखे में लुट जा"
+    },
+    {
+      "id": "cue-02",
+      "startSec": 28.34,
+      "endSec": 37.34,
+      "devanagari": "करनी कर ले हर गुनगाले\nएक दिन धोखे में लुट जा"
+    },
+    {
+      "id": "cue-03",
+      "startSec": 48.66,
+      "endSec": 56.16,
+      "devanagari": "यह संसार रैन का सुपना\nयहां नहीं कोई है अपना"
+    },
+    {
+      "id": "cue-04",
+      "startSec": 56.52,
+      "endSec": 65.52,
+      "devanagari": "बंदे तेरी जूठी कल्पना\nअगिन माही जरी जाए"
+    },
+    {
+      "id": "cue-05",
+      "startSec": 69.48,
+      "endSec": 78.48,
+      "devanagari": "करनी कर ले हर गुन गाले\nएक दिन धोखे में लुटते जाए"
+    },
+    {
+      "id": "cue-06",
+      "startSec": 89.18,
+      "endSec": 96.68,
+      "devanagari": "माया में लिप्ट्याओ तू\nबंदा अब तो चेत आँख के अंधा"
+    },
+    {
+      "id": "cue-07",
+      "startSec": 97.52,
+      "endSec": 106.52,
+      "devanagari": "आवे गो जब जमकाओ\nफंदा हाथ पसारे जार"
+    },
+    {
+      "id": "cue-08",
+      "startSec": 108.86,
+      "endSec": 117.86,
+      "devanagari": "करनी कर ले हर गुनगा ले\nएक दिन धूखे में लुक जाए"
+    },
+    {
+      "id": "cue-09",
+      "startSec": 129.18,
+      "endSec": 136.68,
+      "devanagari": "जिस मालिक ने पैदा कीया,\nउसका नाम कभी ना लिया,"
+    },
+    {
+      "id": "cue-10",
+      "startSec": 137.79,
+      "endSec": 146.79,
+      "devanagari": "भूखे को भोजन नहीं दिया,\nअन्त समय पछिताय ॥"
+    },
+    {
+      "id": "cue-11",
+      "startSec": 154.28,
+      "endSec": 161.78,
+      "devanagari": "करनी कर ले हर गुन गाले\nएक दिन धोखे में लुट जा"
+    },
+    {
+      "id": "cue-12",
+      "startSec": 164.06,
+      "endSec": 173.06,
+      "devanagari": "तू तू जाने यह घर के मेरे\nसिगरे बैरी बने जाए तेरे"
+    },
+    {
+      "id": "cue-13",
+      "startSec": 184.22,
+      "endSec": 191.72,
+      "devanagari": "चंद्र सखी भज पाल क्रिशन\nछामी हरी चर्णन चितलाए"
+    },
+    {
+      "id": "cue-14",
+      "startSec": 193.94,
+      "endSec": 202.94,
+      "devanagari": "करनी कर ले हरी गुनगाए\nएक दिन धोखे में लुप जाए"
+    },
+    {
+      "id": "cue-15",
+      "startSec": 205.52,
+      "endSec": 214.52,
+      "devanagari": "हरी गुन गाले,\nहरी जन गाले, हरी जन चितना"
+    },
+    {
+      "id": "cue-16",
+      "startSec": 235.52,
+      "endSec": 239.73,
+      "devanagari": "हुआ हुआ हुआ है"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-1-official-logo-intro",
+      "index": 1,
+      "startSeconds": 0,
+      "endSeconds": 3.8,
+      "background": {
+        "type": "pure-void-black",
+        "color": "#000000"
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 220,
+        "position": "center",
+        "offsetY": -72
+      },
+      "introParticles": {
+        "sweepInSeconds": [
+          0.65,
+          1.85
+        ],
+        "disperseOutSeconds": [
+          2.75,
+          3.8
+        ],
+        "colors": [
+          "#FFFBE6",
+          "#E8C97E",
+          "#C59B43"
+        ]
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkLatin",
+          "text": "VRINDOPNISHAD",
+          "font": "cinematicSerif",
+          "fontSizePx": 60,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 0.7,
+          "exitAtSeconds": 3.65
+        },
+        {
+          "role": "brandMottoDevanagari",
+          "text": "वृन्दावन नित्य निकुंज रस",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "color": "rgba(231, 213, 180, 0.82)",
+          "enterAtSeconds": 1.15,
+          "exitAtSeconds": 3.65
+        }
+      ]
+    },
+    {
+      "id": "scene-2-4k-river-ghat-bluehour",
+      "index": 2,
+      "startSeconds": 3.3,
+      "endSeconds": 63.5,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/uhd/4k-river-ghat-bluehour.webp",
+        "objectPosition": "50% 30%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(6,13,34,0.58) 0%, rgba(6,13,34,0.28) 52%, rgba(6,13,34,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "creditLabel",
+          "text": "श्री चन्द्रसखी जी",
+          "font": "verseDevanagari",
+          "fontSizePx": 24,
+          "fontWeight": 600,
+          "color": "#E8C97E",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.1,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "creditName",
+          "text": "हरि गुन गा लै • ध्वनिक भक्ति संस्करण • राग भैरवी",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "fontWeight": 600,
+          "color": "#F2EEE4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.35,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "lyric-1",
+          "text": "करनी कर ले हर गुन गाले\nएक दिन धोखे में लुट जा",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F2EEE4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 20.66,
+          "exitAtSeconds": 28.16
+        },
+        {
+          "role": "lyric-2",
+          "text": "करनी कर ले हर गुनगाले\nएक दिन धोखे में लुट जा",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F2EEE4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 28.34,
+          "exitAtSeconds": 37.34
+        },
+        {
+          "role": "lyric-3",
+          "text": "यह संसार रैन का सुपना\nयहां नहीं कोई है अपना",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F2EEE4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 48.66,
+          "exitAtSeconds": 56.16
+        },
+        {
+          "role": "lyric-4",
+          "text": "बंदे तेरी जूठी कल्पना\nअगिन माही जरी जाए",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F2EEE4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 56.52,
+          "exitAtSeconds": 63.35
+        }
+      ]
+    },
+    {
+      "id": "scene-3-4k-ganga-aarti-brass",
+      "index": 3,
+      "startSeconds": 62.3,
+      "endSeconds": 123.7,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/uhd/4k-ganga-aarti-brass.webp",
+        "objectPosition": "50% 25%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(6,13,34,0.58) 0%, rgba(6,13,34,0.28) 52%, rgba(6,13,34,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "करनी कर ले हर गुन गाले\nएक दिन धोखे में लुटते जाए",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 69.48,
+          "exitAtSeconds": 78.48
+        },
+        {
+          "role": "lyric-2",
+          "text": "माया में लिप्ट्याओ तू\nबंदा अब तो चेत आँख के अंधा",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 89.18,
+          "exitAtSeconds": 96.68
+        },
+        {
+          "role": "lyric-3",
+          "text": "आवे गो जब जमकाओ\nफंदा हाथ पसारे जार",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 97.52,
+          "exitAtSeconds": 106.52
+        },
+        {
+          "role": "lyric-4",
+          "text": "करनी कर ले हर गुनगा ले\nएक दिन धूखे में लुक जाए",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 108.86,
+          "exitAtSeconds": 117.86
+        }
+      ]
+    },
+    {
+      "id": "scene-4-pin-krishna-twilight-glow",
+      "index": 4,
+      "startSeconds": 122.5,
+      "endSeconds": 183.9,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-krishna-twilight-glow.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(6,13,34,0.58) 0%, rgba(6,13,34,0.28) 52%, rgba(6,13,34,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "जिस मालिक ने पैदा कीया,\nउसका नाम कभी ना लिया,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF3E2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 129.18,
+          "exitAtSeconds": 136.68
+        },
+        {
+          "role": "lyric-2",
+          "text": "भूखे को भोजन नहीं दिया,\nअन्त समय पछिताय ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF3E2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 137.79,
+          "exitAtSeconds": 146.79
+        },
+        {
+          "role": "lyric-3",
+          "text": "करनी कर ले हर गुन गाले\nएक दिन धोखे में लुट जा",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF3E2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 154.28,
+          "exitAtSeconds": 161.78
+        },
+        {
+          "role": "lyric-4",
+          "text": "तू तू जाने यह घर के मेरे\nसिगरे बैरी बने जाए तेरे",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF3E2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 164.06,
+          "exitAtSeconds": 173.06
+        }
+      ]
+    },
+    {
+      "id": "scene-5-4k-clay-diyas-dark",
+      "index": 5,
+      "startSeconds": 182.7,
+      "endSeconds": 244.7,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/uhd/4k-clay-diyas-dark.webp",
+        "objectPosition": "50% 35%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "right",
+        "rightPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(6,13,34,0.58) 0%, rgba(6,13,34,0.28) 52%, rgba(6,13,34,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "चंद्र सखी भज पाल क्रिशन\nछामी हरी चर्णन चितलाए",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 184.22,
+          "exitAtSeconds": 191.72
+        },
+        {
+          "role": "lyric-2",
+          "text": "करनी कर ले हरी गुनगाए\nएक दिन धोखे में लुप जाए",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 193.94,
+          "exitAtSeconds": 202.94
+        },
+        {
+          "role": "lyric-3",
+          "text": "हरी गुन गाले,\nहरी जन गाले, हरी जन चितना",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 205.52,
+          "exitAtSeconds": 214.52
+        },
+        {
+          "role": "lyric-4",
+          "text": "हुआ हुआ हुआ है",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 235.52,
+          "exitAtSeconds": 239.73
+        }
+      ]
+    },
+    {
+      "id": "scene-6-clean-bhav-outro",
+      "index": 6,
+      "startSeconds": 244.1,
+      "endSeconds": 249.9,
+      "watermarkColor": "#E8C97E",
+      "background": {
+        "type": "serene-outro-void",
+        "color": "#060812",
+        "softBokehImage": {
+          "path": "scratch/production-videos/assets/uhd/4k-clay-diyas-dark.webp",
+          "opacity": 0.16,
+          "blurPx": 26,
+          "brightness": 0.5
+        }
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 150,
+        "position": "center",
+        "offsetY": -110
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkDevanagari",
+          "text": "वृन्दोपनिषद्",
+          "font": "displayDevanagari",
+          "fontSizePx": 92,
+          "color": "#FFFDF9",
+          "enterAtSeconds": 245.3
+        },
+        {
+          "role": "domainLine",
+          "text": "BHAV.VRINDOPNISHAD.IN",
+          "font": "cinematicSerif",
+          "fontSizePx": 26,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 245.9
+        }
+      ]
+    }
+  ]
+}

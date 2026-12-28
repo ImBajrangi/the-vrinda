@@ -1,0 +1,122 @@
+{
+  "slug": "braj-chaurasi-kos-doha-garland-chorus",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 259.14,
+  "alignedAt": "2026-12-25T13:12:35.307Z",
+  "cueCount": 16,
+  "canonicalMatchCount": 16,
+  "cues": [
+    {
+      "startSec": 16.4,
+      "endSec": 23.9,
+      "devanagari": "ब्रज चौरासी कोस में चार ग्राम निजधाम।",
+      "matchedCanonical": true,
+      "similarity": 0.94
+    },
+    {
+      "startSec": 24.27,
+      "endSec": 33.27,
+      "devanagari": "वृंदावन अरु मधुपुरी बरसानो नंद गांम॥",
+      "matchedCanonical": true,
+      "similarity": 0.94
+    },
+    {
+      "startSec": 37.07,
+      "endSec": 46.07,
+      "devanagari": "ब्रज चौरासी कोस में चार ग्राम निजधाम।",
+      "matchedCanonical": true,
+      "similarity": 0.88
+    },
+    {
+      "startSec": 49.07,
+      "endSec": 58.07,
+      "devanagari": "वृंदावन अरु मधुपुरी बरसानो नंद गांम॥",
+      "matchedCanonical": true,
+      "similarity": 0.97
+    },
+    {
+      "startSec": 62.26,
+      "endSec": 71.26,
+      "devanagari": "ब्रजबासिन को प्राण धन, बरसानो निज धाम।",
+      "matchedCanonical": true,
+      "similarity": 0.91
+    },
+    {
+      "startSec": 74.25,
+      "endSec": 83.25,
+      "devanagari": "शोभा चमकत महल की, सुन्दर सुखद ललाम॥",
+      "matchedCanonical": true,
+      "similarity": 1.03
+    },
+    {
+      "startSec": 105.2,
+      "endSec": 112.63,
+      "devanagari": "प्रेम धाम वृन्दाविपिन, मध्य मधुर वर जोर।",
+      "matchedCanonical": true,
+      "similarity": 0.94
+    },
+    {
+      "startSec": 112.75,
+      "endSec": 121.75,
+      "devanagari": "सरिता रस सिंगार की, जगमगात चहुँ ओर॥",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 125.04,
+      "endSec": 134.04,
+      "devanagari": "प्रेम धाम वृन्दाविपिन, मध्य मधुर वर जोर।",
+      "matchedCanonical": true,
+      "similarity": 0.88
+    },
+    {
+      "startSec": 136.75,
+      "endSec": 145.75,
+      "devanagari": "सरिता रस सिंगार की, जगमगात चहुँ ओर॥",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 170.08,
+      "endSec": 177.58,
+      "devanagari": "वाँह-विहारी की गहों, बसों विहारी धाम।",
+      "matchedCanonical": true,
+      "similarity": 1.03
+    },
+    {
+      "startSec": 179.1,
+      "endSec": 188.1,
+      "devanagari": "दरस विहारी के करों, रटों विहारी नाम॥",
+      "matchedCanonical": true,
+      "similarity": 1.03
+    },
+    {
+      "startSec": 192.03,
+      "endSec": 201.03,
+      "devanagari": "वाँह-विहारी की गहों, बसों विहारी धाम।",
+      "matchedCanonical": true,
+      "similarity": 0.8
+    },
+    {
+      "startSec": 204.13,
+      "endSec": 213.13,
+      "devanagari": "दरस विहारी के करों, रटों विहारी नाम॥",
+      "matchedCanonical": true,
+      "similarity": 1.02
+    },
+    {
+      "startSec": 217.22,
+      "endSec": 226.22,
+      "devanagari": "ब्रज चौरासी कोस में चार ग्राम निजधाम।",
+      "matchedCanonical": true,
+      "similarity": 0.88
+    },
+    {
+      "startSec": 229.54,
+      "endSec": 238.54,
+      "devanagari": "वृंदावन अरु मधुपुरी बरसानो नंद गांम॥",
+      "matchedCanonical": true,
+      "similarity": 0.97
+    }
+  ]
+}

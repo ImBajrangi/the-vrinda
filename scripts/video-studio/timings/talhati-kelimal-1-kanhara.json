@@ -1,0 +1,136 @@
+{
+  "slug": "talhati-kelimal-1-kanhara",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 165.68,
+  "alignedAt": "2026-12-24T15:48:36.923Z",
+  "cueCount": 18,
+  "canonicalMatchCount": 17,
+  "cues": [
+    {
+      "startSec": 8.06,
+      "endSec": 15.56,
+      "devanagari": "माई री सहज जोरी प्रगट भई ।",
+      "matchedCanonical": true,
+      "similarity": 0.92
+    },
+    {
+      "startSec": 24.08,
+      "endSec": 31.58,
+      "devanagari": "माई री सहज जोरी प्रगट भई ।",
+      "matchedCanonical": true,
+      "similarity": 0.74
+    },
+    {
+      "startSec": 32.42,
+      "endSec": 41.42,
+      "devanagari": "जु रंग की गौर स्याम घन दामिनि जैसें ॥",
+      "matchedCanonical": true,
+      "similarity": 0.93
+    },
+    {
+      "startSec": 50.24,
+      "endSec": 57.74,
+      "devanagari": "जु रंग की गौर स्याम घन दामिनि जैसें ॥",
+      "matchedCanonical": true,
+      "similarity": 0.81
+    },
+    {
+      "startSec": 58.64,
+      "endSec": 61.34,
+      "devanagari": "माई री सहज जोरी प्रगट भई ।",
+      "matchedCanonical": true,
+      "similarity": 0.87
+    },
+    {
+      "startSec": 65.13,
+      "endSec": 74.13,
+      "devanagari": "प्रथमहूँ हुती अबहूँ आगे हूँ रहिहै न टरिहै तैसें ।",
+      "matchedCanonical": true,
+      "similarity": 0.89
+    },
+    {
+      "startSec": 74.78,
+      "endSec": 76.16,
+      "devanagari": "प्रथमहूँ हुती अबहूँ आगे हूँ रहिहै न टरिहै तैसें ।",
+      "matchedCanonical": true,
+      "similarity": 0.76
+    },
+    {
+      "startSec": 76.28,
+      "endSec": 85.28,
+      "devanagari": "अंग अंग की उजराई सुघराई चतुराई सुंदरता ऐसें ॥",
+      "matchedCanonical": true,
+      "similarity": 0.89
+    },
+    {
+      "startSec": 87.08,
+      "endSec": 95.58,
+      "devanagari": "माई री सहज जोरी प्रगट भई ।",
+      "matchedCanonical": true,
+      "similarity": 0.74
+    },
+    {
+      "startSec": 95.7,
+      "endSec": 104.7,
+      "devanagari": "माई री सहज जोरी प्रगट भई ।",
+      "matchedCanonical": true,
+      "similarity": 0.77
+    },
+    {
+      "startSec": 106.52,
+      "endSec": 115.52,
+      "devanagari": "श्रीहरिदास के स्वामी स्यामा कुंजबिहारी सम वैस वैसें ।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 117.36,
+      "endSec": 118.7,
+      "devanagari": "श्रीहरिदास के स्वामी स्यामा कुंजबिहारी सम वैस वैसें ।",
+      "matchedCanonical": true,
+      "similarity": 0.76
+    },
+    {
+      "startSec": 118.82,
+      "endSec": 127.82,
+      "devanagari": "श्रीहरिदास के स्वामी स्यामा कुंजबिहारी सम वैस वैसें ।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 128.24,
+      "endSec": 129.56,
+      "devanagari": "श्रीहरिदास के स्वामी स्यामा कुंजबिहारी सम वैस वैसें ।",
+      "matchedCanonical": true,
+      "similarity": 0.76
+    },
+    {
+      "startSec": 129.68,
+      "endSec": 138.24,
+      "devanagari": "माई री सहज जोरी प्रगट भई ॥",
+      "matchedCanonical": true,
+      "similarity": 0.63
+    },
+    {
+      "startSec": 138.36,
+      "endSec": 147.36,
+      "devanagari": "माई री सहज जोरी प्रगट भई ।",
+      "matchedCanonical": true,
+      "similarity": 0.57
+    },
+    {
+      "startSec": 149.06,
+      "endSec": 158.06,
+      "devanagari": "माई री सहज जोरी प्रगट भई ।",
+      "matchedCanonical": true,
+      "similarity": 0.57
+    },
+    {
+      "startSec": 159.91,
+      "endSec": 161.31,
+      "devanagari": "झाल",
+      "matchedCanonical": false,
+      "similarity": 0.06
+    }
+  ]
+}

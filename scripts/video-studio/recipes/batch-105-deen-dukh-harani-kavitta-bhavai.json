@@ -1,0 +1,661 @@
+{
+  "project": "batch-deen-dukh-harani-kavitta-bhavai",
+  "mood": "barsana_sandhya",
+  "alignmentSource": "whisper-cpp-large-v3-turbo-metal",
+  "title": "वृन्दोपनिषद् — दीन दुख हरनी (कवित्त भवई)",
+  "brand": {
+    "nameDevanagari": "वृन्दोपनिषद्",
+    "nameLatin": "VRINDOPNISHAD",
+    "motto": "वृन्दावन नित्य निकुंज रस",
+    "url": "BHAV.VRINDOPNISHAD.IN",
+    "officialLogoPath": "public/assets/icons/official-logo.svg"
+  },
+  "specs": {
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": "16:9",
+    "anamorphicLetterbox": {
+      "enabled": false,
+      "barHeightPx": 0,
+      "activeWidth": 1920,
+      "activeHeight": 1080,
+      "barColor": "#000000"
+    },
+    "fps": 24,
+    "durationSeconds": 185.1,
+    "totalFrames": 4442,
+    "cinemaStyle": "poetic-silk",
+    "ragaWhisper": "राग देश-सोरठ • श्री लाल बलबीर जी · ब्रज के कवित्त",
+    "watermark": {
+      "logoPath": "public/assets/icons/official-logo.svg",
+      "text": "वृन्दोपनिषद्",
+      "position": "top-left-inside-active-frame",
+      "borderless": true,
+      "topPx": 32,
+      "leftPx": 40,
+      "inkColorOnLight": "#241914",
+      "inkColorOnDark": "#FFF4E0",
+      "opacity": 0.62,
+      "alwaysVisibleOnScenes": true
+    }
+  },
+  "typography": {
+    "displayDevanagari": {
+      "fontFamily": "'Rozha One', 'Noto Serif Devanagari', serif",
+      "googleFont": "Rozha+One"
+    },
+    "verseDevanagari": {
+      "fontFamily": "'Laila', 'Noto Serif Devanagari', serif",
+      "googleFont": "Laila:wght@400;500;600;700",
+      "fontSizeRangePx": [
+        46,
+        50
+      ]
+    },
+    "cinematicSerif": {
+      "fontFamily": "'Cinzel', 'Playfair Display', Georgia, serif",
+      "googleFont": "Cinzel:wght@400;500;600"
+    }
+  },
+  "globalEffects": {
+    "filmGrain": {
+      "enabled": false
+    },
+    "dustParticles": {
+      "enabled": false
+    },
+    "foregroundBlurredFoliage": {
+      "enabled": false
+    },
+    "shiningJugnus": {
+      "enabled": true,
+      "mode": "subtle-screen-glints",
+      "count": 5,
+      "blendMode": "screen",
+      "coreColor": "#FFF8DC",
+      "haloColors": [
+        "rgba(254, 240, 138, 0.52)",
+        "rgba(245, 180, 60, 0.16)",
+        "rgba(245, 180, 60, 0)"
+      ],
+      "sizePxRange": [
+        2,
+        4.5
+      ],
+      "daylightSuppression": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    },
+    "driftingLeavesAndPetals": {
+      "enabled": true,
+      "count": 4,
+      "types": [
+        "lotus-petal"
+      ],
+      "colors": [
+        "#F9A8D4",
+        "#FDE2E4"
+      ],
+      "opacityRange": [
+        0.16,
+        0.28
+      ],
+      "noGiantBlobs": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    }
+  },
+  "audio": {
+    "primaryTrack": {
+      "path": "public/audio/rasik-sant-mahamilan/w9-05-deen-dukh-harani-kavitta-bhavai.mp3",
+      "trackStartOffsetSeconds": 0,
+      "timelineStartSeconds": 3.4,
+      "timelineEndSeconds": 179.9,
+      "gain": 0.94,
+      "fadeInSeconds": 0.35,
+      "fadeOutSeconds": 1.8
+    }
+  },
+  "cues": [
+    {
+      "id": "cue-01",
+      "startSec": 23.25,
+      "endSec": 30.75,
+      "devanagari": "दीन दुख हरनी तू वेदन\nमें वरनी तू, आनन्द की\nकरनी दरनी यम फाँसनी।"
+    },
+    {
+      "id": "cue-02",
+      "startSec": 33.58,
+      "endSec": 42.29,
+      "devanagari": "लिए नियम फासली, दास जन\nतारण तू, सोक गन गारण तू,"
+    },
+    {
+      "id": "cue-03",
+      "startSec": 44.42,
+      "endSec": 53.21,
+      "devanagari": "दुष्ट दल मारण, उजय आजन\nआसली, बल बीर करता तू, घट"
+    },
+    {
+      "id": "cue-04",
+      "startSec": 55.66,
+      "endSec": 60.58,
+      "devanagari": "घट बरता तू,\nसुभ काज सरता तू,"
+    },
+    {
+      "id": "cue-05",
+      "startSec": 61.52,
+      "endSec": 70.52,
+      "devanagari": "सदां सुखरासनी तू\nसंपत्ति प्रकासनी मो,\nपातक बिनास राधे"
+    },
+    {
+      "id": "cue-06",
+      "startSec": 72.77,
+      "endSec": 81.77,
+      "devanagari": "मैं तो हूँ पतित आप पावन\nपतित नाथ, करुणा निधान\nहो तो करुणा करोईगे।"
+    },
+    {
+      "id": "cue-07",
+      "startSec": 83.05,
+      "endSec": 86.52,
+      "devanagari": "मैं तो हूँ पतित आप पावन\nपतित नाथ, करुणा निधान\nहो तो करुणा करोईगे।"
+    },
+    {
+      "id": "cue-08",
+      "startSec": 104.86,
+      "endSec": 112.36,
+      "devanagari": "मैं तो हूँ पतित आप पावन\nपतित नाथ, करुणा निधान\nहो तो करुणा करोईगे।"
+    },
+    {
+      "id": "cue-09",
+      "startSec": 112.67,
+      "endSec": 115.4,
+      "devanagari": "पातक हरोईगे"
+    },
+    {
+      "id": "cue-10",
+      "startSec": 115.52,
+      "endSec": 124.52,
+      "devanagari": "मैं तो महादीन आप, दीन\nबंधु दीनानात, दीन बंधु हो"
+    },
+    {
+      "id": "cue-11",
+      "startSec": 125.93,
+      "endSec": 130.14,
+      "devanagari": "तो दया, जीय में धरोई गे"
+    },
+    {
+      "id": "cue-12",
+      "startSec": 130.26,
+      "endSec": 139.26,
+      "devanagari": "मैं तो हूँ गरीब आप, तारक\nगरीब बनके, तारक गरीब हो"
+    },
+    {
+      "id": "cue-13",
+      "startSec": 141.17,
+      "endSec": 144.66,
+      "devanagari": "तो विरद बरोई गे"
+    },
+    {
+      "id": "cue-14",
+      "startSec": 144.78,
+      "endSec": 153.78,
+      "devanagari": "मेरी करणी पै कच्छो मुकर\nनकाज कान करुणा निधान हो"
+    },
+    {
+      "id": "cue-15",
+      "startSec": 156.08,
+      "endSec": 159.46,
+      "devanagari": "तो करुणा करो इगे"
+    },
+    {
+      "id": "cue-16",
+      "startSec": 159.58,
+      "endSec": 166.46,
+      "devanagari": "सदां सुखरासनी तू\nसंपत्ति प्रकासनी मो,\nपातक बिनास राधे"
+    },
+    {
+      "id": "cue-17",
+      "startSec": 166.58,
+      "endSec": 173.98,
+      "devanagari": "सदां सुखरासनी तू\nसंपत्ति प्रकासनी मो,\nपातक बिनास राधे"
+    },
+    {
+      "id": "cue-18",
+      "startSec": 174.94,
+      "endSec": 178.75,
+      "devanagari": "प्रच्ट प्रच्ट प्रच्ट"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-1-official-logo-intro",
+      "index": 1,
+      "startSeconds": 0,
+      "endSeconds": 3.8,
+      "background": {
+        "type": "pure-void-black",
+        "color": "#000000"
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 220,
+        "position": "center",
+        "offsetY": -72
+      },
+      "introParticles": {
+        "sweepInSeconds": [
+          0.65,
+          1.85
+        ],
+        "disperseOutSeconds": [
+          2.75,
+          3.8
+        ],
+        "colors": [
+          "#FFFBE6",
+          "#E8C97E",
+          "#C59B43"
+        ]
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkLatin",
+          "text": "VRINDOPNISHAD",
+          "font": "cinematicSerif",
+          "fontSizePx": 60,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 0.7,
+          "exitAtSeconds": 3.65
+        },
+        {
+          "role": "brandMottoDevanagari",
+          "text": "वृन्दावन नित्य निकुंज रस",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "color": "rgba(231, 213, 180, 0.82)",
+          "enterAtSeconds": 1.15,
+          "exitAtSeconds": 3.65
+        }
+      ]
+    },
+    {
+      "id": "scene-2-pin-b4-narasimha-hanuman-steps",
+      "index": 2,
+      "startSeconds": 3.3,
+      "endSeconds": 47.3,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b4-narasimha-hanuman-steps.webp",
+        "objectPosition": "50% 20%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "creditLabel",
+          "text": "श्री लाल बलबीर जी · ब्रज के कवित्त",
+          "font": "verseDevanagari",
+          "fontSizePx": 24,
+          "fontWeight": 600,
+          "color": "#E8C97E",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.1,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "creditName",
+          "text": "दीन दुख हरनी (कवित्त भवई) • राग देश-सोरठ",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "fontWeight": 600,
+          "color": "#FFF4E0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.35,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "lyric-1",
+          "text": "दीन दुख हरनी तू वेदन\nमें वरनी तू, आनन्द की\nकरनी दरनी यम फाँसनी।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4E0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 23.25,
+          "exitAtSeconds": 30.75
+        },
+        {
+          "role": "lyric-2",
+          "text": "लिए नियम फासली, दास जन\nतारण तू, सोक गन गारण तू,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4E0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 33.58,
+          "exitAtSeconds": 42.29
+        }
+      ]
+    },
+    {
+      "id": "scene-3-radiant-radha-lotus",
+      "index": 3,
+      "startSeconds": 46.1,
+      "endSeconds": 91.3,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/radiant-radha-lotus.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "दुष्ट दल मारण, उजय आजन\nआसली, बल बीर करता तू, घट",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F5EFE2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 46.25,
+          "exitAtSeconds": 53.21
+        },
+        {
+          "role": "lyric-2",
+          "text": "घट बरता तू,\nसुभ काज सरता तू,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F5EFE2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 55.66,
+          "exitAtSeconds": 60.58
+        },
+        {
+          "role": "lyric-3",
+          "text": "सदां सुखरासनी तू\nसंपत्ति प्रकासनी मो,\nपातक बिनास राधे",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F5EFE2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 61.52,
+          "exitAtSeconds": 70.52
+        },
+        {
+          "role": "lyric-4",
+          "text": "मैं तो हूँ पतित आप पावन\nपतित नाथ, करुणा निधान\nहो तो करुणा करोईगे।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F5EFE2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 72.77,
+          "exitAtSeconds": 81.77
+        },
+        {
+          "role": "lyric-5",
+          "text": "मैं तो हूँ पतित आप पावन\nपतित नाथ, करुणा निधान\nहो तो करुणा करोईगे।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F5EFE2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 83.05,
+          "exitAtSeconds": 86.52
+        }
+      ]
+    },
+    {
+      "id": "scene-4-pin-b2-radha-charan-kamal-4k",
+      "index": 4,
+      "startSeconds": 90.1,
+      "endSeconds": 135.3,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b2-radha-charan-kamal-4k.webp",
+        "objectPosition": "50% 25%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "मैं तो हूँ पतित आप पावन\nपतित नाथ, करुणा निधान\nहो तो करुणा करोईगे।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4EB",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 104.86,
+          "exitAtSeconds": 112.36
+        },
+        {
+          "role": "lyric-2",
+          "text": "पातक हरोईगे",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4EB",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 112.67,
+          "exitAtSeconds": 115.4
+        },
+        {
+          "role": "lyric-3",
+          "text": "मैं तो महादीन आप, दीन\nबंधु दीनानात, दीन बंधु हो",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4EB",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 115.52,
+          "exitAtSeconds": 124.52
+        },
+        {
+          "role": "lyric-4",
+          "text": "तो दया, जीय में धरोई गे",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4EB",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 125.93,
+          "exitAtSeconds": 130.14
+        },
+        {
+          "role": "lyric-5",
+          "text": "मैं तो हूँ गरीब आप, तारक\nगरीब बनके, तारक गरीब हो",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4EB",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 130.26,
+          "exitAtSeconds": 135.15
+        }
+      ]
+    },
+    {
+      "id": "scene-5-pin-b4-radha-sandstone-garden-arch",
+      "index": 5,
+      "startSeconds": 134.1,
+      "endSeconds": 179.9,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b4-radha-sandstone-garden-arch.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "तो विरद बरोई गे",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 141.17,
+          "exitAtSeconds": 144.66
+        },
+        {
+          "role": "lyric-2",
+          "text": "मेरी करणी पै कच्छो मुकर\nनकाज कान करुणा निधान हो",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 144.78,
+          "exitAtSeconds": 153.78
+        },
+        {
+          "role": "lyric-3",
+          "text": "तो करुणा करो इगे",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 156.08,
+          "exitAtSeconds": 159.46
+        },
+        {
+          "role": "lyric-4",
+          "text": "सदां सुखरासनी तू\nसंपत्ति प्रकासनी मो,\nपातक बिनास राधे",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 159.58,
+          "exitAtSeconds": 166.46
+        },
+        {
+          "role": "lyric-5",
+          "text": "सदां सुखरासनी तू\nसंपत्ति प्रकासनी मो,\nपातक बिनास राधे",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 166.58,
+          "exitAtSeconds": 173.98
+        },
+        {
+          "role": "lyric-6",
+          "text": "प्रच्ट प्रच्ट प्रच्ट",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 174.94,
+          "exitAtSeconds": 178.75
+        }
+      ]
+    },
+    {
+      "id": "scene-6-clean-bhav-outro",
+      "index": 6,
+      "startSeconds": 179.3,
+      "endSeconds": 185.1,
+      "watermarkColor": "#E8C97E",
+      "background": {
+        "type": "serene-outro-void",
+        "color": "#12080B",
+        "softBokehImage": {
+          "path": "scratch/production-videos/assets/pinterest-plates/pin-b4-radha-sandstone-garden-arch.webp",
+          "opacity": 0.16,
+          "blurPx": 26,
+          "brightness": 0.5
+        }
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 150,
+        "position": "center",
+        "offsetY": -110
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkDevanagari",
+          "text": "वृन्दोपनिषद्",
+          "font": "displayDevanagari",
+          "fontSizePx": 92,
+          "color": "#FFFDF9",
+          "enterAtSeconds": 180.5
+        },
+        {
+          "role": "domainLine",
+          "text": "BHAV.VRINDOPNISHAD.IN",
+          "font": "cinematicSerif",
+          "fontSizePx": 26,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 181.1
+        }
+      ]
+    }
+  ]
+}

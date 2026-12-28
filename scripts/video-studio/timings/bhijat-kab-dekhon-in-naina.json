@@ -1,0 +1,101 @@
+{
+  "slug": "bhijat-kab-dekhon-in-naina",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 196.62,
+  "alignedAt": "2026-12-25T10:28:58.377Z",
+  "cueCount": 13,
+  "canonicalMatchCount": 13,
+  "cues": [
+    {
+      "startSec": 9.82,
+      "endSec": 17.32,
+      "devanagari": "भीजत कब देखौ इन नैना।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 18.13,
+      "endSec": 27.13,
+      "devanagari": "भीजत कब देखौ इन नैना।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 37.2,
+      "endSec": 44.7,
+      "devanagari": "स्यामा जू की सुरंग चूनरी, मोहन कौ उपरैना॥",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 45.04,
+      "endSec": 51.24,
+      "devanagari": "स्यामा जू की सुरंग चूनरी, मोहन कौ उपरैना॥",
+      "matchedCanonical": true,
+      "similarity": 0.56
+    },
+    {
+      "startSec": 51.61,
+      "endSec": 60.61,
+      "devanagari": "स्यामा जू की सुरंग चूनरी, मोहन कौ उपरैना॥",
+      "matchedCanonical": true,
+      "similarity": 0.57
+    },
+    {
+      "startSec": 74.02,
+      "endSec": 81.52,
+      "devanagari": "भीजत कब देखौ इन नैना।",
+      "matchedCanonical": true,
+      "similarity": 0.69
+    },
+    {
+      "startSec": 82.14,
+      "endSec": 91.14,
+      "devanagari": "भीजत कब देखौ इन नैना।",
+      "matchedCanonical": true,
+      "similarity": 0.8
+    },
+    {
+      "startSec": 110.82,
+      "endSec": 119.82,
+      "devanagari": "जुगल किसोर कुञ्ज तर ठाड़े, जतन कियौ कछु मैंना।",
+      "matchedCanonical": true,
+      "similarity": 0.65
+    },
+    {
+      "startSec": 122.62,
+      "endSec": 129.12,
+      "devanagari": "जुगल किसोर कुञ्ज तर ठाड़े, जतन कियौ कछु मैंना।",
+      "matchedCanonical": true,
+      "similarity": 0.57
+    },
+    {
+      "startSec": 129.54,
+      "endSec": 135.48,
+      "devanagari": "जुगल किसोर कुञ्ज तर ठाड़े, जतन कियौ कछु मैंना।",
+      "matchedCanonical": true,
+      "similarity": 0.57
+    },
+    {
+      "startSec": 135.83,
+      "endSec": 144.83,
+      "devanagari": "उमड़ी घटा चहूँ दिसि श्रीभट्ट, जुरि आईं जल सैना॥",
+      "matchedCanonical": true,
+      "similarity": 0.77
+    },
+    {
+      "startSec": 165.48,
+      "endSec": 172.98,
+      "devanagari": "भीजत कब देखौ इन नैना।",
+      "matchedCanonical": true,
+      "similarity": 0.67
+    },
+    {
+      "startSec": 173.56,
+      "endSec": 182.56,
+      "devanagari": "भीजत कब देखौ इन नैना।",
+      "matchedCanonical": true,
+      "similarity": 0.84
+    }
+  ]
+}

@@ -1,0 +1,576 @@
+{
+  "project": "batch-meera-banshi-chori-duet",
+  "mood": "nikunj_yugal",
+  "alignmentSource": "whisper-cpp-large-v3-turbo-metal",
+  "title": "वृन्दोपनिषद् — श्रीराधे रानी दे डारो बंशी मोरी • युगल लीला",
+  "brand": {
+    "nameDevanagari": "वृन्दोपनिषद्",
+    "nameLatin": "VRINDOPNISHAD",
+    "motto": "वृन्दावन नित्य निकुंज रस",
+    "url": "BHAV.VRINDOPNISHAD.IN",
+    "officialLogoPath": "public/assets/icons/official-logo.svg"
+  },
+  "specs": {
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": "16:9",
+    "anamorphicLetterbox": {
+      "enabled": false,
+      "barHeightPx": 0,
+      "activeWidth": 1920,
+      "activeHeight": 1080,
+      "barColor": "#000000"
+    },
+    "fps": 24,
+    "durationSeconds": 202.3,
+    "totalFrames": 4855,
+    "cinemaStyle": "classic",
+    "ragaWhisper": "",
+    "watermark": {
+      "logoPath": "public/assets/icons/official-logo.svg",
+      "text": "वृन्दोपनिषद्",
+      "position": "top-left-inside-active-frame",
+      "borderless": true,
+      "topPx": 32,
+      "leftPx": 40,
+      "inkColorOnLight": "#241914",
+      "inkColorOnDark": "#FFF4E0",
+      "opacity": 0.62,
+      "alwaysVisibleOnScenes": true
+    }
+  },
+  "typography": {
+    "displayDevanagari": {
+      "fontFamily": "'Rozha One', 'Noto Serif Devanagari', serif",
+      "googleFont": "Rozha+One"
+    },
+    "verseDevanagari": {
+      "fontFamily": "'Laila', 'Noto Serif Devanagari', serif",
+      "googleFont": "Laila:wght@400;500;600;700",
+      "fontSizeRangePx": [
+        46,
+        50
+      ]
+    },
+    "cinematicSerif": {
+      "fontFamily": "'Cinzel', 'Playfair Display', Georgia, serif",
+      "googleFont": "Cinzel:wght@400;500;600"
+    }
+  },
+  "globalEffects": {
+    "filmGrain": {
+      "enabled": false
+    },
+    "dustParticles": {
+      "enabled": false
+    },
+    "foregroundBlurredFoliage": {
+      "enabled": false
+    },
+    "shiningJugnus": {
+      "enabled": true,
+      "mode": "subtle-screen-glints",
+      "count": 5,
+      "blendMode": "screen",
+      "coreColor": "#FFF8DC",
+      "haloColors": [
+        "rgba(254, 240, 138, 0.52)",
+        "rgba(245, 180, 60, 0.16)",
+        "rgba(245, 180, 60, 0)"
+      ],
+      "sizePxRange": [
+        2,
+        4.5
+      ],
+      "daylightSuppression": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    },
+    "driftingLeavesAndPetals": {
+      "enabled": true,
+      "count": 4,
+      "types": [
+        "lotus-petal"
+      ],
+      "colors": [
+        "#FDE68A",
+        "#E2E8F0"
+      ],
+      "opacityRange": [
+        0.16,
+        0.28
+      ],
+      "noGiantBlobs": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    }
+  },
+  "audio": {
+    "primaryTrack": {
+      "path": "public/audio/albums/meera-banshi-chori-duet.mp3",
+      "trackStartOffsetSeconds": 0,
+      "timelineStartSeconds": 3.4,
+      "timelineEndSeconds": 197.1,
+      "gain": 0.94,
+      "fadeInSeconds": 0.35,
+      "fadeOutSeconds": 1.8
+    }
+  },
+  "cues": [
+    {
+      "id": "cue-01",
+      "startSec": 25.88,
+      "endSec": 33.38,
+      "devanagari": "श्रीराधे रानी दे डारो\nबंशी मोरी, जा बंसी में\nमेरी प्राण बसत है सो"
+    },
+    {
+      "id": "cue-02",
+      "startSec": 42.96,
+      "endSec": 50.46,
+      "devanagari": "श्रीराधे रानी दे डारो\nबंशी मोरी, जा बंसी में\nमेरी प्राण बसत है सो"
+    },
+    {
+      "id": "cue-03",
+      "startSec": 63.84,
+      "endSec": 71.34,
+      "devanagari": "काहे से गाऊँ प्यारी\nकाहे से बजाऊँ, काहे से\nलाऊँ गईयाँ फेरी।"
+    },
+    {
+      "id": "cue-04",
+      "startSec": 79.59,
+      "endSec": 87.09,
+      "devanagari": "काहे से गाऊँ प्यारी\nकाहे से बजाऊँ, काहे से\nलाऊँ गईयाँ फेरी।"
+    },
+    {
+      "id": "cue-05",
+      "startSec": 87.43,
+      "endSec": 95.08,
+      "devanagari": "श्रीराधे रानी दे डारो\nबंशी मोरी, जा बंसी में\nमेरी प्राण बसत है सो"
+    },
+    {
+      "id": "cue-06",
+      "startSec": 118.84,
+      "endSec": 126.34,
+      "devanagari": "मुख से गावो कान्हा\nहाथों से बजाओ, लकुटी से\nलाओ गईयाँ घेरी।"
+    },
+    {
+      "id": "cue-07",
+      "startSec": 136.59,
+      "endSec": 145.48,
+      "devanagari": "मुख से गावो कान्हा\nहाथों से बजाओ, लकुटी से\nलाओ गईयाँ घेरी।"
+    },
+    {
+      "id": "cue-08",
+      "startSec": 146.22,
+      "endSec": 155.22,
+      "devanagari": "श्रीराधे रानी दे डारो\nबंशी मोरी, जा बंसी में\nमेरी प्राण बसत है सो"
+    },
+    {
+      "id": "cue-09",
+      "startSec": 157.93,
+      "endSec": 166.93,
+      "devanagari": "मीरा के प्रभु गिरधर नागर,\nबंसी लेकर छोरी ॥"
+    },
+    {
+      "id": "cue-10",
+      "startSec": 169.34,
+      "endSec": 170.72,
+      "devanagari": "मीरा के प्रभु गिरधर नागर,\nबंसी लेकर छोरी ॥"
+    },
+    {
+      "id": "cue-11",
+      "startSec": 170.84,
+      "endSec": 175.64,
+      "devanagari": "बन्शी ने कर छोरी"
+    },
+    {
+      "id": "cue-12",
+      "startSec": 176.11,
+      "endSec": 182.48,
+      "devanagari": "श्रीरा अधे रानी दे"
+    },
+    {
+      "id": "cue-13",
+      "startSec": 182.95,
+      "endSec": 188.06,
+      "devanagari": "दारो बन्शी मोरी"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-1-official-logo-intro",
+      "index": 1,
+      "startSeconds": 0,
+      "endSeconds": 3.8,
+      "background": {
+        "type": "pure-void-black",
+        "color": "#000000"
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 220,
+        "position": "center",
+        "offsetY": -72
+      },
+      "introParticles": {
+        "sweepInSeconds": [
+          0.65,
+          1.85
+        ],
+        "disperseOutSeconds": [
+          2.75,
+          3.8
+        ],
+        "colors": [
+          "#FFFBE6",
+          "#E8C97E",
+          "#C59B43"
+        ]
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkLatin",
+          "text": "VRINDOPNISHAD",
+          "font": "cinematicSerif",
+          "fontSizePx": 60,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 0.7,
+          "exitAtSeconds": 3.65
+        },
+        {
+          "role": "brandMottoDevanagari",
+          "text": "वृन्दावन नित्य निकुंज रस",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "color": "rgba(231, 213, 180, 0.82)",
+          "enterAtSeconds": 1.15,
+          "exitAtSeconds": 3.65
+        }
+      ]
+    },
+    {
+      "id": "scene-2-pin-yugal-monsoon-embrace",
+      "index": 2,
+      "startSeconds": 3.3,
+      "endSeconds": 51.6,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-yugal-monsoon-embrace.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "creditLabel",
+          "text": "संत मीरा बाई · ब्रज लीला युगल",
+          "font": "verseDevanagari",
+          "fontSizePx": 24,
+          "fontWeight": 600,
+          "color": "#E8C97E",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.1,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "creditName",
+          "text": "श्रीराधे रानी दे डारो बंशी मोरी • युगल लीला • राग खमाज",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "fontWeight": 600,
+          "color": "#FFF6E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.35,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "lyric-1",
+          "text": "श्रीराधे रानी दे डारो\nबंशी मोरी, जा बंसी में\nमेरी प्राण बसत है सो",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 25.88,
+          "exitAtSeconds": 33.38
+        },
+        {
+          "role": "lyric-2",
+          "text": "श्रीराधे रानी दे डारो\nबंशी मोरी, जा बंसी में\nमेरी प्राण बसत है सो",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 42.96,
+          "exitAtSeconds": 50.46
+        }
+      ]
+    },
+    {
+      "id": "scene-3-pin-radha-krishna-gouache",
+      "index": 3,
+      "startSeconds": 50.4,
+      "endSeconds": 99.9,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-radha-krishna-gouache.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "काहे से गाऊँ प्यारी\nकाहे से बजाऊँ, काहे से\nलाऊँ गईयाँ फेरी।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 63.84,
+          "exitAtSeconds": 71.34
+        },
+        {
+          "role": "lyric-2",
+          "text": "काहे से गाऊँ प्यारी\nकाहे से बजाऊँ, काहे से\nलाऊँ गईयाँ फेरी।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 79.59,
+          "exitAtSeconds": 87.09
+        },
+        {
+          "role": "lyric-3",
+          "text": "श्रीराधे रानी दे डारो\nबंशी मोरी, जा बंसी में\nमेरी प्राण बसत है सो",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 87.43,
+          "exitAtSeconds": 95.08
+        }
+      ]
+    },
+    {
+      "id": "scene-4-pin-lotus-boat-yugal",
+      "index": 4,
+      "startSeconds": 98.7,
+      "endSeconds": 148.2,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-lotus-boat-yugal.webp",
+        "objectPosition": "50% 25%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "मुख से गावो कान्हा\nहाथों से बजाओ, लकुटी से\nलाओ गईयाँ घेरी।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF7EC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 118.84,
+          "exitAtSeconds": 126.34
+        },
+        {
+          "role": "lyric-2",
+          "text": "मुख से गावो कान्हा\nहाथों से बजाओ, लकुटी से\nलाओ गईयाँ घेरी।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF7EC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 136.59,
+          "exitAtSeconds": 145.48
+        }
+      ]
+    },
+    {
+      "id": "scene-5-4k-pink-lotus-sunrise",
+      "index": 5,
+      "startSeconds": 147,
+      "endSeconds": 197.1,
+      "textTone": "dark",
+      "watermarkColor": "#241914",
+      "image": {
+        "path": "scratch/production-videos/assets/uhd/4k-pink-lotus-sunrise.webp",
+        "objectPosition": "50% 40%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(255,249,240,0.68) 0%, rgba(255,249,240,0.32) 52%, rgba(255,249,240,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "श्रीराधे रानी दे डारो\nबंशी मोरी, जा बंसी में\nमेरी प्राण बसत है सो",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2A1822",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 147.15,
+          "exitAtSeconds": 155.22
+        },
+        {
+          "role": "lyric-2",
+          "text": "मीरा के प्रभु गिरधर नागर,\nबंसी लेकर छोरी ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2A1822",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 157.93,
+          "exitAtSeconds": 166.93
+        },
+        {
+          "role": "lyric-3",
+          "text": "मीरा के प्रभु गिरधर नागर,\nबंसी लेकर छोरी ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2A1822",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 169.34,
+          "exitAtSeconds": 170.72
+        },
+        {
+          "role": "lyric-4",
+          "text": "बन्शी ने कर छोरी",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2A1822",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 170.84,
+          "exitAtSeconds": 175.64
+        },
+        {
+          "role": "lyric-5",
+          "text": "श्रीरा अधे रानी दे",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2A1822",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 176.11,
+          "exitAtSeconds": 182.48
+        },
+        {
+          "role": "lyric-6",
+          "text": "दारो बन्शी मोरी",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2A1822",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 182.95,
+          "exitAtSeconds": 188.06
+        }
+      ]
+    },
+    {
+      "id": "scene-6-clean-bhav-outro",
+      "index": 6,
+      "startSeconds": 196.5,
+      "endSeconds": 202.3,
+      "watermarkColor": "#E8C97E",
+      "background": {
+        "type": "serene-outro-void",
+        "color": "#090705",
+        "softBokehImage": {
+          "path": "scratch/production-videos/assets/uhd/4k-pink-lotus-sunrise.webp",
+          "opacity": 0.16,
+          "blurPx": 26,
+          "brightness": 0.5
+        }
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 150,
+        "position": "center",
+        "offsetY": -110
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkDevanagari",
+          "text": "वृन्दोपनिषद्",
+          "font": "displayDevanagari",
+          "fontSizePx": 92,
+          "color": "#FFFDF9",
+          "enterAtSeconds": 197.7
+        },
+        {
+          "role": "domainLine",
+          "text": "BHAV.VRINDOPNISHAD.IN",
+          "font": "cinematicSerif",
+          "fontSizePx": 26,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 198.3
+        }
+      ]
+    }
+  ]
+}

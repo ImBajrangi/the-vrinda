@@ -1,0 +1,143 @@
+{
+  "slug": "vanshi-ali-sanatkumar-radha-chalisa-stuti",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 204.91,
+  "alignedAt": "2026-12-25T16:39:29.212Z",
+  "cueCount": 19,
+  "canonicalMatchCount": 14,
+  "cues": [
+    {
+      "startSec": 15.78,
+      "endSec": 23.21,
+      "devanagari": "भक्तानानन्दसंदोहवर्द्धिनि ज्येष्ठचिन्तने, कोटिचन्द्रार्कसंहर्त्री राधिके त्वं प्रसीद मे।",
+      "matchedCanonical": true,
+      "similarity": 0.45
+    },
+    {
+      "startSec": 23.33,
+      "endSec": 32.33,
+      "devanagari": "भक्तानानन्दसंदोहवर्द्धिनि ज्येष्ठचिन्तने, कोटिचन्द्रार्कसंहर्त्री राधिके त्वं प्रसीद मे।",
+      "matchedCanonical": true,
+      "similarity": 0.56
+    },
+    {
+      "startSec": 35.9,
+      "endSec": 44.9,
+      "devanagari": "राधे राधे च कृष्णेशे कृष्णप्राणे मनोहरे, भक्तधामप्रदे देवि राधिके त्वं प्रसीद मे।",
+      "matchedCanonical": true,
+      "similarity": 0.73
+    },
+    {
+      "startSec": 47.65,
+      "endSec": 56.65,
+      "devanagari": "राधे राधे च कृष्णेशे कृष्णप्राणे मनोहरे, भक्तधामप्रदे देवि राधिके त्वं प्रसीद मे।",
+      "matchedCanonical": true,
+      "similarity": 0.68
+    },
+    {
+      "startSec": 59.54,
+      "endSec": 68.54,
+      "devanagari": "नमो नमस्तेस्तु परात्परायै राधाभिधायै निखिलाश्रयायै।",
+      "matchedCanonical": true,
+      "similarity": 0.84
+    },
+    {
+      "startSec": 71.79,
+      "endSec": 80.79,
+      "devanagari": "सक्रत्क्रनांतस्तवनामय वैतेत्वांगतिम्यांति अवप्रमुक्ताहा",
+      "matchedCanonical": false,
+      "similarity": 0.36
+    },
+    {
+      "startSec": 84.38,
+      "endSec": 91.98,
+      "devanagari": "विशोकजे भानुसुते किशोरिके, राधे स्वभक्ताभयदेति वत्सले।",
+      "matchedCanonical": true,
+      "similarity": 0.6
+    },
+    {
+      "startSec": 92.22,
+      "endSec": 98.04,
+      "devanagari": "विशोकजे भानुसुते किशोरिके, राधे स्वभक्ताभयदेति वत्सले।",
+      "matchedCanonical": true,
+      "similarity": 0.6
+    },
+    {
+      "startSec": 98.35,
+      "endSec": 107.35,
+      "devanagari": "एकात्व मेवासी गतिर मदिया, मतिर मदिया तव पादयोर्भवे,",
+      "matchedCanonical": false,
+      "similarity": 0.16
+    },
+    {
+      "startSec": 110.06,
+      "endSec": 116.04,
+      "devanagari": "मतिर मदिया तव पादयोर्भवे",
+      "matchedCanonical": false,
+      "similarity": 0.14
+    },
+    {
+      "startSec": 116.33,
+      "endSec": 125.33,
+      "devanagari": "नाना वतारस्तव देविमा मायया यो नंद सूनुस्तव पादपान्शुजह",
+      "matchedCanonical": false,
+      "similarity": 0.23
+    },
+    {
+      "startSec": 128.78,
+      "endSec": 137.78,
+      "devanagari": "लालित्य सीमा लालिता पदान्विता राधा सुसाधारण जीववत्सला",
+      "matchedCanonical": false,
+      "similarity": 0.28
+    },
+    {
+      "startSec": 150.71,
+      "endSec": 158.15,
+      "devanagari": "कीरति कुंवरी लाड़िली राधा, सुमिरत सकल मिटहिं भव बाधा।",
+      "matchedCanonical": true,
+      "similarity": 0.97
+    },
+    {
+      "startSec": 158.27,
+      "endSec": 161.54,
+      "devanagari": "कीरति कुंवरी लाड़िली राधा, सुमिरत सकल मिटहिं भव बाधा।",
+      "matchedCanonical": true,
+      "similarity": 0.41
+    },
+    {
+      "startSec": 162.05,
+      "endSec": 167.53,
+      "devanagari": "ब्रज जीवन धन राधा रानी, महिमा अमित न जाय बखानी।",
+      "matchedCanonical": true,
+      "similarity": 0.63
+    },
+    {
+      "startSec": 167.65,
+      "endSec": 173.6,
+      "devanagari": "ब्रज जीवन धन राधा रानी, महिमा अमित न जाय बखानी।",
+      "matchedCanonical": true,
+      "similarity": 0.65
+    },
+    {
+      "startSec": 173.91,
+      "endSec": 179.28,
+      "devanagari": "श्री राधा सर्वेश्वरी रसिकेश्वर धनश्याम, करहूँ निरंतर बास मैं श्री वृन्दावन धाम॥",
+      "matchedCanonical": true,
+      "similarity": 0.49
+    },
+    {
+      "startSec": 179.65,
+      "endSec": 184.95,
+      "devanagari": "श्री राधा सर्वेश्वरी रसिकेश्वर धनश्याम, करहूँ निरंतर बास मैं श्री वृन्दावन धाम॥",
+      "matchedCanonical": true,
+      "similarity": 0.42
+    },
+    {
+      "startSec": 185.07,
+      "endSec": 194.07,
+      "devanagari": "श्री राधा सर्वेश्वरी रसिकेश्वर धनश्याम, करहूँ निरंतर बास मैं श्री वृन्दावन धाम॥",
+      "matchedCanonical": true,
+      "similarity": 0.62
+    }
+  ]
+}

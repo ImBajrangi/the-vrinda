@@ -1,0 +1,136 @@
+{
+  "slug": "nand-bhawan-ko-bhusan-mai",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 226.64,
+  "alignedAt": "2026-12-25T10:20:24.355Z",
+  "cueCount": 18,
+  "canonicalMatchCount": 17,
+  "cues": [
+    {
+      "startSec": 0.85,
+      "endSec": 9.85,
+      "devanagari": "नंद भवन को भूषण माई।",
+      "matchedCanonical": true,
+      "similarity": 0.82
+    },
+    {
+      "startSec": 14.5,
+      "endSec": 23.5,
+      "devanagari": "नंद भवन को भूषण माई।",
+      "matchedCanonical": true,
+      "similarity": 0.76
+    },
+    {
+      "startSec": 28,
+      "endSec": 37,
+      "devanagari": "यशुदा को लाल, वीर हलधर को, राधारमण सदा सुखदाई॥१॥",
+      "matchedCanonical": true,
+      "similarity": 0.96
+    },
+    {
+      "startSec": 42.72,
+      "endSec": 51.72,
+      "devanagari": "यशुदा को लाल, वीर हलधर को, राधारमण सदा सुखदाई॥१॥",
+      "matchedCanonical": true,
+      "similarity": 0.9
+    },
+    {
+      "startSec": 54.57,
+      "endSec": 62.18,
+      "devanagari": "नंद भवन को भूषण माई।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 63.24,
+      "endSec": 68.54,
+      "devanagari": "नंद भवन को भूषण माई।",
+      "matchedCanonical": true,
+      "similarity": 0.76
+    },
+    {
+      "startSec": 80.36,
+      "endSec": 87.86,
+      "devanagari": "इन्द्र को इन्द्र देव देवन को, ब्रह्म को ब्रह्म अधिक अधिकाई।",
+      "matchedCanonical": true,
+      "similarity": 0.55
+    },
+    {
+      "startSec": 88.1,
+      "endSec": 97.1,
+      "devanagari": "काल को काल, ईश ईशन को, वरुण को वरुण, महा बलजाई॥२॥",
+      "matchedCanonical": true,
+      "similarity": 0.46
+    },
+    {
+      "startSec": 100.3,
+      "endSec": 109.3,
+      "devanagari": "काल को काल, ईश ईशन को, वरुण को वरुण, महा बलजाई॥२॥",
+      "matchedCanonical": true,
+      "similarity": 0.4
+    },
+    {
+      "startSec": 111.62,
+      "endSec": 117.94,
+      "devanagari": "काल को काल, ईश ईशन को, वरुण को वरुण, महा बलजाई॥२॥",
+      "matchedCanonical": true,
+      "similarity": 0.74
+    },
+    {
+      "startSec": 118.92,
+      "endSec": 126.74,
+      "devanagari": "नंद भवन को भूषण माई।",
+      "matchedCanonical": true,
+      "similarity": 0.96
+    },
+    {
+      "startSec": 127.85,
+      "endSec": 133.31,
+      "devanagari": "नंद भवन को भूषण माई।",
+      "matchedCanonical": true,
+      "similarity": 0.96
+    },
+    {
+      "startSec": 146.15,
+      "endSec": 155.15,
+      "devanagari": "शिव को धन, संतन को सरबस, महिमा वेद पुराणन गाई।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 158.59,
+      "endSec": 167.59,
+      "devanagari": "नंददास को जीवन गिरिधर, गोकुल मंडन कुंवर कन्हाई॥३॥",
+      "matchedCanonical": true,
+      "similarity": 0.55
+    },
+    {
+      "startSec": 171.1,
+      "endSec": 176.57,
+      "devanagari": "नंददास को जीवन गिरिधर, गोकुल मंडन कुंवर कन्हाई॥३॥",
+      "matchedCanonical": true,
+      "similarity": 0.49
+    },
+    {
+      "startSec": 177.92,
+      "endSec": 186.92,
+      "devanagari": "नंद भवन को भूषण माई।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 210.74,
+      "endSec": 218.24,
+      "devanagari": "नंद भवन को भूषण माई।",
+      "matchedCanonical": true,
+      "similarity": 0.8
+    },
+    {
+      "startSec": 222.51,
+      "endSec": 226.08,
+      "devanagari": "झाल झाल झाल झाल झाल झाल झाल",
+      "matchedCanonical": false,
+      "similarity": 0.06
+    }
+  ]
+}

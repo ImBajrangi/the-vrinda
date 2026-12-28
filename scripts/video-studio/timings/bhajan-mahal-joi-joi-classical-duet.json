@@ -1,0 +1,143 @@
+{
+  "slug": "bhajan-mahal-joi-joi-classical-duet",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 189.48,
+  "alignedAt": "2026-12-25T16:22:23.866Z",
+  "cueCount": 19,
+  "canonicalMatchCount": 11,
+  "cues": [
+    {
+      "startSec": 1.46,
+      "endSec": 10.46,
+      "devanagari": "भजन महल तें निकसत नाहिंन हरि पद प्रीति रही उर लागि।",
+      "matchedCanonical": true,
+      "similarity": 0.73
+    },
+    {
+      "startSec": 14.57,
+      "endSec": 23.57,
+      "devanagari": "भजन महल तें निकसत नाहिंन हरि पद प्रीति रही उर लागि।",
+      "matchedCanonical": true,
+      "similarity": 0.67
+    },
+    {
+      "startSec": 24.41,
+      "endSec": 31.39,
+      "devanagari": "भजन महल तें निकसत नाहिंन हरि पद प्रीति रही उर लागि।",
+      "matchedCanonical": true,
+      "similarity": 0.67
+    },
+    {
+      "startSec": 31.51,
+      "endSec": 37.7,
+      "devanagari": "कामरुक्रोध मोहमद मतसर",
+      "matchedCanonical": false,
+      "similarity": 0.25
+    },
+    {
+      "startSec": 38.12,
+      "endSec": 44.14,
+      "devanagari": "ये सब गए रसा तल भागी",
+      "matchedCanonical": false,
+      "similarity": 0.13
+    },
+    {
+      "startSec": 44.69,
+      "endSec": 53.5,
+      "devanagari": "एक छत राजना भैका हुखो नित आनंद",
+      "matchedCanonical": false,
+      "similarity": 0.14
+    },
+    {
+      "startSec": 61.42,
+      "endSec": 68.92,
+      "devanagari": "जोई-जोई प्यारौ करै सोई मोहि भावै, भावै मोहि जोई सोई-सोई करैं प्यारे।",
+      "matchedCanonical": true,
+      "similarity": 0.76
+    },
+    {
+      "startSec": 69.38,
+      "endSec": 78.38,
+      "devanagari": "जोई-जोई प्यारौ करै सोई मोहि भावै, भावै मोहि जोई सोई-सोई करैं प्यारे।",
+      "matchedCanonical": true,
+      "similarity": 0.86
+    },
+    {
+      "startSec": 88.42,
+      "endSec": 95.92,
+      "devanagari": "मोको तभावती थोर प्यारे के नैनन में प्यारों हयों",
+      "matchedCanonical": false,
+      "similarity": 0.28
+    },
+    {
+      "startSec": 96.41,
+      "endSec": 104.69,
+      "devanagari": "चाए मेरे नैनन के तारे",
+      "matchedCanonical": false,
+      "similarity": 0.23
+    },
+    {
+      "startSec": 104.81,
+      "endSec": 113.81,
+      "devanagari": "मेरे तन मन प्राण हूते प्रीतम प्रिय अपने कोटिक प्राण",
+      "matchedCanonical": false,
+      "similarity": 0.27
+    },
+    {
+      "startSec": 119.1,
+      "endSec": 124.69,
+      "devanagari": "प्रीतम मोसों हारे",
+      "matchedCanonical": false,
+      "similarity": 0.19
+    },
+    {
+      "startSec": 124.81,
+      "endSec": 133.81,
+      "devanagari": "हित हरिवंश हंस-हंसिनी साँवल-गौर, कहौ कौन करै जल-तरंगनि न्यारे।",
+      "matchedCanonical": true,
+      "similarity": 0.66
+    },
+    {
+      "startSec": 134.21,
+      "endSec": 143.21,
+      "devanagari": "हित हरिवंश हंस-हंसिनी साँवल-गौर, कहौ कौन करै जल-तरंगनि न्यारे।",
+      "matchedCanonical": true,
+      "similarity": 0.67
+    },
+    {
+      "startSec": 144.18,
+      "endSec": 153.18,
+      "devanagari": "जोई-जोई प्यारौ करै सोई मोहि भावै, भावै मोहि जोई सोई-सोई करैं प्यारे।",
+      "matchedCanonical": true,
+      "similarity": 0.69
+    },
+    {
+      "startSec": 153.81,
+      "endSec": 162.81,
+      "devanagari": "हित हरिवंश हंस-हंसिनी साँवल-गौर, कहौ कौन करै जल-तरंगनि न्यारे।",
+      "matchedCanonical": true,
+      "similarity": 0.73
+    },
+    {
+      "startSec": 165.91,
+      "endSec": 172.69,
+      "devanagari": "भजन महल तें निकसत नाहिंन हरि पद प्रीति रही उर लागि।",
+      "matchedCanonical": true,
+      "similarity": 0.86
+    },
+    {
+      "startSec": 172.81,
+      "endSec": 180.42,
+      "devanagari": "भजन महल तें निकसत नाहिंन हरि पद प्रीति रही उर लागि।",
+      "matchedCanonical": true,
+      "similarity": 0.56
+    },
+    {
+      "startSec": 183.81,
+      "endSec": 189.28,
+      "devanagari": "कर दो कर दो, कर दो, कर दो",
+      "matchedCanonical": false,
+      "similarity": 0.15
+    }
+  ]
+}

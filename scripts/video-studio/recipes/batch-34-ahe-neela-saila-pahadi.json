@@ -1,0 +1,610 @@
+{
+  "project": "batch-ahe-neela-saila-pahadi",
+  "mood": "moonlit",
+  "alignmentSource": "whisper-cpp-large-v3-turbo-metal",
+  "title": "वृन्दोपनिषद् — आहे नील शैल (सम्पूर्ण ७ पद) • राग पहाड़ी",
+  "brand": {
+    "nameDevanagari": "वृन्दोपनिषद्",
+    "nameLatin": "VRINDOPNISHAD",
+    "motto": "वृन्दावन नित्य निकुंज रस",
+    "url": "BHAV.VRINDOPNISHAD.IN",
+    "officialLogoPath": "public/assets/icons/official-logo.svg"
+  },
+  "specs": {
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": "16:9",
+    "anamorphicLetterbox": {
+      "enabled": false,
+      "barHeightPx": 0,
+      "activeWidth": 1920,
+      "activeHeight": 1080,
+      "barColor": "#000000"
+    },
+    "fps": 24,
+    "durationSeconds": 211.7,
+    "totalFrames": 5081,
+    "cinemaStyle": "classic",
+    "ragaWhisper": "",
+    "watermark": {
+      "logoPath": "public/assets/icons/official-logo.svg",
+      "text": "वृन्दोपनिषद्",
+      "position": "top-left-inside-active-frame",
+      "borderless": true,
+      "topPx": 32,
+      "leftPx": 40,
+      "inkColorOnLight": "#241914",
+      "inkColorOnDark": "#FFF4E0",
+      "opacity": 0.62,
+      "alwaysVisibleOnScenes": true
+    }
+  },
+  "typography": {
+    "displayDevanagari": {
+      "fontFamily": "'Rozha One', 'Noto Serif Devanagari', serif",
+      "googleFont": "Rozha+One"
+    },
+    "verseDevanagari": {
+      "fontFamily": "'Laila', 'Noto Serif Devanagari', serif",
+      "googleFont": "Laila:wght@400;500;600;700",
+      "fontSizeRangePx": [
+        46,
+        50
+      ]
+    },
+    "cinematicSerif": {
+      "fontFamily": "'Cinzel', 'Playfair Display', Georgia, serif",
+      "googleFont": "Cinzel:wght@400;500;600"
+    }
+  },
+  "globalEffects": {
+    "filmGrain": {
+      "enabled": false
+    },
+    "dustParticles": {
+      "enabled": false
+    },
+    "foregroundBlurredFoliage": {
+      "enabled": false
+    },
+    "shiningJugnus": {
+      "enabled": true,
+      "mode": "moonlit-jugnus",
+      "count": 6,
+      "blendMode": "screen",
+      "coreColor": "#FFF8DC",
+      "haloColors": [
+        "rgba(254, 240, 138, 0.52)",
+        "rgba(245, 180, 60, 0.16)",
+        "rgba(245, 180, 60, 0)"
+      ],
+      "sizePxRange": [
+        2,
+        4.5
+      ],
+      "daylightSuppression": false,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    },
+    "driftingLeavesAndPetals": {
+      "enabled": true,
+      "count": 4,
+      "types": [
+        "lotus-petal"
+      ],
+      "colors": [
+        "#FDE68A",
+        "#E2E8F0"
+      ],
+      "opacityRange": [
+        0.16,
+        0.28
+      ],
+      "noGiantBlobs": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    }
+  },
+  "audio": {
+    "primaryTrack": {
+      "path": "public/audio/albums/ahe-neela-saila-pahadi.mp3",
+      "trackStartOffsetSeconds": 0,
+      "timelineStartSeconds": 3.4,
+      "timelineEndSeconds": 206.5,
+      "gain": 0.94,
+      "fadeInSeconds": 0.35,
+      "fadeOutSeconds": 1.8
+    }
+  },
+  "cues": [
+    {
+      "id": "cue-01",
+      "startSec": 13.44,
+      "endSec": 20.94,
+      "devanagari": "आहे नील शइल प्रबल मत्त\nबारण, मो आरत नलिनी बनकु\nकर दलन ।"
+    },
+    {
+      "id": "cue-02",
+      "startSec": 21.94,
+      "endSec": 27.84,
+      "devanagari": "आहे नील शइल प्रबल मत्त\nबारण, मो आरत नलिनी बनकु\nकर दलन ।"
+    },
+    {
+      "id": "cue-03",
+      "startSec": 29.05,
+      "endSec": 34.29,
+      "devanagari": "गजराज चिन्ता कला थाइ\nघोर जलेण, चक्र पेषि\nनक्र नाशि उद्धारिल आपण"
+    },
+    {
+      "id": "cue-04",
+      "startSec": 35.7,
+      "endSec": 44.7,
+      "devanagari": "गजराज चिन्ता कला थाइ\nघोर जलेण, चक्र पेषि\nनक्र नाशि उद्धारिल आपण"
+    },
+    {
+      "id": "cue-05",
+      "startSec": 80.78,
+      "endSec": 88.22,
+      "devanagari": "कुरुसभा तले शुणि\nद्रौपदीर जणाण, कोटि\nबस्त्र देइ हेले लज्जा"
+    },
+    {
+      "id": "cue-06",
+      "startSec": 88.34,
+      "endSec": 94.95,
+      "devanagari": "कुरुसभा तले शुणि\nद्रौपदीर जणाण, कोटि\nबस्त्र देइ हेले लज्जा"
+    },
+    {
+      "id": "cue-07",
+      "startSec": 95.54,
+      "endSec": 101.58,
+      "devanagari": "कुरुसभा तले शुणि\nद्रौपदीर जणाण, कोटि\nबस्त्र देइ हेले लज्जा"
+    },
+    {
+      "id": "cue-08",
+      "startSec": 118.79,
+      "endSec": 127.12,
+      "devanagari": "राबाण रभाई बिभी\nशाण गला शारण"
+    },
+    {
+      "id": "cue-09",
+      "startSec": 127.71,
+      "endSec": 133.21,
+      "devanagari": "शारण संभाली तांकू\nलंके कल राजण"
+    },
+    {
+      "id": "cue-10",
+      "startSec": 134.12,
+      "endSec": 140.34,
+      "devanagari": "प्रहलाद पिता से\nजे बड़ दुष्ट दारून"
+    },
+    {
+      "id": "cue-11",
+      "startSec": 140.56,
+      "endSec": 146.78,
+      "devanagari": "प्रहलाद पिता से\nजे बड़ दुष्ट दारून"
+    },
+    {
+      "id": "cue-12",
+      "startSec": 146.9,
+      "endSec": 153.26,
+      "devanagari": "स्तम्भरू बाहारी\nताकू बिदारी लतक्षाणा"
+    },
+    {
+      "id": "cue-13",
+      "startSec": 153.38,
+      "endSec": 160.18,
+      "devanagari": "स्तम्भरू बाहारी\nताकू बिदारी लतक्षाणा"
+    },
+    {
+      "id": "cue-14",
+      "startSec": 179.67,
+      "endSec": 187.17,
+      "devanagari": "कहे सालबेग हीन जातिरे\nमुँ यबन, श्रीरंगा चरण\nतले करुअछि जणाण ॥"
+    },
+    {
+      "id": "cue-15",
+      "startSec": 188.34,
+      "endSec": 194.26,
+      "devanagari": "कहे सालबेग हीन जातिरे\nमुँ यबन, श्रीरंगा चरण\nतले करुअछि जणाण ॥"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-1-official-logo-intro",
+      "index": 1,
+      "startSeconds": 0,
+      "endSeconds": 3.8,
+      "background": {
+        "type": "pure-void-black",
+        "color": "#000000"
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 220,
+        "position": "center",
+        "offsetY": -72
+      },
+      "introParticles": {
+        "sweepInSeconds": [
+          0.65,
+          1.85
+        ],
+        "disperseOutSeconds": [
+          2.75,
+          3.8
+        ],
+        "colors": [
+          "#FFFBE6",
+          "#E8C97E",
+          "#C59B43"
+        ]
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkLatin",
+          "text": "VRINDOPNISHAD",
+          "font": "cinematicSerif",
+          "fontSizePx": 60,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 0.7,
+          "exitAtSeconds": 3.65
+        },
+        {
+          "role": "brandMottoDevanagari",
+          "text": "वृन्दावन नित्य निकुंज रस",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "color": "rgba(231, 213, 180, 0.82)",
+          "enterAtSeconds": 1.15,
+          "exitAtSeconds": 3.65
+        }
+      ]
+    },
+    {
+      "id": "scene-2-4k-jagannath-puri-night",
+      "index": 2,
+      "startSeconds": 3.3,
+      "endSeconds": 53.95,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/uhd/4k-jagannath-puri-night.webp",
+        "objectPosition": "50% 25%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(6,13,34,0.58) 0%, rgba(6,13,34,0.28) 52%, rgba(6,13,34,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "creditLabel",
+          "text": "भक्त सालबेग (जगन्नाथ पुरी परंपरा)",
+          "font": "verseDevanagari",
+          "fontSizePx": 24,
+          "fontWeight": 600,
+          "color": "#E8C97E",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.1,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "creditName",
+          "text": "आहे नील शैल (सम्पूर्ण ७ पद) • राग पहाड़ी • राग पहाड़ी",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "fontWeight": 600,
+          "color": "#F5EFE2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.35,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "lyric-1",
+          "text": "आहे नील शइल प्रबल मत्त\nबारण, मो आरत नलिनी बनकु\nकर दलन ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F5EFE2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 13.44,
+          "exitAtSeconds": 20.94
+        },
+        {
+          "role": "lyric-2",
+          "text": "आहे नील शइल प्रबल मत्त\nबारण, मो आरत नलिनी बनकु\nकर दलन ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F5EFE2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 21.94,
+          "exitAtSeconds": 27.84
+        },
+        {
+          "role": "lyric-3",
+          "text": "गजराज चिन्ता कला थाइ\nघोर जलेण, चक्र पेषि\nनक्र नाशि उद्धारिल आपण",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F5EFE2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 29.05,
+          "exitAtSeconds": 34.29
+        },
+        {
+          "role": "lyric-4",
+          "text": "गजराज चिन्ता कला थाइ\nघोर जलेण, चक्र पेषि\nनक्र नाशि उद्धारिल आपण",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F5EFE2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 35.7,
+          "exitAtSeconds": 44.7
+        }
+      ]
+    },
+    {
+      "id": "scene-3-4k-jagannath-puri-evening",
+      "index": 3,
+      "startSeconds": 52.75,
+      "endSeconds": 104.6,
+      "textTone": "dark",
+      "watermarkColor": "#241914",
+      "image": {
+        "path": "scratch/production-videos/assets/uhd/4k-jagannath-puri-evening.webp",
+        "objectPosition": "50% 35%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(255,249,240,0.68) 0%, rgba(255,249,240,0.32) 52%, rgba(255,249,240,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "कुरुसभा तले शुणि\nद्रौपदीर जणाण, कोटि\nबस्त्र देइ हेले लज्जा",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#221814",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 80.78,
+          "exitAtSeconds": 88.22
+        },
+        {
+          "role": "lyric-2",
+          "text": "कुरुसभा तले शुणि\nद्रौपदीर जणाण, कोटि\nबस्त्र देइ हेले लज्जा",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#221814",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 88.34,
+          "exitAtSeconds": 94.95
+        },
+        {
+          "role": "lyric-3",
+          "text": "कुरुसभा तले शुणि\nद्रौपदीर जणाण, कोटि\nबस्त्र देइ हेले लज्जा",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#221814",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 95.54,
+          "exitAtSeconds": 101.58
+        }
+      ]
+    },
+    {
+      "id": "scene-4-pin-yugal-moon-boat",
+      "index": 4,
+      "startSeconds": 103.4,
+      "endSeconds": 155.25,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-yugal-moon-boat.webp",
+        "objectPosition": "50% 25%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(6,13,34,0.58) 0%, rgba(6,13,34,0.28) 52%, rgba(6,13,34,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "राबाण रभाई बिभी\nशाण गला शारण",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F5EFE2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 118.79,
+          "exitAtSeconds": 127.12
+        },
+        {
+          "role": "lyric-2",
+          "text": "शारण संभाली तांकू\nलंके कल राजण",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F5EFE2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 127.71,
+          "exitAtSeconds": 133.21
+        },
+        {
+          "role": "lyric-3",
+          "text": "प्रहलाद पिता से\nजे बड़ दुष्ट दारून",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F5EFE2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 134.12,
+          "exitAtSeconds": 140.34
+        },
+        {
+          "role": "lyric-4",
+          "text": "प्रहलाद पिता से\nजे बड़ दुष्ट दारून",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F5EFE2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 140.56,
+          "exitAtSeconds": 146.78
+        },
+        {
+          "role": "lyric-5",
+          "text": "स्तम्भरू बाहारी\nताकू बिदारी लतक्षाणा",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F5EFE2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 146.9,
+          "exitAtSeconds": 153.26
+        }
+      ]
+    },
+    {
+      "id": "scene-5-4k-ganga-aarti-brass",
+      "index": 5,
+      "startSeconds": 154.05,
+      "endSeconds": 206.5,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/uhd/4k-ganga-aarti-brass.webp",
+        "objectPosition": "50% 25%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(6,13,34,0.58) 0%, rgba(6,13,34,0.28) 52%, rgba(6,13,34,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "स्तम्भरू बाहारी\nताकू बिदारी लतक्षाणा",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 154.2,
+          "exitAtSeconds": 160.18
+        },
+        {
+          "role": "lyric-2",
+          "text": "कहे सालबेग हीन जातिरे\nमुँ यबन, श्रीरंगा चरण\nतले करुअछि जणाण ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 179.67,
+          "exitAtSeconds": 187.17
+        },
+        {
+          "role": "lyric-3",
+          "text": "कहे सालबेग हीन जातिरे\nमुँ यबन, श्रीरंगा चरण\nतले करुअछि जणाण ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 188.34,
+          "exitAtSeconds": 194.26
+        }
+      ]
+    },
+    {
+      "id": "scene-6-clean-bhav-outro",
+      "index": 6,
+      "startSeconds": 205.9,
+      "endSeconds": 211.7,
+      "watermarkColor": "#E8C97E",
+      "background": {
+        "type": "serene-outro-void",
+        "color": "#060812",
+        "softBokehImage": {
+          "path": "scratch/production-videos/assets/uhd/4k-ganga-aarti-brass.webp",
+          "opacity": 0.16,
+          "blurPx": 26,
+          "brightness": 0.5
+        }
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 150,
+        "position": "center",
+        "offsetY": -110
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkDevanagari",
+          "text": "वृन्दोपनिषद्",
+          "font": "displayDevanagari",
+          "fontSizePx": 92,
+          "color": "#FFFDF9",
+          "enterAtSeconds": 207.1
+        },
+        {
+          "role": "domainLine",
+          "text": "BHAV.VRINDOPNISHAD.IN",
+          "font": "cinematicSerif",
+          "fontSizePx": 26,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 207.7
+        }
+      ]
+    }
+  ]
+}

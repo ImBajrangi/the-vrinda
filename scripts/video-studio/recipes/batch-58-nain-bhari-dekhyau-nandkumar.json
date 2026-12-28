@@ -1,0 +1,661 @@
+{
+  "project": "batch-nain-bhari-dekhyau-nandkumar",
+  "mood": "kedar_viraha",
+  "alignmentSource": "whisper-cpp-large-v3-turbo-metal",
+  "title": "वृन्दोपनिषद् — नैन भरि देख्यौ नंदकुमार • राग केदार",
+  "brand": {
+    "nameDevanagari": "वृन्दोपनिषद्",
+    "nameLatin": "VRINDOPNISHAD",
+    "motto": "वृन्दावन नित्य निकुंज रस",
+    "url": "BHAV.VRINDOPNISHAD.IN",
+    "officialLogoPath": "public/assets/icons/official-logo.svg"
+  },
+  "specs": {
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": "16:9",
+    "anamorphicLetterbox": {
+      "enabled": false,
+      "barHeightPx": 0,
+      "activeWidth": 1920,
+      "activeHeight": 1080,
+      "barColor": "#000000"
+    },
+    "fps": 24,
+    "durationSeconds": 227.3,
+    "totalFrames": 5455,
+    "cinemaStyle": "poetic-silk",
+    "ragaWhisper": "राग केदार • श्री कुम्भनदास जी",
+    "watermark": {
+      "logoPath": "public/assets/icons/official-logo.svg",
+      "text": "वृन्दोपनिषद्",
+      "position": "top-left-inside-active-frame",
+      "borderless": true,
+      "topPx": 32,
+      "leftPx": 40,
+      "inkColorOnLight": "#241914",
+      "inkColorOnDark": "#FFF4E0",
+      "opacity": 0.62,
+      "alwaysVisibleOnScenes": true
+    }
+  },
+  "typography": {
+    "displayDevanagari": {
+      "fontFamily": "'Rozha One', 'Noto Serif Devanagari', serif",
+      "googleFont": "Rozha+One"
+    },
+    "verseDevanagari": {
+      "fontFamily": "'Laila', 'Noto Serif Devanagari', serif",
+      "googleFont": "Laila:wght@400;500;600;700",
+      "fontSizeRangePx": [
+        46,
+        50
+      ]
+    },
+    "cinematicSerif": {
+      "fontFamily": "'Cinzel', 'Playfair Display', Georgia, serif",
+      "googleFont": "Cinzel:wght@400;500;600"
+    }
+  },
+  "globalEffects": {
+    "filmGrain": {
+      "enabled": false
+    },
+    "dustParticles": {
+      "enabled": false
+    },
+    "foregroundBlurredFoliage": {
+      "enabled": false
+    },
+    "shiningJugnus": {
+      "enabled": true,
+      "mode": "moonlit-jugnus",
+      "count": 6,
+      "blendMode": "screen",
+      "coreColor": "#FFF8DC",
+      "haloColors": [
+        "rgba(254, 240, 138, 0.52)",
+        "rgba(245, 180, 60, 0.16)",
+        "rgba(245, 180, 60, 0)"
+      ],
+      "sizePxRange": [
+        2,
+        4.5
+      ],
+      "daylightSuppression": false,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    },
+    "driftingLeavesAndPetals": {
+      "enabled": true,
+      "count": 4,
+      "types": [
+        "lotus-petal"
+      ],
+      "colors": [
+        "#FDE68A",
+        "#E2E8F0"
+      ],
+      "opacityRange": [
+        0.16,
+        0.28
+      ],
+      "noGiantBlobs": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    }
+  },
+  "audio": {
+    "primaryTrack": {
+      "path": "public/audio/ashtachhap-nikunj-ras-dhara/w3-03-nain-bhari-dekhyau-nandkumar.mp3",
+      "trackStartOffsetSeconds": 0,
+      "timelineStartSeconds": 3.4,
+      "timelineEndSeconds": 222.1,
+      "gain": 0.94,
+      "fadeInSeconds": 0.35,
+      "fadeOutSeconds": 1.8
+    }
+  },
+  "cues": [
+    {
+      "id": "cue-01",
+      "startSec": 11.62,
+      "endSec": 19.12,
+      "devanagari": "नैन भरि\nदेख्यौ नंदकुमार।"
+    },
+    {
+      "id": "cue-02",
+      "startSec": 19.64,
+      "endSec": 28.64,
+      "devanagari": "नैन भरि\nदेख्यौ नंदकुमार।"
+    },
+    {
+      "id": "cue-03",
+      "startSec": 40.56,
+      "endSec": 48.06,
+      "devanagari": "ता दिनतें सब भूलि गयौ\nहौं बिसर्यौ पन परवार॥"
+    },
+    {
+      "id": "cue-04",
+      "startSec": 48.52,
+      "endSec": 57.52,
+      "devanagari": "ता दिनतें सब भूलि गयौ\nहौं बिसर्यौ पन परवार॥"
+    },
+    {
+      "id": "cue-05",
+      "startSec": 61.9,
+      "endSec": 69.74,
+      "devanagari": "नैन भरि\nदेख्यौ नंदकुमार।"
+    },
+    {
+      "id": "cue-06",
+      "startSec": 70.07,
+      "endSec": 76.52,
+      "devanagari": "नैन भरि\nदेख्यौ नंदकुमार।"
+    },
+    {
+      "id": "cue-07",
+      "startSec": 77.27,
+      "endSec": 86.27,
+      "devanagari": "बिन देखे हौं बिकल भयौ\nहौं अंग-अंग सब हारि।"
+    },
+    {
+      "id": "cue-08",
+      "startSec": 97.44,
+      "endSec": 104.82,
+      "devanagari": "ताते सुधि है साँवरि मूरति\nकी लोचन भरि भरि बारि॥"
+    },
+    {
+      "id": "cue-09",
+      "startSec": 104.94,
+      "endSec": 112.04,
+      "devanagari": "ताते सुधि है साँवरि मूरति\nकी लोचन भरि भरि बारि॥"
+    },
+    {
+      "id": "cue-10",
+      "startSec": 112.7,
+      "endSec": 120.04,
+      "devanagari": "नैन भरि\nदेख्यौ नंदकुमार।"
+    },
+    {
+      "id": "cue-11",
+      "startSec": 120.37,
+      "endSec": 129.37,
+      "devanagari": "नैन भरि\nदेख्यौ नंदकुमार।"
+    },
+    {
+      "id": "cue-12",
+      "startSec": 140.36,
+      "endSec": 147.85,
+      "devanagari": "रूप-रास पैमित नहीं मानों\nकैसें मिलौ लो कन्हाइ।"
+    },
+    {
+      "id": "cue-13",
+      "startSec": 147.97,
+      "endSec": 156.97,
+      "devanagari": "कुंभनदास प्रभु गोवर्धन-धर\nमिलियै बहुरि री माइ॥"
+    },
+    {
+      "id": "cue-14",
+      "startSec": 166.48,
+      "endSec": 173.98,
+      "devanagari": "नैन भरि\nदेख्यौ नंदकुमार।"
+    },
+    {
+      "id": "cue-15",
+      "startSec": 174.31,
+      "endSec": 180.98,
+      "devanagari": "नैन भरि\nदेख्यौ नंदकुमार।"
+    },
+    {
+      "id": "cue-16",
+      "startSec": 181.32,
+      "endSec": 188.06,
+      "devanagari": "नैन भरि\nदेख्यौ नंदकुमार।"
+    },
+    {
+      "id": "cue-17",
+      "startSec": 188.34,
+      "endSec": 197.34,
+      "devanagari": "नैन भरि\nदेख्यौ नंदकुमार।"
+    },
+    {
+      "id": "cue-18",
+      "startSec": 213.25,
+      "endSec": 221.1,
+      "devanagari": "झाल झाल झाल"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-1-official-logo-intro",
+      "index": 1,
+      "startSeconds": 0,
+      "endSeconds": 3.8,
+      "background": {
+        "type": "pure-void-black",
+        "color": "#000000"
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 220,
+        "position": "center",
+        "offsetY": -72
+      },
+      "introParticles": {
+        "sweepInSeconds": [
+          0.65,
+          1.85
+        ],
+        "disperseOutSeconds": [
+          2.75,
+          3.8
+        ],
+        "colors": [
+          "#FFFBE6",
+          "#E8C97E",
+          "#C59B43"
+        ]
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkLatin",
+          "text": "VRINDOPNISHAD",
+          "font": "cinematicSerif",
+          "fontSizePx": 60,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 0.7,
+          "exitAtSeconds": 3.65
+        },
+        {
+          "role": "brandMottoDevanagari",
+          "text": "वृन्दावन नित्य निकुंज रस",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "color": "rgba(231, 213, 180, 0.82)",
+          "enterAtSeconds": 1.15,
+          "exitAtSeconds": 3.65
+        }
+      ]
+    },
+    {
+      "id": "scene-2-pin-b2-teal-flute-crimson",
+      "index": 2,
+      "startSeconds": 3.3,
+      "endSeconds": 57.85,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b2-teal-flute-crimson.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "creditLabel",
+          "text": "श्री कुम्भनदास जी (अष्टछाप वाणी)",
+          "font": "verseDevanagari",
+          "fontSizePx": 24,
+          "fontWeight": 600,
+          "color": "#E8C97E",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.1,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "creditName",
+          "text": "नैन भरि देख्यौ नंदकुमार • राग केदार • राग केदार",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "fontWeight": 600,
+          "color": "#FFF6E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.35,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "lyric-1",
+          "text": "नैन भरि\nदेख्यौ नंदकुमार।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 11.62,
+          "exitAtSeconds": 19.12
+        },
+        {
+          "role": "lyric-2",
+          "text": "नैन भरि\nदेख्यौ नंदकुमार।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 19.64,
+          "exitAtSeconds": 28.64
+        },
+        {
+          "role": "lyric-3",
+          "text": "ता दिनतें सब भूलि गयौ\nहौं बिसर्यौ पन परवार॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 40.56,
+          "exitAtSeconds": 48.06
+        },
+        {
+          "role": "lyric-4",
+          "text": "ता दिनतें सब भूलि गयौ\nहौं बिसर्यौ पन परवार॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 48.52,
+          "exitAtSeconds": 57.52
+        }
+      ]
+    },
+    {
+      "id": "scene-3-pin-b2-saffron-turban-soulful",
+      "index": 3,
+      "startSeconds": 56.65,
+      "endSeconds": 112.4,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b2-saffron-turban-soulful.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "नैन भरि\nदेख्यौ नंदकुमार।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 61.9,
+          "exitAtSeconds": 69.74
+        },
+        {
+          "role": "lyric-2",
+          "text": "नैन भरि\nदेख्यौ नंदकुमार।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 70.07,
+          "exitAtSeconds": 76.52
+        },
+        {
+          "role": "lyric-3",
+          "text": "बिन देखे हौं बिकल भयौ\nहौं अंग-अंग सब हारि।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 77.27,
+          "exitAtSeconds": 86.27
+        },
+        {
+          "role": "lyric-4",
+          "text": "ताते सुधि है साँवरि मूरति\nकी लोचन भरि भरि बारि॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 97.44,
+          "exitAtSeconds": 104.82
+        },
+        {
+          "role": "lyric-5",
+          "text": "ताते सुधि है साँवरि मूरति\nकी लोचन भरि भरि बारि॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 104.94,
+          "exitAtSeconds": 112.04
+        }
+      ]
+    },
+    {
+      "id": "scene-4-pin-b2-misty-lotus-lake-flute",
+      "index": 4,
+      "startSeconds": 111.2,
+      "endSeconds": 166.95,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b2-misty-lotus-lake-flute.webp",
+        "objectPosition": "50% 20%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "नैन भरि\nदेख्यौ नंदकुमार।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F2F8FF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 112.7,
+          "exitAtSeconds": 120.04
+        },
+        {
+          "role": "lyric-2",
+          "text": "नैन भरि\nदेख्यौ नंदकुमार।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F2F8FF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 120.37,
+          "exitAtSeconds": 129.37
+        },
+        {
+          "role": "lyric-3",
+          "text": "रूप-रास पैमित नहीं मानों\nकैसें मिलौ लो कन्हाइ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F2F8FF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 140.36,
+          "exitAtSeconds": 147.85
+        },
+        {
+          "role": "lyric-4",
+          "text": "कुंभनदास प्रभु गोवर्धन-धर\nमिलियै बहुरि री माइ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F2F8FF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 147.97,
+          "exitAtSeconds": 156.97
+        }
+      ]
+    },
+    {
+      "id": "scene-5-pin-b2-shyam-golden-halo",
+      "index": 5,
+      "startSeconds": 165.75,
+      "endSeconds": 222.1,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b2-shyam-golden-halo.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "नैन भरि\nदेख्यौ नंदकुमार।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4DF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 166.48,
+          "exitAtSeconds": 173.98
+        },
+        {
+          "role": "lyric-2",
+          "text": "नैन भरि\nदेख्यौ नंदकुमार।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4DF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 174.31,
+          "exitAtSeconds": 180.98
+        },
+        {
+          "role": "lyric-3",
+          "text": "नैन भरि\nदेख्यौ नंदकुमार।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4DF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 181.32,
+          "exitAtSeconds": 188.06
+        },
+        {
+          "role": "lyric-4",
+          "text": "नैन भरि\nदेख्यौ नंदकुमार।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4DF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 188.34,
+          "exitAtSeconds": 197.34
+        },
+        {
+          "role": "lyric-5",
+          "text": "झाल झाल झाल",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4DF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 213.25,
+          "exitAtSeconds": 221.1
+        }
+      ]
+    },
+    {
+      "id": "scene-6-clean-bhav-outro",
+      "index": 6,
+      "startSeconds": 221.5,
+      "endSeconds": 227.3,
+      "watermarkColor": "#E8C97E",
+      "background": {
+        "type": "serene-outro-void",
+        "color": "#0A0918",
+        "softBokehImage": {
+          "path": "scratch/production-videos/assets/pinterest-plates/pin-b2-shyam-golden-halo.webp",
+          "opacity": 0.16,
+          "blurPx": 26,
+          "brightness": 0.5
+        }
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 150,
+        "position": "center",
+        "offsetY": -110
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkDevanagari",
+          "text": "वृन्दोपनिषद्",
+          "font": "displayDevanagari",
+          "fontSizePx": 92,
+          "color": "#FFFDF9",
+          "enterAtSeconds": 222.7
+        },
+        {
+          "role": "domainLine",
+          "text": "BHAV.VRINDOPNISHAD.IN",
+          "font": "cinematicSerif",
+          "fontSizePx": 26,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 223.3
+        }
+      ]
+    }
+  ]
+}

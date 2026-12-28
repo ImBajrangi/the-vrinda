@@ -1,0 +1,157 @@
+{
+  "slug": "tero-mukh-neeko-ki-mero-chandrasakhi-chorus",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 247.39,
+  "alignedAt": "2026-12-25T13:08:19.525Z",
+  "cueCount": 21,
+  "canonicalMatchCount": 18,
+  "cues": [
+    {
+      "startSec": 14.96,
+      "endSec": 22.46,
+      "devanagari": "तेरो मुख नीको कि मेरो स्यामा प्यारी?",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 23.03,
+      "endSec": 32.03,
+      "devanagari": "तेरो मुख नीको कि मेरो स्यामा प्यारी?",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 34.93,
+      "endSec": 43.93,
+      "devanagari": "दर्पन हाथ लिये नंदनंदन सांचि कहो वृषभानुदुलारी॥१॥",
+      "matchedCanonical": true,
+      "similarity": 0.99
+    },
+    {
+      "startSec": 54.18,
+      "endSec": 61.68,
+      "devanagari": "दर्पन हाथ लिये नंदनंदन सांचि कहो वृषभानुदुलारी॥१॥",
+      "matchedCanonical": true,
+      "similarity": 0.8
+    },
+    {
+      "startSec": 61.96,
+      "endSec": 65.71,
+      "devanagari": "व्रश भानु दूलारी",
+      "matchedCanonical": false,
+      "similarity": 0.37
+    },
+    {
+      "startSec": 77.95,
+      "endSec": 86.95,
+      "devanagari": "हम का कहें तुमहिं किन देखो मैं गोरी तुम श्याम बिहारी।",
+      "matchedCanonical": true,
+      "similarity": 0.75
+    },
+    {
+      "startSec": 89.82,
+      "endSec": 95.76,
+      "devanagari": "हम का कहें तुमहिं किन देखो मैं गोरी तुम श्याम बिहारी।",
+      "matchedCanonical": true,
+      "similarity": 0.53
+    },
+    {
+      "startSec": 95.92,
+      "endSec": 101.88,
+      "devanagari": "हम का कहें तुमहिं किन देखो मैं गोरी तुम श्याम बिहारी।",
+      "matchedCanonical": true,
+      "similarity": 0.53
+    },
+    {
+      "startSec": 102.04,
+      "endSec": 107.66,
+      "devanagari": "हमरो मुख ज्यों चंद उज्यारी तुमरो मुख ज्यों रैन अँधियारी॥२॥",
+      "matchedCanonical": true,
+      "similarity": 0.65
+    },
+    {
+      "startSec": 108.2,
+      "endSec": 113.65,
+      "devanagari": "हमरो मुख ज्यों चंद उज्यारी तुमरो मुख ज्यों रैन अँधियारी॥२॥",
+      "matchedCanonical": true,
+      "similarity": 0.71
+    },
+    {
+      "startSec": 114.09,
+      "endSec": 124.54,
+      "devanagari": "तेरो मुख नीको कि मेरो स्यामा प्यारी?",
+      "matchedCanonical": true,
+      "similarity": 0.85
+    },
+    {
+      "startSec": 124.73,
+      "endSec": 131.86,
+      "devanagari": "हमरो मुख ज्यों चंद उज्यारी तुमरो मुख ज्यों रैन अँधियारी॥२॥",
+      "matchedCanonical": true,
+      "similarity": 0.59
+    },
+    {
+      "startSec": 132.03,
+      "endSec": 141.03,
+      "devanagari": "हमरो मुख ज्यों चंद उज्यारी तुमरो मुख ज्यों रैन अँधियारी॥२॥",
+      "matchedCanonical": true,
+      "similarity": 0.88
+    },
+    {
+      "startSec": 172.24,
+      "endSec": 179.74,
+      "devanagari": "सुनि सुनि बचन हँसत मन मोहन बार बार मुख चंद निहारी।",
+      "matchedCanonical": true,
+      "similarity": 1.04
+    },
+    {
+      "startSec": 179.89,
+      "endSec": 188.89,
+      "devanagari": "सुनि सुनि बचन हँसत मन मोहन बार बार मुख चंद निहारी।",
+      "matchedCanonical": true,
+      "similarity": 0.98
+    },
+    {
+      "startSec": 192,
+      "endSec": 201,
+      "devanagari": "‘चन्द्रसखी’ भज बाल कृष्ण छबि दोउ दिसि प्रीत बढ़ी अति भारी॥३॥",
+      "matchedCanonical": true,
+      "similarity": 0.7
+    },
+    {
+      "startSec": 202.03,
+      "endSec": 203.7,
+      "devanagari": "अतिभारी",
+      "matchedCanonical": false,
+      "similarity": 0.19
+    },
+    {
+      "startSec": 204.17,
+      "endSec": 213.17,
+      "devanagari": "तेरो मुख नीको कि मेरो स्यामा प्यारी?",
+      "matchedCanonical": true,
+      "similarity": 0.79
+    },
+    {
+      "startSec": 215,
+      "endSec": 224,
+      "devanagari": "तेरो मुख नीको कि मेरो स्यामा प्यारी?",
+      "matchedCanonical": true,
+      "similarity": 0.9
+    },
+    {
+      "startSec": 226.87,
+      "endSec": 235.87,
+      "devanagari": "तेरो मुख नीको कि मेरो स्यामा प्यारी?",
+      "matchedCanonical": true,
+      "similarity": 0.9
+    },
+    {
+      "startSec": 244.86,
+      "endSec": 246.26,
+      "devanagari": "झाल झाल",
+      "matchedCanonical": false,
+      "similarity": 0.06
+    }
+  ]
+}

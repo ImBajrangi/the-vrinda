@@ -1,0 +1,185 @@
+{
+  "slug": "na-kisi-ki-aankh-ka-noor-muztar",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 259.56,
+  "alignedAt": "2026-12-25T11:13:44.444Z",
+  "cueCount": 25,
+  "canonicalMatchCount": 24,
+  "cues": [
+    {
+      "startSec": 14.56,
+      "endSec": 22.06,
+      "devanagari": "न किसी की आँख का नूर हूँ न किसी के दिल का क़रार हूँ,",
+      "matchedCanonical": true,
+      "similarity": 0.97
+    },
+    {
+      "startSec": 24.1,
+      "endSec": 30.34,
+      "devanagari": "जो किसी के काम न आ सके मैं वो एक मुश्त-ए-ग़ुबार हूँ।",
+      "matchedCanonical": true,
+      "similarity": 0.54
+    },
+    {
+      "startSec": 30.46,
+      "endSec": 37.03,
+      "devanagari": "जो किसी के काम न आ सके मैं वो एक मुश्त-ए-ग़ुबार हूँ।",
+      "matchedCanonical": true,
+      "similarity": 0.57
+    },
+    {
+      "startSec": 49.1,
+      "endSec": 56.6,
+      "devanagari": "न दवा-ए-दर्द-ए-जिगर हूँ मैं न किसी की मीठी नज़र हूँ मैं,",
+      "matchedCanonical": true,
+      "similarity": 0.56
+    },
+    {
+      "startSec": 56.93,
+      "endSec": 63.56,
+      "devanagari": "न दवा-ए-दर्द-ए-जिगर हूँ मैं न किसी की मीठी नज़र हूँ मैं,",
+      "matchedCanonical": true,
+      "similarity": 0.85
+    },
+    {
+      "startSec": 63.87,
+      "endSec": 72.87,
+      "devanagari": "न इधर हूँ मैं न उधर हूँ मैं न शक़ेब हूँ न क़रार हूँ।",
+      "matchedCanonical": true,
+      "similarity": 1.03
+    },
+    {
+      "startSec": 76.23,
+      "endSec": 77.63,
+      "devanagari": "मैं बड़े बिरोग की हूँ सदा मैं बड़े दुखी की पुकार हूँ।",
+      "matchedCanonical": true,
+      "similarity": 0.75
+    },
+    {
+      "startSec": 84.06,
+      "endSec": 91.56,
+      "devanagari": "मिरा वक़्त मुझ से बिछड़ गया मिरा रंग-रूप बिगड़ गया,",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 92.88,
+      "endSec": 98.9,
+      "devanagari": "जो ख़िज़ाँ से बाग़ उजड़ गया मैं उसी की फ़स्ल-ए-बहार हूँ।",
+      "matchedCanonical": true,
+      "similarity": 0.91
+    },
+    {
+      "startSec": 99.02,
+      "endSec": 105.82,
+      "devanagari": "जो ख़िज़ाँ से बाग़ उजड़ गया मैं उसी की फ़स्ल-ए-बहार हूँ।",
+      "matchedCanonical": true,
+      "similarity": 0.56
+    },
+    {
+      "startSec": 113.88,
+      "endSec": 121.26,
+      "devanagari": "न किसी की आँख का नूर हूँ न किसी के दिल का क़रार हूँ,",
+      "matchedCanonical": true,
+      "similarity": 0.88
+    },
+    {
+      "startSec": 121.38,
+      "endSec": 122.78,
+      "devanagari": "जो किसी के काम न आ सके मैं वो एक मुश्त-ए-ग़ुबार हूँ।",
+      "matchedCanonical": true,
+      "similarity": 0.81
+    },
+    {
+      "startSec": 134.26,
+      "endSec": 143.26,
+      "devanagari": "न मैं लाग हूँ न लगाव हूँ न सुहाग हूँ न सुभाव हूँ,",
+      "matchedCanonical": true,
+      "similarity": 0.96
+    },
+    {
+      "startSec": 146.87,
+      "endSec": 154.33,
+      "devanagari": "जो बिगड़ गया वो बनाव हूँ जो नहीं रहा वो सिंगार हूँ।",
+      "matchedCanonical": true,
+      "similarity": 0.79
+    },
+    {
+      "startSec": 155.56,
+      "endSec": 161.36,
+      "devanagari": "जो बिगड़ गया वो बनाव हूँ जो नहीं रहा वो सिंगार हूँ।",
+      "matchedCanonical": true,
+      "similarity": 0.85
+    },
+    {
+      "startSec": 162.22,
+      "endSec": 169.74,
+      "devanagari": "मैं नहीं हूँ नग़्मा-ए-जाँ-फ़िज़ा मुझे सुन के कोई करेगा क्या,",
+      "matchedCanonical": true,
+      "similarity": 0.59
+    },
+    {
+      "startSec": 169.86,
+      "endSec": 176.86,
+      "devanagari": "मैं नहीं हूँ नग़्मा-ए-जाँ-फ़िज़ा मुझे सुन के कोई करेगा क्या,",
+      "matchedCanonical": true,
+      "similarity": 0.67
+    },
+    {
+      "startSec": 176.98,
+      "endSec": 183.92,
+      "devanagari": "मैं बड़े बिरोग की हूँ सदा मैं बड़े दुखी की पुकार हूँ।",
+      "matchedCanonical": true,
+      "similarity": 0.92
+    },
+    {
+      "startSec": 184.04,
+      "endSec": 190.61,
+      "devanagari": "मैं बड़े बिरोग की हूँ सदा मैं बड़े दुखी की पुकार हूँ।",
+      "matchedCanonical": true,
+      "similarity": 0.86
+    },
+    {
+      "startSec": 192.82,
+      "endSec": 200.12,
+      "devanagari": "पए-फ़ातिहा कोई आए क्यूँ कोई चार फूल चढ़ाए क्यूँ,",
+      "matchedCanonical": true,
+      "similarity": 0.49
+    },
+    {
+      "startSec": 200.24,
+      "endSec": 209.04,
+      "devanagari": "पए-फ़ातिहा कोई आए क्यूँ कोई चार फूल चढ़ाए क्यूँ,",
+      "matchedCanonical": true,
+      "similarity": 0.43
+    },
+    {
+      "startSec": 217,
+      "endSec": 224.5,
+      "devanagari": "कोई आ के शम्अ जलाए क्यूँ मैं वो बेकसी का मज़ार हूँ।",
+      "matchedCanonical": true,
+      "similarity": 1.01
+    },
+    {
+      "startSec": 224.87,
+      "endSec": 233.87,
+      "devanagari": "न किसी की आँख का नूर हूँ न किसी के दिल का क़रार हूँ,",
+      "matchedCanonical": true,
+      "similarity": 0.97
+    },
+    {
+      "startSec": 237.94,
+      "endSec": 245.7,
+      "devanagari": "जो किसी के काम न आ सके मैं वो एक मुश्त-ए-ग़ुबार हूँ।",
+      "matchedCanonical": true,
+      "similarity": 0.81
+    },
+    {
+      "startSec": 245.82,
+      "endSec": 251.83,
+      "devanagari": "मैं हो एक मुश्टे वुबार हूँ",
+      "matchedCanonical": false,
+      "similarity": 0.36
+    }
+  ]
+}

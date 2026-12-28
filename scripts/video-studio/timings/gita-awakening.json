@@ -1,0 +1,129 @@
+{
+  "slug": "gita-awakening",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 205.89,
+  "alignedAt": "2026-12-24T15:27:26.298Z",
+  "cueCount": 17,
+  "canonicalMatchCount": 6,
+  "cues": [
+    {
+      "startSec": 10.8,
+      "endSec": 18.3,
+      "devanagari": "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन,",
+      "matchedCanonical": true,
+      "similarity": 0.94
+    },
+    {
+      "startSec": 24.4,
+      "endSec": 31.9,
+      "devanagari": "मा कर्म फलहे तुर्भूर्मा ते संगोस्त्व कर्मणी",
+      "matchedCanonical": false,
+      "similarity": 0.34
+    },
+    {
+      "startSec": 32.81,
+      "endSec": 41.81,
+      "devanagari": "यदा यदा हि धर्मस्य ग्लानिर्भवति भारत ।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 45.14,
+      "endSec": 54.14,
+      "devanagari": "अभ्युत्थानम धर्मस्य तदात्मानं स्रजाम्यःं",
+      "matchedCanonical": false,
+      "similarity": 0.22
+    },
+    {
+      "startSec": 57.74,
+      "endSec": 66.74,
+      "devanagari": "परित्राणाय साधूनां विनाशाय च दुष्कृताम्,",
+      "matchedCanonical": true,
+      "similarity": 0.95
+    },
+    {
+      "startSec": 69.71,
+      "endSec": 78.71,
+      "devanagari": "धर्मसंस्थापनार्थाय सम्भवामि युगे युगे ॥",
+      "matchedCanonical": true,
+      "similarity": 0.69
+    },
+    {
+      "startSec": 81.2,
+      "endSec": 90.2,
+      "devanagari": "मानुष हौं तो वही रसखानि, बसौं ब्रज गोकुल गाँव के ग्वारन ॥",
+      "matchedCanonical": true,
+      "similarity": 0.86
+    },
+    {
+      "startSec": 93.4,
+      "endSec": 95.16,
+      "devanagari": "क्वारन",
+      "matchedCanonical": false,
+      "similarity": 0.15
+    },
+    {
+      "startSec": 95.5,
+      "endSec": 104.5,
+      "devanagari": "जो उपसु हों तो कहां बस मेरो चरों नितनंद की देनु",
+      "matchedCanonical": false,
+      "similarity": 0.19
+    },
+    {
+      "startSec": 107.18,
+      "endSec": 108.94,
+      "devanagari": "मंझारन",
+      "matchedCanonical": false,
+      "similarity": 0.1
+    },
+    {
+      "startSec": 109.24,
+      "endSec": 118.24,
+      "devanagari": "पाहन हों तो वही गिरिको जो धर्यो कर छत्र पूरंदर",
+      "matchedCanonical": false,
+      "similarity": 0.13
+    },
+    {
+      "startSec": 120.11,
+      "endSec": 121.44,
+      "devanagari": "धारन",
+      "matchedCanonical": false,
+      "similarity": 0.1
+    },
+    {
+      "startSec": 121.56,
+      "endSec": 130.56,
+      "devanagari": "जो खग हों तो बसे रो कराऊं मिलि कालिंदी पूल कदंब",
+      "matchedCanonical": false,
+      "similarity": 0.19
+    },
+    {
+      "startSec": 131.9,
+      "endSec": 133.53,
+      "devanagari": "की डारन",
+      "matchedCanonical": false,
+      "similarity": 0.1
+    },
+    {
+      "startSec": 133.65,
+      "endSec": 142.65,
+      "devanagari": "मानुष हौं तो वही रसखानि, बसौं ब्रज गोकुल गाँव के ग्वारन ॥",
+      "matchedCanonical": true,
+      "similarity": 0.43
+    },
+    {
+      "startSec": 173.75,
+      "endSec": 181.25,
+      "devanagari": "झाल झाल",
+      "matchedCanonical": false,
+      "similarity": 0
+    },
+    {
+      "startSec": 198.39,
+      "endSec": 205.89,
+      "devanagari": "झालब झालब झालब झाल",
+      "matchedCanonical": false,
+      "similarity": 0
+    }
+  ]
+}

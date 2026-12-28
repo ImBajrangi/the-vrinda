@@ -1,0 +1,616 @@
+{
+  "project": "full-05-radha-kripa-kataksh",
+  "mood": "barsana_sandhya",
+  "title": "वृन्दोपनिषद् — श्री राधा कृपा कटाक्ष स्तोत्रम्",
+  "brand": {
+    "nameDevanagari": "वृन्दोपनिषद्",
+    "nameLatin": "VRINDOPNISHAD",
+    "motto": "वृन्दावन नित्य निकुंज रस",
+    "url": "BHAV.VRINDOPNISHAD.IN",
+    "officialLogoPath": "public/assets/icons/official-logo.svg"
+  },
+  "specs": {
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": "16:9",
+    "anamorphicLetterbox": {
+      "enabled": true,
+      "barHeightPx": 138,
+      "activeWidth": 1920,
+      "activeHeight": 804,
+      "barColor": "#000000"
+    },
+    "fps": 24,
+    "durationSeconds": 175.0,
+    "totalFrames": 4200,
+    "watermark": {
+      "logoPath": "public/assets/icons/official-logo.svg",
+      "text": "वृन्दोपनिषद्",
+      "position": "top-left-inside-active-frame",
+      "borderless": true,
+      "topPx": 156,
+      "leftPx": 48,
+      "inkColorOnLight": "#241914",
+      "inkColorOnDark": "#FFF4E0",
+      "opacity": 0.62,
+      "alwaysVisibleOnScenes": true
+    }
+  },
+  "typography": {
+    "displayDevanagari": {
+      "fontFamily": "'Rozha One', 'Noto Serif Devanagari', serif",
+      "googleFont": "Rozha+One"
+    },
+    "verseDevanagari": {
+      "fontFamily": "'Laila', 'Noto Serif Devanagari', serif",
+      "googleFont": "Laila:wght@400;500;600;700",
+      "fontSizeRangePx": [
+        46,
+        50
+      ]
+    },
+    "cinematicSerif": {
+      "fontFamily": "'Cinzel', 'Playfair Display', Georgia, serif",
+      "googleFont": "Cinzel:wght@400;500;600"
+    }
+  },
+  "globalEffects": {
+    "filmGrain": {
+      "enabled": false
+    },
+    "dustParticles": {
+      "enabled": false
+    },
+    "foregroundBlurredFoliage": {
+      "enabled": false
+    },
+    "shiningJugnus": {
+      "enabled": true,
+      "mode": "subtle-screen-glints",
+      "count": 6,
+      "blendMode": "screen",
+      "coreColor": "#FFFDF4",
+      "haloColors": [
+        "rgba(255, 240, 210, 0.35)",
+        "rgba(254, 215, 170, 0.14)",
+        "rgba(254, 215, 170, 0)"
+      ],
+      "sizePxRange": [
+        2,
+        4.5
+      ],
+      "daylightSuppression": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    },
+    "driftingLeavesAndPetals": {
+      "enabled": true,
+      "count": 4,
+      "types": [
+        "rose-petal",
+        "lotus-petal"
+      ],
+      "colors": [
+        "#F472B6",
+        "#FB7185",
+        "#FDBA74"
+      ],
+      "opacityRange": [
+        0.18,
+        0.3
+      ],
+      "noGiantBlobs": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    }
+  },
+  "audio": {
+    "primaryTrack": {
+      "path": "public/audio/albums/radha-kripa-kataksh.mp3",
+      "trackStartOffsetSeconds": 0.0,
+      "timelineStartSeconds": 0.0,
+      "timelineEndSeconds": 175.0,
+      "gain": 0.94,
+      "fadeInSeconds": 0.6,
+      "fadeOutSeconds": 2.8
+    },
+    "accentChime": {
+      "path": "public/audio/chimes/temple-bell.mp3",
+      "trackStartOffsetSeconds": 0.0,
+      "timelineStartSeconds": 0.2,
+      "timelineEndSeconds": 3.8,
+      "gain": 0.14,
+      "fadeInSeconds": 0.1,
+      "fadeOutSeconds": 1.6
+    }
+  },
+  "cues": [
+    {
+      "id": "cue-01",
+      "startSec": 13.5,
+      "endSec": 24.5,
+      "devanagari": "मुनीन्द्रवृन्दवन्दिते त्रिलोकशोकहारिणि"
+    },
+    {
+      "id": "cue-02",
+      "startSec": 24.8,
+      "endSec": 35.8,
+      "devanagari": "प्रसन्नवक्त्रपङ्कजे निकुञ्जभूविलासिनि ।"
+    },
+    {
+      "id": "cue-03",
+      "startSec": 36.2,
+      "endSec": 47.0,
+      "devanagari": "व्रजेन्द्रभानुनन्दिनि व्रजेन्द्रसूनुसंगते"
+    },
+    {
+      "id": "cue-04",
+      "startSec": 47.4,
+      "endSec": 57.5,
+      "devanagari": "कदा करिष्यसीह मां कृपाकटाक्षभाजनम् ॥"
+    },
+    {
+      "id": "cue-05",
+      "startSec": 58.0,
+      "endSec": 69.5,
+      "devanagari": "बंसी जमुना पै बाज रही रे लाल,"
+    },
+    {
+      "id": "cue-06",
+      "startSec": 70.0,
+      "endSec": 81.5,
+      "devanagari": "छवि निरखत कैसे जाऊँ री आज माधो जी ।"
+    },
+    {
+      "id": "cue-07",
+      "startSec": 82.0,
+      "endSec": 93.0,
+      "devanagari": "मैं न भई वन मोर, पहरेंगे नन्दकिशोर ॥"
+    },
+    {
+      "id": "cue-08",
+      "startSec": 93.8,
+      "endSec": 104.8,
+      "devanagari": "अशोकवृक्षवल्लरीवितान्मण्डपस्थिते"
+    },
+    {
+      "id": "cue-09",
+      "startSec": 105.2,
+      "endSec": 115.8,
+      "devanagari": "प्रवालबालपल्लवप्रभारुणाङ्घ्रिकोमले ।"
+    },
+    {
+      "id": "cue-10",
+      "startSec": 116.2,
+      "endSec": 127.2,
+      "devanagari": "वराभयस्फुरत्करे प्रभूतसम्पदालये"
+    },
+    {
+      "id": "cue-11",
+      "startSec": 127.6,
+      "endSec": 138.0,
+      "devanagari": "कदा करिष्यसीह मां कृपाकटाक्षभाजनम् ॥"
+    },
+    {
+      "id": "cue-12",
+      "startSec": 138.5,
+      "endSec": 149.2,
+      "devanagari": "कदा करिष्यसीह मां कृपाकटाक्षभाजनम् ॥"
+    },
+    {
+      "id": "cue-13",
+      "startSec": 149.6,
+      "endSec": 160.2,
+      "devanagari": "बंसी जमुना पै बाज रही रे लाल,"
+    },
+    {
+      "id": "cue-14",
+      "startSec": 160.6,
+      "endSec": 169.5,
+      "devanagari": "कृपाकटाक्षभाजनम् ॥"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-1-official-logo-intro",
+      "index": 1,
+      "startSeconds": 0.0,
+      "endSeconds": 4.4,
+      "background": {
+        "type": "pure-void-black",
+        "color": "#000000"
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 220,
+        "position": "center",
+        "offsetY": -72
+      },
+      "introParticles": {
+        "sweepInSeconds": [
+          0.8,
+          2.2
+        ],
+        "disperseOutSeconds": [
+          3.2,
+          4.4
+        ],
+        "colors": [
+          "#FFFBE6",
+          "#E8C97E",
+          "#C59B43"
+        ]
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkLatin",
+          "text": "VRINDOPNISHAD",
+          "font": "cinematicSerif",
+          "fontSizePx": 60,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 0.85,
+          "exitAtSeconds": 4.2
+        },
+        {
+          "role": "brandMottoDevanagari",
+          "text": "वृन्दावन नित्य निकुंज रस",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "color": "rgba(231, 213, 180, 0.82)",
+          "enterAtSeconds": 1.35,
+          "exitAtSeconds": 4.2
+        }
+      ]
+    },
+    {
+      "id": "scene-2-barsana-shriji-mahal",
+      "index": 2,
+      "startSeconds": 3.3,
+      "endSeconds": 36.2,
+      "textTone": "dark",
+      "watermarkColor": "#241914",
+      "image": {
+        "path": "scratch/production-videos/assets/barsana-shriji-mahal-sunrise.webp",
+        "naturalSize": "1792x1024",
+        "objectPosition": "50% 48%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1.0,
+        "scaleEnd": 1.035
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 110,
+        "topPx": 460,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(255,251,244,0.82) 0%, rgba(255,245,228,0.44) 48%, rgba(255,245,228,0) 76%)"
+      },
+      "typography": [
+        {
+          "role": "creditLabel",
+          "text": "श्रीमद् उर्ध्वाम्नाय तन्त्र • बरसाना धाम",
+          "font": "verseDevanagari",
+          "fontSizePx": 22,
+          "fontWeight": 500,
+          "color": "#5C4338",
+          "enterAtSeconds": 4.4,
+          "exitAtSeconds": 12.2
+        },
+        {
+          "role": "creditName",
+          "text": "श्री राधा कृपा कटाक्ष स्तोत्रम्",
+          "font": "verseDevanagari",
+          "fontSizePx": 28,
+          "fontWeight": 600,
+          "color": "#2A1F1B",
+          "enterAtSeconds": 4.65,
+          "exitAtSeconds": 12.2
+        },
+        {
+          "role": "lyric-1",
+          "text": "मुनीन्द्रवृन्दवन्दिते\nत्रिलोकशोकहारिणि",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 500,
+          "color": "#2A1F1B",
+          "textGlow": "0 1px 16px rgba(255,250,242,0.55)",
+          "enterAtSeconds": 13.5,
+          "exitAtSeconds": 24.5
+        },
+        {
+          "role": "lyric-2",
+          "text": "प्रसन्नवक्त्रपङ्कजे\nनिकुञ्जभूविलासिनि ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 500,
+          "color": "#2A1F1B",
+          "textGlow": "0 1px 16px rgba(255,250,242,0.55)",
+          "enterAtSeconds": 24.8,
+          "exitAtSeconds": 35.8
+        }
+      ]
+    },
+    {
+      "id": "scene-3-radiant-radha-lotus",
+      "index": 3,
+      "startSeconds": 35.2,
+      "endSeconds": 58.2,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/radiant-radha-lotus.webp",
+        "naturalSize": "1672x941",
+        "objectPosition": "55% 45%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1.0,
+        "scaleEnd": 1.035
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 110,
+        "topPx": 455,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(42,12,20,0.52) 0%, rgba(42,12,20,0.22) 52%, rgba(42,12,20,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-3",
+          "text": "व्रजेन्द्रभानुनन्दिनि\nव्रजेन्द्रसूनुसंगते",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 500,
+          "color": "#EFE8D8",
+          "textGlow": "0 2px 18px rgba(0,0,0,0.48)",
+          "enterAtSeconds": 36.2,
+          "exitAtSeconds": 47.0
+        },
+        {
+          "role": "lyric-4",
+          "text": "कदा करिष्यसीह मां\nकृपाकटाक्षभाजनम् ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 500,
+          "color": "#EFE8D8",
+          "textGlow": "0 2px 18px rgba(0,0,0,0.48)",
+          "enterAtSeconds": 47.4,
+          "exitAtSeconds": 57.5
+        }
+      ]
+    },
+    {
+      "id": "scene-4-yugal-sunset-bansi",
+      "index": 4,
+      "startSeconds": 57.0,
+      "endSeconds": 93.4,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/yugal-sunset-silhouette.webp",
+        "naturalSize": "1792x1024",
+        "objectPosition": "45% 48%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1.0,
+        "scaleEnd": 1.035
+      },
+      "textRegion": {
+        "side": "right",
+        "leftPx": 1060,
+        "topPx": 455,
+        "sunlitFlare": "radial-gradient(ellipse at 74% 52%, rgba(36,12,24,0.52) 0%, rgba(36,12,24,0.22) 52%, rgba(36,12,24,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-5",
+          "text": "बंसी जमुना पै बाज रही रे लाल,",
+          "font": "verseDevanagari",
+          "fontSizePx": 48,
+          "fontWeight": 500,
+          "color": "#EFE8D8",
+          "textGlow": "0 2px 18px rgba(0,0,0,0.48)",
+          "enterAtSeconds": 58.0,
+          "exitAtSeconds": 69.5
+        },
+        {
+          "role": "lyric-6",
+          "text": "छवि निरखत कैसे जाऊँ री\nआज माधो जी ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 500,
+          "color": "#EFE8D8",
+          "textGlow": "0 2px 18px rgba(0,0,0,0.48)",
+          "enterAtSeconds": 70.0,
+          "exitAtSeconds": 81.5
+        },
+        {
+          "role": "lyric-7",
+          "text": "मैं न भई वन मोर,\nपहरेंगे नन्दकिशोर ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 500,
+          "color": "#EFE8D8",
+          "textGlow": "0 2px 18px rgba(0,0,0,0.48)",
+          "enterAtSeconds": 82.0,
+          "exitAtSeconds": 93.0
+        }
+      ]
+    },
+    {
+      "id": "scene-5-barsana-courtyard-ashoka",
+      "index": 5,
+      "startSeconds": 92.4,
+      "endSeconds": 138.2,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/barsana-kishori-courtyard-dance.webp",
+        "naturalSize": "1792x1024",
+        "objectPosition": "55% 48%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1.0,
+        "scaleEnd": 1.035
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 110,
+        "topPx": 455,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(42,16,24,0.58) 0%, rgba(42,16,24,0.26) 52%, rgba(42,16,24,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-8",
+          "text": "अशोकवृक्षवल्लरी-\nवितान्मण्डपस्थिते",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 500,
+          "color": "#EFE8D8",
+          "textGlow": "0 2px 18px rgba(0,0,0,0.48)",
+          "enterAtSeconds": 93.8,
+          "exitAtSeconds": 104.8
+        },
+        {
+          "role": "lyric-9",
+          "text": "प्रवालबालपल्लव-\nप्रभारुणाङ्घ्रिकोमले ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 500,
+          "color": "#EFE8D8",
+          "textGlow": "0 2px 18px rgba(0,0,0,0.48)",
+          "enterAtSeconds": 105.2,
+          "exitAtSeconds": 115.8
+        },
+        {
+          "role": "lyric-10",
+          "text": "वराभयस्फुरत्करे\nप्रभूतसम्पदालये",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 500,
+          "color": "#EFE8D8",
+          "textGlow": "0 2px 18px rgba(0,0,0,0.48)",
+          "enterAtSeconds": 116.2,
+          "exitAtSeconds": 127.2
+        },
+        {
+          "role": "lyric-11",
+          "text": "कदा करिष्यसीह मां\nकृपाकटाक्षभाजनम् ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 500,
+          "color": "#EFE8D8",
+          "textGlow": "0 2px 18px rgba(0,0,0,0.48)",
+          "enterAtSeconds": 127.6,
+          "exitAtSeconds": 138.0
+        }
+      ]
+    },
+    {
+      "id": "scene-6-radiant-radha-finale",
+      "index": 6,
+      "startSeconds": 137.2,
+      "endSeconds": 169.8,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/radiant-radha-lotus.webp",
+        "naturalSize": "1672x941",
+        "objectPosition": "55% 45%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1.0,
+        "scaleEnd": 1.035
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 110,
+        "topPx": 455,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(42,12,20,0.52) 0%, rgba(42,12,20,0.22) 52%, rgba(42,12,20,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-12",
+          "text": "कदा करिष्यसीह मां\nकृपाकटाक्षभाजनम् ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 500,
+          "color": "#EFE8D8",
+          "textGlow": "0 2px 18px rgba(0,0,0,0.48)",
+          "enterAtSeconds": 138.5,
+          "exitAtSeconds": 149.2
+        },
+        {
+          "role": "lyric-13",
+          "text": "बंसी जमुना पै बाज रही रे लाल,",
+          "font": "verseDevanagari",
+          "fontSizePx": 48,
+          "fontWeight": 500,
+          "color": "#EFE8D8",
+          "textGlow": "0 2px 18px rgba(0,0,0,0.48)",
+          "enterAtSeconds": 149.6,
+          "exitAtSeconds": 160.2
+        },
+        {
+          "role": "lyric-14",
+          "text": "कृपाकटाक्षभाजनम् ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 48,
+          "fontWeight": 500,
+          "color": "#EFE8D8",
+          "textGlow": "0 2px 18px rgba(0,0,0,0.48)",
+          "enterAtSeconds": 160.6,
+          "exitAtSeconds": 169.5
+        }
+      ]
+    },
+    {
+      "id": "scene-7-clean-bhav-outro",
+      "index": 7,
+      "startSeconds": 168.8,
+      "endSeconds": 175.0,
+      "watermarkColor": "#E8C97E",
+      "background": {
+        "type": "serene-outro-void",
+        "color": "#0A0406",
+        "softBokehImage": {
+          "path": "scratch/production-videos/assets/radiant-radha-lotus.webp",
+          "opacity": 0.16,
+          "blurPx": 26,
+          "brightness": 0.5
+        }
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 150,
+        "position": "center",
+        "offsetY": -110
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkDevanagari",
+          "text": "वृन्दोपनिषद्",
+          "font": "displayDevanagari",
+          "fontSizePx": 92,
+          "color": "#FFFDF9",
+          "enterAtSeconds": 169.9
+        },
+        {
+          "role": "domainLine",
+          "text": "BHAV.VRINDOPNISHAD.IN",
+          "font": "cinematicSerif",
+          "fontSizePx": 26,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 170.5
+        }
+      ]
+    }
+  ]
+}

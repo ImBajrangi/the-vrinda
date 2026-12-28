@@ -1,0 +1,627 @@
+{
+  "project": "batch-shiv-tandav-damaru",
+  "mood": "moonlit",
+  "alignmentSource": "whisper-cpp-large-v3-turbo-metal",
+  "title": "वृन्दोपनिषद् — शिव ताण्डव डमरू • राजस्थानी लोक संगम",
+  "brand": {
+    "nameDevanagari": "वृन्दोपनिषद्",
+    "nameLatin": "VRINDOPNISHAD",
+    "motto": "वृन्दावन नित्य निकुंज रस",
+    "url": "BHAV.VRINDOPNISHAD.IN",
+    "officialLogoPath": "public/assets/icons/official-logo.svg"
+  },
+  "specs": {
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": "16:9",
+    "anamorphicLetterbox": {
+      "enabled": false,
+      "barHeightPx": 0,
+      "activeWidth": 1920,
+      "activeHeight": 1080,
+      "barColor": "#000000"
+    },
+    "fps": 24,
+    "durationSeconds": 183,
+    "totalFrames": 4392,
+    "cinemaStyle": "classic",
+    "ragaWhisper": "",
+    "watermark": {
+      "logoPath": "public/assets/icons/official-logo.svg",
+      "text": "वृन्दोपनिषद्",
+      "position": "top-left-inside-active-frame",
+      "borderless": true,
+      "topPx": 32,
+      "leftPx": 40,
+      "inkColorOnLight": "#241914",
+      "inkColorOnDark": "#FFF4E0",
+      "opacity": 0.62,
+      "alwaysVisibleOnScenes": true
+    }
+  },
+  "typography": {
+    "displayDevanagari": {
+      "fontFamily": "'Rozha One', 'Noto Serif Devanagari', serif",
+      "googleFont": "Rozha+One"
+    },
+    "verseDevanagari": {
+      "fontFamily": "'Laila', 'Noto Serif Devanagari', serif",
+      "googleFont": "Laila:wght@400;500;600;700",
+      "fontSizeRangePx": [
+        46,
+        50
+      ]
+    },
+    "cinematicSerif": {
+      "fontFamily": "'Cinzel', 'Playfair Display', Georgia, serif",
+      "googleFont": "Cinzel:wght@400;500;600"
+    }
+  },
+  "globalEffects": {
+    "filmGrain": {
+      "enabled": false
+    },
+    "dustParticles": {
+      "enabled": false
+    },
+    "foregroundBlurredFoliage": {
+      "enabled": false
+    },
+    "shiningJugnus": {
+      "enabled": true,
+      "mode": "moonlit-jugnus",
+      "count": 6,
+      "blendMode": "screen",
+      "coreColor": "#FFF8DC",
+      "haloColors": [
+        "rgba(254, 240, 138, 0.52)",
+        "rgba(245, 180, 60, 0.16)",
+        "rgba(245, 180, 60, 0)"
+      ],
+      "sizePxRange": [
+        2,
+        4.5
+      ],
+      "daylightSuppression": false,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    },
+    "driftingLeavesAndPetals": {
+      "enabled": true,
+      "count": 4,
+      "types": [
+        "lotus-petal"
+      ],
+      "colors": [
+        "#FDE68A",
+        "#E2E8F0"
+      ],
+      "opacityRange": [
+        0.16,
+        0.28
+      ],
+      "noGiantBlobs": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    }
+  },
+  "audio": {
+    "primaryTrack": {
+      "path": "public/audio/albums/shiv-tandav-damaru.mp3",
+      "trackStartOffsetSeconds": 0,
+      "timelineStartSeconds": 3.4,
+      "timelineEndSeconds": 177.8,
+      "gain": 0.94,
+      "fadeInSeconds": 0.35,
+      "fadeOutSeconds": 1.8
+    }
+  },
+  "cues": [
+    {
+      "id": "cue-01",
+      "startSec": 20.72,
+      "endSec": 28.22,
+      "devanagari": "जटाटवी गलज्जल\nप्रवाह पावितस्थले"
+    },
+    {
+      "id": "cue-02",
+      "startSec": 28.77,
+      "endSec": 37.77,
+      "devanagari": "गलेऽवलम्ब्य लम्बितां\nभुजङ्गतुङ्गमालिकाम् ।"
+    },
+    {
+      "id": "cue-03",
+      "startSec": 40.11,
+      "endSec": 44.22,
+      "devanagari": "डमड्डमड्डमड्डमन्निनादवड्डमर्वयं"
+    },
+    {
+      "id": "cue-04",
+      "startSec": 46.78,
+      "endSec": 55.68,
+      "devanagari": "चकार चण्डताण्डवं\nतनोतु नः शिवः शिवम् ॥"
+    },
+    {
+      "id": "cue-05",
+      "startSec": 56.73,
+      "endSec": 60.52,
+      "devanagari": "चकार चण्डताण्डवं\nतनोतु नः शिवः शिवम् ॥"
+    },
+    {
+      "id": "cue-06",
+      "startSec": 61.09,
+      "endSec": 67.46,
+      "devanagari": "बाजे रे डमरू कैलाश पै,\nनाचे रे मन भाव से, हर\nहर शम्भू ॥"
+    },
+    {
+      "id": "cue-07",
+      "startSec": 68.1,
+      "endSec": 74.56,
+      "devanagari": "बाजे रे डमरू कैलाश पै,\nनाचे रे मन भाव से, हर\nहर शम्भू ॥"
+    },
+    {
+      "id": "cue-08",
+      "startSec": 75.14,
+      "endSec": 82.24,
+      "devanagari": "हर हर शम्हू"
+    },
+    {
+      "id": "cue-09",
+      "startSec": 88.47,
+      "endSec": 96.36,
+      "devanagari": "भगद भगद ज्वलल\nललाट पट पावके"
+    },
+    {
+      "id": "cue-10",
+      "startSec": 97.16,
+      "endSec": 106.16,
+      "devanagari": "इशोर चंद्रशेखरे\nरति प्रतिक्षणम्मामा"
+    },
+    {
+      "id": "cue-11",
+      "startSec": 113.04,
+      "endSec": 120.54,
+      "devanagari": "नमस्षिवाय शंभवे त्रिलोचनाय\nशूलिने चकारचंड कांडवं"
+    },
+    {
+      "id": "cue-12",
+      "startSec": 120.85,
+      "endSec": 125.34,
+      "devanagari": "चकार चण्डताण्डवं\nतनोतु नः शिवः शिवम् ॥"
+    },
+    {
+      "id": "cue-13",
+      "startSec": 125.91,
+      "endSec": 131.95,
+      "devanagari": "डमड्डमड्डमड्डमन्निनादवड्डमर्वयं"
+    },
+    {
+      "id": "cue-14",
+      "startSec": 132.07,
+      "endSec": 141.07,
+      "devanagari": "माजे रे दमरु केला आश पै"
+    },
+    {
+      "id": "cue-15",
+      "startSec": 141.94,
+      "endSec": 150.94,
+      "devanagari": "नाजे रे मन भाश\nसे दमो आशिवं"
+    },
+    {
+      "id": "cue-16",
+      "startSec": 153.21,
+      "endSec": 161.96,
+      "devanagari": "चकार चण्डताण्डवं\nतनोतु नः शिवः शिवम् ॥"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-1-official-logo-intro",
+      "index": 1,
+      "startSeconds": 0,
+      "endSeconds": 3.8,
+      "background": {
+        "type": "pure-void-black",
+        "color": "#000000"
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 220,
+        "position": "center",
+        "offsetY": -72
+      },
+      "introParticles": {
+        "sweepInSeconds": [
+          0.65,
+          1.85
+        ],
+        "disperseOutSeconds": [
+          2.75,
+          3.8
+        ],
+        "colors": [
+          "#FFFBE6",
+          "#E8C97E",
+          "#C59B43"
+        ]
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkLatin",
+          "text": "VRINDOPNISHAD",
+          "font": "cinematicSerif",
+          "fontSizePx": 60,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 0.7,
+          "exitAtSeconds": 3.65
+        },
+        {
+          "role": "brandMottoDevanagari",
+          "text": "वृन्दावन नित्य निकुंज रस",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "color": "rgba(231, 213, 180, 0.82)",
+          "enterAtSeconds": 1.15,
+          "exitAtSeconds": 3.65
+        }
+      ]
+    },
+    {
+      "id": "scene-2-pin-shiva-starry-nandi",
+      "index": 2,
+      "startSeconds": 3.3,
+      "endSeconds": 46.77,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-shiva-starry-nandi.webp",
+        "objectPosition": "50% 20%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(6,13,34,0.58) 0%, rgba(6,13,34,0.28) 52%, rgba(6,13,34,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "creditLabel",
+          "text": "महाकवि रावण · राजस्थानी लोक संगम",
+          "font": "verseDevanagari",
+          "fontSizePx": 24,
+          "fontWeight": 600,
+          "color": "#E8C97E",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.1,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "creditName",
+          "text": "शिव ताण्डव डमरू • राजस्थानी लोक संगम • राग भैरव",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "fontWeight": 600,
+          "color": "#F2F5FA",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.35,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "lyric-1",
+          "text": "जटाटवी गलज्जल\nप्रवाह पावितस्थले",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F2F5FA",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 20.72,
+          "exitAtSeconds": 28.22
+        },
+        {
+          "role": "lyric-2",
+          "text": "गलेऽवलम्ब्य लम्बितां\nभुजङ्गतुङ्गमालिकाम् ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F2F5FA",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 28.77,
+          "exitAtSeconds": 37.77
+        },
+        {
+          "role": "lyric-3",
+          "text": "डमड्डमड्डमड्डमन्निनादवड्डमर्वयं",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F2F5FA",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 40.11,
+          "exitAtSeconds": 44.22
+        }
+      ]
+    },
+    {
+      "id": "scene-3-pin-shiva-moon-watercolor",
+      "index": 3,
+      "startSeconds": 45.57,
+      "endSeconds": 90.25,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-shiva-moon-watercolor.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(6,13,34,0.58) 0%, rgba(6,13,34,0.28) 52%, rgba(6,13,34,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "चकार चण्डताण्डवं\nतनोतु नः शिवः शिवम् ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F4F2EA",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 46.78,
+          "exitAtSeconds": 55.68
+        },
+        {
+          "role": "lyric-2",
+          "text": "चकार चण्डताण्डवं\nतनोतु नः शिवः शिवम् ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F4F2EA",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 56.73,
+          "exitAtSeconds": 60.52
+        },
+        {
+          "role": "lyric-3",
+          "text": "बाजे रे डमरू कैलाश पै,\nनाचे रे मन भाव से, हर\nहर शम्भू ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F4F2EA",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 61.09,
+          "exitAtSeconds": 67.46
+        },
+        {
+          "role": "lyric-4",
+          "text": "बाजे रे डमरू कैलाश पै,\nनाचे रे मन भाव से, हर\nहर शम्भू ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F4F2EA",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 68.1,
+          "exitAtSeconds": 74.56
+        },
+        {
+          "role": "lyric-5",
+          "text": "हर हर शम्हू",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F4F2EA",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 75.14,
+          "exitAtSeconds": 82.24
+        }
+      ]
+    },
+    {
+      "id": "scene-4-4k-ganga-aarti-brass",
+      "index": 4,
+      "startSeconds": 89.05,
+      "endSeconds": 133.72,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/uhd/4k-ganga-aarti-brass.webp",
+        "objectPosition": "50% 25%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(6,13,34,0.58) 0%, rgba(6,13,34,0.28) 52%, rgba(6,13,34,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "भगद भगद ज्वलल\nललाट पट पावके",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 89.2,
+          "exitAtSeconds": 96.36
+        },
+        {
+          "role": "lyric-2",
+          "text": "इशोर चंद्रशेखरे\nरति प्रतिक्षणम्मामा",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 97.16,
+          "exitAtSeconds": 106.16
+        },
+        {
+          "role": "lyric-3",
+          "text": "नमस्षिवाय शंभवे त्रिलोचनाय\nशूलिने चकारचंड कांडवं",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 113.04,
+          "exitAtSeconds": 120.54
+        },
+        {
+          "role": "lyric-4",
+          "text": "चकार चण्डताण्डवं\nतनोतु नः शिवः शिवम् ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 120.85,
+          "exitAtSeconds": 125.34
+        },
+        {
+          "role": "lyric-5",
+          "text": "डमड्डमड्डमड्डमन्निनादवड्डमर्वयं",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 125.91,
+          "exitAtSeconds": 131.95
+        }
+      ]
+    },
+    {
+      "id": "scene-5-4k-clay-diyas-dark",
+      "index": 5,
+      "startSeconds": 132.53,
+      "endSeconds": 177.8,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/uhd/4k-clay-diyas-dark.webp",
+        "objectPosition": "50% 35%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "right",
+        "rightPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(6,13,34,0.58) 0%, rgba(6,13,34,0.28) 52%, rgba(6,13,34,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "माजे रे दमरु केला आश पै",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 132.68,
+          "exitAtSeconds": 141.07
+        },
+        {
+          "role": "lyric-2",
+          "text": "नाजे रे मन भाश\nसे दमो आशिवं",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 141.94,
+          "exitAtSeconds": 150.94
+        },
+        {
+          "role": "lyric-3",
+          "text": "चकार चण्डताण्डवं\nतनोतु नः शिवः शिवम् ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 153.21,
+          "exitAtSeconds": 161.96
+        }
+      ]
+    },
+    {
+      "id": "scene-6-clean-bhav-outro",
+      "index": 6,
+      "startSeconds": 177.2,
+      "endSeconds": 183,
+      "watermarkColor": "#E8C97E",
+      "background": {
+        "type": "serene-outro-void",
+        "color": "#060812",
+        "softBokehImage": {
+          "path": "scratch/production-videos/assets/uhd/4k-clay-diyas-dark.webp",
+          "opacity": 0.16,
+          "blurPx": 26,
+          "brightness": 0.5
+        }
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 150,
+        "position": "center",
+        "offsetY": -110
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkDevanagari",
+          "text": "वृन्दोपनिषद्",
+          "font": "displayDevanagari",
+          "fontSizePx": 92,
+          "color": "#FFFDF9",
+          "enterAtSeconds": 178.4
+        },
+        {
+          "role": "domainLine",
+          "text": "BHAV.VRINDOPNISHAD.IN",
+          "font": "cinematicSerif",
+          "fontSizePx": 26,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 179
+        }
+      ]
+    }
+  ]
+}

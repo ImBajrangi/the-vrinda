@@ -1,0 +1,627 @@
+{
+  "project": "batch-braj-chaurasi-kos-doha-garland-chorus",
+  "mood": "barsana_sandhya",
+  "alignmentSource": "whisper-cpp-large-v3-turbo-metal",
+  "title": "वृन्दोपनिषद् — ब्रज चौरासी कोस दोहावली (समवेत वंदना) • भीमपलासी-पहाड़ी",
+  "brand": {
+    "nameDevanagari": "वृन्दोपनिषद्",
+    "nameLatin": "VRINDOPNISHAD",
+    "motto": "वृन्दावन नित्य निकुंज रस",
+    "url": "BHAV.VRINDOPNISHAD.IN",
+    "officialLogoPath": "public/assets/icons/official-logo.svg"
+  },
+  "specs": {
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": "16:9",
+    "anamorphicLetterbox": {
+      "enabled": false,
+      "barHeightPx": 0,
+      "activeWidth": 1920,
+      "activeHeight": 1080,
+      "barColor": "#000000"
+    },
+    "fps": 24,
+    "durationSeconds": 267.7,
+    "totalFrames": 6425,
+    "cinemaStyle": "poetic-silk",
+    "ragaWhisper": "राग भीमपलासी • ब्रज के दोहे",
+    "watermark": {
+      "logoPath": "public/assets/icons/official-logo.svg",
+      "text": "वृन्दोपनिषद्",
+      "position": "top-left-inside-active-frame",
+      "borderless": true,
+      "topPx": 32,
+      "leftPx": 40,
+      "inkColorOnLight": "#241914",
+      "inkColorOnDark": "#FFF4E0",
+      "opacity": 0.62,
+      "alwaysVisibleOnScenes": true
+    }
+  },
+  "typography": {
+    "displayDevanagari": {
+      "fontFamily": "'Rozha One', 'Noto Serif Devanagari', serif",
+      "googleFont": "Rozha+One"
+    },
+    "verseDevanagari": {
+      "fontFamily": "'Laila', 'Noto Serif Devanagari', serif",
+      "googleFont": "Laila:wght@400;500;600;700",
+      "fontSizeRangePx": [
+        46,
+        50
+      ]
+    },
+    "cinematicSerif": {
+      "fontFamily": "'Cinzel', 'Playfair Display', Georgia, serif",
+      "googleFont": "Cinzel:wght@400;500;600"
+    }
+  },
+  "globalEffects": {
+    "filmGrain": {
+      "enabled": false
+    },
+    "dustParticles": {
+      "enabled": false
+    },
+    "foregroundBlurredFoliage": {
+      "enabled": false
+    },
+    "shiningJugnus": {
+      "enabled": true,
+      "mode": "subtle-screen-glints",
+      "count": 5,
+      "blendMode": "screen",
+      "coreColor": "#FFF8DC",
+      "haloColors": [
+        "rgba(254, 240, 138, 0.52)",
+        "rgba(245, 180, 60, 0.16)",
+        "rgba(245, 180, 60, 0)"
+      ],
+      "sizePxRange": [
+        2,
+        4.5
+      ],
+      "daylightSuppression": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    },
+    "driftingLeavesAndPetals": {
+      "enabled": true,
+      "count": 4,
+      "types": [
+        "lotus-petal"
+      ],
+      "colors": [
+        "#F9A8D4",
+        "#FDE2E4"
+      ],
+      "opacityRange": [
+        0.16,
+        0.28
+      ],
+      "noGiantBlobs": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    }
+  },
+  "audio": {
+    "primaryTrack": {
+      "path": "public/audio/rasik-yugal-mahavrund/w6-05-braj-chaurasi-kos-doha-chorus.mp3",
+      "trackStartOffsetSeconds": 0,
+      "timelineStartSeconds": 3.4,
+      "timelineEndSeconds": 262.5,
+      "gain": 0.94,
+      "fadeInSeconds": 0.35,
+      "fadeOutSeconds": 1.8
+    }
+  },
+  "cues": [
+    {
+      "id": "cue-01",
+      "startSec": 19.8,
+      "endSec": 27.3,
+      "devanagari": "ब्रज चौरासी कोस में\nचार ग्राम निजधाम।"
+    },
+    {
+      "id": "cue-02",
+      "startSec": 27.67,
+      "endSec": 36.67,
+      "devanagari": "वृंदावन अरु मधुपुरी\nबरसानो नंद गांम॥"
+    },
+    {
+      "id": "cue-03",
+      "startSec": 40.47,
+      "endSec": 49.47,
+      "devanagari": "ब्रज चौरासी कोस में\nचार ग्राम निजधाम।"
+    },
+    {
+      "id": "cue-04",
+      "startSec": 52.47,
+      "endSec": 61.47,
+      "devanagari": "वृंदावन अरु मधुपुरी\nबरसानो नंद गांम॥"
+    },
+    {
+      "id": "cue-05",
+      "startSec": 65.66,
+      "endSec": 74.66,
+      "devanagari": "ब्रजबासिन को प्राण धन,\nबरसानो निज धाम।"
+    },
+    {
+      "id": "cue-06",
+      "startSec": 77.65,
+      "endSec": 86.65,
+      "devanagari": "शोभा चमकत महल की,\nसुन्दर सुखद ललाम॥"
+    },
+    {
+      "id": "cue-07",
+      "startSec": 108.6,
+      "endSec": 116.03,
+      "devanagari": "प्रेम धाम वृन्दाविपिन,\nमध्य मधुर वर जोर।"
+    },
+    {
+      "id": "cue-08",
+      "startSec": 116.15,
+      "endSec": 125.15,
+      "devanagari": "सरिता रस सिंगार की,\nजगमगात चहुँ ओर॥"
+    },
+    {
+      "id": "cue-09",
+      "startSec": 128.44,
+      "endSec": 137.44,
+      "devanagari": "प्रेम धाम वृन्दाविपिन,\nमध्य मधुर वर जोर।"
+    },
+    {
+      "id": "cue-10",
+      "startSec": 140.15,
+      "endSec": 149.15,
+      "devanagari": "सरिता रस सिंगार की,\nजगमगात चहुँ ओर॥"
+    },
+    {
+      "id": "cue-11",
+      "startSec": 173.48,
+      "endSec": 180.98,
+      "devanagari": "वाँह-विहारी की गहों,\nबसों विहारी धाम।"
+    },
+    {
+      "id": "cue-12",
+      "startSec": 182.5,
+      "endSec": 191.5,
+      "devanagari": "दरस विहारी के करों,\nरटों विहारी नाम॥"
+    },
+    {
+      "id": "cue-13",
+      "startSec": 195.43,
+      "endSec": 204.43,
+      "devanagari": "वाँह-विहारी की गहों,\nबसों विहारी धाम।"
+    },
+    {
+      "id": "cue-14",
+      "startSec": 207.53,
+      "endSec": 216.53,
+      "devanagari": "दरस विहारी के करों,\nरटों विहारी नाम॥"
+    },
+    {
+      "id": "cue-15",
+      "startSec": 220.62,
+      "endSec": 229.62,
+      "devanagari": "ब्रज चौरासी कोस में\nचार ग्राम निजधाम।"
+    },
+    {
+      "id": "cue-16",
+      "startSec": 232.94,
+      "endSec": 241.94,
+      "devanagari": "वृंदावन अरु मधुपुरी\nबरसानो नंद गांम॥"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-1-official-logo-intro",
+      "index": 1,
+      "startSeconds": 0,
+      "endSeconds": 3.8,
+      "background": {
+        "type": "pure-void-black",
+        "color": "#000000"
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 220,
+        "position": "center",
+        "offsetY": -72
+      },
+      "introParticles": {
+        "sweepInSeconds": [
+          0.65,
+          1.85
+        ],
+        "disperseOutSeconds": [
+          2.75,
+          3.8
+        ],
+        "colors": [
+          "#FFFBE6",
+          "#E8C97E",
+          "#C59B43"
+        ]
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkLatin",
+          "text": "VRINDOPNISHAD",
+          "font": "cinematicSerif",
+          "fontSizePx": 60,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 0.7,
+          "exitAtSeconds": 3.65
+        },
+        {
+          "role": "brandMottoDevanagari",
+          "text": "वृन्दावन नित्य निकुंज रस",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "color": "rgba(231, 213, 180, 0.82)",
+          "enterAtSeconds": 1.15,
+          "exitAtSeconds": 3.65
+        }
+      ]
+    },
+    {
+      "id": "scene-2-pin-b4-krishna-palace-balcony-river",
+      "index": 2,
+      "startSeconds": 3.3,
+      "endSeconds": 67.95,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b4-krishna-palace-balcony-river.webp",
+        "objectPosition": "50% 25%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "creditLabel",
+          "text": "ब्रज के दोहे (समवेत महावृंद)",
+          "font": "verseDevanagari",
+          "fontSizePx": 24,
+          "fontWeight": 600,
+          "color": "#E8C97E",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.1,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "creditName",
+          "text": "ब्रज चौरासी कोस दोहावली (समवेत वंदना) • भीमपलासी-पहाड़ी • राग भीमपलासी",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "fontWeight": 600,
+          "color": "#FFF6E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.35,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "lyric-1",
+          "text": "ब्रज चौरासी कोस में\nचार ग्राम निजधाम।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 19.8,
+          "exitAtSeconds": 27.3
+        },
+        {
+          "role": "lyric-2",
+          "text": "वृंदावन अरु मधुपुरी\nबरसानो नंद गांम॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 27.67,
+          "exitAtSeconds": 36.67
+        },
+        {
+          "role": "lyric-3",
+          "text": "ब्रज चौरासी कोस में\nचार ग्राम निजधाम।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 40.47,
+          "exitAtSeconds": 49.47
+        },
+        {
+          "role": "lyric-4",
+          "text": "वृंदावन अरु मधुपुरी\nबरसानो नंद गांम॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 52.47,
+          "exitAtSeconds": 61.47
+        }
+      ]
+    },
+    {
+      "id": "scene-3-pin-b3-moonlit-vrindavan-voyage",
+      "index": 3,
+      "startSeconds": 66.75,
+      "endSeconds": 132.6,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b3-moonlit-vrindavan-voyage.webp",
+        "objectPosition": "50% 20%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "ब्रजबासिन को प्राण धन,\nबरसानो निज धाम।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F4F7FC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 66.9,
+          "exitAtSeconds": 74.66
+        },
+        {
+          "role": "lyric-2",
+          "text": "शोभा चमकत महल की,\nसुन्दर सुखद ललाम॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F4F7FC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 77.65,
+          "exitAtSeconds": 86.65
+        },
+        {
+          "role": "lyric-3",
+          "text": "प्रेम धाम वृन्दाविपिन,\nमध्य मधुर वर जोर।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F4F7FC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 108.6,
+          "exitAtSeconds": 116.03
+        },
+        {
+          "role": "lyric-4",
+          "text": "सरिता रस सिंगार की,\nजगमगात चहुँ ओर॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F4F7FC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 116.15,
+          "exitAtSeconds": 125.15
+        }
+      ]
+    },
+    {
+      "id": "scene-4-pin-b4-oil-krishna-friends-meadow",
+      "index": 4,
+      "startSeconds": 131.4,
+      "endSeconds": 197.25,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b4-oil-krishna-friends-meadow.webp",
+        "objectPosition": "50% 25%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "प्रेम धाम वृन्दाविपिन,\nमध्य मधुर वर जोर।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F8F9F0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 131.55,
+          "exitAtSeconds": 137.44
+        },
+        {
+          "role": "lyric-2",
+          "text": "सरिता रस सिंगार की,\nजगमगात चहुँ ओर॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F8F9F0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 140.15,
+          "exitAtSeconds": 149.15
+        },
+        {
+          "role": "lyric-3",
+          "text": "वाँह-विहारी की गहों,\nबसों विहारी धाम।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F8F9F0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 173.48,
+          "exitAtSeconds": 180.98
+        },
+        {
+          "role": "lyric-4",
+          "text": "दरस विहारी के करों,\nरटों विहारी नाम॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F8F9F0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 182.5,
+          "exitAtSeconds": 191.5
+        }
+      ]
+    },
+    {
+      "id": "scene-5-pin-b2-vrindavan-ghats-gold",
+      "index": 5,
+      "startSeconds": 196.05,
+      "endSeconds": 262.5,
+      "textTone": "dark",
+      "watermarkColor": "#241914",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b2-vrindavan-ghats-gold.webp",
+        "objectPosition": "50% 35%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "right",
+        "rightPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(255,249,240,0.68) 0%, rgba(255,249,240,0.32) 52%, rgba(255,249,240,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "वाँह-विहारी की गहों,\nबसों विहारी धाम।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2D160B",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 196.2,
+          "exitAtSeconds": 204.43
+        },
+        {
+          "role": "lyric-2",
+          "text": "दरस विहारी के करों,\nरटों विहारी नाम॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2D160B",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 207.53,
+          "exitAtSeconds": 216.53
+        },
+        {
+          "role": "lyric-3",
+          "text": "ब्रज चौरासी कोस में\nचार ग्राम निजधाम।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2D160B",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 220.62,
+          "exitAtSeconds": 229.62
+        },
+        {
+          "role": "lyric-4",
+          "text": "वृंदावन अरु मधुपुरी\nबरसानो नंद गांम॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2D160B",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 232.94,
+          "exitAtSeconds": 241.94
+        }
+      ]
+    },
+    {
+      "id": "scene-6-clean-bhav-outro",
+      "index": 6,
+      "startSeconds": 261.9,
+      "endSeconds": 267.7,
+      "watermarkColor": "#E8C97E",
+      "background": {
+        "type": "serene-outro-void",
+        "color": "#12080B",
+        "softBokehImage": {
+          "path": "scratch/production-videos/assets/pinterest-plates/pin-b2-vrindavan-ghats-gold.webp",
+          "opacity": 0.16,
+          "blurPx": 26,
+          "brightness": 0.5
+        }
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 150,
+        "position": "center",
+        "offsetY": -110
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkDevanagari",
+          "text": "वृन्दोपनिषद्",
+          "font": "displayDevanagari",
+          "fontSizePx": 92,
+          "color": "#FFFDF9",
+          "enterAtSeconds": 263.1
+        },
+        {
+          "role": "domainLine",
+          "text": "BHAV.VRINDOPNISHAD.IN",
+          "font": "cinematicSerif",
+          "fontSizePx": 26,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 263.7
+        }
+      ]
+    }
+  ]
+}

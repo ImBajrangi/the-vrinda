@@ -17,6 +17,7 @@ import ashtayamaPeriodsData from '../data/ashtayamaPeriods.json';
 import sacredTopicsData from '../data/sacredTopics.json';
 import sadhanaBadgesData from '../data/sadhanaBadges.json';
 import feedTabsData from '../data/feedTabs.json';
+import saintPortraitsMapData from '../data/saintPortraitsMap.json';
 import { SacredPad, ScriptureHierarchyData, ChapterInfo, AuthorHierarchyInfo, EpicIndexData } from '../types/devotional';
 import { normalizeEpicChapterSlug, REVERSE_KAND_MAP } from '../utils/epicSlugs';
 import { safeDecodeDeep, stripSaintHonorifics, compactSaintKey } from '../utils/saintSlug';
@@ -1768,16 +1769,25 @@ export const SacredDatabase = {
       .sort((a, b) => b.articleCount - a.articleCount)
       .slice(0, 8);
 
-    return featuredSaints.map((s, idx) => ({
-      id: s.slug,
-      name: s.nameEng || s.name,
-      devanagari: s.name,
-      tradition: s.tradition,
-      totalCompositions: s.articleCount,
-      significance: s.biography,
-      tagColor: authorColors[idx % authorColors.length],
-      imageUrl: '',
-    }));
+    const portraitsMap = (saintPortraitsMapData as Record<string, string>) || {};
+    return featuredSaints.map((s, idx) => {
+      const slugKey = (s.slug || '').toLowerCase();
+      const imageUrl =
+        portraitsMap[slugKey] ||
+        portraitsMap[slugKey.replace(/-ji$/, '')] ||
+        portraitsMap[slugKey.replace(/^hit-/, '')] ||
+        '';
+      return {
+        id: s.slug,
+        name: s.nameEng || s.name,
+        devanagari: s.name,
+        tradition: s.tradition,
+        totalCompositions: s.articleCount,
+        significance: s.biography,
+        tagColor: authorColors[idx % authorColors.length],
+        imageUrl,
+      };
+    });
   },
 
   isGranthaFullyHydrated(granthaId: string): boolean {

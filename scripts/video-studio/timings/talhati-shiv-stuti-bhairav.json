@@ -1,0 +1,143 @@
+{
+  "slug": "talhati-shiv-stuti-bhairav",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 214.29,
+  "alignedAt": "2026-12-24T15:50:01.980Z",
+  "cueCount": 19,
+  "canonicalMatchCount": 18,
+  "cues": [
+    {
+      "startSec": 8.77,
+      "endSec": 16.27,
+      "devanagari": "शंकरं शंप्रदं सज्जनानंददं शैल कन्या वरं परमरम्यं ।",
+      "matchedCanonical": true,
+      "similarity": 0.71
+    },
+    {
+      "startSec": 16.62,
+      "endSec": 22.96,
+      "devanagari": "शंकरं शंप्रदं सज्जनानंददं शैल कन्या वरं परमरम्यं ।",
+      "matchedCanonical": true,
+      "similarity": 0.57
+    },
+    {
+      "startSec": 23.08,
+      "endSec": 29,
+      "devanagari": "काम मद मोचनं तामरस लोचनं वामदेवं भजे भावगम्यं ॥",
+      "matchedCanonical": true,
+      "similarity": 0.69
+    },
+    {
+      "startSec": 39.5,
+      "endSec": 47,
+      "devanagari": "शंकरं शंप्रदं सज्जनानंददं शैल कन्या वरं परमरम्यं ।",
+      "matchedCanonical": true,
+      "similarity": 0.52
+    },
+    {
+      "startSec": 47.49,
+      "endSec": 55.96,
+      "devanagari": "काम मद मोचनं तामरस लोचनं वामदेवं भजे भावगम्यं ॥",
+      "matchedCanonical": true,
+      "similarity": 0.9
+    },
+    {
+      "startSec": 56.08,
+      "endSec": 65.08,
+      "devanagari": "कंबु कुंदेंदु कर्पूर गौरं शिवं सुंदरं सच्चिदानंदकंदं ।",
+      "matchedCanonical": true,
+      "similarity": 0.76
+    },
+    {
+      "startSec": 67.01,
+      "endSec": 68.46,
+      "devanagari": "सिद्ध सनकादि योगीन्द्र वृन्दारका विष्णु विधि वन्द्य चरणारविंदं ॥",
+      "matchedCanonical": true,
+      "similarity": 0.81
+    },
+    {
+      "startSec": 68.58,
+      "endSec": 77.58,
+      "devanagari": "सिद्ध सनकादि योगीन्द्र वृन्दारका विष्णु विधि वन्द्य चरणारविंदं ॥",
+      "matchedCanonical": true,
+      "similarity": 0.64
+    },
+    {
+      "startSec": 80.81,
+      "endSec": 84.2,
+      "devanagari": "चरनार विंदं",
+      "matchedCanonical": false,
+      "similarity": 0.34
+    },
+    {
+      "startSec": 86.39,
+      "endSec": 95.39,
+      "devanagari": "शंकरं शंप्रदं सज्जनानंददं शैल कन्या वरं परमरम्यं ।",
+      "matchedCanonical": true,
+      "similarity": 0.54
+    },
+    {
+      "startSec": 103.68,
+      "endSec": 111.18,
+      "devanagari": "ब्रह्म कुल वल्लभं सुलभ मति दुर्लभं विकट वेषं विभुं वेदपारं ।",
+      "matchedCanonical": true,
+      "similarity": 0.82
+    },
+    {
+      "startSec": 111.88,
+      "endSec": 114.48,
+      "devanagari": "ब्रह्म कुल वल्लभं सुलभ मति दुर्लभं विकट वेषं विभुं वेदपारं ।",
+      "matchedCanonical": true,
+      "similarity": 0.76
+    },
+    {
+      "startSec": 116.56,
+      "endSec": 125.56,
+      "devanagari": "नौमि करुणाकरं गरल गंगाधरं निर्मलं निर्गुणं निर्विकारं ॥",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 136.96,
+      "endSec": 144.46,
+      "devanagari": "लोकनाथं शोक शूल निर्मूलिनं शूलिनं मोह तम भूरि भानुं ।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 152.66,
+      "endSec": 160.12,
+      "devanagari": "कालकालं कलातीतमजरं हरं कठिन कलिकाल कानन कृशानुं ॥",
+      "matchedCanonical": true,
+      "similarity": 0.97
+    },
+    {
+      "startSec": 160.24,
+      "endSec": 169.24,
+      "devanagari": "तज्ञम् अज्ञान पाथोधि घटसंभवं सर्वगं सर्वसौभाग्यमूलं ।",
+      "matchedCanonical": true,
+      "similarity": 0.73
+    },
+    {
+      "startSec": 173.06,
+      "endSec": 182.06,
+      "devanagari": "प्रचुर भव भंजनं प्रणत जन रंजनं दास तुलसी शरण सानुकूलं ॥",
+      "matchedCanonical": true,
+      "similarity": 0.94
+    },
+    {
+      "startSec": 185.15,
+      "endSec": 194.15,
+      "devanagari": "शंकरं शंप्रदं सज्जनानंददं शैल कन्या वरं परमरम्यं ।",
+      "matchedCanonical": true,
+      "similarity": 0.61
+    },
+    {
+      "startSec": 197.29,
+      "endSec": 206.29,
+      "devanagari": "शंकरं शंप्रदं सज्जनानंददं शैल कन्या वरं परमरम्यं ।",
+      "matchedCanonical": true,
+      "similarity": 0.44
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "slug": "nimbarka-bilvamangal-mahavani-stotramala",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 222.9,
+  "alignedAt": "2026-12-25T16:34:58.201Z",
+  "cueCount": 22,
+  "canonicalMatchCount": 12,
+  "cues": [
+    {
+      "startSec": 17.44,
+      "endSec": 24.89,
+      "devanagari": "प्रातर्भजामि शयनोत्थितयुग्मरूपं सर्वेश्वरं सुखकरं रसिकेशभूपम्।",
+      "matchedCanonical": true,
+      "similarity": 0.59
+    },
+    {
+      "startSec": 25.01,
+      "endSec": 29.22,
+      "devanagari": "प्रातर्भजामि शयनोत्थितयुग्मरूपं सर्वेश्वरं सुखकरं रसिकेशभूपम्।",
+      "matchedCanonical": true,
+      "similarity": 0.42
+    },
+    {
+      "startSec": 29.74,
+      "endSec": 34.52,
+      "devanagari": "रसी केश भूपम",
+      "matchedCanonical": false,
+      "similarity": 0.31
+    },
+    {
+      "startSec": 34.83,
+      "endSec": 42.93,
+      "devanagari": "अन्योन्य केलिर रसचिहन सखीद्र गोगं",
+      "matchedCanonical": false,
+      "similarity": 0.16
+    },
+    {
+      "startSec": 43.05,
+      "endSec": 51.65,
+      "devanagari": "सख्या ब्रतं सुरत काम अमनो हरंच",
+      "matchedCanonical": false,
+      "similarity": 0.24
+    },
+    {
+      "startSec": 58.92,
+      "endSec": 66.42,
+      "devanagari": "सच्चिन्तनीयमनुमृग्यमभीष्टदोहं संसारतापशमनं चरणं महार्हम्।",
+      "matchedCanonical": true,
+      "similarity": 0.76
+    },
+    {
+      "startSec": 66.87,
+      "endSec": 70.5,
+      "devanagari": "सच्चिन्तनीयमनुमृग्यमभीष्टदोहं संसारतापशमनं चरणं महार्हम्।",
+      "matchedCanonical": true,
+      "similarity": 0.79
+    },
+    {
+      "startSec": 78.35,
+      "endSec": 85.85,
+      "devanagari": "नंदात्मजस्य सततं मनसागिराच समसे बयामी वपुशा प्रणये",
+      "matchedCanonical": false,
+      "similarity": 0.25
+    },
+    {
+      "startSec": 86.2,
+      "endSec": 88.5,
+      "devanagari": "नरम्यं",
+      "matchedCanonical": false,
+      "similarity": 0.13
+    },
+    {
+      "startSec": 88.8,
+      "endSec": 97.8,
+      "devanagari": "राधाकृष्ण स्वरूपां वै कृष्ण राधास्वरूपिणम्, कलात्मानं निकुञ्जस्थं गुरुरूपं सदा भजे।",
+      "matchedCanonical": true,
+      "similarity": 0.42
+    },
+    {
+      "startSec": 101,
+      "endSec": 110,
+      "devanagari": "राधाकृष्ण स्वरूपां वै कृष्ण राधास्वरूपिणम्, कलात्मानं निकुञ्जस्थं गुरुरूपं सदा भजे।",
+      "matchedCanonical": true,
+      "similarity": 0.65
+    },
+    {
+      "startSec": 112.87,
+      "endSec": 121.87,
+      "devanagari": "मयि प्रसादं मधुरैः कटाक्षैर्वंशीनिनादानुचरैर्विधेहि।",
+      "matchedCanonical": true,
+      "similarity": 0.77
+    },
+    {
+      "startSec": 127.24,
+      "endSec": 130.8,
+      "devanagari": "नुचरे दिरेगी",
+      "matchedCanonical": false,
+      "similarity": 0.14
+    },
+    {
+      "startSec": 138.45,
+      "endSec": 145.83,
+      "devanagari": "त्वय प्रसन्ने किमी हा परेनस्ट त्वय प्रसन्ने किमी",
+      "matchedCanonical": false,
+      "similarity": 0.26
+    },
+    {
+      "startSec": 145.95,
+      "endSec": 149.22,
+      "devanagari": "हा परेनस्ट",
+      "matchedCanonical": false,
+      "similarity": 0.12
+    },
+    {
+      "startSec": 159.2,
+      "endSec": 166.58,
+      "devanagari": "नमस्ते परमेशानि रासमण्डलवासिनि, रासेश्वरि नमस्तेऽस्तु कृष्णप्राणाधिकप्रिये॥",
+      "matchedCanonical": true,
+      "similarity": 0.74
+    },
+    {
+      "startSec": 166.7,
+      "endSec": 173.09,
+      "devanagari": "नमस्ते परमेशानि रासमण्डलवासिनि, रासेश्वरि नमस्तेऽस्तु कृष्णप्राणाधिकप्रिये॥",
+      "matchedCanonical": true,
+      "similarity": 0.39
+    },
+    {
+      "startSec": 173.21,
+      "endSec": 179.36,
+      "devanagari": "नमस्ते परमेशानि रासमण्डलवासिनि, रासेश्वरि नमस्तेऽस्तु कृष्णप्राणाधिकप्रिये॥",
+      "matchedCanonical": true,
+      "similarity": 0.41
+    },
+    {
+      "startSec": 179.6,
+      "endSec": 184.98,
+      "devanagari": "राधा क्रिश्न स्वरूपाम वै",
+      "matchedCanonical": false,
+      "similarity": 0.33
+    },
+    {
+      "startSec": 185.26,
+      "endSec": 190.89,
+      "devanagari": "राधाकृष्ण स्वरूपां वै कृष्ण राधास्वरूपिणम्, कलात्मानं निकुञ्जस्थं गुरुरूपं सदा भजे।",
+      "matchedCanonical": true,
+      "similarity": 0.42
+    },
+    {
+      "startSec": 191.01,
+      "endSec": 197.08,
+      "devanagari": "राधाकृष्ण स्वरूपां वै कृष्ण राधास्वरूपिणम्, कलात्मानं निकुञ्जस्थं गुरुरूपं सदा भजे।",
+      "matchedCanonical": true,
+      "similarity": 0.38
+    },
+    {
+      "startSec": 197.94,
+      "endSec": 203.22,
+      "devanagari": "गुरुरु पंसदा भजे",
+      "matchedCanonical": false,
+      "similarity": 0.36
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "slug": "tere-nain-radhe-hi-ko-rasik-duet",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 202.13,
+  "alignedAt": "2026-12-25T16:18:21.062Z",
+  "cueCount": 25,
+  "canonicalMatchCount": 11,
+  "cues": [
+    {
+      "startSec": 0.45,
+      "endSec": 9.45,
+      "devanagari": "तेरे नैंन मेरे नैंन मेरे नैंन तेरे नैंन, और ठौर चलिबे क़ौं दीठ कैं न पग हैं।",
+      "matchedCanonical": true,
+      "similarity": 0.5
+    },
+    {
+      "startSec": 11.7,
+      "endSec": 16.38,
+      "devanagari": "तेरे नैंन मेरे नैंन मेरे नैंन तेरे नैंन, और ठौर चलिबे क़ौं दीठ कैं न पग हैं।",
+      "matchedCanonical": true,
+      "similarity": 0.81
+    },
+    {
+      "startSec": 16.69,
+      "endSec": 24.16,
+      "devanagari": "तेरे नैंन मेरे नैंन मेरे नैंन तेरे नैंन, और ठौर चलिबे क़ौं दीठ कैं न पग हैं।",
+      "matchedCanonical": true,
+      "similarity": 0.8
+    },
+    {
+      "startSec": 24.37,
+      "endSec": 32.98,
+      "devanagari": "तेरी प्रीती, मेरी प्रीती, मेरी प्रीती, तेरी प्रीती,",
+      "matchedCanonical": false,
+      "similarity": 0.35
+    },
+    {
+      "startSec": 33.34,
+      "endSec": 39.84,
+      "devanagari": "प्रीती की प्रतीती दोवू और बैठी लग है",
+      "matchedCanonical": false,
+      "similarity": 0.23
+    },
+    {
+      "startSec": 40.03,
+      "endSec": 49.03,
+      "devanagari": "तेरे प्रान मेरे प्रान मेरे प्रान तेरे प्रान, नागरिया एक प्रान जानैं सब जग है॥",
+      "matchedCanonical": true,
+      "similarity": 0.95
+    },
+    {
+      "startSec": 49.98,
+      "endSec": 54.96,
+      "devanagari": "तेरे प्रान मेरे प्रान मेरे प्रान तेरे प्रान, नागरिया एक प्रान जानैं सब जग है॥",
+      "matchedCanonical": true,
+      "similarity": 0.82
+    },
+    {
+      "startSec": 55.32,
+      "endSec": 64.32,
+      "devanagari": "तेरो मन मेरो मन मेरो मन तेरो मन मेरो मन ठग बेको",
+      "matchedCanonical": false,
+      "similarity": 0.32
+    },
+    {
+      "startSec": 67.51,
+      "endSec": 70.34,
+      "devanagari": "तेरो मन ठग है",
+      "matchedCanonical": false,
+      "similarity": 0.15
+    },
+    {
+      "startSec": 70.59,
+      "endSec": 78.2,
+      "devanagari": "कहा है परायो सब दीसत सो राधे ही को, राधे की दुहाई फिरैं राधे ही को वृन्दावन।",
+      "matchedCanonical": true,
+      "similarity": 0.73
+    },
+    {
+      "startSec": 78.47,
+      "endSec": 85.68,
+      "devanagari": "राधे ही की भूमियां राधे ही के खगमिग",
+      "matchedCanonical": false,
+      "similarity": 0.16
+    },
+    {
+      "startSec": 86.38,
+      "endSec": 93.58,
+      "devanagari": "राधे ही को नाम रटें साज और सवारे जू",
+      "matchedCanonical": false,
+      "similarity": 0.22
+    },
+    {
+      "startSec": 94.6,
+      "endSec": 101.54,
+      "devanagari": "राधे ही के सर्वर ये तर्वर है राधे जुके",
+      "matchedCanonical": false,
+      "similarity": 0.24
+    },
+    {
+      "startSec": 101.83,
+      "endSec": 109.62,
+      "devanagari": "राधे ही के फूल फल नागर निहारे जुन",
+      "matchedCanonical": false,
+      "similarity": 0.23
+    },
+    {
+      "startSec": 109.83,
+      "endSec": 117.06,
+      "devanagari": "कहा है परायो सब दीसत सो राधे ही को, राधे की दुहाई फिरैं राधे ही को वृन्दावन।",
+      "matchedCanonical": true,
+      "similarity": 0.62
+    },
+    {
+      "startSec": 117.72,
+      "endSec": 123.77,
+      "devanagari": "तुम कौन लला बीच, हट का निहारे जू",
+      "matchedCanonical": false,
+      "similarity": 0.18
+    },
+    {
+      "startSec": 124.41,
+      "endSec": 132.26,
+      "devanagari": "मोरपखा मुरली बनमाल, लख्यौ हिय मैं हियरा उमह्यौ री।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 132.62,
+      "endSec": 133.32,
+      "devanagari": "नौली",
+      "matchedCanonical": false,
+      "similarity": 0
+    },
+    {
+      "startSec": 133.44,
+      "endSec": 141.3,
+      "devanagari": "ता दिन के इन बैरिन को, कौन न बोल को बोल सहोरी",
+      "matchedCanonical": false,
+      "similarity": 0.16
+    },
+    {
+      "startSec": 141.73,
+      "endSec": 148.78,
+      "devanagari": "तो रस खाणी सा नहल लगया, तो रस खाणी सा नहल लगया,",
+      "matchedCanonical": false,
+      "similarity": 0.12
+    },
+    {
+      "startSec": 149.88,
+      "endSec": 155.5,
+      "devanagari": "ओ एक कहो, ओ लाख कहारी",
+      "matchedCanonical": false,
+      "similarity": 0.07
+    },
+    {
+      "startSec": 155.74,
+      "endSec": 164.74,
+      "devanagari": "कहा है परायो सब दीसत सो राधे ही को, राधे की दुहाई फिरैं राधे ही को वृन्दावन।",
+      "matchedCanonical": true,
+      "similarity": 0.61
+    },
+    {
+      "startSec": 165.57,
+      "endSec": 171.3,
+      "devanagari": "तेरे नैंन मेरे नैंन मेरे नैंन तेरे नैंन, और ठौर चलिबे क़ौं दीठ कैं न पग हैं।",
+      "matchedCanonical": true,
+      "similarity": 0.83
+    },
+    {
+      "startSec": 171.51,
+      "endSec": 178.98,
+      "devanagari": "कहा है परायो सब दीसत सो राधे ही को, राधे की दुहाई फिरैं राधे ही को वृन्दावन।",
+      "matchedCanonical": true,
+      "similarity": 0.49
+    },
+    {
+      "startSec": 187.97,
+      "endSec": 196.97,
+      "devanagari": "झाल झाल झाल",
+      "matchedCanonical": false,
+      "similarity": 0.06
+    }
+  ]
+}

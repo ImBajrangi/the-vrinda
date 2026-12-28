@@ -1,0 +1,610 @@
+{
+  "project": "batch-lagta-nahi-hai-dil-mira-zafar",
+  "mood": "mehfil_shama",
+  "alignmentSource": "whisper-cpp-large-v3-turbo-metal",
+  "title": "वृन्दोपनिषद् — लगता नहीं है दिल मिरा (बहादुर शाह ज़फ़र) • राग भैरवी",
+  "brand": {
+    "nameDevanagari": "वृन्दोपनिषद्",
+    "nameLatin": "VRINDOPNISHAD",
+    "motto": "वृन्दावन नित्य निकुंज रस",
+    "url": "BHAV.VRINDOPNISHAD.IN",
+    "officialLogoPath": "public/assets/icons/official-logo.svg"
+  },
+  "specs": {
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": "16:9",
+    "anamorphicLetterbox": {
+      "enabled": false,
+      "barHeightPx": 0,
+      "activeWidth": 1920,
+      "activeHeight": 1080,
+      "barColor": "#000000"
+    },
+    "fps": 24,
+    "durationSeconds": 224.3,
+    "totalFrames": 5383,
+    "cinemaStyle": "poetic-silk",
+    "ragaWhisper": "राग भैरवी • बहादुर शाह ‘ज़फ़र’",
+    "watermark": {
+      "logoPath": "public/assets/icons/official-logo.svg",
+      "text": "वृन्दोपनिषद्",
+      "position": "top-left-inside-active-frame",
+      "borderless": true,
+      "topPx": 32,
+      "leftPx": 40,
+      "inkColorOnLight": "#241914",
+      "inkColorOnDark": "#FFF4E0",
+      "opacity": 0.62,
+      "alwaysVisibleOnScenes": true
+    }
+  },
+  "typography": {
+    "displayDevanagari": {
+      "fontFamily": "'Rozha One', 'Noto Serif Devanagari', serif",
+      "googleFont": "Rozha+One"
+    },
+    "verseDevanagari": {
+      "fontFamily": "'Laila', 'Noto Serif Devanagari', serif",
+      "googleFont": "Laila:wght@400;500;600;700",
+      "fontSizeRangePx": [
+        46,
+        50
+      ]
+    },
+    "cinematicSerif": {
+      "fontFamily": "'Cinzel', 'Playfair Display', Georgia, serif",
+      "googleFont": "Cinzel:wght@400;500;600"
+    }
+  },
+  "globalEffects": {
+    "filmGrain": {
+      "enabled": false
+    },
+    "dustParticles": {
+      "enabled": false
+    },
+    "foregroundBlurredFoliage": {
+      "enabled": false
+    },
+    "shiningJugnus": {
+      "enabled": true,
+      "mode": "moonlit-jugnus",
+      "count": 6,
+      "blendMode": "screen",
+      "coreColor": "#FFF8DC",
+      "haloColors": [
+        "rgba(254, 240, 138, 0.52)",
+        "rgba(245, 180, 60, 0.16)",
+        "rgba(245, 180, 60, 0)"
+      ],
+      "sizePxRange": [
+        2,
+        4.5
+      ],
+      "daylightSuppression": false,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    },
+    "driftingLeavesAndPetals": {
+      "enabled": true,
+      "count": 4,
+      "types": [
+        "lotus-petal"
+      ],
+      "colors": [
+        "#FDE68A",
+        "#E2E8F0"
+      ],
+      "opacityRange": [
+        0.16,
+        0.28
+      ],
+      "noGiantBlobs": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    }
+  },
+  "audio": {
+    "primaryTrack": {
+      "path": "public/audio/prem-mehfil-ghazal-shayari-mashup/w4-08-lagta-nahi-hai-dil-zafar.mp3",
+      "trackStartOffsetSeconds": 0,
+      "timelineStartSeconds": 3.4,
+      "timelineEndSeconds": 219.1,
+      "gain": 0.94,
+      "fadeInSeconds": 0.35,
+      "fadeOutSeconds": 1.8
+    }
+  },
+  "cues": [
+    {
+      "id": "cue-01",
+      "startSec": 17.35,
+      "endSec": 24.85,
+      "devanagari": "लगता नहीं है दिल\nमिरा उजड़े दयार में,"
+    },
+    {
+      "id": "cue-02",
+      "startSec": 25.18,
+      "endSec": 34.18,
+      "devanagari": "किस की बनी है\nआलम-ए-ना-पाएदार में।"
+    },
+    {
+      "id": "cue-03",
+      "startSec": 49.5,
+      "endSec": 58.5,
+      "devanagari": "इन हसरतों से कह दो\nकहीं और जा बसें,"
+    },
+    {
+      "id": "cue-04",
+      "startSec": 60.51,
+      "endSec": 69.51,
+      "devanagari": "इतनी जगह कहाँ है\nदिल-ए-दाग़दार में।"
+    },
+    {
+      "id": "cue-05",
+      "startSec": 80.06,
+      "endSec": 87.44,
+      "devanagari": "काँटों को मत निकाल\nचमन से ओ बाग़बाँ,"
+    },
+    {
+      "id": "cue-06",
+      "startSec": 87.56,
+      "endSec": 93.41,
+      "devanagari": "ये भी गुलों के साथ\nपले हैं बहार में।"
+    },
+    {
+      "id": "cue-07",
+      "startSec": 94.23,
+      "endSec": 103.23,
+      "devanagari": "लगता नहीं है दिल\nमिरा उजड़े दयार में,"
+    },
+    {
+      "id": "cue-08",
+      "startSec": 105.02,
+      "endSec": 114.02,
+      "devanagari": "किस की बनी है\nआलम-ए-ना-पाएदार में।"
+    },
+    {
+      "id": "cue-09",
+      "startSec": 124.86,
+      "endSec": 133.86,
+      "devanagari": "बुलबुल को बाग़बाँ\nसे न सय्याद से गिला,"
+    },
+    {
+      "id": "cue-10",
+      "startSec": 138.41,
+      "endSec": 147.41,
+      "devanagari": "क़िस्मत में क़ैद लिक्खी\nथी फ़स्ल-ए-बहार में।"
+    },
+    {
+      "id": "cue-11",
+      "startSec": 149.42,
+      "endSec": 158.42,
+      "devanagari": "कितना है बदनसीब\nज़फ़र दफ़्न के लिए,"
+    },
+    {
+      "id": "cue-12",
+      "startSec": 160.52,
+      "endSec": 169.52,
+      "devanagari": "दो गज़ ज़मीन भी न\nमिली कू-ए-यार में।"
+    },
+    {
+      "id": "cue-13",
+      "startSec": 171.82,
+      "endSec": 180.82,
+      "devanagari": "लगता नहीं है दिल\nमिरा उजड़े दयार में,"
+    },
+    {
+      "id": "cue-14",
+      "startSec": 182.55,
+      "endSec": 191.55,
+      "devanagari": "किस की बनी है\nआलम-ए-ना-पाएदार में।"
+    },
+    {
+      "id": "cue-15",
+      "startSec": 211.42,
+      "endSec": 218.1,
+      "devanagari": "कर दो कर दो"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-1-official-logo-intro",
+      "index": 1,
+      "startSeconds": 0,
+      "endSeconds": 3.8,
+      "background": {
+        "type": "pure-void-black",
+        "color": "#000000"
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 220,
+        "position": "center",
+        "offsetY": -72
+      },
+      "introParticles": {
+        "sweepInSeconds": [
+          0.65,
+          1.85
+        ],
+        "disperseOutSeconds": [
+          2.75,
+          3.8
+        ],
+        "colors": [
+          "#FFFBE6",
+          "#E8C97E",
+          "#C59B43"
+        ]
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkLatin",
+          "text": "VRINDOPNISHAD",
+          "font": "cinematicSerif",
+          "fontSizePx": 60,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 0.7,
+          "exitAtSeconds": 3.65
+        },
+        {
+          "role": "brandMottoDevanagari",
+          "text": "वृन्दावन नित्य निकुंज रस",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "color": "rgba(231, 213, 180, 0.82)",
+          "enterAtSeconds": 1.15,
+          "exitAtSeconds": 3.65
+        }
+      ]
+    },
+    {
+      "id": "scene-2-pin-b3-white-steed-forest-4k",
+      "index": 2,
+      "startSeconds": 3.3,
+      "endSeconds": 57.1,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b3-white-steed-forest-4k.webp",
+        "objectPosition": "50% 20%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "creditLabel",
+          "text": "बहादुर शाह ‘ज़फ़र’ (१७७५–१८६२ ई.)",
+          "font": "verseDevanagari",
+          "fontSizePx": 24,
+          "fontWeight": 600,
+          "color": "#E8C97E",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.1,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "creditName",
+          "text": "लगता नहीं है दिल मिरा (बहादुर शाह ज़फ़र) • राग भैरवी • राग भैरवी",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "fontWeight": 600,
+          "color": "#F6F4EA",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.35,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "lyric-1",
+          "text": "लगता नहीं है दिल\nमिरा उजड़े दयार में,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F6F4EA",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 17.35,
+          "exitAtSeconds": 24.85
+        },
+        {
+          "role": "lyric-2",
+          "text": "किस की बनी है\nआलम-ए-ना-पाएदार में।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F6F4EA",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 25.18,
+          "exitAtSeconds": 34.18
+        },
+        {
+          "role": "lyric-3",
+          "text": "इन हसरतों से कह दो\nकहीं और जा बसें,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F6F4EA",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 49.5,
+          "exitAtSeconds": 56.95
+        }
+      ]
+    },
+    {
+      "id": "scene-3-pin-b3-moonlit-vrindavan-voyage",
+      "index": 3,
+      "startSeconds": 55.9,
+      "endSeconds": 110.9,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b3-moonlit-vrindavan-voyage.webp",
+        "objectPosition": "50% 20%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "इतनी जगह कहाँ है\nदिल-ए-दाग़दार में।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F4F7FC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 60.51,
+          "exitAtSeconds": 69.51
+        },
+        {
+          "role": "lyric-2",
+          "text": "काँटों को मत निकाल\nचमन से ओ बाग़बाँ,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F4F7FC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 80.06,
+          "exitAtSeconds": 87.44
+        },
+        {
+          "role": "lyric-3",
+          "text": "ये भी गुलों के साथ\nपले हैं बहार में।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F4F7FC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 87.56,
+          "exitAtSeconds": 93.41
+        },
+        {
+          "role": "lyric-4",
+          "text": "लगता नहीं है दिल\nमिरा उजड़े दयार में,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F4F7FC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 94.23,
+          "exitAtSeconds": 103.23
+        },
+        {
+          "role": "lyric-5",
+          "text": "किस की बनी है\nआलम-ए-ना-पाएदार में।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F4F7FC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 105.02,
+          "exitAtSeconds": 110.75
+        }
+      ]
+    },
+    {
+      "id": "scene-4-pin-b2-lotus-hands-twilight",
+      "index": 4,
+      "startSeconds": 109.7,
+      "endSeconds": 164.7,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b2-lotus-hands-twilight.webp",
+        "objectPosition": "50% 30%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "बुलबुल को बाग़बाँ\nसे न सय्याद से गिला,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4EC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 124.86,
+          "exitAtSeconds": 133.86
+        },
+        {
+          "role": "lyric-2",
+          "text": "क़िस्मत में क़ैद लिक्खी\nथी फ़स्ल-ए-बहार में।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4EC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 138.41,
+          "exitAtSeconds": 147.41
+        },
+        {
+          "role": "lyric-3",
+          "text": "कितना है बदनसीब\nज़फ़र दफ़्न के लिए,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4EC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 149.42,
+          "exitAtSeconds": 158.42
+        }
+      ]
+    },
+    {
+      "id": "scene-5-4k-clay-diyas-dark",
+      "index": 5,
+      "startSeconds": 163.5,
+      "endSeconds": 219.1,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/uhd/4k-clay-diyas-dark.webp",
+        "objectPosition": "50% 35%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "right",
+        "rightPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "दो गज़ ज़मीन भी न\nमिली कू-ए-यार में।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 163.65,
+          "exitAtSeconds": 169.52
+        },
+        {
+          "role": "lyric-2",
+          "text": "लगता नहीं है दिल\nमिरा उजड़े दयार में,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 171.82,
+          "exitAtSeconds": 180.82
+        },
+        {
+          "role": "lyric-3",
+          "text": "किस की बनी है\nआलम-ए-ना-पाएदार में।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 182.55,
+          "exitAtSeconds": 191.55
+        },
+        {
+          "role": "lyric-4",
+          "text": "कर दो कर दो",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 211.42,
+          "exitAtSeconds": 218.1
+        }
+      ]
+    },
+    {
+      "id": "scene-6-clean-bhav-outro",
+      "index": 6,
+      "startSeconds": 218.5,
+      "endSeconds": 224.3,
+      "watermarkColor": "#E8C97E",
+      "background": {
+        "type": "serene-outro-void",
+        "color": "#10080C",
+        "softBokehImage": {
+          "path": "scratch/production-videos/assets/uhd/4k-clay-diyas-dark.webp",
+          "opacity": 0.16,
+          "blurPx": 26,
+          "brightness": 0.5
+        }
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 150,
+        "position": "center",
+        "offsetY": -110
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkDevanagari",
+          "text": "वृन्दोपनिषद्",
+          "font": "displayDevanagari",
+          "fontSizePx": 92,
+          "color": "#FFFDF9",
+          "enterAtSeconds": 219.7
+        },
+        {
+          "role": "domainLine",
+          "text": "BHAV.VRINDOPNISHAD.IN",
+          "font": "cinematicSerif",
+          "fontSizePx": 26,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 220.3
+        }
+      ]
+    }
+  ]
+}

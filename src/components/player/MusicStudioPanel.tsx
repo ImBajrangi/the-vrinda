@@ -288,14 +288,14 @@ export const MusicStudioPanel: React.FC<MusicStudioPanelProps> = ({
           </div>
         </div>
 
-        {/* Clean Wrap-Safe Quick Action Strip (zero right-edge clipping on 360px/390px phones) */}
-        <div className="flex items-center gap-1.5 flex-wrap">
+        {/* Clean Single-Row Scrollable Quick Action Strip (zero jagged wrapping on 360px/390px phones) */}
+        <div className="flex items-center gap-1.5 flex-nowrap overflow-x-auto no-scrollbar pb-0.5">
           <button
             type="button"
             data-testid="voice-only-toggle"
             aria-pressed={prefs.voiceOnly}
             onClick={() => void musicEngine.setVoiceOnly(!prefs.voiceOnly)}
-            className={`h-7 px-2 rounded-full text-[10.5px] font-serif font-bold inline-flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
+            className={`h-8 px-2.5 rounded-full text-[11px] font-serif font-bold inline-flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer transition-colors active:scale-95 ${
               prefs.voiceOnly
                 ? 'bg-[#1C140D] text-[#FEF08A] dark:bg-[#FEF08A] dark:text-[#422006] dark:vrind-on-gold'
                 : 'bg-[#FAF6EE] dark:bg-[#191410] text-[#5C4B3B] dark:text-[#C4B9A8] border border-amber-900/10 dark:border-[#3A3024]'
@@ -311,7 +311,7 @@ export const MusicStudioPanel: React.FC<MusicStudioPanelProps> = ({
             aria-pressed={prefs.clearVoiceMode}
             title="WCAG 1.4.7 Clear Voice: keeps narration at least 20 dB clearer than background sound"
             onClick={() => void musicEngine.setClearVoiceMode(!prefs.clearVoiceMode)}
-            className={`h-7 px-2 rounded-full text-[10.5px] font-serif font-bold inline-flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
+            className={`h-8 px-2.5 rounded-full text-[11px] font-serif font-bold inline-flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer transition-colors active:scale-95 ${
               prefs.clearVoiceMode
                 ? 'bg-[#1C140D] text-[#FEF08A] dark:bg-[#FEF08A] dark:text-[#422006] dark:vrind-on-gold'
                 : 'bg-[#FAF6EE] dark:bg-[#191410] text-[#5C4B3B] dark:text-[#C4B9A8] border border-amber-900/10 dark:border-[#3A3024]'
@@ -326,7 +326,7 @@ export const MusicStudioPanel: React.FC<MusicStudioPanelProps> = ({
             data-testid="breath-pacer-toggle"
             aria-pressed={prefs.breathPacerEnabled}
             onClick={() => void updateMusicPreferences({ breathPacerEnabled: !prefs.breathPacerEnabled })}
-            className={`h-7 px-2 rounded-full text-[10.5px] font-serif font-semibold inline-flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer border border-amber-900/10 dark:border-[#3A3024] ${
+            className={`h-8 px-2.5 rounded-full text-[11px] font-serif font-semibold inline-flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer border border-amber-900/10 dark:border-[#3A3024] active:scale-95 ${
               prefs.breathPacerEnabled
                 ? 'bg-[#FEF08A] text-[#422006] vrind-on-gold font-bold'
                 : 'bg-[#FAF6EE] dark:bg-[#191410] text-[#5C4B3B] dark:text-[#C4B9A8]'
@@ -342,7 +342,7 @@ export const MusicStudioPanel: React.FC<MusicStudioPanelProps> = ({
               void updateMusicPreferences({ loopMode: prefs.loopMode === 'track' ? 'playlist' : 'track' })
             }
             aria-label={prefs.loopMode === 'track' ? 'एकल लूप (Repeat One Track)' : 'सूची लूप (Loop Playlist)'}
-            className={`h-7 px-2 rounded-full text-[10.5px] font-serif font-semibold inline-flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer border border-amber-900/10 dark:border-[#3A3024] ${
+            className={`h-8 px-2.5 rounded-full text-[11px] font-serif font-semibold inline-flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer border border-amber-900/10 dark:border-[#3A3024] active:scale-95 ${
               prefs.loopMode === 'track'
                 ? 'bg-[#FEF08A] text-[#422006] vrind-on-gold'
                 : 'bg-[#FAF6EE] dark:bg-[#191410] text-[#5C4B3B] dark:text-[#C4B9A8]'
@@ -355,7 +355,7 @@ export const MusicStudioPanel: React.FC<MusicStudioPanelProps> = ({
           {musicSnap.sleepTimer.active && (
             <span
               data-testid="sleep-timer-badge"
-              className="h-7 px-2.5 rounded-full bg-amber-100 dark:bg-amber-950/50 text-amber-900 dark:text-[#FACC15] text-[11px] font-mono font-bold inline-flex items-center gap-1 whitespace-nowrap shrink-0"
+              className="h-8 px-2.5 rounded-full bg-amber-100 dark:bg-amber-950/50 text-amber-900 dark:text-[#FACC15] text-[11px] font-mono font-bold inline-flex items-center gap-1 whitespace-nowrap shrink-0"
             >
               <Moon className="w-3 h-3 shrink-0" />
               <span>
@@ -370,10 +370,10 @@ export const MusicStudioPanel: React.FC<MusicStudioPanelProps> = ({
             <button
               type="button"
               onClick={() => onOpenMusicHub(musicSnap.currentTrack?.albumSlug)}
-              className="h-7 px-2.5 rounded-full bg-[#FEF08A] text-[#422006] vrind-on-gold text-[10.5px] font-serif font-bold inline-flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer"
+              className="h-8 px-3 rounded-full bg-[#FEF08A] text-[#422006] vrind-on-gold text-[11px] font-serif font-bold inline-flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer active:scale-95"
             >
               <Disc3 className="w-3 h-3 shrink-0" />
-              <span>एल्बम केंद्र</span>
+              <span>संगीत मंदिर</span>
             </button>
           )}
         </div>

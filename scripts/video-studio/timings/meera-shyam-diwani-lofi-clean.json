@@ -1,0 +1,45 @@
+{
+  "slug": "meera-shyam-diwani-lofi-clean",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 98.73,
+  "alignedAt": "2026-12-24T15:35:26.858Z",
+  "cueCount": 5,
+  "canonicalMatchCount": 4,
+  "cues": [
+    {
+      "startSec": 10.75,
+      "endSec": 18.25,
+      "devanagari": "मैं श्याम दिवानी मेरा दरद न जाने कोय।",
+      "matchedCanonical": true,
+      "similarity": 0.89
+    },
+    {
+      "startSec": 19.82,
+      "endSec": 28.82,
+      "devanagari": "शूली ऊपर सेज पिया की किसविधि मिलना होय।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 58.2,
+      "endSec": 65.7,
+      "devanagari": "घायल की गति घायल जाने जिस तनु लागी होय।",
+      "matchedCanonical": true,
+      "similarity": 0.75
+    },
+    {
+      "startSec": 72.83,
+      "endSec": 80.33,
+      "devanagari": "मीरा के प्रभु गिरिधर नागर वैद समलिया होय ॥",
+      "matchedCanonical": true,
+      "similarity": 0.98
+    },
+    {
+      "startSec": 97.19,
+      "endSec": 98.69,
+      "devanagari": "झाल",
+      "matchedCanonical": false,
+      "similarity": 0
+    }
+  ]
+}

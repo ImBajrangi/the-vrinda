@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "1.0.0",
+  "channelLock": "UCSIwFMnCtIpZQC7u-gwOj5A",
+  "updatedAt": "2026-12-27T01:23:30+05:30",
+  "segments": {
+    "transitions": {
+      "label": "Transitions & Coupled Zoom",
+      "version": "v2.1",
+      "locked": true,
+      "spec": "Vibe-matched xfade (shiva: wipes/fadeblack 0.16s, gold-heritage: smoothleft/right/circleopen/fade/dissolve 0.20s, story-bw: fade/dissolve/smoothup 0.42s). Zoom coupled at frame 0 via smoothstep u^2(3-2u). No zoomin smear."
+    },
+    "motion.physics": {
+      "label": "Motion Physics (Zero Bounce)",
+      "version": "v2.0",
+      "locked": true,
+      "spec": "Strictly monotonic exp(-glide_k*t) glides scaled to BPM. Zero oscillating cosine bounce anywhere."
+    },
+    "caption.lyric": {
+      "label": "Caption Mode — lyric (Pill)",
+      "version": "v1.0",
+      "locked": true,
+      "spec": "FROZEN: Translucent warm-dark pill rgba(14,9,6,0.58), 1px gold border, gold top dash, Laila 600-700, #F4C95D sacred word highlights."
+    },
+    "caption.phrase": {
+      "label": "Caption Mode — phrase (No BG)",
+      "version": "v1.2",
+      "locked": true,
+      "spec": "FROZEN: Borderless balanced Laila 600-700 + per-cue auto-sampled RELATIVE-COLOR outline & shadow (zero muddy black soot; mahogany over gold silk, jade over emerald, burgundy over crimson)."
+    },
+    "caption.word": {
+      "label": "Caption Mode — word (Hero Chant)",
+      "version": "v1.2",
+      "locked": true,
+      "spec": "FROZEN: Borderless Rozha One 118px + per-cue auto-sampled relative-color outline & glow + Laila 32px bold subtitle at bottom:420px."
+    },
+    "caption.relay": {
+      "label": "Inter-Caption Gap & Relay Timing",
+      "version": "v1.0",
+      "locked": true,
+      "spec": "4-case state machine: overlap -> cut-hand-off (-40ms), 0..0.45s -> seamless-morph (no blink), 0.45..2.2s -> breath-fade (+0.18s hold), >2.2s -> clean-exit (artwork breathes)."
+    },
+    "caption.blur": {
+      "label": "Caption Optical Blur & Vibe Motion",
+      "version": "v2.2",
+      "locked": true,
+      "spec": "Snappy isotropic circular blur (zero foggy lag!) + vibe-coupled glide: ecstatic (in 0.14-0.24s/out 0.12-0.20s, sigma 6/12, x=+-28), serene (in 0.24-0.32s, sigma 7/14, vertical), tandav (in 0.14-0.18s, sigma 5/10, x=+-42). Zero bounce."
+    },
+    "color.grade": {
+      "label": "Color Grading & Anti-Banding",
+      "version": "v1.0",
+      "locked": true,
+      "spec": "BT.709 tags, S-curve velvet depth, warm-gold/cool-shadow split-tone, micro-clarity unsharp, vignette, temporal grain noise=alls=2:allf=t."
+    },
+    "audio.mastering": {
+      "label": "Audio Mastering Floor",
+      "version": "v1.0",
+      "locked": true,
+      "spec": "-14.0 LUFS, strict -1.0 dBTP ceiling, 48 kHz / 160 kbps AAC stereo, >6 kHz velvet warmth roll-off."
+    },
+    "portrait.pool": {
+      "label": "Audited Portrait Pool",
+      "version": "v1.0",
+      "locked": true,
+      "spec": "84 visually audited HD upright portraits: radha_krishna (28), temple_vrindavan (20), bal_krishna (15), shiva (7). Zero sideways/watermarks/wrong deities."
+    }
+  }
+}

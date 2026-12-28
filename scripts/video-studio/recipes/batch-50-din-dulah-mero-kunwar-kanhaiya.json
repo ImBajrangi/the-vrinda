@@ -1,0 +1,746 @@
+{
+  "project": "batch-din-dulah-mero-kunwar-kanhaiya",
+  "mood": "prabhat",
+  "alignmentSource": "whisper-cpp-large-v3-turbo-metal",
+  "title": "वृन्दोपनिषद् — दिन दूलह मेरो कुँवर कन्हैया • राग बिलावल",
+  "brand": {
+    "nameDevanagari": "वृन्दोपनिषद्",
+    "nameLatin": "VRINDOPNISHAD",
+    "motto": "वृन्दावन नित्य निकुंज रस",
+    "url": "BHAV.VRINDOPNISHAD.IN",
+    "officialLogoPath": "public/assets/icons/official-logo.svg"
+  },
+  "specs": {
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": "16:9",
+    "anamorphicLetterbox": {
+      "enabled": false,
+      "barHeightPx": 0,
+      "activeWidth": 1920,
+      "activeHeight": 1080,
+      "barColor": "#000000"
+    },
+    "fps": 24,
+    "durationSeconds": 227.1,
+    "totalFrames": 5450,
+    "cinemaStyle": "classic",
+    "ragaWhisper": "",
+    "watermark": {
+      "logoPath": "public/assets/icons/official-logo.svg",
+      "text": "वृन्दोपनिषद्",
+      "position": "top-left-inside-active-frame",
+      "borderless": true,
+      "topPx": 32,
+      "leftPx": 40,
+      "inkColorOnLight": "#241914",
+      "inkColorOnDark": "#FFF4E0",
+      "opacity": 0.62,
+      "alwaysVisibleOnScenes": true
+    }
+  },
+  "typography": {
+    "displayDevanagari": {
+      "fontFamily": "'Rozha One', 'Noto Serif Devanagari', serif",
+      "googleFont": "Rozha+One"
+    },
+    "verseDevanagari": {
+      "fontFamily": "'Laila', 'Noto Serif Devanagari', serif",
+      "googleFont": "Laila:wght@400;500;600;700",
+      "fontSizeRangePx": [
+        46,
+        50
+      ]
+    },
+    "cinematicSerif": {
+      "fontFamily": "'Cinzel', 'Playfair Display', Georgia, serif",
+      "googleFont": "Cinzel:wght@400;500;600"
+    }
+  },
+  "globalEffects": {
+    "filmGrain": {
+      "enabled": false
+    },
+    "dustParticles": {
+      "enabled": false
+    },
+    "foregroundBlurredFoliage": {
+      "enabled": false
+    },
+    "shiningJugnus": {
+      "enabled": true,
+      "mode": "subtle-screen-glints",
+      "count": 5,
+      "blendMode": "screen",
+      "coreColor": "#FFF8DC",
+      "haloColors": [
+        "rgba(254, 240, 138, 0.52)",
+        "rgba(245, 180, 60, 0.16)",
+        "rgba(245, 180, 60, 0)"
+      ],
+      "sizePxRange": [
+        2,
+        4.5
+      ],
+      "daylightSuppression": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    },
+    "driftingLeavesAndPetals": {
+      "enabled": true,
+      "count": 4,
+      "types": [
+        "lotus-petal"
+      ],
+      "colors": [
+        "#FDE68A",
+        "#E2E8F0"
+      ],
+      "opacityRange": [
+        0.16,
+        0.28
+      ],
+      "noGiantBlobs": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    }
+  },
+  "audio": {
+    "primaryTrack": {
+      "path": "public/audio/navdha-bhakti-braj-ras/w2-03-din-dulah-mero-kanhaiya.mp3",
+      "trackStartOffsetSeconds": 0,
+      "timelineStartSeconds": 3.4,
+      "timelineEndSeconds": 221.9,
+      "gain": 0.94,
+      "fadeInSeconds": 0.35,
+      "fadeOutSeconds": 1.8
+    }
+  },
+  "cues": [
+    {
+      "id": "cue-01",
+      "startSec": 22.32,
+      "endSec": 29.82,
+      "devanagari": "दिन दूलह मेरो\nकुँवर कन्हैया।"
+    },
+    {
+      "id": "cue-02",
+      "startSec": 30.19,
+      "endSec": 36.29,
+      "devanagari": "दिन दूलह मेरो\nकुँवर कन्हैया।"
+    },
+    {
+      "id": "cue-03",
+      "startSec": 36.69,
+      "endSec": 43,
+      "devanagari": "दिन दूलह मेरो\nकुँवर कन्हैया।"
+    },
+    {
+      "id": "cue-04",
+      "startSec": 43.25,
+      "endSec": 49.24,
+      "devanagari": "नितप्रति सखा सिंगार\nसँवारत, नित आरती उतारति\nमैया॥"
+    },
+    {
+      "id": "cue-05",
+      "startSec": 49.6,
+      "endSec": 55.58,
+      "devanagari": "नितप्रति सखा सिंगार\nसँवारत, नित आरती उतारति\nमैया॥"
+    },
+    {
+      "id": "cue-06",
+      "startSec": 55.76,
+      "endSec": 64.76,
+      "devanagari": "नितप्रति सखा सिंगार\nसँवारत, नित आरती उतारति\nमैया॥"
+    },
+    {
+      "id": "cue-07",
+      "startSec": 68.07,
+      "endSec": 77.07,
+      "devanagari": "नितप्रति गीत बाद्यमंगल\nधुनि, नित सुर मुनिवर\nबिरद कहैया।"
+    },
+    {
+      "id": "cue-08",
+      "startSec": 78.94,
+      "endSec": 80.34,
+      "devanagari": "नितप्रति गीत बाद्यमंगल\nधुनि, नित सुर मुनिवर\nबिरद कहैया।"
+    },
+    {
+      "id": "cue-09",
+      "startSec": 80.49,
+      "endSec": 89.49,
+      "devanagari": "दिन दूलह मेरो\nकुँवर कन्हैया।"
+    },
+    {
+      "id": "cue-10",
+      "startSec": 92.47,
+      "endSec": 98.2,
+      "devanagari": "दिन दूलह मेरो\nकुँवर कन्हैया।"
+    },
+    {
+      "id": "cue-11",
+      "startSec": 98.51,
+      "endSec": 104.2,
+      "devanagari": "दिन दूलह मेरो\nकुँवर कन्हैया।"
+    },
+    {
+      "id": "cue-12",
+      "startSec": 104.32,
+      "endSec": 113.32,
+      "devanagari": "सिरपर श्रीब्रजराज राजबित,\nतैसेई ढिग बलनिधि बल भैया॥"
+    },
+    {
+      "id": "cue-13",
+      "startSec": 116.19,
+      "endSec": 117.51,
+      "devanagari": "सिरपर श्रीब्रजराज राजबित,\nतैसेई ढिग बलनिधि बल भैया॥"
+    },
+    {
+      "id": "cue-14",
+      "startSec": 117.63,
+      "endSec": 126.63,
+      "devanagari": "सिरपर श्रीब्रजराज राजबित,\nतैसेई ढिग बलनिधि बल भैया॥"
+    },
+    {
+      "id": "cue-15",
+      "startSec": 128.92,
+      "endSec": 130.02,
+      "devanagari": "सिरपर श्रीब्रजराज राजबित,\nतैसेई ढिग बलनिधि बल भैया॥"
+    },
+    {
+      "id": "cue-16",
+      "startSec": 130.14,
+      "endSec": 139.04,
+      "devanagari": "नितप्रति रासबिलास\nब्याहबिधि, नित सुर-तिय\nसुमननि बरसैया।"
+    },
+    {
+      "id": "cue-17",
+      "startSec": 139.28,
+      "endSec": 148.28,
+      "devanagari": "नितप्रति रासबिलास\nब्याहबिधि, नित सुर-तिय\nसुमननि बरसैया।"
+    },
+    {
+      "id": "cue-18",
+      "startSec": 149.16,
+      "endSec": 150.88,
+      "devanagari": "निपरसया"
+    },
+    {
+      "id": "cue-19",
+      "startSec": 151.25,
+      "endSec": 160.25,
+      "devanagari": "नित नव नव आनंद बारिनिधि,\nनित ही गदाधर लेत बलैया॥"
+    },
+    {
+      "id": "cue-20",
+      "startSec": 164.31,
+      "endSec": 172.72,
+      "devanagari": "नित नव नव आनंद बारिनिधि,\nनित ही गदाधर लेत बलैया॥"
+    },
+    {
+      "id": "cue-21",
+      "startSec": 179.6,
+      "endSec": 187.1,
+      "devanagari": "दिन दूलह मेरो\nकुँवर कन्हैया।"
+    },
+    {
+      "id": "cue-22",
+      "startSec": 187.62,
+      "endSec": 196.62,
+      "devanagari": "दिन दूलह मेरो\nकुँवर कन्हैया।"
+    },
+    {
+      "id": "cue-23",
+      "startSec": 197.67,
+      "endSec": 203.56,
+      "devanagari": "दिन दूलह मेरो\nकुँवर कन्हैया।"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-1-official-logo-intro",
+      "index": 1,
+      "startSeconds": 0,
+      "endSeconds": 3.8,
+      "background": {
+        "type": "pure-void-black",
+        "color": "#000000"
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 220,
+        "position": "center",
+        "offsetY": -72
+      },
+      "introParticles": {
+        "sweepInSeconds": [
+          0.65,
+          1.85
+        ],
+        "disperseOutSeconds": [
+          2.75,
+          3.8
+        ],
+        "colors": [
+          "#FFFBE6",
+          "#E8C97E",
+          "#C59B43"
+        ]
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkLatin",
+          "text": "VRINDOPNISHAD",
+          "font": "cinematicSerif",
+          "fontSizePx": 60,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 0.7,
+          "exitAtSeconds": 3.65
+        },
+        {
+          "role": "brandMottoDevanagari",
+          "text": "वृन्दावन नित्य निकुंज रस",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "color": "rgba(231, 213, 180, 0.82)",
+          "enterAtSeconds": 1.15,
+          "exitAtSeconds": 3.65
+        }
+      ]
+    },
+    {
+      "id": "scene-2-pin-kanha-flute-cows-4k",
+      "index": 2,
+      "startSeconds": 3.3,
+      "endSeconds": 57.8,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-kanha-flute-cows-4k.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "creditLabel",
+          "text": "श्री गदाधर भट्ट जी (ब्रज बधाई पद)",
+          "font": "verseDevanagari",
+          "fontSizePx": 24,
+          "fontWeight": 600,
+          "color": "#E8C97E",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.1,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "creditName",
+          "text": "दिन दूलह मेरो कुँवर कन्हैया • राग बिलावल • राग बिलावल",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "fontWeight": 600,
+          "color": "#FFF7E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.35,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "lyric-1",
+          "text": "दिन दूलह मेरो\nकुँवर कन्हैया।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF7E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 22.32,
+          "exitAtSeconds": 29.82
+        },
+        {
+          "role": "lyric-2",
+          "text": "दिन दूलह मेरो\nकुँवर कन्हैया।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF7E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 30.19,
+          "exitAtSeconds": 36.29
+        },
+        {
+          "role": "lyric-3",
+          "text": "दिन दूलह मेरो\nकुँवर कन्हैया।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF7E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 36.69,
+          "exitAtSeconds": 43
+        },
+        {
+          "role": "lyric-4",
+          "text": "नितप्रति सखा सिंगार\nसँवारत, नित आरती उतारति\nमैया॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF7E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 43.25,
+          "exitAtSeconds": 49.24
+        },
+        {
+          "role": "lyric-5",
+          "text": "नितप्रति सखा सिंगार\nसँवारत, नित आरती उतारति\nमैया॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF7E8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 49.6,
+          "exitAtSeconds": 55.58
+        }
+      ]
+    },
+    {
+      "id": "scene-3-pin-krishna-dawn-halo",
+      "index": 3,
+      "startSeconds": 56.6,
+      "endSeconds": 112.3,
+      "textTone": "dark",
+      "watermarkColor": "#241914",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-krishna-dawn-halo.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(255,249,240,0.68) 0%, rgba(255,249,240,0.32) 52%, rgba(255,249,240,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "नितप्रति सखा सिंगार\nसँवारत, नित आरती उतारति\nमैया॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2A192A",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 56.75,
+          "exitAtSeconds": 64.76
+        },
+        {
+          "role": "lyric-2",
+          "text": "नितप्रति गीत बाद्यमंगल\nधुनि, नित सुर मुनिवर\nबिरद कहैया।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2A192A",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 68.07,
+          "exitAtSeconds": 77.07
+        },
+        {
+          "role": "lyric-3",
+          "text": "नितप्रति गीत बाद्यमंगल\nधुनि, नित सुर मुनिवर\nबिरद कहैया।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2A192A",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 78.94,
+          "exitAtSeconds": 80.34
+        },
+        {
+          "role": "lyric-4",
+          "text": "दिन दूलह मेरो\nकुँवर कन्हैया।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2A192A",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 80.49,
+          "exitAtSeconds": 89.49
+        },
+        {
+          "role": "lyric-5",
+          "text": "दिन दूलह मेरो\nकुँवर कन्हैया।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2A192A",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 92.47,
+          "exitAtSeconds": 98.2
+        },
+        {
+          "role": "lyric-6",
+          "text": "दिन दूलह मेरो\nकुँवर कन्हैया।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2A192A",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 98.51,
+          "exitAtSeconds": 104.2
+        },
+        {
+          "role": "lyric-7",
+          "text": "सिरपर श्रीब्रजराज राजबित,\nतैसेई ढिग बलनिधि बल भैया॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#2A192A",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 104.32,
+          "exitAtSeconds": 112.15
+        }
+      ]
+    },
+    {
+      "id": "scene-4-pin-yashoda-calf-courtyard",
+      "index": 4,
+      "startSeconds": 111.1,
+      "endSeconds": 166.8,
+      "textTone": "dark",
+      "watermarkColor": "#241914",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-yashoda-calf-courtyard.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(255,249,240,0.68) 0%, rgba(255,249,240,0.32) 52%, rgba(255,249,240,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "सिरपर श्रीब्रजराज राजबित,\nतैसेई ढिग बलनिधि बल भैया॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#29170F",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 116.19,
+          "exitAtSeconds": 117.51
+        },
+        {
+          "role": "lyric-2",
+          "text": "सिरपर श्रीब्रजराज राजबित,\nतैसेई ढिग बलनिधि बल भैया॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#29170F",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 117.63,
+          "exitAtSeconds": 126.63
+        },
+        {
+          "role": "lyric-3",
+          "text": "सिरपर श्रीब्रजराज राजबित,\nतैसेई ढिग बलनिधि बल भैया॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#29170F",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 128.92,
+          "exitAtSeconds": 130.02
+        },
+        {
+          "role": "lyric-4",
+          "text": "नितप्रति रासबिलास\nब्याहबिधि, नित सुर-तिय\nसुमननि बरसैया।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#29170F",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 130.14,
+          "exitAtSeconds": 139.04
+        },
+        {
+          "role": "lyric-5",
+          "text": "नितप्रति रासबिलास\nब्याहबिधि, नित सुर-तिय\nसुमननि बरसैया।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#29170F",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 139.28,
+          "exitAtSeconds": 148.28
+        },
+        {
+          "role": "lyric-6",
+          "text": "निपरसया",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#29170F",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 149.16,
+          "exitAtSeconds": 150.88
+        },
+        {
+          "role": "lyric-7",
+          "text": "नित नव नव आनंद बारिनिधि,\nनित ही गदाधर लेत बलैया॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#29170F",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 151.25,
+          "exitAtSeconds": 160.25
+        }
+      ]
+    },
+    {
+      "id": "scene-5-4k-prem-mandir-twilight",
+      "index": 5,
+      "startSeconds": 165.6,
+      "endSeconds": 221.9,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/uhd/4k-prem-mandir-twilight.webp",
+        "objectPosition": "50% 25%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "right",
+        "rightPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "नित नव नव आनंद बारिनिधि,\nनित ही गदाधर लेत बलैया॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4E0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 165.75,
+          "exitAtSeconds": 172.72
+        },
+        {
+          "role": "lyric-2",
+          "text": "दिन दूलह मेरो\nकुँवर कन्हैया।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4E0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 179.6,
+          "exitAtSeconds": 187.1
+        },
+        {
+          "role": "lyric-3",
+          "text": "दिन दूलह मेरो\nकुँवर कन्हैया।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4E0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 187.62,
+          "exitAtSeconds": 196.62
+        },
+        {
+          "role": "lyric-4",
+          "text": "दिन दूलह मेरो\nकुँवर कन्हैया।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4E0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 197.67,
+          "exitAtSeconds": 203.56
+        }
+      ]
+    },
+    {
+      "id": "scene-6-clean-bhav-outro",
+      "index": 6,
+      "startSeconds": 221.3,
+      "endSeconds": 227.1,
+      "watermarkColor": "#E8C97E",
+      "background": {
+        "type": "serene-outro-void",
+        "color": "#090705",
+        "softBokehImage": {
+          "path": "scratch/production-videos/assets/uhd/4k-prem-mandir-twilight.webp",
+          "opacity": 0.16,
+          "blurPx": 26,
+          "brightness": 0.5
+        }
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 150,
+        "position": "center",
+        "offsetY": -110
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkDevanagari",
+          "text": "वृन्दोपनिषद्",
+          "font": "displayDevanagari",
+          "fontSizePx": 92,
+          "color": "#FFFDF9",
+          "enterAtSeconds": 222.5
+        },
+        {
+          "role": "domainLine",
+          "text": "BHAV.VRINDOPNISHAD.IN",
+          "font": "cinematicSerif",
+          "fontSizePx": 26,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 223.1
+        }
+      ]
+    }
+  ]
+}

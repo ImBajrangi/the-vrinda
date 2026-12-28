@@ -1,0 +1,94 @@
+{
+  "slug": "rang-ranchi",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 152.17,
+  "alignedAt": "2026-12-24T15:34:04.812Z",
+  "cueCount": 12,
+  "canonicalMatchCount": 10,
+  "cues": [
+    {
+      "startSec": 18.56,
+      "endSec": 26.06,
+      "devanagari": "मैं तो सांवरे के रंग रांची ।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 26.36,
+      "endSec": 33.7,
+      "devanagari": "मैं तो सांवरे के रंग रांची ।",
+      "matchedCanonical": true,
+      "similarity": 0.67
+    },
+    {
+      "startSec": 44.17,
+      "endSec": 51.67,
+      "devanagari": "साजि सिंगार बांधि पग घुंघरू, लोक-लाज तजि नाची ।",
+      "matchedCanonical": true,
+      "similarity": 0.68
+    },
+    {
+      "startSec": 53.42,
+      "endSec": 56.42,
+      "devanagari": "साजि सिंगार बांधि पग घुंघरू, लोक-लाज तजि नाची ।",
+      "matchedCanonical": true,
+      "similarity": 0.54
+    },
+    {
+      "startSec": 57.15,
+      "endSec": 66.88,
+      "devanagari": "गई कुमति लई साधु की संगति, भगत रूप भइ सांची ।",
+      "matchedCanonical": true,
+      "similarity": 0.75
+    },
+    {
+      "startSec": 67.61,
+      "endSec": 73,
+      "devanagari": "मैं तो सांवरे के रंग रांची ।",
+      "matchedCanonical": true,
+      "similarity": 0.88
+    },
+    {
+      "startSec": 73.3,
+      "endSec": 81,
+      "devanagari": "मैं तो सांवरे के रंग रांची ।",
+      "matchedCanonical": true,
+      "similarity": 0.88
+    },
+    {
+      "startSec": 98.5,
+      "endSec": 106,
+      "devanagari": "गाय गाय हरिके गुण निस दिन काल ब्याल सुबाची",
+      "matchedCanonical": false,
+      "similarity": 0.14
+    },
+    {
+      "startSec": 106.71,
+      "endSec": 115.71,
+      "devanagari": "उन बिन सब जग खारों लागत और बात सब काची",
+      "matchedCanonical": false,
+      "similarity": 0.17
+    },
+    {
+      "startSec": 116.7,
+      "endSec": 125.7,
+      "devanagari": "मीरा श्रीगिरधरन लाल सूँ, भगति रसीली जांची ॥",
+      "matchedCanonical": true,
+      "similarity": 0.92
+    },
+    {
+      "startSec": 126.95,
+      "endSec": 132.52,
+      "devanagari": "मैं तो सांवरे के रंग रांची ।",
+      "matchedCanonical": true,
+      "similarity": 0.88
+    },
+    {
+      "startSec": 132.82,
+      "endSec": 140.34,
+      "devanagari": "मैं तो सांवरे के रंग रांची ।",
+      "matchedCanonical": true,
+      "similarity": 0.71
+    }
+  ]
+}

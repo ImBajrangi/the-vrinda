@@ -1,0 +1,644 @@
+{
+  "project": "batch-chup-chap-ro-liya-shayari-ghazal",
+  "mood": "mehfil_shama",
+  "alignmentSource": "whisper-cpp-large-v3-turbo-metal",
+  "title": "वृन्दोपनिषद् — चुपचाप रो लिया (शायरी-ग़ज़ल) • राग भैरवी",
+  "brand": {
+    "nameDevanagari": "वृन्दोपनिषद्",
+    "nameLatin": "VRINDOPNISHAD",
+    "motto": "वृन्दावन नित्य निकुंज रस",
+    "url": "BHAV.VRINDOPNISHAD.IN",
+    "officialLogoPath": "public/assets/icons/official-logo.svg"
+  },
+  "specs": {
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": "16:9",
+    "anamorphicLetterbox": {
+      "enabled": false,
+      "barHeightPx": 0,
+      "activeWidth": 1920,
+      "activeHeight": 1080,
+      "barColor": "#000000"
+    },
+    "fps": 24,
+    "durationSeconds": 240,
+    "totalFrames": 5760,
+    "cinemaStyle": "poetic-silk",
+    "ragaWhisper": "राग भैरवी • वृन्दोपनिषद् नाद स्टूडियो",
+    "watermark": {
+      "logoPath": "public/assets/icons/official-logo.svg",
+      "text": "वृन्दोपनिषद्",
+      "position": "top-left-inside-active-frame",
+      "borderless": true,
+      "topPx": 32,
+      "leftPx": 40,
+      "inkColorOnLight": "#241914",
+      "inkColorOnDark": "#FFF4E0",
+      "opacity": 0.62,
+      "alwaysVisibleOnScenes": true
+    }
+  },
+  "typography": {
+    "displayDevanagari": {
+      "fontFamily": "'Rozha One', 'Noto Serif Devanagari', serif",
+      "googleFont": "Rozha+One"
+    },
+    "verseDevanagari": {
+      "fontFamily": "'Laila', 'Noto Serif Devanagari', serif",
+      "googleFont": "Laila:wght@400;500;600;700",
+      "fontSizeRangePx": [
+        46,
+        50
+      ]
+    },
+    "cinematicSerif": {
+      "fontFamily": "'Cinzel', 'Playfair Display', Georgia, serif",
+      "googleFont": "Cinzel:wght@400;500;600"
+    }
+  },
+  "globalEffects": {
+    "filmGrain": {
+      "enabled": false
+    },
+    "dustParticles": {
+      "enabled": false
+    },
+    "foregroundBlurredFoliage": {
+      "enabled": false
+    },
+    "shiningJugnus": {
+      "enabled": true,
+      "mode": "moonlit-jugnus",
+      "count": 6,
+      "blendMode": "screen",
+      "coreColor": "#FFF8DC",
+      "haloColors": [
+        "rgba(254, 240, 138, 0.52)",
+        "rgba(245, 180, 60, 0.16)",
+        "rgba(245, 180, 60, 0)"
+      ],
+      "sizePxRange": [
+        2,
+        4.5
+      ],
+      "daylightSuppression": false,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    },
+    "driftingLeavesAndPetals": {
+      "enabled": true,
+      "count": 4,
+      "types": [
+        "lotus-petal"
+      ],
+      "colors": [
+        "#FDE68A",
+        "#E2E8F0"
+      ],
+      "opacityRange": [
+        0.16,
+        0.28
+      ],
+      "noGiantBlobs": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    }
+  },
+  "audio": {
+    "primaryTrack": {
+      "path": "public/audio/prem-mehfil-ghazal-shayari-mashup/w4-08-chup-chap-ro-liya-shayari-ghazal.mp3",
+      "trackStartOffsetSeconds": 0,
+      "timelineStartSeconds": 3.4,
+      "timelineEndSeconds": 234.8,
+      "gain": 0.94,
+      "fadeInSeconds": 0.35,
+      "fadeOutSeconds": 1.8
+    }
+  },
+  "cues": [
+    {
+      "id": "cue-01",
+      "startSec": 16.88,
+      "endSec": 24.38,
+      "devanagari": "हमने हर दर पर दस्तक\nदी मगर सुकून न मिला,"
+    },
+    {
+      "id": "cue-02",
+      "startSec": 24.83,
+      "endSec": 32.36,
+      "devanagari": "फिर आंखें बंद करके तेरा\nनाम पुकारा और रो लिए।"
+    },
+    {
+      "id": "cue-03",
+      "startSec": 48.62,
+      "endSec": 56.12,
+      "devanagari": "दुनिया की महफिलों में\nहंस कर जी लिया हमने,"
+    },
+    {
+      "id": "cue-04",
+      "startSec": 57.56,
+      "endSec": 65.92,
+      "devanagari": "पर जब भी याद आई तेरी\nचुपचाप रो लिया हमने।"
+    },
+    {
+      "id": "cue-05",
+      "startSec": 66.67,
+      "endSec": 75.67,
+      "devanagari": "न कोई शिकवा किया\nतुझसे न कोई अर्जी रखी,"
+    },
+    {
+      "id": "cue-06",
+      "startSec": 77.15,
+      "endSec": 86.15,
+      "devanagari": "बस अपने टूटे हुए दिल\nको तेरे हवाले कर दिया।"
+    },
+    {
+      "id": "cue-07",
+      "startSec": 88.57,
+      "endSec": 96.6,
+      "devanagari": "जब थक गए सभी रास्ते\nऔर हाथ छूटने लगे,"
+    },
+    {
+      "id": "cue-08",
+      "startSec": 96.98,
+      "endSec": 105.98,
+      "devanagari": "तेरे दर की खामोशी से\nखुद को जोड़ लिया हमने।"
+    },
+    {
+      "id": "cue-09",
+      "startSec": 106.87,
+      "endSec": 115.87,
+      "devanagari": "दुनिया की महफिलों में\nहंस कर जी लिया हमने,"
+    },
+    {
+      "id": "cue-10",
+      "startSec": 117.64,
+      "endSec": 126.64,
+      "devanagari": "पर जब भी याद आई तेरी\nचुपचाप रो लिया हमने।"
+    },
+    {
+      "id": "cue-11",
+      "startSec": 154.26,
+      "endSec": 161.76,
+      "devanagari": "ये वक्त भी गुजर जाएगा\nऔर रात भी ढल जाएगी,"
+    },
+    {
+      "id": "cue-12",
+      "startSec": 162.38,
+      "endSec": 171.38,
+      "devanagari": "बस इतनी आरजू है तू\nहाथ न छोड़ना मेरा।"
+    },
+    {
+      "id": "cue-13",
+      "startSec": 172.82,
+      "endSec": 181.34,
+      "devanagari": "जिंदगी ने जो दिया\nउसे सिर माथे रख लिया,"
+    },
+    {
+      "id": "cue-14",
+      "startSec": 181.81,
+      "endSec": 190.68,
+      "devanagari": "तेरी रहमत समझ कर हर\nगम को पी लिया हमने।"
+    },
+    {
+      "id": "cue-15",
+      "startSec": 191.57,
+      "endSec": 200.57,
+      "devanagari": "दुनिया की महफिलों में\nहंस कर जी लिया हमने,"
+    },
+    {
+      "id": "cue-16",
+      "startSec": 202.48,
+      "endSec": 211.48,
+      "devanagari": "पर जब भी याद आई तेरी\nचुपचाप रो लिया हमने।"
+    },
+    {
+      "id": "cue-17",
+      "startSec": 215.18,
+      "endSec": 222.84,
+      "devanagari": "पर जब भी याद आई तेरी\nचुपचाप रो लिया हमने।"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-1-official-logo-intro",
+      "index": 1,
+      "startSeconds": 0,
+      "endSeconds": 3.8,
+      "background": {
+        "type": "pure-void-black",
+        "color": "#000000"
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 220,
+        "position": "center",
+        "offsetY": -72
+      },
+      "introParticles": {
+        "sweepInSeconds": [
+          0.65,
+          1.85
+        ],
+        "disperseOutSeconds": [
+          2.75,
+          3.8
+        ],
+        "colors": [
+          "#FFFBE6",
+          "#E8C97E",
+          "#C59B43"
+        ]
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkLatin",
+          "text": "VRINDOPNISHAD",
+          "font": "cinematicSerif",
+          "fontSizePx": 60,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 0.7,
+          "exitAtSeconds": 3.65
+        },
+        {
+          "role": "brandMottoDevanagari",
+          "text": "वृन्दावन नित्य निकुंज रस",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "color": "rgba(231, 213, 180, 0.82)",
+          "enterAtSeconds": 1.15,
+          "exitAtSeconds": 3.65
+        }
+      ]
+    },
+    {
+      "id": "scene-2-pin-b2-lotus-hands-twilight",
+      "index": 2,
+      "startSeconds": 3.3,
+      "endSeconds": 61.02,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b2-lotus-hands-twilight.webp",
+        "objectPosition": "50% 30%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "creditLabel",
+          "text": "वृन्दोपनिषद् नाद स्टूडियो (शायरी-ग़ज़ल)",
+          "font": "verseDevanagari",
+          "fontSizePx": 24,
+          "fontWeight": 600,
+          "color": "#E8C97E",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.1,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "creditName",
+          "text": "चुपचाप रो लिया (शायरी-ग़ज़ल) • राग भैरवी • राग भैरवी",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "fontWeight": 600,
+          "color": "#FFF4EC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.35,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "lyric-1",
+          "text": "हमने हर दर पर दस्तक\nदी मगर सुकून न मिला,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4EC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 16.88,
+          "exitAtSeconds": 24.38
+        },
+        {
+          "role": "lyric-2",
+          "text": "फिर आंखें बंद करके तेरा\nनाम पुकारा और रो लिए।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4EC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 24.83,
+          "exitAtSeconds": 32.36
+        },
+        {
+          "role": "lyric-3",
+          "text": "दुनिया की महफिलों में\nहंस कर जी लिया हमने,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4EC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 48.62,
+          "exitAtSeconds": 56.12
+        }
+      ]
+    },
+    {
+      "id": "scene-3-pin-b2-saffron-turban-soulful",
+      "index": 3,
+      "startSeconds": 59.82,
+      "endSeconds": 118.75,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b2-saffron-turban-soulful.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "पर जब भी याद आई तेरी\nचुपचाप रो लिया हमने।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 59.97,
+          "exitAtSeconds": 65.92
+        },
+        {
+          "role": "lyric-2",
+          "text": "न कोई शिकवा किया\nतुझसे न कोई अर्जी रखी,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 66.67,
+          "exitAtSeconds": 75.67
+        },
+        {
+          "role": "lyric-3",
+          "text": "बस अपने टूटे हुए दिल\nको तेरे हवाले कर दिया।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 77.15,
+          "exitAtSeconds": 86.15
+        },
+        {
+          "role": "lyric-4",
+          "text": "जब थक गए सभी रास्ते\nऔर हाथ छूटने लगे,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 88.57,
+          "exitAtSeconds": 96.6
+        },
+        {
+          "role": "lyric-5",
+          "text": "तेरे दर की खामोशी से\nखुद को जोड़ लिया हमने।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 96.98,
+          "exitAtSeconds": 105.98
+        },
+        {
+          "role": "lyric-6",
+          "text": "दुनिया की महफिलों में\nहंस कर जी लिया हमने,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 106.87,
+          "exitAtSeconds": 115.87
+        }
+      ]
+    },
+    {
+      "id": "scene-4-4k-clay-diyas-dark",
+      "index": 4,
+      "startSeconds": 117.55,
+      "endSeconds": 176.47,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/uhd/4k-clay-diyas-dark.webp",
+        "objectPosition": "50% 35%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "right",
+        "rightPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "पर जब भी याद आई तेरी\nचुपचाप रो लिया हमने।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 117.7,
+          "exitAtSeconds": 126.64
+        },
+        {
+          "role": "lyric-2",
+          "text": "ये वक्त भी गुजर जाएगा\nऔर रात भी ढल जाएगी,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 154.26,
+          "exitAtSeconds": 161.76
+        },
+        {
+          "role": "lyric-3",
+          "text": "बस इतनी आरजू है तू\nहाथ न छोड़ना मेरा।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 162.38,
+          "exitAtSeconds": 171.38
+        }
+      ]
+    },
+    {
+      "id": "scene-5-pin-b2-rose-moon-flute",
+      "index": 5,
+      "startSeconds": 175.28,
+      "endSeconds": 234.8,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b2-rose-moon-flute.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "जिंदगी ने जो दिया\nउसे सिर माथे रख लिया,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4EC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 175.43,
+          "exitAtSeconds": 181.34
+        },
+        {
+          "role": "lyric-2",
+          "text": "तेरी रहमत समझ कर हर\nगम को पी लिया हमने।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4EC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 181.81,
+          "exitAtSeconds": 190.68
+        },
+        {
+          "role": "lyric-3",
+          "text": "दुनिया की महफिलों में\nहंस कर जी लिया हमने,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4EC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 191.57,
+          "exitAtSeconds": 200.57
+        },
+        {
+          "role": "lyric-4",
+          "text": "पर जब भी याद आई तेरी\nचुपचाप रो लिया हमने।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4EC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 202.48,
+          "exitAtSeconds": 211.48
+        },
+        {
+          "role": "lyric-5",
+          "text": "पर जब भी याद आई तेरी\nचुपचाप रो लिया हमने।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4EC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 215.18,
+          "exitAtSeconds": 222.84
+        }
+      ]
+    },
+    {
+      "id": "scene-6-clean-bhav-outro",
+      "index": 6,
+      "startSeconds": 234.2,
+      "endSeconds": 240,
+      "watermarkColor": "#E8C97E",
+      "background": {
+        "type": "serene-outro-void",
+        "color": "#10080C",
+        "softBokehImage": {
+          "path": "scratch/production-videos/assets/pinterest-plates/pin-b2-rose-moon-flute.webp",
+          "opacity": 0.16,
+          "blurPx": 26,
+          "brightness": 0.5
+        }
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 150,
+        "position": "center",
+        "offsetY": -110
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkDevanagari",
+          "text": "वृन्दोपनिषद्",
+          "font": "displayDevanagari",
+          "fontSizePx": 92,
+          "color": "#FFFDF9",
+          "enterAtSeconds": 235.4
+        },
+        {
+          "role": "domainLine",
+          "text": "BHAV.VRINDOPNISHAD.IN",
+          "font": "cinematicSerif",
+          "fontSizePx": 26,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 236
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "slug": "braj-ki-hori",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 181.76,
+  "alignedAt": "2026-12-24T15:28:31.939Z",
+  "cueCount": 16,
+  "canonicalMatchCount": 11,
+  "cues": [
+    {
+      "startSec": 20.7,
+      "endSec": 28.2,
+      "devanagari": "ब्रज में हरि होरी मचाई,",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 30,
+      "endSec": 35.81,
+      "devanagari": "इतते आई सुघर राधिका, उततें कुँअर कन्हाई ।",
+      "matchedCanonical": true,
+      "similarity": 0.73
+    },
+    {
+      "startSec": 36.74,
+      "endSec": 45.1,
+      "devanagari": "इतते आई सुघर राधिका, उततें कुँअर कन्हाई ।",
+      "matchedCanonical": true,
+      "similarity": 0.81
+    },
+    {
+      "startSec": 46.04,
+      "endSec": 53.56,
+      "devanagari": "खिली मिली फाग परस पर खेले सोभा बरनी नजाई",
+      "matchedCanonical": false,
+      "similarity": 0.17
+    },
+    {
+      "startSec": 54.43,
+      "endSec": 63.43,
+      "devanagari": "बाजत ढोल मृदंग झाँझ ढप, बीना अरु शहनाई ॥",
+      "matchedCanonical": true,
+      "similarity": 0.78
+    },
+    {
+      "startSec": 67.28,
+      "endSec": 70.9,
+      "devanagari": "बाजत ढोल मृदंग झाँझ ढप, बीना अरु शहनाई ॥",
+      "matchedCanonical": true,
+      "similarity": 0.83
+    },
+    {
+      "startSec": 72.19,
+      "endSec": 79.76,
+      "devanagari": "ओ उडत अबीर गुलाल कुम कुमार रहो सकल ब्रज छाई",
+      "matchedCanonical": false,
+      "similarity": 0.24
+    },
+    {
+      "startSec": 80.61,
+      "endSec": 88.31,
+      "devanagari": "राधे शाम जुगल जोरी पर मन तनवार जाई",
+      "matchedCanonical": false,
+      "similarity": 0.22
+    },
+    {
+      "startSec": 89.42,
+      "endSec": 98.34,
+      "devanagari": "रसिया को मोहल्ला न्यारो री रसिया को,",
+      "matchedCanonical": true,
+      "similarity": 0.97
+    },
+    {
+      "startSec": 106.9,
+      "endSec": 115.9,
+      "devanagari": "ऊँचे पे नन्दगाँव बसत है, जहाँ राजत वंशीवारो री ॥",
+      "matchedCanonical": true,
+      "similarity": 0.74
+    },
+    {
+      "startSec": 117.41,
+      "endSec": 126.41,
+      "devanagari": "बरसा नया की भई है सगाई यह राधा को घरवारोरी",
+      "matchedCanonical": false,
+      "similarity": 0.26
+    },
+    {
+      "startSec": 126.7,
+      "endSec": 129.72,
+      "devanagari": "ब्रज में हरि होरी मचाई,",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 130.72,
+      "endSec": 139.72,
+      "devanagari": "रसिया को मोहल्ला न्यारो री रसिया को,",
+      "matchedCanonical": true,
+      "similarity": 0.91
+    },
+    {
+      "startSec": 139.94,
+      "endSec": 142.64,
+      "devanagari": "ब्रज में हरि होरी मचाई,",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 143.52,
+      "endSec": 147.54,
+      "devanagari": "ब्रज में हरि होरी मचाई,",
+      "matchedCanonical": true,
+      "similarity": 0.95
+    },
+    {
+      "startSec": 170,
+      "endSec": 179,
+      "devanagari": "झाल",
+      "matchedCanonical": false,
+      "similarity": 0.06
+    }
+  ]
+}

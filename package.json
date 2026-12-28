@@ -32,7 +32,10 @@
     "db:sync": "node scripts/sync-to-supabase.js",
     "serve:ssr": "node server.js",
     "start": "node server.js",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "cf:switch": "node scripts/switch-cf-account.mjs",
+    "cf:status": "node scripts/switch-cf-account.mjs --status",
+    "studio": "node scripts/video-studio/studio-server.mjs --open"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.0",

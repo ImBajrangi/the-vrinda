@@ -1,0 +1,241 @@
+{
+  "slug": "jab-dant-na-the-barsane-ladili-savaiya-chorus",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 275.84,
+  "alignedAt": "2026-12-25T12:58:02.760Z",
+  "cueCount": 33,
+  "canonicalMatchCount": 26,
+  "cues": [
+    {
+      "startSec": 10.76,
+      "endSec": 18.26,
+      "devanagari": "जब दांत न थे तब दूध दियो, दांत दिये तो कों अन्न हू देहै।",
+      "matchedCanonical": true,
+      "similarity": 0.64
+    },
+    {
+      "startSec": 18.6,
+      "endSec": 25.54,
+      "devanagari": "जब दांत न थे तब दूध दियो, दांत दिये तो कों अन्न हू देहै।",
+      "matchedCanonical": true,
+      "similarity": 0.47
+    },
+    {
+      "startSec": 26.38,
+      "endSec": 35.38,
+      "devanagari": "जब दांत न थे तब दूध दियो, दांत दिये तो कों अन्न हू देहै।",
+      "matchedCanonical": true,
+      "similarity": 0.86
+    },
+    {
+      "startSec": 37.7,
+      "endSec": 38.79,
+      "devanagari": "दे है",
+      "matchedCanonical": false,
+      "similarity": 0.13
+    },
+    {
+      "startSec": 38.91,
+      "endSec": 47.91,
+      "devanagari": "जल में थल में पशु पक्षिन में, सबकी सुधि लेत वो तेरी हू लैहै॥",
+      "matchedCanonical": true,
+      "similarity": 0.99
+    },
+    {
+      "startSec": 49.71,
+      "endSec": 51.42,
+      "devanagari": "गुले है",
+      "matchedCanonical": false,
+      "similarity": 0.08
+    },
+    {
+      "startSec": 51.78,
+      "endSec": 60.78,
+      "devanagari": "जान को देत अजान को देत, जहान को देत वे तोकों भी दैहै।",
+      "matchedCanonical": true,
+      "similarity": 0.99
+    },
+    {
+      "startSec": 63.44,
+      "endSec": 64.84,
+      "devanagari": "दै है",
+      "matchedCanonical": false,
+      "similarity": 0.13
+    },
+    {
+      "startSec": 65.03,
+      "endSec": 74.03,
+      "devanagari": "रे मनमूरख सोच करै क्यूं, सोच करे कछू हाथ न ऐहै॥",
+      "matchedCanonical": true,
+      "similarity": 0.89
+    },
+    {
+      "startSec": 76.8,
+      "endSec": 78.07,
+      "devanagari": "ए है",
+      "matchedCanonical": false,
+      "similarity": 0.06
+    },
+    {
+      "startSec": 78.19,
+      "endSec": 87.19,
+      "devanagari": "जब दांत न थे तब दूध दियो, दांत दिये तो कों अन्न हू देहै।",
+      "matchedCanonical": true,
+      "similarity": 0.86
+    },
+    {
+      "startSec": 117.97,
+      "endSec": 125.35,
+      "devanagari": "अपने प्रभु को हम ढूँढ लियो, जैसे लाल अमोलक लाखन में।",
+      "matchedCanonical": true,
+      "similarity": 0.89
+    },
+    {
+      "startSec": 125.47,
+      "endSec": 129.36,
+      "devanagari": "प्रभु के अंग में नरमी है जिती, नरमी नहीं ऐसी है माखन में॥",
+      "matchedCanonical": true,
+      "similarity": 0.81
+    },
+    {
+      "startSec": 129.63,
+      "endSec": 138.63,
+      "devanagari": "प्रभु के अंग में नरमी है जिती, नरमी नहीं ऐसी है माखन में॥",
+      "matchedCanonical": true,
+      "similarity": 0.94
+    },
+    {
+      "startSec": 139.99,
+      "endSec": 142.44,
+      "devanagari": "प्रभु के अंग में नरमी है जिती, नरमी नहीं ऐसी है माखन में॥",
+      "matchedCanonical": true,
+      "similarity": 0.77
+    },
+    {
+      "startSec": 142.94,
+      "endSec": 151.94,
+      "devanagari": "छवि देखत ही मैं तो छाकि रही, मेरो चित चुरा लियो झाँकन में।",
+      "matchedCanonical": true,
+      "similarity": 0.9
+    },
+    {
+      "startSec": 153.59,
+      "endSec": 154.52,
+      "devanagari": "हियरा में बसो जियरा में बसो, प्यारी प्यारे बसो दोऊ आँखन में॥",
+      "matchedCanonical": true,
+      "similarity": 0.81
+    },
+    {
+      "startSec": 154.64,
+      "endSec": 163.64,
+      "devanagari": "हियरा में बसो जियरा में बसो, प्यारी प्यारे बसो दोऊ आँखन में॥",
+      "matchedCanonical": true,
+      "similarity": 0.62
+    },
+    {
+      "startSec": 165.58,
+      "endSec": 167.52,
+      "devanagari": "दो आखन में",
+      "matchedCanonical": false,
+      "similarity": 0.29
+    },
+    {
+      "startSec": 167.64,
+      "endSec": 176.64,
+      "devanagari": "हियरा में बसो जियरा में बसो, प्यारी प्यारे बसो दोऊ आँखन में॥",
+      "matchedCanonical": true,
+      "similarity": 0.62
+    },
+    {
+      "startSec": 178.44,
+      "endSec": 180.64,
+      "devanagari": "दो आखन में",
+      "matchedCanonical": false,
+      "similarity": 0.29
+    },
+    {
+      "startSec": 193.48,
+      "endSec": 200.86,
+      "devanagari": "पूरन प्रेम सुधानिधि सार की मूरति मंजु बनी इक राजै।",
+      "matchedCanonical": true,
+      "similarity": 0.77
+    },
+    {
+      "startSec": 200.98,
+      "endSec": 207.28,
+      "devanagari": "पूरन प्रेम सुधानिधि सार की मूरति मंजु बनी इक राजै।",
+      "matchedCanonical": true,
+      "similarity": 0.53
+    },
+    {
+      "startSec": 207.4,
+      "endSec": 213.78,
+      "devanagari": "केलि महोत्सव में हुलसी रस की घन मूरति दूजी विराजै॥",
+      "matchedCanonical": true,
+      "similarity": 0.54
+    },
+    {
+      "startSec": 214.15,
+      "endSec": 219.42,
+      "devanagari": "केलि महोत्सव में हुलसी रस की घन मूरति दूजी विराजै॥",
+      "matchedCanonical": true,
+      "similarity": 0.83
+    },
+    {
+      "startSec": 220.27,
+      "endSec": 226.62,
+      "devanagari": "राधिका के पद-कञ्ज विलोड़त मोरपखा अतिही छवि छाजै।",
+      "matchedCanonical": true,
+      "similarity": 0.65
+    },
+    {
+      "startSec": 226.74,
+      "endSec": 232.39,
+      "devanagari": "राधिका के पद-कञ्ज विलोड़त मोरपखा अतिही छवि छाजै।",
+      "matchedCanonical": true,
+      "similarity": 0.5
+    },
+    {
+      "startSec": 233.17,
+      "endSec": 239.94,
+      "devanagari": "श्री बरसाने सुमन्दिर राजत लाड़िली लाल की बोलो सदा जै॥",
+      "matchedCanonical": true,
+      "similarity": 0.76
+    },
+    {
+      "startSec": 240.28,
+      "endSec": 249.4,
+      "devanagari": "श्री बरसाने सुमन्दिर राजत लाड़िली लाल की बोलो सदा जै॥",
+      "matchedCanonical": true,
+      "similarity": 0.47
+    },
+    {
+      "startSec": 249.73,
+      "endSec": 257.06,
+      "devanagari": "श्री बरसाने सुमन्दिर राजत लाड़िली लाल की बोलो सदा जै॥",
+      "matchedCanonical": true,
+      "similarity": 0.69
+    },
+    {
+      "startSec": 257.72,
+      "endSec": 262.4,
+      "devanagari": "श्री बरसाने सुमन्दिर राजत लाड़िली लाल की बोलो सदा जै॥",
+      "matchedCanonical": true,
+      "similarity": 0.5
+    },
+    {
+      "startSec": 262.74,
+      "endSec": 269.82,
+      "devanagari": "श्री बरसाने सुमन्दिर राजत लाड़िली लाल की बोलो सदा जै॥",
+      "matchedCanonical": true,
+      "similarity": 0.69
+    },
+    {
+      "startSec": 269.94,
+      "endSec": 275.39,
+      "devanagari": "कर दो, कर दो, कर दो",
+      "matchedCanonical": false,
+      "similarity": 0.1
+    }
+  ]
+}

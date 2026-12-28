@@ -1,0 +1,610 @@
+{
+  "project": "batch-hasti-apni-habab-ki-si-hai-mir",
+  "mood": "mehfil_shama",
+  "alignmentSource": "whisper-cpp-large-v3-turbo-metal",
+  "title": "वृन्दोपनिषद् — हस्ती अपनी हबाब की सी है (मीर तक़ी मीर) • राग खमाज",
+  "brand": {
+    "nameDevanagari": "वृन्दोपनिषद्",
+    "nameLatin": "VRINDOPNISHAD",
+    "motto": "वृन्दावन नित्य निकुंज रस",
+    "url": "BHAV.VRINDOPNISHAD.IN",
+    "officialLogoPath": "public/assets/icons/official-logo.svg"
+  },
+  "specs": {
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": "16:9",
+    "anamorphicLetterbox": {
+      "enabled": false,
+      "barHeightPx": 0,
+      "activeWidth": 1920,
+      "activeHeight": 1080,
+      "barColor": "#000000"
+    },
+    "fps": 24,
+    "durationSeconds": 248.9,
+    "totalFrames": 5974,
+    "cinemaStyle": "poetic-silk",
+    "ragaWhisper": "राग खमाज • मीर तक़ी ‘मीर’",
+    "watermark": {
+      "logoPath": "public/assets/icons/official-logo.svg",
+      "text": "वृन्दोपनिषद्",
+      "position": "top-left-inside-active-frame",
+      "borderless": true,
+      "topPx": 32,
+      "leftPx": 40,
+      "inkColorOnLight": "#241914",
+      "inkColorOnDark": "#FFF4E0",
+      "opacity": 0.62,
+      "alwaysVisibleOnScenes": true
+    }
+  },
+  "typography": {
+    "displayDevanagari": {
+      "fontFamily": "'Rozha One', 'Noto Serif Devanagari', serif",
+      "googleFont": "Rozha+One"
+    },
+    "verseDevanagari": {
+      "fontFamily": "'Laila', 'Noto Serif Devanagari', serif",
+      "googleFont": "Laila:wght@400;500;600;700",
+      "fontSizeRangePx": [
+        46,
+        50
+      ]
+    },
+    "cinematicSerif": {
+      "fontFamily": "'Cinzel', 'Playfair Display', Georgia, serif",
+      "googleFont": "Cinzel:wght@400;500;600"
+    }
+  },
+  "globalEffects": {
+    "filmGrain": {
+      "enabled": false
+    },
+    "dustParticles": {
+      "enabled": false
+    },
+    "foregroundBlurredFoliage": {
+      "enabled": false
+    },
+    "shiningJugnus": {
+      "enabled": true,
+      "mode": "moonlit-jugnus",
+      "count": 6,
+      "blendMode": "screen",
+      "coreColor": "#FFF8DC",
+      "haloColors": [
+        "rgba(254, 240, 138, 0.52)",
+        "rgba(245, 180, 60, 0.16)",
+        "rgba(245, 180, 60, 0)"
+      ],
+      "sizePxRange": [
+        2,
+        4.5
+      ],
+      "daylightSuppression": false,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    },
+    "driftingLeavesAndPetals": {
+      "enabled": true,
+      "count": 4,
+      "types": [
+        "lotus-petal"
+      ],
+      "colors": [
+        "#FDE68A",
+        "#E2E8F0"
+      ],
+      "opacityRange": [
+        0.16,
+        0.28
+      ],
+      "noGiantBlobs": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    }
+  },
+  "audio": {
+    "primaryTrack": {
+      "path": "public/audio/prem-mehfil-ghazal-shayari-mashup/w4-06-hasti-apni-habab-mir.mp3",
+      "trackStartOffsetSeconds": 0,
+      "timelineStartSeconds": 3.4,
+      "timelineEndSeconds": 243.7,
+      "gain": 0.94,
+      "fadeInSeconds": 0.35,
+      "fadeOutSeconds": 1.8
+    }
+  },
+  "cues": [
+    {
+      "id": "cue-01",
+      "startSec": 17.4,
+      "endSec": 24.9,
+      "devanagari": "हस्ती अपनी\nहबाब की सी है,"
+    },
+    {
+      "id": "cue-02",
+      "startSec": 25.49,
+      "endSec": 34.49,
+      "devanagari": "ये नुमाइश\nसराब की सी है।"
+    },
+    {
+      "id": "cue-03",
+      "startSec": 62.98,
+      "endSec": 70.48,
+      "devanagari": "नाज़ुकी उस के\nलब की क्या कहिए,"
+    },
+    {
+      "id": "cue-04",
+      "startSec": 72.84,
+      "endSec": 81.84,
+      "devanagari": "चश्म-ए-दिल खोल\nइस भी आलम पर,"
+    },
+    {
+      "id": "cue-05",
+      "startSec": 82.76,
+      "endSec": 91.76,
+      "devanagari": "याँ की औक़ात\nख़्वाब की सी है।"
+    },
+    {
+      "id": "cue-06",
+      "startSec": 105.34,
+      "endSec": 112.84,
+      "devanagari": "हस्ती अपनी\nहबाब की सी है,"
+    },
+    {
+      "id": "cue-07",
+      "startSec": 123.27,
+      "endSec": 132.27,
+      "devanagari": "बार बार उस के\nदर पे जाता हूँ,"
+    },
+    {
+      "id": "cue-08",
+      "startSec": 137.21,
+      "endSec": 146.2,
+      "devanagari": "हालत अब इज़्तिराब\nकी सी है।"
+    },
+    {
+      "id": "cue-09",
+      "startSec": 146.48,
+      "endSec": 155.48,
+      "devanagari": "मैं जो बोला कहा\nकि ये आवाज़,"
+    },
+    {
+      "id": "cue-10",
+      "startSec": 157.77,
+      "endSec": 166.77,
+      "devanagari": "उसी ख़ाना-ख़राब\nकी सी है।"
+    },
+    {
+      "id": "cue-11",
+      "startSec": 167.67,
+      "endSec": 176.67,
+      "devanagari": "देखिए अब्र\nकी तरह अब के,"
+    },
+    {
+      "id": "cue-12",
+      "startSec": 180.55,
+      "endSec": 189.55,
+      "devanagari": "मेरी चश्म-ए-पुर-आब\nकी सी है।"
+    },
+    {
+      "id": "cue-13",
+      "startSec": 206.2,
+      "endSec": 213.7,
+      "devanagari": "मीर उन नीम-बाज़\nआँखों में,"
+    },
+    {
+      "id": "cue-14",
+      "startSec": 213.98,
+      "endSec": 222.98,
+      "devanagari": "हस्ती अपनी\nहबाब की सी है,"
+    },
+    {
+      "id": "cue-15",
+      "startSec": 225.18,
+      "endSec": 234.18,
+      "devanagari": "ये नुमाइश\nसराब की सी है।"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-1-official-logo-intro",
+      "index": 1,
+      "startSeconds": 0,
+      "endSeconds": 3.8,
+      "background": {
+        "type": "pure-void-black",
+        "color": "#000000"
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 220,
+        "position": "center",
+        "offsetY": -72
+      },
+      "introParticles": {
+        "sweepInSeconds": [
+          0.65,
+          1.85
+        ],
+        "disperseOutSeconds": [
+          2.75,
+          3.8
+        ],
+        "colors": [
+          "#FFFBE6",
+          "#E8C97E",
+          "#C59B43"
+        ]
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkLatin",
+          "text": "VRINDOPNISHAD",
+          "font": "cinematicSerif",
+          "fontSizePx": 60,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 0.7,
+          "exitAtSeconds": 3.65
+        },
+        {
+          "role": "brandMottoDevanagari",
+          "text": "वृन्दावन नित्य निकुंज रस",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "color": "rgba(231, 213, 180, 0.82)",
+          "enterAtSeconds": 1.15,
+          "exitAtSeconds": 3.65
+        }
+      ]
+    },
+    {
+      "id": "scene-2-pin-b3-emerald-lotus-pond",
+      "index": 2,
+      "startSeconds": 3.3,
+      "endSeconds": 63.25,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b3-emerald-lotus-pond.webp",
+        "objectPosition": "50% 20%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "creditLabel",
+          "text": "मीर तक़ी ‘मीर’ (१७२३–१८१० ई.)",
+          "font": "verseDevanagari",
+          "fontSizePx": 24,
+          "fontWeight": 600,
+          "color": "#E8C97E",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.1,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "creditName",
+          "text": "हस्ती अपनी हबाब की सी है (मीर तक़ी मीर) • राग खमाज • राग खमाज",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "fontWeight": 600,
+          "color": "#F0FDF9",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.35,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "lyric-1",
+          "text": "हस्ती अपनी\nहबाब की सी है,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F0FDF9",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 17.4,
+          "exitAtSeconds": 24.9
+        },
+        {
+          "role": "lyric-2",
+          "text": "ये नुमाइश\nसराब की सी है।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F0FDF9",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 25.49,
+          "exitAtSeconds": 34.49
+        }
+      ]
+    },
+    {
+      "id": "scene-3-pin-b3-pastel-tanpura-boat",
+      "index": 3,
+      "startSeconds": 62.05,
+      "endSeconds": 123.2,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b3-pastel-tanpura-boat.webp",
+        "objectPosition": "50% 25%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "नाज़ुकी उस के\nलब की क्या कहिए,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F5F6FA",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 62.98,
+          "exitAtSeconds": 70.48
+        },
+        {
+          "role": "lyric-2",
+          "text": "चश्म-ए-दिल खोल\nइस भी आलम पर,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F5F6FA",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 72.84,
+          "exitAtSeconds": 81.84
+        },
+        {
+          "role": "lyric-3",
+          "text": "याँ की औक़ात\nख़्वाब की सी है।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F5F6FA",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 82.76,
+          "exitAtSeconds": 91.76
+        },
+        {
+          "role": "lyric-4",
+          "text": "हस्ती अपनी\nहबाब की सी है,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F5F6FA",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 105.34,
+          "exitAtSeconds": 112.84
+        }
+      ]
+    },
+    {
+      "id": "scene-4-pin-b2-rose-moon-flute",
+      "index": 4,
+      "startSeconds": 122,
+      "endSeconds": 183.15,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b2-rose-moon-flute.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "बार बार उस के\nदर पे जाता हूँ,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4EC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 123.27,
+          "exitAtSeconds": 132.27
+        },
+        {
+          "role": "lyric-2",
+          "text": "हालत अब इज़्तिराब\nकी सी है।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4EC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 137.21,
+          "exitAtSeconds": 146.2
+        },
+        {
+          "role": "lyric-3",
+          "text": "मैं जो बोला कहा\nकि ये आवाज़,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4EC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 146.48,
+          "exitAtSeconds": 155.48
+        },
+        {
+          "role": "lyric-4",
+          "text": "उसी ख़ाना-ख़राब\nकी सी है।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4EC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 157.77,
+          "exitAtSeconds": 166.77
+        },
+        {
+          "role": "lyric-5",
+          "text": "देखिए अब्र\nकी तरह अब के,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4EC",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 167.67,
+          "exitAtSeconds": 176.67
+        }
+      ]
+    },
+    {
+      "id": "scene-5-pin-b3-moonlit-yamuna-sakhis-boat",
+      "index": 5,
+      "startSeconds": 181.95,
+      "endSeconds": 243.7,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b3-moonlit-yamuna-sakhis-boat.webp",
+        "objectPosition": "50% 25%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "मेरी चश्म-ए-पुर-आब\nकी सी है।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F2F7FF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 182.1,
+          "exitAtSeconds": 189.55
+        },
+        {
+          "role": "lyric-2",
+          "text": "मीर उन नीम-बाज़\nआँखों में,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F2F7FF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 206.2,
+          "exitAtSeconds": 213.7
+        },
+        {
+          "role": "lyric-3",
+          "text": "हस्ती अपनी\nहबाब की सी है,",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F2F7FF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 213.98,
+          "exitAtSeconds": 222.98
+        },
+        {
+          "role": "lyric-4",
+          "text": "ये नुमाइश\nसराब की सी है।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F2F7FF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 225.18,
+          "exitAtSeconds": 234.18
+        }
+      ]
+    },
+    {
+      "id": "scene-6-clean-bhav-outro",
+      "index": 6,
+      "startSeconds": 243.1,
+      "endSeconds": 248.9,
+      "watermarkColor": "#E8C97E",
+      "background": {
+        "type": "serene-outro-void",
+        "color": "#10080C",
+        "softBokehImage": {
+          "path": "scratch/production-videos/assets/pinterest-plates/pin-b3-moonlit-yamuna-sakhis-boat.webp",
+          "opacity": 0.16,
+          "blurPx": 26,
+          "brightness": 0.5
+        }
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 150,
+        "position": "center",
+        "offsetY": -110
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkDevanagari",
+          "text": "वृन्दोपनिषद्",
+          "font": "displayDevanagari",
+          "fontSizePx": 92,
+          "color": "#FFFDF9",
+          "enterAtSeconds": 244.3
+        },
+        {
+          "role": "domainLine",
+          "text": "BHAV.VRINDOPNISHAD.IN",
+          "font": "cinematicSerif",
+          "fontSizePx": 26,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 244.9
+        }
+      ]
+    }
+  ]
+}

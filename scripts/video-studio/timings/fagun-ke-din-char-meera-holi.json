@@ -1,0 +1,143 @@
+{
+  "slug": "fagun-ke-din-char-meera-holi",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 194.4,
+  "alignedAt": "2026-12-24T15:53:45.528Z",
+  "cueCount": 19,
+  "canonicalMatchCount": 18,
+  "cues": [
+    {
+      "startSec": 8.5,
+      "endSec": 16,
+      "devanagari": "फागुन के दिन चार होली खेल मना रे॥",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 49.18,
+      "endSec": 56.68,
+      "devanagari": "बिन करताल पखावज बाजै, अणहद की झणकार रे।",
+      "matchedCanonical": true,
+      "similarity": 0.87
+    },
+    {
+      "startSec": 63.57,
+      "endSec": 71.07,
+      "devanagari": "बिन सुर राग छतीसूँ गावै, रोम रोम रणकार रे॥",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 71.93,
+      "endSec": 76.68,
+      "devanagari": "फागुन के दिन चार होली खेल मना रे॥",
+      "matchedCanonical": true,
+      "similarity": 0.43
+    },
+    {
+      "startSec": 77.49,
+      "endSec": 83.34,
+      "devanagari": "फागुन के दिन चार होली खेल मना रे॥",
+      "matchedCanonical": true,
+      "similarity": 0.93
+    },
+    {
+      "startSec": 84.37,
+      "endSec": 91.93,
+      "devanagari": "फागुन के दिन चार होली खेल मना रे॥",
+      "matchedCanonical": true,
+      "similarity": 0.93
+    },
+    {
+      "startSec": 92.05,
+      "endSec": 98.06,
+      "devanagari": "सील संतोख की केसर घोली, प्रेम प्रीत पिचकार रे।",
+      "matchedCanonical": true,
+      "similarity": 0.67
+    },
+    {
+      "startSec": 98.36,
+      "endSec": 103.48,
+      "devanagari": "सील संतोख की केसर घोली, प्रेम प्रीत पिचकार रे।",
+      "matchedCanonical": true,
+      "similarity": 0.48
+    },
+    {
+      "startSec": 103.84,
+      "endSec": 112.84,
+      "devanagari": "उड़त गुलाल लाल भये अंबर, बरसत रंग अपार रे॥",
+      "matchedCanonical": true,
+      "similarity": 0.85
+    },
+    {
+      "startSec": 115.38,
+      "endSec": 124.38,
+      "devanagari": "फागुन के दिन चार होली खेल मना रे॥",
+      "matchedCanonical": true,
+      "similarity": 0.63
+    },
+    {
+      "startSec": 128.45,
+      "endSec": 138.88,
+      "devanagari": "फागुन के दिन चार होली खेल मना रे॥",
+      "matchedCanonical": true,
+      "similarity": 0.78
+    },
+    {
+      "startSec": 139.55,
+      "endSec": 145.04,
+      "devanagari": "घटके सब पट खोल दिये हैं, लोकलाज सब डार रे।",
+      "matchedCanonical": true,
+      "similarity": 0.73
+    },
+    {
+      "startSec": 145.48,
+      "endSec": 150.29,
+      "devanagari": "घटके सब पट खोल दिये हैं, लोकलाज सब डार रे।",
+      "matchedCanonical": true,
+      "similarity": 0.59
+    },
+    {
+      "startSec": 150.41,
+      "endSec": 156.48,
+      "devanagari": "मीरा के प्रभु गिरधर नागर, चरणकँवल बलिहार रे॥",
+      "matchedCanonical": true,
+      "similarity": 0.93
+    },
+    {
+      "startSec": 156.84,
+      "endSec": 161.92,
+      "devanagari": "मीरा के प्रभु गिरधर नागर, चरणकँवल बलिहार रे॥",
+      "matchedCanonical": true,
+      "similarity": 0.62
+    },
+    {
+      "startSec": 162.69,
+      "endSec": 168.15,
+      "devanagari": "फागुन के दिन चार होली खेल मना रे॥",
+      "matchedCanonical": true,
+      "similarity": 0.82
+    },
+    {
+      "startSec": 168.51,
+      "endSec": 176.92,
+      "devanagari": "फागुन के दिन चार होली खेल मना रे॥",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 177.28,
+      "endSec": 186.04,
+      "devanagari": "फागुन के दिन चार होली खेल मना रे॥",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 186.23,
+      "endSec": 192.14,
+      "devanagari": "प्रुटें प्रुटें प्रुटें",
+      "matchedCanonical": false,
+      "similarity": 0.09
+    }
+  ]
+}

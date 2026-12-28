@@ -1,0 +1,129 @@
+{
+  "slug": "jago-bansiwale",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 210.54,
+  "alignedAt": "2026-12-24T15:33:04.919Z",
+  "cueCount": 17,
+  "canonicalMatchCount": 12,
+  "cues": [
+    {
+      "startSec": 11.1,
+      "endSec": 18.6,
+      "devanagari": "जागो वंशीवारे ललना, जागो मोरे प्यारे ।",
+      "matchedCanonical": true,
+      "similarity": 0.67
+    },
+    {
+      "startSec": 19.07,
+      "endSec": 23.95,
+      "devanagari": "जागो वंशीवारे ललना, जागो मोरे प्यारे ।",
+      "matchedCanonical": true,
+      "similarity": 0.84
+    },
+    {
+      "startSec": 24.39,
+      "endSec": 33.39,
+      "devanagari": "जागो वंशीवारे ललना, जागो मोरे प्यारे ।",
+      "matchedCanonical": true,
+      "similarity": 0.9
+    },
+    {
+      "startSec": 38.13,
+      "endSec": 47.13,
+      "devanagari": "रजनी बीती भोर भयो है, घर घर खुले किवारे ।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 49.39,
+      "endSec": 58.39,
+      "devanagari": "गोपी दही मथत सुनियत है, कंगना के झनकारे ।",
+      "matchedCanonical": true,
+      "similarity": 0.95
+    },
+    {
+      "startSec": 62.96,
+      "endSec": 71.96,
+      "devanagari": "जागो वंशीवारे ललना, जागो मोरे प्यारे ।",
+      "matchedCanonical": true,
+      "similarity": 0.9
+    },
+    {
+      "startSec": 75.62,
+      "endSec": 84.62,
+      "devanagari": "जागो वंशीवारे ललना, जागो मोरे प्यारे ।",
+      "matchedCanonical": true,
+      "similarity": 0.69
+    },
+    {
+      "startSec": 88.77,
+      "endSec": 97.77,
+      "devanagari": "उठो लाल जी भोर भयो है सुरनर ठाढ है द्वारे",
+      "matchedCanonical": false,
+      "similarity": 0.34
+    },
+    {
+      "startSec": 108.84,
+      "endSec": 116.34,
+      "devanagari": "सुरनर ठाढ़े द्वारे ग्वाल बाल सब करत कुलाहल जय जय",
+      "matchedCanonical": false,
+      "similarity": 0.16
+    },
+    {
+      "startSec": 118.18,
+      "endSec": 119.65,
+      "devanagari": "शग उचारे",
+      "matchedCanonical": false,
+      "similarity": 0.06
+    },
+    {
+      "startSec": 120.11,
+      "endSec": 129.11,
+      "devanagari": "जागो वंशीवारे ललना, जागो मोरे प्यारे ।",
+      "matchedCanonical": true,
+      "similarity": 0.76
+    },
+    {
+      "startSec": 132.89,
+      "endSec": 141.89,
+      "devanagari": "जागो वंशीवारे ललना, जागो मोरे प्यारे ।",
+      "matchedCanonical": true,
+      "similarity": 0.76
+    },
+    {
+      "startSec": 145.69,
+      "endSec": 154.69,
+      "devanagari": "माखन रोटी हाथ में लीजे गोवन के रखवारी",
+      "matchedCanonical": false,
+      "similarity": 0.19
+    },
+    {
+      "startSec": 159.01,
+      "endSec": 168.01,
+      "devanagari": "मीरा के प्रभु गिरिधर नागर, सरन आया को तारे ॥",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 171.72,
+      "endSec": 180.72,
+      "devanagari": "जागो वंशीवारे ललना, जागो मोरे प्यारे ।",
+      "matchedCanonical": true,
+      "similarity": 0.9
+    },
+    {
+      "startSec": 184.34,
+      "endSec": 193.34,
+      "devanagari": "मीरा के प्रभु गिरिधर नागर, सरन आया को तारे ॥",
+      "matchedCanonical": true,
+      "similarity": 0.5
+    },
+    {
+      "startSec": 206.26,
+      "endSec": 210.54,
+      "devanagari": "झाल झाल झाल झाल झाल",
+      "matchedCanonical": false,
+      "similarity": 0
+    }
+  ]
+}

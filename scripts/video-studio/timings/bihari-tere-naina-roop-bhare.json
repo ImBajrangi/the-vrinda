@@ -1,0 +1,115 @@
+{
+  "slug": "bihari-tere-naina-roop-bhare",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 171.56,
+  "alignedAt": "2026-12-25T10:25:28.687Z",
+  "cueCount": 15,
+  "canonicalMatchCount": 14,
+  "cues": [
+    {
+      "startSec": 11.72,
+      "endSec": 19.22,
+      "devanagari": "बिहारी तेरे नैना रूप भरे।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 19.56,
+      "endSec": 26.22,
+      "devanagari": "बिहारी तेरे नैना रूप भरे।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 32.72,
+      "endSec": 40.22,
+      "devanagari": "निरखि निरखि प्यारी राधे कों अनत न कहूँ टरे॥१॥",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 40.53,
+      "endSec": 49.53,
+      "devanagari": "निरखि निरखि प्यारी राधे कों अनत न कहूँ टरे॥१॥",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 53.56,
+      "endSec": 60.38,
+      "devanagari": "बिहारी तेरे नैना रूप भरे।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 60.72,
+      "endSec": 67.44,
+      "devanagari": "बिहारी तेरे नैना रूप भरे।",
+      "matchedCanonical": true,
+      "similarity": 0.86
+    },
+    {
+      "startSec": 81.16,
+      "endSec": 88.66,
+      "devanagari": "सुख कौ सार समूह किसोरी उमगि उमगि अंक भरै।",
+      "matchedCanonical": true,
+      "similarity": 0.67
+    },
+    {
+      "startSec": 89.11,
+      "endSec": 98.11,
+      "devanagari": "सुख कौ सार समूह किसोरी उमगि उमगि अंक भरै।",
+      "matchedCanonical": true,
+      "similarity": 0.97
+    },
+    {
+      "startSec": 102.84,
+      "endSec": 108.88,
+      "devanagari": "सुख कौ सार समूह किसोरी उमगि उमगि अंक भरै।",
+      "matchedCanonical": true,
+      "similarity": 0.85
+    },
+    {
+      "startSec": 109.15,
+      "endSec": 118.15,
+      "devanagari": "श्री ललित मोहिनी की निज जीवनि उर सों उरजि अरे॥२॥",
+      "matchedCanonical": true,
+      "similarity": 0.82
+    },
+    {
+      "startSec": 120.98,
+      "endSec": 129.97,
+      "devanagari": "बिहारी तेरे नैना रूप भरे।",
+      "matchedCanonical": true,
+      "similarity": 0.86
+    },
+    {
+      "startSec": 130.14,
+      "endSec": 136.92,
+      "devanagari": "बिहारी तेरे नैना रूप भरे।",
+      "matchedCanonical": true,
+      "similarity": 0.95
+    },
+    {
+      "startSec": 152.38,
+      "endSec": 159.88,
+      "devanagari": "बिहारी तेरे नैना रूप भरे।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 160.22,
+      "endSec": 166.88,
+      "devanagari": "बिहारी तेरे नैना रूप भरे।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 169.21,
+      "endSec": 170.61,
+      "devanagari": "झाल",
+      "matchedCanonical": false,
+      "similarity": 0.06
+    }
+  ]
+}

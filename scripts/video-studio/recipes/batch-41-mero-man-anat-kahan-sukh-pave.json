@@ -1,0 +1,627 @@
+{
+  "project": "batch-mero-man-anat-kahan-sukh-pave",
+  "mood": "moonlit",
+  "alignmentSource": "whisper-cpp-large-v3-turbo-metal",
+  "title": "वृन्दोपनिषद् — मेरो मन अनत कहां सुख पावै • राग भैरवी",
+  "brand": {
+    "nameDevanagari": "वृन्दोपनिषद्",
+    "nameLatin": "VRINDOPNISHAD",
+    "motto": "वृन्दावन नित्य निकुंज रस",
+    "url": "BHAV.VRINDOPNISHAD.IN",
+    "officialLogoPath": "public/assets/icons/official-logo.svg"
+  },
+  "specs": {
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": "16:9",
+    "anamorphicLetterbox": {
+      "enabled": false,
+      "barHeightPx": 0,
+      "activeWidth": 1920,
+      "activeHeight": 1080,
+      "barColor": "#000000"
+    },
+    "fps": 24,
+    "durationSeconds": 193.3,
+    "totalFrames": 4639,
+    "cinemaStyle": "classic",
+    "ragaWhisper": "",
+    "watermark": {
+      "logoPath": "public/assets/icons/official-logo.svg",
+      "text": "वृन्दोपनिषद्",
+      "position": "top-left-inside-active-frame",
+      "borderless": true,
+      "topPx": 32,
+      "leftPx": 40,
+      "inkColorOnLight": "#241914",
+      "inkColorOnDark": "#FFF4E0",
+      "opacity": 0.62,
+      "alwaysVisibleOnScenes": true
+    }
+  },
+  "typography": {
+    "displayDevanagari": {
+      "fontFamily": "'Rozha One', 'Noto Serif Devanagari', serif",
+      "googleFont": "Rozha+One"
+    },
+    "verseDevanagari": {
+      "fontFamily": "'Laila', 'Noto Serif Devanagari', serif",
+      "googleFont": "Laila:wght@400;500;600;700",
+      "fontSizeRangePx": [
+        46,
+        50
+      ]
+    },
+    "cinematicSerif": {
+      "fontFamily": "'Cinzel', 'Playfair Display', Georgia, serif",
+      "googleFont": "Cinzel:wght@400;500;600"
+    }
+  },
+  "globalEffects": {
+    "filmGrain": {
+      "enabled": false
+    },
+    "dustParticles": {
+      "enabled": false
+    },
+    "foregroundBlurredFoliage": {
+      "enabled": false
+    },
+    "shiningJugnus": {
+      "enabled": true,
+      "mode": "moonlit-jugnus",
+      "count": 6,
+      "blendMode": "screen",
+      "coreColor": "#FFF8DC",
+      "haloColors": [
+        "rgba(254, 240, 138, 0.52)",
+        "rgba(245, 180, 60, 0.16)",
+        "rgba(245, 180, 60, 0)"
+      ],
+      "sizePxRange": [
+        2,
+        4.5
+      ],
+      "daylightSuppression": false,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    },
+    "driftingLeavesAndPetals": {
+      "enabled": true,
+      "count": 4,
+      "types": [
+        "lotus-petal"
+      ],
+      "colors": [
+        "#FDE68A",
+        "#E2E8F0"
+      ],
+      "opacityRange": [
+        0.16,
+        0.28
+      ],
+      "noGiantBlobs": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    }
+  },
+  "audio": {
+    "primaryTrack": {
+      "path": "public/audio/ashtachhap-rasik-mahabhakti/w1-02-mero-man-anat-bhairavi.mp3",
+      "trackStartOffsetSeconds": 0,
+      "timelineStartSeconds": 3.4,
+      "timelineEndSeconds": 188.1,
+      "gain": 0.94,
+      "fadeInSeconds": 0.35,
+      "fadeOutSeconds": 1.8
+    }
+  },
+  "cues": [
+    {
+      "id": "cue-01",
+      "startSec": 15.04,
+      "endSec": 22.54,
+      "devanagari": "मेरो मन अनत\nकहां सुख पावै।"
+    },
+    {
+      "id": "cue-02",
+      "startSec": 28.8,
+      "endSec": 36.3,
+      "devanagari": "मेरो मन अनत\nकहां सुख पावै।"
+    },
+    {
+      "id": "cue-03",
+      "startSec": 36.72,
+      "endSec": 45.72,
+      "devanagari": "जैसे उड़ि जहाज कौ पंछी,\nपुनि जहाज पै आवै॥"
+    },
+    {
+      "id": "cue-04",
+      "startSec": 60.09,
+      "endSec": 67.59,
+      "devanagari": "कमलनैन कौ छांड़ि महातम,\nऔर देव को ध्यावै।"
+    },
+    {
+      "id": "cue-05",
+      "startSec": 68.14,
+      "endSec": 71.02,
+      "devanagari": "कमलनैन कौ छांड़ि महातम,\nऔर देव को ध्यावै।"
+    },
+    {
+      "id": "cue-06",
+      "startSec": 71.14,
+      "endSec": 80.14,
+      "devanagari": "मेरो मन अनत\nकहां सुख पावै।"
+    },
+    {
+      "id": "cue-07",
+      "startSec": 84.79,
+      "endSec": 92.18,
+      "devanagari": "परमगंग कों छांड़ि पियासो,\nदुर्मति कूप खनावै॥"
+    },
+    {
+      "id": "cue-08",
+      "startSec": 92.51,
+      "endSec": 98.96,
+      "devanagari": "परमगंग कों छांड़ि पियासो,\nदुर्मति कूप खनावै॥"
+    },
+    {
+      "id": "cue-09",
+      "startSec": 99.76,
+      "endSec": 104.66,
+      "devanagari": "परमगंग कों छांड़ि पियासो,\nदुर्मति कूप खनावै॥"
+    },
+    {
+      "id": "cue-10",
+      "startSec": 105.22,
+      "endSec": 112.85,
+      "devanagari": "जिन मधुकर अंबुज-रस चाख्यौ,\nक्यों करील-फल खावै।"
+    },
+    {
+      "id": "cue-11",
+      "startSec": 112.97,
+      "endSec": 118.61,
+      "devanagari": "जिन मधुकर अंबुज-रस चाख्यौ,\nक्यों करील-फल खावै।"
+    },
+    {
+      "id": "cue-12",
+      "startSec": 118.73,
+      "endSec": 125.76,
+      "devanagari": "जिन मधुकर अंबुज-रस चाख्यौ,\nक्यों करील-फल खावै।"
+    },
+    {
+      "id": "cue-13",
+      "startSec": 125.88,
+      "endSec": 134.88,
+      "devanagari": "मेरो मन अनत\nकहां सुख पावै।"
+    },
+    {
+      "id": "cue-14",
+      "startSec": 139.27,
+      "endSec": 148.27,
+      "devanagari": "सूरदास, प्रभु कामधेनु\nतजि, छेरी कौन दुहावै॥"
+    },
+    {
+      "id": "cue-15",
+      "startSec": 158.9,
+      "endSec": 166.4,
+      "devanagari": "मेरो मन अनत\nकहां सुख पावै।"
+    },
+    {
+      "id": "cue-16",
+      "startSec": 182.88,
+      "endSec": 186.9,
+      "devanagari": "कर दो कर दो"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-1-official-logo-intro",
+      "index": 1,
+      "startSeconds": 0,
+      "endSeconds": 3.8,
+      "background": {
+        "type": "pure-void-black",
+        "color": "#000000"
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 220,
+        "position": "center",
+        "offsetY": -72
+      },
+      "introParticles": {
+        "sweepInSeconds": [
+          0.65,
+          1.85
+        ],
+        "disperseOutSeconds": [
+          2.75,
+          3.8
+        ],
+        "colors": [
+          "#FFFBE6",
+          "#E8C97E",
+          "#C59B43"
+        ]
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkLatin",
+          "text": "VRINDOPNISHAD",
+          "font": "cinematicSerif",
+          "fontSizePx": 60,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 0.7,
+          "exitAtSeconds": 3.65
+        },
+        {
+          "role": "brandMottoDevanagari",
+          "text": "वृन्दावन नित्य निकुंज रस",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "color": "rgba(231, 213, 180, 0.82)",
+          "enterAtSeconds": 1.15,
+          "exitAtSeconds": 3.65
+        }
+      ]
+    },
+    {
+      "id": "scene-2-pin-yugal-moon-boat",
+      "index": 2,
+      "startSeconds": 3.3,
+      "endSeconds": 49.35,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-yugal-moon-boat.webp",
+        "objectPosition": "50% 25%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(6,13,34,0.58) 0%, rgba(6,13,34,0.28) 52%, rgba(6,13,34,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "creditLabel",
+          "text": "महाकवि सूरदास जी (सूर सागर)",
+          "font": "verseDevanagari",
+          "fontSizePx": 24,
+          "fontWeight": 600,
+          "color": "#E8C97E",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.1,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "creditName",
+          "text": "मेरो मन अनत कहां सुख पावै • राग भैरवी • राग भैरवी",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "fontWeight": 600,
+          "color": "#F5EFE2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.35,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "lyric-1",
+          "text": "मेरो मन अनत\nकहां सुख पावै।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F5EFE2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 15.04,
+          "exitAtSeconds": 22.54
+        },
+        {
+          "role": "lyric-2",
+          "text": "मेरो मन अनत\nकहां सुख पावै।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F5EFE2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 28.8,
+          "exitAtSeconds": 36.3
+        },
+        {
+          "role": "lyric-3",
+          "text": "जैसे उड़ि जहाज कौ पंछी,\nपुनि जहाज पै आवै॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F5EFE2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 36.72,
+          "exitAtSeconds": 45.72
+        }
+      ]
+    },
+    {
+      "id": "scene-3-pin-krishna-twilight-glow",
+      "index": 3,
+      "startSeconds": 48.15,
+      "endSeconds": 95.4,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-krishna-twilight-glow.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(6,13,34,0.58) 0%, rgba(6,13,34,0.28) 52%, rgba(6,13,34,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "कमलनैन कौ छांड़ि महातम,\nऔर देव को ध्यावै।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF3E2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 60.09,
+          "exitAtSeconds": 67.59
+        },
+        {
+          "role": "lyric-2",
+          "text": "कमलनैन कौ छांड़ि महातम,\nऔर देव को ध्यावै।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF3E2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 68.14,
+          "exitAtSeconds": 71.02
+        },
+        {
+          "role": "lyric-3",
+          "text": "मेरो मन अनत\nकहां सुख पावै।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF3E2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 71.14,
+          "exitAtSeconds": 80.14
+        },
+        {
+          "role": "lyric-4",
+          "text": "परमगंग कों छांड़ि पियासो,\nदुर्मति कूप खनावै॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF3E2",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 84.79,
+          "exitAtSeconds": 92.18
+        }
+      ]
+    },
+    {
+      "id": "scene-4-4k-river-ghat-bluehour",
+      "index": 4,
+      "startSeconds": 94.2,
+      "endSeconds": 141.45,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/uhd/4k-river-ghat-bluehour.webp",
+        "objectPosition": "50% 30%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(6,13,34,0.58) 0%, rgba(6,13,34,0.28) 52%, rgba(6,13,34,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "परमगंग कों छांड़ि पियासो,\nदुर्मति कूप खनावै॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F2EEE4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 94.35,
+          "exitAtSeconds": 98.96
+        },
+        {
+          "role": "lyric-2",
+          "text": "परमगंग कों छांड़ि पियासो,\nदुर्मति कूप खनावै॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F2EEE4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 99.76,
+          "exitAtSeconds": 104.66
+        },
+        {
+          "role": "lyric-3",
+          "text": "जिन मधुकर अंबुज-रस चाख्यौ,\nक्यों करील-फल खावै।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F2EEE4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 105.22,
+          "exitAtSeconds": 112.85
+        },
+        {
+          "role": "lyric-4",
+          "text": "जिन मधुकर अंबुज-रस चाख्यौ,\nक्यों करील-फल खावै।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F2EEE4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 112.97,
+          "exitAtSeconds": 118.61
+        },
+        {
+          "role": "lyric-5",
+          "text": "जिन मधुकर अंबुज-रस चाख्यौ,\nक्यों करील-फल खावै।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F2EEE4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 118.73,
+          "exitAtSeconds": 125.76
+        },
+        {
+          "role": "lyric-6",
+          "text": "मेरो मन अनत\nकहां सुख पावै।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F2EEE4",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 125.88,
+          "exitAtSeconds": 134.88
+        }
+      ]
+    },
+    {
+      "id": "scene-5-4k-clay-diyas-dark",
+      "index": 5,
+      "startSeconds": 140.25,
+      "endSeconds": 188.1,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/uhd/4k-clay-diyas-dark.webp",
+        "objectPosition": "50% 35%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.028,
+        "translateXStartPct": 0,
+        "translateXEndPct": 0
+      },
+      "textRegion": {
+        "side": "right",
+        "rightPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(6,13,34,0.58) 0%, rgba(6,13,34,0.28) 52%, rgba(6,13,34,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "सूरदास, प्रभु कामधेनु\nतजि, छेरी कौन दुहावै॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 140.4,
+          "exitAtSeconds": 148.27
+        },
+        {
+          "role": "lyric-2",
+          "text": "मेरो मन अनत\nकहां सुख पावै।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 158.9,
+          "exitAtSeconds": 166.4
+        },
+        {
+          "role": "lyric-3",
+          "text": "कर दो कर दो",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#F7EFE0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 182.88,
+          "exitAtSeconds": 186.9
+        }
+      ]
+    },
+    {
+      "id": "scene-6-clean-bhav-outro",
+      "index": 6,
+      "startSeconds": 187.5,
+      "endSeconds": 193.3,
+      "watermarkColor": "#E8C97E",
+      "background": {
+        "type": "serene-outro-void",
+        "color": "#060812",
+        "softBokehImage": {
+          "path": "scratch/production-videos/assets/uhd/4k-clay-diyas-dark.webp",
+          "opacity": 0.16,
+          "blurPx": 26,
+          "brightness": 0.5
+        }
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 150,
+        "position": "center",
+        "offsetY": -110
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkDevanagari",
+          "text": "वृन्दोपनिषद्",
+          "font": "displayDevanagari",
+          "fontSizePx": 92,
+          "color": "#FFFDF9",
+          "enterAtSeconds": 188.7
+        },
+        {
+          "role": "domainLine",
+          "text": "BHAV.VRINDOPNISHAD.IN",
+          "font": "cinematicSerif",
+          "fontSizePx": 26,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 189.3
+        }
+      ]
+    }
+  ]
+}

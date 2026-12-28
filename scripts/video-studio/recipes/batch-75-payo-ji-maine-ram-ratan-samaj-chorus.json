@@ -1,0 +1,610 @@
+{
+  "project": "batch-payo-ji-maine-ram-ratan-samaj-chorus",
+  "mood": "barsana_sandhya",
+  "alignmentSource": "whisper-cpp-large-v3-turbo-metal",
+  "title": "वृन्दोपनिषद् — पायो जी मैंने राम रतन धन पायो (मीरा समवेत भजन) • राग यमन",
+  "brand": {
+    "nameDevanagari": "वृन्दोपनिषद्",
+    "nameLatin": "VRINDOPNISHAD",
+    "motto": "वृन्दावन नित्य निकुंज रस",
+    "url": "BHAV.VRINDOPNISHAD.IN",
+    "officialLogoPath": "public/assets/icons/official-logo.svg"
+  },
+  "specs": {
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": "16:9",
+    "anamorphicLetterbox": {
+      "enabled": false,
+      "barHeightPx": 0,
+      "activeWidth": 1920,
+      "activeHeight": 1080,
+      "barColor": "#000000"
+    },
+    "fps": 24,
+    "durationSeconds": 251.7,
+    "totalFrames": 6041,
+    "cinemaStyle": "poetic-silk",
+    "ragaWhisper": "राग यमन • संत मीरा बाई",
+    "watermark": {
+      "logoPath": "public/assets/icons/official-logo.svg",
+      "text": "वृन्दोपनिषद्",
+      "position": "top-left-inside-active-frame",
+      "borderless": true,
+      "topPx": 32,
+      "leftPx": 40,
+      "inkColorOnLight": "#241914",
+      "inkColorOnDark": "#FFF4E0",
+      "opacity": 0.62,
+      "alwaysVisibleOnScenes": true
+    }
+  },
+  "typography": {
+    "displayDevanagari": {
+      "fontFamily": "'Rozha One', 'Noto Serif Devanagari', serif",
+      "googleFont": "Rozha+One"
+    },
+    "verseDevanagari": {
+      "fontFamily": "'Laila', 'Noto Serif Devanagari', serif",
+      "googleFont": "Laila:wght@400;500;600;700",
+      "fontSizeRangePx": [
+        46,
+        50
+      ]
+    },
+    "cinematicSerif": {
+      "fontFamily": "'Cinzel', 'Playfair Display', Georgia, serif",
+      "googleFont": "Cinzel:wght@400;500;600"
+    }
+  },
+  "globalEffects": {
+    "filmGrain": {
+      "enabled": false
+    },
+    "dustParticles": {
+      "enabled": false
+    },
+    "foregroundBlurredFoliage": {
+      "enabled": false
+    },
+    "shiningJugnus": {
+      "enabled": true,
+      "mode": "subtle-screen-glints",
+      "count": 5,
+      "blendMode": "screen",
+      "coreColor": "#FFF8DC",
+      "haloColors": [
+        "rgba(254, 240, 138, 0.52)",
+        "rgba(245, 180, 60, 0.16)",
+        "rgba(245, 180, 60, 0)"
+      ],
+      "sizePxRange": [
+        2,
+        4.5
+      ],
+      "daylightSuppression": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    },
+    "driftingLeavesAndPetals": {
+      "enabled": true,
+      "count": 4,
+      "types": [
+        "lotus-petal"
+      ],
+      "colors": [
+        "#F9A8D4",
+        "#FDE2E4"
+      ],
+      "opacityRange": [
+        0.16,
+        0.28
+      ],
+      "noGiantBlobs": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    }
+  },
+  "audio": {
+    "primaryTrack": {
+      "path": "public/audio/samaj-gayan-shloka-chorus/w5-04-payo-ji-maine-ram-ratan-chorus.mp3",
+      "trackStartOffsetSeconds": 0,
+      "timelineStartSeconds": 3.4,
+      "timelineEndSeconds": 246.5,
+      "gain": 0.94,
+      "fadeInSeconds": 0.35,
+      "fadeOutSeconds": 1.8
+    }
+  },
+  "cues": [
+    {
+      "id": "cue-01",
+      "startSec": 25.88,
+      "endSec": 33.38,
+      "devanagari": "पायो जी म्हें तो\nराम रतन धन पायो।"
+    },
+    {
+      "id": "cue-02",
+      "startSec": 33.68,
+      "endSec": 42.56,
+      "devanagari": "पायो जी म्हें तो\nराम रतन धन पायो।"
+    },
+    {
+      "id": "cue-03",
+      "startSec": 54.26,
+      "endSec": 61.67,
+      "devanagari": "वस्तु अमोलक दी म्हारे\nसतगुरु, किरपा कर अपनायो॥"
+    },
+    {
+      "id": "cue-04",
+      "startSec": 61.79,
+      "endSec": 70.79,
+      "devanagari": "वस्तु अमोलक दी म्हारे\nसतगुरु, किरपा कर अपनायो॥"
+    },
+    {
+      "id": "cue-05",
+      "startSec": 73.51,
+      "endSec": 82.51,
+      "devanagari": "वस्तु अमोलक दी म्हारे\nसतगुरु, किरपा कर अपनायो॥"
+    },
+    {
+      "id": "cue-06",
+      "startSec": 86.18,
+      "endSec": 91.74,
+      "devanagari": "जी मैं पायो"
+    },
+    {
+      "id": "cue-07",
+      "startSec": 109.22,
+      "endSec": 116.72,
+      "devanagari": "आनु आनु आनु"
+    },
+    {
+      "id": "cue-08",
+      "startSec": 122.75,
+      "endSec": 131.08,
+      "devanagari": "जनम-जनम की पूँजी पाई,\nजग में सभी खोवायो।"
+    },
+    {
+      "id": "cue-09",
+      "startSec": 131.47,
+      "endSec": 140.47,
+      "devanagari": "खरच न खूटै चोर न लूटै,\nदिन-दिन बढ़त सवायो॥"
+    },
+    {
+      "id": "cue-10",
+      "startSec": 143.39,
+      "endSec": 152.39,
+      "devanagari": "पायो जी म्हें तो\nराम रतन धन पायो।"
+    },
+    {
+      "id": "cue-11",
+      "startSec": 154.3,
+      "endSec": 163.3,
+      "devanagari": "पायो जी म्हें तो\nराम रतन धन पायो।"
+    },
+    {
+      "id": "cue-12",
+      "startSec": 193.82,
+      "endSec": 201.23,
+      "devanagari": "सत की नाँव खेवटिया सतगुरु,\nभवसागर तर आयो।"
+    },
+    {
+      "id": "cue-13",
+      "startSec": 201.35,
+      "endSec": 210.35,
+      "devanagari": "मीरा के प्रभु गिरिधर नागर,\nहरख-हरख जस पायो॥"
+    },
+    {
+      "id": "cue-14",
+      "startSec": 214.59,
+      "endSec": 223.59,
+      "devanagari": "पायो जी म्हें तो\nराम रतन धन पायो।"
+    },
+    {
+      "id": "cue-15",
+      "startSec": 225.6,
+      "endSec": 234.6,
+      "devanagari": "पायो जी म्हें तो\nराम रतन धन पायो।"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-1-official-logo-intro",
+      "index": 1,
+      "startSeconds": 0,
+      "endSeconds": 3.8,
+      "background": {
+        "type": "pure-void-black",
+        "color": "#000000"
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 220,
+        "position": "center",
+        "offsetY": -72
+      },
+      "introParticles": {
+        "sweepInSeconds": [
+          0.65,
+          1.85
+        ],
+        "disperseOutSeconds": [
+          2.75,
+          3.8
+        ],
+        "colors": [
+          "#FFFBE6",
+          "#E8C97E",
+          "#C59B43"
+        ]
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkLatin",
+          "text": "VRINDOPNISHAD",
+          "font": "cinematicSerif",
+          "fontSizePx": 60,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 0.7,
+          "exitAtSeconds": 3.65
+        },
+        {
+          "role": "brandMottoDevanagari",
+          "text": "वृन्दावन नित्य निकुंज रस",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "color": "rgba(231, 213, 180, 0.82)",
+          "enterAtSeconds": 1.15,
+          "exitAtSeconds": 3.65
+        }
+      ]
+    },
+    {
+      "id": "scene-2-pin-b4-ram-squirrel-moonriver",
+      "index": 2,
+      "startSeconds": 3.3,
+      "endSeconds": 63.95,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b4-ram-squirrel-moonriver.webp",
+        "objectPosition": "50% 20%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "creditLabel",
+          "text": "संत मीरा बाई (समवेत महावृंद)",
+          "font": "verseDevanagari",
+          "fontSizePx": 24,
+          "fontWeight": 600,
+          "color": "#E8C97E",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.1,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "creditName",
+          "text": "पायो जी मैंने राम रतन धन पायो (मीरा समवेत भजन) • राग यमन • राग यमन",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "fontWeight": 600,
+          "color": "#FFF6E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 4.35,
+          "exitAtSeconds": 10.2
+        },
+        {
+          "role": "lyric-1",
+          "text": "पायो जी म्हें तो\nराम रतन धन पायो।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 25.88,
+          "exitAtSeconds": 33.38
+        },
+        {
+          "role": "lyric-2",
+          "text": "पायो जी म्हें तो\nराम रतन धन पायो।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 33.68,
+          "exitAtSeconds": 42.56
+        },
+        {
+          "role": "lyric-3",
+          "text": "वस्तु अमोलक दी म्हारे\nसतगुरु, किरपा कर अपनायो॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF6E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 54.26,
+          "exitAtSeconds": 61.67
+        }
+      ]
+    },
+    {
+      "id": "scene-3-pin-b3-ram-hanuman-divine-grace",
+      "index": 3,
+      "startSeconds": 62.75,
+      "endSeconds": 124.6,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b3-ram-hanuman-divine-grace.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "वस्तु अमोलक दी म्हारे\nसतगुरु, किरपा कर अपनायो॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 62.9,
+          "exitAtSeconds": 70.79
+        },
+        {
+          "role": "lyric-2",
+          "text": "वस्तु अमोलक दी म्हारे\nसतगुरु, किरपा कर अपनायो॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 73.51,
+          "exitAtSeconds": 82.51
+        },
+        {
+          "role": "lyric-3",
+          "text": "जी मैं पायो",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 86.18,
+          "exitAtSeconds": 91.74
+        },
+        {
+          "role": "lyric-4",
+          "text": "आनु आनु आनु",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 109.22,
+          "exitAtSeconds": 116.72
+        }
+      ]
+    },
+    {
+      "id": "scene-4-pin-b3-shri-ram-kodanda-ochre",
+      "index": 4,
+      "startSeconds": 123.4,
+      "endSeconds": 185.25,
+      "textTone": "dark",
+      "watermarkColor": "#241914",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b3-shri-ram-kodanda-ochre.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(255,249,240,0.68) 0%, rgba(255,249,240,0.32) 52%, rgba(255,249,240,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "जनम-जनम की पूँजी पाई,\nजग में सभी खोवायो।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#32140A",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 123.55,
+          "exitAtSeconds": 131.08
+        },
+        {
+          "role": "lyric-2",
+          "text": "खरच न खूटै चोर न लूटै,\nदिन-दिन बढ़त सवायो॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#32140A",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 131.47,
+          "exitAtSeconds": 140.47
+        },
+        {
+          "role": "lyric-3",
+          "text": "पायो जी म्हें तो\nराम रतन धन पायो।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#32140A",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 143.39,
+          "exitAtSeconds": 152.39
+        },
+        {
+          "role": "lyric-4",
+          "text": "पायो जी म्हें तो\nराम रतन धन पायो।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#32140A",
+          "textGlow": "0 1px 6px rgba(255,250,242,0.88), 0 3px 22px rgba(255,246,232,0.72)",
+          "enterAtSeconds": 154.3,
+          "exitAtSeconds": 163.3
+        }
+      ]
+    },
+    {
+      "id": "scene-5-pin-b4-narasimha-hanuman-steps",
+      "index": 5,
+      "startSeconds": 184.05,
+      "endSeconds": 246.5,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b4-narasimha-hanuman-steps.webp",
+        "objectPosition": "50% 20%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "सत की नाँव खेवटिया सतगुरु,\nभवसागर तर आयो।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4E0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 193.82,
+          "exitAtSeconds": 201.23
+        },
+        {
+          "role": "lyric-2",
+          "text": "मीरा के प्रभु गिरिधर नागर,\nहरख-हरख जस पायो॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4E0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 201.35,
+          "exitAtSeconds": 210.35
+        },
+        {
+          "role": "lyric-3",
+          "text": "पायो जी म्हें तो\nराम रतन धन पायो।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4E0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 214.59,
+          "exitAtSeconds": 223.59
+        },
+        {
+          "role": "lyric-4",
+          "text": "पायो जी म्हें तो\nराम रतन धन पायो।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF4E0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 225.6,
+          "exitAtSeconds": 234.6
+        }
+      ]
+    },
+    {
+      "id": "scene-6-clean-bhav-outro",
+      "index": 6,
+      "startSeconds": 245.9,
+      "endSeconds": 251.7,
+      "watermarkColor": "#E8C97E",
+      "background": {
+        "type": "serene-outro-void",
+        "color": "#12080B",
+        "softBokehImage": {
+          "path": "scratch/production-videos/assets/pinterest-plates/pin-b4-narasimha-hanuman-steps.webp",
+          "opacity": 0.16,
+          "blurPx": 26,
+          "brightness": 0.5
+        }
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 150,
+        "position": "center",
+        "offsetY": -110
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkDevanagari",
+          "text": "वृन्दोपनिषद्",
+          "font": "displayDevanagari",
+          "fontSizePx": 92,
+          "color": "#FFFDF9",
+          "enterAtSeconds": 247.1
+        },
+        {
+          "role": "domainLine",
+          "text": "BHAV.VRINDOPNISHAD.IN",
+          "font": "cinematicSerif",
+          "fontSizePx": 26,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 247.7
+        }
+      ]
+    }
+  ]
+}

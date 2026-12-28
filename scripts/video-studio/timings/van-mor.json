@@ -1,0 +1,115 @@
+{
+  "slug": "van-mor",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 203.63,
+  "alignedAt": "2026-12-24T15:33:40.481Z",
+  "cueCount": 15,
+  "canonicalMatchCount": 9,
+  "cues": [
+    {
+      "startSec": 17.22,
+      "endSec": 24.72,
+      "devanagari": "माधौ जी, मैं न भई वन-मोर ।",
+      "matchedCanonical": true,
+      "similarity": 0.96
+    },
+    {
+      "startSec": 26.51,
+      "endSec": 35.51,
+      "devanagari": "माधौ जी, मैं न भई वन-मोर ।",
+      "matchedCanonical": true,
+      "similarity": 0.7
+    },
+    {
+      "startSec": 40.89,
+      "endSec": 48.42,
+      "devanagari": "मोरा होती जमुना तट रहती, कुन्ज में करती किलोल ।",
+      "matchedCanonical": true,
+      "similarity": 0.93
+    },
+    {
+      "startSec": 48.98,
+      "endSec": 53.12,
+      "devanagari": "मोरा होती जमुना तट रहती, कुन्ज में करती किलोल ।",
+      "matchedCanonical": true,
+      "similarity": 0.56
+    },
+    {
+      "startSec": 53.63,
+      "endSec": 62.63,
+      "devanagari": "मुरा होती जंगल बिच रहती नाचत ही मुखमो",
+      "matchedCanonical": false,
+      "similarity": 0.24
+    },
+    {
+      "startSec": 67.41,
+      "endSec": 76.41,
+      "devanagari": "माधौ जी, मैं न भई वन-मोर ।",
+      "matchedCanonical": true,
+      "similarity": 0.84
+    },
+    {
+      "startSec": 95.1,
+      "endSec": 102.6,
+      "devanagari": "उड़-उड़ पंख गिरें धरनी पै, बीनें ब्रज के लोग ।",
+      "matchedCanonical": true,
+      "similarity": 0.51
+    },
+    {
+      "startSec": 102.97,
+      "endSec": 108.12,
+      "devanagari": "उड़-उड़ पंख गिरें धरनी पै, बीनें ब्रज के लोग ।",
+      "matchedCanonical": true,
+      "similarity": 0.84
+    },
+    {
+      "startSec": 108.64,
+      "endSec": 117.64,
+      "devanagari": "उन पंखन कौ मुकुट बनावें, पहरेंगे नन्द किसोर ॥",
+      "matchedCanonical": true,
+      "similarity": 0.91
+    },
+    {
+      "startSec": 122.05,
+      "endSec": 130.7,
+      "devanagari": "चंग्र सकी भज माल त्रिश्ण चविर",
+      "matchedCanonical": false,
+      "similarity": 0.13
+    },
+    {
+      "startSec": 131.2,
+      "endSec": 139.42,
+      "devanagari": "हरी के चाराद चित चोराए",
+      "matchedCanonical": false,
+      "similarity": 0.07
+    },
+    {
+      "startSec": 140.95,
+      "endSec": 149.95,
+      "devanagari": "हरी के जारा ने चिते जोरा",
+      "matchedCanonical": false,
+      "similarity": 0.08
+    },
+    {
+      "startSec": 155.4,
+      "endSec": 164.4,
+      "devanagari": "माधौ जी, मैं न भई वन-मोर ।",
+      "matchedCanonical": true,
+      "similarity": 0.42
+    },
+    {
+      "startSec": 181.33,
+      "endSec": 188.83,
+      "devanagari": "पहले मुकुर्ट नंग के सुर माल माची मैना भई वार्णू",
+      "matchedCanonical": false,
+      "similarity": 0.26
+    },
+    {
+      "startSec": 199.39,
+      "endSec": 200.79,
+      "devanagari": "झाल",
+      "matchedCanonical": false,
+      "similarity": 0.06
+    }
+  ]
+}

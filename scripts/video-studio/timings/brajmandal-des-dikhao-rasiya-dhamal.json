@@ -1,0 +1,178 @@
+{
+  "slug": "brajmandal-des-dikhao-rasiya-dhamal",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 191.8,
+  "alignedAt": "2026-12-25T16:16:52.315Z",
+  "cueCount": 24,
+  "canonicalMatchCount": 16,
+  "cues": [
+    {
+      "startSec": 0.45,
+      "endSec": 7.78,
+      "devanagari": "ब्रजमंडल देस दिखाओ रसिया।",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 19.3,
+      "endSec": 26.8,
+      "devanagari": "तिहारे बिरज में मोर बहुत हैं, कूंकत मोर फटे छतिया॥१॥",
+      "matchedCanonical": true,
+      "similarity": 0.73
+    },
+    {
+      "startSec": 27.24,
+      "endSec": 34.03,
+      "devanagari": "तिहारे बिरज में मोर बहुत हैं, कूंकत मोर फटे छतिया॥१॥",
+      "matchedCanonical": true,
+      "similarity": 0.43
+    },
+    {
+      "startSec": 34.45,
+      "endSec": 37.68,
+      "devanagari": "पी पी दूध भै पठिया",
+      "matchedCanonical": false,
+      "similarity": 0.06
+    },
+    {
+      "startSec": 38.11,
+      "endSec": 41.46,
+      "devanagari": "तिहारे बिरज में मोर बहुत हैं, कूंकत मोर फटे छतिया॥१॥",
+      "matchedCanonical": true,
+      "similarity": 0.4
+    },
+    {
+      "startSec": 41.58,
+      "endSec": 45.18,
+      "devanagari": "हरी हरी मूंग उडद किचिया",
+      "matchedCanonical": false,
+      "similarity": 0.13
+    },
+    {
+      "startSec": 45.61,
+      "endSec": 49.06,
+      "devanagari": "तिहारे बिरज में मोर बहुत हैं, कूंकत मोर फटे छतिया॥१॥",
+      "matchedCanonical": true,
+      "similarity": 0.53
+    },
+    {
+      "startSec": 49.51,
+      "endSec": 52.42,
+      "devanagari": "सुनो भवन देख धसिया",
+      "matchedCanonical": false,
+      "similarity": 0.22
+    },
+    {
+      "startSec": 52.83,
+      "endSec": 60.12,
+      "devanagari": "पुरुषोत्तम प्रभु की छवि निरखत, तेरे चरनन मेरो मन बसिया॥३॥",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 60.57,
+      "endSec": 67.12,
+      "devanagari": "ब्रजमंडल देस दिखाओ रसिया।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 67.55,
+      "endSec": 75.12,
+      "devanagari": "पुरुषोत्तम प्रभु की छवि निरखत, तेरे चरनन मेरो मन बसिया॥३॥",
+      "matchedCanonical": true,
+      "similarity": 0.94
+    },
+    {
+      "startSec": 83.15,
+      "endSec": 92.15,
+      "devanagari": "बनि आयौरे रसिया होरी कौ।",
+      "matchedCanonical": true,
+      "similarity": 0.82
+    },
+    {
+      "startSec": 97.55,
+      "endSec": 104.78,
+      "devanagari": "मलकाच स्रिंगार धर्यो है फैटाशी समरो रीकव",
+      "matchedCanonical": false,
+      "similarity": 0.25
+    },
+    {
+      "startSec": 105.49,
+      "endSec": 112.58,
+      "devanagari": "कांधे भीनो उपर न सोहे माथे बैदा रोरी कम",
+      "matchedCanonical": false,
+      "similarity": 0.16
+    },
+    {
+      "startSec": 112.99,
+      "endSec": 120.26,
+      "devanagari": "पुरुषोत्तम प्रभु कुँवर लाडिलौ यह रसिया वाही गोरी कौ॥",
+      "matchedCanonical": true,
+      "similarity": 0.92
+    },
+    {
+      "startSec": 120.73,
+      "endSec": 127.14,
+      "devanagari": "होरी को रसिया मन भायो।",
+      "matchedCanonical": true,
+      "similarity": 0.95
+    },
+    {
+      "startSec": 127.55,
+      "endSec": 131.55,
+      "devanagari": "रसिया ये नंद गावते आयो",
+      "matchedCanonical": false,
+      "similarity": 0.3
+    },
+    {
+      "startSec": 131.97,
+      "endSec": 135.04,
+      "devanagari": "नंद यशोदा घर जायो",
+      "matchedCanonical": false,
+      "similarity": 0.19
+    },
+    {
+      "startSec": 135.45,
+      "endSec": 142.46,
+      "devanagari": "दोती पट का पाग बांध सिर्थ मुकुट धरे बन ठन आयो",
+      "matchedCanonical": false,
+      "similarity": 0.19
+    },
+    {
+      "startSec": 142.91,
+      "endSec": 150.48,
+      "devanagari": "मदनगोपाल होरी के रसिया, आज करूंगी तेरो मनभायो॥",
+      "matchedCanonical": true,
+      "similarity": 0.75
+    },
+    {
+      "startSec": 150.91,
+      "endSec": 156.46,
+      "devanagari": "ब्रजमंडल देस दिखाओ रसिया।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 156.92,
+      "endSec": 165.92,
+      "devanagari": "पुरुषोत्तम प्रभु की छवि निरखत, तेरे चरनन मेरो मन बसिया॥३॥",
+      "matchedCanonical": true,
+      "similarity": 0.94
+    },
+    {
+      "startSec": 167.42,
+      "endSec": 169.08,
+      "devanagari": "पुरुषोत्तम प्रभु की छवि निरखत, तेरे चरनन मेरो मन बसिया॥३॥",
+      "matchedCanonical": true,
+      "similarity": 0.76
+    },
+    {
+      "startSec": 171.67,
+      "endSec": 180.67,
+      "devanagari": "ब्रजमंडल देस दिखाओ रसिया।",
+      "matchedCanonical": true,
+      "similarity": 0.61
+    }
+  ]
+}

@@ -1,10 +1,12 @@
 /**
  * Vrindopnisad 2.0 - Universal Full-Catalog Google Indexing Queue Engine
- * 
- * Capability:
- * Compiles the complete universe of all 12,850+ URLs (29 Granthas, 781 Epic Chapters,
- * 131 Canonical Saints, 11,909 Rasik Padas, and Core Pillar views) and submits them in
- * stateful batches to Google's official Indexing API respecting the daily project quota.
+ *
+ * Reads directly from the live canonical sitemaps (so zero 301/404/stale URLs
+ * are ever wasted against Google's 200 URL/day project quota) and prioritizes
+ * highest-authority unsubmitted URLs first.
+ *
+ * Usage:
+ *   node scripts/batch-google-index-all.mjs [limit=200] [--include-path] [--host=bhav|path|all]
  *
  * State Tracking:
  * - Persists submitted URLs to `.google-indexing-state.json` (auto-gitignored)
@@ -23,56 +25,37 @@ const projectRoot = path.resolve(__dirname, '..');
 
 const STATE_FILE = path.resolve(projectRoot, '.google-indexing-state.json');
 const KEY_FILE = path.resolve(projectRoot, 'google-service-account.json');
+const PUBLIC_DIR = path.resolve(projectRoot, 'public');
 
-const KAND_SLUG_MAP = {
-  'बालकाण्ड': 'bal-kand',
-  'अयोध्याकाण्ड': 'ayodhya-kand',
-  'अरण्यकाण्ड': 'aranya-kand',
-  'किष्किन्धाकाण्ड': 'kishkindha-kand',
-  'सुन्दरकाण्ड': 'sundar-kand',
-  'युद्धकाण्ड': 'yuddha-kand',
-  'उत्तरकाण्ड': 'uttar-kand',
-  'लंकाकाण्ड': 'lanka-kand',
-};
+function extractLocsFromFile(relPath) {
+  const fullPath = path.resolve(projectRoot, relPath);
+  if (!fs.existsSync(fullPath)) return [];
+  const xml = fs.readFileSync(fullPath, 'utf-8');
+  return Array.from(xml.matchAll(/<loc>(https:\/\/[^<]+)<\/loc>/g)).map((m) =>
+    m[1].replace(/&amp;/g, '&').trim()
+  );
+}
 
-function normalizeEpicChapterSlug(granthaId, chapterId) {
-  if (!chapterId) return chapterId;
-  let ch = decodeURIComponent(chapterId).trim();
-
-  if (granthaId === 'valmiki-ramayana') {
-    for (const [kand, slug] of Object.entries(KAND_SLUG_MAP)) {
-      if (ch.startsWith(kand)) {
-        ch = ch.replace(kand, slug);
-        break;
-      }
-    }
-    return ch.toLowerCase().replace(/_/g, '-');
+async function fetchLiveSitemapLocs(url) {
+  try {
+    const res = await fetch(url);
+    if (!res.ok) return [];
+    const xml = await res.text();
+    return Array.from(xml.matchAll(/<loc>(https:\/\/[^<]+)<\/loc>/g)).map((m) =>
+      m[1].replace(/&amp;/g, '&').trim()
+    );
+  } catch {
+    return [];
   }
+}
 
-  if (granthaId === 'ramcharitmanas') {
-    for (const [kand, slug] of Object.entries(KAND_SLUG_MAP)) {
-      if (ch.includes(kand)) return slug;
-    }
-    if (ch.startsWith('kand-')) {
-      const rest = ch.replace(/^kand-/, '').toLowerCase();
-      for (const slug of Object.values(KAND_SLUG_MAP)) {
-        if (rest === slug || rest.replace(/-/g, '') === slug.replace(/-/g, '')) return slug;
-      }
-      const numMatch = rest.match(/\d+/);
-      if (numMatch) {
-        const order = ['', 'bal-kand', 'ayodhya-kand', 'aranya-kand', 'kishkindha-kand', 'sundar-kand', 'lanka-kand', 'uttar-kand'];
-        const n = parseInt(numMatch[0], 10);
-        if (n >= 1 && n <= 7) return order[n];
-      }
-    }
-    const cleanLower = ch.toLowerCase().replace(/[^a-z0-9]/g, '');
-    for (const slug of Object.values(KAND_SLUG_MAP)) {
-      if (cleanLower === slug.replace(/-/g, '')) return slug;
-    }
-    return ch.toLowerCase();
-  }
-
-  return ch;
+function listMatchingSitemaps(prefixRegex) {
+  if (!fs.existsSync(PUBLIC_DIR)) return [];
+  return fs
+    .readdirSync(PUBLIC_DIR)
+    .filter((f) => prefixRegex.test(f))
+    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
+    .map((f) => `public/${f}`);
 }
 
 /**
@@ -135,7 +118,7 @@ async function getGoogleAccessToken(serviceAccount) {
 
 async function publishUrl(accessToken, url, type = 'URL_UPDATED') {
   const endpoint = 'https://indexing.googleapis.com/v3/urlNotifications:publish';
-  const res = await fetch(endpoint, {
+  return fetch(endpoint, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -143,144 +126,82 @@ async function publishUrl(accessToken, url, type = 'URL_UPDATED') {
     },
     body: JSON.stringify({ url, type }),
   });
-
-  return res;
 }
 
 /**
- * Gather the master catalog of all 12,850+ URLs
+ * Compile priority-ordered canonical URL list strictly from sitemaps.
+ * Default hostMode is 'bhav' so quota goes to bhav.vrindopnishad.in first.
  */
-function compileMasterCatalog() {
-  const urls = [];
-  const bhavBase = 'https://bhav.vrindopnishad.in';
-  const pathBase = 'https://path.vrindopnishad.in';
+async function compilePriorityCatalog(hostMode = 'bhav') {
+  const ordered = [];
 
-  // 1. Core Sanctuary, Pustakalaya PDFs & Parayana Pillar Views
-  const pillars = [
-    `${bhavBase}/`,
-    `${bhavBase}/pustakalaya`,
-    `${bhavBase}/rasik-saints-of-vrindavan`,
-    `${bhavBase}/vrindavan-ashtayama-seva-darshan-timings`,
-    `${bhavBase}/rasik-vani-granthas-list`,
-    `${bhavBase}/online-tulsi-mala-naam-jap`,
-    `${bhavBase}/padavali`,
-    `${bhavBase}/feed`,
-    `${bhavBase}/milestones`,
-    `${bhavBase}/smaran`,
-    `${bhavBase}/rituals`,
-    `${bhavBase}/places`,
-    `${bhavBase}/stories`,
-    `${bhavBase}/biographies`,
-    `${pathBase}/`,
-  ];
-  for (const u of pillars) urls.push(u);
+  if (hostMode === 'bhav' || hostMode === 'all') {
+    const liveBooks = await fetchLiveSitemapLocs('https://bhav.vrindopnishad.in/sitemap-books.xml');
+    const localBooks = extractLocsFromFile('public/sitemap-books.xml');
+    const mainUrls = extractLocsFromFile('public/sitemap-main.xml');
+    const granthaUrls = extractLocsFromFile('public/sitemap-granthas.xml');
+    const saintUrls = extractLocsFromFile('public/sitemap-saints.xml');
+    const themeUrls = extractLocsFromFile('public/sitemap-themes.xml');
+    const ragaUrls = extractLocsFromFile('public/sitemap-ragas.xml');
+    const padaFiles = listMatchingSitemaps(/^sitemap-padas-\d+\.xml$/);
+    const shlokaFiles = listMatchingSitemaps(/^sitemap-shlokas-\d+\.xml$/);
 
-  const pustakalayaPath = path.resolve(projectRoot, 'src/data/pustakalayaCatalog.ts');
-  if (fs.existsSync(pustakalayaPath)) {
-    try {
-      const catSrc = fs.readFileSync(pustakalayaPath, 'utf-8');
-      for (const m of catSrc.matchAll(/pdfPath:\s*'(\/books\/[^']+\.pdf)'/g)) {
-        urls.push(`${bhavBase}${m[1]}`);
+    const getDepth = (u) => new URL(u).pathname.split('/').filter(Boolean).length;
+    const mainCore = [];
+    const mainGlossary = [];
+    const mainMusicFestival = [];
+    const mainSections = [];
+    for (const u of mainUrls) {
+      const p = new URL(u).pathname;
+      if (p.startsWith('/glossary/')) mainGlossary.push(u);
+      else if (p.startsWith('/music') || p.startsWith('/festivals')) mainMusicFestival.push(u);
+      else if (
+        p.startsWith('/ritual/') ||
+        p.startsWith('/place/') ||
+        p.startsWith('/bio/') ||
+        p.startsWith('/story/')
+      ) {
+        mainSections.push(u);
+      } else {
+        mainCore.push(u);
       }
-    } catch {}
-  }
-
-  // 1.25 Topical Pillar Guides (34 high-authority SEO guides)
-  const guidesMetaPath = path.resolve(projectRoot, 'src/data/topicalGuidesMeta.json');
-  if (fs.existsSync(guidesMetaPath)) {
-    try {
-      const guidesMeta = JSON.parse(fs.readFileSync(guidesMetaPath, 'utf-8'));
-      for (const slug of Object.keys(guidesMeta)) {
-        urls.push(`${bhavBase}/${slug}`);
-      }
-    } catch (e) {}
-  }
-
-  // 1.5 Ingest all Sacred Sections (Rituals, Places, Stories, Biographies)
-  const sacredSections = [
-    { file: 'public/data/rituals/index.json', prefix: 'ritual' },
-    { file: 'public/data/places/index.json', prefix: 'place' },
-    { file: 'public/data/stories/index.json', prefix: 'story' },
-    { file: 'public/data/biographies/index.json', prefix: 'bio' },
-  ];
-  for (const sec of sacredSections) {
-    const secPath = path.resolve(projectRoot, sec.file);
-    if (fs.existsSync(secPath)) {
-      try {
-        const data = JSON.parse(fs.readFileSync(secPath, 'utf-8'));
-        for (const item of data.items || []) {
-          urls.push(`${bhavBase}/${sec.prefix}/${item.slug}`);
-        }
-      } catch (e) {}
     }
+
+    const granthaRoots = granthaUrls.filter((u) => getDepth(u) <= 2);
+    const granthaChapters = granthaUrls.filter((u) => getDepth(u) > 2);
+
+    // Tier 1: Root, Core Pillars, Guides, Music & Festivals, Live Books/PDFs
+    ordered.push(...mainCore);
+    ordered.push(...mainMusicFestival);
+    ordered.push(...liveBooks, ...localBooks);
+    // Tier 2: All Grantha root collections & Canonical Saints
+    ordered.push(...granthaRoots);
+    ordered.push(...saintUrls);
+    // Tier 3: Themes, Glossary terms, Ragas
+    ordered.push(...themeUrls);
+    ordered.push(...mainGlossary);
+    ordered.push(...ragaUrls);
+    // Tier 4: Sacred Sections (Rituals, Places, Biographies, Stories)
+    ordered.push(...mainSections);
+    // Tier 5: Grantha/Epic Chapters
+    ordered.push(...granthaChapters);
+    // Tier 6: All Rasik Padas (14k+)
+    for (const f of padaFiles) ordered.push(...extractLocsFromFile(f));
+    // Tier 7: All Shlokas (39k+)
+    for (const f of shlokaFiles) ordered.push(...extractLocsFromFile(f));
   }
 
-  // 2. All 29 Scripture Collections & 5 Epics
-  const granthasPath = path.resolve(projectRoot, 'src/data/canonicalGranthas.json');
-  if (fs.existsSync(granthasPath)) {
-    try {
-      const granthas = JSON.parse(fs.readFileSync(granthasPath, 'utf-8'));
-      const epics = new Set(['valmiki-ramayana', 'shrimad-bhagavatam', 'ramcharitmanas', 'bhagavad-gita', 'durga-saptashati']);
-      for (const g of granthas) {
-        if (epics.has(g.id)) {
-          urls.push(`${pathBase}/grantha/${encodeURIComponent(g.id)}`);
-        } else {
-          urls.push(`${bhavBase}/grantha/${encodeURIComponent(g.id)}`);
-        }
-      }
-    } catch (e) {}
+  if (hostMode === 'path' || hostMode === 'all') {
+    const pathMain = extractLocsFromFile('public/sitemap-path-main.xml');
+    const pathGranthas = extractLocsFromFile('public/sitemap-path-granthas.xml');
+    const pathShlokaFiles = listMatchingSitemaps(/^sitemap-path-shlokas-\d+\.xml$/);
+    ordered.push(...pathMain);
+    ordered.push(...pathGranthas);
+    for (const f of pathShlokaFiles) ordered.push(...extractLocsFromFile(f));
   }
 
-  // 3. All 781 Epic Chapters
-  const chaptersPath = path.resolve(projectRoot, 'src/data/chapterSnippets.json');
-  if (fs.existsSync(chaptersPath)) {
-    try {
-      const chapters = JSON.parse(fs.readFileSync(chaptersPath, 'utf-8'));
-      for (const ch of Object.values(chapters)) {
-        const cleanChapterId = normalizeEpicChapterSlug(ch.granthaId, ch.chapterId);
-        urls.push(`${pathBase}/grantha/${encodeURIComponent(ch.granthaId)}/${encodeURIComponent(cleanChapterId)}`);
-      }
-    } catch (e) {}
-  }
-
-  // 4. All 131 Canonical Saints
-  const saintsPath = path.resolve(projectRoot, 'src/data/canonicalSaints.json');
-  if (fs.existsSync(saintsPath)) {
-    try {
-      const saints = JSON.parse(fs.readFileSync(saintsPath, 'utf-8'));
-      for (const s of saints) {
-        urls.push(`${bhavBase}/sant/${encodeURIComponent(s.slug || s.id)}`);
-      }
-    } catch (e) {}
-  }
-
-  // 5. All 11,909 Rasik Padas (using exact canonical ASCII slugs)
-  let legacyRedirects = {};
-  const legacyPath = path.resolve(projectRoot, 'src/data/legacySlugRedirects.json');
-  if (fs.existsSync(legacyPath)) {
-    try {
-      legacyRedirects = JSON.parse(fs.readFileSync(legacyPath, 'utf-8'));
-    } catch (e) {}
-  }
-  const padaSnippetsPath = path.resolve(projectRoot, 'src/data/padaSnippets.json');
-  if (fs.existsSync(padaSnippetsPath)) {
-    try {
-      const snippets = JSON.parse(fs.readFileSync(padaSnippetsPath, 'utf-8'));
-      for (const key of Object.keys(snippets)) {
-        let rawSlug = key.trim();
-        if (legacyRedirects[rawSlug]) {
-          rawSlug = legacyRedirects[rawSlug];
-        }
-        const cleanSlug = rawSlug.replace(/[^a-zA-Z0-9\-_]/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '');
-        if (cleanSlug) {
-          urls.push(`${bhavBase}/pad/${cleanSlug}`);
-        }
-      }
-    } catch (e) {}
-  }
-
-  // Deduplicate
-  return Array.from(new Set(urls));
+  // Deduplicate while preserving strict priority order
+  return Array.from(new Set(ordered));
 }
 
 function loadState() {
@@ -306,7 +227,7 @@ function saveState(state) {
   fs.writeFileSync(STATE_FILE, JSON.stringify(payload, null, 2), 'utf-8');
 }
 
-async function runQueue(batchLimit = 100) {
+async function runQueue(batchLimit = 200, hostMode = 'bhav') {
   console.log('🚀 Vrindopnisad 2.0 - Full-Catalog Google Indexing Queue Engine');
   console.log('================================================================');
 
@@ -316,31 +237,30 @@ async function runQueue(batchLimit = 100) {
   }
 
   const serviceAccount = JSON.parse(fs.readFileSync(KEY_FILE, 'utf-8'));
-  console.log(`🔑 Authenticating Service Account: ${serviceAccount.client_email}`);
+  console.log(`🔑 Authenticating Service Account (project key loaded, host=${hostMode})`);
   const accessToken = await getGoogleAccessToken(serviceAccount);
   console.log('  ✓ OAuth2 Token received.');
 
-  const allUrls = compileMasterCatalog();
-  console.log(`\n📚 Total Master Catalog: ${allUrls.length.toLocaleString()} URLs across Bhav & Path domains.`);
+  const allUrls = await compilePriorityCatalog(hostMode);
+  console.log(`\n📚 Total Priority Catalog (${hostMode}): ${allUrls.length.toLocaleString()} unique sitemap URLs.`);
 
   const state = loadState();
   console.log(`📊 State: ${state.submittedUrls.size.toLocaleString()} URLs previously submitted to Google.`);
 
-  // Filter pending URLs
   const pendingUrls = allUrls.filter((u) => !state.submittedUrls.has(u));
   console.log(`⏳ Remaining Pending URLs: ${pendingUrls.length.toLocaleString()}`);
 
   if (pendingUrls.length === 0) {
-    console.log('✨ All 12,850+ URLs have already been submitted to Google Indexing API! Catalog is 100% covered.');
+    console.log('✨ All sitemap URLs in scope have already been submitted to Google Indexing API!');
     return;
   }
 
-  // Take next batch
   const batch = pendingUrls.slice(0, batchLimit);
-  console.log(`\n📡 Dispatching next batch of ${batch.length} URLs to Googlebot...`);
+  console.log(`\n📡 Dispatching priority batch of ${batch.length} URLs to Googlebot...`);
 
   let successCount = 0;
   let quotaHit = false;
+  let firstError = null;
 
   for (let i = 0; i < batch.length; i++) {
     const url = batch[i];
@@ -349,18 +269,21 @@ async function runQueue(batchLimit = 100) {
       if (res.ok) {
         state.submittedUrls.add(url);
         successCount++;
-        console.log(`  [${i + 1}/${batch.length}] ✓ 200 OK: ${url}`);
+        if (i < 10 || (i + 1) % 25 === 0 || i === batch.length - 1) {
+          console.log(`  [${i + 1}/${batch.length}] ✓ 200 OK: ${url}`);
+        }
       } else if (res.status === 429) {
-        const errText = await res.text();
-        console.warn(`\n🛑 Google Project Daily Quota Limit Reached (HTTP 429).`);
-        console.warn(`   Google limits free projects to 200 URLs/day.`);
+        console.warn(`\n🛑 Google Project Daily Quota Limit Reached (HTTP 429) at item ${i + 1}/${batch.length}.`);
+        console.warn('   Google limits free projects to 200 URLs/day.');
         quotaHit = true;
         break;
       } else {
-        const err = await res.text();
-        console.warn(`  [${i + 1}/${batch.length}] ⚠ [${res.status}] ${url}: ${err.slice(0, 100)}`);
+        const err = (await res.text()).slice(0, 140);
+        if (!firstError) firstError = `${res.status}: ${err}`;
+        console.warn(`  [${i + 1}/${batch.length}] ⚠ [${res.status}] ${url}: ${err}`);
       }
     } catch (err) {
+      if (!firstError) firstError = err.message;
       console.warn(`  ⚠ Error dispatching ${url}:`, err.message);
     }
 
@@ -370,6 +293,7 @@ async function runQueue(batchLimit = 100) {
 
   state.history.push({
     timestamp: new Date().toISOString(),
+    hostMode,
     batchSize: batch.length,
     successCount,
     quotaHit,
@@ -377,18 +301,21 @@ async function runQueue(batchLimit = 100) {
 
   saveState(state);
 
+  const coveredInScope = allUrls.filter((u) => state.submittedUrls.has(u)).length;
   console.log('\n================================================================');
   console.log(`✨ Batch Finished: ${successCount} new URLs successfully queued for Googlebot.`);
-  console.log(`📈 Total Catalog Progress: ${state.submittedUrls.size.toLocaleString()} / ${allUrls.length.toLocaleString()} URLs (${((state.submittedUrls.size / allUrls.length) * 100).toFixed(1)}%)`);
+  if (firstError) console.log(`ℹ First non-200 response: ${firstError}`);
+  console.log(`📈 Scope Coverage (${hostMode}): ${coveredInScope.toLocaleString()} / ${allUrls.length.toLocaleString()} URLs (${((coveredInScope / allUrls.length) * 100).toFixed(2)}%)`);
+  console.log(`📊 Total State Saved: ${state.submittedUrls.size.toLocaleString()} URLs.`);
 
   if (quotaHit) {
-    console.log(`\n💡 Quota Notice: Today's Google quota of 200 requests has been maximized.`);
-    console.log(`   Run this command again tomorrow (or request a quota increase in GCP Console) to submit the next batch!`);
-  } else if (pendingUrls.length > batchLimit) {
-    console.log(`\n💡 To submit another batch today if quota permits: npm run seo:google:queue`);
+    console.log('\n💡 Quota Notice: Today\'s Google quota has been maximized. Re-run tomorrow for the next priority batch.');
   }
 }
 
-// Allow passing batch limit via CLI: node scripts/batch-google-index-all.mjs 100
-const argLimit = parseInt(process.argv[2], 10) || 100;
-runQueue(argLimit);
+const rawArgs = process.argv.slice(2);
+const argLimit = rawArgs.find((a) => /^\d+$/.test(a)) ? parseInt(rawArgs.find((a) => /^\d+$/.test(a)), 10) : 200;
+const hostArg = rawArgs.find((a) => a.startsWith('--host='))?.split('=')[1];
+const hostMode = rawArgs.includes('--include-path') ? 'all' : hostArg || 'bhav';
+
+runQueue(argLimit, hostMode);

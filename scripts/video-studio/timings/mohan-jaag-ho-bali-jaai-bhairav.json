@@ -1,0 +1,73 @@
+{
+  "slug": "mohan-jaag-ho-bali-jaai-bhairav",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 118.84,
+  "alignedAt": "2026-12-24T15:50:38.610Z",
+  "cueCount": 9,
+  "canonicalMatchCount": 8,
+  "cues": [
+    {
+      "startSec": 7.36,
+      "endSec": 14.86,
+      "devanagari": "मोहन जाग हौ बलि जाई।",
+      "matchedCanonical": true,
+      "similarity": 0.95
+    },
+    {
+      "startSec": 16.13,
+      "endSec": 25.13,
+      "devanagari": "मोहन जाग हौ बलि जाई।",
+      "matchedCanonical": true,
+      "similarity": 0.89
+    },
+    {
+      "startSec": 30.36,
+      "endSec": 39.36,
+      "devanagari": "ग्वाल बाल सब द्वार ठाड़े, बेर वन की भई॥",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 43.23,
+      "endSec": 52.23,
+      "devanagari": "पीत पट कर दूर मुख ते, छाड़ि दे अब सई।",
+      "matchedCanonical": true,
+      "similarity": 1.03
+    },
+    {
+      "startSec": 56.31,
+      "endSec": 65.31,
+      "devanagari": "अति आनंदित होत जशोमति, देखि दुति नित नई॥",
+      "matchedCanonical": true,
+      "similarity": 0.92
+    },
+    {
+      "startSec": 69.23,
+      "endSec": 78.23,
+      "devanagari": "सूर के प्रभु दरश दीजै, अरुण किरण छाई॥",
+      "matchedCanonical": true,
+      "similarity": 1.06
+    },
+    {
+      "startSec": 83.35,
+      "endSec": 92.35,
+      "devanagari": "सूर के प्रभु दरश दीजै, अरुण किरण छाई॥",
+      "matchedCanonical": true,
+      "similarity": 0.86
+    },
+    {
+      "startSec": 96.03,
+      "endSec": 105.03,
+      "devanagari": "मोहन जाग हौ बलि जाई।",
+      "matchedCanonical": true,
+      "similarity": 1
+    },
+    {
+      "startSec": 113.42,
+      "endSec": 117.59,
+      "devanagari": "झाल झाल झाल झाल",
+      "matchedCanonical": false,
+      "similarity": 0.06
+    }
+  ]
+}

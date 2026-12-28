@@ -1,0 +1,792 @@
+{
+  "project": "batch-shri-giriraj-bas-main-paoon-dhamal",
+  "mood": "gokul_swarna",
+  "alignmentSource": "whisper-cpp-large-v3-turbo-metal",
+  "title": "वृन्दोपनिषद् — श्री गिरिराज बास मैं पाऊँ",
+  "brand": {
+    "nameDevanagari": "वृन्दोपनिषद्",
+    "nameLatin": "VRINDOPNISHAD",
+    "motto": "वृन्दावन नित्य निकुंज रस",
+    "url": "BHAV.VRINDOPNISHAD.IN",
+    "officialLogoPath": "public/assets/icons/official-logo.svg"
+  },
+  "specs": {
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": "16:9",
+    "anamorphicLetterbox": {
+      "enabled": false,
+      "barHeightPx": 0,
+      "activeWidth": 1920,
+      "activeHeight": 1080,
+      "barColor": "#000000"
+    },
+    "fps": 24,
+    "durationSeconds": 235.3,
+    "totalFrames": 5647,
+    "cinemaStyle": "poetic-silk",
+    "ragaWhisper": "राग गोवर्धन रसिया • घासीराम जी",
+    "watermark": {
+      "logoPath": "public/assets/icons/official-logo.svg",
+      "text": "वृन्दोपनिषद्",
+      "position": "top-left-inside-active-frame",
+      "borderless": true,
+      "topPx": 32,
+      "leftPx": 40,
+      "inkColorOnLight": "#241914",
+      "inkColorOnDark": "#FFF4E0",
+      "opacity": 0.62,
+      "alwaysVisibleOnScenes": true
+    }
+  },
+  "typography": {
+    "displayDevanagari": {
+      "fontFamily": "'Rozha One', 'Noto Serif Devanagari', serif",
+      "googleFont": "Rozha+One"
+    },
+    "verseDevanagari": {
+      "fontFamily": "'Laila', 'Noto Serif Devanagari', serif",
+      "googleFont": "Laila:wght@400;500;600;700",
+      "fontSizeRangePx": [
+        46,
+        50
+      ]
+    },
+    "cinematicSerif": {
+      "fontFamily": "'Cinzel', 'Playfair Display', Georgia, serif",
+      "googleFont": "Cinzel:wght@400;500;600"
+    }
+  },
+  "globalEffects": {
+    "filmGrain": {
+      "enabled": false
+    },
+    "dustParticles": {
+      "enabled": false
+    },
+    "foregroundBlurredFoliage": {
+      "enabled": false
+    },
+    "shiningJugnus": {
+      "enabled": true,
+      "mode": "subtle-screen-glints",
+      "count": 5,
+      "blendMode": "screen",
+      "coreColor": "#FFF8DC",
+      "haloColors": [
+        "rgba(254, 240, 138, 0.52)",
+        "rgba(245, 180, 60, 0.16)",
+        "rgba(245, 180, 60, 0)"
+      ],
+      "sizePxRange": [
+        2,
+        4.5
+      ],
+      "daylightSuppression": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    },
+    "driftingLeavesAndPetals": {
+      "enabled": true,
+      "count": 4,
+      "types": [
+        "lotus-petal"
+      ],
+      "colors": [
+        "#FDE68A",
+        "#E2E8F0"
+      ],
+      "opacityRange": [
+        0.16,
+        0.28
+      ],
+      "noGiantBlobs": true,
+      "outroSafeZoneExclusion": {
+        "xMinPct": 28,
+        "xMaxPct": 72,
+        "yMinPct": 30,
+        "yMaxPct": 72
+      }
+    }
+  },
+  "audio": {
+    "primaryTrack": {
+      "path": "public/audio/braj-rasiya-mahadhamal/w8c-05-shri-giriraj-bas-dhamal.mp3",
+      "trackStartOffsetSeconds": 0,
+      "timelineStartSeconds": 3.4,
+      "timelineEndSeconds": 230.1,
+      "gain": 0.94,
+      "fadeInSeconds": 0.35,
+      "fadeOutSeconds": 1.8
+    }
+  },
+  "cues": [
+    {
+      "id": "cue-01",
+      "startSec": 3.71,
+      "endSec": 12.71,
+      "devanagari": "श्री गिरिराज बास मैं पाऊँ,\nब्रज तज बैकुंठ न जाऊँ॥"
+    },
+    {
+      "id": "cue-02",
+      "startSec": 15.18,
+      "endSec": 19.06,
+      "devanagari": "श्री गिरिराज बास मैं पाऊँ,\nब्रज तज बैकुंठ न जाऊँ॥"
+    },
+    {
+      "id": "cue-03",
+      "startSec": 19.25,
+      "endSec": 26.56,
+      "devanagari": "बिचरु मैं लता पतन में,\nगिरिराज तरहटी बन में।"
+    },
+    {
+      "id": "cue-04",
+      "startSec": 26.77,
+      "endSec": 34.02,
+      "devanagari": "अन्यौर जतीपुरा जन में,\nराधाकुण्ड गोबरधन में।"
+    },
+    {
+      "id": "cue-05",
+      "startSec": 34.16,
+      "endSec": 42.44,
+      "devanagari": "मानसी गंग जल प्यइयौ,\nरज में विश्राम करैयौ।"
+    },
+    {
+      "id": "cue-06",
+      "startSec": 42.75,
+      "endSec": 48.26,
+      "devanagari": "दीजो प्रभु बारम्बार\nजनम मोय ब्रज में॥"
+    },
+    {
+      "id": "cue-07",
+      "startSec": 48.78,
+      "endSec": 57.56,
+      "devanagari": "जो कच्छू मिले प्ररसाद\nपाई के कोविंद के गुन गाउं"
+    },
+    {
+      "id": "cue-08",
+      "startSec": 58.64,
+      "endSec": 68.56,
+      "devanagari": "श्री गिरिराज बास मैं पाऊँ,\nब्रज तज बैकुंठ न जाऊँ॥"
+    },
+    {
+      "id": "cue-09",
+      "startSec": 68.77,
+      "endSec": 72.56,
+      "devanagari": "श्री गिरिराज बास मैं पाऊँ,\nब्रज तज बैकुंठ न जाऊँ॥"
+    },
+    {
+      "id": "cue-10",
+      "startSec": 76.8,
+      "endSec": 85.8,
+      "devanagari": "पक्षिन में मोर बनयौ,\nकदमन में बास करयौ।"
+    },
+    {
+      "id": "cue-11",
+      "startSec": 86.05,
+      "endSec": 93.83,
+      "devanagari": "झालर घंटन की घोर, करूँ\nसुन शोर, शब्द शंखन के।"
+    },
+    {
+      "id": "cue-12",
+      "startSec": 94.02,
+      "endSec": 100.31,
+      "devanagari": "झालर घंटन की घोर, करूँ\nसुन शोर, शब्द शंखन के।"
+    },
+    {
+      "id": "cue-13",
+      "startSec": 100.95,
+      "endSec": 102.56,
+      "devanagari": "मोर बंखन के"
+    },
+    {
+      "id": "cue-14",
+      "startSec": 102.81,
+      "endSec": 109.94,
+      "devanagari": "नेत्र सफल जब होई करू\nदर्शन निज ही अहर साम।"
+    },
+    {
+      "id": "cue-15",
+      "startSec": 112.26,
+      "endSec": 118.6,
+      "devanagari": "पशु आदिक माय रचैयो\nपरब्रज को बास बसैयो"
+    },
+    {
+      "id": "cue-16",
+      "startSec": 118.72,
+      "endSec": 125.86,
+      "devanagari": "मानसी गंग जल प्यइयौ,\nरज में विश्राम करैयौ।"
+    },
+    {
+      "id": "cue-17",
+      "startSec": 125.98,
+      "endSec": 133.86,
+      "devanagari": "में ज मंदिर को कर बैल\nतरूंगा तेहल चलूं गाड़ी में"
+    },
+    {
+      "id": "cue-18",
+      "startSec": 133.98,
+      "endSec": 140.98,
+      "devanagari": "मैं चरो करूं पर\nकम्मा की ज़ाड़ी में"
+    },
+    {
+      "id": "cue-19",
+      "startSec": 141.2,
+      "endSec": 148.98,
+      "devanagari": "गाड़ी में सामान प्रभू\nको लाद लाद के लाऊं"
+    },
+    {
+      "id": "cue-20",
+      "startSec": 149.25,
+      "endSec": 158.25,
+      "devanagari": "श्री गिरिराज बास मैं पाऊँ,\nब्रज तज बैकुंठ न जाऊँ॥"
+    },
+    {
+      "id": "cue-21",
+      "startSec": 167.42,
+      "endSec": 174.92,
+      "devanagari": "जो कदम प्रभु मोय की जो\nतो शाम ढाक मैं दी जो"
+    },
+    {
+      "id": "cue-22",
+      "startSec": 177.17,
+      "endSec": 182.42,
+      "devanagari": "दधि लूट लूट के ली जो\nदोना भर भर के पी जो"
+    },
+    {
+      "id": "cue-23",
+      "startSec": 182.54,
+      "endSec": 191.12,
+      "devanagari": "मैं सदा करूं ब्रजवास लग\nरही आस प्रभू मेरे मन में"
+    },
+    {
+      "id": "cue-24",
+      "startSec": 191.39,
+      "endSec": 198.2,
+      "devanagari": "निज जन दास मोई\nराख सदा चर्णन में"
+    },
+    {
+      "id": "cue-25",
+      "startSec": 198.45,
+      "endSec": 205.93,
+      "devanagari": "घासीराम नाम रट छीतर\nबार बार समझाऊँ॥"
+    },
+    {
+      "id": "cue-26",
+      "startSec": 206.93,
+      "endSec": 216.96,
+      "devanagari": "श्री गिरिराज बास मैं पाऊँ,\nब्रज तज बैकुंठ न जाऊँ॥"
+    },
+    {
+      "id": "cue-27",
+      "startSec": 217.18,
+      "endSec": 221.02,
+      "devanagari": "श्री गिरिराज बास मैं पाऊँ,\nब्रज तज बैकुंठ न जाऊँ॥"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-1-official-logo-intro",
+      "index": 1,
+      "startSeconds": 0,
+      "endSeconds": 3.8,
+      "background": {
+        "type": "pure-void-black",
+        "color": "#000000"
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 220,
+        "position": "center",
+        "offsetY": -72
+      },
+      "introParticles": {
+        "sweepInSeconds": [
+          0.65,
+          1.85
+        ],
+        "disperseOutSeconds": [
+          2.75,
+          3.8
+        ],
+        "colors": [
+          "#FFFBE6",
+          "#E8C97E",
+          "#C59B43"
+        ]
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkLatin",
+          "text": "VRINDOPNISHAD",
+          "font": "cinematicSerif",
+          "fontSizePx": 60,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 0.7,
+          "exitAtSeconds": 3.65
+        },
+        {
+          "role": "brandMottoDevanagari",
+          "text": "वृन्दावन नित्य निकुंज रस",
+          "font": "verseDevanagari",
+          "fontSizePx": 30,
+          "color": "rgba(231, 213, 180, 0.82)",
+          "enterAtSeconds": 1.15,
+          "exitAtSeconds": 3.65
+        }
+      ]
+    },
+    {
+      "id": "scene-2-pin-b4-balarama-krishna-gold-glow",
+      "index": 2,
+      "startSeconds": 3.3,
+      "endSeconds": 59.85,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b4-balarama-krishna-gold-glow.webp",
+        "objectPosition": "50% 20%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "श्री गिरिराज बास मैं पाऊँ,\nब्रज तज बैकुंठ न जाऊँ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 3.71,
+          "exitAtSeconds": 12.71
+        },
+        {
+          "role": "lyric-2",
+          "text": "श्री गिरिराज बास मैं पाऊँ,\nब्रज तज बैकुंठ न जाऊँ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 15.18,
+          "exitAtSeconds": 19.06
+        },
+        {
+          "role": "lyric-3",
+          "text": "बिचरु मैं लता पतन में,\nगिरिराज तरहटी बन में।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 19.25,
+          "exitAtSeconds": 26.56
+        },
+        {
+          "role": "lyric-4",
+          "text": "अन्यौर जतीपुरा जन में,\nराधाकुण्ड गोबरधन में।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 26.77,
+          "exitAtSeconds": 34.02
+        },
+        {
+          "role": "lyric-5",
+          "text": "मानसी गंग जल प्यइयौ,\nरज में विश्राम करैयौ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 34.16,
+          "exitAtSeconds": 42.44
+        },
+        {
+          "role": "lyric-6",
+          "text": "दीजो प्रभु बारम्बार\nजनम मोय ब्रज में॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 42.75,
+          "exitAtSeconds": 48.26
+        },
+        {
+          "role": "lyric-7",
+          "text": "जो कच्छू मिले प्ररसाद\nपाई के कोविंद के गुन गाउं",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E0",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 48.78,
+          "exitAtSeconds": 57.56
+        }
+      ]
+    },
+    {
+      "id": "scene-3-giridhar-govardhan-brajwasi-raksha-darshan",
+      "index": 3,
+      "startSeconds": 58.65,
+      "endSeconds": 116.4,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "public/media/darshan/giridhar-govardhan-brajwasi-raksha-darshan.webp",
+        "objectPosition": "50% 15%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 560,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "श्री गिरिराज बास मैं पाऊँ,\nब्रज तज बैकुंठ न जाऊँ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#EFE8D8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 58.8,
+          "exitAtSeconds": 68.56
+        },
+        {
+          "role": "lyric-2",
+          "text": "श्री गिरिराज बास मैं पाऊँ,\nब्रज तज बैकुंठ न जाऊँ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#EFE8D8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 68.77,
+          "exitAtSeconds": 72.56
+        },
+        {
+          "role": "lyric-3",
+          "text": "पक्षिन में मोर बनयौ,\nकदमन में बास करयौ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#EFE8D8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 76.8,
+          "exitAtSeconds": 85.8
+        },
+        {
+          "role": "lyric-4",
+          "text": "झालर घंटन की घोर, करूँ\nसुन शोर, शब्द शंखन के।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#EFE8D8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 86.05,
+          "exitAtSeconds": 93.83
+        },
+        {
+          "role": "lyric-5",
+          "text": "झालर घंटन की घोर, करूँ\nसुन शोर, शब्द शंखन के।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#EFE8D8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 94.02,
+          "exitAtSeconds": 100.31
+        },
+        {
+          "role": "lyric-6",
+          "text": "मोर बंखन के",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#EFE8D8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 100.95,
+          "exitAtSeconds": 102.56
+        },
+        {
+          "role": "lyric-7",
+          "text": "नेत्र सफल जब होई करू\nदर्शन निज ही अहर साम।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#EFE8D8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 102.81,
+          "exitAtSeconds": 109.94
+        },
+        {
+          "role": "lyric-8",
+          "text": "पशु आदिक माय रचैयो\nपरब्रज को बास बसैयो",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#EFE8D8",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 112.26,
+          "exitAtSeconds": 116.25
+        }
+      ]
+    },
+    {
+      "id": "scene-4-pin-b2-monsoon-govardhan",
+      "index": 4,
+      "startSeconds": 115.2,
+      "endSeconds": 172.95,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b2-monsoon-govardhan.webp",
+        "objectPosition": "50% 25%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": -0.45,
+        "translateXEndPct": 0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "मानसी गंग जल प्यइयौ,\nरज में विश्राम करैयौ।",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#ECF9FF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 118.72,
+          "exitAtSeconds": 125.86
+        },
+        {
+          "role": "lyric-2",
+          "text": "में ज मंदिर को कर बैल\nतरूंगा तेहल चलूं गाड़ी में",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#ECF9FF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 125.98,
+          "exitAtSeconds": 133.86
+        },
+        {
+          "role": "lyric-3",
+          "text": "मैं चरो करूं पर\nकम्मा की ज़ाड़ी में",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#ECF9FF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 133.98,
+          "exitAtSeconds": 140.98
+        },
+        {
+          "role": "lyric-4",
+          "text": "गाड़ी में सामान प्रभू\nको लाद लाद के लाऊं",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#ECF9FF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 141.2,
+          "exitAtSeconds": 148.98
+        },
+        {
+          "role": "lyric-5",
+          "text": "श्री गिरिराज बास मैं पाऊँ,\nब्रज तज बैकुंठ न जाऊँ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#ECF9FF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 149.25,
+          "exitAtSeconds": 158.25
+        },
+        {
+          "role": "lyric-6",
+          "text": "जो कदम प्रभु मोय की जो\nतो शाम ढाक मैं दी जो",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#ECF9FF",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 167.42,
+          "exitAtSeconds": 172.8
+        }
+      ]
+    },
+    {
+      "id": "scene-5-pin-b4-krishna-flute-cows-courtyard",
+      "index": 5,
+      "startSeconds": 171.75,
+      "endSeconds": 230.1,
+      "textTone": "light",
+      "watermarkColor": "#FFF4E0",
+      "image": {
+        "path": "scratch/production-videos/assets/pinterest-plates/pin-b4-krishna-flute-cows-courtyard.webp",
+        "objectPosition": "50% 25%"
+      },
+      "cameraMotion": {
+        "scaleStart": 1,
+        "scaleEnd": 1.036,
+        "translateXStartPct": 0.45,
+        "translateXEndPct": -0.55
+      },
+      "textRegion": {
+        "side": "left",
+        "leftPx": 104,
+        "maxWidthPx": 640,
+        "topPx": 440,
+        "sunlitFlare": "radial-gradient(ellipse at 26% 52%, rgba(34,12,18,0.56) 0%, rgba(34,12,18,0.26) 52%, rgba(34,12,18,0) 78%)"
+      },
+      "typography": [
+        {
+          "role": "lyric-1",
+          "text": "दधि लूट लूट के ली जो\nदोना भर भर के पी जो",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 177.17,
+          "exitAtSeconds": 182.42
+        },
+        {
+          "role": "lyric-2",
+          "text": "मैं सदा करूं ब्रजवास लग\nरही आस प्रभू मेरे मन में",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 182.54,
+          "exitAtSeconds": 191.12
+        },
+        {
+          "role": "lyric-3",
+          "text": "निज जन दास मोई\nराख सदा चर्णन में",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 191.39,
+          "exitAtSeconds": 198.2
+        },
+        {
+          "role": "lyric-4",
+          "text": "घासीराम नाम रट छीतर\nबार बार समझाऊँ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 198.45,
+          "exitAtSeconds": 205.93
+        },
+        {
+          "role": "lyric-5",
+          "text": "श्री गिरिराज बास मैं पाऊँ,\nब्रज तज बैकुंठ न जाऊँ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 206.93,
+          "exitAtSeconds": 216.96
+        },
+        {
+          "role": "lyric-6",
+          "text": "श्री गिरिराज बास मैं पाऊँ,\nब्रज तज बैकुंठ न जाऊँ॥",
+          "font": "verseDevanagari",
+          "fontSizePx": 46,
+          "fontWeight": 600,
+          "color": "#FFF5E6",
+          "textGlow": "0 2px 6px rgba(0,0,0,0.68), 0 4px 26px rgba(0,0,0,0.52)",
+          "enterAtSeconds": 217.18,
+          "exitAtSeconds": 221.02
+        }
+      ]
+    },
+    {
+      "id": "scene-6-clean-bhav-outro",
+      "index": 6,
+      "startSeconds": 229.5,
+      "endSeconds": 235.3,
+      "watermarkColor": "#E8C97E",
+      "background": {
+        "type": "serene-outro-void",
+        "color": "#090705",
+        "softBokehImage": {
+          "path": "scratch/production-videos/assets/pinterest-plates/pin-b4-krishna-flute-cows-courtyard.webp",
+          "opacity": 0.16,
+          "blurPx": 26,
+          "brightness": 0.5
+        }
+      },
+      "heroLogo": {
+        "path": "public/assets/icons/official-logo.svg",
+        "sizePx": 150,
+        "position": "center",
+        "offsetY": -110
+      },
+      "typography": [
+        {
+          "role": "brandWordmarkDevanagari",
+          "text": "वृन्दोपनिषद्",
+          "font": "displayDevanagari",
+          "fontSizePx": 92,
+          "color": "#FFFDF9",
+          "enterAtSeconds": 230.7
+        },
+        {
+          "role": "domainLine",
+          "text": "BHAV.VRINDOPNISHAD.IN",
+          "font": "cinematicSerif",
+          "fontSizePx": 26,
+          "letterSpacing": "0.24em",
+          "color": "#E8C97E",
+          "enterAtSeconds": 231.3
+        }
+      ]
+    }
+  ]
+}

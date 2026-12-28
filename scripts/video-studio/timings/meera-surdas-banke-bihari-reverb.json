@@ -1,0 +1,115 @@
+{
+  "slug": "meera-surdas-banke-bihari-reverb",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 206.55,
+  "alignedAt": "2026-12-24T15:38:59.841Z",
+  "cueCount": 15,
+  "canonicalMatchCount": 12,
+  "cues": [
+    {
+      "startSec": 18.36,
+      "endSec": 25.86,
+      "devanagari": "हमरो प्रणाम बांके बिहारी को, मोर मुकुट माथे तिलक बिराजै कुंडल अलकाकारी को।",
+      "matchedCanonical": true,
+      "similarity": 0.54
+    },
+    {
+      "startSec": 40.24,
+      "endSec": 47.74,
+      "devanagari": "हमरो प्रणाम बांके बिहारी को, मोर मुकुट माथे तिलक बिराजै कुंडल अलकाकारी को।",
+      "matchedCanonical": true,
+      "similarity": 0.8
+    },
+    {
+      "startSec": 76.86,
+      "endSec": 84.36,
+      "devanagari": "अधर मधुर पर बंशी बजावै, रीझ रिझावै राधाप्यारी को।",
+      "matchedCanonical": true,
+      "similarity": 0.56
+    },
+    {
+      "startSec": 85.12,
+      "endSec": 89.18,
+      "devanagari": "अधर मधुर पर बंशी बजावै, रीझ रिझावै राधाप्यारी को।",
+      "matchedCanonical": true,
+      "similarity": 0.78
+    },
+    {
+      "startSec": 89.92,
+      "endSec": 96.88,
+      "devanagari": "रिज रिजावे राधा",
+      "matchedCanonical": false,
+      "similarity": 0.24
+    },
+    {
+      "startSec": 97.62,
+      "endSec": 101.92,
+      "devanagari": "अधर मधुर पर बंशी बजावै, रीझ रिझावै राधाप्यारी को।",
+      "matchedCanonical": true,
+      "similarity": 0.78
+    },
+    {
+      "startSec": 102.45,
+      "endSec": 110.54,
+      "devanagari": "हमरो प्रणाम बांके बिहारी को, मोर मुकुट माथे तिलक बिराजै कुंडल अलकाकारी को।",
+      "matchedCanonical": true,
+      "similarity": 0.76
+    },
+    {
+      "startSec": 111.06,
+      "endSec": 113.84,
+      "devanagari": "हमरो प्रणाम बांके बिहारी को, मोर मुकुट माथे तिलक बिराजै कुंडल अलकाकारी को।",
+      "matchedCanonical": true,
+      "similarity": 0.77
+    },
+    {
+      "startSec": 114.88,
+      "endSec": 123.88,
+      "devanagari": "चरन कमल बन्दौ हरि राई, जाकी कृपा पंगु गिरि लंघै अन्धे को सब कुछ दरसाई।",
+      "matchedCanonical": true,
+      "similarity": 0.44
+    },
+    {
+      "startSec": 128.55,
+      "endSec": 137.55,
+      "devanagari": "जाकी क्रिपा पंगुगिर लंग है",
+      "matchedCanonical": false,
+      "similarity": 0.31
+    },
+    {
+      "startSec": 141.55,
+      "endSec": 150.55,
+      "devanagari": "चरन कमल बन्दौ हरि राई, जाकी कृपा पंगु गिरि लंघै अन्धे को सब कुछ दरसाई।",
+      "matchedCanonical": true,
+      "similarity": 0.41
+    },
+    {
+      "startSec": 152.79,
+      "endSec": 161.79,
+      "devanagari": "सूरदास स्वामी करुणामय, बार-बार बन्दौ तिहि पाई ॥",
+      "matchedCanonical": true,
+      "similarity": 0.77
+    },
+    {
+      "startSec": 170.2,
+      "endSec": 178.06,
+      "devanagari": "सूरदास स्वामी करुणामय, बार-बार बन्दौ तिहि पाई ॥",
+      "matchedCanonical": true,
+      "similarity": 0.86
+    },
+    {
+      "startSec": 179.37,
+      "endSec": 188.37,
+      "devanagari": "हमरो प्रणाम बांके बिहारी को, मोर मुकुट माथे तिलक बिराजै कुंडल अलकाकारी को।",
+      "matchedCanonical": true,
+      "similarity": 0.52
+    },
+    {
+      "startSec": 200.36,
+      "endSec": 204.67,
+      "devanagari": "प्रप्राइब से लुड़ से लुड़ से लुड़ से लुड़ से लुड़",
+      "matchedCanonical": false,
+      "similarity": 0.27
+    }
+  ]
+}

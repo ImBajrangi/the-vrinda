@@ -53,88 +53,177 @@ export const SangrahaDesktopPopover: React.FC<SangrahaDesktopPopoverProps> = ({
   onSelectNav,
   onNavigatePath,
   onClose,
-}) => (
-  <div
-    ref={dropdownRef}
-    className={`absolute top-full right-0 mt-2 w-[390px] lg:w-[420px] bg-white border border-amber-900/10 rounded-[22px] p-3 shadow-[0_14px_40px_rgba(24,24,27,0.16)] grid grid-cols-2 gap-2.5 origin-top-right z-[70] text-[#18181B] ${
-      isClosing ? 'popover-exit' : 'popover-enter'
-    }`}
-    onClick={(e) => e.stopPropagation()}
-  >
-    <div className="space-y-1">
-      <div className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-neutral-400 font-mono">
-        पावन संकलन
-      </div>
-      {collectionItems.map((item) => {
-        const ItemIcon = item.icon;
-        const isItemActive = !isKnowledgeActive && activeTab === item.id;
-        return (
-          <button
-            key={item.id}
-            type="button"
-            onClick={() => {
-              onSelectNav(item.id);
-              onClose();
-            }}
-            className={`w-full text-left flex items-center gap-2 p-2 rounded-[12px] transition-colors cursor-pointer ${
-              isItemActive
-                ? 'bg-[#FEF08A] text-[#78350F] font-bold vrind-on-gold'
-                : 'hover:bg-[#FAF8F4] text-neutral-800'
-            }`}
-          >
-            <div
-              className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 ${
-                isItemActive ? 'bg-white/60 text-[#422006]' : 'bg-[#FAF8F4] text-neutral-600'
-              }`}
-            >
-              <ItemIcon className="w-3.5 h-3.5" />
-            </div>
-            <div className="min-w-0 flex-1">
-              <div className="text-xs leading-tight font-serif truncate">{item.label}</div>
-              <div className="text-[10px] text-neutral-500 truncate">{item.sublabel}</div>
-            </div>
-          </button>
-        );
-      })}
-    </div>
+}) => {
+  const musicHub = studyHubItems.find((h) => h.viewType === 'music');
+  const featuredStudy = studyHubItems.filter((h) => h.viewType !== 'music').slice(0, 3);
+  const referenceHubs = studyHubItems.filter((h) => h.viewType !== 'music').slice(3);
 
-    <div className="space-y-1 pl-2 border-l border-amber-900/[0.08]">
-      <div className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-neutral-400 font-mono">
-        राग व ज्ञानकोश
+  return (
+    <div className="fixed top-[66px] inset-x-0 z-[80] flex justify-center px-4 pointer-events-none">
+      <div
+        ref={dropdownRef}
+        className={`pointer-events-auto w-full max-w-[860px] bg-[#FFFDF9] dark:bg-[#191410] border border-amber-900/12 dark:border-white/[0.09] rounded-[26px] p-4 sm:p-5 shadow-[0_24px_64px_rgba(24,24,27,0.22)] grid grid-cols-3 gap-5 text-[#18181B] dark:text-[#F5EFE6] ${
+          isClosing ? 'popover-exit' : 'vrind-popover-in'
+        }`}
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Column 1: Sacred Collections */}
+        <div className="space-y-1.5">
+          <div className="px-2.5 pb-1 text-[10.5px] font-bold uppercase tracking-[0.12em] text-amber-800/75 dark:text-[#FACC15]/80 font-mono">
+            पावन संकलन
+          </div>
+          {collectionItems.map((item) => {
+            const ItemIcon = item.icon;
+            const isItemActive = !isKnowledgeActive && activeTab === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => {
+                  onSelectNav(item.id);
+                  onClose();
+                }}
+                className={`w-full text-left flex items-center gap-3 p-2.5 rounded-[16px] transition-colors cursor-pointer ${
+                  isItemActive
+                    ? 'bg-[#FEF08A] text-[#422006] font-bold vrind-on-gold'
+                    : 'hover:bg-[#FAF6EE] dark:hover:bg-[#241E18] text-[#1C140D] dark:text-[#F5EFE6]'
+                }`}
+              >
+                <div
+                  className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 ${
+                    isItemActive
+                      ? 'bg-[#422006]/10 text-[#422006]'
+                      : 'bg-[#FAF6EE] dark:bg-[#26201A] text-amber-800 dark:text-[#FACC15]'
+                  }`}
+                >
+                  <ItemIcon className="w-4 h-4" />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="text-[13px] leading-tight font-serif font-semibold truncate">{item.label}</div>
+                  <div className={`text-[11px] truncate mt-0.5 ${isItemActive ? 'text-[#422006]/80' : 'text-neutral-500 dark:text-[#B8AE9F]'}`}>
+                    {item.sublabel}
+                  </div>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Column 2: Featured Music Sanctuary + Ragas & Leelas */}
+        <div className="space-y-2 pl-5 border-l border-amber-900/10 dark:border-white/[0.08]">
+          <div className="px-1 pb-0.5 text-[10.5px] font-bold uppercase tracking-[0.12em] text-amber-800/75 dark:text-[#FACC15]/80 font-mono">
+            संगीत व राग कोष
+          </div>
+          {musicHub && (() => {
+            const MusicIcon = musicHub.icon;
+            const isMusicActive = activeSpecialView === musicHub.viewType;
+            return (
+              <a
+                href={musicHub.path}
+                aria-current={isMusicActive ? 'page' : undefined}
+                onClick={(e) => {
+                  if (onNavigatePath && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
+                    e.preventDefault();
+                    onNavigatePath(musicHub.path);
+                    onClose();
+                  }
+                }}
+                className={`block p-3.5 rounded-[18px] no-underline transition-colors border ${
+                  isMusicActive
+                    ? 'bg-[#FEF08A] border-amber-400/60 text-[#422006] vrind-on-gold'
+                    : 'bg-[#FAF6EE] dark:bg-[#231D17] hover:bg-[#FEF08A]/70 dark:hover:bg-[#2C241C] border-amber-900/10 dark:border-white/[0.06] text-[#1C140D] dark:text-[#F5EFE6]'
+                }`}
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <span className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 ${isMusicActive ? 'bg-[#422006]/10 text-[#422006]' : 'bg-[#FEF08A] text-[#422006]'}`}>
+                    <MusicIcon className="w-4 h-4" />
+                  </span>
+                  <ChevronRight className="w-4 h-4 opacity-55 mt-1 shrink-0" />
+                </div>
+                <div className="mt-2.5 text-[13.5px] font-serif font-bold leading-snug">
+                  {musicHub.label}
+                </div>
+                <div className={`text-[11px] mt-0.5 ${isMusicActive ? 'text-[#422006]/80' : 'text-neutral-600 dark:text-[#B8AE9F]'}`}>
+                  18 संग्रह · 114 भजन · पावन बोल
+                </div>
+              </a>
+            );
+          })()}
+
+          <div className="space-y-1 pt-0.5">
+            {featuredStudy.map((linkItem) => {
+              const HubIcon = linkItem.icon;
+              const isHubActive = activeSpecialView === linkItem.viewType;
+              return (
+                <a
+                  key={linkItem.path}
+                  href={linkItem.path}
+                  aria-current={isHubActive ? 'page' : undefined}
+                  onClick={(e) => {
+                    if (onNavigatePath && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
+                      e.preventDefault();
+                      onNavigatePath(linkItem.path);
+                      onClose();
+                    }
+                  }}
+                  className={`w-full text-left flex items-center gap-2.5 px-2.5 py-2 rounded-[14px] transition-colors no-underline ${
+                    isHubActive
+                      ? 'bg-[#FEF08A] text-[#422006] font-bold vrind-on-gold'
+                      : 'hover:bg-[#FAF6EE] dark:hover:bg-[#241E18] text-[#1C140D] dark:text-[#F5EFE6]'
+                  }`}
+                >
+                  <HubIcon className={`w-4 h-4 shrink-0 ${isHubActive ? 'text-[#422006]' : 'text-amber-700 dark:text-[#FACC15]'}`} />
+                  <div className="min-w-0 flex-1">
+                    <div className="text-[12.5px] font-serif font-semibold truncate">{linkItem.label}</div>
+                    <div className={`text-[10.5px] truncate ${isHubActive ? 'text-[#422006]/80' : 'text-neutral-500 dark:text-[#B8AE9F]'}`}>{linkItem.sub}</div>
+                  </div>
+                  <ChevronRight className="w-3.5 h-3.5 opacity-40 shrink-0" />
+                </a>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Column 3: Reference Library & Guides */}
+        <div className="space-y-1.5 pl-5 border-l border-amber-900/10 dark:border-white/[0.08]">
+          <div className="px-2.5 pb-1 text-[10.5px] font-bold uppercase tracking-[0.12em] text-amber-800/75 dark:text-[#FACC15]/80 font-mono">
+            संदर्भ व सहायता
+          </div>
+          {referenceHubs.map((linkItem) => {
+            const HubIcon = linkItem.icon;
+            const isHubActive = activeSpecialView === linkItem.viewType;
+            return (
+              <a
+                key={linkItem.path}
+                href={linkItem.path}
+                aria-current={isHubActive ? 'page' : undefined}
+                onClick={(e) => {
+                  if (onNavigatePath && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
+                    e.preventDefault();
+                    onNavigatePath(linkItem.path);
+                    onClose();
+                  }
+                }}
+                className={`w-full text-left flex items-center gap-2.5 px-2.5 py-2.5 rounded-[14px] transition-colors no-underline ${
+                  isHubActive
+                    ? 'bg-[#FEF08A] text-[#422006] font-bold vrind-on-gold'
+                    : 'hover:bg-[#FAF6EE] dark:hover:bg-[#241E18] text-[#1C140D] dark:text-[#F5EFE6]'
+                }`}
+              >
+                <HubIcon className={`w-4 h-4 shrink-0 ${isHubActive ? 'text-[#422006]' : 'text-amber-700 dark:text-[#FACC15]'}`} />
+                <div className="min-w-0 flex-1">
+                  <div className="text-[12.5px] font-serif font-semibold truncate">{linkItem.label}</div>
+                  <div className={`text-[10.5px] truncate ${isHubActive ? 'text-[#422006]/80' : 'text-neutral-500 dark:text-[#B8AE9F]'}`}>{linkItem.sub}</div>
+                </div>
+                <ChevronRight className="w-3.5 h-3.5 opacity-40 shrink-0" />
+              </a>
+            );
+          })}
+        </div>
       </div>
-      {studyHubItems.map((linkItem) => {
-        const HubIcon = linkItem.icon;
-        const isHubActive = activeSpecialView === linkItem.viewType;
-        return (
-          <a
-            key={linkItem.path}
-            href={linkItem.path}
-            aria-current={isHubActive ? 'page' : undefined}
-            onClick={(e) => {
-              if (onNavigatePath && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
-                e.preventDefault();
-                onNavigatePath(linkItem.path);
-                onClose();
-              }
-            }}
-            className={`w-full text-left flex items-center gap-2 px-2 py-1.5 rounded-[10px] transition-colors no-underline ${
-              isHubActive
-                ? 'bg-[#FEF08A] text-[#78350F] font-bold vrind-on-gold'
-                : 'hover:bg-[#FAF8F4] text-neutral-800'
-            }`}
-          >
-            <HubIcon className={`w-3.5 h-3.5 shrink-0 ${isHubActive ? 'text-[#422006]' : 'text-amber-700/80'}`} />
-            <div className="min-w-0 flex-1">
-              <div className="text-xs font-serif font-semibold truncate">{linkItem.label}</div>
-              <div className="text-[10px] text-neutral-500 truncate">{linkItem.sub}</div>
-            </div>
-            <ChevronRight className="w-3 h-3 text-neutral-400 shrink-0" />
-          </a>
-        );
-      })}
     </div>
-  </div>
-);
+  );
+};
 
 interface MobileExploreDrawerProps {
   mobileMenuRef: React.RefObject<HTMLDivElement | null>;

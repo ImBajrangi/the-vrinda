@@ -1,0 +1,136 @@
+{
+  "slug": "ya-sanwre-jai-radhe-dadra",
+  "engine": "whisper-cpp-large-v3-turbo-metal",
+  "mp3DurationSec": 152.97,
+  "alignedAt": "2026-12-25T16:20:36.693Z",
+  "cueCount": 18,
+  "canonicalMatchCount": 10,
+  "cues": [
+    {
+      "startSec": 0.59,
+      "endSec": 9.59,
+      "devanagari": "या साँवरे सों मैं प्रीति लगाई, कुल कलंक ते नाहिं डरूँगी।",
+      "matchedCanonical": true,
+      "similarity": 0.92
+    },
+    {
+      "startSec": 11.1,
+      "endSec": 20.1,
+      "devanagari": "या साँवरे सों मैं प्रीति लगाई, कुल कलंक ते नाहिं डरूँगी।",
+      "matchedCanonical": true,
+      "similarity": 0.57
+    },
+    {
+      "startSec": 23.07,
+      "endSec": 25.8,
+      "devanagari": "अब तो करूं अपने मन भाई",
+      "matchedCanonical": false,
+      "similarity": 0.06
+    },
+    {
+      "startSec": 26.44,
+      "endSec": 33.3,
+      "devanagari": "बीच बजार पुकार कहूं मैं चाहे करो तुम कोटी बुराई",
+      "matchedCanonical": false,
+      "similarity": 0.11
+    },
+    {
+      "startSec": 33.92,
+      "endSec": 40.71,
+      "devanagari": "लाज म्रजाद मिली ओरन को प्रदु मुसिकान मेरे बटराई",
+      "matchedCanonical": false,
+      "similarity": 0.11
+    },
+    {
+      "startSec": 41.44,
+      "endSec": 48.19,
+      "devanagari": "दिन देखे मन मोहन को मुख मोही लगत त्रिभुवन दुखदाई",
+      "matchedCanonical": false,
+      "similarity": 0.11
+    },
+    {
+      "startSec": 48.94,
+      "endSec": 56.04,
+      "devanagari": "नारायण तिनकूँ सब फीको, जिन चाखी यह रूप मिठाई।",
+      "matchedCanonical": true,
+      "similarity": 0.84
+    },
+    {
+      "startSec": 56.9,
+      "endSec": 64.46,
+      "devanagari": "या साँवरे सों मैं प्रीति लगाई, कुल कलंक ते नाहिं डरूँगी।",
+      "matchedCanonical": true,
+      "similarity": 0.6
+    },
+    {
+      "startSec": 65.46,
+      "endSec": 72.46,
+      "devanagari": "जै राधे मेरी प्रान अधार, श्रीकुंजबिहारिनि ललितकिसोरी छिन छिन बिलसत नित्यबिहार।",
+      "matchedCanonical": true,
+      "similarity": 0.47
+    },
+    {
+      "startSec": 73,
+      "endSec": 80.46,
+      "devanagari": "जै राधे मेरी प्रान अधार, श्रीकुंजबिहारिनि ललितकिसोरी छिन छिन बिलसत नित्यबिहार।",
+      "matchedCanonical": true,
+      "similarity": 0.47
+    },
+    {
+      "startSec": 81.3,
+      "endSec": 88.34,
+      "devanagari": "अदभुत रंगर अदभुत रंगर उपरस वर्शत महा प्रेमत सुख",
+      "matchedCanonical": false,
+      "similarity": 0.24
+    },
+    {
+      "startSec": 88.72,
+      "endSec": 90,
+      "devanagari": "को सार",
+      "matchedCanonical": false,
+      "similarity": 0.11
+    },
+    {
+      "startSec": 90.12,
+      "endSec": 97.08,
+      "devanagari": "सहज सनेही सहज आनंद निधी सहज रसित प्रीतम औरहा",
+      "matchedCanonical": false,
+      "similarity": 0.19
+    },
+    {
+      "startSec": 97.36,
+      "endSec": 104.48,
+      "devanagari": "जै राधे मेरी प्रान अधार, श्रीकुंजबिहारिनि ललितकिसोरी छिन छिन बिलसत नित्यबिहार।",
+      "matchedCanonical": true,
+      "similarity": 0.73
+    },
+    {
+      "startSec": 104.76,
+      "endSec": 112.4,
+      "devanagari": "जै राधे मेरी प्रान अधार, श्रीकुंजबिहारिनि ललितकिसोरी छिन छिन बिलसत नित्यबिहार।",
+      "matchedCanonical": true,
+      "similarity": 0.73
+    },
+    {
+      "startSec": 112.72,
+      "endSec": 119.7,
+      "devanagari": "नारायण तिनकूँ सब फीको, जिन चाखी यह रूप मिठाई।",
+      "matchedCanonical": true,
+      "similarity": 0.83
+    },
+    {
+      "startSec": 120.6,
+      "endSec": 127.98,
+      "devanagari": "जै राधे मेरी प्रान अधार, श्रीकुंजबिहारिनि ललितकिसोरी छिन छिन बिलसत नित्यबिहार।",
+      "matchedCanonical": true,
+      "similarity": 0.49
+    },
+    {
+      "startSec": 142.78,
+      "endSec": 151.43,
+      "devanagari": "कर दो, कर दो, कर दो.",
+      "matchedCanonical": false,
+      "similarity": 0
+    }
+  ]
+}
