@@ -37,76 +37,157 @@ pub fn build_js() -> str {
   const museum = manifest.museum || [];
 
   /* ── Authentic Vrindopnisad bot-avatars SVG silhouettes (crisp, zero luminous metal) ── */
+  /* ── Curated bot-avatars v0.2.2 Companions (11 approved shapes, flat/crisp only, zero wearables/tilaks) ── */
+  const BA = window.BotAvatarsCore || null;
+  const ALLOWED_SHADINGS = ['flat', 'crisp']; // Strictly skip plastic, fabric, and smooth!
+  const BOT_SETTINGS = {
+    face: 'eyes',
+    depth: 0.5,
+    roundness: 0.85,
+    shadow: 0.95,
+    highlight: 1.5,
+    rim: 1,
+    spread: 2.2,
+    light: 200,
+    brightness: 1,
+    saturation: 1.5,
+    vivid: 0.9,
+    speed: 0.8,
+    turn: 0.2,
+    whirl: 0.2,
+    jumpHeight: 38,
+    jumpSquash: 1.5,
+    jumpStretch: 1.35,
+    jumpSpin: 1,
+    jumpEvery: 4,
+    jumpSquashEase: 'pulse',
+    jumpRiseEase: 'pulse'
+  };
+
+  // Exact 11 user-approved shapes from bot-avatars@0.2.2:
+  // clover (1st), flower (2nd), cat, cloud, alien, mech, droid, star, ghost, square, puddle (last).
   const BOT_SHAPES = {
     clover: 'M26.53 22.38A25 25 0 0 1 73.47 22.38A7 7 0 0 0 77.62 26.53A25 25 0 0 1 77.62 73.47A7 7 0 0 0 73.47 77.62A25 25 0 0 1 26.53 77.62A7 7 0 0 0 22.38 73.47A25 25 0 0 1 22.38 26.53A7 7 0 0 0 26.53 22.38Z',
     flower: 'M31.2 19.82A20.5 20.5 0 0 1 68.8 19.82A5 5 0 0 0 72.9 22.8A20.5 20.5 0 0 1 84.51 58.55A5 5 0 0 0 82.95 63.37A20.5 20.5 0 0 1 52.54 85.47A5 5 0 0 0 47.46 85.47A20.5 20.5 0 0 1 17.05 63.37A5 5 0 0 0 15.49 58.55A20.5 20.5 0 0 1 27.1 22.8A5 5 0 0 0 31.2 19.82Z',
-    star: 'M45.77 9.7A5 5 0 0 1 54.23 9.7L65.02 26.81A4 4 0 0 0 67.42 28.55L87.02 33.53A5 5 0 0 1 89.63 41.57L76.7 57.12A4 4 0 0 0 75.78 59.94L77.11 80.12A5 5 0 0 1 70.26 85.09L51.48 77.59A4 4 0 0 0 48.52 77.59L29.74 85.09A5 5 0 0 1 22.89 80.12L24.22 59.94A4 4 0 0 0 23.3 57.12L10.37 41.57A5 5 0 0 1 12.98 33.53L32.58 28.55A4 4 0 0 0 34.98 26.81L45.77 9.7Z',
-    mech: 'M10 48C10 38.06 18.06 30 28 30H72C81.94 30 90 38.06 90 48V70C90 79.94 81.94 88 72 88H28C18.06 88 10 79.94 10 70ZM3 54C3 51.79 4.79 50 7 50H11V72H7C4.79 72 3 70.21 3 68ZM89 50H93C95.21 50 97 51.79 97 54V68C97 70.21 95.21 72 93 72H89Z',
-    ghost: 'M17 50C17 31.78 31.78 17 50 17C68.22 17 83 31.78 83 50V81.5Q72 93.5 61 81.5Q50 93.5 39 81.5Q28 93.5 17 81.5Z',
     cat: 'M50 20A36 36 0 1 1 50 92A36 36 0 1 1 50 20ZM24.72 44.64A4.5 4.5 0 0 1 17.35 40.67L20.21 16.66A4.5 4.5 0 0 1 26.86 13.26L42.3 21.83A4.5 4.5 0 0 1 43.02 29.21L24.72 44.64ZM82.65 40.67A4.5 4.5 0 0 1 75.28 44.64L56.98 29.21A4.5 4.5 0 0 1 57.7 21.83L73.14 13.26A4.5 4.5 0 0 1 79.79 16.66L82.65 40.67Z',
-    circle: 'M50 8A42 42 0 1 1 50 92A42 42 0 1 1 50 8Z',
-    hexagon: 'M91.4 45.5A9 9 0 0 1 91.4 54.5L74.6 83.61A9 9 0 0 1 66.8 88.11L33.2 88.11A9 9 0 0 1 25.4 83.61L8.6 54.5A9 9 0 0 1 8.6 45.5L25.4 16.39A9 9 0 0 1 33.2 11.89L66.8 11.89A9 9 0 0 1 74.6 16.39L91.4 45.5Z',
-    square: 'M50 7C78 7 93 18 93 50C93 82 78 93 50 93C22 93 7 82 7 50C7 18 22 7 50 7Z',
-    triangle: 'M38.75 27.43A13 13 0 0 1 61.25 27.43L82.7 64.49A13 13 0 0 1 71.45 84L28.55 84A13 13 0 0 1 17.3 64.49L38.75 27.43Z',
-    blob: 'M50 13C72 13 91 27 92 50C93 74 74 90 50 90C27 90 10 73 10 50C10 27 28 13 50 13Z',
-    drop: 'M50 8.5C52.2 8.5 53.4 10.3 56.4 15.2C62.9 25.5 84 44.6 84 61.5C84 80.3 68.8 92 50 92C31.2 92 16 80.3 16 61.5C16 44.6 37.1 25.5 43.6 15.2C46.6 10.3 47.8 8.5 50 8.5Z',
+    cloud: (BA && BA.botAvatarShapes.cloud) || 'M25 74H75C85 74 92 67 92 58C92 50 86 43 78 42C75 30 65 22 52 22C40 22 30 29 27 40C17 41 10 49 10 58C10 67 16 74 25 74Z',
+    alien: (BA && BA.botAvatarShapes.alien) || 'M50 10C73 10 88 26 88 47C88 68 72 88 50 90C28 88 12 68 12 47C12 26 27 10 50 10Z',
+    mech: 'M10 48C10 38.06 18.06 30 28 30H72C81.94 30 90 38.06 90 48V70C90 79.94 81.94 88 72 88H28C18.06 88 10 79.94 10 70ZM3 54C3 51.79 4.79 50 7 50H11V72H7C4.79 72 3 70.21 3 68ZM89 50H93C95.21 50 97 51.79 97 54V68C97 70.21 95.21 72 93 72H89Z',
     droid: 'M16 50C16 38.95 24.95 30 36 30H64C75.05 30 84 38.95 84 50V70C84 81.05 75.05 90 64 90H36C24.95 90 16 81.05 16 70ZM4 62A7 7 0 1 1 18 62A7 7 0 1 1 4 62ZM82 62A7 7 0 1 1 96 62A7 7 0 1 1 82 62Z',
-    pebble: 'M50 18C73 18 93 30 93 52C93 72 72 82 48 82C25 82 9 72 9 50C9 31 27 18 50 18Z'
+    star: 'M45.77 9.7A5 5 0 0 1 54.23 9.7L65.02 26.81A4 4 0 0 0 67.42 28.55L87.02 33.53A5 5 0 0 1 89.63 41.57L76.7 57.12A4 4 0 0 0 75.78 59.94L77.11 80.12A5 5 0 0 1 70.26 85.09L51.48 77.59A4 4 0 0 0 48.52 77.59L29.74 85.09A5 5 0 0 1 22.89 80.12L24.22 59.94A4 4 0 0 0 23.3 57.12L10.37 41.57A5 5 0 0 1 12.98 33.53L32.58 28.55A4 4 0 0 0 34.98 26.81L45.77 9.7Z',
+    ghost: 'M17 50C17 31.78 31.78 17 50 17C68.22 17 83 31.78 83 50V81.5Q72 93.5 61 81.5Q50 93.5 39 81.5Q28 93.5 17 81.5Z',
+    square: 'M50 7C78 7 93 18 93 50C93 82 78 93 50 93C22 93 7 82 7 50C7 18 22 7 50 7Z',
+    puddle: (BA && BA.botAvatarShapes.puddle) || 'M50 18C76 18 92 36 90 58C88 80 70 86 48 86C26 86 10 74 12 52C14 30 28 18 50 18Z'
   };
   const BOT_PARTS = {
-    droid: 'M47.5 14H52.5V32H47.5ZM43 11A7 7 0 1 1 57 11A7 7 0 1 1 43 11Z',
-    mech: 'M19.5 32L24.5 32L17 13L12 13ZM75.5 32L80.5 32L88 13L83 13ZM10 11.5A4.5 4.5 0 1 1 19 11.5A4.5 4.5 0 1 1 10 11.5ZM81 11.5A4.5 4.5 0 1 1 90 11.5A4.5 4.5 0 1 1 81 11.5Z'
+    droid: (BA && BA.botAvatarParts.droid) || 'M47.5 14H52.5V32H47.5ZM43 11A7 7 0 1 1 57 11A7 7 0 1 1 43 11Z',
+    mech: (BA && BA.botAvatarParts.mech) || 'M19.5 32L24.5 32L17 13L12 13ZM75.5 32L80.5 32L88 13L83 13ZM10 11.5A4.5 4.5 0 1 1 19 11.5A4.5 4.5 0 1 1 10 11.5ZM81 11.5A4.5 4.5 0 1 1 90 11.5A4.5 4.5 0 1 1 81 11.5Z'
   };
   const BOTS = [
-    { id: 'lalita', name: 'Lalita', cat: 'sakhi', role: 'Mangala & Mandirs', type: 'clover', color: '#7EE2A8', fy: 50, mouth: true },
-    { id: 'vishakha', name: 'Vishakha', cat: 'sakhi', role: 'Glossary & Corpus', type: 'flower', color: '#72D8B8', fy: 51, mouth: true },
-    { id: 'chitra', name: 'Chitra', cat: 'sakhi', role: 'Lineages & Katha', type: 'star', color: '#F2DA7A', fy: 53, mouth: false },
-    { id: 'champaka', name: 'Champakalata', cat: 'sakhi', role: 'Ashtayama Watch', type: 'mech', color: '#B3C7DF', fy: 59, mouth: false },
-    { id: 'tungavidya', name: 'Tungavidya', cat: 'sakhi', role: 'Raga & Padavali', type: 'ghost', color: '#ECE8F8', fy: 49, mouth: true },
-    { id: 'indulekha', name: 'Indulekha', cat: 'sakhi', role: 'Parikrama & Dham', type: 'cat', color: '#F0AE81', fy: 58, mouth: true },
-    { id: 'rangadevi', name: 'Rangadevi', cat: 'sakhi', role: 'Utsav & Rajbhog', type: 'circle', color: '#C5AEF9', fy: 50, mouth: false },
-    { id: 'sudevi', name: 'Sudevi', cat: 'sakhi', role: 'Panchang Tithi', type: 'hexagon', color: '#F29898', fy: 50, mouth: false },
-    { id: 'subal', name: 'Subal', cat: 'sakha', role: 'Mahagranths', type: 'square', color: '#7DCDFF', fy: 50, mouth: true },
-    { id: 'madhumangal', name: 'Madhumangal', cat: 'sakha', role: 'Stotra & Upasana', type: 'triangle', color: '#E397FA', fy: 60, mouth: false },
-    { id: 'shridama', name: 'Shridama', cat: 'sakha', role: 'Goshala & Prakriti', type: 'blob', color: '#72DD99', fy: 50, mouth: true },
-    { id: 'vasudama', name: 'Vasudama', cat: 'sakha', role: 'Yamuna & Kunds', type: 'drop', color: '#64DFD5', fy: 60, mouth: true },
-    { id: 'lavanga', name: 'Lavanga', cat: 'sakha', role: 'Audio & Ragas', type: 'droid', color: '#D7DDEA', fy: 60, mouth: true },
-    { id: 'stokakrishna', name: 'Stoka-Krishna', cat: 'sakha', role: 'Sadhana & Privacy', type: 'pebble', color: '#B4CD98', fy: 50, mouth: false }
+    { id: 'lalita', name: 'Lalita', cat: 'sakhi', role: 'Mangala & Mandirs', type: 'cat', color: '#2563EB', fy: 58 },
+    { id: 'vishakha', name: 'Vishakha', cat: 'sakhi', role: 'Glossary & Corpus', type: 'clover', color: '#FACC15', fy: 50 },
+    { id: 'chitra', name: 'Chitra', cat: 'sakhi', role: 'Lineages & Katha', type: 'flower', color: '#06B6D4', fy: 51 },
+    { id: 'champaka', name: 'Champakalata', cat: 'sakhi', role: 'Ashtayama Watch', type: 'star', color: '#EAB308', fy: 53 },
+    { id: 'tungavidya', name: 'Tungavidya', cat: 'sakhi', role: 'Raga & Padavali', type: 'cloud', color: '#3B82F6', fy: 54 },
+    { id: 'indulekha', name: 'Indulekha', cat: 'sakhi', role: 'Parikrama & Dham', type: 'ghost', color: '#FDE047', fy: 49 },
+    { id: 'rangadevi', name: 'Rangadevi', cat: 'sakhi', role: 'Utsav & Rajbhog', type: 'alien', color: '#38BDF8', fy: 50 },
+    { id: 'subal', name: 'Subal', cat: 'sakha', role: 'Mahagranths', type: 'mech', color: '#F59E0B', fy: 59 },
+    { id: 'madhumangal', name: 'Madhumangal', cat: 'sakha', role: 'Stotra & Upasana', type: 'droid', color: '#0EA5E9', fy: 60 },
+    { id: 'shridama', name: 'Shridama', cat: 'sakha', role: 'Goshala & Prakriti', type: 'square', color: '#22D3EE', fy: 50 },
+    { id: 'stokakrishna', name: 'Stoka-Krishna', cat: 'sakha', role: 'Sadhana & Privacy', type: 'puddle', color: '#FACC15', fy: 54 }
   ];
 
+  // Linear RGB-Circumference Hue Roamer (pure outer perimeter S=0.98..1.0, never dull center grays!)
+  // Smoothly dwells ~78% of the cycle inside vivid Blue (195–250°) & bright Yellow (40–62°).
+  function hslToHex(h, s, l) {
+    h = ((h % 360) + 360) % 360;
+    const c = (1 - Math.abs(2 * l - 1)) * s;
+    const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+    const m = l - c / 2;
+    let r = 0, g = 0, b = 0;
+    if (h < 60) { r = c; g = x; }
+    else if (h < 120) { r = x; g = c; }
+    else if (h < 180) { g = c; b = x; }
+    else if (h < 240) { g = x; b = c; }
+    else if (h < 300) { r = x; b = c; }
+    else { r = c; b = x; }
+    const toH = (v) => Math.round((v + m) * 255).toString(16).padStart(2, '0');
+    return '#' + toH(r) + toH(g) + toH(b);
+  }
+  const colorSeed = Math.random() * 1000;
+  function sampleRimColor(tSec) {
+    // Pure linear clock swept across perimeter with gentle blue/yellow dwell zones
+    const u = ((tSec * 0.032 + colorSeed) % 1 + 1) % 1; // ~31s full vivid loop
+    // Piecewise linear perimeter anchors: mostly vivid Blue (205-248°) & bright Yellow/Gold (42-62°)
+    let hue;
+    if (u < 0.36) {
+      hue = 198 + (u / 0.36) * 48;          // vivid Cyan -> Electric Blue (dwell)
+    } else if (u < 0.50) {
+      hue = 246 + ((u - 0.36) / 0.14) * 144; // sweep outer RGB rim smoothly (blue -> magenta -> orange)
+    } else if (u < 0.86) {
+      hue = 38 + ((u - 0.50) / 0.36) * 26;  // vivid Amber -> Bright Yellow (dwell)
+    } else {
+      hue = 64 + ((u - 0.86) / 0.14) * 134; // outer rim (yellow -> lime -> cyan -> blue)
+    }
+    return hslToHex(hue, 0.98, 0.54);
+  }
+
   function botSvgMarkup(bot) {
-    const body = BOT_SHAPES[bot.type] || BOT_SHAPES.circle;
-    const parts = BOT_PARTS[bot.type] ? '<path d="' + BOT_PARTS[bot.type] + '" fill="' + bot.color + '" stroke="rgba(30,26,51,0.16)" stroke-width="1.2"/>' : '';
-    const ey = bot.fy - 3;
-    const my = bot.fy + 11;
-    const mouth = bot.mouth
-      ? '<path class="bot-mouth" d="M43.5 ' + my + ' Q50 ' + (my + 6.5) + ' 56.5 ' + my + '" fill="none" stroke="#1E1A33" stroke-width="3.2" stroke-linecap="round"/>'
-      : '';
+    const body = BOT_SHAPES[bot.type] || BOT_SHAPES.cat;
+    const parts = BOT_PARTS[bot.type] ? '<path d="' + BOT_PARTS[bot.type] + '" fill="' + bot.color + '" stroke="rgba(22,22,21,0.16)" stroke-width="1.2"/>' : '';
+    const ey = (bot.fy || 52) - 2;
+    const ink = (BA && BA.autoInk) ? BA.autoInk(bot.color) : '#1E1A33';
+    const shine = ink === '#FFFFFF' ? 'rgba(255,255,255,0.65)' : '#FFFFFF';
     return parts
-      + '<path d="' + body + '" fill="' + bot.color + '" stroke="rgba(30,26,51,0.14)" stroke-width="1.2"/>'
+      + '<path d="' + body + '" fill="' + bot.color + '" stroke="rgba(22,22,21,0.14)" stroke-width="1.2"/>'
       + '<g class="eye-group">'
-      + '<g class="eye-open"><ellipse cx="39" cy="' + ey + '" rx="4.2" ry="6" fill="#1E1A33"/><ellipse cx="61" cy="' + ey + '" rx="4.2" ry="6" fill="#1E1A33"/><circle cx="40.4" cy="' + (ey - 2) + '" r="1.4" fill="#FFFFFF"/><circle cx="62.4" cy="' + (ey - 2) + '" r="1.4" fill="#FFFFFF"/></g>'
-      + '<g class="eye-closed" stroke="#1E1A33" stroke-width="3" stroke-linecap="round" fill="none"><path d="M34 ' + ey + ' Q39 ' + (ey + 3.5) + ' 44 ' + ey + '"/><path d="M56 ' + ey + ' Q61 ' + (ey + 3.5) + ' 66 ' + ey + '"/></g>'
-      + mouth
+      + '<ellipse cx="39" cy="' + ey + '" rx="4.2" ry="6" fill="' + ink + '"/><ellipse cx="61" cy="' + ey + '" rx="4.2" ry="6" fill="' + ink + '"/>'
+      + '<circle cx="40.4" cy="' + (ey - 2) + '" r="1.4" fill="' + shine + '"/><circle cx="62.4" cy="' + (ey - 2) + '" r="1.4" fill="' + shine + '"/>'
       + '</g>';
   }
 
-  let activeBotId = lsGet(KEYS.bot) || 'lalita';
-  if (!BOTS.some(b => b.id === activeBotId)) activeBotId = 'lalita';
-  const mainBotSvg = document.getElementById('bot-svg');
-  const vishakhaSlot = document.getElementById('vishakha-slot');
-  function paintActiveBot() {
-    const b = BOTS.find(x => x.id === activeBotId) || BOTS[0];
-    if (mainBotSvg) mainBotSvg.innerHTML = botSvgMarkup(b);
+  // Randomly pick an approved curated shape & flat/crisp shading on load
+  let activeShading = ALLOWED_SHADINGS[Math.floor(Math.random() * ALLOWED_SHADINGS.length)];
+  let activeBotId = lsGet(KEYS.bot);
+  if (!activeBotId || !BOTS.some(b => b.id === activeBotId)) {
+    activeBotId = BOTS[Math.floor(Math.random() * BOTS.length)].id;
   }
-  paintActiveBot();
-  if (vishakhaSlot) {
-    const v = BOTS[1];
-    vishakhaSlot.innerHTML = '<svg class="bot-svg" viewBox="0 0 100 100" aria-hidden="true">' + botSvgMarkup(v) + '</svg>';
-  }
+  const mainBotCanvas = document.getElementById('bot-canvas');
+  const mainBotCtx = mainBotCanvas ? mainBotCanvas.getContext('2d') : null;
   const exploreCollage = document.getElementById('explore-bot-collage');
   if (exploreCollage) {
     exploreCollage.innerHTML = BOTS.slice(0, 8).map(b => '<svg viewBox="0 0 100 100">' + botSvgMarkup(b) + '</svg>').join('');
+  }
+  const baPathCache = new Map();
+  const baPartsCache = new Map();
+  function getBaPath(type) {
+    if (!baPathCache.has(type)) {
+      const d = (BA && BA.botAvatarShapes[type]) || BOT_SHAPES[type] || BOT_SHAPES.cat;
+      baPathCache.set(type, new Path2D(d));
+    }
+    return baPathCache.get(type);
+  }
+  function getBaParts(type) {
+    const d = (BA && BA.botAvatarParts[type]) || BOT_PARTS[type];
+    if (!d) return undefined;
+    if (!baPartsCache.has(type)) baPartsCache.set(type, new Path2D(d));
+    return baPartsCache.get(type);
+  }
+  let botSim = BA ? new BA.BotAvatarSim(Math.random(), 'default') : null;
+  if (botSim) {
+    botSim.setTurn(BOT_SETTINGS.turn);
+    botSim.setJump({
+      height: BOT_SETTINGS.jumpHeight,
+      squash: BOT_SETTINGS.jumpSquash,
+      stretch: BOT_SETTINGS.jumpStretch,
+      spin: BOT_SETTINGS.jumpSpin,
+      every: BOT_SETTINGS.jumpEvery,
+      squashEase: BOT_SETTINGS.jumpSquashEase,
+      riseEase: BOT_SETTINGS.jumpRiseEase
+    });
+  }
+  function paintActiveBot() {
+    if (botSim) botSim.poke();
   }
 
   /* ── Web Audio Foley & Tanpura/Bell Engine (sfx.Ek867b7k.js exact architecture) ── */
@@ -502,24 +583,42 @@ pub fn build_js() -> str {
     const words = [...seat.say.querySelectorAll('span')];
     words.forEach(w => w.classList.remove('said'));
     if (reduced) { words.forEach(w => w.classList.add('said')); return; }
-    mainBotSvg?.classList.add('is-talking');
+    if (botSim) { botSim.setState('working'); setTimeout(() => { if (botSim && performance.now() - lastActionAt > 1400) botSim.setState('default'); }, 1500); }
     words.forEach((w, i) => {
       speakTimers.push(setTimeout(() => w.classList.add('said'), i * 115));
     });
-    speakTimers.push(setTimeout(() => mainBotSvg?.classList.remove('is-talking'), words.length * 115 + 160));
   }
 
   let botStarted = false;
-  const spring = { x: window.innerWidth * 0.72, y: 120, s: 58, vx: 0, vy: 0, vs: 0 };
+  const spring = { x: window.innerWidth * 0.72, y: 120, s: 62, vx: 0, vy: 0, vs: 0 };
   let lastSeatKey = '';
   let idleAt = performance.now();
+  let lastActionAt = performance.now();
+  let lastWaitHopAt = performance.now();
+  let canvasDpr = Math.min(2, window.devicePixelRatio || 1);
+  const CANVAS_CSS = 204; // Generous unclipped stage: ~62px free headroom around ~72px body for jumpHeight=38 + spin + squash!
+  if (mainBotCanvas) {
+    mainBotCanvas.width = Math.round(CANVAS_CSS * canvasDpr);
+    mainBotCanvas.height = Math.round(CANVAS_CSS * canvasDpr);
+  }
+
+  function reactToUser(triggerHop) {
+    const now = performance.now();
+    const wasSleeping = now - idleAt > 24000;
+    idleAt = now;
+    lastActionAt = now;
+    if (botSim) {
+      botSim.setState('working');
+      if (wasSleeping || triggerHop) botSim.poke();
+    }
+  }
 
   function pickBotTarget() {
     if (menuOpen) {
       const slot = document.getElementById('menu-bot-slot');
       if (slot) {
         const r = slot.getBoundingClientRect();
-        return { key: 'menu', x: r.left + r.width / 2, y: r.top + r.height / 2, s: 64, seat: null };
+        return { key: 'menu', x: r.left + r.width / 2, y: r.top + r.height / 2, s: 68, seat: null };
       }
     }
     let best = null;
@@ -534,14 +633,14 @@ pub fn build_js() -> str {
     }
     if (best) {
       const r = best.spot.getBoundingClientRect();
-      return { key: best.wp, x: r.left + r.width / 2, y: r.top + r.height / 2, s: Math.min(62, Math.max(46, r.width)), seat: best };
+      return { key: best.wp, x: r.left + r.width / 2, y: r.top + r.height / 2, s: Math.min(72, Math.max(52, r.width)), seat: best };
     }
     const perch = document.getElementById('hdr-perch');
     if (perch) {
       const r = perch.getBoundingClientRect();
-      return { key: 'perch', x: r.left + 20, y: r.top + 20, s: 36, seat: null };
+      return { key: 'perch', x: r.left + 20, y: r.top + 20, s: 40, seat: null };
     }
-    return { key: 'perch', x: window.innerWidth / 2 + 95, y: 32, s: 36, seat: null };
+    return { key: 'perch', x: window.innerWidth / 2 + 95, y: 32, s: 40, seat: null };
   }
 
   let prevTs = performance.now();
@@ -557,12 +656,14 @@ pub fn build_js() -> str {
     if (target.key !== lastSeatKey) {
       lastSeatKey = target.key;
       if (target.seat) speakAt(target.seat);
-      if (!reduced) spring.vy -= 260; // subtle hop impulse on seat change
+      if (!reduced) {
+        spring.vy -= 220;
+        if (botSim && target.key !== 'perch') botSim.poke();
+      }
     }
     if (reduced) {
       spring.x = target.x; spring.y = target.y; spring.s = target.s;
     } else {
-      // Exact adamperlis damped spring constants (k=190, d=22 pos; k=120, d=20 scale)
       spring.vx += ((target.x - spring.x) * 190 - spring.vx * 22) * dt;
       spring.vy += ((target.y - spring.y) * 190 - spring.vy * 22) * dt;
       spring.vs += ((target.s - spring.s) * 120 - spring.vs * 20) * dt;
@@ -570,11 +671,72 @@ pub fn build_js() -> str {
       spring.y += spring.vy * dt;
       spring.s += spring.vs * dt;
     }
-    const sc = (spring.s / 72).toFixed(3);
-    botEl.style.transform = 'translate3d(' + (spring.x - 36).toFixed(1) + 'px, ' + (spring.y - 36).toFixed(1) + 'px, 0) scale(' + sc + ')';
+    // Center the 204x204 unclipped overscan container directly over spring (x, y)
+    botEl.style.transform = 'translate3d(' + (spring.x - CANVAS_CSS / 2).toFixed(1) + 'px, ' + (spring.y - CANVAS_CSS / 2).toFixed(1) + 'px, 0)';
 
-    // Gentle idle rest sleep after 45s inactivity
-    mainBotSvg?.classList.toggle('is-sleeping', now - idleAt > 45000);
+    // Smart default-idle -> reactive working -> waiting hop -> nap state machine
+    if (botSim && !reduced) {
+      const sinceIdle = now - idleAt;
+      const sinceAct = now - lastActionAt;
+      if (sinceIdle > 24000) {
+        if (botSim.state !== 'sleeping') botSim.setState('sleeping');
+      } else if (sinceAct < 1800) {
+        if (botSim.state !== 'working') botSim.setState('working');
+      } else {
+        if (botSim.state !== 'default') botSim.setState('default');
+        // Spontaneous cheerful jump when the user waits/reads quietly
+        if (sinceIdle > 4000 && now - lastWaitHopAt > 4200 + Math.random() * 2400) {
+          lastWaitHopAt = now;
+          botSim.poke();
+        }
+      }
+      botSim.update(dt * BOT_SETTINGS.speed);
+    }
+
+    // Render real bot-avatars@0.2.2 frame with linear RGB-circumference hue (Blue <-> Yellow focus)
+    if (BA && mainBotCtx && botSim) {
+      const b = BOTS.find(x => x.id === activeBotId) || BOTS[0];
+      const preset = BA.botAvatarPresets[b.type] || BA.botAvatarPresets.cat;
+      const liveColor = sampleRimColor(now / 1000);
+      const bodyBox = Math.max(36, Math.min(76, spring.s));
+      const ovCss = bodyBox * BA.BOT_AVATAR_OVERSCAN;
+      // Extra +10px downward shift inside 204x204 canvas gives huge top headroom for jumpHeight=38 + stretch=1.35!
+      const padX = (CANVAS_CSS - ovCss) / 2;
+      const padY = (CANVAS_CSS - ovCss) / 2 + 12;
+      const pose = reduced ? BA.restPose('default') : botSim.pose;
+      const theme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+
+      mainBotCtx.setTransform(1, 0, 0, 1, 0, 0);
+      mainBotCtx.clearRect(0, 0, mainBotCanvas.width, mainBotCanvas.height);
+      // Omit s.dpr so drawBotAvatarFrame honors our exact translated ctm without clipping!
+      mainBotCtx.setTransform(canvasDpr, 0, 0, canvasDpr, padX * canvasDpr, padY * canvasDpr);
+      BA.drawBotAvatarFrame(mainBotCtx, bodyBox, pose, {
+        path: getBaPath(b.type),
+        parts: getBaParts(b.type),
+        partsDepth: 0.3,
+        typeKey: b.type,
+        face: BOT_SETTINGS.face,
+        faceX: preset.faceX,
+        faceY: preset.faceY,
+        faceScale: preset.faceScale,
+        color: liveColor,
+        ink: BA.autoInk(liveColor),
+        shading: activeShading, // Strictly 'flat' or 'crisp' — NEVER plastic/fabric/smooth!
+        shadow: BOT_SETTINGS.shadow,
+        highlight: BOT_SETTINGS.highlight,
+        depth: BOT_SETTINGS.depth,
+        roundness: BOT_SETTINGS.roundness,
+        light: BOT_SETTINGS.light,
+        rim: BOT_SETTINGS.rim,
+        spread: BOT_SETTINGS.spread,
+        vivid: BOT_SETTINGS.vivid,
+        theme,
+        still: reduced,
+        sides: 'sprite',
+        whirl: { strength: BOT_SETTINGS.whirl, size: 1, width: 1, length: 1, tilt: 1 },
+        wear: { hat: 'none', glasses: 'none', headphones: false, bowTie: false, color: '#212623' }
+      });
+    }
   }
 
   function startBotEngine() {
@@ -589,21 +751,13 @@ pub fn build_js() -> str {
     startBotEngine();
   }
 
-  // Natural blink loop & subtle eye tracking
-  setInterval(() => {
-    if (!mainBotSvg || document.hidden) return;
-    mainBotSvg.classList.add('is-blinking');
-    setTimeout(() => mainBotSvg?.classList.remove('is-blinking'), 150);
-  }, 4200);
-
   if (finePointer && !reduced) {
     window.addEventListener('pointermove', (e) => {
       idleAt = performance.now();
-      const eg = mainBotSvg?.querySelector('.eye-group');
-      if (eg) {
-        const dx = Math.max(-3.5, Math.min(3.5, (e.clientX - spring.x) / 90));
-        const dy = Math.max(-2.6, Math.min(2.6, (e.clientY - spring.y) / 90));
-        eg.style.transform = 'translate3d(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px, 0)';
+      if (botSim) {
+        const px = Math.max(-1, Math.min(1, (e.clientX - spring.x) / 140));
+        const py = Math.max(-1, Math.min(1, (e.clientY - spring.y) / 140));
+        botSim.setPointer(px, py, 0.9);
       }
     }, { passive: true });
 
@@ -619,7 +773,9 @@ pub fn build_js() -> str {
       btn.addEventListener('pointerleave', () => { btn.style.transform = 'translate3d(0,0,0)'; });
     });
   }
-  ['scroll', 'keydown', 'touchstart'].forEach(ev => window.addEventListener(ev, () => { idleAt = performance.now(); }, { passive: true }));
+  ['scroll', 'wheel', 'keydown', 'touchstart'].forEach(ev => window.addEventListener(ev, () => {
+    reactToUser(false);
+  }, { passive: true }));
 
   /* ── 14-Bot Fleet Drawer (with sliding matte category filter) ── */
   const drawer = document.getElementById('bot-drawer');
@@ -659,7 +815,16 @@ pub fn build_js() -> str {
     drawer.classList.remove('is-open');
     setTimeout(() => { drawer.hidden = true; }, 260);
   }
-  botBtn?.addEventListener('click', openDrawer);
+  botBtn?.addEventListener('click', () => {
+    reactToUser(true);
+    // Tap cycles randomly through approved shapes & flat/crisp shading!
+    const others = BOTS.filter(b => b.id !== activeBotId);
+    const next = others[Math.floor(Math.random() * others.length)] || BOTS[0];
+    activeBotId = next.id;
+    activeShading = ALLOWED_SHADINGS[Math.floor(Math.random() * ALLOWED_SHADINGS.length)];
+    lsSet(KEYS.bot, activeBotId);
+    sfxSparkle();
+  });
   document.getElementById('open-fleet-btn')?.addEventListener('click', openDrawer);
   document.getElementById('explore-bots-card')?.addEventListener('click', openDrawer);
   document.getElementById('closing-bots-btn')?.addEventListener('click', openDrawer);
@@ -1473,9 +1638,7 @@ void main() {
     if (lastSeatKey === 'Ashtayama') {
       e.stopImmediatePropagation();
       dialMoodIdx = (dialMoodIdx + 1) % DIAL_MOODS.length;
-      mainBotSvg?.classList.remove('is-spinning');
-      void mainBotSvg?.offsetWidth;
-      mainBotSvg?.classList.add('is-spinning');
+      if (botSim) { botSim.setState('working'); botSim.poke(); }
       speakDynamicLine(dialSayEl, DIAL_MOODS[dialMoodIdx]);
       sfxSparkle();
     }

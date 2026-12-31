@@ -566,16 +566,17 @@ html[data-bot-perched] .hdr-perch {
 }
 .menu-legal-links a:hover { color: var(--ink); }
 
-/* ── TRAVELLING REAL BOT AVATAR (Pure crisp vector, zero luminous metal) ── */
+/* ── TRAVELLING REAL 3D BOT AVATAR (Unclipped 204x204 overscan canvas, flat/crisp only, zero wearables/tilaks) ── */
 .bot-companion {
   position: fixed;
   top: 0;
   left: 0;
   z-index: 50;
-  width: 72px;
-  height: 72px;
+  width: 204px;
+  height: 204px;
   pointer-events: none;
-  transform: translate3d(-200px, -200px, 0);
+  overflow: visible;
+  transform: translate3d(-400px, -400px, 0);
   will-change: transform;
 }
 .bot-companion.is-docked {
@@ -585,14 +586,30 @@ html[data-bot-perched] .hdr-perch {
   transform: translate(-50%, -50%) !important;
 }
 .bot-companion.is-menu { z-index: 74; }
+.bot-canvas {
+  position: absolute;
+  inset: 0;
+  width: 204px;
+  height: 204px;
+  pointer-events: none;
+  display: block;
+  overflow: visible;
+}
 .bot-btn {
-  width: 100%;
-  height: 100%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 78px;
+  height: 78px;
+  margin-left: -39px;
+  margin-top: -39px;
   display: grid;
   place-items: center;
   pointer-events: auto;
   border-radius: 999px;
-  transform-origin: 50% 82%;
+  background: transparent;
+  border: 0;
+  transform-origin: 50% 60%;
   transition: transform 180ms var(--ease-expo);
 }
 .bot-btn:active { transform: scale(0.92); }
@@ -602,6 +619,7 @@ html[data-bot-perched] .hdr-perch {
   overflow: visible;
   display: block;
 }
+.bot-seat, .hero-duo, .menu-bot-row, .reel-chat-pill { overflow: visible; }
 .bot-svg .eye-group {
   transition: transform 110ms linear;
 }
