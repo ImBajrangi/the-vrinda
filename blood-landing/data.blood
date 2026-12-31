@@ -1,0 +1,452 @@
+namespace vrindopnishad_landing
+
+/// Verified canonical totals from vrindopnisad/src/data/canonicalGranthas.json & canonicalSaints.json.
+pub fn site_stats() -> SiteStats {
+    SiteStats {
+        total_verses: "53,315+"
+        total_granthas: "29"
+        total_saints: "128"
+        total_watches: "8"
+    }
+}
+
+/// Four Altar Triptych hero slides pairing iconic darshan photography with verbatim verses.
+pub fn hero_slides() -> Vec<HeroSlide> {
+    [
+        HeroSlide {
+            id: "vrindopnishad"
+            pole_label: "Union"
+            kicker: "VRINDĀ + UPANISHAD → VRINDOPNISHAD"
+            title_dev: "वृन्दोपनिषद्"
+            etymology: "Braj rasik poetry, monumental Sanskrit Mahagranths, daily Ashtayama temple rhythm, and live devotional sound — crafted as one living sanctuary."
+            verse_line_1: "जोई-जोई प्यारौ करै सोई मोहि भावै,"
+            verse_line_2: "भावै मोहि जोई सोई-सोई करैं प्यारे ।"
+            meaning: "Whatever pleases the Beloved delights my heart; whatever delights my heart, the Beloved does the very same."
+            source: "श्री हित चौरासी (पद १) • श्री हित हरिवंश महाप्रभु"
+            cta_label: "Enter Interactive Studio"
+            cta_url: "#studio"
+            image: "./assets/radhavallabh-peacock.webp"
+            image_alt: "Shri Radhavallabh Ji adorned with vibrant peacock feathers"
+            object_pos: "center 20%"
+        }
+        HeroSlide {
+            id: "vrinda"
+            pole_label: "Vrindā"
+            kicker: "VRINDĀ • NITYA NIKUNJ RAS"
+            title_dev: "वृन्दा"
+            etymology: "Sixteen+ Braj rasik vani streams, 128 canonical saints, and intimate seasonal darshan straight from Vrindavan and Barsana."
+            verse_line_1: "माई री सहज जोरी प्रगट भई"
+            verse_line_2: "जु रंग की गौर स्याम घन दामिनि जैसें।"
+            meaning: "O friend, an effortless Divine Couple has shone forth — golden light and monsoon cloud, intertwined like lightning."
+            source: "श्री केलिमाल (पद १) • स्वामी श्री हरिदास जी"
+            cta_label: "Open Bhav Sanctuary"
+            cta_url: "https://bhav.vrindopnishad.in/"
+            image: "./assets/barsana-yugal-jhanki.webp"
+            image_alt: "Shri Yugal Kishor jhanki darshan in Barsana"
+            object_pos: "center 18%"
+        }
+        HeroSlide {
+            id: "upanishad"
+            pole_label: "Upanishad"
+            kicker: "UPANISHAD • ETERNAL MAHAGRANTHS"
+            title_dev: "उपनिषद्"
+            etymology: "Complete parayan editions of Valmiki Ramayana, Shrimad Bhagavatam, Ramcharitmanas, Bhagavad Gita, and Durga Saptashati."
+            verse_line_1: "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ।"
+            verse_line_2: "मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि ॥२-४७॥"
+            meaning: "Your right is to dedicated action alone, never to its fruits; neither let outcome bind you, nor yield to inaction."
+            source: "श्रीमद्भगवद्गीता (२.४७) • महर्षि वेदव्यास"
+            cta_label: "Open Path Library"
+            cta_url: "https://path.vrindopnishad.in/"
+            image: "./assets/radharaman-kesariya-venu.webp"
+            image_alt: "Shri Radharaman Ji golden flute darshan"
+            object_pos: "center 20%"
+        }
+        HeroSlide {
+            id: "darshan"
+            pole_label: "Darshan"
+            kicker: "NITYA SEVA • SANDHYA & MANGALA"
+            title_dev: "नित्य दर्शन"
+            etymology: "Step inside the living clock of Braj temples — spinning the 24-hour celestial Ashtayama dial from dawn Mangala to moonlit Shayana."
+            verse_line_1: "प्रेम अयनि श्री राधिका, प्रेम-बरन नंदनन्द ।"
+            verse_line_2: "प्रेम-वाटिका के दोऊ, माली मालिन द्वन्द्व ॥१॥"
+            meaning: "Shri Radhika is the abode of love, and Nandanandana its radiant hue — together they tend the eternal garden of devotion."
+            source: "प्रेम वाटिका (१) • श्री रसखान जी"
+            cta_label: "Spin 24h Dial"
+            cta_url: "#studio"
+            image: "./assets/radharaman-aarti-jyoti.webp"
+            image_alt: "Evening lamp aarti darshan of Shri Radharaman Ji"
+            object_pos: "center 22%"
+        }
+    ]
+}
+
+/// Asymmetric Bento ecosystem: 2 flagship wide portals + 4 distinct visual tiles.
+pub fn portals() -> Vec<Portal> {
+    [
+        Portal {
+            id: "bhav"
+            name: "Bhav Sanctuary"
+            domain_label: "bhav.vrindopnishad.in"
+            eyebrow: "Flagship • Rasik Vani & Seva"
+            summary: "Explore 16+ authentic Braj rasik vani streams, 128 canonical saint biographies, live Ashtayama seva, and synced studio padavali."
+            url: "https://bhav.vrindopnishad.in/"
+            image: "./assets/barsana-radharani.webp"
+            image_alt: "Shri Radha Rani temple rising over Barsana hill"
+            object_pos: "center 25%"
+            featured: true
+        }
+        Portal {
+            id: "path"
+            name: "Vrindopnishad Path"
+            domain_label: "path.vrindopnishad.in"
+            eyebrow: "Flagship • Mahagranth Library"
+            summary: "Zero-distraction parayan reading for Valmiki Ramayana, Shrimad Bhagavatam, Ramcharitmanas, Bhagavad Gita, and Durga Saptashati."
+            url: "https://path.vrindopnishad.in/"
+            image: "./assets/parchment-cover.webp"
+            image_alt: "Sacred scripture parchment edition cover"
+            object_pos: "center center"
+            featured: true
+        }
+        Portal {
+            id: "pic"
+            name: "Chitra Vrinda"
+            domain_label: "pic.vrindopnishad.in"
+            eyebrow: "Art Salon"
+            summary: "Curated Krishna artwork plates, temple photography, and archival prints."
+            url: "https://pic.vrindopnishad.in/"
+            image: "./assets/cover-braj-hori.webp"
+            image_alt: "Vibrant Braj Hori festival artwork"
+            object_pos: "center 25%"
+            featured: false
+        }
+        Portal {
+            id: "to"
+            name: "Vrinda Tours"
+            domain_label: "to.vrindopnishad.in"
+            eyebrow: "Pilgrimage"
+            summary: "Guided Braj Mandal yatras, temple circuits, and calm pilgrimage routes."
+            url: "https://to.vrindopnishad.in/"
+            image: "./assets/keshi-ghat.webp"
+            image_alt: "Historic Keshi Ghat along Yamuna river in Vrindavan"
+            object_pos: "center 45%"
+            featured: false
+        }
+        Portal {
+            id: "eat"
+            name: "Foody Vrinda"
+            domain_label: "eat.vrindopnishad.in"
+            eyebrow: "Prasadam"
+            summary: "Sattvik prasadam delivery and trusted kitchens across Vrindavan Dham."
+            url: "https://eat.vrindopnishad.in/"
+            image: "./assets/barsana-mahal-mandap.webp"
+            image_alt: "Festive temple courtyard offering hall in Barsana"
+            object_pos: "center 35%"
+            featured: false
+        }
+        Portal {
+            id: "din"
+            name: "Dinank · Din"
+            domain_label: "din.vrindopnishad.in"
+            eyebrow: "Panchang"
+            summary: "Live Braj IST Ashtayama rhythm, celebrations, and sacred utsav reminders."
+            url: "https://din.vrindopnishad.in/"
+            image: "./assets/keshi-ghat.webp"
+            image_alt: "Historic Keshi Ghat along Yamuna river in Vrindavan"
+            object_pos: "center 45%"
+            featured: false
+        }
+    ]
+}
+
+/// Complete 1..8 Ashtayama schedule synced verbatim with ashtayamaPeriods.json + sky mood hexes.
+pub fn ashtayama_watches() -> Vec<PraharWatch> {
+    [
+        PraharWatch {
+            seq: 1
+            id: "mangala"
+            name_dev: "मंगला"
+            name_en: "Mangala"
+            time_range: "03:30 – 06:00 IST"
+            start_min: 210
+            end_min: 360
+            sky_hex: "#4F46E5"
+            raga: "राग विभास / ललित"
+            bhava: "प्रातः जागरण एवं मंगला दर्शन"
+            description: "प्रिया-प्रियतम के प्रातः जागरण, पावन मंगला आरती तथा निकुञ्ज में मधुर वंशी नाद की मंगला वेला।"
+            image: "./assets/aarti-lamp.webp"
+            image_alt: "Pre-dawn Mangala aarti lamp glowing warmly"
+            object_pos: "center center"
+        }
+        PraharWatch {
+            seq: 2
+            id: "shringar"
+            name_dev: "शृंगार"
+            name_en: "Shringar"
+            time_range: "06:00 – 08:30 IST"
+            start_min: 360
+            end_min: 510
+            sky_hex: "#E17055"
+            raga: "राग बिलावल / भैरव"
+            bhava: "सखी शृंगार एवं पुष्प सज्जा"
+            description: "ललिता-विशाखा आदि सखियाँ श्री श्यामा-श्याम का पीताम्बर, चन्दन व नूतन पुष्पमालाओं से शृंगार करती हैं।"
+            image: "./assets/radharaman-kesar-shringar.webp"
+            image_alt: "Morning saffron flower shringar of Shri Radharaman Ji"
+            object_pos: "center 18%"
+        }
+        PraharWatch {
+            seq: 3
+            id: "gwal"
+            name_dev: "ग्वाल"
+            name_en: "Gwal"
+            time_range: "08:30 – 10:30 IST"
+            start_min: 510
+            end_min: 630
+            sky_hex: "#16A34A"
+            raga: "राग आसावरी / तोड़ी"
+            bhava: "सख्य भाव एवं गौचारण लीला"
+            description: "गो-वत्सों व ग्वाल सखाओं के संग मधुर वंशी बजाते हुए श्रीकृष्ण का वृन्दावन के हरे-भरे वनों में विहार।"
+            image: "./assets/radharaman-swarna-murali.webp"
+            image_alt: "Shri Radharaman Ji holding golden flute during Gwal darshan"
+            object_pos: "center 20%"
+        }
+        PraharWatch {
+            seq: 4
+            id: "rajbhog"
+            name_dev: "राजभोग"
+            name_en: "Rajbhog"
+            time_range: "10:30 – 15:30 IST"
+            start_min: 630
+            end_min: 930
+            sky_hex: "#D97706"
+            raga: "राग सारंग / मुल्तानी"
+            bhava: "मध्याह्न महाप्रसाद व पोढ़न सेवा"
+            description: "श्री राधा महारानी द्वारा निर्मित छप्पन भोग का अर्पण तथा सुगन्धित निकुञ्ज में मध्याह्न विश्राम व कीर्तन।"
+            image: "./assets/radhavallabh-phool.webp"
+            image_alt: "Midday phool bangla floral adornment in Vrindavan"
+            object_pos: "center 68%"
+        }
+        PraharWatch {
+            seq: 5
+            id: "utthan"
+            name_dev: "उत्थापन"
+            name_en: "Utthapan"
+            time_range: "15:30 – 17:00 IST"
+            start_min: 930
+            end_min: 1020
+            sky_hex: "#EA580C"
+            raga: "राग गौरी / पूर्वी"
+            bhava: "अपराह्न जागरण सेवा"
+            description: "शीतल पानक, मौसमी फलों और कोमल वीणा-मुरली स्वर से युगल सरकार की मध्याह्न शयन से उत्थापन सेवा।"
+            image: "./assets/barsana-kishori-ju.webp"
+            image_alt: "Afternoon Utthapan darshan of Shri Kishori Ju in Barsana"
+            object_pos: "center 18%"
+        }
+        PraharWatch {
+            seq: 6
+            id: "bhog"
+            name_dev: "संध्या भोग"
+            name_en: "Sandhya Bhog"
+            time_range: "17:00 – 18:30 IST"
+            start_min: 1020
+            end_min: 1110
+            sky_hex: "#C2410C"
+            raga: "राग कल्याण / भूपाली"
+            bhava: "गोधूलि वेला एवं गृह आगमन"
+            description: "गोधूलि बेला में गायों संग नन्दभवन आगमन तथा सायंकालीन दुग्ध-मेवा भोग अर्पण की पावन लीला।"
+            image: "./assets/barsana-yugal-jhanki.webp"
+            image_alt: "Shri Yugal Kishor evening Sandhya Bhog darshan in Barsana"
+            object_pos: "center 20%"
+        }
+        PraharWatch {
+            seq: 7
+            id: "sandhya"
+            name_dev: "संध्या आरती"
+            name_en: "Sandhya Aarti"
+            time_range: "18:30 – 20:30 IST"
+            start_min: 1110
+            end_min: 1230
+            sky_hex: "#B91C1C"
+            raga: "राग यमन / केदार"
+            bhava: "संध्या दीप-आरती एवं संकीर्तन"
+            description: "कपूर व घृत दीपों की ज्योति, शंख-घण्टा ध्वनि तथा रसिक जनों के मधुर पद गायन से संध्या आरती सेवा।"
+            image: "./assets/radharaman-panch-aarti.webp"
+            image_alt: "Five-flame evening Sandhya aarti before Shri Radharaman Ji"
+            object_pos: "center 22%"
+        }
+        PraharWatch {
+            seq: 8
+            id: "shayana"
+            name_dev: "शयन"
+            name_en: "Shayana"
+            time_range: "20:30 – 03:30 IST"
+            start_min: 1230
+            end_min: 210
+            sky_hex: "#2563EB"
+            raga: "राग बिहाग / कान्हरा"
+            bhava: "नित्य रास एवं कुञ्ज शयन"
+            description: "सेवा कुञ्ज व निधिवन राज की चाँदनी में दिव्य महारास लीला के उपरान्त युगल सरकार का सुखद शयन।"
+            image: "./assets/radharaman-neel-shringar.webp"
+            image_alt: "Night blue silk Shayana shringar darshan of Shri Radharaman Ji"
+            object_pos: "center 20%"
+        }
+    ]
+}
+
+/// Six verbatim canonical scripture openings.
+pub fn grantha_entries() -> Vec<GranthaEntry> {
+    [
+        GranthaEntry {
+            id: "hit-chaurasi"
+            title_dev: "श्री हित चौरासी"
+            title_en: "Hit Chaurasi"
+            author: "श्री हित हरिवंश महाप्रभु"
+            count_label: "400 verses & vyakhya"
+            verse_line_1: "जोई-जोई प्यारौ करै सोई मोहि भावै,"
+            verse_line_2: "भावै मोहि जोई सोई-सोई करैं प्यारे ।"
+            translit: "joee-joee pyaarau karai soee mohi bhaavai, bhaavai mohi joee soee-soee karain pyaare"
+            meaning: "Whatever pleases my Beloved delights me alone; and whatever delights me, my Beloved lovingly performs."
+            portal_url: "https://bhav.vrindopnishad.in/?tab=padavali"
+            image: "./assets/hit-harivansh.webp"
+            image_alt: "Portrait of Shri Hit Harivansh Mahaprabhu"
+            object_pos: "center 15%"
+        }
+        GranthaEntry {
+            id: "kelimal"
+            title_dev: "श्री केलिमाल"
+            title_en: "Kelimal"
+            author: "स्वामी श्री हरिदास जी"
+            count_label: "163 padas"
+            verse_line_1: "माई री सहज जोरी प्रगट भई"
+            verse_line_2: "जु रंग की गौर स्याम घन दामिनि जैसें।"
+            translit: "maai ri sahaj jori pragat bhai, ju rang ki gaur syam ghan damini jaise"
+            meaning: "O friend, the effortless Divine Couple has shone forth in golden fairness and dark cloud-blue, like lightning across monsoon skies."
+            portal_url: "https://bhav.vrindopnishad.in/?tab=padavali"
+            image: "./assets/cover-haridas-sahaj-jori.webp"
+            image_alt: "Swami Haridas Sahaj Jori cover artwork"
+            object_pos: "center 20%"
+        }
+        GranthaEntry {
+            id: "shrimad-bhagavatam"
+            title_dev: "श्रीमद् भागवत महापुराण"
+            title_en: "Shrimad Bhagavatam"
+            author: "महर्षि वेदव्यास"
+            count_label: "14,092 shlokas"
+            verse_line_1: "जन्माद्यस्य यतोऽन्वयादितरतश्चार्थेष्वभिज्ञः स्वराट् तेने ब्रह्म हृदा य आदिकवये मुह्यन्ति यत्सूरयः।"
+            verse_line_2: "तेजोवारिमृदां यथा विनिमयो यत्र त्रिसर्गोऽमृषा धाम्ना स्वेन सदा निरस्तकुहकं सत्यं परं धीमहि॥१॥"
+            translit: "janmādyasya yato 'nvayād itarataś cārtheṣv abhijñaḥ svarāṭ ... satyaṁ paraṁ dhīmahi"
+            meaning: "We meditate upon the Supreme Truth from whom creation arises, whose self-radiance dispels all illusion."
+            portal_url: "https://path.vrindopnishad.in/"
+            image: "./assets/nikunj-cover.webp"
+            image_alt: "Nikunj sacred manuscript edition cover"
+            object_pos: "center center"
+        }
+        GranthaEntry {
+            id: "bhagavad-gita"
+            title_dev: "श्रीमद्भगवद्गीता"
+            title_en: "Bhagavad Gita"
+            author: "महर्षि वेदव्यास"
+            count_label: "701 shlokas"
+            verse_line_1: "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ।"
+            verse_line_2: "मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि ॥२-४७॥"
+            translit: "karmaṇy evādhikāras te mā phaleṣu kadācana, mā karmaphalahetur bhūr mā te saṅgo 'stv akarmaṇi"
+            meaning: "You have a right to action alone, never to its fruits. Let not the fruit of action be your motive, nor cling to inaction."
+            portal_url: "https://path.vrindopnishad.in/"
+            image: "./assets/album-divya-ashtakam-mahasankalan.webp"
+            image_alt: "Divya Ashtakam Sanskrit anthology cover"
+            object_pos: "center 20%"
+        }
+        GranthaEntry {
+            id: "ramcharitmanas"
+            title_dev: "श्री रामचरितमानस"
+            title_en: "Ramcharitmanas"
+            author: "गोस्वामी तुलसीदास"
+            count_label: "2,269 verses"
+            verse_line_1: "वर्णानामर्थसंघानां रसानां छन्दसामपि।"
+            verse_line_2: "मङ्गलानां च कर्त्तारौ वन्दे वाणीविनायकौ॥१॥"
+            translit: "varṇānām arthasaṅghānāṁ rasānāṁ chandasām api, maṅgalānāṁ ca kartārau vande vāṇīvināyakau"
+            meaning: "I bow to Maa Saraswati and Shri Vinayaka, creators of letters, meanings, sentiments, poetic meters, and auspiciousness."
+            portal_url: "https://path.vrindopnishad.in/"
+            image: "./assets/katha-ram-darbar.webp"
+            image_alt: "Sacred Ram Darbar darshan in Vrindavan"
+            object_pos: "center 20%"
+        }
+        GranthaEntry {
+            id: "prem-vatika"
+            title_dev: "प्रेम वाटिका"
+            title_en: "Prem Vatika"
+            author: "श्री रसखान जी"
+            count_label: "250+ padavali verses"
+            verse_line_1: "प्रेम अयनि श्री राधिका, प्रेम-बरन नंदनन्द ।"
+            verse_line_2: "प्रेम-वाटिका के दोऊ, माली मालिन द्वन्द्व ॥१॥"
+            translit: "prema ayani shri radhika, prema-baran nandanand, prema-vatika ke dou, mali malin dvandva"
+            meaning: "Shri Radhika is the very treasure-house of love, and Nandanandana its radiant color — both together tend the garden of devotion."
+            portal_url: "https://bhav.vrindopnishad.in/?tab=padavali"
+            image: "./assets/dhruvdas.webp"
+            image_alt: "Classical rasik saint portrait artwork"
+            object_pos: "center 18%"
+        }
+    ]
+}
+
+/// 18 rich authentic plates across two opposing kinetic filmstrips (row 1 = Darshan, row 2 = Saints & Albums).
+pub fn gallery_items() -> Vec<GalleryItem> {
+    [
+        // Row 1: Sacred Temple Darshan (9 unique plates)
+        GalleryItem { id: "d1", title: "Shri Banke Bihari Ji", subtitle: "Vrindavan Dham", row_group: 1, image: "./assets/banke-bihari-v2.webp", image_alt: "Shri Banke Bihari Ji darshan", object_pos: "center 20%" }
+        GalleryItem { id: "d2", title: "Radharaman Mukharavind", subtitle: "Swayambhu Shringar", row_group: 1, image: "./assets/radharaman-mukharavind.webp", image_alt: "Shri Radharaman Ji Mukharavind closeup", object_pos: "center 18%" }
+        GalleryItem { id: "d3", title: "Ratna Mukut Darshan", subtitle: "Festive Crown Adornment", row_group: 1, image: "./assets/radharaman-ratna-mukut.webp", image_alt: "Jeweled crown darshan of Shri Radharaman Ji", object_pos: "center 18%" }
+        GalleryItem { id: "d4", title: "Tribhangi Jhanki", subtitle: "Graceful Posture", row_group: 1, image: "./assets/radharaman-tribhangi.webp", image_alt: "Tribhangi posture darshan", object_pos: "center 20%" }
+        GalleryItem { id: "d5", title: "Neelamber Throne", subtitle: "Midnight Silk Seva", row_group: 1, image: "./assets/radharaman-neelamber-throne.webp", image_alt: "Blue silk throne shringar", object_pos: "center 20%" }
+        GalleryItem { id: "d6", title: "Barsana Ladili Lal", subtitle: "Shri Dham Barsana", row_group: 1, image: "./assets/barsana-ladili-lal.webp", image_alt: "Shri Ladili Lal darshan in Barsana", object_pos: "center 20%" }
+        GalleryItem { id: "d7", title: "Hasta Kamal Seva", subtitle: "Sacred Lotus Hands", row_group: 1, image: "./assets/darshan-hasta-kamal.webp", image_alt: "Closeup of lotus hands holding ornaments", object_pos: "center center" }
+        GalleryItem { id: "d8", title: "Nupur Charan", subtitle: "Lotus Feet Darshan", row_group: 1, image: "./assets/radharaman-nupur-charan.webp", image_alt: "Anklet adorned lotus feet", object_pos: "center center" }
+        GalleryItem { id: "d9", title: "Mahotsav Dwar", subtitle: "Temple Festival Arch", row_group: 1, image: "./assets/katha-mahotsav-dwar.webp", image_alt: "Flower decorated temple festival arch", object_pos: "center 30%" }
+
+        // Row 2: Rasik Saints & Studio Albums (9 unique plates)
+        GalleryItem { id: "s1", title: "Hit Harivansh Mahaprabhu", subtitle: "Radhavallabh Parampara", row_group: 2, image: "./assets/hit-harivansh.webp", image_alt: "Portrait of Shri Hit Harivansh Mahaprabhu", object_pos: "center 16%" }
+        GalleryItem { id: "s2", title: "Ashtachhap Mahabhakti", subtitle: "Studio Album Artwork", row_group: 2, image: "./assets/album-ashtachhap-mahabhakti.webp", image_alt: "Ashtachhap Mahabhakti album artwork", object_pos: "center center" }
+        GalleryItem { id: "s3", title: "Shri Chaitanya Mahaprabhu", subtitle: "Gaudiya Sankirtan", row_group: 2, image: "./assets/chaitanya.webp", image_alt: "Portrait of Shri Chaitanya Mahaprabhu", object_pos: "center 16%" }
+        GalleryItem { id: "s4", title: "Jago Bansiwale", subtitle: "Morning Kirtan Release", row_group: 2, image: "./assets/cover-jago-bansiwale.webp", image_alt: "Jago Bansiwale album artwork", object_pos: "center center" }
+        GalleryItem { id: "s5", title: "Shri Hariram Vyas Ji", subtitle: "Vishakha Avtar • Vyas Vani", row_group: 2, image: "./assets/hariram-vyas.webp", image_alt: "Portrait of Shri Hariram Vyas Ji", object_pos: "center 16%" }
+        GalleryItem { id: "s6", title: "Meera Midnight Lofi", subtitle: "Contemplative Soundscapes", row_group: 2, image: "./assets/cover-meera-midnight-lofi.webp", image_alt: "Meera Midnight Lofi cover artwork", object_pos: "center center" }
+        GalleryItem { id: "s7", title: "Shri Biharindev Ji", subtitle: "Haridasi Rasik Lineage", row_group: 2, image: "./assets/biharin-dev.webp", image_alt: "Portrait of Shri Biharindev Ji", object_pos: "center 16%" }
+        GalleryItem { id: "s8", title: "Shri Lalit Kishori Ji", subtitle: "Nikunj Vani Master", row_group: 2, image: "./assets/lalit-kishori.webp", image_alt: "Portrait of Shri Lalit Kishori Ji", object_pos: "center 16%" }
+        GalleryItem { id: "s9", title: "Shri Malookdas Ji", subtitle: "Bhakti Saint Lineage", row_group: 2, image: "./assets/malookdas.webp", image_alt: "Portrait of Shri Malookdas Ji", object_pos: "center 16%" }
+    ]
+}
+
+/// Real capabilities verified directly inside anomalyco/blood repository packages.
+pub fn blood_capabilities() -> Vec<BloodCap> {
+    [
+        BloodCap {
+            tag: "DESKTOP & MOBILE"
+            title: "Native GPU UI Apps"
+            pkg_name: "pkg/ui"
+            detail: "Elm-style draw/on state machines rendered on the GPU with layout, text, animation, keyboard, and screen reader support."
+        }
+        BloodCap {
+            tag: "GAMES & ENGINES"
+            title: "GPU & Shader Primitives"
+            pkg_name: "pkg/gpu · pkg/shader"
+            detail: "FrameRing bump allocators, generational LeaseTracker, BLAKE3 LRU caches, and typestate encoders built for Metal/Vulkan/WebGPU."
+        }
+        BloodCap {
+            tag: "AUDIO & SYNTHS"
+            title: "Studio DSP & Modal Bells"
+            pkg_name: "pkg/audio"
+            detail: "Zero-alloc 16-voice analog, 24-voice FM, Karplus-Strong plucks, 16-mode temple bells, SATB choir, convolution reverb, and LUFS QA."
+        }
+        BloodCap {
+            tag: "AI & AGENTS"
+            title: "MCP, GGUF & LLM Gateways"
+            pkg_name: "pkg/mcp · pkg/gguf"
+            detail: "Explicit typed capabilities (needs { ... }) let AI agents run safely with auditable effects, SQLite stores, and deterministic tests."
+        }
+        BloodCap {
+            tag: "WEB & WASM"
+            title: "Zero-GC Static & Wasm Islands"
+            pkg_name: "pkg/html · blood-web"
+            detail: "Like blood-lang.org itself — emit zero-bloat static HTML/CSS directly from a tiny native binary or compile interactive Wasm islands."
+        }
+    ]
+}

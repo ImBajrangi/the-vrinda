@@ -1,0 +1,121 @@
+namespace vrindopnishad_landing
+
+/// Pure Blood XSS-safe HTML escaping for text nodes and quoted attribute values.
+pub fn escape_html(src: str) -> str {
+    let out = ""
+    let len = src.len()
+    let i: u64 = 0
+    while i < len {
+        let ch = src.byte(i)
+        if ch == 38 {
+            out.push("&amp;")
+        } else if ch == 60 {
+            out.push("&lt;")
+        } else if ch == 62 {
+            out.push("&gt;")
+        } else if ch == 34 {
+            out.push("&quot;")
+        } else if ch == 39 {
+            out.push("&#39;")
+        } else {
+            // Preserve UTF-8 multi-byte sequences verbatim by slicing complete char spans.
+            let next = src.floor_char_boundary(i)
+            let start = next
+            let step: u64 = 1
+            if ch >= 240 {
+                step = 4
+            } else if ch >= 224 {
+                step = 3
+            } else if ch >= 192 {
+                step = 2
+            }
+            let end = start + step
+            if end > len {
+                end = len
+            }
+            out.push(src[start..end])
+            i = end
+            continue
+        }
+        i += 1
+    }
+    out
+}
+
+/// Validates that a URL uses an allowlisted safe scheme before rendering into href/src.
+pub fn is_safe_url(raw: str) -> bool {
+    let trimmed = raw.trim()
+    if trimmed.is_empty() {
+        return false
+    }
+    if trimmed.starts_with("https://")
+        || trimmed.starts_with("http://")
+        || trimmed.starts_with("mailto:")
+        || trimmed.starts_with("/")
+        || trimmed.starts_with("./")
+        || trimmed.starts_with("#") {
+        // Reject embedded ASCII control characters.
+        let i: u64 = 0
+        let len = trimmed.len()
+        while i < len {
+            let b = trimmed.byte(i)
+            if b < 32 || b == 127 {
+                return false
+            }
+            i += 1
+        }
+        return true
+    }
+    false
+}
+
+/// Returns a safe HTML-escaped URL or "#" if the URL fails allowlist validation.
+pub fn safe_url_attr(raw: str) -> str {
+    if is_safe_url(raw) {
+        escape_html(raw.trim())
+    } else {
+        "#"
+    }
+}
+
+/// Escapes a string safely for embedding inside a double-quoted JSON string literal.
+pub fn escape_json(src: str) -> str {
+    let out = ""
+    let len = src.len()
+    let i: u64 = 0
+    while i < len {
+        let ch = src.byte(i)
+        if ch == 34 {
+            out.push("\\\"")
+        } else if ch == 92 {
+            out.push("\\\\")
+        } else if ch == 10 {
+            out.push("\\n")
+        } else if ch == 13 {
+            out.push("\\r")
+        } else if ch == 9 {
+            out.push("\\t")
+        } else if ch == 60 {
+            // Avoid closing </script> inside inline JSON payloads.
+            out.push("\\u003c")
+        } else {
+            let step: u64 = 1
+            if ch >= 240 {
+                step = 4
+            } else if ch >= 224 {
+                step = 3
+            } else if ch >= 192 {
+                step = 2
+            }
+            let end = i + step
+            if end > len {
+                end = len
+            }
+            out.push(src[i..end])
+            i = end
+            continue
+        }
+        i += 1
+    }
+    out
+}

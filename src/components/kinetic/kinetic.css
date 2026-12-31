@@ -1,0 +1,249 @@
+/* Vrindopnisad Kinetic Sanctuary CSS — Seamless Open-Canvas Editorial Architecture
+   Zero backdrop-filter, zero hover translateY/scale lifts on cards/buttons,
+   GPU-only transform/opacity/clip-path choreography, strict html.dark parity. */
+
+.vk-section {
+  --vk-canvas: #FDFBF7;
+  --vk-wash: #F5F5F2;
+  --vk-chip: #EFEFEB;
+  --vk-rule: #EBEBE7;
+  --vk-ink: #161615;
+  --vk-muted: #6B6B65;
+  --vk-faint: #B2B2AC;
+  --vk-accent: #B45309;
+  --vk-accent-soft: #FEF3C7;
+  --vk-tulsi: #059669;
+  --vk-line: rgba(22, 22, 21, 0.08);
+  --vk-line-strong: rgba(22, 22, 21, 0.18);
+  --vk-cta-bg: #161615;
+  --vk-cta-ink: #FFFFFF;
+  --vk-shadow-pill: 0 10px 28px -12px rgba(22, 22, 21, 0.2), 0 2px 6px -2px rgba(22, 22, 21, 0.06);
+  --vk-shadow-panel: 0 34px 86px -26px rgba(22, 22, 21, 0.3), 0 8px 24px -12px rgba(22, 22, 21, 0.08);
+  --vk-shadow-media: 0 24px 60px -24px rgba(22, 22, 21, 0.24);
+  --vk-ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --vk-ease-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --vk-ease-slide: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.dark .vk-section,
+html.dark .vk-portal-layer {
+  --vk-canvas: #141210;
+  --vk-wash: #1D1A17;
+  --vk-chip: #28231F;
+  --vk-rule: #322C26;
+  --vk-ink: #F5F2EC;
+  --vk-muted: #ABA399;
+  --vk-faint: #6D665C;
+  --vk-accent: #EAB308;
+  --vk-accent-soft: rgba(234, 179, 8, 0.16);
+  --vk-tulsi: #34D399;
+  --vk-line: rgba(245, 242, 236, 0.1);
+  --vk-line-strong: rgba(245, 242, 236, 0.22);
+  --vk-cta-bg: #F5F2EC;
+  --vk-cta-ink: #12100E;
+  --vk-shadow-pill: 0 12px 32px -12px rgba(0, 0, 0, 0.65), 0 2px 8px -2px rgba(0, 0, 0, 0.35);
+  --vk-shadow-panel: 0 38px 94px -24px rgba(0, 0, 0, 0.72), 0 8px 26px -12px rgba(0, 0, 0, 0.45);
+  --vk-shadow-media: 0 26px 68px -24px rgba(0, 0, 0, 0.68);
+}
+
+.vk-portal-layer {
+  --vk-canvas: #FFFFFF;
+  --vk-wash: #F5F5F2;
+  --vk-chip: #EFEFEB;
+  --vk-rule: #EBEBE7;
+  --vk-ink: #161615;
+  --vk-muted: #6B6B65;
+  --vk-faint: #B2B2AC;
+  --vk-accent: #B45309;
+  --vk-accent-soft: #FEF3C7;
+  --vk-tulsi: #059669;
+  --vk-line: rgba(22, 22, 21, 0.08);
+  --vk-line-strong: rgba(22, 22, 21, 0.18);
+  --vk-cta-bg: #161615;
+  --vk-cta-ink: #FFFFFF;
+  --vk-shadow-pill: 0 10px 28px -12px rgba(22, 22, 21, 0.2), 0 2px 6px -2px rgba(22, 22, 21, 0.06);
+  --vk-shadow-panel: 0 34px 86px -26px rgba(22, 22, 21, 0.3), 0 8px 24px -12px rgba(22, 22, 21, 0.08);
+  --vk-ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --vk-ease-slide: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Open seamless chapter break (zero boxy card borders!) */
+.vk-open-section {
+  position: relative;
+  width: 100%;
+  color: var(--vk-ink);
+  will-change: transform, opacity;
+}
+
+.vk-moment-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--vk-ink);
+}
+.vk-moment-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  background: var(--vk-chip);
+  color: var(--vk-ink);
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Word-by-word masked reveal */
+.vk-mw-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+.vk-mw {
+  display: inline-block;
+  transform: translate3d(0, 112%, 0);
+  opacity: 0;
+  transition: transform 820ms var(--vk-ease-expo), opacity 640ms var(--vk-ease-expo);
+}
+.vk-mw.is-in {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+
+/* Arrow fly-off micro-interaction (exact adamperlis.com mini-card detail) */
+.vk-arrow-slot {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  overflow: hidden;
+  flex: none;
+  color: var(--vk-muted);
+}
+.vk-arrow-slot .vk-arrow-a,
+.vk-arrow-slot .vk-arrow-b {
+  position: absolute;
+  inset: 0;
+  transition: transform 280ms var(--vk-ease-expo), opacity 220ms ease;
+}
+.vk-arrow-slot .vk-arrow-b {
+  transform: translate3d(-110%, 110%, 0);
+  opacity: 0;
+}
+.vk-arrow-card:hover .vk-arrow-a {
+  transform: translate3d(110%, -110%, 0);
+  opacity: 0;
+}
+.vk-arrow-card:hover .vk-arrow-b {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+  color: var(--vk-ink);
+}
+
+/* Travelling spring companion speech */
+.vk-bot-say > span {
+  transition: color 180ms ease-out;
+}
+.vk-bot-say > span.said {
+  color: var(--vk-ink);
+}
+
+/* Subtle staggered text swap animation (260ms-300ms cubic-bezier(0.16,1,0.3,1)) */
+@keyframes vkTextSwap {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+.vk-text-swap {
+  animation: vkTextSwap 280ms var(--vk-ease-expo) backwards;
+}
+.vk-text-swap-2 {
+  animation: vkTextSwap 280ms var(--vk-ease-expo) 45ms backwards;
+}
+
+/* 4-point star twinkle burst on Bindu needle landing (exact twinkle.DklRRJLN.js) */
+@keyframes vkTwinkleBurst {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0) rotate(-30deg);
+  }
+  32% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.08) rotate(15deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0) rotate(82deg);
+  }
+}
+.vk-twinkle {
+  animation: vkTwinkleBurst 540ms var(--vk-ease-expo) forwards;
+}
+
+/* Interactive Sakhi playful 360 spin on click */
+@keyframes vkSakhiSpin {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  35% {
+    transform: scale(1.12) rotate(195deg) translateY(-6px);
+  }
+  70% {
+    transform: scale(0.95) rotate(370deg) translateY(0px);
+  }
+  100% {
+    transform: scale(1) rotate(360deg) translateY(0px);
+  }
+}
+.vk-sakhi-spin {
+  animation: vkSakhiSpin 560ms var(--vk-ease-expo);
+}
+
+/* Bouncing Bindu Manifesto */
+.vk-bindu {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--vk-accent);
+  pointer-events: none;
+  opacity: 0;
+  transform-origin: 50% 80%;
+  will-change: transform, opacity;
+  box-shadow: 0 6px 18px -4px rgba(180, 83, 9, 0.42);
+}
+.vk-lyric-word {
+  display: inline-block;
+  opacity: 0.14;
+  transition: opacity 200ms ease-out;
+}
+.vk-lyric-word.is-lit {
+  opacity: 1;
+}
+
+/* Velocity Train edge mask */
+.vk-train-mask {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 11%, #000 89%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 11%, #000 89%, transparent);
+}
+
+/* Reduced-motion safety */
+@media (prefers-reduced-motion: reduce) {
+  .vk-mw { transform: none !important; opacity: 1 !important; }
+  .vk-lyric-word { opacity: 1 !important; }
+  .vk-bindu { display: none !important; }
+  .vk-reel-clip { clip-path: none !important; }
+  .vk-open-section { opacity: 1 !important; transform: none !important; }
+  .vk-text-swap, .vk-text-swap-2, .vk-twinkle, .vk-sakhi-spin { animation: none !important; }
+}

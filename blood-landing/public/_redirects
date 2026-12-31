@@ -1,0 +1,21 @@
+# Canonical apex enforcement (preserves 100% www link equity at 0ms Edge / 0 Worker CPU)
+https://www.vrindopnishad.in/* https://vrindopnishad.in/:splat 301
+https://vrindopnishad-official.pages.dev/* https://vrindopnishad.in/:splat 301
+
+# Legacy Vrindopnishad deep-link 301 preservation (zero 404 drops from Google Search)
+/hi/lyrics/:slug https://bhav.vrindopnishad.in/pad/:slug 301
+/lyrics/:slug https://bhav.vrindopnishad.in/pad/:slug 301
+/hi/content/:slug https://bhav.vrindopnishad.in/pad/:slug 301
+/content/:slug https://bhav.vrindopnishad.in/pad/:slug 301
+/hi/verse/:slug https://bhav.vrindopnishad.in/pad/:slug 301
+/verse/:slug https://bhav.vrindopnishad.in/pad/:slug 301
+/hi/pada/:slug https://bhav.vrindopnishad.in/pad/:slug 301
+/pada/:slug https://bhav.vrindopnishad.in/pad/:slug 301
+/hi/pad/:slug https://bhav.vrindopnishad.in/pad/:slug 301
+/pad/:slug https://bhav.vrindopnishad.in/pad/:slug 301
+/grantha/* https://path.vrindopnishad.in/grantha/:splat 301
+/granthas/* https://path.vrindopnishad.in/grantha/:splat 301
+/sant/* https://bhav.vrindopnishad.in/sant/:splat 301
+/ritual/* https://bhav.vrindopnishad.in/ritual/:splat 301
+/place/* https://bhav.vrindopnishad.in/place/:splat 301
+/story/* https://bhav.vrindopnishad.in/story/:splat 301

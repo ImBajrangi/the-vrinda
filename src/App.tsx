@@ -197,6 +197,9 @@ const LazyHomeMusicAlbumsShelf = lazy(() =>
 const LazyBotFleetSection = lazy(() =>
   import('./components/common/BotAvatarRoster').then((m) => ({ default: m.BotFleetSection }))
 );
+const LazyKineticSanctuary = lazy(() =>
+  import('./components/kinetic/KineticSanctuary').then((m) => ({ default: m.KineticSanctuary }))
+);
 const LazyLiquidBotSpeedDial = lazy(() =>
   import('./components/common/LiquidBotSpeedDial').then((m) => ({ default: m.LiquidBotSpeedDial }))
 );
@@ -2938,6 +2941,19 @@ export function App({
               {isClientMounted && (
                 <Suspense fallback={null}>
                   <LazyBotFleetSection />
+                </Suspense>
+              )}
+
+              {/* Section 2.8: Kinetic Living Sanctuary (GLSL Optical Carousel, Bouncing Bindu,
+                  Clip-Path Bento Reel, 24h Rotary Ashtayama & Live 4-Mandir IST Dial, Velocity Train,
+                  Spring-Travelling Lalita/Vishakha Duo, & Morph Pill Command Menu) */}
+              {isClientMounted && (
+                <Suspense fallback={null}>
+                  <LazyKineticSanctuary
+                    onSelectTab={handleTabSwitch}
+                    onSelectBook={handleSelectBook}
+                    hasAudioDock={showPlayer}
+                  />
                 </Suspense>
               )}
 

@@ -1,0 +1,5 @@
+Package {
+    name: "vrindopnishad_landing"
+    version: "0.1.0"
+    entry: "vrindopnishad_landing.main"
+}

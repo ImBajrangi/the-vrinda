@@ -1,10 +1,11 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   BookOpen,
   ChevronRight,
   ChevronUp,
   Disc3,
+  ExternalLink,
   Heart,
   Maximize2,
   Moon,
@@ -37,7 +38,12 @@ import { useIndicScript } from '../../hooks/useIndicScript';
 import { transliterateToIndicScript, getIndicScriptStyle } from '../../utils/indicScript';
 import { PUBLISHED_ALBUMS, PUBLISHED_ALBUM_TRACKS } from '../../data/publishedMusicAlbums';
 import { getAlbumBySlugOrId, getPrimaryAlbumForTrack, getTracksForAlbum } from '../../audio/padMusicBridge';
+import { loadVaaniYouTubeCatalog, type VaaniYouTubeCatalog } from './vaaniYouTubeCatalog';
 import type { MusicTrack, PublishedMusicAlbum } from '../../types/music';
+
+const LazyVaaniYouTubeHub = lazy(() =>
+  import('./VaaniYouTubeHub').then((m) => ({ default: m.VaaniYouTubeHub }))
+);
 
 export interface MusicSanctuaryViewProps {
   initialAlbumSlug?: string;
@@ -55,6 +61,7 @@ type BhavCategory =
   | 'lok'
   | 'samaj'
   | 'ambient'
+  | 'youtube'
   | 'favorites';
 
 type SantFilterId =
@@ -165,6 +172,7 @@ const BHAV_CATEGORIES: ReadonlyArray<{ id: BhavCategory; label: string; shortLab
   { id: 'lok', label: 'ब्रज लोक व उत्सव', shortLabel: 'लोक उत्सव' },
   { id: 'samaj', label: 'समाज गायन व स्तोत्र', shortLabel: 'समाज · स्तोत्र' },
   { id: 'ambient', label: 'शांत पठन वाद्य', shortLabel: 'पठन वाद्य' },
+  { id: 'youtube', label: 'YouTube · वीडियो व लाइव', shortLabel: 'YouTube' },
   { id: 'favorites', label: 'सहेजे भजन', shortLabel: 'सहेजे' },
 ];
 
@@ -341,6 +349,37 @@ export const MusicSanctuaryView: React.FC<MusicSanctuaryViewProps> = ({
   const { script: indicScript, tamilSuperscripts } = useIndicScript();
   const indicStyle = getIndicScriptStyle(indicScript);
   const [prahar, setPrahar] = useState<PraharProfile>(DEFAULT_PRAHAR);
+  const [ytCatalog, setYtCatalog] = useState<VaaniYouTubeCatalog | null>(null);
+
+  useEffect(() => {
+    let alive = true;
+    void loadVaaniYouTubeCatalog().then((data) => {
+      if (alive && data) setYtCatalog(data);
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  const ytByTrackId = useMemo(() => {
+    const map = new Map<string, { url: string; label: string; slot?: 'brahma_muhurta' | 'sandhya' }>();
+    if (!ytCatalog) return map;
+    for (const d of ytCatalog.aiVideoDrafts) {
+      if (d.trackId && !map.has(d.trackId)) {
+        map.set(d.trackId, { url: d.youtubeUrl, label: 'YouTube' });
+      }
+    }
+    for (const p of ytCatalog.scheduledPremieres) {
+      if (p.trackId) {
+        map.set(p.trackId, {
+          url: p.youtubeUrl,
+          label: p.slot === 'brahma_muhurta' ? '4:00 AM' : '6:30 PM',
+          slot: p.slot,
+        });
+      }
+    }
+    return map;
+  }, [ytCatalog]);
 
   const [isScrubbing, setIsScrubbing] = useState(false);
   const [scrubPreviewSec, setScrubPreviewSec] = useState<number | null>(null);
@@ -864,7 +903,7 @@ export const MusicSanctuaryView: React.FC<MusicSanctuaryViewProps> = ({
                   <span className="hidden sm:inline">सभी संग्रह</span>
                 </button>
               ) : (
-                category !== 'ambient' && (
+                category !== 'ambient' && category !== 'youtube' && (
                   <button
                     type="button"
                     aria-expanded={filtersOpen}
@@ -941,8 +980,24 @@ export const MusicSanctuaryView: React.FC<MusicSanctuaryViewProps> = ({
             </div>
           )}
 
-          {/* SERENE COMPACT PRAHAR HERO (Home) OR COLLECTION HEADER (Album Detail) */}
-          {!activeAlbum ? (
+          {/* SERENE COMPACT PRAHAR HERO (Home), YOUTUBE HUB, OR COLLECTION HEADER (Album Detail) */}
+          {!activeAlbum && category === 'youtube' ? (
+            <Suspense
+              fallback={
+                <div className="rounded-[24px] squircle-card bg-white dark:bg-[#1E1914] border border-amber-900/10 dark:border-[#362C22] p-6 min-h-[360px] flex flex-col items-center justify-center gap-3">
+                  <IOSSpinner size="md" theme="current" />
+                  <p className="font-serif text-sm text-[#5C4B3B] dark:text-[#C7BBAE]">
+                    YouTube Vaani एवं लाइव संग्रह लोड हो रहा है...
+                  </p>
+                </div>
+              }
+            >
+              <LazyVaaniYouTubeHub
+                onPlayLinkedTrack={(tr) => handlePlayTrack(tr, PUBLISHED_ALBUM_TRACKS)}
+                onSelectAlbum={(slug) => onSelectAlbum(slug)}
+              />
+            </Suspense>
+          ) : !activeAlbum ? (
             <div
               className="rounded-[24px] bg-white dark:bg-[#1E1914] border border-amber-900/10 dark:border-[#362C22] p-3 sm:p-4 grid grid-cols-1 md:grid-cols-[0.92fr_1.08fr] gap-3 sm:gap-4 items-center"
             >
@@ -1071,7 +1126,7 @@ export const MusicSanctuaryView: React.FC<MusicSanctuaryViewProps> = ({
           )}
 
           {/* ON-DEMAND SANT & RAGA FILTER TRAY (Smooth GPU Grid Expand — Relative to Sibling Content) */}
-          {!activeAlbum && category !== 'ambient' && (
+          {!activeAlbum && category !== 'ambient' && category !== 'youtube' && (
             <div
               aria-hidden={!(filtersOpen || activeFilterCount > 0)}
               className={`grid transition-[grid-template-rows,opacity,margin] duration-[260ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
@@ -1248,6 +1303,7 @@ export const MusicSanctuaryView: React.FC<MusicSanctuaryViewProps> = ({
           )}
 
           {/* BREATHABLE DEVOTIONAL TRACKLIST */}
+          {(!(!activeAlbum && category === 'youtube')) && (
           <div className="space-y-2.5">
             <div className="flex items-center justify-between px-1">
               <h2 className="font-rozha text-lg sm:text-xl text-[#1C140D] dark:text-[#F5EFE6]">
@@ -1408,6 +1464,23 @@ export const MusicSanctuaryView: React.FC<MusicSanctuaryViewProps> = ({
                       </button>
 
                       <div className="flex items-center gap-1 shrink-0">
+                        {ytByTrackId.get(track.id) && (
+                          <a
+                            href={ytByTrackId.get(track.id)!.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            title="YouTube पर वीडियो देखें"
+                            aria-label={`YouTube पर देखें: ${track.titleDevanagari}`}
+                            className={`hidden sm:inline-flex items-center gap-1 h-8 px-2.5 rounded-full text-[11px] font-mono font-bold ${
+                              isCurrent
+                                ? 'bg-[#422006]/12 text-[#422006]'
+                                : 'bg-[#FAF6EE] dark:bg-[#28211A] text-amber-800 dark:text-[#FACC15] border border-amber-900/12 dark:border-[#362C22]'
+                            }`}
+                          >
+                            <span>{ytByTrackId.get(track.id)!.label}</span>
+                            <ExternalLink className="w-3 h-3 opacity-80" />
+                          </a>
+                        )}
                         {primaryPadSlug && (
                           <button
                             type="button"
@@ -1452,6 +1525,7 @@ export const MusicSanctuaryView: React.FC<MusicSanctuaryViewProps> = ({
               </div>
             )}
           </div>
+          )}
         </section>
 
         {/* 3. RIGHT STICKY LIVE SING-ALONG & DHYAN PANEL (Desktop >= xl — Independently Scrollable Above Bottom Bar) */}

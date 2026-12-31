@@ -299,7 +299,12 @@ if (!isMainThread) {
       fs.mkdirSync(d, { recursive: true });
     }
 
-    const workerCount = Math.min(8, Math.max(2, (os.cpus()?.length || 4) - 1));
+    const totalMemGb = os.totalmem() / (1024 ** 3);
+    const memCap = totalMemGb <= 8.5 ? 2 : totalMemGb <= 16.5 ? 4 : 8;
+    const envWorkers = Number(process.env.PRERENDER_WORKERS);
+    const workerCount = Number.isFinite(envWorkers) && envWorkers >= 1
+      ? Math.min(8, Math.floor(envWorkers))
+      : Math.min(memCap, Math.max(2, (os.cpus()?.length || 4) - 1));
     const batchSize = Math.ceil(uniqueRoutes.length / workerCount);
     const workerBatches = [];
     for (let i = 0; i < uniqueRoutes.length; i += batchSize) {

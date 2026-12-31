@@ -1,0 +1,32 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+User-agent: Googlebot
+Allow: /
+Allow: /favicon*
+Allow: /android-chrome*
+Allow: /apple-touch-icon*
+Allow: /assets/
+Allow: /images/
+
+User-agent: Googlebot-Image
+Allow: /
+Allow: /assets/
+Allow: /images/
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://vrindopnishad.in/sitemap.xml
+Sitemap: https://vrindopnishad.in/sitemap-main.xml

@@ -1,0 +1,150 @@
+namespace vrindopnishad_landing
+
+/// Canonical hero exhibition slide pairing authentic darshan plates with verified Braj verses.
+pub struct HeroSlide {
+    id: str
+    pole_label: str
+    kicker: str
+    title_dev: str
+    etymology: str
+    verse_line_1: str
+    verse_line_2: str
+    meaning: str
+    source: str
+    cta_label: str
+    cta_url: str
+    image: str
+    image_alt: str
+    object_pos: str
+}
+
+/// Ecosystem portal card supporting flagship featured split tiles and compact bento tiles.
+pub struct Portal {
+    id: str
+    name: str
+    domain_label: str
+    eyebrow: str
+    summary: str
+    url: str
+    image: str
+    image_alt: str
+    object_pos: str
+    featured: bool
+}
+
+/// One daily Ashtayama watch in canonical 24-hour sequence (1..8) with celestial sky hex tint.
+pub struct PraharWatch {
+    seq: u64
+    id: str
+    name_dev: str
+    name_en: str
+    time_range: str
+    start_min: u64
+    end_min: u64
+    sky_hex: str
+    raga: str
+    bhava: str
+    description: str
+    image: str
+    image_alt: str
+    object_pos: str
+}
+
+/// Featured canonical scripture or rasik vani entry with verbatim opening verse.
+pub struct GranthaEntry {
+    id: str
+    title_dev: str
+    title_en: str
+    author: str
+    count_label: str
+    verse_line_1: str
+    verse_line_2: str
+    translit: str
+    meaning: str
+    portal_url: str
+    image: str
+    image_alt: str
+    object_pos: str
+}
+
+/// Plate displayed in the dual opposing kinetic filmstrips and full-focus Lightbox.
+pub struct GalleryItem {
+    id: str
+    title: str
+    subtitle: str
+    row_group: u64
+    image: str
+    image_alt: str
+    object_pos: str
+}
+
+/// Verified Blood ecosystem capability showcased in the Engineering Lab.
+pub struct BloodCap {
+    tag: str
+    title: str
+    pkg_name: str
+    detail: str
+}
+
+/// Verified repository-wide metrics.
+pub struct SiteStats {
+    total_verses: str
+    total_granthas: str
+    total_saints: str
+    total_watches: str
+}
+
+/// Resolves the active Ashtayama watch index (0..7) for a given IST minute-of-day (0..1439).
+pub fn resolve_watch_index(minutes_of_day: u64) -> u64 {
+    let m = minutes_of_day % 1440
+    if m >= 210 && m < 360 { return 0 }
+    if m >= 360 && m < 510 { return 1 }
+    if m >= 510 && m < 630 { return 2 }
+    if m >= 630 && m < 930 { return 3 }
+    if m >= 930 && m < 1020 { return 4 }
+    if m >= 1020 && m < 1110 { return 5 }
+    if m >= 1110 && m < 1230 { return 6 }
+    7
+}
+
+/// Checks sequential completeness (1..8) and non-empty fields on the Ashtayama schedule.
+pub fn validate_watches(watches: [PraharWatch]) -> bool {
+    if watches.len() != 8 { return false }
+    let i: u64 = 0
+    while i < watches.len() {
+        let w = watches[i]
+        if w.seq != i + 1 || w.name_dev.is_empty() || w.sky_hex.is_empty() || w.image.is_empty() {
+            return false
+        }
+        i += 1
+    }
+    true
+}
+
+/// Verifies all 6 portals use allowlisted URLs and carry non-empty copy.
+pub fn validate_portals(portal_list: [Portal]) -> bool {
+    if portal_list.len() != 6 { return false }
+    let i: u64 = 0
+    while i < portal_list.len() {
+        let p = portal_list[i]
+        if p.name.is_empty() || p.summary.is_empty() || !is_safe_url(p.url) {
+            return false
+        }
+        i += 1
+    }
+    true
+}
+
+/// Verifies every gallery filmstrip plate carries an allowlisted asset path and caption.
+pub fn validate_gallery(items: [GalleryItem]) -> bool {
+    if items.len() < 12 { return false }
+    let i: u64 = 0
+    while i < items.len() {
+        let g = items[i]
+        if g.title.is_empty() || !is_safe_url(g.image) {
+            return false
+        }
+        i += 1
+    }
+    true
+}

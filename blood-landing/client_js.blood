@@ -1,0 +1,2118 @@
+namespace vrindopnishad_landing
+
+/// Emits V6 Editorial Kinetic Sanctuary runtime replicating every reverse-engineered
+/// adamperlis.com interaction, easing curve, spring damper, scroll choreography & Web Audio foley:
+/// - Intro terminal typing (45-115ms jitter) + sound toggle + install chimes
+/// - Morphing menu panel with dynamic Menu-button transformOrigin & header drop
+/// - 14 real crisp bot-avatars Sakhis & Sakhas (zero luminous metal) with spring flight (k=190, d=22)
+/// - Word-by-word masked headline reveal, counter rollup, pointer parallax & magnetic CTAs
+/// - Optical 3-panel carousels (01 Real Photography, 02 Rasik Voices) with Copy Shloka spinner lock
+/// - Pinned bouncing-Bindu manifesto with squash-and-stretch parabola
+/// - Full-bleed scroll clip-path Bento Reel + sticky chat pill
+/// - Giant 300svh sticky rotary Ashtayama dial (180 SVG ticks, dual-exp settle 130ms/60ms, haptics)
+/// - Velocity-coupled collection train (36 px/s + clamp(vel,-40,40)*6 lerp 0.06)
+/// - Lazy Web Audio foley + optional 4-string Just-Intonation Tanpura & Bronze Ghanta bell
+pub fn build_js() -> str {
+    r##"(() => {
+  'use strict';
+
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+  const KEYS = {
+    theme: 'vrind_v6_theme',
+    sound: 'vrind_v6_sound',
+    bot: 'vrind_v6_bot'
+  };
+
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (_) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (_) {} }
+
+  let manifest = {};
+  try {
+    const el = document.getElementById('vrind-manifest');
+    if (el) manifest = JSON.parse(el.textContent || '{}');
+  } catch (_) {}
+  const watches = manifest.watches || [];
+  const granthas = manifest.granthas || [];
+  const museum = manifest.museum || [];
+
+  /* ── Authentic Vrindopnisad bot-avatars SVG silhouettes (crisp, zero luminous metal) ── */
+  const BOT_SHAPES = {
+    clover: 'M26.53 22.38A25 25 0 0 1 73.47 22.38A7 7 0 0 0 77.62 26.53A25 25 0 0 1 77.62 73.47A7 7 0 0 0 73.47 77.62A25 25 0 0 1 26.53 77.62A7 7 0 0 0 22.38 73.47A25 25 0 0 1 22.38 26.53A7 7 0 0 0 26.53 22.38Z',
+    flower: 'M31.2 19.82A20.5 20.5 0 0 1 68.8 19.82A5 5 0 0 0 72.9 22.8A20.5 20.5 0 0 1 84.51 58.55A5 5 0 0 0 82.95 63.37A20.5 20.5 0 0 1 52.54 85.47A5 5 0 0 0 47.46 85.47A20.5 20.5 0 0 1 17.05 63.37A5 5 0 0 0 15.49 58.55A20.5 20.5 0 0 1 27.1 22.8A5 5 0 0 0 31.2 19.82Z',
+    star: 'M45.77 9.7A5 5 0 0 1 54.23 9.7L65.02 26.81A4 4 0 0 0 67.42 28.55L87.02 33.53A5 5 0 0 1 89.63 41.57L76.7 57.12A4 4 0 0 0 75.78 59.94L77.11 80.12A5 5 0 0 1 70.26 85.09L51.48 77.59A4 4 0 0 0 48.52 77.59L29.74 85.09A5 5 0 0 1 22.89 80.12L24.22 59.94A4 4 0 0 0 23.3 57.12L10.37 41.57A5 5 0 0 1 12.98 33.53L32.58 28.55A4 4 0 0 0 34.98 26.81L45.77 9.7Z',
+    mech: 'M10 48C10 38.06 18.06 30 28 30H72C81.94 30 90 38.06 90 48V70C90 79.94 81.94 88 72 88H28C18.06 88 10 79.94 10 70ZM3 54C3 51.79 4.79 50 7 50H11V72H7C4.79 72 3 70.21 3 68ZM89 50H93C95.21 50 97 51.79 97 54V68C97 70.21 95.21 72 93 72H89Z',
+    ghost: 'M17 50C17 31.78 31.78 17 50 17C68.22 17 83 31.78 83 50V81.5Q72 93.5 61 81.5Q50 93.5 39 81.5Q28 93.5 17 81.5Z',
+    cat: 'M50 20A36 36 0 1 1 50 92A36 36 0 1 1 50 20ZM24.72 44.64A4.5 4.5 0 0 1 17.35 40.67L20.21 16.66A4.5 4.5 0 0 1 26.86 13.26L42.3 21.83A4.5 4.5 0 0 1 43.02 29.21L24.72 44.64ZM82.65 40.67A4.5 4.5 0 0 1 75.28 44.64L56.98 29.21A4.5 4.5 0 0 1 57.7 21.83L73.14 13.26A4.5 4.5 0 0 1 79.79 16.66L82.65 40.67Z',
+    circle: 'M50 8A42 42 0 1 1 50 92A42 42 0 1 1 50 8Z',
+    hexagon: 'M91.4 45.5A9 9 0 0 1 91.4 54.5L74.6 83.61A9 9 0 0 1 66.8 88.11L33.2 88.11A9 9 0 0 1 25.4 83.61L8.6 54.5A9 9 0 0 1 8.6 45.5L25.4 16.39A9 9 0 0 1 33.2 11.89L66.8 11.89A9 9 0 0 1 74.6 16.39L91.4 45.5Z',
+    square: 'M50 7C78 7 93 18 93 50C93 82 78 93 50 93C22 93 7 82 7 50C7 18 22 7 50 7Z',
+    triangle: 'M38.75 27.43A13 13 0 0 1 61.25 27.43L82.7 64.49A13 13 0 0 1 71.45 84L28.55 84A13 13 0 0 1 17.3 64.49L38.75 27.43Z',
+    blob: 'M50 13C72 13 91 27 92 50C93 74 74 90 50 90C27 90 10 73 10 50C10 27 28 13 50 13Z',
+    drop: 'M50 8.5C52.2 8.5 53.4 10.3 56.4 15.2C62.9 25.5 84 44.6 84 61.5C84 80.3 68.8 92 50 92C31.2 92 16 80.3 16 61.5C16 44.6 37.1 25.5 43.6 15.2C46.6 10.3 47.8 8.5 50 8.5Z',
+    droid: 'M16 50C16 38.95 24.95 30 36 30H64C75.05 30 84 38.95 84 50V70C84 81.05 75.05 90 64 90H36C24.95 90 16 81.05 16 70ZM4 62A7 7 0 1 1 18 62A7 7 0 1 1 4 62ZM82 62A7 7 0 1 1 96 62A7 7 0 1 1 82 62Z',
+    pebble: 'M50 18C73 18 93 30 93 52C93 72 72 82 48 82C25 82 9 72 9 50C9 31 27 18 50 18Z'
+  };
+  const BOT_PARTS = {
+    droid: 'M47.5 14H52.5V32H47.5ZM43 11A7 7 0 1 1 57 11A7 7 0 1 1 43 11Z',
+    mech: 'M19.5 32L24.5 32L17 13L12 13ZM75.5 32L80.5 32L88 13L83 13ZM10 11.5A4.5 4.5 0 1 1 19 11.5A4.5 4.5 0 1 1 10 11.5ZM81 11.5A4.5 4.5 0 1 1 90 11.5A4.5 4.5 0 1 1 81 11.5Z'
+  };
+  const BOTS = [
+    { id: 'lalita', name: 'Lalita', cat: 'sakhi', role: 'Mangala & Mandirs', type: 'clover', color: '#7EE2A8', fy: 50, mouth: true },
+    { id: 'vishakha', name: 'Vishakha', cat: 'sakhi', role: 'Glossary & Corpus', type: 'flower', color: '#72D8B8', fy: 51, mouth: true },
+    { id: 'chitra', name: 'Chitra', cat: 'sakhi', role: 'Lineages & Katha', type: 'star', color: '#F2DA7A', fy: 53, mouth: false },
+    { id: 'champaka', name: 'Champakalata', cat: 'sakhi', role: 'Ashtayama Watch', type: 'mech', color: '#B3C7DF', fy: 59, mouth: false },
+    { id: 'tungavidya', name: 'Tungavidya', cat: 'sakhi', role: 'Raga & Padavali', type: 'ghost', color: '#ECE8F8', fy: 49, mouth: true },
+    { id: 'indulekha', name: 'Indulekha', cat: 'sakhi', role: 'Parikrama & Dham', type: 'cat', color: '#F0AE81', fy: 58, mouth: true },
+    { id: 'rangadevi', name: 'Rangadevi', cat: 'sakhi', role: 'Utsav & Rajbhog', type: 'circle', color: '#C5AEF9', fy: 50, mouth: false },
+    { id: 'sudevi', name: 'Sudevi', cat: 'sakhi', role: 'Panchang Tithi', type: 'hexagon', color: '#F29898', fy: 50, mouth: false },
+    { id: 'subal', name: 'Subal', cat: 'sakha', role: 'Mahagranths', type: 'square', color: '#7DCDFF', fy: 50, mouth: true },
+    { id: 'madhumangal', name: 'Madhumangal', cat: 'sakha', role: 'Stotra & Upasana', type: 'triangle', color: '#E397FA', fy: 60, mouth: false },
+    { id: 'shridama', name: 'Shridama', cat: 'sakha', role: 'Goshala & Prakriti', type: 'blob', color: '#72DD99', fy: 50, mouth: true },
+    { id: 'vasudama', name: 'Vasudama', cat: 'sakha', role: 'Yamuna & Kunds', type: 'drop', color: '#64DFD5', fy: 60, mouth: true },
+    { id: 'lavanga', name: 'Lavanga', cat: 'sakha', role: 'Audio & Ragas', type: 'droid', color: '#D7DDEA', fy: 60, mouth: true },
+    { id: 'stokakrishna', name: 'Stoka-Krishna', cat: 'sakha', role: 'Sadhana & Privacy', type: 'pebble', color: '#B4CD98', fy: 50, mouth: false }
+  ];
+
+  function botSvgMarkup(bot) {
+    const body = BOT_SHAPES[bot.type] || BOT_SHAPES.circle;
+    const parts = BOT_PARTS[bot.type] ? '<path d="' + BOT_PARTS[bot.type] + '" fill="' + bot.color + '" stroke="rgba(30,26,51,0.16)" stroke-width="1.2"/>' : '';
+    const ey = bot.fy - 3;
+    const my = bot.fy + 11;
+    const mouth = bot.mouth
+      ? '<path class="bot-mouth" d="M43.5 ' + my + ' Q50 ' + (my + 6.5) + ' 56.5 ' + my + '" fill="none" stroke="#1E1A33" stroke-width="3.2" stroke-linecap="round"/>'
+      : '';
+    return parts
+      + '<path d="' + body + '" fill="' + bot.color + '" stroke="rgba(30,26,51,0.14)" stroke-width="1.2"/>'
+      + '<g class="eye-group">'
+      + '<g class="eye-open"><ellipse cx="39" cy="' + ey + '" rx="4.2" ry="6" fill="#1E1A33"/><ellipse cx="61" cy="' + ey + '" rx="4.2" ry="6" fill="#1E1A33"/><circle cx="40.4" cy="' + (ey - 2) + '" r="1.4" fill="#FFFFFF"/><circle cx="62.4" cy="' + (ey - 2) + '" r="1.4" fill="#FFFFFF"/></g>'
+      + '<g class="eye-closed" stroke="#1E1A33" stroke-width="3" stroke-linecap="round" fill="none"><path d="M34 ' + ey + ' Q39 ' + (ey + 3.5) + ' 44 ' + ey + '"/><path d="M56 ' + ey + ' Q61 ' + (ey + 3.5) + ' 66 ' + ey + '"/></g>'
+      + mouth
+      + '</g>';
+  }
+
+  let activeBotId = lsGet(KEYS.bot) || 'lalita';
+  if (!BOTS.some(b => b.id === activeBotId)) activeBotId = 'lalita';
+  const mainBotSvg = document.getElementById('bot-svg');
+  const vishakhaSlot = document.getElementById('vishakha-slot');
+  function paintActiveBot() {
+    const b = BOTS.find(x => x.id === activeBotId) || BOTS[0];
+    if (mainBotSvg) mainBotSvg.innerHTML = botSvgMarkup(b);
+  }
+  paintActiveBot();
+  if (vishakhaSlot) {
+    const v = BOTS[1];
+    vishakhaSlot.innerHTML = '<svg class="bot-svg" viewBox="0 0 100 100" aria-hidden="true">' + botSvgMarkup(v) + '</svg>';
+  }
+  const exploreCollage = document.getElementById('explore-bot-collage');
+  if (exploreCollage) {
+    exploreCollage.innerHTML = BOTS.slice(0, 8).map(b => '<svg viewBox="0 0 100 100">' + botSvgMarkup(b) + '</svg>').join('');
+  }
+
+  /* ── Web Audio Foley & Tanpura/Bell Engine (sfx.Ek867b7k.js exact architecture) ── */
+  let audioCtx = null;
+  let masterGain = null;
+  let noiseBuf = null;
+  let soundOn = lsGet(KEYS.sound) !== '0';
+  const CHIME_HZ = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.51];
+
+  function ensureAudio() {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      audioCtx = new AC();
+      masterGain = audioCtx.createGain();
+      masterGain.gain.value = 0.5;
+      masterGain.connect(audioCtx.destination);
+      noiseBuf = audioCtx.createBuffer(1, audioCtx.sampleRate, audioCtx.sampleRate);
+      const ch = noiseBuf.getChannelData(0);
+      for (let i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1;
+    }
+    if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+    return audioCtx;
+  }
+  function liveAudio() {
+    if (!soundOn) return null;
+    const c = ensureAudio();
+    return c && c.state === 'running' ? c : null;
+  }
+  function env(c, peak, atk, rel, t0) {
+    const g = c.createGain();
+    g.gain.setValueAtTime(1e-4, t0);
+    g.gain.exponentialRampToValueAtTime(peak, t0 + atk);
+    g.gain.exponentialRampToValueAtTime(1e-4, t0 + atk + rel);
+    g.connect(masterGain);
+    return g;
+  }
+  function sfxKey() {
+    const c = liveAudio(); if (!c) return;
+    const t = c.currentTime;
+    const src = c.createBufferSource(); src.buffer = noiseBuf;
+    const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2600 + Math.random() * 1400; bp.Q.value = 1.5;
+    src.connect(bp).connect(env(c, 0.14, 0.002, 0.025, t));
+    src.start(t, Math.random() * 0.4, 0.035);
+  }
+  function sfxTick() {
+    const c = liveAudio(); if (!c) return;
+    const t = c.currentTime;
+    const o = c.createOscillator(); o.type = 'sine'; o.frequency.setValueAtTime(1760, t);
+    o.frequency.exponentialRampToValueAtTime(2200, t + 0.04);
+    o.connect(env(c, 0.045, 0.002, 0.045, t));
+    o.start(t); o.stop(t + 0.06);
+  }
+  function sfxChime(idx) {
+    const c = liveAudio(); if (!c) return;
+    const t = c.currentTime;
+    const o = c.createOscillator(); o.type = 'triangle'; o.frequency.value = CHIME_HZ[idx % CHIME_HZ.length];
+    o.connect(env(c, 0.08, 0.004, 0.1, t));
+    o.start(t); o.stop(t + 0.13);
+  }
+  function sfxSparkle() {
+    const c = liveAudio(); if (!c) return;
+    const t = c.currentTime;
+    [1318.51, 1567.98, 2093].forEach((hz, i) => {
+      const o = c.createOscillator(); o.type = 'sine'; o.frequency.value = hz;
+      o.connect(env(c, 0.055, 0.003, 0.18, t + i * 0.045));
+      o.start(t + i * 0.045); o.stop(t + i * 0.045 + 0.22);
+    });
+  }
+  function ringGhanta() {
+    const c = ensureAudio(); if (!c) return;
+    const t = c.currentTime;
+    const parts = [[432, 0.22, 3.4], [864, 0.11, 2.5], [1296, 0.06, 1.9], [1740, 0.035, 1.2]];
+    parts.forEach(([f, p, d]) => {
+      const o = c.createOscillator(); o.type = 'sine'; o.frequency.value = f;
+      o.connect(env(c, p, 0.008, d, t));
+      o.start(t); o.stop(t + d + 0.05);
+    });
+  }
+
+  let tanpuraNodes = null;
+  function toggleTanpura(btn) {
+    const c = ensureAudio(); if (!c) return;
+    if (tanpuraNodes) {
+      const now = c.currentTime;
+      tanpuraNodes.gain.gain.exponentialRampToValueAtTime(1e-4, now + 0.45);
+      const old = tanpuraNodes;
+      setTimeout(() => { old.oscs.forEach(o => { try { o.stop(); } catch (_) {} }); old.gain.disconnect(); }, 500);
+      tanpuraNodes = null;
+      btn.setAttribute('aria-pressed', 'false');
+      btn.textContent = 'Play Tanpura (C#)';
+      return;
+    }
+    const g = c.createGain();
+    g.gain.setValueAtTime(1e-4, c.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.11, c.currentTime + 0.9);
+    g.connect(masterGain);
+    const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 680;
+    lp.connect(g);
+    const base = 138.59; // C#3
+    const ratios = [1.5, 2.0, 2.0, 1.0]; // Pa Sa Sa sa
+    const oscs = ratios.map((r, idx) => {
+      const o = c.createOscillator(); o.type = idx % 2 ? 'triangle' : 'sawtooth';
+      o.frequency.value = base * r;
+      const og = c.createGain(); og.gain.value = idx === 3 ? 0.45 : 0.22;
+      o.connect(og).connect(lp);
+      o.start();
+      return o;
+    });
+    tanpuraNodes = { gain: g, oscs };
+    btn.setAttribute('aria-pressed', 'true');
+    btn.textContent = 'Stop Tanpura ♪';
+  }
+
+  /* ── Sliding Segmented Indicator Helper (transform + width, ResizeObserver) ── */
+  const segSyncers = [];
+  document.querySelectorAll('[data-seg-group]').forEach(group => {
+    const slider = group.querySelector('.seg-slider');
+    if (!slider) return;
+    const sync = () => {
+      const act = group.querySelector('.seg-btn[aria-pressed="true"], .seg-btn[aria-selected="true"]');
+      if (!act || !act.offsetWidth) return;
+      slider.style.width = act.offsetWidth + 'px';
+      slider.style.transform = 'translate3d(' + act.offsetLeft + 'px, 0, 0)';
+    };
+    if (typeof ResizeObserver !== 'undefined') new ResizeObserver(sync).observe(group);
+    segSyncers.push(sync);
+    requestAnimationFrame(sync);
+    setTimeout(sync, 200);
+  });
+
+  function syncSoundUI() {
+    const hdrBtn = document.getElementById('hdr-sound');
+    if (hdrBtn) {
+      hdrBtn.setAttribute('data-sound-state', soundOn ? 'on' : 'off');
+      hdrBtn.setAttribute('aria-pressed', String(soundOn));
+    }
+    document.querySelectorAll('[data-sound-choice]').forEach(b => {
+      b.setAttribute('aria-pressed', String((b.dataset.soundChoice === 'on') === soundOn));
+    });
+    segSyncers.forEach(s => s());
+  }
+  syncSoundUI();
+
+  document.getElementById('hdr-sound')?.addEventListener('click', () => {
+    soundOn = !soundOn; lsSet(KEYS.sound, soundOn ? '1' : '0'); syncSoundUI();
+    if (soundOn) { ensureAudio(); sfxTick(); }
+  });
+  document.querySelectorAll('[data-sound-choice]').forEach(b => {
+    b.addEventListener('click', (e) => {
+      e.stopPropagation();
+      soundOn = b.dataset.soundChoice === 'on';
+      lsSet(KEYS.sound, soundOn ? '1' : '0');
+      syncSoundUI();
+      if (soundOn) { ensureAudio(); sfxSparkle(); }
+    });
+  });
+  document.querySelectorAll('[data-hover-tick]').forEach(el => {
+    el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') sfxTick(); });
+  });
+  document.getElementById('hero-ghanta-btn')?.addEventListener('click', () => ringGhanta());
+  const tanpuraBtn = document.getElementById('closing-tanpura-btn');
+  if (tanpuraBtn) tanpuraBtn.addEventListener('click', () => toggleTanpura(tanpuraBtn));
+
+  /* ── Theme Toggle (CSS variables only) ── */
+  function applyTheme(mode) {
+    const d = document.documentElement;
+    d.classList.toggle('dark', mode === 'dark');
+    d.classList.toggle('light', mode !== 'dark');
+    lsSet(KEYS.theme, mode);
+    document.querySelectorAll('[data-theme-choice]').forEach(b => {
+      b.setAttribute('aria-pressed', String(b.dataset.themeChoice === mode));
+    });
+    segSyncers.forEach(s => s());
+  }
+  applyTheme(lsGet(KEYS.theme) === 'dark' ? 'dark' : 'light');
+  document.querySelectorAll('[data-theme-choice]').forEach(b => {
+    b.addEventListener('click', () => applyTheme(b.dataset.themeChoice || 'light'));
+  });
+
+  /* ── Word-by-word masked headline reveal ── */
+  function revealHeroWords() {
+    document.querySelectorAll('[data-motion-text]').forEach(el => {
+      if (el.dataset.splitDone) return;
+      el.dataset.splitDone = '1';
+      let delay = 0;
+      const walk = (node) => {
+        if (node.nodeType === 3) {
+          const text = node.textContent || '';
+          if (!text.trim()) return;
+          const frag = document.createDocumentFragment();
+          text.split(/(\s+)/).forEach(part => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+            const mask = document.createElement('span'); mask.className = 'mw-mask';
+            const inner = document.createElement('span'); inner.className = 'mw';
+            inner.style.transitionDelay = (delay * 45) + 'ms';
+            inner.textContent = part;
+            delay++;
+            mask.appendChild(inner);
+            frag.appendChild(mask);
+          });
+          node.replaceWith(frag);
+        } else if (node.nodeType === 1) {
+          [...node.childNodes].forEach(walk);
+        }
+      };
+      walk(el);
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        el.querySelectorAll('.mw').forEach(w => w.classList.add('is-in'));
+      }));
+    });
+    runCounters();
+  }
+
+  /* ── Counter Rollup (power3.out 1400ms, tabular-nums) ── */
+  let countersRan = false;
+  function runCounters() {
+    if (countersRan || reduced) return;
+    countersRan = true;
+    document.querySelectorAll('[data-count]').forEach((el, idx) => {
+      const target = Number(el.dataset.count || 0);
+      const suffix = el.dataset.suffix || '';
+      const t0 = performance.now() + idx * 60;
+      const dur = 1350;
+      const step = (now) => {
+        const p = Math.max(0, Math.min(1, (now - t0) / dur));
+        const eased = 1 - Math.pow(1 - p, 3);
+        const val = Math.round(target * eased);
+        el.textContent = (target < 10 ? String(val).padStart(2, '0') : val.toLocaleString('en-US')) + suffix;
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+  }
+
+  /* ── Intro Terminal Boot Sequence (45-115ms jitter, chimes, smooth handoff) ── */
+  const introEl = document.getElementById('intro-overlay');
+  const introTyped = document.getElementById('intro-typed');
+  const introLines = [...document.querySelectorAll('#intro-lines li')];
+  const introAct = document.getElementById('intro-action-row');
+  const introRunBtn = document.getElementById('intro-run-btn');
+  const introSkip = document.getElementById('intro-skip');
+  let introState = 'idle';
+
+  function finishIntro() {
+    if (introState === 'done') return;
+    introState = 'done';
+    lsSet('vrind_intro_seen', '1');
+    document.documentElement.dataset.introDone = '1';
+    if (!introEl) { revealHeroWords(); return; }
+    revealHeroWords();
+    introEl.classList.add('is-leaving');
+    setTimeout(() => {
+      document.documentElement.classList.remove('intro-on');
+      introEl.remove();
+      startBotEngine();
+    }, reduced ? 0 : 420);
+  }
+
+  function runIntroLines() {
+    if (introState === 'running' || introState === 'done') return;
+    introState = 'running';
+    ensureAudio();
+    if (introTyped) introTyped.textContent = introTyped.dataset.cmd || '';
+    introLines.forEach((li, i) => {
+      const wait = i < 4 ? i * 115 : 520 + (i - 4) * 190;
+      setTimeout(() => {
+        if (introState !== 'running') return;
+        li.classList.add('is-on');
+        if (i < 4) sfxChime(i); else sfxSparkle();
+      }, wait);
+    });
+    setTimeout(finishIntro, 1320);
+  }
+
+  if (introEl && document.documentElement.classList.contains('intro-on') && !reduced) {
+    introState = 'typing';
+    const cmd = introTyped?.dataset.cmd || '';
+    let ci = 0;
+    const typeNext = () => {
+      if (introState !== 'typing') return;
+      if (introTyped) introTyped.textContent = cmd.slice(0, ++ci);
+      sfxKey();
+      if (ci < cmd.length) {
+        setTimeout(typeNext, 40 + Math.random() * 62);
+      } else {
+        introState = 'ready';
+        introAct?.classList.add('is-ready');
+      }
+    };
+    setTimeout(typeNext, 340);
+    introRunBtn?.addEventListener('click', (e) => { e.stopPropagation(); runIntroLines(); });
+    document.getElementById('intro-card')?.addEventListener('click', () => runIntroLines());
+    introSkip?.addEventListener('click', () => finishIntro());
+    window.addEventListener('keydown', (e) => {
+      if (introState === 'done') return;
+      if (e.key === 'Escape') finishIntro();
+      if (e.key === 'Enter') runIntroLines();
+    });
+  } else {
+    document.documentElement.dataset.introDone = '1';
+    document.documentElement.classList.remove('intro-on');
+    introEl?.remove();
+    revealHeroWords();
+  }
+
+  document.getElementById('replay-intro-btn')?.addEventListener('click', () => {
+    try { localStorage.removeItem('vrind_intro_seen'); } catch (_) {}
+    window.location.href = window.location.pathname;
+  });
+
+  /* ── Morphing Full-Card Menu (transformOrigin anchored to Menu button!) ── */
+  const hdr = document.getElementById('site-header');
+  const menuToggle = document.getElementById('menu-toggle');
+  const menuLabel = document.getElementById('menu-label');
+  const menuOverlay = document.getElementById('site-menu');
+  const menuPanel = document.getElementById('menu-panel');
+  const menuItems = [...document.querySelectorAll('.menu-list li')];
+  let menuOpen = false;
+
+  function setMenu(open) {
+    if (open === menuOpen || !hdr || !menuToggle || !menuOverlay || !menuPanel) return;
+    menuOpen = open;
+    menuToggle.setAttribute('aria-expanded', String(open));
+    hdr.setAttribute('data-menu', open ? 'open' : 'closed');
+    if (menuLabel) menuLabel.textContent = open ? 'Close' : 'Menu';
+    const r = menuToggle.getBoundingClientRect();
+    const ox = (r.left + r.width / 2 - 16) + 'px';
+    menuPanel.style.transformOrigin = ox + ' 0px';
+
+    if (open) {
+      menuOverlay.hidden = false;
+      menuItems.forEach((li, i) => { li.style.transitionDelay = (80 + i * 36) + 'ms'; });
+      const dropY = Math.max(0, 32);
+      hdr.style.transform = 'translate3d(0, ' + dropY + 'px, 0)';
+      requestAnimationFrame(() => {
+        menuOverlay.classList.add('is-open');
+        segSyncers.forEach(s => s());
+      });
+      document.documentElement.setAttribute('data-menu-open', '1');
+    } else {
+      menuItems.forEach(li => { li.style.transitionDelay = '0ms'; });
+      menuOverlay.classList.remove('is-open');
+      hdr.style.transform = 'translate3d(0, 0, 0)';
+      document.documentElement.removeAttribute('data-menu-open');
+      setTimeout(() => { if (!menuOpen) menuOverlay.hidden = true; }, 340);
+    }
+  }
+  menuToggle?.addEventListener('click', () => setMenu(!menuOpen));
+  menuOverlay?.addEventListener('click', (e) => {
+    if (e.target === menuOverlay) setMenu(false);
+    const a = e.target.closest('a[href^="#"]');
+    if (a) setMenu(false);
+  });
+  document.getElementById('hdr-home')?.addEventListener('click', (e) => {
+    const href = e.currentTarget?.getAttribute('href') || '';
+    if (href === '#top' || href === '#') {
+      e.preventDefault();
+      setMenu(false);
+      window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+    }
+  });
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menuOpen) { setMenu(false); menuToggle?.focus(); }
+  });
+
+  /* ── Spring-Physics Travelling Bot Companion (k=190, d=22; eye tracking, blink, word highlight) ── */
+  const botEl = document.getElementById('bot-companion');
+  const botBtn = document.getElementById('bot-btn');
+  const seats = [...document.querySelectorAll('[data-waypoint]')].map(sec => ({
+    wp: sec.dataset.waypoint,
+    el: sec,
+    spot: sec.querySelector('[data-bot-spot]'),
+    say: sec.querySelector('[data-bot-say]')
+  })).filter(s => s.spot);
+
+  // Split every speech line into per-word spans for progressive lighting
+  seats.forEach(s => {
+    if (!s.say || s.say.dataset.split) return;
+    s.say.dataset.split = '1';
+    const raw = s.say.textContent || '';
+    s.say.innerHTML = raw.split(' ').map(w => '<span>' + w.replace(/</g, '&lt;') + '</span>').join(' ');
+  });
+
+  let spokenWp = '';
+  let speakTimers = [];
+  function speakAt(seat) {
+    if (!seat || !seat.say || seat.wp === spokenWp) return;
+    spokenWp = seat.wp;
+    speakTimers.forEach(clearTimeout);
+    speakTimers = [];
+    const words = [...seat.say.querySelectorAll('span')];
+    words.forEach(w => w.classList.remove('said'));
+    if (reduced) { words.forEach(w => w.classList.add('said')); return; }
+    mainBotSvg?.classList.add('is-talking');
+    words.forEach((w, i) => {
+      speakTimers.push(setTimeout(() => w.classList.add('said'), i * 115));
+    });
+    speakTimers.push(setTimeout(() => mainBotSvg?.classList.remove('is-talking'), words.length * 115 + 160));
+  }
+
+  let botStarted = false;
+  const spring = { x: window.innerWidth * 0.72, y: 120, s: 58, vx: 0, vy: 0, vs: 0 };
+  let lastSeatKey = '';
+  let idleAt = performance.now();
+
+  function pickBotTarget() {
+    if (menuOpen) {
+      const slot = document.getElementById('menu-bot-slot');
+      if (slot) {
+        const r = slot.getBoundingClientRect();
+        return { key: 'menu', x: r.left + r.width / 2, y: r.top + r.height / 2, s: 64, seat: null };
+      }
+    }
+    let best = null;
+    let bestDist = Infinity;
+    for (const s of seats) {
+      const r = s.spot.getBoundingClientRect();
+      if (r.width === 0) continue;
+      if (r.top >= 48 && r.bottom <= window.innerHeight - 10) {
+        const d = Math.abs(r.top + r.height / 2 - window.innerHeight * 0.42);
+        if (d < bestDist) { bestDist = d; best = s; }
+      }
+    }
+    if (best) {
+      const r = best.spot.getBoundingClientRect();
+      return { key: best.wp, x: r.left + r.width / 2, y: r.top + r.height / 2, s: Math.min(62, Math.max(46, r.width)), seat: best };
+    }
+    const perch = document.getElementById('hdr-perch');
+    if (perch) {
+      const r = perch.getBoundingClientRect();
+      return { key: 'perch', x: r.left + 20, y: r.top + 20, s: 36, seat: null };
+    }
+    return { key: 'perch', x: window.innerWidth / 2 + 95, y: 32, s: 36, seat: null };
+  }
+
+  let prevTs = performance.now();
+  function botLoop(now) {
+    requestAnimationFrame(botLoop);
+    if (!botEl || !botStarted) return;
+    const dt = Math.min((now - prevTs) / 1000, 1 / 30);
+    prevTs = now;
+    const target = pickBotTarget();
+    document.documentElement.toggleAttribute('data-bot-perched', target.key === 'perch');
+    botEl.classList.toggle('is-menu', target.key === 'menu');
+
+    if (target.key !== lastSeatKey) {
+      lastSeatKey = target.key;
+      if (target.seat) speakAt(target.seat);
+      if (!reduced) spring.vy -= 260; // subtle hop impulse on seat change
+    }
+    if (reduced) {
+      spring.x = target.x; spring.y = target.y; spring.s = target.s;
+    } else {
+      // Exact adamperlis damped spring constants (k=190, d=22 pos; k=120, d=20 scale)
+      spring.vx += ((target.x - spring.x) * 190 - spring.vx * 22) * dt;
+      spring.vy += ((target.y - spring.y) * 190 - spring.vy * 22) * dt;
+      spring.vs += ((target.s - spring.s) * 120 - spring.vs * 20) * dt;
+      spring.x += spring.vx * dt;
+      spring.y += spring.vy * dt;
+      spring.s += spring.vs * dt;
+    }
+    const sc = (spring.s / 72).toFixed(3);
+    botEl.style.transform = 'translate3d(' + (spring.x - 36).toFixed(1) + 'px, ' + (spring.y - 36).toFixed(1) + 'px, 0) scale(' + sc + ')';
+
+    // Gentle idle rest sleep after 45s inactivity
+    mainBotSvg?.classList.toggle('is-sleeping', now - idleAt > 45000);
+  }
+
+  function startBotEngine() {
+    if (botStarted) return;
+    botStarted = true;
+    const init = pickBotTarget();
+    spring.x = init.x; spring.y = init.y; spring.s = init.s;
+    prevTs = performance.now();
+    requestAnimationFrame(botLoop);
+  }
+  if (!document.documentElement.classList.contains('intro-on')) {
+    startBotEngine();
+  }
+
+  // Natural blink loop & subtle eye tracking
+  setInterval(() => {
+    if (!mainBotSvg || document.hidden) return;
+    mainBotSvg.classList.add('is-blinking');
+    setTimeout(() => mainBotSvg?.classList.remove('is-blinking'), 150);
+  }, 4200);
+
+  if (finePointer && !reduced) {
+    window.addEventListener('pointermove', (e) => {
+      idleAt = performance.now();
+      const eg = mainBotSvg?.querySelector('.eye-group');
+      if (eg) {
+        const dx = Math.max(-3.5, Math.min(3.5, (e.clientX - spring.x) / 90));
+        const dy = Math.max(-2.6, Math.min(2.6, (e.clientY - spring.y) / 90));
+        eg.style.transform = 'translate3d(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px, 0)';
+      }
+    }, { passive: true });
+
+    // Magnetic primary buttons (skip hero — hero stays static on hover)
+    document.querySelectorAll('[data-magnetic]').forEach(btn => {
+      const f = Number(btn.dataset.magnetic || 0.18);
+      btn.addEventListener('pointermove', (e) => {
+        const r = btn.getBoundingClientRect();
+        const x = (e.clientX - r.left - r.width / 2) * f;
+        const y = (e.clientY - r.top - r.height / 2) * f;
+        btn.style.transform = 'translate3d(' + x.toFixed(1) + 'px, ' + y.toFixed(1) + 'px, 0)';
+      });
+      btn.addEventListener('pointerleave', () => { btn.style.transform = 'translate3d(0,0,0)'; });
+    });
+  }
+  ['scroll', 'keydown', 'touchstart'].forEach(ev => window.addEventListener(ev, () => { idleAt = performance.now(); }, { passive: true }));
+
+  /* ── 14-Bot Fleet Drawer (with sliding matte category filter) ── */
+  const drawer = document.getElementById('bot-drawer');
+  const botGrid = document.getElementById('bot-grid');
+  let botCat = 'all';
+
+  function renderBotGrid() {
+    if (!botGrid) return;
+    const list = botCat === 'all' ? BOTS : BOTS.filter(b => b.cat === botCat);
+    botGrid.innerHTML = list.map(b => (
+      '<button type="button" class="bot-tile ' + (b.id === activeBotId ? 'is-selected' : '') + '" data-pick-bot="' + b.id + '">'
+      + '<svg viewBox="0 0 100 100" aria-hidden="true">' + botSvgMarkup(b) + '</svg>'
+      + '<strong>' + b.name + '</strong>'
+      + '<span>' + b.role + '</span>'
+      + '</button>'
+    )).join('');
+    botGrid.querySelectorAll('[data-pick-bot]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeBotId = btn.dataset.pickBot || 'lalita';
+        lsSet(KEYS.bot, activeBotId);
+        paintActiveBot();
+        renderBotGrid();
+        sfxSparkle();
+        closeDrawer();
+      });
+    });
+  }
+  function openDrawer() {
+    if (!drawer) return;
+    setMenu(false);
+    renderBotGrid();
+    drawer.hidden = false;
+    requestAnimationFrame(() => { drawer.classList.add('is-open'); segSyncers.forEach(s => s()); });
+  }
+  function closeDrawer() {
+    if (!drawer) return;
+    drawer.classList.remove('is-open');
+    setTimeout(() => { drawer.hidden = true; }, 260);
+  }
+  botBtn?.addEventListener('click', openDrawer);
+  document.getElementById('open-fleet-btn')?.addEventListener('click', openDrawer);
+  document.getElementById('explore-bots-card')?.addEventListener('click', openDrawer);
+  document.getElementById('closing-bots-btn')?.addEventListener('click', openDrawer);
+  document.getElementById('menu-open-bots')?.addEventListener('click', openDrawer);
+  document.getElementById('bot-drawer-close')?.addEventListener('click', closeDrawer);
+  drawer?.addEventListener('click', (e) => { if (e.target === drawer) closeDrawer(); });
+  document.querySelectorAll('[data-bot-cat]').forEach(b => {
+    b.addEventListener('click', () => {
+      botCat = b.dataset.botCat || 'all';
+      document.querySelectorAll('[data-bot-cat]').forEach(x => x.setAttribute('aria-selected', String(x === b)));
+      segSyncers.forEach(s => s());
+      renderBotGrid();
+    });
+  });
+
+  /* ── Buttery Lenis-Grade Smooth Wheel Inertia (1:1 trackpad travel, zero fighting!) ── */
+  const coarsePointer = window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+  let smoothEasing = false;
+  let smoothCurY = window.scrollY;
+  let smoothTargetY = window.scrollY;
+  let smoothLastWrittenY = window.scrollY;
+  let lenisVel = 0;
+  let smoothPrevTs = performance.now();
+
+  function maxScrollY() {
+    return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+  }
+  function scrollToSmooth(y) {
+    const clamped = Math.max(0, Math.min(maxScrollY(), y));
+    if (reduced || coarsePointer) {
+      window.scrollTo({ top: clamped, behavior: reduced ? 'auto' : 'smooth' });
+      return;
+    }
+    smoothCurY = smoothLastWrittenY = window.scrollY;
+    smoothTargetY = clamped;
+    smoothEasing = true;
+  }
+  function hasScrollableParent(el, dy) {
+    let n = el && el.nodeType === 1 ? el : null;
+    while (n && n !== document.body && n !== document.documentElement) {
+      const st = getComputedStyle(n);
+      if ((st.overflowY === 'auto' || st.overflowY === 'scroll') && n.scrollHeight > n.clientHeight + 2) {
+        if ((dy < 0 && n.scrollTop > 1) || (dy > 0 && n.scrollTop + n.clientHeight < n.scrollHeight - 1)) return true;
+      }
+      n = n.parentElement;
+    }
+    return false;
+  }
+  // Route internal anchor clicks through buttery smooth scroll too
+  document.addEventListener('click', (e) => {
+    const a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    const id = (a.getAttribute('href') || '').slice(1);
+    if (!id) return;
+    const target = document.getElementById(id);
+    if (target) {
+      e.preventDefault();
+      scrollToSmooth(target.getBoundingClientRect().top + window.scrollY - 24);
+    }
+  });
+  if (!reduced && !coarsePointer) {
+    window.addEventListener('wheel', (e) => {
+      if (e.ctrlKey || e.metaKey) return;
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 2) return;
+      if (menuOpen || (drawer && !drawer.hidden) || (lb && !lb.hidden)) return;
+      if (hasScrollableParent(e.target, e.deltaY)) return;
+      e.preventDefault();
+      const mult = e.deltaMode === 1 ? 24 : e.deltaMode === 2 ? window.innerHeight * 0.85 : 1;
+      const dy = e.deltaY * mult * 1.0;
+      if (!smoothEasing) {
+        smoothCurY = window.scrollY;
+        smoothTargetY = window.scrollY;
+        smoothLastWrittenY = window.scrollY;
+        smoothEasing = true;
+      }
+      smoothTargetY = Math.max(0, Math.min(maxScrollY(), smoothTargetY + dy));
+    }, { passive: false });
+    window.addEventListener('scroll', () => {
+      const sy = window.scrollY;
+      // Ignore async scroll events from our own scrollTo({ behavior: 'instant' });
+      // only yield if scrollbar drag / external scrollTo jumped > 28px away!
+      if (smoothEasing) {
+        if (Math.abs(sy - smoothLastWrittenY) > 28) {
+          smoothEasing = false;
+          smoothCurY = smoothTargetY = smoothLastWrittenY = sy;
+          lenisVel = 0;
+        }
+        return;
+      }
+      smoothCurY = smoothTargetY = smoothLastWrittenY = sy;
+    }, { passive: true });
+    window.addEventListener('keydown', () => {
+      if (smoothEasing) {
+        smoothEasing = false;
+        smoothCurY = smoothTargetY = smoothLastWrittenY = window.scrollY;
+        lenisVel = 0;
+      }
+    }, { passive: true });
+    function smoothTick(now) {
+      requestAnimationFrame(smoothTick);
+      const dt = Math.min(0.05, Math.max(0.001, (now - smoothPrevTs) / 1000));
+      smoothPrevTs = now;
+      if (!smoothEasing || document.hidden) {
+        lenisVel *= Math.pow(0.84, dt * 60);
+        if (Math.abs(lenisVel) < 0.01) lenisVel = 0;
+        return;
+      }
+      const max = maxScrollY();
+      if (smoothTargetY > max) smoothTargetY = max;
+      if (smoothTargetY < 0) smoothTargetY = 0;
+      const diff = smoothTargetY - smoothCurY;
+      if (Math.abs(diff) > 0.4) {
+        const k = 1 - Math.pow(1 - 0.09, dt * 60);
+        const step = diff * k;
+        smoothCurY += step;
+        lenisVel = step / (dt * 60);
+        smoothLastWrittenY = smoothCurY;
+        window.scrollTo({ top: smoothCurY, behavior: 'instant' });
+      } else {
+        smoothCurY = smoothTargetY;
+        smoothLastWrittenY = smoothCurY;
+        window.scrollTo({ top: smoothCurY, behavior: 'instant' });
+        smoothEasing = false;
+        lenisVel = 0;
+      }
+    }
+    requestAnimationFrame(smoothTick);
+  }
+
+  /* ── True 2-Pass WebGL1 Curved-Ribbon & Luminous Side-Edge Glass Engine (engine.B48XLon6.js) ── */
+  const GL_CARD_VS = `
+attribute vec2 aPos; attribute vec2 aUv;
+uniform vec2 uRes; uniform vec2 uCenter; uniform vec2 uSize; uniform float uTurn; uniform float uFocal;
+varying vec2 vUv;
+void main() {
+  vUv = aUv;
+  vec2 p = aPos * uSize;
+  float z = p.x * sin(uTurn);
+  float k = uFocal / max(0.25, uFocal - z);
+  vec2 warped = vec2(p.x * cos(uTurn) * k, p.y * k) + uCenter;
+  gl_Position = vec4(warped / (uRes * 0.5), 0.0, 1.0);
+}`;
+  const GL_CARD_FS = `
+precision highp float; varying vec2 vUv;
+uniform sampler2D uMap; uniform float uHasMap; uniform vec2 uSize; uniform float uRadius;
+uniform vec2 uCover; uniform vec3 uPlaceholder; uniform vec3 uBack;
+float sdRoundBox(vec2 p, vec2 b, float r) { vec2 q = abs(p) - b + r; return min(max(q.x, q.y), 0.0) + length(max(q, 0.0)) - r; }
+void main() {
+  vec2 p = (vUv - 0.5) * uSize;
+  float a = clamp(0.5 - sdRoundBox(p, uSize * 0.5, uRadius), 0.0, 1.0);
+  if (a <= 0.0) discard;
+  vec2 uv = clamp((vUv - 0.5) * uCover + 0.5, 0.001, 0.999);
+  vec4 t = texture2D(uMap, uv);
+  gl_FragColor = vec4(uHasMap > 0.5 ? mix(uBack, t.rgb, t.a) : uPlaceholder, a);
+}`;
+  const GL_LENS_VS = `attribute vec2 aPos; varying vec2 vUv; void main() { vUv = aPos * 0.5 + 0.5; gl_Position = vec4(aPos, 0.0, 1.0); }`;
+  const GL_LENS_FS = `
+precision highp float; varying vec2 vUv;
+uniform sampler2D uTex; uniform float uAspect; uniform float uSizeX; uniform float uSizeY;
+uniform float uDispersion; uniform float uGlow; uniform float uBlueRing; uniform float uRingRadius;
+uniform float uRingWidth; uniform float uShimmer; uniform float uTime; uniform vec3 uBlueColor;
+uniform vec3 uInkRef; uniform float uRimStart; uniform float uRimTangential; uniform float uRimInward;
+uniform float uLensBloom;
+void main() {
+  vec2 center = vec2(0.5, 0.5);
+  vec2 p = vUv - center; p.x *= uAspect;
+  vec2 halfSize = vec2(max(0.05, uSizeX), max(0.05, uSizeY));
+  float dist = length(p / halfSize);
+  if (dist > 1.0) { gl_FragColor = vec4(uInkRef, 1.0); return; }
+  float shapeND = clamp(dist, 0.0, 1.0);
+  float nd = shapeND;
+  vec2 offset = vUv - center;
+  vec2 radialDir = normalize(offset + vec2(1e-6, 0.0));
+  vec2 tangentDir = vec2(-radialDir.y, radialDir.x);
+  float angle = atan(p.y, p.x);
+  float rimStrength = smoothstep(uRimStart, 1.0, nd);
+  float fluidWave = sin(angle * 2.0) * 0.55 + sin(angle) * 0.25;
+  float rScreen = (uSizeX + uSizeY) * 0.5;
+  vec2 baseUV = center + offset + tangentDir * fluidWave * rimStrength * rScreen * (uRimTangential * uLensBloom) - radialDir * rimStrength * rScreen * (uRimInward * uLensBloom);
+  float rimMask = smoothstep(0.55, 1.0, nd);
+  vec2 dispDir = offset * (uDispersion * uLensBloom) * 0.004 * rimMask;
+  vec3 col = vec3(0.0); vec3 caW = vec3(0.0);
+  for (int i = 0; i < 8; i++) {
+    float t = float(i) / 7.0;
+    vec3 s = texture2D(uTex, clamp(baseUV + dispDir * (t - 0.5), 0.001, 0.999)).rgb;
+    vec3 w = vec3(exp(-pow((t - 0.0) / 0.38, 2.0)), exp(-pow((t - 0.5) / 0.38, 2.0)), exp(-pow((t - 1.0) / 0.38, 2.0)));
+    col += s * w; caW += w;
+  }
+  col /= max(caW, vec3(0.001));
+  float dC = shapeND * 0.5;
+  float rW = max(uRingWidth, 0.003);
+  float ring = exp(-pow((dC - uRingRadius) / rW, 2.0)) * (uBlueRing * uLensBloom) * (uGlow / 17.0) * 1.8;
+  if (uShimmer > 0.5) ring *= sin(angle * 12.0 + uTime * 3.5) * 0.12 + 0.88;
+  float ringAura = exp(-pow((dC - uRingRadius) / (rW * 6.0), 2.0)) * 0.28 * (uBlueRing * uLensBloom) * (uGlow / 17.0);
+  vec3 off = abs(col - uInkRef);
+  float onContent = smoothstep(0.03, 0.35, max(off.r, max(off.g, off.b)));
+  float aura = (ring + ringAura) * onContent;
+  float lum = dot(col, vec3(0.299, 0.587, 0.114));
+  vec3 addGlow = col + uBlueColor * aura;
+  vec3 brightGlass = mix(col, uBlueColor * 0.95 + vec3(0.22, 0.35, 0.42), clamp(aura * 0.26, 0.0, 0.42)) + uBlueColor * aura * 0.45;
+  col = mix(addGlow, brightGlass, smoothstep(0.62, 0.95, lum));
+  gl_FragColor = vec4(mix(uInkRef, col, smoothstep(1.0, 0.91, shapeND)), 1.0);
+}`;
+
+  function mountWebGLLensCarousel(container, items, cfg) {
+    if (!container || !items.length) return null;
+    const canvas = document.createElement('canvas');
+    canvas.style.cssText = 'display:block;position:relative;z-index:2;width:100%;height:100%;touch-action:pan-y;user-select:none;';
+    container.appendChild(canvas);
+    const gl = canvas.getContext('webgl', { antialias: true, alpha: false, depth: false, stencil: false });
+    if (!gl) { canvas.remove(); return null; }
+    function sh(type, src) {
+      const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+      return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null;
+    }
+    function prg(vs, fs) {
+      const a = sh(gl.VERTEX_SHADER, vs), b = sh(gl.FRAGMENT_SHADER, fs);
+      if (!a || !b) return null;
+      const p = gl.createProgram(); gl.attachShader(p, a); gl.attachShader(p, b); gl.linkProgram(p);
+      return gl.getProgramParameter(p, gl.LINK_STATUS) ? p : null;
+    }
+    const cardProg = prg(GL_CARD_VS, GL_CARD_FS), lensProg = prg(GL_LENS_VS, GL_LENS_FS);
+    if (!cardProg || !lensProg) { canvas.remove(); return null; }
+    container.classList.add('has-webgl');
+
+    const segs = 24, pos = new Float32Array((segs + 1) * 4), uv = new Float32Array((segs + 1) * 4), idxArr = new Uint16Array(segs * 6);
+    for (let i = 0; i <= segs; i++) {
+      const u = i / segs, x = u - 0.5, k = i * 4;
+      pos[k] = x; pos[k + 1] = 0.5; uv[k] = u; uv[k + 1] = 1;
+      pos[k + 2] = x; pos[k + 3] = -0.5; uv[k + 2] = u; uv[k + 3] = 0;
+    }
+    for (let i = 0; i < segs; i++) {
+      const a = i * 2, o = i * 6;
+      idxArr[o] = a; idxArr[o + 1] = a + 1; idxArr[o + 2] = a + 2; idxArr[o + 3] = a + 2; idxArr[o + 4] = a + 1; idxArr[o + 5] = a + 3;
+    }
+    const cPosB = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, cPosB); gl.bufferData(gl.ARRAY_BUFFER, pos, gl.STATIC_DRAW);
+    const cUvB = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, cUvB); gl.bufferData(gl.ARRAY_BUFFER, uv, gl.STATIC_DRAW);
+    const cIdxB = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, cIdxB); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idxArr, gl.STATIC_DRAW);
+    const qB = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, qB); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+
+    const cl = {
+      aPos: gl.getAttribLocation(cardProg, 'aPos'), aUv: gl.getAttribLocation(cardProg, 'aUv'),
+      uRes: gl.getUniformLocation(cardProg, 'uRes'), uCenter: gl.getUniformLocation(cardProg, 'uCenter'),
+      uSize: gl.getUniformLocation(cardProg, 'uSize'), uTurn: gl.getUniformLocation(cardProg, 'uTurn'),
+      uFocal: gl.getUniformLocation(cardProg, 'uFocal'), uMap: gl.getUniformLocation(cardProg, 'uMap'),
+      uHasMap: gl.getUniformLocation(cardProg, 'uHasMap'), uRadius: gl.getUniformLocation(cardProg, 'uRadius'),
+      uCover: gl.getUniformLocation(cardProg, 'uCover'), uPlaceholder: gl.getUniformLocation(cardProg, 'uPlaceholder'),
+      uBack: gl.getUniformLocation(cardProg, 'uBack')
+    };
+    const ll = {
+      aPos: gl.getAttribLocation(lensProg, 'aPos'), uTex: gl.getUniformLocation(lensProg, 'uTex'),
+      uAspect: gl.getUniformLocation(lensProg, 'uAspect'), uSizeX: gl.getUniformLocation(lensProg, 'uSizeX'),
+      uSizeY: gl.getUniformLocation(lensProg, 'uSizeY'), uDispersion: gl.getUniformLocation(lensProg, 'uDispersion'),
+      uGlow: gl.getUniformLocation(lensProg, 'uGlow'), uBlueRing: gl.getUniformLocation(lensProg, 'uBlueRing'),
+      uRingRadius: gl.getUniformLocation(lensProg, 'uRingRadius'), uRingWidth: gl.getUniformLocation(lensProg, 'uRingWidth'),
+      uShimmer: gl.getUniformLocation(lensProg, 'uShimmer'), uTime: gl.getUniformLocation(lensProg, 'uTime'),
+      uBlueColor: gl.getUniformLocation(lensProg, 'uBlueColor'), uInkRef: gl.getUniformLocation(lensProg, 'uInkRef'),
+      uRimStart: gl.getUniformLocation(lensProg, 'uRimStart'), uRimTangential: gl.getUniformLocation(lensProg, 'uRimTangential'),
+      uRimInward: gl.getUniformLocation(lensProg, 'uRimInward'), uLensBloom: gl.getUniformLocation(lensProg, 'uLensBloom')
+    };
+
+    const fbo = gl.createFramebuffer(), fboTex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, fboTex);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+
+    let W = Math.max(2, container.clientWidth), H = Math.max(2, container.clientHeight);
+    function resize() {
+      W = Math.max(2, container.clientWidth); H = Math.max(2, container.clientHeight);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const rw = Math.floor(W * dpr), rh = Math.floor(H * dpr);
+      canvas.width = rw; canvas.height = rh;
+      gl.bindTexture(gl.TEXTURE_2D, fboTex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, rw, rh, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, fboTex, 0);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    }
+    resize();
+
+    const slots = [];
+    while (slots.length < Math.max(items.length, 6)) slots.push({ item: slots.length % items.length, tex: null, ia: 1, aspect: cfg.aspect });
+    const N = slots.length, poolN = N * 4;
+    items.forEach((it, idx) => {
+      const img = new Image(); img.crossOrigin = 'anonymous'; img.decoding = 'async';
+      img.onload = () => {
+        const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, 1);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+        const ia = img.naturalWidth / Math.max(1, img.naturalHeight);
+        slots.forEach(s => { if (s.item === idx) { s.tex = t; s.ia = ia; } });
+      };
+      img.src = it.src;
+    });
+
+    const panelH = () => {
+      const maxW = W < 640 ? (cfg.interactive ? Math.max(cfg.maxPanelW, 0.44) : Math.max(cfg.maxPanelW, 0.56)) : cfg.maxPanelW;
+      return Math.min(cfg.panelH * H, (maxW * W) / Math.max(0.4, cfg.aspect));
+    };
+    const gapPx = () => {
+      const g = (cfg.interactive && W < 640) ? Math.min(cfg.gap, 0.24) : cfg.gap;
+      return g * panelH();
+    };
+    const stepOf = (i) => slots[i].aspect * panelH() + gapPx();
+    let offsets = [], totalLen = 0, curPos = 0, targetPos = 0, prevPos = 0, velShrink = 0;
+    const centerOf = (i) => offsets[i] + (stepOf(i) - gapPx()) / 2;
+    function layoutRibbon() {
+      const old = totalLen; offsets = []; let acc = 0;
+      for (let i = 0; i < N; i++) { offsets.push(acc); acc += stepOf(i); }
+      totalLen = acc;
+      if (old > 0 && old !== totalLen) { const k = totalLen / old; curPos *= k; targetPos *= k; prevPos *= k; }
+    }
+    layoutRibbon(); curPos = targetPos = prevPos = centerOf(0);
+    if (typeof ResizeObserver !== 'undefined') new ResizeObserver(() => { resize(); layoutRibbon(); }).observe(container);
+
+    function nearest(p) {
+      let best = 0, bestD = Infinity;
+      for (let i = 0; i < N; i++) {
+        const k = Math.round((p - centerOf(i)) / totalLen);
+        const d = Math.abs(centerOf(i) + k * totalLen - p);
+        if (d < bestD) { bestD = d; best = i + k * N; }
+      }
+      return best;
+    }
+    function posFor(s) { const w = Math.floor(s / N), l = ((s % N) + N) % N; return centerOf(l) + w * totalLen; }
+
+    let dragging = false, pid = null, pType = 'mouse', startX = 0, startY = 0, axis = 'none', lastX = 0, dragDist = 0, dragVel = 0, dragTs = 0, wheelSnap = 0;
+    let lastInt = performance.now(), lastDir = 1, activeItem = -1, hits = [], hovering = false, prevFrameTs = performance.now();
+
+    if (cfg.interactive) {
+      canvas.style.cursor = 'grab';
+      canvas.addEventListener('wheel', (e) => {
+        const dx = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.shiftKey ? e.deltaY : 0;
+        if (!dx) return;
+        e.preventDefault();
+        targetPos += dx * (e.deltaMode === 1 ? 20 : 1) * 1.15;
+        wheelSnap = performance.now() + 180;
+        lastInt = performance.now(); lastDir = Math.sign(dx) || 1;
+      }, { passive: false });
+      canvas.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        dragging = true; pid = e.pointerId; pType = e.pointerType || 'mouse';
+        startX = lastX = e.clientX; startY = e.clientY;
+        axis = pType === 'mouse' ? 'x' : 'none';
+        dragDist = 0; dragVel = 0; dragTs = performance.now();
+        canvas.style.cursor = 'grabbing';
+        if (pType === 'mouse') { try { canvas.setPointerCapture(e.pointerId); } catch (_) {} }
+      });
+      canvas.addEventListener('pointermove', (e) => {
+        if (!dragging || e.pointerId !== pid) return;
+        if (axis === 'none') {
+          const adx = Math.abs(e.clientX - startX), ady = Math.abs(e.clientY - startY);
+          if (adx > 5 || ady > 5) {
+            if (adx >= ady) { axis = 'x'; try { canvas.setPointerCapture(e.pointerId); } catch (_) {} }
+            else { axis = 'y'; dragging = false; pid = null; canvas.style.cursor = 'grab'; return; }
+          }
+        }
+        if (axis === 'x') {
+          const now = performance.now();
+          const dtF = Math.max(0.25, ((now - dragTs) / 1000) * 60);
+          const dx = e.clientX - lastX; lastX = e.clientX; dragDist += Math.abs(dx);
+          const mul = pType === 'mouse' ? 1.4 : 1.0;
+          const step = -dx * mul;
+          targetPos += step;
+          dragVel = dragVel * 0.65 + (step / dtF) * 0.35;
+          dragTs = now; lastInt = now; if (dx) lastDir = -Math.sign(dx);
+        }
+      });
+      const endDrag = (e) => {
+        if (!dragging || (pid !== null && e.pointerId !== pid)) return;
+        dragging = false; pid = null; axis = 'none'; canvas.style.cursor = 'grab';
+        try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+        const v = performance.now() - dragTs > 90 ? 0 : dragVel;
+        targetPos = posFor(nearest(targetPos + v / 0.1));
+        dragVel = 0; lastInt = performance.now();
+      };
+      canvas.addEventListener('pointerup', endDrag);
+      canvas.addEventListener('pointercancel', endDrag);
+      canvas.addEventListener('pointerenter', () => { hovering = true; });
+      canvas.addEventListener('pointerleave', () => { hovering = false; });
+      canvas.addEventListener('click', (e) => {
+        if (dragDist > 8) return;
+        const r = canvas.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
+        for (const h of hits) {
+          if (Math.abs(px - h.cx) <= h.w / 2 && Math.abs(py - h.cy) <= h.h / 2) {
+            const idx = slots[h.srcIndex].item;
+            if (idx === activeItem) cfg.onSelect && cfg.onSelect(idx);
+            else { targetPos = posFor(nearest(targetPos + h.x)); lastInt = performance.now(); }
+            break;
+          }
+        }
+      });
+    } else {
+      canvas.style.pointerEvents = 'none';
+    }
+
+    function draw(now) {
+      requestAnimationFrame(draw);
+      if (document.hidden) return;
+      const cRect = container.getBoundingClientRect();
+      if (cRect.width < 2 || cRect.height < 2 || cRect.bottom < -280 || cRect.top > window.innerHeight + 280) return;
+      const dt = Math.min(0.05, Math.max(0.001, (now - prevFrameTs) / 1000));
+      prevFrameTs = now;
+      if (wheelSnap && now > wheelSnap && !dragging) { wheelSnap = 0; targetPos = posFor(nearest(targetPos)); }
+      if (cfg.interactive && !dragging && !hovering && !reduced && cfg.driftMs > 0 && now - lastInt > cfg.driftMs) {
+        lastInt = now; targetPos = posFor(nearest(targetPos) + lastDir);
+      }
+      const baseEase = dragging ? (pType !== 'mouse' ? 0.34 : 0.26) : 0.085;
+      curPos += (targetPos - curPos) * (1 - Math.pow(1 - baseEase, dt * 60));
+      const sr = Math.min(1, Math.abs((curPos - prevPos) / Math.max(0.25, dt * 60)) / 40);
+      prevPos = curPos;
+      velShrink += (sr - velShrink) * (1 - Math.pow(1 - (sr > velShrink ? 0.25 : 0.06), dt * 60));
+
+      const bg = cfg.getBg();
+      const ph = bg[0] < 0.4 ? [bg[0] + 0.07, bg[1] + 0.07, bg[2] + 0.07] : [0.94, 0.94, 0.92];
+
+      gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.clearColor(bg[0], bg[1], bg[2], 1); gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      gl.useProgram(cardProg);
+      gl.bindBuffer(gl.ARRAY_BUFFER, cPosB); gl.enableVertexAttribArray(cl.aPos); gl.vertexAttribPointer(cl.aPos, 2, gl.FLOAT, false, 0, 0);
+      gl.bindBuffer(gl.ARRAY_BUFFER, cUvB); gl.enableVertexAttribArray(cl.aUv); gl.vertexAttribPointer(cl.aUv, 2, gl.FLOAT, false, 0, 0);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, cIdxB);
+      gl.uniform2f(cl.uRes, W, H);
+      gl.uniform3f(cl.uPlaceholder, ph[0], ph[1], ph[2]);
+      gl.uniform3f(cl.uBack, bg[0], bg[1], bg[2]);
+      gl.uniform1i(cl.uMap, 0);
+
+      hits = [];
+      const halfW = W / 2, baseH = panelH(), shrinkMul = 1 - 0.08 * velShrink;
+      for (let i = 0; i < poolN; i++) {
+        const copy = Math.floor(i / N), srcIndex = i % N, slot = slots[srcIndex];
+        let x = centerOf(srcIndex) - curPos;
+        x = ((x % totalLen) + totalLen) % totalLen + (copy - 2) * totalLen;
+        if (x > halfW + totalLen) x -= totalLen * 4;
+        if (x < -halfW - baseH * 2 || x > halfW + baseH * 2) continue;
+        const l = 1 - Math.min(1, Math.abs(x) / Math.max(1, halfW * 0.58));
+        const boost = 1 + cfg.centerBoost * l * l * (3 - 2 * l);
+        const h = baseH * shrinkMul * boost, w = h * slot.aspect;
+        const ne = Math.max(-1, Math.min(1, x / Math.max(1, halfW)));
+        const turn = -Math.sign(ne) * Math.pow(Math.abs(ne), 1.4) * (64 * Math.PI / 180);
+        gl.uniform2f(cl.uCenter, x, 0); gl.uniform2f(cl.uSize, w, h);
+        gl.uniform1f(cl.uTurn, turn); gl.uniform1f(cl.uFocal, h * 2.5); gl.uniform1f(cl.uRadius, h * cfg.radius);
+        if (slot.tex) { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, slot.tex); gl.uniform1f(cl.uHasMap, 1); }
+        else gl.uniform1f(cl.uHasMap, 0);
+        if (slot.ia > slot.aspect) gl.uniform2f(cl.uCover, slot.aspect / slot.ia, 1);
+        else gl.uniform2f(cl.uCover, 1, slot.ia / slot.aspect);
+        gl.drawElements(gl.TRIANGLES, idxArr.length, gl.UNSIGNED_SHORT, 0);
+        hits.push({ cx: x + halfW, cy: H / 2, w, h, srcIndex, x });
+      }
+      let bestIdx = 0, bestX = Infinity;
+      for (const h of hits) { if (Math.abs(h.x) < bestX) { bestX = Math.abs(h.x); bestIdx = h.srcIndex; } }
+      const centered = slots[bestIdx].item;
+      if (centered !== activeItem) { activeItem = centered; cfg.onChange && cfg.onChange(centered); }
+
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.disable(gl.BLEND); gl.useProgram(lensProg);
+      gl.bindBuffer(gl.ARRAY_BUFFER, qB); gl.enableVertexAttribArray(ll.aPos); gl.vertexAttribPointer(ll.aPos, 2, gl.FLOAT, false, 0, 0);
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, fboTex); gl.uniform1i(ll.uTex, 0);
+      const asp = W / Math.max(1, H);
+      const isNarrow = asp < 1.5;
+      const isDial = !cfg.interactive;
+      const ringW = cfg.ringWidth != null ? cfg.ringWidth : 0.016;
+      const rimTan = cfg.rimTangential != null ? cfg.rimTangential : ((isNarrow || isDial) ? 0.08 : 0.18);
+      const rimIn = cfg.rimInward != null ? cfg.rimInward : ((isNarrow || isDial) ? 0.07 : 0.12);
+      gl.uniform1f(ll.uAspect, asp);
+      gl.uniform1f(ll.uSizeX, (asp / 2) * (isNarrow ? 1.06 : 1.04));
+      gl.uniform1f(ll.uSizeY, isDial ? 3.2 : (isNarrow ? 2.85 : 1.85));
+      gl.uniform1f(ll.uDispersion, cfg.dispersion); gl.uniform1f(ll.uGlow, cfg.glow);
+      gl.uniform1f(ll.uBlueRing, cfg.blueRing); gl.uniform1f(ll.uRingRadius, 0.49); gl.uniform1f(ll.uRingWidth, ringW);
+      gl.uniform1f(ll.uShimmer, reduced ? 0 : 1); gl.uniform1f(ll.uTime, reduced ? 0 : now * 0.001);
+      gl.uniform3f(ll.uBlueColor, 0.0, 0.616, 1.0); gl.uniform3f(ll.uInkRef, bg[0], bg[1], bg[2]);
+      gl.uniform1f(ll.uRimStart, (isNarrow || isDial) ? 0.66 : 0.62);
+      gl.uniform1f(ll.uRimTangential, rimTan);
+      gl.uniform1f(ll.uRimInward, rimIn);
+      gl.uniform1f(ll.uLensBloom, 1.0);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    }
+    draw(performance.now());
+
+    return {
+      step(d) { targetPos = posFor(nearest(targetPos) + d); lastInt = performance.now(); lastDir = Math.sign(d) || 1; },
+      goTo(idx) {
+        const cur = nearest(targetPos), curMod = ((cur % N) + N) % N;
+        let delta = (((idx - curMod) % N) + N) % N; if (delta > N / 2) delta -= N;
+        if (delta !== 0) { targetPos = posFor(cur + delta); lastInt = performance.now(); }
+      },
+      setContinuousIndex(floatIdx) {
+        if (N <= 0 || totalLen <= 0) return;
+        const pos = centerOf(0) + floatIdx * (totalLen / N);
+        targetPos = pos; curPos = pos;
+      },
+      setTuning(opts) {
+        if (opts.dispersion != null) cfg.dispersion = opts.dispersion;
+        if (opts.glow != null) cfg.glow = opts.glow;
+        if (opts.blueRing != null) cfg.blueRing = opts.blueRing;
+        if (opts.ringWidth != null) cfg.ringWidth = opts.ringWidth;
+        if (opts.rimTangential != null) cfg.rimTangential = opts.rimTangential;
+      }
+    };
+  }
+
+  /* ── Shared Optical 3-Panel Carousel Controller (Fallback + Moment 02) ── */
+  function createOpticalCarousel(stageId, count, onChange, advanceMs) {
+    const stage = document.getElementById(stageId);
+    if (!stage) return null;
+    const cards = [...stage.querySelectorAll('.carousel-card')];
+    let idx = 0;
+    let hovering = false;
+    let lastTouch = performance.now();
+
+    function apply() {
+      cards.forEach((c, i) => {
+        if (i === idx) c.dataset.pos = 'center';
+        else if (i === (idx - 1 + count) % count) c.dataset.pos = 'prev';
+        else if (i === (idx + 1) % count) c.dataset.pos = 'next';
+        else c.dataset.pos = 'hidden';
+      });
+      onChange(idx);
+    }
+    function step(dir) {
+      idx = (idx + dir + count) % count;
+      lastTouch = performance.now();
+      sfxTick();
+      apply();
+    }
+    cards.forEach((c, i) => {
+      c.addEventListener('click', () => {
+        if (i === idx) {
+          openLightbox(c.dataset.lbSrc, c.dataset.lbTitle, c.dataset.lbSub);
+        } else {
+          idx = i; lastTouch = performance.now(); sfxTick(); apply();
+        }
+      });
+    });
+    let downX = null;
+    stage.addEventListener('pointerdown', (e) => { downX = e.clientX; });
+    stage.addEventListener('pointerup', (e) => {
+      if (downX === null) return;
+      const dx = e.clientX - downX; downX = null;
+      if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
+    });
+    stage.addEventListener('pointerenter', () => { hovering = true; });
+    stage.addEventListener('pointerleave', () => { hovering = false; });
+    let wheelCool = 0;
+    stage.addEventListener('wheel', (e) => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 8) return;
+      e.preventDefault();
+      const now = performance.now();
+      if (now < wheelCool) return;
+      wheelCool = now + 260;
+      step(e.deltaX > 0 ? 1 : -1);
+    }, { passive: false });
+    if (!reduced && advanceMs > 0) {
+      setInterval(() => {
+        if (!hovering && !document.hidden && performance.now() - lastTouch > advanceMs) step(1);
+      }, 900);
+    }
+    apply();
+    return { step, getIdx: () => idx };
+  }
+
+  // 01 Real Photography Carousel — True 2-Pass WebGL Luminous Side-Edge Glass!
+  const mTitle = document.getElementById('museum-title');
+  const mMeta = document.getElementById('museum-meta');
+  const mCount = document.getElementById('museum-count');
+  const mOpen = document.getElementById('museum-open');
+  const onMuseumChange = (i) => {
+    const it = museum[i]; if (!it) return;
+    if (mTitle && mMeta) {
+      mTitle.classList.remove('is-text-swap'); mMeta.classList.remove('is-text-swap-2');
+      void mTitle.offsetWidth;
+      mTitle.textContent = it.title; mMeta.textContent = it.meta;
+      mTitle.classList.add('is-text-swap'); mMeta.classList.add('is-text-swap-2');
+    }
+    if (mOpen && it.href) mOpen.setAttribute('href', it.href);
+    if (mCount) mCount.textContent = (i + 1) + ' / ' + museum.length;
+    sfxTick();
+  };
+  function readCssRgb(el, fallback) {
+    if (el) {
+      const m = /rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)/.exec(getComputedStyle(el).backgroundColor || '');
+      if (m) return [Number(m[1]) / 255, Number(m[2]) / 255, Number(m[3]) / 255];
+    }
+    return fallback;
+  }
+  const pageBgRgb = () => readCssRgb(document.body, document.documentElement.classList.contains('dark') ? [0.055, 0.051, 0.047] : [1.0, 1.0, 1.0]);
+  const dialBgRgb = () => readCssRgb(document.getElementById('dial-face'), document.documentElement.classList.contains('dark') ? [0.09, 0.082, 0.075] : [0.961, 0.961, 0.949]);
+  const museumGL = mountWebGLLensCarousel(
+    document.getElementById('museum-carousel'),
+    museum.map(m => ({ src: m.src })),
+    {
+      aspect: 1.0, radius: 0.225, panelH: 0.60, maxPanelW: 0.22, gap: 0.60, centerBoost: 0.30,
+      dispersion: 16, glow: 4.2, blueRing: 5.0, driftMs: 4200, interactive: true,
+      getBg: pageBgRgb, onChange: onMuseumChange,
+      onSelect: (i) => { const it = museum[i]; if (it && it.href) window.location.href = it.href; else if (it) openLightbox(it.src, it.title, it.meta); }
+    }
+  );
+  const museumCar = museumGL || createOpticalCarousel('museum-carousel', museum.length || 8, onMuseumChange, 4200);
+  document.getElementById('museum-prev')?.addEventListener('click', () => museumCar?.step(-1));
+  document.getElementById('museum-next')?.addEventListener('click', () => museumCar?.step(1));
+
+  // 02 Rasik Voices Carousel — also upgraded to buttery 2-Pass WebGL Curved-Glass!
+  let activeGranthaIdx = 0;
+  const onVoiceChange = (i) => {
+    activeGranthaIdx = i;
+    const g = granthas[i]; if (!g) return;
+    const v1 = document.getElementById('voice-v1');
+    if (v1) {
+      v1.classList.remove('is-text-swap'); void v1.offsetWidth;
+      v1.innerHTML = g.verse1.replace(/</g, '&lt;') + '<br>' + g.verse2.replace(/</g, '&lt;');
+      v1.classList.add('is-text-swap');
+    }
+    const vm = document.getElementById('voice-mean'); if (vm) vm.textContent = g.meaning;
+    const va = document.getElementById('voice-author'); if (va) va.textContent = g.author;
+  };
+  const voiceGL = mountWebGLLensCarousel(
+    document.getElementById('voice-carousel'),
+    granthas.map(g => ({ src: g.image })),
+    {
+      aspect: 0.85, radius: 0.21, panelH: 0.64, maxPanelW: 0.20, gap: 0.56, centerBoost: 0.30,
+      dispersion: 16, glow: 4.2, blueRing: 5.0, driftMs: 6500, interactive: true,
+      getBg: pageBgRgb, onChange: onVoiceChange,
+      onSelect: (i) => { const g = granthas[i]; if (g) openLightbox(g.image, g.titleEn, g.author); }
+    }
+  );
+  const vCar = voiceGL || createOpticalCarousel('voice-carousel', granthas.length || 6, onVoiceChange, 6500);
+  document.getElementById('voice-prev')?.addEventListener('click', () => vCar?.step(-1));
+  document.getElementById('voice-next')?.addEventListener('click', () => vCar?.step(1));
+
+  const copyBtn = document.getElementById('copy-shloka-btn');
+  copyBtn?.addEventListener('click', async () => {
+    if (copyBtn.disabled) return;
+    const g = granthas[activeGranthaIdx]; if (!g) return;
+    const prev = copyBtn.textContent || 'Copy Shloka';
+    copyBtn.disabled = true;
+    copyBtn.setAttribute('aria-busy', 'true');
+    copyBtn.innerHTML = '<span class="spinner" aria-hidden="true"></span><span>Copying…</span>';
+    try {
+      const txt = g.verse1 + '\n' + g.verse2 + '\n— ' + g.titleDev + ' (' + g.author + ')';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(txt);
+      }
+      copyBtn.textContent = 'Copied ✓';
+      sfxChime(4);
+    } catch (_) {
+      copyBtn.textContent = 'Ready to copy';
+    } finally {
+      setTimeout(() => {
+        copyBtn.disabled = false;
+        copyBtn.removeAttribute('aria-busy');
+        copyBtn.textContent = prev;
+      }, 1300);
+    }
+  });
+
+  /* ── Sticky Scroll-Scrubbed Bouncing-Bindu Manifesto (Continuous Parabolic Arcs!) ── */
+  const manifesto = document.getElementById('manifesto');
+  const mInner = document.getElementById('manifesto-inner');
+  const bDot = document.getElementById('bounce-dot');
+  const mCard = document.getElementById('manifesto-card');
+  const lyricEls = [...document.querySelectorAll('[data-lyric]')];
+  const flatLyricWords = [];
+  lyricEls.forEach((p, li) => {
+    const words = (p.textContent || '').trim().split(/\s+/);
+    p.innerHTML = words.map(w => '<span class="lyric-word">' + w.replace(/</g, '&lt;') + '</span>').join(' ');
+    const spans = [...p.querySelectorAll('.lyric-word')];
+    spans.forEach((el, wi) => flatLyricWords.push({ el, li, end: wi === spans.length - 1 }));
+  });
+  let manifestoCurP = 0;
+  let manifestoAutoStart = 0;
+  document.getElementById('manifesto-replay')?.addEventListener('click', () => {
+    manifestoAutoStart = performance.now();
+  });
+  function updateManifestoScrub(now) {
+    if (!manifesto || !mInner || !bDot || !flatLyricWords.length) return;
+    if (reduced) {
+      flatLyricWords.forEach(w => w.el.style.opacity = '1');
+      lyricEls.forEach(p => { p.style.opacity = '1'; p.style.transform = 'none'; });
+      mCard?.classList.add('is-in');
+      return;
+    }
+    const sr = manifesto.getBoundingClientRect();
+    const runway = Math.max(1, manifesto.offsetHeight - window.innerHeight);
+    let targetP = Math.max(0, Math.min(1, (-sr.top + window.innerHeight * 0.25) / (runway + window.innerHeight * 0.25)));
+    if (manifestoAutoStart > 0) {
+      const ap = Math.min(1, (now - manifestoAutoStart) / 5400);
+      targetP = ap;
+      if (ap >= 1) manifestoAutoStart = 0;
+    }
+    manifestoCurP += (targetP - manifestoCurP) * 0.14;
+    const totalW = flatLyricWords.length;
+    const getPos = (i) => {
+      const base = mInner.getBoundingClientRect(), r = flatLyricWords[i].el.getBoundingClientRect();
+      return { x: r.left - base.left + r.width / 2 - 7, y: r.top - base.top - 11 };
+    };
+    let activeFloat = -1;
+    if (manifestoCurP <= 0.004) {
+      bDot.style.opacity = '0';
+    } else if (manifestoCurP < 0.08) {
+      const t = manifestoCurP / 0.08, p0 = getPos(0);
+      bDot.style.opacity = Math.min(1, t * 2.2).toFixed(2);
+      bDot.style.transform = 'translate3d(' + p0.x.toFixed(1) + 'px,' + (p0.y - 120 * (1 - t * t)).toFixed(1) + 'px,0) scale(' + (1.5 - 0.5 * t).toFixed(2) + ')';
+      activeFloat = t > 0.85 ? 0 : -1;
+    } else if (manifestoCurP <= 0.90) {
+      const fIdx = ((manifestoCurP - 0.08) / 0.82) * (totalW - 1);
+      activeFloat = fIdx;
+      const i0 = Math.min(totalW - 1, Math.floor(fIdx)), i1 = Math.min(totalW - 1, i0 + 1), lt = fIdx - i0;
+      const a0 = getPos(i0), a1 = getPos(i1), arcH = flatLyricWords[i1].li !== flatLyricWords[i0].li ? 54 : 16;
+      const x = a0.x + (a1.x - a0.x) * lt, peak = Math.min(a0.y, a1.y) - arcH;
+      const y = lt < 0.5 ? a0.y + (peak - a0.y) * (1 - Math.pow(1 - lt * 2, 2)) : peak + (a1.y - peak) * Math.pow((lt - 0.5) * 2, 2);
+      const rec = Math.max(0, 1 - Math.min(lt, 1 - lt) / 0.2);
+      bDot.style.opacity = '1';
+      bDot.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) scale(' + (1 + 0.38 * rec * rec).toFixed(3) + ',' + (1 - 0.36 * rec * rec).toFixed(3) + ')';
+    } else {
+      activeFloat = totalW;
+      const et = Math.min(1, (manifestoCurP - 0.90) / 0.10), last = getPos(totalW - 1);
+      const eo = 1 - (1 - et) * (1 - et);
+      bDot.style.opacity = '1';
+      bDot.style.transform = 'translate3d(' + (last.x + 28 * eo).toFixed(1) + 'px,' + (last.y - 6 * eo).toFixed(1) + 'px,0) scale(1,1)';
+    }
+    const litIdx = Math.floor(activeFloat + 0.12);
+    const curLine = litIdx < 0 ? 0 : litIdx >= totalW ? lyricEls.length : flatLyricWords[Math.min(totalW - 1, litIdx)].li;
+    lyricEls.forEach((p, li) => {
+      p.style.opacity = li < curLine ? '0.44' : li === curLine ? '1' : '0.18';
+      p.style.transform = li > curLine ? 'translate3d(0,10px,0)' : 'translate3d(0,0,0)';
+    });
+    flatLyricWords.forEach((w, wi) => { w.el.style.opacity = wi <= litIdx ? '1' : '0.14'; });
+    mCard?.classList.toggle('is-in', manifestoCurP > 0.87);
+  }
+
+  /* ── Full-Bleed Scroll Clip-Path Bento Reel + Scroll-Scrubbed Whisper Line ── */
+  const reelClip = document.getElementById('reel-clip');
+  const reelCols = [...document.querySelectorAll('[data-reel-col]')];
+  const reelWhisper = document.getElementById('reel-whisper');
+  let reelWhisperWords = [];
+  if (reelWhisper) {
+    const rw = (reelWhisper.textContent || '').trim().split(/\s+/);
+    reelWhisper.innerHTML = rw.map(w => '<span>' + w.replace(/</g, '&lt;') + '</span>').join(' ');
+    reelWhisperWords = [...reelWhisper.querySelectorAll('span')];
+  }
+  function updateReelScroll() {
+    if (!reelClip || reduced) return;
+    const r = reelClip.getBoundingClientRect();
+    const h = window.innerHeight;
+    const p = Math.max(0, Math.min(1, (h - r.top) / (h * 0.85)));
+    reelClip.style.clipPath = 'inset(' + (4 * (1 - p)).toFixed(2) + '% ' + (5 * (1 - p)).toFixed(2) + '% round ' + (20 * (1 - p)).toFixed(1) + 'px)';
+    const drift = (r.top / h) * 18;
+    reelCols.forEach((col, i) => {
+      col.style.transform = 'translate3d(0, ' + (drift * (i % 2 === 0 ? 1 : -1)).toFixed(1) + 'px, 0)';
+    });
+    if (reelWhisperWords.length) {
+      const wp = Math.max(0, Math.min(1, (h * 0.92 - r.top) / (h * 0.65))) * reelWhisperWords.length;
+      reelWhisperWords.forEach((s, idx) => { s.style.opacity = idx < wp ? '1' : '0.18'; });
+    }
+  }
+
+  /* ── Giant 360svh Sticky Rotary Ashtayama Dial + Live 2-Pass WebGL Luminous Glass + Flying Bindu! ── */
+  const dialSec = document.getElementById('ashtayama');
+  const dialStage = document.getElementById('dial-stage');
+  const dialWheel = document.getElementById('dial-wheel');
+  const dialFace = document.getElementById('dial-face');
+  const dialSvg = document.getElementById('dial-ticks');
+  const dialCircle = document.getElementById('dial-ring-circle');
+  const dialItems = [...document.querySelectorAll('[data-dial-item]')];
+  const dialTicks = [...document.querySelectorAll('[data-dial-tick]')];
+  const dialJumps = [...document.querySelectorAll('[data-dial-jump]')];
+  const dialNeedle = document.getElementById('dial-needle');
+  const dialKnob = document.getElementById('dial-knob');
+  const dialFlyingDot = document.getElementById('dial-flying-dot');
+  const dialTwinkle = document.getElementById('dial-twinkle');
+  const dialImg = document.getElementById('dial-img');
+  const dialTitle = document.getElementById('dial-title');
+  const dialTime = document.getElementById('dial-time');
+  const dialDetail = document.getElementById('dial-detail');
+  const dialIstBadge = document.getElementById('dial-ist-badge');
+  const dialSayEl = document.querySelector('[data-bot-say="Ashtayama"]');
+
+  const dialGL = mountWebGLLensCarousel(
+    document.getElementById('dial-webgl-mount'),
+    watches.map(w => ({ src: w.image })),
+    {
+      aspect: 1.65, radius: 0.065, panelH: 0.80, maxPanelW: 0.68, gap: 0.54, centerBoost: 0.22,
+      dispersion: 16, glow: 4.2, blueRing: 5.0, driftMs: 0, interactive: false, getBg: dialBgRgb
+    }
+  );
+
+  // Clickable spinning Sakhi mood cycle when in the dial
+  const DIAL_MOODS = [
+    'Keep scrolling — or drag the wheel.',
+    'Every prahar sings its own Raga.',
+    'Real Vrindavan darshan. Zero AI.',
+    'Tap any watch on the rim.'
+  ];
+  let dialMoodIdx = 0;
+  function speakDynamicLine(el, text) {
+    if (!el) return;
+    el.innerHTML = text.split(' ').map(w => '<span>' + w.replace(/</g, '&lt;') + '</span>').join(' ');
+    const sp = [...el.querySelectorAll('span')];
+    sp.forEach((s, i) => setTimeout(() => s.classList.add('said'), 60 + i * 70));
+  }
+  botBtn?.addEventListener('click', (e) => {
+    if (lastSeatKey === 'Ashtayama') {
+      e.stopImmediatePropagation();
+      dialMoodIdx = (dialMoodIdx + 1) % DIAL_MOODS.length;
+      mainBotSvg?.classList.remove('is-spinning');
+      void mainBotSvg?.offsetWidth;
+      mainBotSvg?.classList.add('is-spinning');
+      speakDynamicLine(dialSayEl, DIAL_MOODS[dialMoodIdx]);
+      sfxSparkle();
+    }
+  }, true);
+
+  function getIstWatchIdx() {
+    const now = new Date();
+    const utc = now.getTime() + now.getTimezoneOffset() * 60000;
+    const ist = new Date(utc + 330 * 60000);
+    const m = ist.getHours() * 60 + ist.getMinutes();
+    if (m >= 210 && m < 360) return 0;
+    if (m >= 360 && m < 510) return 1;
+    if (m >= 510 && m < 630) return 2;
+    if (m >= 630 && m < 930) return 3;
+    if (m >= 930 && m < 1020) return 4;
+    if (m >= 1020 && m < 1110) return 5;
+    if (m >= 1110 && m < 1230) return 6;
+    return 7;
+  }
+  const istNowIdx = getIstWatchIdx();
+  const STEP_DEG = 360 / Math.max(1, watches.length);
+  let targetDeg = -istNowIdx * STEP_DEG;
+  let curDeg = targetDeg;
+  let scrollBaseDeg = 0;
+  let manualOffsetDeg = -istNowIdx * STEP_DEG;
+  let activeWatchIdx = -1;
+  let lastVib = 0;
+
+  function layoutDial() {
+    if (!dialStage || !dialWheel || !dialFace || !dialSvg || !dialCircle) return;
+    const w = dialStage.clientWidth;
+    const h = dialStage.clientHeight;
+    const r = w < 640 ? Math.max(255, Math.min(w * 0.72, 310)) : Math.max(h * 0.72, Math.min(w * 0.88, 640));
+    const faceR = r + 52;
+    const ringR = r + 26;
+    const circ = 2 * Math.PI * ringR;
+    const topY = w < 640 ? Math.max(h * 0.66, r + 170) : Math.max(h * 0.96, r + Math.min(h * 0.24, 180));
+    dialWheel.style.top = topY + 'px';
+
+    dialFace.style.width = (faceR * 2) + 'px';
+    dialFace.style.height = (faceR * 2) + 'px';
+    dialFace.style.left = (-faceR) + 'px';
+    dialFace.style.top = (-faceR) + 'px';
+
+    dialSvg.style.width = (ringR * 2) + 'px';
+    dialSvg.style.height = (ringR * 2) + 'px';
+    dialSvg.style.left = (-ringR) + 'px';
+    dialSvg.style.top = (-ringR) + 'px';
+    dialSvg.style.transform = 'rotate(-90deg)';
+    dialSvg.setAttribute('viewBox', '0 0 ' + (ringR * 2) + ' ' + (ringR * 2));
+    dialCircle.setAttribute('cx', String(ringR));
+    dialCircle.setAttribute('cy', String(ringR));
+    dialCircle.setAttribute('r', String(ringR));
+    dialCircle.setAttribute('stroke-width', '8');
+    dialCircle.setAttribute('stroke-dasharray', '1.5 ' + (circ / 180 - 1.5).toFixed(2));
+
+    dialItems.forEach((el, i) => {
+      el.style.transform = 'rotate(' + (i * STEP_DEG) + 'deg) translateY(' + (-r) + 'px) translate(-50%, -50%)';
+    });
+    dialTicks.forEach((el, i) => {
+      el.style.transform = 'rotate(' + (i * STEP_DEG) + 'deg) translateY(' + (-ringR) + 'px) translate(-50%, -50%)';
+    });
+    const nTop = Math.max(40, topY - ringR - 30);
+    if (dialNeedle) dialNeedle.style.top = nTop + 'px';
+    if (dialKnob) dialKnob.style.top = (nTop - 8) + 'px';
+    if (dialTwinkle) dialTwinkle.style.top = (nTop - 1) + 'px';
+  }
+  layoutDial();
+  window.addEventListener('resize', layoutDial);
+
+  let dialLanded = false;
+  function selectWatchVisual(idx, withHaptic) {
+    if (idx === activeWatchIdx) return;
+    activeWatchIdx = idx;
+    const w = watches[idx]; if (!w) return;
+    if (dialImg) { dialImg.src = w.image; dialImg.alt = w.imageAlt; dialImg.style.objectPosition = w.objectPos || 'center 20%'; }
+    if (dialTitle) {
+      dialTitle.classList.remove('is-text-swap'); void dialTitle.offsetWidth;
+      dialTitle.textContent = w.nameDev;
+      dialTitle.classList.add('is-text-swap');
+    }
+    if (dialDetail) {
+      dialDetail.classList.remove('is-text-swap-2'); void dialDetail.offsetWidth;
+      dialDetail.textContent = w.timeRange + ' · ' + w.raga;
+      dialDetail.classList.add('is-text-swap-2');
+    }
+    if (withHaptic) {
+      speakDynamicLine(dialSayEl, w.nameEn + ' — ' + w.raga + '.');
+      sfxTick();
+      const now = performance.now();
+      if (now - lastVib > 50 && 'vibrate' in navigator) {
+        lastVib = now;
+        try { navigator.vibrate(6); } catch (_) {}
+      }
+    }
+  }
+  selectWatchVisual(istNowIdx, false);
+
+  function jumpWatchSmart(i) {
+    const curProj = scrollBaseDeg + manualOffsetDeg;
+    const curSlot = Math.round(-curProj / STEP_DEG);
+    const n = Math.max(1, watches.length);
+    const curMod = ((curSlot % n) + n) % n;
+    let delta = (((i - curMod) % n) + n) % n;
+    if (delta > n / 2) delta -= n;
+    const tDeg = -(curSlot + delta) * STEP_DEG;
+    manualOffsetDeg = tDeg - scrollBaseDeg;
+    targetDeg = scrollBaseDeg + manualOffsetDeg;
+    sfxTick();
+  }
+  function stepWatch(dir) {
+    const curProj = scrollBaseDeg + manualOffsetDeg;
+    const curSlot = Math.round(-curProj / STEP_DEG);
+    const tDeg = -(curSlot + dir) * STEP_DEG;
+    manualOffsetDeg = tDeg - scrollBaseDeg;
+    targetDeg = scrollBaseDeg + manualOffsetDeg;
+    sfxTick();
+  }
+
+  dialItems.forEach((el, i) => el.addEventListener('click', () => jumpWatchSmart(i)));
+  dialJumps.forEach((b, i) => b.addEventListener('click', () => jumpWatchSmart(i)));
+  document.getElementById('dial-prev')?.addEventListener('click', () => stepWatch(-1));
+  document.getElementById('dial-next')?.addEventListener('click', () => stepWatch(1));
+
+  // Direct 1:1 mouse drag, touch swipe (with vertical axis-lock), momentum throw & horizontal trackpad scrub on wheel!
+  let dialDragging = false, dialPid = null, dialPType = 'mouse', dialAxis = 'none';
+  let dialStartX = 0, dialStartY = 0, dialLastX = 0, dialDragDist = 0, dialDragVel = 0, dialDragTs = 0, dialWheelSnap = 0;
+  const dialMountEl = document.getElementById('dial-webgl-mount');
+  const getDialDragSpan = () => Math.max(145, Math.min(230, (dialStage?.clientWidth || window.innerWidth) * 0.20));
+
+  if (dialStage) {
+    dialStage.style.touchAction = 'pan-y';
+    dialStage.addEventListener('wheel', (e) => {
+      const dx = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.shiftKey ? e.deltaY : 0;
+      if (!dx) return;
+      e.preventDefault();
+      const mult = e.deltaMode === 1 ? 20 : 1;
+      manualOffsetDeg -= ((dx * mult) / getDialDragSpan()) * STEP_DEG;
+      targetDeg = scrollBaseDeg + manualOffsetDeg;
+      dialWheelSnap = performance.now() + 180;
+    }, { passive: false });
+
+    dialStage.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      if (e.target && e.target.closest && e.target.closest('button, a, input, select')) return;
+      dialDragging = true; dialPid = e.pointerId; dialPType = e.pointerType || 'mouse';
+      dialStartX = dialLastX = e.clientX; dialStartY = e.clientY;
+      dialDragDist = 0; dialDragVel = 0; dialDragTs = performance.now();
+      dialAxis = dialPType === 'mouse' ? 'x' : 'none';
+      if (dialPType === 'mouse') {
+        dialStage.classList.add('is-dragging');
+        try { dialStage.setPointerCapture(e.pointerId); } catch (_) {}
+      }
+    });
+
+    dialStage.addEventListener('pointermove', (e) => {
+      if (!dialDragging || e.pointerId !== dialPid) return;
+      if (dialAxis === 'none') {
+        const adx = Math.abs(e.clientX - dialStartX), ady = Math.abs(e.clientY - dialStartY);
+        if (adx > 5 || ady > 5) {
+          if (adx >= ady) {
+            dialAxis = 'x';
+            dialStage.classList.add('is-dragging');
+            try { dialStage.setPointerCapture(e.pointerId); } catch (_) {}
+          } else {
+            dialAxis = 'y'; dialDragging = false; dialPid = null; return;
+          }
+        }
+      }
+      if (dialAxis === 'x') {
+        const now = performance.now();
+        const dtF = Math.max(0.25, ((now - dialDragTs) / 1000) * 60);
+        const dx = e.clientX - dialLastX; dialLastX = e.clientX; dialDragDist += Math.abs(dx);
+        const dDeg = (dx / getDialDragSpan()) * STEP_DEG;
+        manualOffsetDeg += dDeg;
+        targetDeg = scrollBaseDeg + manualOffsetDeg;
+        dialDragVel = dialDragVel * 0.65 + (dDeg / dtF) * 0.35;
+        dialDragTs = now;
+      }
+    });
+
+    const endDialDrag = (e) => {
+      if (!dialDragging || (dialPid !== null && e.pointerId !== dialPid)) return;
+      dialDragging = false;
+      dialStage.classList.remove('is-dragging');
+      try { dialStage.releasePointerCapture(e.pointerId); } catch (_) {}
+      dialPid = null;
+      if (dialAxis === 'x') {
+        const v = performance.now() - dialDragTs > 95 ? 0 : dialDragVel;
+        const flickThrow = Math.max(-STEP_DEG * 2.2, Math.min(STEP_DEG * 2.2, v / 0.12));
+        const proj = scrollBaseDeg + manualOffsetDeg + flickThrow;
+        const snapped = Math.round(proj / STEP_DEG) * STEP_DEG;
+        manualOffsetDeg = snapped - scrollBaseDeg;
+        targetDeg = scrollBaseDeg + manualOffsetDeg;
+        if (dialDragDist <= 6 && dialMountEl && dialMountEl.contains(e.target)) {
+          const r = dialMountEl.getBoundingClientRect();
+          const rel = (e.clientX - r.left) / Math.max(1, r.width);
+          if (rel < 0.28) stepWatch(-1);
+          else if (rel > 0.72) stepWatch(1);
+          else {
+            const w = watches[activeWatchIdx];
+            if (w) openLightbox(w.image, w.nameDev + ' · ' + w.nameEn, w.timeRange + ' — ' + w.raga);
+          }
+        }
+      }
+      dialAxis = 'none'; dialDragVel = 0;
+    };
+    dialStage.addEventListener('pointerup', endDialDrag);
+    dialStage.addEventListener('pointercancel', endDialDrag);
+  }
+
+  /* ── Velocity-Coupled Collection Train (LogoTrain.js exact math) ── */
+  const trainTrack = document.getElementById('train-track');
+  let trainHalf = trainTrack ? trainTrack.scrollWidth / 2 : 0;
+  if (trainTrack && typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(() => { trainHalf = trainTrack.scrollWidth / 2; }).observe(trainTrack);
+  }
+  let trainX = 0;
+  let scrollVel = 0;
+  let smoothVel = 0;
+  let prevScrollY = window.scrollY;
+  let tickTs = performance.now();
+
+  function frameLoop(now) {
+    requestAnimationFrame(frameLoop);
+    const dtMs = Math.min(50, Math.max(1, now - tickTs));
+    tickTs = now;
+
+    // Velocity sample (prefers smoothScroll velocity when active)
+    const sy = window.scrollY;
+    const rawVel = Math.abs(lenisVel) > 0.02 ? lenisVel : (sy - prevScrollY) / (dtMs / 16.67);
+    prevScrollY = sy;
+    scrollVel = Math.max(-40, Math.min(40, rawVel));
+
+    // Update sticky scroll-scrubbed Bouncing-Bindu Manifesto
+    updateManifestoScrub(now);
+
+    // Update rotary dial scroll angle + 1:1 WebGL lockstep + dual-exponential spring settle + flying Bindu!
+    if (dialSec && dialWheel) {
+      const dr = dialSec.getBoundingClientRect();
+      const total = Math.max(1, dialSec.offsetHeight - window.innerHeight);
+      const prog = Math.max(0, Math.min(1, -dr.top / total));
+      scrollBaseDeg = -prog * (STEP_DEG * (watches.length - 1));
+      if (dialWheelSnap > 0 && now > dialWheelSnap && !dialDragging) {
+        dialWheelSnap = 0;
+        const snapped = Math.round((scrollBaseDeg + manualOffsetDeg) / STEP_DEG) * STEP_DEG;
+        manualOffsetDeg = snapped - scrollBaseDeg;
+      }
+      targetDeg = scrollBaseDeg + manualOffsetDeg;
+      if (reduced) {
+        curDeg = targetDeg;
+      } else if (dialDragging) {
+        const dragEase = 1 - Math.pow(1 - 0.42, (dtMs / 1000) * 60);
+        curDeg += (targetDeg - curDeg) * dragEase;
+      } else {
+        const diff = targetDeg - curDeg;
+        const tau = Math.abs(diff) > 12 ? 60 : 130;
+        curDeg += diff * (1 - Math.exp(-dtMs / tau));
+        if (Math.abs(diff) < 0.02) curDeg = targetDeg;
+      }
+      dialWheel.style.transform = 'rotate(' + curDeg.toFixed(2) + 'deg)';
+      if (dialGL) dialGL.setContinuousIndex(-curDeg / STEP_DEG);
+
+      let nearest = 0; let bestA = 999;
+      dialItems.forEach((el, i) => {
+        const a = (((i * STEP_DEG + curDeg) % 360) + 540) % 360 - 180;
+        const abs = Math.abs(a);
+        if (abs < bestA) { bestA = abs; nearest = i; }
+        el.style.opacity = Math.max(0.08, 1 - abs / 80).toFixed(2);
+      });
+      selectWatchVisual(nearest, dr.top < window.innerHeight && dr.bottom > 0);
+
+      if (dialFlyingDot && dialKnob && dialStage && !reduced) {
+        const enterP = Math.max(0, Math.min(1, (window.innerHeight - dr.top) / (window.innerHeight * 0.92)));
+        if (enterP > 0.02 && enterP < 0.98) {
+          const stR = dialStage.getBoundingClientRect();
+          const origR = bDot ? bDot.getBoundingClientRect() : null;
+          const destX = stR.left + stR.width / 2;
+          const destY = stR.top + parseFloat(dialNeedle?.style.top || '60') - 2;
+          const startX = origR && origR.width ? origR.left + 7 : destX - 180;
+          const startY = origR && origR.height ? origR.top + 7 : destY - 260;
+          const sc = enterP * enterP * (3 - 2 * enterP);
+          const fx = startX + (destX - startX) * sc + 70 * Math.sin(2 * Math.PI * enterP) * (1 - enterP);
+          const fy = startY + (destY - startY) * (enterP * enterP);
+          dialFlyingDot.style.opacity = '1';
+          dialFlyingDot.style.transform = 'translate3d(' + (fx - 7).toFixed(1) + 'px,' + (fy - 7).toFixed(1) + 'px,0)';
+          dialKnob.style.opacity = '0';
+          dialLanded = false;
+        } else {
+          dialFlyingDot.style.opacity = '0';
+          dialKnob.style.opacity = '1';
+          if (enterP >= 0.98 && !dialLanded) {
+            dialLanded = true;
+            if (dialTwinkle) {
+              dialTwinkle.classList.remove('is-burst'); void dialTwinkle.offsetWidth;
+              dialTwinkle.classList.add('is-burst');
+            }
+            dialKnob.animate([
+              { transform: 'translateX(-50%) translateY(0px) scaleX(1.42) scaleY(0.58)' },
+              { transform: 'translateX(-50%) translateY(-18px) scaleX(0.92) scaleY(1.1)' },
+              { transform: 'translateX(-50%) translateY(0px) scaleX(1.22) scaleY(0.8)' },
+              { transform: 'translateX(-50%) translateY(-6px) scaleX(0.96) scaleY(1.05)' },
+              { transform: 'translateX(-50%) translateY(0px) scaleX(1) scaleY(1)' }
+            ], { duration: 600, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+          }
+        }
+      }
+    }
+
+    // Update velocity-coupled collection marquee
+    if (trainTrack && trainHalf > 0 && !reduced) {
+      smoothVel += (scrollVel * 6 - smoothVel) * 0.06;
+      trainX -= (36 + smoothVel) * (dtMs / 1000);
+      trainX = ((trainX % trainHalf) - trainHalf) % trainHalf;
+      trainTrack.style.transform = 'translate3d(' + trainX.toFixed(1) + 'px, 0, 0)';
+    }
+
+    updateReelScroll();
+  }
+  requestAnimationFrame(frameLoop);
+
+  /* ── Subpage Animations: [data-image-reveal], [data-reveal-group], [data-copy], [data-marvin], [data-skill-preview] ── */
+  const imgReveals = [...document.querySelectorAll('[data-image-reveal]')];
+  const revGroups = [...document.querySelectorAll('[data-reveal-group]')];
+  function sweepVisibleReveals() {
+    const vh = window.innerHeight || 900;
+    imgReveals.forEach(el => {
+      if (el.classList.contains('is-revealed')) return;
+      const r = el.getBoundingClientRect();
+      if (r.top < vh + 180 && r.bottom > -120) el.classList.add('is-revealed');
+    });
+    revGroups.forEach(g => {
+      if (g.dataset.revDone) return;
+      const r = g.getBoundingClientRect();
+      if (r.top < vh + 180 && r.bottom > -120) {
+        g.dataset.revDone = '1';
+        g.querySelectorAll('[data-reveal-item]').forEach((it, idx) => {
+          it.style.transitionDelay = (idx * 55) + 'ms';
+          it.classList.add('is-in');
+        });
+      }
+    });
+  }
+  if (imgReveals.length || revGroups.length) {
+    if (reduced || !('IntersectionObserver' in window)) {
+      imgReveals.forEach(el => el.classList.add('is-revealed'));
+      revGroups.forEach(g => g.querySelectorAll('[data-reveal-item]').forEach(it => it.classList.add('is-in')));
+    } else {
+      const irIo = new IntersectionObserver((entries) => {
+        entries.forEach(en => {
+          if (en.isIntersecting) { en.target.classList.add('is-revealed'); irIo.unobserve(en.target); }
+        });
+      }, { rootMargin: '200px 0px', threshold: 0 });
+      imgReveals.forEach(el => irIo.observe(el));
+
+      const rgIo = new IntersectionObserver((entries) => {
+        entries.forEach(en => {
+          if (!en.isIntersecting) return;
+          en.target.dataset.revDone = '1';
+          en.target.querySelectorAll('[data-reveal-item]').forEach((it, idx) => {
+            it.style.transitionDelay = (idx * 55) + 'ms';
+            it.classList.add('is-in');
+          });
+          rgIo.unobserve(en.target);
+        });
+      }, { rootMargin: '200px 0px', threshold: 0 });
+      revGroups.forEach(g => rgIo.observe(g));
+
+      requestAnimationFrame(() => requestAnimationFrame(sweepVisibleReveals));
+      window.addEventListener('scroll', sweepVisibleReveals, { passive: true });
+      setTimeout(sweepVisibleReveals, 320);
+    }
+  }
+  // Generic [data-copy] buttons (Walkie showcase & Resources) with mandatory spinner + aria-busy lock
+  document.querySelectorAll('[data-copy]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      if (btn.disabled) return;
+      const lbl = btn.querySelector('[data-copy-label]');
+      const prev = lbl ? lbl.textContent : btn.textContent;
+      btn.disabled = true; btn.setAttribute('aria-busy', 'true');
+      if (lbl) lbl.innerHTML = '<span class="spinner" aria-hidden="true"></span> Copying…';
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(btn.dataset.copy || '');
+        if (lbl) lbl.textContent = 'Copied ✓';
+        sfxChime(4);
+      } catch (_) {
+        if (lbl) lbl.textContent = 'Select it';
+      } finally {
+        setTimeout(() => { btn.disabled = false; btn.removeAttribute('aria-busy'); if (lbl) lbl.textContent = prev || 'Copy'; }, 1400);
+      }
+    });
+  });
+  // Interactive Marvin Light/Dark Preview Card (exact CDCQc4i0.js port)
+  const marvin = document.querySelector('[data-marvin]');
+  if (marvin) {
+    const mBtns = [...marvin.querySelectorAll('[data-marvin-mode]')];
+    mBtns.forEach(b => b.addEventListener('click', () => {
+      const isDark = b.dataset.marvinMode === 'dark';
+      marvin.toggleAttribute('data-dark-preview', isDark);
+      mBtns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      sfxTick();
+    }));
+  }
+  // Cursor-following resource visual preview (exact sections.krCGIhE_.js port)
+  const skillPrev = document.querySelector('[data-skill-preview]');
+  const skillPrevImg = document.getElementById('skill-preview-img');
+  if (skillPrev && skillPrevImg && finePointer && !reduced) {
+    let spX = 0, spY = 0, spTx = 0, spTy = 0, spOn = false;
+    function spLoop() {
+      requestAnimationFrame(spLoop);
+      if (!spOn) return;
+      spX += (spTx - spX) * 0.16; spY += (spTy - spY) * 0.16;
+      skillPrev.style.transform = 'translate3d(' + spX.toFixed(1) + 'px,' + spY.toFixed(1) + 'px,0) scale(1)';
+    }
+    requestAnimationFrame(spLoop);
+    document.querySelectorAll('[data-skill-poster]').forEach(row => {
+      row.addEventListener('pointerenter', (e) => {
+        skillPrevImg.src = row.dataset.skillPoster || '';
+        spX = spTx = Math.min(window.innerWidth - 260, e.clientX + 26);
+        spY = spTy = Math.max(16, Math.min(window.innerHeight - 180, e.clientY - 80));
+        spOn = true; skillPrev.classList.add('is-on');
+      });
+      row.addEventListener('pointermove', (e) => {
+        spTx = e.clientX + 26 + 240 > window.innerWidth - 16 ? e.clientX - 266 : e.clientX + 26;
+        spTy = Math.max(16, Math.min(window.innerHeight - 180, e.clientY - 80));
+      });
+      row.addEventListener('pointerleave', () => { spOn = false; skillPrev.classList.remove('is-on'); });
+    });
+  }
+
+  /* ── Custom Floating Cursor Pill ([data-cursor-label], fine pointers only) ── */
+  if (finePointer && !reduced && document.querySelector('[data-cursor-label]')) {
+    const cPill = document.createElement('div');
+    cPill.className = 'cursor-pill';
+    cPill.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(cPill);
+    let cx = 0, cy = 0, tx = 0, ty = 0, cOn = false;
+    function cLoop() {
+      requestAnimationFrame(cLoop);
+      if (!cOn) return;
+      cx += (tx - cx) * 0.22; cy += (ty - cy) * 0.22;
+      cPill.style.transform = 'translate3d(' + (cx + 14).toFixed(1) + 'px,' + (cy + 14).toFixed(1) + 'px,0)';
+    }
+    requestAnimationFrame(cLoop);
+    document.querySelectorAll('[data-cursor-label]').forEach(el => {
+      el.addEventListener('pointerenter', (e) => {
+        cPill.textContent = el.dataset.cursorLabel || '';
+        cx = tx = e.clientX; cy = ty = e.clientY;
+        cOn = true; cPill.classList.add('is-on');
+      });
+      el.addEventListener('pointermove', (e) => { tx = e.clientX; ty = e.clientY; });
+      el.addEventListener('pointerleave', () => { cOn = false; cPill.classList.remove('is-on'); });
+    });
+  }
+
+  /* ── /contact/ Validated Sanctuary Form (mandatory spinner + aria-busy lock inside try/finally) ── */
+  const contactForm = document.querySelector('[data-contact]');
+  if (contactForm) {
+    const statusEl = contactForm.querySelector('[data-contact-status]');
+    const submitBtn = contactForm.querySelector('button[type="submit"]');
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!contactForm.checkValidity()) { contactForm.reportValidity(); return; }
+      if (!submitBtn || submitBtn.disabled) return;
+      const origHtml = submitBtn.innerHTML;
+      submitBtn.disabled = true; submitBtn.setAttribute('aria-busy', 'true');
+      submitBtn.innerHTML = '<span class="spinner" aria-hidden="true"></span><span>Preparing note…</span>';
+      try {
+        const fd = new FormData(contactForm);
+        const payload = {
+          kind: String(fd.get('kind') || 'General Note'),
+          name: String(fd.get('name') || '').trim(),
+          email: String(fd.get('email') || '').trim(),
+          message: String(fd.get('message') || '').trim(),
+          savedAt: new Date().toISOString()
+        };
+        await new Promise(r => setTimeout(r, 380));
+        try { localStorage.setItem('vrind_v9_contact_draft', JSON.stringify(payload)); } catch (_) {}
+        sfxSparkle();
+        if (statusEl) {
+          statusEl.textContent = 'Dhanyavaad, ' + payload.name + '. Your ' + payload.kind + ' note is saved locally — or email connect@vrindopnishad.in for direct 48-hour editorial review.';
+          statusEl.classList.add('is-ok');
+        }
+        contactForm.reset();
+      } catch (_) {
+        if (statusEl) statusEl.textContent = 'Could not save locally — please email connect@vrindopnishad.in directly.';
+      } finally {
+        submitBtn.disabled = false; submitBtn.removeAttribute('aria-busy');
+        submitBtn.innerHTML = origHtml;
+      }
+    });
+  }
+
+  /* ── /privacy/ Clear Local Device Preferences (spinner + aria-busy lock inside try/finally) ── */
+  const resetPrefsBtn = document.querySelector('[data-reset-prefs]');
+  if (resetPrefsBtn) {
+    const resetStatus = document.querySelector('[data-reset-status]');
+    resetPrefsBtn.addEventListener('click', async () => {
+      if (resetPrefsBtn.disabled) return;
+      const origHtml = resetPrefsBtn.innerHTML;
+      resetPrefsBtn.disabled = true;
+      resetPrefsBtn.setAttribute('aria-busy', 'true');
+      resetPrefsBtn.innerHTML = '<span class="spinner" aria-hidden="true"></span><span>Clearing preferences…</span>';
+      try {
+        await new Promise(r => setTimeout(r, 260));
+        try {
+          localStorage.removeItem('vrind_v6_theme');
+          localStorage.removeItem('vrind_intro_seen');
+          localStorage.removeItem('vrind_v9_contact_draft');
+        } catch (_) {}
+        document.documentElement.classList.remove('dark');
+        document.documentElement.classList.add('light');
+        sfxTick();
+        if (resetStatus) {
+          resetStatus.textContent = 'Cleared local theme, intro marker, and saved draft on this browser.';
+          resetStatus.classList.add('is-ok');
+        }
+      } finally {
+        resetPrefsBtn.disabled = false;
+        resetPrefsBtn.removeAttribute('aria-busy');
+        resetPrefsBtn.innerHTML = origHtml;
+      }
+    });
+  }
+
+  /* ── /playground/ Interactive Sanctuary Lab (Filter + Live WebGL Glass Sliders + Bot Voice + Naad Pads) ── */
+  const labGrid = document.getElementById('lab-grid');
+  if (labGrid) {
+    // 1. Sliding category filter
+    document.querySelectorAll('[data-lab-filter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const f = btn.dataset.labFilter || 'all';
+        document.querySelectorAll('[data-lab-filter]').forEach(b => b.setAttribute('aria-selected', String(b === btn)));
+        segSyncers.forEach(s => s());
+        labGrid.querySelectorAll('[data-lab-cat]').forEach(card => {
+          card.hidden = f !== 'all' && card.dataset.labCat !== f;
+        });
+        sfxTick();
+      });
+    });
+
+    // 2. Live WebGL Luminous Glass Slider Studio
+    const labMount = document.getElementById('lab-webgl-mount');
+    if (labMount && museum.length) {
+      const labGL = mountWebGLLensCarousel(
+        labMount,
+        museum.map(m => ({ src: '../' + m.src.replace(/^\.\//, '') })),
+        {
+          aspect: 1.0, radius: 0.225, panelH: 0.64, maxPanelW: 0.28, gap: 0.48, centerBoost: 0.28,
+          dispersion: 16, glow: 4.2, blueRing: 5.0, ringWidth: 0.016, rimTangential: 0.18,
+          driftMs: 0, interactive: true, getBg: pageBgRgb
+        }
+      );
+      const bindSlider = (id, key, fmt) => {
+        const inp = document.getElementById(id), out = document.getElementById(id + '-val');
+        if (!inp || !labGL) return;
+        const apply = () => {
+          const v = Number(inp.value);
+          if (out) out.textContent = fmt(v);
+          const o = {}; o[key] = v; labGL.setTuning(o);
+        };
+        inp.addEventListener('input', apply);
+        apply();
+      };
+      bindSlider('lab-disp', 'dispersion', v => v.toFixed(0));
+      bindSlider('lab-glow', 'blueRing', v => v.toFixed(1));
+      bindSlider('lab-ring', 'ringWidth', v => v.toFixed(3));
+      bindSlider('lab-rim', 'rimTangential', v => v.toFixed(2));
+      document.getElementById('lab-prev')?.addEventListener('click', () => { labGL?.step(-1); sfxTick(); });
+      document.getElementById('lab-next')?.addEventListener('click', () => { labGL?.step(1); sfxTick(); });
+      document.getElementById('lab-reset')?.addEventListener('click', () => {
+        const defs = { 'lab-disp': 16, 'lab-glow': 5.0, 'lab-ring': 0.016, 'lab-rim': 0.18 };
+        Object.entries(defs).forEach(([k, val]) => {
+          const el = document.getElementById(k);
+          if (el) { el.value = String(val); el.dispatchEvent(new Event('input')); }
+        });
+        sfxChime(2);
+      });
+    }
+
+    // 3. Live Sakhi Companion Expression & Voice Lab
+    const labBotSvg = document.getElementById('lab-bot-svg');
+    const labBotSelect = document.getElementById('lab-bot-select');
+    const labBotLine = document.getElementById('lab-bot-say');
+    const labBotInput = document.getElementById('lab-bot-input');
+    if (labBotSvg && labBotSelect) {
+      labBotSelect.innerHTML = BOTS.map(b => '<option value="' + b.id + '">' + b.name + ' (' + b.role + ')</option>').join('');
+      const drawLabBot = () => {
+        const b = BOTS.find(x => x.id === labBotSelect.value) || BOTS[0];
+        labBotSvg.innerHTML = botSvgMarkup(b);
+      };
+      labBotSelect.addEventListener('change', () => { drawLabBot(); sfxTick(); });
+      drawLabBot();
+      document.getElementById('lab-bot-speak')?.addEventListener('click', () => {
+        const line = (labBotInput?.value || '').trim() || 'Jai Shri Radhe! Pull the glass sliders or drag the 24-hour wheel.';
+        labBotSvg.classList.remove('is-spinning'); void labBotSvg.offsetWidth; labBotSvg.classList.add('is-spinning');
+        speakDynamicLine(labBotLine, line);
+        sfxSparkle();
+      });
+    }
+
+    // 4. Live Acoustic Naad Lab
+    document.getElementById('lab-ghanta')?.addEventListener('click', () => ringGhanta());
+    const labTanpura = document.getElementById('lab-tanpura');
+    if (labTanpura) labTanpura.addEventListener('click', () => toggleTanpura(labTanpura));
+    document.querySelectorAll('[data-chime-idx]').forEach(btn => {
+      btn.addEventListener('click', () => { ensureAudio(); sfxChime(Number(btn.dataset.chimeIdx || 0)); });
+    });
+  }
+
+  /* ── Lightbox ── */
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lightbox-img');
+  const lbTitle = document.getElementById('lightbox-title');
+  const lbSub = document.getElementById('lightbox-sub');
+  function openLightbox(src, title, sub) {
+    if (!lb || !lbImg || !src) return;
+    lbImg.src = src; lbImg.alt = title || '';
+    if (lbTitle) lbTitle.textContent = title || '';
+    if (lbSub) lbSub.textContent = sub || '';
+    lb.hidden = false;
+    requestAnimationFrame(() => lb.classList.add('is-open'));
+  }
+  function closeLightbox() {
+    if (!lb) return;
+    lb.classList.remove('is-open');
+    setTimeout(() => { lb.hidden = true; if (lbImg) lbImg.removeAttribute('src'); }, 240);
+  }
+  document.querySelectorAll('[data-lb-src]').forEach(el => {
+    if (el.classList.contains('carousel-card')) return;
+    el.addEventListener('click', () => openLightbox(el.dataset.lbSrc, el.dataset.lbTitle, el.dataset.lbSub));
+  });
+  document.getElementById('lightbox-close')?.addEventListener('click', closeLightbox);
+  lb?.addEventListener('click', (e) => { if (e.target === lb) closeLightbox(); });
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { closeLightbox(); closeDrawer(); }
+  });
+})();
+"##
+}

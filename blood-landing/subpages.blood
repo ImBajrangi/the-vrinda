@@ -1,0 +1,990 @@
+namespace vrindopnishad_landing
+
+/// Full editorial case-study showcase model (1:1 adamperlis.com/work/walkie/ structure).
+pub struct ShowcaseItem {
+    slug: str
+    index_label: str
+    status: str
+    title: str
+    dek: str
+    sakhi_line: str
+    role_or_lineage: str
+    creator_or_author: str
+    source_label: str
+    license: str
+    format_label: str
+    portal_label: str
+    portal_url: str
+    hero_img: str
+    hero_alt: str
+    hero_caption: str
+    second_img: str
+    second_alt: str
+    second_caption: str
+    overview: str
+    craft_note: str
+    verse_dev: str
+    verse_translit: str
+    verse_meaning: str
+}
+
+pub fn showcase_items() -> Vec<ShowcaseItem> {
+    [
+        ShowcaseItem {
+            slug: "prem-mandir"
+            index_label: "01 / 08"
+            status: "Real Photography"
+            title: "Prem Mandir at Dusk"
+            dek: "Carved white Italian marble illuminated softly over Vrindavan as evening Sandhya begins."
+            sakhi_line: "Prem Mandir at twilight — every arch and carved lila frieze captured from real Wikimedia photography."
+            role_or_lineage: "Vrindavan Dham · Architecture"
+            creator_or_author: "Parfen Rogozhin"
+            source_label: "Wikimedia Commons"
+            license: "CC BY 2.0"
+            format_label: "WebP · 243 KB · Zero AI"
+            portal_label: "Open Darshan Sanctuary ↗"
+            portal_url: "https://bhav.vrindopnishad.in/"
+            hero_img: "assets/real-prem-mandir-dusk.webp"
+            hero_alt: "Prem Mandir temple in Vrindavan illuminated gently at dusk"
+            hero_caption: "1 / 2 — Twilight illumination across the carved white marble shikhara and mandapa."
+            second_img: "assets/real-aarti-flame.webp"
+            second_alt: "Evening brass lamp aarti flame"
+            second_caption: "2 / 2 — Ghee lamps lifted during evening Sandhya Aarti across Braj temples."
+            overview: "Standing along Raman Reti in Vrindavan, Prem Mandir renders episodes of Radha-Krishna lila across hand-carved white marble. Inside Vrindopnishad, we pair attributed real-world dusk photography with live Ashtayama temple schedules so readers experience the true quietness of Braj twilight without synthetic AI overlays."
+            craft_note: "Compressed into WebP with generous luminance preservation so both light porcelain (#FFFFFF) and midnight dark (#0E0D0C) canvases frame the architecture effortlessly at 60fps on entry-level phones."
+            verse_dev: "प्रेम अयनि श्री राधिका, प्रेम-बरन नंदनन्द ।\nप्रेम-वाटिका के दोऊ, माली मालिन द्वन्द्व ॥१॥"
+            verse_translit: "prem ayani shri radhika, prem-baran nandanand / prem-vatika ke dou, mali malin dvandva"
+            verse_meaning: "Shri Radhika is the living treasury of love and Nandanandana its radiant hue; together they tend the eternal garden of Vrindavan."
+        }
+        ShowcaseItem {
+            slug: "govind-dev"
+            index_label: "02 / 08"
+            status: "1590 Landmark"
+            title: "Govind Dev Ji Temple, 1590"
+            dek: "Sixteenth-century red sandstone architecture built in Vrindavan under Raja Man Singh of Amber."
+            sakhi_line: "Sixteen-century Agra red sandstone — fluted vaults, lotus medallions, and timeless sacred geometry."
+            role_or_lineage: "Gaudiya Sampradaya · Vrindavan"
+            creator_or_author: "Aman.arch & Sharvarism"
+            source_label: "Wikimedia Commons"
+            license: "CC BY-SA 4.0"
+            format_label: "WebP · 193 KB · Zero AI"
+            portal_label: "Explore Dham Tirthas ↗"
+            portal_url: "https://din.vrindopnishad.in/"
+            hero_img: "assets/real-govind-dev-wide.webp"
+            hero_alt: "Historic red sandstone Govind Dev Ji Temple in Vrindavan"
+            hero_caption: "1 / 2 — Wide elevation of the red sandstone temple completed in 1590 CE."
+            second_img: "assets/real-govind-dev-detail.webp"
+            second_alt: "Carved red sandstone arch detail at Govind Dev Ji"
+            second_caption: "2 / 2 — Close-up of the corbelled red sandstone arch and floral relief carving."
+            overview: "Built at the heart of Vrindavan on Gomati Tila where Srila Rupa Goswami established Govind Dev Ji, this sandstone monument blends Nagara shikhara proportions with vaulting craftsmanship rarely seen elsewhere in North India."
+            craft_note: "Featured both in our optical glass archive and inside the Rajbhog watch of the 24-hour Ashtayama dial, replacing watermarked studio images with clean, museum-grade archival photography."
+            verse_dev: "श्रीराधा-गोविन्ददेवौ नित्यं वृन्दावनेश्वरी ।\nभक्तहृत्पद्ममध्यस्थौ वन्दे करुणार्णवौ ॥"
+            verse_translit: "shri-radha-govindadevau nityam vrindavaneshvari / bhakta-hrit-padma-madhyasthau vande karunarnavau"
+            verse_meaning: "Eternal Sovereigns of Vrindavan dwelling within the lotus heart of devotion — we bow to Shri Radha-Govind Dev."
+        }
+        ShowcaseItem {
+            slug: "kusum-sarovar"
+            index_label: "03 / 08"
+            status: "Govardhan Parikrama"
+            title: "Kusum Sarovar"
+            dek: "Sandstone chhatris and stepped ghats mirrored across still emerald water on Govardhan Hill."
+            sakhi_line: "Kusum Sarovar on the Govardhan Parikrama path — where quiet steps meet still evening reflections."
+            role_or_lineage: "Govardhan · Braj Parikrama"
+            creator_or_author: "Aman.arch"
+            source_label: "Wikimedia Commons"
+            license: "CC BY-SA 4.0"
+            format_label: "WebP · 371 KB · Zero AI"
+            portal_label: "Open Braj Panchang ↗"
+            portal_url: "https://din.vrindopnishad.in/"
+            hero_img: "assets/real-kusum-sarovar.webp"
+            hero_alt: "Sandstone pavilions and calm waters of Kusum Sarovar"
+            hero_caption: "1 / 2 — Arched sandstone pavilions along the quiet waters of Kusum Sarovar."
+            second_img: "assets/keshi-ghat.webp"
+            second_alt: "Historic Keshi Ghat along the Yamuna"
+            second_caption: "2 / 2 — Paired with Keshi Ghat on the Yamuna riverbank for Parikrama darshan."
+            overview: "Positioned between Radha Kund and Manasi Ganga along the 21-kilometer Govardhan Parikrama, Kusum Sarovar remembers the flower-gathering grove of the Sakhis. Its stepped red-and-buff sandstone ghats create natural stillness at dawn and dusk."
+            craft_note: "Served through our two-pass WebGL curved glass engine with lossless perceptual framing so every carved jali and dome edge remains sharp while moving across the optical lens."
+            verse_dev: "गोवर्धन-तट कुसुम सरोवर, सखियन मिलि चुनैं फूल ।\nश्यामा-श्याम विहार निरखि मन, मिटै सकल भव-शूल ॥"
+            verse_translit: "govardhan-tata kusum sarovar, sakhiyan mili chunain phool / shyama-shyam vihar nirakhi man, mitai sakal bhava-shool"
+            verse_meaning: "Along Govardhan's Kusum Sarovar where Sakhis gather blossoms, beholding the pastimes of Shyama-Shyam dissolves all worldly sorrow."
+        }
+        ShowcaseItem {
+            slug: "nainsukh-bihari"
+            index_label: "04 / 08"
+            status: "Public Domain Folio"
+            title: "The Poet Bihari Offers Homage"
+            dek: "Eighteenth-century Pahari miniature attributed to Nainsukh of Guler (c. 1760–65)."
+            sakhi_line: "Real mineral pigments from c. 1760 — attributed to master Pahari painter Nainsukh, zero AI."
+            role_or_lineage: "Pahari School · Museum Archive"
+            creator_or_author: "attr. Nainsukh (c. 1760–65)"
+            source_label: "Public Domain Museum Collection"
+            license: "Public Domain (CC0)"
+            format_label: "WebP · 227 KB · Folio"
+            portal_label: "Explore Chitra Vrinda ↗"
+            portal_url: "https://pic.vrindopnishad.in/"
+            hero_img: "assets/real-nainsukh-bihari.webp"
+            hero_alt: "Pahari miniature painting of poet Bihari offering homage to Radha and Krishna"
+            hero_caption: "1 / 2 — Poet Bihari bowing before Radha and Krishna seated beneath a pavilion canopy."
+            second_img: "assets/real-museum-bower.webp"
+            second_alt: "Pahari miniature of Radha awaiting reconciliation in a bower"
+            second_caption: "2 / 2 — Companion Pahari miniature folio preserved in the public domain."
+            overview: "Master painter Nainsukh distilled quiet devotional intimacy into architectural line, luminous pavilion drapery, and expressive stillness. Showing real historical Braj art alongside Braj verse honors the visual lineage that carried these pads for centuries."
+            craft_note: "Focal crop anchors gently at 22% vertical height so the figures' faces and pavilion canopy stay balanced inside both square carousel squircles and wide exhibition frames."
+            verse_dev: "मेरी भव-बाधा हरौ, राधा नागरि सोइ ।\nजा तन की झाँईं परै, स्यामु हरित-दुति होइ ॥१॥"
+            verse_translit: "meri bhava-badha harau, radha nagari soi / ja tan ki jhain parai, syamu harit-duti hoi"
+            verse_meaning: "May radiant Shri Radha remove every obstacle of existence — by whose golden reflection dark Shyam turns emerald-bright."
+        }
+        ShowcaseItem {
+            slug: "hit-chaurasi"
+            index_label: "05 / 08"
+            status: "1..84 Complete"
+            title: "Shri Hit Chaurasi"
+            dek: "All 84 canonical Braj pads of Goswami Shri Hit Harivansh Mahaprabhu verified strictly 1..84."
+            sakhi_line: "Eighty-four complete pads with zero skipped stanzas — verified against original Radhavallabh editions."
+            role_or_lineage: "Radhavallabh Sampradaya"
+            creator_or_author: "Shri Hit Harivansh Mahaprabhu"
+            source_label: "Canonical Vani Corpus"
+            license: "Open Devotional Archive"
+            format_label: "84 Pads · Raga-Tagged"
+            portal_label: "Read Hit Chaurasi ↗"
+            portal_url: "https://bhav.vrindopnishad.in/"
+            hero_img: "assets/hit-harivansh.webp"
+            hero_alt: "Portrait of Goswami Shri Hit Harivansh Mahaprabhu"
+            hero_caption: "1 / 2 — Goswami Shri Hit Harivansh Mahaprabhu, founder of the Radhavallabh tradition."
+            second_img: "assets/radhavallabh-peacock.webp"
+            second_alt: "Shri Radhavallabh Ji peacock feather shringar"
+            second_caption: "2 / 2 — Shri Radhavallabh Ji darshan paired with traditional Raga Bibhas & Kalyan settings."
+            overview: "Hit Chaurasi is the heart-scripture of Nitya Vihar Ras in Vrindavan. Every pad is indexed sequentially from Pad 1 through Pad 84 with Devanagari, transliteration, enriched Rasik commentary, and associated classical Raga so the sequence never breaks or truncates."
+            craft_note: "Rendered in Laila typeface inside DedicatedPadReadingView with zero GPU blur and automatic C# / D / E Tanpura tuning synced to each pad's Raga."
+            verse_dev: "जोई-जोई प्यारौ करै सोई मोहि भावै,\nभावै मोहि जोई सोई-सोई करैं प्यारे ।"
+            verse_translit: "joee-joee pyaarau karai soee mohi bhaavai, bhaavai mohi joee soee-soee karain pyaare"
+            verse_meaning: "Whatever pleases my Beloved delights me alone; and whatever delights my heart, the Beloved lovingly performs."
+        }
+        ShowcaseItem {
+            slug: "kelimal"
+            index_label: "06 / 08"
+            status: "1..110 Complete"
+            title: "Shri Kelimal"
+            dek: "110 Dhrupad compositions sung by Swami Shri Haridas Ji inside Nidhivan Nikunj."
+            sakhi_line: "One hundred ten classical Dhrupad pads from Nidhivan — every verse preserved in strict sequence."
+            role_or_lineage: "Haridasi (Sakhi) Sampradaya"
+            creator_or_author: "Swami Shri Haridas Ji"
+            source_label: "Canonical Vani Corpus"
+            license: "Open Devotional Archive"
+            format_label: "110 Pads · Dhrupad"
+            portal_label: "Read Shri Kelimal ↗"
+            portal_url: "https://bhav.vrindopnishad.in/"
+            hero_img: "assets/cover-haridas-sahaj-jori.webp"
+            hero_alt: "Portrait of Swami Shri Haridas Ji"
+            hero_caption: "1 / 2 — Swami Shri Haridas Ji, guru of Tansen and fountainhead of Braj Dhrupad."
+            second_img: "assets/banke-bihari-v2.webp"
+            second_alt: "Shri Banke Bihari Ji darshan"
+            second_caption: "2 / 2 — Shri Banke Bihari Ji, manifested in Nidhivan through Swami Haridas Ji's music."
+            overview: "Composed in classical ragas including Kedar, Malhar, Kalyan, and Kanara, Shri Kelimal describes the spontaneous grace of Shri Shyama-Shyam in Nidhivan. Each pad carries its authentic raga heading and full meaning."
+            craft_note: "Paired directly with our Web Audio acoustic Tanpura & bronze Ghanta engine for calm, distraction-free chanting and study."
+            verse_dev: "माई री सहज जोरी प्रगट भई,\nजु रंग की गौर स्याम घन दामिनि जैसें।"
+            verse_translit: "maai ree sahaj joree pragat bhaee, ju rang kee gaur syaam ghan daamini jaisen"
+            verse_meaning: "O friend, an effortless Divine Couple has appeared — fair golden light embracing monsoon cloud like lightning."
+        }
+        ShowcaseItem {
+            slug: "bhagavad-gita"
+            index_label: "07 / 08"
+            status: "18 Chapters · 700 Shlokas"
+            title: "Shrimad Bhagavad Gita"
+            dek: "Complete 18 Adhyayas and 700 verified Sanskrit shlokas in zero-distraction parayan view."
+            sakhi_line: "Eighteen chapters, 700 shlokas — strict 1..N chapter and verse verification with zero skips."
+            role_or_lineage: "Sanatan Mahagranth · Path Library"
+            creator_or_author: "Maharshi Vedavyasa"
+            source_label: "Vrindopnishad Path"
+            license: "Canonical Public Edition"
+            format_label: "700 Shlokas · Bilingual"
+            portal_label: "Open Path Library ↗"
+            portal_url: "https://path.vrindopnishad.in/"
+            hero_img: "assets/parchment-cover.webp"
+            hero_alt: "Sacred scripture parchment edition cover"
+            hero_caption: "1 / 2 — Warm porcelain manuscript typography engineered for effortless long-form parayan."
+            second_img: "assets/real-museum-vermilion.webp"
+            second_alt: "Classical painting of Krishna and Radha"
+            second_caption: "2 / 2 — Public-domain museum painting companion plate."
+            overview: "Every chapter from Arjuna Vishada Yoga (Adhyaya 1) through Moksha Sannyasa Yoga (Adhyaya 18) is verified for unbroken stanza numbering, clear Devanagari rendering, transliteration, and concise Hindi & English commentary."
+            craft_note: "Delivered via static edge sharding (0ms Worker CPU) with instant chapter caching so readers can continue offline without stutter."
+            verse_dev: "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ।\nमा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि ॥२-४७॥"
+            verse_translit: "karmanyevaadhikaaraste maa phaleshu kadaachana / maa karmaphalaheturbhoormaa te sango'stvakarmaani"
+            verse_meaning: "Your right is to dedicated action alone, never to its fruits; neither let outcome bind you, nor yield to inaction."
+        }
+        ShowcaseItem {
+            slug: "ramcharitmanas"
+            index_label: "08 / 08"
+            status: "7 Kandas Complete"
+            title: "Shri Ramcharitmanas"
+            dek: "All seven Kandas of Goswami Tulsidas Ji — Chaupai, Doha, Soratha, and Chhanda intact."
+            sakhi_line: "Bal Kanda through Uttar Kanda — complete unbroken meter formatting for daily parayan."
+            role_or_lineage: "Sanatan Mahagranth · Awadhi"
+            creator_or_author: "Goswami Tulsidas Ji"
+            source_label: "Vrindopnishad Path"
+            license: "Canonical Public Edition"
+            format_label: "7 Kandas · Complete"
+            portal_label: "Read Ramcharitmanas ↗"
+            portal_url: "https://path.vrindopnishad.in/"
+            hero_img: "assets/barsana-radharani.webp"
+            hero_alt: "Shri Radha Rani hilltop temple in Barsana"
+            hero_caption: "1 / 2 — Sacred Braj hills and temple silhouette welcoming daily parayan."
+            second_img: "assets/real-prem-mandir-dusk.webp"
+            second_alt: "Prem Mandir at dusk"
+            second_caption: "2 / 2 — Evening stillness across Vrindavan."
+            overview: "Preserving the exact alternating rhythm of Chaupai, Doha, Soratha, and Chhanda across all seven Kandas, Vrindopnishad Path makes daily Sundarkand and Akhand Parayan serene, fast, and readable on every screen size."
+            craft_note: "Zero layout shift (CLS = 0) across chapter transitions and strict light/dark surface variables without inline style leaks."
+            verse_dev: "वर्णानामर्थसंघानां रसानां छन्दसामपि ।\nमङ्गलानां च कर्त्तारौ वन्दे वाणीविनायकौ ॥१॥"
+            verse_translit: "varnanam-arthasanghanam rasanam chhandasam-api / mangalanam cha kartarau vande vani-vinayakau"
+            verse_meaning: "I bow to Maa Saraswati and Shri Ganesh — origin of letters, meaning, poetic rasa, meter, and all auspiciousness."
+        }
+    ]
+}
+
+/// Shared morphing full-card navigation panel (100% consistent across Home & all official routes).
+pub fn render_site_menu(root_prefix: str, is_home: bool) -> str {
+    let home_href = if is_home { "#top" } else { root_prefix }
+    let home_curr = if is_home { " aria-current=\"page\"" } else { "" }
+    let greeting = if is_home {
+        "Right then. Where to next in Vrindavan?"
+    } else {
+        "Right then. Every page of the Sanctuary — where to next?"
+    }
+    let m = "  <div class=\"site-menu\" id=\"site-menu\" hidden>\n"
+    m.push("    <div class=\"menu-panel\" id=\"menu-panel\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Sanctuary Menu\">\n")
+    m.push("      <nav class=\"menu-nav\" aria-label=\"Primary\">\n")
+    m.push("        <div>\n")
+    m.push("          <div class=\"menu-bot-row\">\n")
+    m.push("            <span class=\"menu-bot-slot\" id=\"menu-bot-slot\" aria-hidden=\"true\"></span>\n")
+    m.push("            <p class=\"menu-bot-line\" id=\"menu-bot-line\">${greeting}</p>\n")
+    m.push("          </div>\n")
+    m.push("          <ul class=\"menu-list\">\n")
+    m.push("            <li><a href=\"${home_href}\" class=\"menu-link\"${home_curr}><span class=\"menu-num\">01</span><span>Home Sanctuary</span></a></li>\n")
+    m.push("            <li><a href=\"${root_prefix}services/\" class=\"menu-link\"><span class=\"menu-num\">02</span><span>Services &amp; Portals</span></a></li>\n")
+    m.push("            <li><a href=\"${root_prefix}work/\" class=\"menu-link\"><span class=\"menu-num\">03</span><span>Works &amp; Archive</span></a></li>\n")
+    m.push("            <li><a href=\"${root_prefix}about/\" class=\"menu-link\"><span class=\"menu-num\">04</span><span>About &amp; Lineage</span></a></li>\n")
+    m.push("            <li><a href=\"${root_prefix}playground/\" class=\"menu-link\"><span class=\"menu-num\">05</span><span>Sanctuary Lab</span></a></li>\n")
+    m.push("            <li><a href=\"${root_prefix}resources/\" class=\"menu-link\"><span class=\"menu-num\">06</span><span>Resources &amp; Tools</span></a></li>\n")
+    m.push("            <li><a href=\"${root_prefix}contact/\" class=\"menu-link\"><span class=\"menu-num\">07</span><span>Contact &amp; Channels</span></a></li>\n")
+    m.push("            <li><button type=\"button\" class=\"menu-link\" id=\"menu-open-bots\"><span class=\"menu-num\">08</span><span>14 Sakhi &amp; Sakha Bots</span></button></li>\n")
+    m.push("          </ul>\n")
+    m.push("        </div>\n")
+    m.push("        <div class=\"menu-foot\">\n")
+    m.push("          <div class=\"menu-foot-links\">\n")
+    m.push("            <div class=\"menu-ext-links\" aria-label=\"Official Vrindopnishad portals\">\n")
+    m.push("              <a href=\"https://bhav.vrindopnishad.in/\" target=\"_blank\" rel=\"noopener\">bhav ↗</a>\n")
+    m.push("              <a href=\"https://path.vrindopnishad.in/\" target=\"_blank\" rel=\"noopener\">path ↗</a>\n")
+    m.push("              <a href=\"https://din.vrindopnishad.in/\" target=\"_blank\" rel=\"noopener\">din ↗</a>\n")
+    m.push("              <a href=\"https://pic.vrindopnishad.in/\" target=\"_blank\" rel=\"noopener\">pic ↗</a>\n")
+    m.push("              <a href=\"https://to.vrindopnishad.in/\" target=\"_blank\" rel=\"noopener\">to ↗</a>\n")
+    m.push("              <a href=\"https://eat.vrindopnishad.in/\" target=\"_blank\" rel=\"noopener\">eat ↗</a>\n")
+    m.push("            </div>\n")
+    m.push("            <div class=\"menu-legal-links\" aria-label=\"Official policies and documents\">\n")
+    m.push("              <a href=\"${root_prefix}privacy/\">Privacy</a>\n")
+    m.push("              <a href=\"${root_prefix}terms/\">Terms</a>\n")
+    m.push("              <a href=\"${root_prefix}editorial-policy/\">Editorial Policy</a>\n")
+    m.push("              <a href=\"${root_prefix}sources/\">Sources</a>\n")
+    m.push("              <a href=\"${root_prefix}faq/\">FAQ</a>\n")
+    m.push("            </div>\n")
+    m.push("          </div>\n")
+    m.push("          <div class=\"seg-track seg-track--soft\" role=\"group\" aria-label=\"Appearance\" data-seg-group=\"theme-toggle\">\n")
+    m.push("            <span class=\"seg-slider\" aria-hidden=\"true\"></span>\n")
+    m.push("            <button type=\"button\" class=\"seg-btn\" data-theme-choice=\"light\" aria-pressed=\"true\">Light</button>\n")
+    m.push("            <button type=\"button\" class=\"seg-btn\" data-theme-choice=\"dark\" aria-pressed=\"false\">Dark</button>\n")
+    m.push("          </div>\n")
+    m.push("        </div>\n")
+    m.push("      </nav>\n")
+    m.push("    </div>\n")
+    m.push("  </div>\n\n")
+    m
+}
+
+/// Shared official 4-column editorial footer across Home and every subpage.
+pub fn render_site_footer(root_prefix: str, is_home: bool) -> str {
+    let f = "  <footer class=\"wrap site-footer\">\n"
+    f.push("    <div class=\"site-footer-grid\">\n")
+    f.push("      <div class=\"footer-col\">\n")
+    f.push("        <p class=\"footer-heading\">Sanctuary</p>\n")
+    f.push("        <ul>\n")
+    f.push("          <li><a href=\"${root_prefix}\">Home</a></li>\n")
+    f.push("          <li><a href=\"${root_prefix}services/\">Services &amp; Portals</a></li>\n")
+    f.push("          <li><a href=\"${root_prefix}about/\">About Vrindopnishad</a></li>\n")
+    f.push("          <li><a href=\"${root_prefix}work/\">Works &amp; Archive</a></li>\n")
+    f.push("          <li><a href=\"${root_prefix}resources/\">Resources</a></li>\n")
+    f.push("          <li><a href=\"${root_prefix}playground/\">Sanctuary Lab</a></li>\n")
+    f.push("          <li><a href=\"${root_prefix}faq/\">Sadhak FAQ</a></li>\n")
+    f.push("        </ul>\n")
+    f.push("      </div>\n")
+    f.push("      <div class=\"footer-col\">\n")
+    f.push("        <p class=\"footer-heading\">Official Portals</p>\n")
+    f.push("        <ul>\n")
+    f.push("          <li><a href=\"https://bhav.vrindopnishad.in/\" target=\"_blank\" rel=\"noopener\">Bhav Sanctuary ↗</a></li>\n")
+    f.push("          <li><a href=\"https://path.vrindopnishad.in/\" target=\"_blank\" rel=\"noopener\">Path Library ↗</a></li>\n")
+    f.push("          <li><a href=\"https://din.vrindopnishad.in/\" target=\"_blank\" rel=\"noopener\">Dinank · Din ↗</a></li>\n")
+    f.push("          <li><a href=\"https://pic.vrindopnishad.in/\" target=\"_blank\" rel=\"noopener\">Chitra Vrinda ↗</a></li>\n")
+    f.push("          <li><a href=\"https://to.vrindopnishad.in/\" target=\"_blank\" rel=\"noopener\">Vrinda Tours ↗</a></li>\n")
+    f.push("          <li><a href=\"https://eat.vrindopnishad.in/\" target=\"_blank\" rel=\"noopener\">Foody Vrinda ↗</a></li>\n")
+    f.push("        </ul>\n")
+    f.push("      </div>\n")
+    f.push("      <div class=\"footer-col\">\n")
+    f.push("        <p class=\"footer-heading\">Official Documents</p>\n")
+    f.push("        <ul>\n")
+    f.push("          <li><a href=\"${root_prefix}privacy/\">Privacy Policy</a></li>\n")
+    f.push("          <li><a href=\"${root_prefix}terms/\">Terms of Use</a></li>\n")
+    f.push("          <li><a href=\"${root_prefix}editorial-policy/\">Editorial &amp; Verification Policy</a></li>\n")
+    f.push("          <li><a href=\"${root_prefix}sources/\">Sources &amp; Bibliography</a></li>\n")
+    f.push("          <li><a href=\"${root_prefix}contact/\">Contact &amp; Corrections</a></li>\n")
+    f.push("        </ul>\n")
+    f.push("      </div>\n")
+    f.push("      <div class=\"footer-col\">\n")
+    f.push("        <p class=\"footer-heading\">Community &amp; Channels</p>\n")
+    f.push("        <ul>\n")
+    f.push("          <li><a href=\"mailto:connect@vrindopnishad.in\">connect@vrindopnishad.in</a></li>\n")
+    f.push("          <li><a href=\"https://whatsapp.com/channel/0029Vb6UR3Z9mrGcDXbHzA1Q\" target=\"_blank\" rel=\"noopener\">WhatsApp Channel ↗</a></li>\n")
+    f.push("          <li><a href=\"https://chat.whatsapp.com/LUMjP73wwyY9C1DNYeyoGu\" target=\"_blank\" rel=\"noopener\">Daily Darshan Group ↗</a></li>\n")
+    f.push("          <li><a href=\"https://www.youtube.com/@vrindopnishad/\" target=\"_blank\" rel=\"noopener\">YouTube ↗</a></li>\n")
+    f.push("          <li><a href=\"https://www.instagram.com/vrindopnishad/\" target=\"_blank\" rel=\"noopener\">Instagram ↗</a></li>\n")
+    f.push("          <li><a href=\"https://www.facebook.com/vrindopnishad/\" target=\"_blank\" rel=\"noopener\">Facebook ↗</a></li>\n")
+    f.push("          <li><a href=\"https://www.pinterest.com/vrindopnishad/\" target=\"_blank\" rel=\"noopener\">Pinterest ↗</a></li>\n")
+    f.push("        </ul>\n")
+    f.push("      </div>\n")
+    f.push("    </div>\n")
+    f.push("    <div class=\"site-footer-bottom\">\n")
+    f.push("      <span>© 2026 Vrindopnishad · Lohia Bazar Road, Vrindavan 281121 · Sacred Braj Ras &amp; Sanatan Wisdom Sanctuary</span>\n")
+    if is_home {
+        f.push("      <button type=\"button\" class=\"footer-cli\" id=\"replay-intro-btn\" data-hover-tick>$ blood run @vrindopnishad</button>\n")
+    } else {
+        f.push("      <a href=\"${root_prefix}\" class=\"footer-cli\" data-hover-tick>$ blood run @vrindopnishad</a>\n")
+    }
+    f.push("    </div>\n")
+    if is_home {
+        f.push("    <p class=\"footer-credits\">\n")
+        f.push("      Real photography &amp; public-domain archive credits: Prem Mandir by Parfen Rogozhin (CC BY 2.0) · Govind Dev Ji &amp; Kusum Sarovar by Aman.arch (CC BY-SA 4.0) · Govind Dev sandstone arch by Sharvarism (CC BY-SA 4.0) · Temple aarti flame by Philip Nalangan (CC BY-SA 4.0) · Pahari miniatures &amp; Albright–Knox Krishna and Radha (Public Domain via Wikimedia Commons) · Vrindopnishad Original Krishna Artworks.\n")
+        f.push("    </p>\n")
+    }
+    f.push("  </footer>\n")
+    f
+}
+
+/// Shared multi-page HTML shell (floating [Home] [Sound] [Menu] pill, morphing nav,
+/// travelling Sakhi companion, 14-bot fleet drawer, lightbox, production SEO/JSON-LD, and official 4-column footer).
+pub fn render_subpage_shell(
+    root_prefix: str,
+    canonical_path: str,
+    page_title: str,
+    page_desc: str,
+    og_image_path: str,
+    extra_jsonld: str,
+    body_html: str
+) -> str {
+    let raw_manifest = build_manifest_json()
+    let canonical_url = "https://vrindopnishad.in${canonical_path}"
+    let og_img_url = "https://vrindopnishad.in${og_image_path}"
+    let doc = "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n"
+    doc.push("  <meta charset=\"utf-8\">\n")
+    doc.push("  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n")
+    doc.push("  <meta name=\"robots\" content=\"index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1\">\n")
+    doc.push("  <meta name=\"theme-color\" content=\"#FBF9F6\">\n")
+    doc.push("  <title>${escape_html(page_title)}</title>\n")
+    doc.push("  <meta name=\"description\" content=\"${escape_html(page_desc)}\">\n")
+    doc.push("  <link rel=\"canonical\" href=\"${escape_html(canonical_url)}\">\n")
+    doc.push("  <meta property=\"og:type\" content=\"website\">\n")
+    doc.push("  <meta property=\"og:site_name\" content=\"Vrindopnishad\">\n")
+    doc.push("  <meta property=\"og:locale\" content=\"en_IN\">\n")
+    doc.push("  <meta property=\"og:url\" content=\"${escape_html(canonical_url)}\">\n")
+    doc.push("  <meta property=\"og:title\" content=\"${escape_html(page_title)}\">\n")
+    doc.push("  <meta property=\"og:description\" content=\"${escape_html(page_desc)}\">\n")
+    doc.push("  <meta property=\"og:image\" content=\"${escape_html(og_img_url)}\">\n")
+    doc.push("  <meta name=\"twitter:card\" content=\"summary_large_image\">\n")
+    doc.push("  <meta name=\"twitter:title\" content=\"${escape_html(page_title)}\">\n")
+    doc.push("  <meta name=\"twitter:description\" content=\"${escape_html(page_desc)}\">\n")
+    doc.push("  <meta name=\"twitter:image\" content=\"${escape_html(og_img_url)}\">\n")
+    doc.push("  <link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\">\n")
+    doc.push("  <link rel=\"icon\" type=\"image/png\" sizes=\"48x48\" href=\"/favicon-48x48.png\">\n")
+    doc.push("  <link rel=\"icon\" type=\"image/png\" sizes=\"96x96\" href=\"/favicon-96x96.png\">\n")
+    doc.push("  <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"/apple-touch-icon.png\">\n")
+    doc.push("  <link rel=\"manifest\" href=\"/site.webmanifest\">\n")
+    doc.push("  <script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"WebPage\",\"url\":\"${escape_json(canonical_url)}\",\"name\":\"${escape_json(page_title)}\",\"description\":\"${escape_json(page_desc)}\",\"isPartOf\":{\"@id\":\"https://vrindopnishad.in/#website\"}},{\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Vrindopnishad\",\"item\":\"https://vrindopnishad.in/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"${escape_json(page_title)}\",\"item\":\"${escape_json(canonical_url)}\"}]}")
+    if extra_jsonld.len() > 0 {
+        doc.push(",")
+        doc.push(extra_jsonld)
+    }
+    doc.push("]}</script>\n")
+    doc.push("  <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n")
+    doc.push("  <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n")
+    doc.push("  <link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Laila:wght@400;500;600&display=swap\">\n")
+    doc.push("  <link rel=\"stylesheet\" href=\"${root_prefix}styles.css\">\n")
+    doc.push("  <script>(function(){var d=document.documentElement;try{if(localStorage.getItem('vrind_v6_theme')==='dark'){d.classList.remove('light');d.classList.add('dark');}}catch(e){}})();</script>\n")
+    doc.push("</head>\n<body>\n")
+
+    // Exact shared floating top header pill (identical single-row markup as homepage render.blood)
+    doc.push("  <header class=\"site-header\" id=\"site-header\" data-site-header data-menu=\"closed\">\n")
+    doc.push("    <a href=\"${root_prefix}\" class=\"hdr-pill hdr-pill--icon\" id=\"hdr-home\" aria-label=\"Vrindopnishad Home\" data-hover-tick>\n")
+    doc.push("      <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4.5 10.5 12 4.5l7.5 6\"/><path d=\"M6.5 9.5v9h11v-9\"/><path d=\"M10.25 18.5v-4.25h3.5v4.25\"/></svg>\n")
+    doc.push("    </a>\n")
+    doc.push("    <button type=\"button\" class=\"hdr-pill hdr-pill--icon\" id=\"hdr-sound\" data-sound-state=\"on\" aria-pressed=\"true\" aria-label=\"Toggle Sanctuary Sound\" data-hover-tick>\n")
+    doc.push("      <svg class=\"ico-on\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 9.5h3l4.5-4v13L7 14.5H4z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M15.5 9a4 4 0 0 1 0 6\"/><path d=\"M18.5 6.5a7.5 7.5 0 0 1 0 11\"/></svg>\n")
+    doc.push("      <svg class=\"ico-off\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 9.5h3l4.5-4v13L7 14.5H4z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M16 9l5 6\"/><path d=\"M21 9l-5 6\"/></svg>\n")
+    doc.push("    </button>\n")
+    doc.push("    <button type=\"button\" class=\"hdr-pill\" id=\"menu-toggle\" aria-expanded=\"false\" aria-controls=\"site-menu\" data-hover-tick>\n")
+    doc.push("      <span class=\"hdr-menu-bars\" aria-hidden=\"true\"><i></i><i></i></span>\n")
+    doc.push("      <span id=\"menu-label\">Menu</span>\n")
+    doc.push("    </button>\n")
+    doc.push("    <span class=\"hdr-perch\" id=\"hdr-perch\" aria-hidden=\"true\"></span>\n")
+    doc.push("  </header>\n\n")
+
+    doc.push(render_site_menu(root_prefix, false))
+
+    // Travelling crisp character bot
+    doc.push("  <div class=\"bot-companion\" id=\"bot-companion\" aria-hidden=\"true\">\n")
+    doc.push("    <button type=\"button\" class=\"bot-btn\" id=\"bot-btn\" title=\"Tap to switch companion or open 14-Bot Fleet\" aria-label=\"Open 14-Bot Fleet\">\n")
+    doc.push("      <svg class=\"bot-svg\" id=\"bot-svg\" viewBox=\"0 0 100 100\" aria-hidden=\"true\"></svg>\n")
+    doc.push("    </button>\n")
+    doc.push("  </div>\n\n")
+
+    doc.push("  <main id=\"top\">\n")
+    doc.push(body_html)
+    doc.push("  </main>\n\n")
+
+    doc.push(render_site_footer(root_prefix, false))
+
+    // Shared 14-Bot Fleet Drawer + Lightbox
+    doc.push("  <div class=\"drawer-backdrop\" id=\"bot-drawer\" hidden>\n")
+    doc.push("    <div class=\"drawer-sheet\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"bot-drawer-title\">\n")
+    doc.push("      <div class=\"drawer-head\">\n")
+    doc.push("        <div><h2 id=\"bot-drawer-title\">Shri Ji Ashta Sakhis &amp; Thakur Ji Sakhas (14)</h2><p>Tap any companion to switch your live travelling sanctuary guide.</p></div>\n")
+    doc.push("        <button type=\"button\" class=\"circle-btn\" id=\"bot-drawer-close\" aria-label=\"Close bot fleet\">✕</button>\n")
+    doc.push("      </div>\n")
+    doc.push("      <div class=\"seg-track seg-track--soft\" role=\"tablist\" aria-label=\"Filter bots\" data-seg-group=\"bot-filter\">\n")
+    doc.push("        <span class=\"seg-slider\" aria-hidden=\"true\"></span>\n")
+    doc.push("        <button type=\"button\" class=\"seg-btn\" role=\"tab\" data-bot-cat=\"all\" aria-selected=\"true\">All (14)</button>\n")
+    doc.push("        <button type=\"button\" class=\"seg-btn\" role=\"tab\" data-bot-cat=\"sakhi\" aria-selected=\"false\">Ashta Sakhis (8)</button>\n")
+    doc.push("        <button type=\"button\" class=\"seg-btn\" role=\"tab\" data-bot-cat=\"sakha\" aria-selected=\"false\">Priya Sakhas (6)</button>\n")
+    doc.push("      </div>\n")
+    doc.push("      <div class=\"bot-grid\" id=\"bot-grid\"></div>\n")
+    doc.push("    </div>\n")
+    doc.push("  </div>\n")
+    doc.push("  <div class=\"lightbox\" id=\"lightbox\" hidden role=\"dialog\" aria-modal=\"true\" aria-label=\"Full photograph view\">\n")
+    doc.push("    <button type=\"button\" class=\"lightbox-close\" id=\"lightbox-close\" aria-label=\"Close viewer\">✕</button>\n")
+    doc.push("    <img id=\"lightbox-img\" alt=\"\">\n")
+    doc.push("    <div class=\"lightbox-cap\"><strong id=\"lightbox-title\"></strong><span id=\"lightbox-sub\"></span></div>\n")
+    doc.push("  </div>\n")
+    doc.push("  <script type=\"application/json\" id=\"vrind-manifest\">${raw_manifest}</script>\n")
+    doc.push("  <script src=\"${root_prefix}app.js\" defer></script>\n")
+    doc.push("</body>\n</html>\n")
+    doc
+}
+
+/// Renders /work/ — Complete Works & Archive Index (exact adamperlis.com/work/ layout).
+pub fn render_work_index_html() -> str {
+    let items = showcase_items()
+    let body = "    <section class=\"wrap subpage-hero\" data-waypoint=\"Works\">\n"
+    body.push("      <a href=\"../\" class=\"back-link\" data-hover-tick>← Home</a>\n")
+    body.push(render_bot_seat_html("Works", "Tap any work to open its full case study — real temple photography, museum folios, and verified 1..N scriptures.", false))
+    body.push("      <h1 class=\"subpage-h1\" data-motion-text>Sanctuary Archive &amp; Canonical Editions. <span class=\"muted\">Eight verified works — zero AI plates.</span></h1>\n")
+    body.push("    </section>\n")
+    body.push("    <section class=\"wrap work-grid-wrap\" data-reveal-group>\n")
+    body.push("      <div class=\"work-grid\">\n")
+
+    let i: u64 = 0
+    while i < items.len() {
+        let it = items[i]
+        body.push("        <a href=\"./${escape_html(it.slug)}/\" class=\"work-card\" data-reveal-item data-hover-tick>\n")
+        body.push("          <div class=\"work-card-media\" data-image-reveal>\n")
+        body.push("            <img src=\"../${escape_html(it.hero_img)}\" alt=\"${escape_html(it.hero_alt)}\" loading=\"eager\">\n")
+        body.push("          </div>\n")
+        body.push("          <div class=\"work-card-meta\">\n")
+        body.push("            <span class=\"work-card-num\">${escape_html(it.index_label)} · ${escape_html(it.status)}</span>\n")
+        body.push("            <h2>${escape_html(it.title)}</h2>\n")
+        body.push("            <p>${escape_html(it.dek)}</p>\n")
+        body.push("          </div>\n")
+        body.push("        </a>\n")
+        i += 1
+    }
+
+    body.push("      </div>\n")
+    body.push("    </section>\n")
+    render_subpage_shell("../", "/work/", "Works & Archive — Vrindopnishad", "Complete Braj photography, museum folios, and canonical Granthas.", "/assets/real-prem-mandir-dusk.webp", "", body)
+}
+
+/// Renders /work/<slug>/ — Exact 1:1 adamperlis.com/work/walkie/ editorial case study!
+pub fn render_showcase_html(idx: u64) -> str {
+    let items = showcase_items()
+    let it = items[idx]
+    let total = items.len()
+    let prev_idx = if idx == 0 { total - 1 } else { idx - 1 }
+    let next_idx = if idx + 1 >= total { 0 } else { idx + 1 }
+    let prev_it = items[prev_idx]
+    let next_it = items[next_idx]
+
+    let body = "    <article class=\"wrap case-article\" data-waypoint=\"Case\">\n"
+    body.push("      <a href=\"../\" class=\"back-link\" data-hover-tick>← Work</a>\n")
+    body.push("      <header class=\"case-header\">\n")
+    body.push("        <div class=\"case-header-main\">\n")
+    body.push(render_bot_seat_html("Case", it.sakhi_line, false))
+    body.push("          <div class=\"case-kicker\"><span>${escape_html(it.index_label)}</span><span class=\"case-pill\">${escape_html(it.status)}</span></div>\n")
+    body.push("          <h1 class=\"case-h1\" data-motion-text>${escape_html(it.title)}. <span class=\"muted\">${escape_html(it.dek)}</span></h1>\n")
+    body.push("          <div class=\"case-actions\">\n")
+    body.push("            <a href=\"${safe_url_attr(it.portal_url)}\" target=\"_blank\" rel=\"noopener\" class=\"btn-primary\" data-magnetic=\"0.18\" data-hover-tick>${escape_html(it.portal_label)}</a>\n")
+    body.push("            <button type=\"button\" class=\"btn-chip\" data-copy=\"${escape_html(it.verse_dev)}\" data-hover-tick><span data-copy-label>Copy Shloka</span></button>\n")
+    body.push("          </div>\n")
+    body.push("        </div>\n")
+    body.push("        <dl class=\"case-specs\" aria-label=\"Archival metadata\">\n")
+    body.push("          <dt>Lineage</dt><dd>${escape_html(it.role_or_lineage)}</dd>\n")
+    body.push("          <dt>Attribution</dt><dd>${escape_html(it.creator_or_author)}</dd>\n")
+    body.push("          <dt>Source</dt><dd>${escape_html(it.source_label)}</dd>\n")
+    body.push("          <dt>License</dt><dd>${escape_html(it.license)}</dd>\n")
+    body.push("          <dt>Edition</dt><dd>${escape_html(it.format_label)}</dd>\n")
+    body.push("        </dl>\n")
+    body.push("      </header>\n\n")
+
+    body.push("      <figure class=\"case-mat\" data-image-reveal data-cursor-label=\"Inspect Plate\">\n")
+    body.push("        <img src=\"../../${escape_html(it.hero_img)}\" alt=\"${escape_html(it.hero_alt)}\" loading=\"eager\" data-lb-src=\"../../${escape_html(it.hero_img)}\" data-lb-title=\"${escape_html(it.title)}\" data-lb-sub=\"${escape_html(it.creator_or_author)} · ${escape_html(it.license)}\">\n")
+    body.push("        <figcaption>${escape_html(it.hero_caption)}</figcaption>\n")
+    body.push("      </figure>\n\n")
+
+    body.push("      <div class=\"case-body\">\n")
+    body.push("        <h2>01 · Overview</h2>\n")
+    body.push("        <p>${escape_html(it.overview)}</p>\n")
+    body.push("        <h2>02 · Verbatim Sacred Verse</h2>\n")
+    body.push("        <blockquote class=\"case-verse\">\n")
+    body.push("          <p class=\"quote-dev\">${escape_html(it.verse_dev)}</p>\n")
+    body.push("          <p class=\"quote-trans\">${escape_html(it.verse_translit)}</p>\n")
+    body.push("          <p class=\"quote-mean\">${escape_html(it.verse_meaning)}</p>\n")
+    body.push("        </blockquote>\n")
+    body.push("        <h2>03 · Decisions &amp; Canonical Verification</h2>\n")
+    body.push("        <p>${escape_html(it.craft_note)}</p>\n")
+    body.push("        <ul class=\"case-checklist\">\n")
+    body.push("          <li><strong>Attribution verified:</strong> ${escape_html(it.creator_or_author)} (${escape_html(it.license)})</li>\n")
+    body.push("          <li><strong>Zero AI plates:</strong> Authentic archival photography or public-domain museum folio</li>\n")
+    body.push("          <li><strong>Low-end 60fps safe:</strong> WebP compressed, solid warm porcelain surfaces, zero GPU blur</li>\n")
+    body.push("          <li><strong>Canonical lineage:</strong> ${escape_html(it.role_or_lineage)} · ${escape_html(it.format_label)}</li>\n")
+    body.push("        </ul>\n")
+    body.push("      </div>\n\n")
+
+    body.push("      <figure class=\"case-mat case-mat--sm\" data-image-reveal data-cursor-label=\"Zoom Companion\">\n")
+    body.push("        <img src=\"../../${escape_html(it.second_img)}\" alt=\"${escape_html(it.second_alt)}\" loading=\"eager\" data-lb-src=\"../../${escape_html(it.second_img)}\" data-lb-title=\"${escape_html(it.second_alt)}\" data-lb-sub=\"${escape_html(it.second_caption)}\">\n")
+    body.push("        <figcaption>${escape_html(it.second_caption)}</figcaption>\n")
+    body.push("      </figure>\n\n")
+
+    body.push("      <nav class=\"case-pager\" aria-label=\"More works\">\n")
+    body.push("        <a href=\"../${escape_html(prev_it.slug)}/\" class=\"case-pager-card\" data-hover-tick>\n")
+    body.push("          <span class=\"case-pager-thumb\"><img src=\"../../${escape_html(prev_it.hero_img)}\" alt=\"${escape_html(prev_it.title)}\" loading=\"eager\"></span>\n")
+    body.push("          <span class=\"case-pager-meta\"><small>← Previous</small><strong>${escape_html(prev_it.title)}</strong><span>${escape_html(prev_it.status)}</span></span>\n")
+    body.push("        </a>\n")
+    body.push("        <a href=\"../${escape_html(next_it.slug)}/\" class=\"case-pager-card\" data-hover-tick>\n")
+    body.push("          <span class=\"case-pager-thumb\"><img src=\"../../${escape_html(next_it.hero_img)}\" alt=\"${escape_html(next_it.title)}\" loading=\"eager\"></span>\n")
+    body.push("          <span class=\"case-pager-meta\"><small>Next →</small><strong>${escape_html(next_it.title)}</strong><span>${escape_html(next_it.status)}</span></span>\n")
+    body.push("        </a>\n")
+    body.push("      </nav>\n")
+    body.push("    </article>\n")
+
+    render_subpage_shell("../../", "/work/${it.slug}/", "${it.title} — Vrindopnishad Archive", it.dek, "/${it.hero_img}", "", body)
+}
+
+/// Renders /about/ — Official Vrindopnishad Project Overview, Editorial Board & Lineage.
+pub fn render_about_html() -> str {
+    let body = "    <section class=\"wrap subpage-hero\" data-waypoint=\"About\">\n"
+    body.push("      <a href=\"../\" class=\"back-link\" data-hover-tick>← Home</a>\n")
+    body.push(render_bot_seat_html("About", "The official story behind Vrindopnishad: manuscript preservation, traditional scholars, and open access for every seeker.", false))
+    body.push("      <div style=\"margin-top:0.75rem;\"><span class=\"moment-pill\"><span class=\"moment-num\">01</span><span>About Vrindopnishad</span></span></div>\n")
+    body.push("      <h1 class=\"subpage-h1\" data-motion-text>Archiving sacred Braj literature and Sanatan wisdom with quiet, enduring craft.</h1>\n")
+    body.push("    </section>\n")
+    body.push("    <section class=\"wrap about-grid\" data-reveal-group>\n")
+    body.push("      <figure class=\"case-mat\" data-image-reveal data-reveal-item>\n")
+    body.push("        <img src=\"../assets/real-govind-dev-wide.webp\" alt=\"Govind Dev Ji 1590 red sandstone temple\" loading=\"eager\">\n")
+    body.push("        <figcaption>Govind Dev Ji Temple, 1590 CE · Vrindavan · Photo: Aman.arch (CC BY-SA 4.0)</figcaption>\n")
+    body.push("      </figure>\n")
+    body.push("      <div class=\"case-body\" data-reveal-item>\n")
+    body.push("        <span class=\"moment-pill\"><span class=\"moment-num\">01</span><span>Mission &amp; Vision</span></span>\n")
+    body.push("        <h2>About the Vrindopnishad Project</h2>\n")
+    body.push("        <p>The Vrindopnishad Project is a scholarly digital archiving and publication platform dedicated to preserving the devotional literature of the Braj region and classical Sanatan scriptures. We collect, cross-reference, and publish original Sanskrit shlokas and Braj Bhasha poetry from manuscript collections and critical printed editions, accompanied by Roman IAST transliteration, Hindi &amp; English annotations, and Raga-aligned acoustic chanting — universally accessible without financial barriers.</p>\n")
+    body.push("        <span class=\"moment-pill\" style=\"margin-top:0.75rem;\"><span class=\"moment-num\">02</span><span>Editorial Board</span></span>\n")
+    body.push("        <h2>Scholars &amp; Manuscript Conservationists</h2>\n")
+    body.push("        <p>Content published across Vrindopnishad is compiled and reviewed by the <strong>Vrindopnishad Heritage Editorial Board</strong> under the guidance of chief editor and manuscript scholar <strong>Swami Haridas Shastri</strong> (Acharya in Sanskrit Grammar and Nyaya Philosophy, Sampurnanand Sanskrit Vishwavidyalaya, Varanasi), working alongside conservationists and lineage scholars from the Radhavallabh, Haridasi, and Gaudiya traditions.</p>\n")
+    body.push("        <span class=\"moment-pill\" style=\"margin-top:0.75rem;\"><span class=\"moment-num\">03</span><span>Canonical 1..N Discipline</span></span>\n")
+    body.push("        <h2>Zero Skipped Stanzas · Real Media Only</h2>\n")
+    body.push("        <p>Every grantha — Hit Chaurasi (1..84), Kelimal (1..110), Bhagavad Gita (18 chapters, 700 shlokas), Ramcharitmanas (7 Kandas), and Shrimad Bhagavatam — is verified sequentially against authoritative editions stored in temple publications and the Vrindavan Research Institute (VRI). Visual plates rely on attributed Wikimedia temple photography, public-domain Pahari miniatures, and original Vrindopnishad Krishna artworks.</p>\n")
+    body.push("        <span class=\"moment-pill\" style=\"margin-top:0.75rem;\"><span class=\"moment-num\">04</span><span>Vrindavan Office</span></span>\n")
+    body.push("        <h2>Coordinates &amp; Official Governance</h2>\n")
+    body.push("        <p><strong>Review Office:</strong> Lohia Bazar Road, Near Radhavallabh Temple, Vrindavan, Uttar Pradesh, 281121, India.<br><strong>Official Email:</strong> <a href=\"mailto:connect@vrindopnishad.in\">connect@vrindopnishad.in</a> (48-hour editorial review).</p>\n")
+    body.push("        <div class=\"doc-link-row\">\n")
+    body.push("          <a href=\"../services/\" class=\"btn-primary\" data-hover-tick>Explore Services &amp; Portals →</a>\n")
+    body.push("          <a href=\"../editorial-policy/\" class=\"btn-chip\" data-hover-tick>Editorial Policy</a>\n")
+    body.push("          <a href=\"../sources/\" class=\"btn-chip\" data-hover-tick>Sources &amp; Bibliography</a>\n")
+    body.push("          <a href=\"../privacy/\" class=\"btn-chip\" data-hover-tick>Privacy Policy</a>\n")
+    body.push("          <a href=\"../terms/\" class=\"btn-chip\" data-hover-tick>Terms of Use</a>\n")
+    body.push("        </div>\n")
+    body.push("      </div>\n")
+    body.push("    </section>\n")
+    render_subpage_shell("../", "/about/", "About Vrindopnishad — Archiving Sacred Braj Literature", "Learn about the mission, editorial board, manuscript verification, and Vrindavan heritage behind Vrindopnishad.", "/assets/real-govind-dev-wide.webp", "", body)
+}
+
+/// Renders /resources/ — Open Tools, Live Light/Dark Preview & Hover Visual Preview (adamperlis.com/resources/).
+pub fn render_resources_html() -> str {
+    let body = "    <section class=\"wrap subpage-hero\" data-waypoint=\"Resources\">\n"
+    body.push("      <a href=\"../\" class=\"back-link\" data-hover-tick>← Home</a>\n")
+    body.push(render_bot_seat_html("Resources", "Open tools, live Ashtayama clocks, and interactive sanctuary previews — hover any row on desktop to inspect it live.", false))
+    body.push("      <h1 class=\"subpage-h1\" data-motion-text>Sanctuary Resources &amp; Live Design System. <span class=\"muted\">Open editions, acoustic ragas, and 14 crisp companions.</span></h1>\n")
+    body.push("    </section>\n\n")
+
+    // Exact port of adamperlis.com/resources/ interactive Marvin Light/Dark toggle preview card!
+    body.push("    <section class=\"wrap marvin-wrap\" data-reveal-group>\n")
+    body.push("      <article class=\"marvin-card\" data-marvin data-reveal-item>\n")
+    body.push("        <div class=\"marvin-head\">\n")
+    body.push("          <div><h2>Warm Porcelain &amp; Midnight Ink System</h2><p>Toggle light and dark modes inline — zero backdrop-filter blur, concentric nested radii, Laila Devanagari typography.</p></div>\n")
+    body.push("          <div class=\"marvin-modes\" role=\"group\" aria-label=\"Preview mode\">\n")
+    body.push("            <button type=\"button\" class=\"btn-chip\" data-marvin-mode=\"light\" aria-pressed=\"true\">Light</button>\n")
+    body.push("            <button type=\"button\" class=\"btn-chip\" data-marvin-mode=\"dark\" aria-pressed=\"false\">Dark</button>\n")
+    body.push("          </div>\n")
+    body.push("        </div>\n")
+    body.push("        <div class=\"marvin-stage\">\n")
+    body.push("          <img src=\"../assets/real-kusum-sarovar.webp\" alt=\"Kusum Sarovar preview\" loading=\"eager\">\n")
+    body.push("          <div class=\"marvin-sample-card\">\n")
+    body.push("            <span>श्रीमद्भगवद्गीता · २.४७</span>\n")
+    body.push("            <strong>कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ।</strong>\n")
+    body.push("            <small>Ashtayama Live · 60fps Solid Surface</small>\n")
+    body.push("          </div>\n")
+    body.push("        </div>\n")
+    body.push("      </article>\n")
+    body.push("    </section>\n\n")
+
+    // Hover-preview resource list (exact data-skill-preview port from sections.krCGIhE_.js!)
+    body.push("    <section class=\"wrap skill-list-wrap\" data-reveal-group>\n")
+    body.push("      <h2 class=\"skill-list-title\">Explore Modules &amp; Canonical Commands</h2>\n")
+    body.push("      <ul class=\"skill-list\">\n")
+    body.push("        <li class=\"skill-row\" data-skill-poster=\"../assets/real-prem-mandir-dusk.webp\" data-reveal-item>\n")
+    body.push("          <div><strong>Ashtayama 24h Live Dial</strong><span>8 watches · Live IST clock · Winter/Summer temple doors</span></div>\n")
+    body.push("          <button type=\"button\" class=\"btn-chip\" data-copy=\"https://din.vrindopnishad.in/\" data-hover-tick><span data-copy-label>Copy URL</span></button>\n")
+    body.push("        </li>\n")
+    body.push("        <li class=\"skill-row\" data-skill-poster=\"../assets/hit-harivansh.webp\" data-reveal-item>\n")
+    body.push("          <div><strong>Shri Hit Chaurasi (1..84)</strong><span>Complete verified Radhavallabh padavali with Raga Tanpura</span></div>\n")
+    body.push("          <button type=\"button\" class=\"btn-chip\" data-copy=\"https://bhav.vrindopnishad.in/\" data-hover-tick><span data-copy-label>Copy URL</span></button>\n")
+    body.push("        </li>\n")
+    body.push("        <li class=\"skill-row\" data-skill-poster=\"../assets/parchment-cover.webp\" data-reveal-item>\n")
+    body.push("          <div><strong>Path Mahagranth Library</strong><span>Valmiki Ramayana · Shrimad Bhagavatam · Bhagavad Gita · Manas</span></div>\n")
+    body.push("          <button type=\"button\" class=\"btn-chip\" data-copy=\"https://path.vrindopnishad.in/\" data-hover-tick><span data-copy-label>Copy URL</span></button>\n")
+    body.push("        </li>\n")
+    body.push("        <li class=\"skill-row\" data-skill-poster=\"../assets/real-nainsukh-bihari.webp\" data-reveal-item>\n")
+    body.push("          <div><strong>Chitra Vrinda Real Archive</strong><span>Public-domain Pahari folios &amp; CC temple photography (WebP)</span></div>\n")
+    body.push("          <button type=\"button\" class=\"btn-chip\" data-copy=\"https://pic.vrindopnishad.in/\" data-hover-tick><span data-copy-label>Copy URL</span></button>\n")
+    body.push("        </li>\n")
+    body.push("      </ul>\n")
+    body.push("      <div class=\"skill-preview\" data-skill-preview aria-hidden=\"true\"><img id=\"skill-preview-img\" alt=\"\"></div>\n")
+    body.push("    </section>\n")
+
+    render_subpage_shell("../", "/resources/", "Resources — Vrindopnishad", "Open devotional editions, live design system preview, and sanctuary tools.", "/assets/real-kusum-sarovar.webp", "", body)
+}
+
+/// Renders /services/ (and /seva/ alias) — Official Vrindopnishad Living Portals, Services & Archival Craft.
+pub fn render_seva_html() -> str {
+    let body = "    <section class=\"wrap subpage-hero\" data-waypoint=\"Services\">\n"
+    body.push("      <a href=\"../\" class=\"back-link\" data-hover-tick>← Home</a>\n")
+    body.push(render_bot_seat_html("Services", "One connected Vrindopnishad ecosystem spanning scriptural reading, devotional art, 84 Kos yatra, satvik meals, and Braj panchang.", false))
+    body.push("      <div style=\"margin-top:0.75rem;\"><span class=\"moment-pill\"><span class=\"moment-num\">01</span><span>Platforms &amp; Services</span></span></div>\n")
+    body.push("      <h1 class=\"subpage-h1\" data-motion-text>Living Portals &amp; Official Services. <span class=\"muted\">Scriptures, Braj darshan, yatra, and satvik prasadam under one roof.</span></h1>\n")
+    body.push("    </section>\n\n")
+
+    body.push("    <section class=\"wrap seva-list-wrap\" data-reveal-group>\n")
+    body.push("      <ol class=\"seva-list\">\n")
+    body.push("        <li class=\"seva-row\" data-reveal-item><span class=\"seva-num\">01</span><div class=\"seva-row-body\"><div class=\"seva-row-head\"><h2>Vrindopnishad Path · वृन्दोपनिषद् पाठ</h2><a href=\"https://path.vrindopnishad.in/\" target=\"_blank\" rel=\"noopener\" class=\"btn-chip\" data-hover-tick>path.vrindopnishad.in ↗</a></div><p>Flagship Sanatan Mahagranth library — Valmiki Ramayana, Shrimad Bhagavatam, Ramcharitmanas, Bhagavad Gita, and Durga Saptashati (39,238+ verified verses across 1,021 chapters) in distraction-free parayan view.</p></div></li>\n")
+    body.push("        <li class=\"seva-row\" data-reveal-item><span class=\"seva-num\">02</span><div class=\"seva-row-body\"><div class=\"seva-row-head\"><h2>Bhav Sanctuary · भाव संगम</h2><a href=\"https://bhav.vrindopnishad.in/\" target=\"_blank\" rel=\"noopener\" class=\"btn-chip\" data-hover-tick>bhav.vrindopnishad.in ↗</a></div><p>Braj Rasik Vani sanctuary — 14,492+ pads across 24 canonical collections (Hit Chaurasi, Kelimal, Bayalis Leela), 128 Rasik saints, live Ashtayama temple schedules, Braj glossary, and classical Raga audio studio.</p></div></li>\n")
+    body.push("        <li class=\"seva-row\" data-reveal-item><span class=\"seva-num\">03</span><div class=\"seva-row-body\"><div class=\"seva-row-head\"><h2>Dinank · दिन पञ्चाङ्ग</h2><a href=\"https://din.vrindopnishad.in/\" target=\"_blank\" rel=\"noopener\" class=\"btn-chip\" data-hover-tick>din.vrindopnishad.in ↗</a></div><p>Celebrations, live Braj IST Ashtayama watch sync, Ekadashi &amp; Utsav dates, and sacred reminders kept calm and accurate.</p></div></li>\n")
+    body.push("        <li class=\"seva-row\" data-reveal-item><span class=\"seva-num\">04</span><div class=\"seva-row-body\"><div class=\"seva-row-head\"><h2>Chitra Vrinda · चित्र वृन्दा</h2><a href=\"https://pic.vrindopnishad.in/\" target=\"_blank\" rel=\"noopener\" class=\"btn-chip\" data-hover-tick>pic.vrindopnishad.in ↗</a></div><p>Sacred art archive — Shri Krishna artworks, temple jhanki, historical Pahari miniatures, and high-resolution WebP darshan galleries.</p></div></li>\n")
+    body.push("        <li class=\"seva-row\" data-reveal-item><span class=\"seva-num\">05</span><div class=\"seva-row-body\"><div class=\"seva-row-head\"><h2>Vrinda Tours · वृन्दा टूर्स</h2><a href=\"https://to.vrindopnishad.in/\" target=\"_blank\" rel=\"noopener\" class=\"btn-chip\" data-hover-tick>to.vrindopnishad.in ↗</a></div><p>Brij Yatra &amp; Travels — curated 84 Kos Braj Parikrama journeys, Vrindavan–Barsana–Govardhan temple darshan itineraries, and peaceful Dham stays.</p></div></li>\n")
+    body.push("        <li class=\"seva-row\" data-reveal-item><span class=\"seva-num\">06</span><div class=\"seva-row-body\"><div class=\"seva-row-head\"><h2>Foody Vrinda · फूडी वृन्दा</h2><a href=\"https://eat.vrindopnishad.in/\" target=\"_blank\" rel=\"noopener\" class=\"btn-chip\" data-hover-tick>eat.vrindopnishad.in ↗</a></div><p>Satvik Kitchen — pure satvik Braj meals, traditional mathura sweets, and clean prasadam delivery crafted with devotional care.</p></div></li>\n")
+    body.push("      </ol>\n\n")
+
+    body.push("      <div style=\"margin-top:3.5rem;\"><span class=\"moment-pill\"><span class=\"moment-num\">02</span><span>Engineering &amp; Archival Standards</span></span></div>\n")
+    body.push("      <ol class=\"seva-list\" style=\"margin-top:1.5rem;\">\n")
+    body.push("        <li class=\"seva-row\" data-reveal-item><span class=\"seva-num\">A1</span><div><h2>Canonical 1..N Scripture Verification</h2><p>Line-by-line checking against Gita Press, Radhavallabh Temple Publications, and VRI manuscripts — zero skipped stanzas or truncated scraps.</p></div></li>\n")
+    body.push("        <li class=\"seva-row\" data-reveal-item><span class=\"seva-num\">A2</span><div><h2>Classical Raga &amp; Acoustic Naad</h2><p>Just-intonation Tanpura tuning, traditional Raga tagging per pad, and pure Web Audio temple bells without intrusive auto-play.</p></div></li>\n")
+    body.push("        <li class=\"seva-row\" data-reveal-item><span class=\"seva-num\">A3</span><div><h2>Entry-Level 60fps Performance &amp; Local Privacy</h2><p>Solid warm porcelain surfaces (zero GPU blur), WebP-only imagery, offline-friendly caching, and strict local-first privacy with zero ad tracking.</p></div></li>\n")
+    body.push("      </ol>\n")
+
+    body.push("      <div class=\"seva-cta\" data-reveal-item>\n")
+    body.push("        <h2>Have a manuscript edition, service inquiry, or temple correction?</h2>\n")
+    body.push("        <div class=\"doc-link-row\">\n")
+    body.push("          <a href=\"../contact/\" class=\"btn-primary\" data-hover-tick>Contact Team →</a>\n")
+    body.push("          <a href=\"mailto:connect@vrindopnishad.in\" class=\"btn-chip\" data-hover-tick>connect@vrindopnishad.in</a>\n")
+    body.push("        </div>\n")
+    body.push("      </div>\n")
+    body.push("    </section>\n")
+    render_subpage_shell("../", "/services/", "Services & Living Portals — Vrindopnishad", "Explore all official Vrindopnishad portals and services: Path Library, Bhav Sanctuary, Dinank, Chitra Vrinda, Vrinda Tours, and Foody Vrinda.", "/assets/krishna/govardhan-storm.webp", "", body)
+}
+
+/// Renders /contact/ — Official Vrindopnishad Contact Coordinates, Channels & Validated Interactive Form.
+pub fn render_contact_html() -> str {
+    let body = "    <section class=\"wrap subpage-hero\" data-waypoint=\"Contact\">\n"
+    body.push("      <a href=\"../\" class=\"back-link\" data-hover-tick>← Home</a>\n")
+    body.push(render_bot_seat_html("Contact", "Reach the Vrindopnishad editorial team directly — every verse correction, inquiry, or collaboration is reviewed within 48 hours.", false))
+    body.push("      <div style=\"margin-top:0.75rem;\"><span class=\"moment-pill\"><span class=\"moment-num\">01</span><span>Official Contact</span></span></div>\n")
+    body.push("      <h1 class=\"subpage-h1\" data-motion-text>Contact the Vrindopnishad Team. <span class=\"muted\">Scriptural corrections, inquiries, and daily community channels.</span></h1>\n")
+    body.push("    </section>\n\n")
+
+    body.push("    <section class=\"wrap contact-wrap\" data-reveal-group>\n")
+    body.push("      <div class=\"channel-grid\" data-reveal-item>\n")
+    body.push("        <div class=\"doc-meta-card\">\n")
+    body.push("          <span class=\"work-card-num\">DIRECT EMAIL · 48H REVIEW</span>\n")
+    body.push("          <h2><a href=\"mailto:connect@vrindopnishad.in\">connect@vrindopnishad.in</a></h2>\n")
+    body.push("          <p>For scriptural corrections, translation queries, licensing permissions, service support, or collaborative archive projects.</p>\n")
+    body.push("        </div>\n")
+    body.push("        <div class=\"doc-meta-card\">\n")
+    body.push("          <span class=\"work-card-num\">VRINDAVAN REVIEW OFFICE</span>\n")
+    body.push("          <h2>Lohia Bazar Road, Vrindavan</h2>\n")
+    body.push("          <p>Near Radhavallabh Temple, Vrindavan, Uttar Pradesh, 281121, India.</p>\n")
+    body.push("        </div>\n")
+    body.push("        <div class=\"doc-meta-card\">\n")
+    body.push("          <span class=\"work-card-num\">OFFICIAL CHANNELS</span>\n")
+    body.push("          <h2>Daily Darshan &amp; Community</h2>\n")
+    body.push("          <div class=\"doc-link-row\" style=\"margin-top:0.65rem;\">\n")
+    body.push("            <a href=\"https://whatsapp.com/channel/0029Vb6UR3Z9mrGcDXbHzA1Q\" target=\"_blank\" rel=\"noopener\" class=\"btn-chip\" data-hover-tick>WhatsApp Channel ↗</a>\n")
+    body.push("            <a href=\"https://chat.whatsapp.com/LUMjP73wwyY9C1DNYeyoGu\" target=\"_blank\" rel=\"noopener\" class=\"btn-chip\" data-hover-tick>Darshan Group ↗</a>\n")
+    body.push("            <a href=\"https://www.youtube.com/@vrindopnishad/\" target=\"_blank\" rel=\"noopener\" class=\"btn-chip\" data-hover-tick>YouTube ↗</a>\n")
+    body.push("            <a href=\"https://www.instagram.com/vrindopnishad/\" target=\"_blank\" rel=\"noopener\" class=\"btn-chip\" data-hover-tick>Instagram ↗</a>\n")
+    body.push("            <a href=\"https://www.facebook.com/vrindopnishad/\" target=\"_blank\" rel=\"noopener\" class=\"btn-chip\" data-hover-tick>Facebook ↗</a>\n")
+    body.push("            <a href=\"https://www.pinterest.com/vrindopnishad/\" target=\"_blank\" rel=\"noopener\" class=\"btn-chip\" data-hover-tick>Pinterest ↗</a>\n")
+    body.push("          </div>\n")
+    body.push("        </div>\n")
+    body.push("      </div>\n\n")
+
+    body.push("      <form class=\"contact-form\" data-contact data-reveal-item>\n")
+    body.push("        <fieldset class=\"contact-kinds\">\n")
+    body.push("          <legend>How can we serve?</legend>\n")
+    body.push("          <label class=\"kind-pill\"><input type=\"radio\" name=\"kind\" value=\"Scripture Verification\" checked><span>Scripture Verification</span></label>\n")
+    body.push("          <label class=\"kind-pill\"><input type=\"radio\" name=\"kind\" value=\"Temple Timing\"><span>Temple Timing</span></label>\n")
+    body.push("          <label class=\"kind-pill\"><input type=\"radio\" name=\"kind\" value=\"Portal / Service Inquiry\"><span>Service Inquiry</span></label>\n")
+    body.push("          <label class=\"kind-pill\"><input type=\"radio\" name=\"kind\" value=\"General Note\"><span>General Note</span></label>\n")
+    body.push("        </fieldset>\n")
+    body.push("        <div class=\"contact-row\">\n")
+    body.push("          <label class=\"field\"><span>Your name</span><input type=\"text\" name=\"name\" required placeholder=\"Radha Vallabh Das\" autocomplete=\"name\"></label>\n")
+    body.push("          <label class=\"field\"><span>Email</span><input type=\"email\" name=\"email\" required placeholder=\"you@example.com\" autocomplete=\"email\"></label>\n")
+    body.push("        </div>\n")
+    body.push("        <label class=\"field\"><span>Details (grantha, pad number, source edition, or inquiry)</span><textarea name=\"message\" rows=\"5\" required placeholder=\"Share the exact pad number, edition reference, or message...\"></textarea></label>\n")
+    body.push("        <div class=\"contact-submit-row\">\n")
+    body.push("          <button type=\"submit\" class=\"btn-primary\" data-hover-tick>Prepare &amp; Save Note</button>\n")
+    body.push("          <a href=\"mailto:connect@vrindopnishad.in\" class=\"link-quiet\">Email connect@vrindopnishad.in <span class=\"arrow\">↗</span></a>\n")
+    body.push("        </div>\n")
+    body.push("        <p class=\"contact-status\" data-contact-status role=\"status\" aria-live=\"polite\"></p>\n")
+    body.push("      </form>\n")
+    body.push("    </section>\n")
+    render_subpage_shell("../", "/contact/", "Contact Us — Vrindopnishad Official Team", "Contact Vrindopnishad at connect@vrindopnishad.in or join official WhatsApp, YouTube, Instagram, Facebook, and Pinterest channels.", "/assets/krishna/govardhan-storm.webp", "", body)
+}
+
+/// Renders /privacy/ (and /privacy-policy/) — Official Vrindopnishad Privacy Policy.
+pub fn render_privacy_html() -> str {
+    let body = "    <section class=\"wrap subpage-hero\" data-waypoint=\"Privacy\">\n"
+    body.push("      <a href=\"../\" class=\"back-link\" data-hover-tick>← Home</a>\n")
+    body.push(render_bot_seat_html("Privacy", "Local-first respect for your sadhana: zero ad trackers, zero data brokerage, and transparent optional analytics.", false))
+    body.push("      <div style=\"margin-top:0.75rem;\"><span class=\"moment-pill\"><span class=\"moment-num\">01</span><span>Official Policy</span></span></div>\n")
+    body.push("      <h1 class=\"subpage-h1\" data-motion-text>Privacy Policy. <span class=\"muted\">Transparent local-first storage and optional consent-only analytics.</span></h1>\n")
+    body.push("    </section>\n\n")
+
+    body.push("    <section class=\"wrap doc-shell\" data-reveal-group>\n")
+    body.push("      <div class=\"case-body\" data-reveal-item>\n")
+    body.push("        <h2>01 · Core Privacy Commitment</h2>\n")
+    body.push("        <p>Your privacy is deeply respected across Vrindopnishad. Reading scriptures, listening to ragas, and exploring our digital portals requires no account registration and carries zero advertising trackers. We never sell, rent, or broker user data to third parties.</p>\n")
+    body.push("        <h2>02 · Optional Analytics (Google Analytics 4)</h2>\n")
+    body.push("        <p>Analytics across the Vrindopnishad ecosystem is strictly optional and Google Analytics (GA4) runs only after you explicitly allow it. When permitted, our tracking code transmits only a broad page section and limited technical metrics — URL query values, search text, account identifiers, and individual devotional actions (such as japa counts or saved pads) are never sent.</p>\n")
+    body.push("        <p>Advertising signals and advertising-related consent remain permanently disabled. You may update your choice at any time via Privacy settings across our portals; your preference is stored for approximately 180 days and shared across the <code>bhav.vrindopnishad.in</code> and <code>path.vrindopnishad.in</code> subdomains. Google processes consented analytics data under its own policies.</p>\n")
+    body.push("        <h2>03 · Local Device Storage (localStorage)</h2>\n")
+    body.push("        <p>To keep the sanctuary fast and calm on every device, small preferences stay strictly on your own browser: appearance theme (<code>vrind_v6_theme</code>), one-time intro completion (<code>vrind_intro_seen</code>), audio preference, reading progress, and optional local contact drafts. This data never leaves your browser unless you explicitly contact us.</p>\n")
+    body.push("        <h2>04 · External Portals &amp; Community Channels</h2>\n")
+    body.push("        <p>Links to external community platforms (WhatsApp Channel, Daily Darshan Group, YouTube, Instagram, Facebook, Pinterest) open outside this site and are governed by those platforms’ respective privacy policies.</p>\n")
+    body.push("        <h2>05 · Privacy Questions &amp; Removal Requests</h2>\n")
+    body.push("        <p>For any privacy inquiry or request, email <a href=\"mailto:connect@vrindopnishad.in\">connect@vrindopnishad.in</a> or write to our editorial office at Lohia Bazar Road, Near Radhavallabh Temple, Vrindavan, Uttar Pradesh, 281121, India.</p>\n")
+    body.push("      </div>\n")
+
+    body.push("      <div class=\"seva-cta\" data-reveal-item>\n")
+    body.push("        <div><h2>Manage Local Browser Preferences</h2><p style=\"margin:0.35rem 0 0;font-size:0.88rem;color:var(--muted);\">Clear saved theme, intro state, and draft notes stored on this device immediately.</p></div>\n")
+    body.push("        <div style=\"display:grid;gap:0.5rem;justify-items:start;\">\n")
+    body.push("          <button type=\"button\" class=\"btn-primary\" data-reset-prefs data-hover-tick>Clear Local Preferences</button>\n")
+    body.push("          <p class=\"contact-status\" data-reset-status role=\"status\" aria-live=\"polite\"></p>\n")
+    body.push("        </div>\n")
+    body.push("      </div>\n")
+    body.push("    </section>\n")
+    render_subpage_shell("../", "/privacy/", "Privacy Policy | Vrindopnishad", "Read the official Privacy Policy of Vrindopnishad — local-first browser storage, zero ad tracking, and optional consent-only analytics.", "/assets/krishna/govardhan-storm.webp", "", body)
+}
+
+/// Renders /terms/ — Official Vrindopnishad Terms of Use & Content Attribution.
+pub fn render_terms_html() -> str {
+    let body = "    <section class=\"wrap subpage-hero\" data-waypoint=\"Terms\">\n"
+    body.push("      <a href=\"../\" class=\"back-link\" data-hover-tick>← Home</a>\n")
+    body.push(render_bot_seat_html("Terms", "Preserving the spiritual heritage of Vrindavan with integrity, open devotional access, and clear attribution.", false))
+    body.push("      <div style=\"margin-top:0.75rem;\"><span class=\"moment-pill\"><span class=\"moment-num\">01</span><span>Official Terms</span></span></div>\n")
+    body.push("      <h1 class=\"subpage-h1\" data-motion-text>Terms of Use. <span class=\"muted\">Respectful non-commercial reading, scholarly citation, and archival stewardship.</span></h1>\n")
+    body.push("    </section>\n\n")
+
+    body.push("    <section class=\"wrap doc-shell\" data-reveal-group>\n")
+    body.push("      <div class=\"case-body\" data-reveal-item>\n")
+    body.push("        <h2>01 · Open Non-Commercial Devotional Access</h2>\n")
+    body.push("        <p>Vrindopnishad provides free, open access to verified Sanskrit shlokas, Braj Rasik padavali, stotras, and educational guides for personal sadhana, non-commercial study, teaching, and devotional reflection.</p>\n")
+    body.push("        <h2>02 · Citation &amp; Scriptural Integrity</h2>\n")
+    body.push("        <p>Scholars, students, and devotees are welcome to quote verses and translations from Vrindopnishad with accurate attribution to the original saint, grantha, and edition. Please do not alter Devanagari verses, strip author attributions, or republish our compiled databases commercially without written permission.</p>\n")
+    body.push("        <h2>03 · Photography, Museum Folios &amp; Trademarks</h2>\n")
+    body.push("        <p>Wikimedia Commons temple photographs (CC BY 2.0 / CC BY-SA 4.0) and Public-Domain museum paintings remain subject to their respective open licenses and photographer credits. Original Vrindopnishad brand marks, Krishna artworks, commentary, and interface designs are © 2026 Vrindopnishad.</p>\n")
+    body.push("        <h2>04 · Good-Faith Accuracy &amp; Corrections</h2>\n")
+    body.push("        <p>While every text undergoes multi-edition review, living digital archives continually refine punctuation and commentary. If you discover a textual discrepancy or broken citation, please notify <a href=\"mailto:connect@vrindopnishad.in\">connect@vrindopnishad.in</a> for 48-hour editorial verification.</p>\n")
+    body.push("        <h2>05 · Connected Portals &amp; Services</h2>\n")
+    body.push("        <p>Specialized ecosystem services — including Vrinda Tours (<code>to.vrindopnishad.in</code>), Foody Vrinda (<code>eat.vrindopnishad.in</code>), and Chitra Vrinda (<code>pic.vrindopnishad.in</code>) — may present additional booking, delivery, or gallery terms specific to those offerings.</p>\n")
+    body.push("        <div class=\"doc-link-row\">\n")
+    body.push("          <a href=\"../privacy/\" class=\"btn-chip\" data-hover-tick>Privacy Policy</a>\n")
+    body.push("          <a href=\"../editorial-policy/\" class=\"btn-chip\" data-hover-tick>Editorial Policy</a>\n")
+    body.push("          <a href=\"../sources/\" class=\"btn-chip\" data-hover-tick>Sources &amp; Bibliography</a>\n")
+    body.push("          <a href=\"../contact/\" class=\"btn-chip\" data-hover-tick>Contact Team</a>\n")
+    body.push("        </div>\n")
+    body.push("      </div>\n")
+    body.push("    </section>\n")
+    render_subpage_shell("../", "/terms/", "Terms of Use | Vrindopnishad", "Official Terms of Service, non-commercial devotional guidelines, scholarly citation rules, and attribution standards of Vrindopnishad.", "/assets/krishna/govardhan-storm.webp", "", body)
+}
+
+/// Renders /editorial-policy/ — Official Editorial & Scriptural Verification Policy.
+pub fn render_editorial_policy_html() -> str {
+    let body = "    <section class=\"wrap subpage-hero\" data-waypoint=\"Editorial Policy\">\n"
+    body.push("      <a href=\"../\" class=\"back-link\" data-hover-tick>← Home</a>\n")
+    body.push(render_bot_seat_html("Editorial Policy", "Three-edition Devanagari cross-checks, strict 1..N completeness, and zero unverified scraps.", false))
+    body.push("      <div style=\"margin-top:0.75rem;\"><span class=\"moment-pill\"><span class=\"moment-num\">01</span><span>Verification Standard</span></span></div>\n")
+    body.push("      <h1 class=\"subpage-h1\" data-motion-text>Editorial &amp; Verification Policy. <span class=\"muted\">How every shloka, pad, and commentary is authenticated before publication.</span></h1>\n")
+    body.push("    </section>\n\n")
+
+    body.push("    <section class=\"wrap doc-shell\" data-reveal-group>\n")
+    body.push("      <div class=\"case-body\" data-reveal-item>\n")
+    body.push("        <h2>01 · Multi-Edition Devanagari Cross-Checking</h2>\n")
+    body.push("        <p>Every text published on Vrindopnishad undergoes a rigorous verification workflow. We crosscheck Devanagari originals against authoritative printed editions — including Gita Press (Gorakhpur), Radhavallabh Temple Publications, Nidhivan heritage prints, and Vrindavan Research Institute (VRI) pothis — comparing at least three editions wherever variant spellings occur.</p>\n")
+    body.push("        <h2>02 · Strict 1..N Sequential Completeness</h2>\n")
+    body.push("        <p>We never publish truncated excerpts or skipped stanza sequences (such as jumping from Pad 2 to Pad 4). Every serial scripture — Hit Chaurasi (1..84), Kelimal (1..110), Bhagavad Gita (18 chapters, 700 shlokas), Ramcharitmanas (7 Kandas), and stotras — is audited end-to-end for unbroken numbering and author accuracy.</p>\n")
+    body.push("        <h2>03 · Transliteration &amp; Traditional Review</h2>\n")
+    body.push("        <p>Roman transliterations adhere to consistent IAST / clear phonetic reading guidelines so modern seekers can pronounce archaic Braj Bhasha and Sanskrit accurately. Translations and bhavarths are reviewed under traditional lineage editors led by Swami Haridas Shastri to preserve fidelity to historical commentaries.</p>\n")
+    body.push("        <h2>04 · 48-Hour Reader Correction SLA</h2>\n")
+    body.push("        <p>Readers, scholars, and temple archakas are warmly invited to report any typo, matra discrepancy, or citation refinement via <a href=\"mailto:connect@vrindopnishad.in\">connect@vrindopnishad.in</a> or our <a href=\"../contact/\">Contact page</a>. Every submission is reviewed within 48 hours.</p>\n")
+    body.push("        <div class=\"doc-link-row\">\n")
+    body.push("          <a href=\"../sources/\" class=\"btn-primary\" data-hover-tick>View Sources &amp; Bibliography →</a>\n")
+    body.push("          <a href=\"../about/\" class=\"btn-chip\" data-hover-tick>About Editorial Board</a>\n")
+    body.push("        </div>\n")
+    body.push("      </div>\n")
+    body.push("    </section>\n")
+    render_subpage_shell("../", "/editorial-policy/", "Editorial & Verification Policy — Vrindopnishad", "Learn how Vrindopnishad cross-checks Sanskrit shlokas, Braj Bhasha poetry, and translations against authoritative printed editions and VRI archives.", "/assets/real-govind-dev-wide.webp", "", body)
+}
+
+/// Renders /sources/ — Official Canonical Sources & Bibliography.
+pub fn render_sources_html() -> str {
+    let body = "    <section class=\"wrap subpage-hero\" data-waypoint=\"Sources\">\n"
+    body.push("      <a href=\"../\" class=\"back-link\" data-hover-tick>← Home</a>\n")
+    body.push(render_bot_seat_html("Sources", "Primary manuscripts, printed Vaishnava editions, and archival visual credits behind the Vrindopnishad corpus.", false))
+    body.push("      <div style=\"margin-top:0.75rem;\"><span class=\"moment-pill\"><span class=\"moment-num\">01</span><span>Bibliography</span></span></div>\n")
+    body.push("      <h1 class=\"subpage-h1\" data-motion-text>Canonical Sources &amp; Bibliography. <span class=\"muted\">Printed editions, temple pothis, and museum folios cited across the sanctuary.</span></h1>\n")
+    body.push("    </section>\n\n")
+
+    body.push("    <section class=\"wrap seva-list-wrap\" data-reveal-group>\n")
+    body.push("      <ol class=\"seva-list\">\n")
+    body.push("        <li class=\"seva-row\" data-reveal-item><span class=\"seva-num\">01</span><div><h2>Shri Hit Chaurasi &amp; Sphut Pada</h2><p>Goswami Shri Hit Harivansh Mahaprabhu — edited by Goswami Lalitacharan Ji · Shri Radhavallabh Temple Publications, Vrindavan.</p></div></li>\n")
+    body.push("        <li class=\"seva-row\" data-reveal-item><span class=\"seva-num\">02</span><div><h2>Siddhanta ke Pada &amp; Shri Kelimal</h2><p>Swami Shri Haridas Ji — edited by Baba Premlal Ji · Nidhivan &amp; Haridasi Sampradaya authoritative editions.</p></div></li>\n")
+    body.push("        <li class=\"seva-row\" data-reveal-item><span class=\"seva-num\">03</span><div><h2>Bayalis Leela &amp; Rasik Vani Collections</h2><p>Shri Dhruvdas Ji — edited by Baba Krishnadas · supplemented with archival pothis from the Vrindavan Research Institute (VRI, collections dating to VS 1650).</p></div></li>\n")
+    body.push("        <li class=\"seva-row\" data-reveal-item><span class=\"seva-num\">04</span><div><h2>Sanatan Mahagranths (Path Library)</h2><p>Shrimad Valmiki Ramayana, Shrimad Bhagavat Mahapurana, Shri Ramcharitmanas, Shrimad Bhagavad Gita, and Shri Durga Saptashati — cross-checked against standard Gita Press, Gorakhpur critical editions.</p></div></li>\n")
+    body.push("        <li class=\"seva-row\" data-reveal-item><span class=\"seva-num\">05</span><div><h2>Visual &amp; Photographic Archives</h2><p>Prem Mandir by Parfen Rogozhin (CC BY 2.0); Govind Dev Ji &amp; Kusum Sarovar by Aman.arch (CC BY-SA 4.0); Govind Dev arch by Sharvarism (CC BY-SA 4.0); Aarti Flame by Philip Nalangan (CC BY-SA 4.0); Pahari Miniatures (attr. Nainsukh c. 1760–65) &amp; Albright–Knox Krishna and Radha (Public Domain via Wikimedia Commons).</p></div></li>\n")
+    body.push("      </ol>\n")
+    body.push("      <div class=\"seva-cta\" data-reveal-item>\n")
+    body.push("        <h2>Want to verify a specific pad citation or contribute a manuscript scan?</h2>\n")
+    body.push("        <a href=\"../contact/\" class=\"btn-primary\" data-hover-tick>Contact Editorial Desk →</a>\n")
+    body.push("      </div>\n")
+    body.push("    </section>\n")
+    render_subpage_shell("../", "/sources/", "Sources & Bibliography — Vrindopnishad", "Authoritative Vaishnava publications, VRI manuscript collections, and Gita Press editions referenced across Vrindopnishad.", "/assets/parchment-cover.webp", "", body)
+}
+
+/// Renders /faq/ — Official Sadhak Frequently Asked Questions.
+pub fn render_faq_html() -> str {
+    let body = "    <section class=\"wrap subpage-hero\" data-waypoint=\"FAQ\">\n"
+    body.push("      <a href=\"../\" class=\"back-link\" data-hover-tick>← Home</a>\n")
+    body.push(render_bot_seat_html("FAQ", "Clear answers on scripture authenticity, free access, traditions, and daily sadhana across Vrindopnishad.", false))
+    body.push("      <div style=\"margin-top:0.75rem;\"><span class=\"moment-pill\"><span class=\"moment-num\">01</span><span>Sadhak Q&amp;A</span></span></div>\n")
+    body.push("      <h1 class=\"subpage-h1\" data-motion-text>Frequently Asked Questions. <span class=\"muted\">Everything seekers ask about Vrindopnishad and its portals.</span></h1>\n")
+    body.push("    </section>\n\n")
+
+    body.push("    <section class=\"wrap doc-shell\" data-reveal-group>\n")
+    body.push("      <div class=\"faq-list\" data-reveal-item>\n")
+    body.push("        <details class=\"faq-item\" open><summary>What is Vrindopnishad?</summary><p>Vrindopnishad is a free digital sanctuary dedicated to preserving canonical Vedic and Braj Rasik heritage across connected portals: <strong>bhav.vrindopnishad.in</strong> (14,492 Braj Rasik padas across 24 collections, 128 saints, Ashtayama seva, and raga audio) and <strong>path.vrindopnishad.in</strong> (39,238 verified Sanskrit &amp; Awadhi verses across 1,021 chapters of 5 Sanatan Mahagranths) — alongside Dinank, Chitra Vrinda, Vrinda Tours, and Foody Vrinda.</p></details>\n")
+    body.push("        <details class=\"faq-item\"><summary>What does the name “Vrindopnishad” mean?</summary><p>It unites <em>Vrinda</em> (the sacred Tulsi groves and eternal leela Dham of Vrindavan) and <em>Upanishad</em> (wisdom received sitting close to an Acharya) — meaning “the sacred rasa-filled wisdom flowing from Vrindavan.”</p></details>\n")
+    body.push("        <details class=\"faq-item\"><summary>Is Vrindopnishad completely free and ad-free?</summary><p>Yes. All scriptural reading, verse translations, Braj glossary lookups, and audio listening across Bhav and Path are completely free and free of intrusive ads.</p></details>\n")
+    body.push("        <details class=\"faq-item\"><summary>Are the Sanskrit and Braj texts authenticated?</summary><p>Yes. Every verse is cross-checked against authoritative printed editions (Gita Press Gorakhpur, Radhavallabh Temple Publications, Nidhivan editions) and manuscript collections from the Vrindavan Research Institute (VRI), guided by traditional scholars.</p></details>\n")
+    body.push("        <details class=\"faq-item\"><summary>Is Vrindopnishad limited to one specific sect?</summary><p>While deeply rooted in Vrindavan’s Radhavallabh, Haridasi, and Gaudiya Vaishnava traditions, Vrindopnishad honors all Sanatan lineages and welcomes seekers from every background with scholarly care.</p></details>\n")
+    body.push("        <details class=\"faq-item\"><summary>How can I practice daily or report a text correction?</summary><p>Follow the live 8-watch Ashtayama dial, read daily verses on Bhav or Path with optional Tanpura audio, join our WhatsApp Daily Darshan community, or send any correction to <a href=\"mailto:connect@vrindopnishad.in\">connect@vrindopnishad.in</a> for 48-hour review.</p></details>\n")
+    body.push("      </div>\n")
+    body.push("      <div class=\"seva-cta\" data-reveal-item>\n")
+    body.push("        <h2>Still have a question for our editorial team?</h2>\n")
+    body.push("        <a href=\"../contact/\" class=\"btn-primary\" data-hover-tick>Contact Vrindopnishad →</a>\n")
+    body.push("      </div>\n")
+    body.push("    </section>\n")
+    let faq_ld = r##"{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is Vrindopnishad?","acceptedAnswer":{"@type":"Answer","text":"Vrindopnishad is a free digital sanctuary dedicated to preserving canonical Vedic and Braj Rasik heritage across connected portals: bhav.vrindopnishad.in, path.vrindopnishad.in, din.vrindopnishad.in, pic.vrindopnishad.in, to.vrindopnishad.in, and eat.vrindopnishad.in."}},{"@type":"Question","name":"Is Vrindopnishad completely free and ad-free?","acceptedAnswer":{"@type":"Answer","text":"Yes. All scriptural reading, verse translations, Braj glossary lookups, and audio listening across Bhav and Path are completely free and ad-free."}},{"@type":"Question","name":"Are the Sanskrit and Braj texts authenticated?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every verse is cross-checked against Gita Press Gorakhpur, Radhavallabh Temple Publications, Nidhivan editions, and Vrindavan Research Institute (VRI) manuscript archives."}},{"@type":"Question","name":"Is Vrindopnishad limited to one specific sect?","acceptedAnswer":{"@type":"Answer","text":"Rooted in Vrindavan's Radhavallabh, Haridasi, and Gaudiya Vaishnava traditions, Vrindopnishad honors all Sanatan lineages and welcomes seekers of every background."}}]}"##
+    render_subpage_shell("../", "/faq/", "FAQ — Frequently Asked Questions | Vrindopnishad", "Answers to common questions about Vrindopnishad, scriptural verification, free access, traditions, and daily spiritual practice.", "/assets/krishna/govardhan-storm.webp", faq_ld, body)
+}
+
+/// Renders /playground/ — 1:1 adamperlis.com/playground/ Interactive Sanctuary Lab
+/// (sliding filter tabs + LIVE WebGL Luminous Glass Slider Studio + 14-Bot Voice Lab + Acoustic Naad Lab).
+pub fn render_playground_html() -> str {
+    let body = "    <section class=\"wrap subpage-hero\" data-waypoint=\"Playground\">\n"
+    body.push("      <a href=\"../\" class=\"back-link\" data-hover-tick>← Home</a>\n")
+    body.push(render_bot_seat_html("Playground", "Everything here runs live in your browser. Pull the glass sliders, drag the carousel, or tune a live Sakhi!", false))
+    body.push("      <div style=\"margin-top:0.75rem;\"><span class=\"moment-pill\"><span class=\"moment-num\">01</span><span>Interactive Lab</span></span></div>\n")
+    body.push("      <h1 class=\"subpage-h1\" data-motion-text>Things that run. Pull the sliders. <span class=\"muted\">Live 2-pass WebGL curved glass, 14 crisp Sakhis, and acoustic ragas.</span></h1>\n")
+    body.push("      <div style=\"margin-top:1.5rem;\">\n")
+    body.push("        <div class=\"seg-track seg-track--soft\" role=\"tablist\" aria-label=\"Filter lab experiments\" data-seg-group=\"lab-filter\">\n")
+    body.push("          <span class=\"seg-slider\" aria-hidden=\"true\"></span>\n")
+    body.push("          <button type=\"button\" class=\"seg-btn\" role=\"tab\" data-lab-filter=\"all\" aria-selected=\"true\">All (3)</button>\n")
+    body.push("          <button type=\"button\" class=\"seg-btn\" role=\"tab\" data-lab-filter=\"optics\" aria-selected=\"false\">WebGL Glass</button>\n")
+    body.push("          <button type=\"button\" class=\"seg-btn\" role=\"tab\" data-lab-filter=\"bots\" aria-selected=\"false\">Bot Lab</button>\n")
+    body.push("          <button type=\"button\" class=\"seg-btn\" role=\"tab\" data-lab-filter=\"naad\" aria-selected=\"false\">Acoustic Naad</button>\n")
+    body.push("        </div>\n")
+    body.push("      </div>\n")
+    body.push("    </section>\n\n")
+
+    body.push("    <section class=\"wrap lab-wrap\" id=\"lab-grid\" data-reveal-group>\n")
+    // Lab 01: Live WebGL Luminous Side-Edge Glass Tuner
+    body.push("      <article class=\"lab-card\" data-lab-cat=\"optics\" data-reveal-item>\n")
+    body.push("        <div class=\"lab-card-head\">\n")
+    body.push("          <div><span class=\"work-card-num\">01 · 2-PASS WEBGL1 SHADER</span><h2>Luminous Curved-Glass Optics Studio</h2><p>Drag or swipe the canvas below, then pull the live shader uniforms in real time.</p></div>\n")
+    body.push("          <div class=\"lab-head-btns\">\n")
+    body.push("            <button type=\"button\" class=\"dial-step-btn\" id=\"lab-prev\" aria-label=\"Previous plate\">←</button>\n")
+    body.push("            <button type=\"button\" class=\"dial-step-btn\" id=\"lab-next\" aria-label=\"Next plate\">→</button>\n")
+    body.push("            <button type=\"button\" class=\"btn-chip\" id=\"lab-reset\">Reset</button>\n")
+    body.push("          </div>\n")
+    body.push("        </div>\n")
+    body.push("        <div class=\"lab-webgl-stage\" id=\"lab-webgl-mount\" aria-label=\"Interactive WebGL glass shader playground\"></div>\n")
+    body.push("        <div class=\"lab-sliders\">\n")
+    body.push("          <label class=\"lab-slider\"><span>RGB Dispersion <strong id=\"lab-disp-val\">16</strong></span><input type=\"range\" id=\"lab-disp\" min=\"0\" max=\"32\" step=\"1\" value=\"16\"></label>\n")
+    body.push("          <label class=\"lab-slider\"><span>Cyan Glass Glow <strong id=\"lab-glow-val\">5.0</strong></span><input type=\"range\" id=\"lab-glow\" min=\"0\" max=\"10\" step=\"0.5\" value=\"5.0\"></label>\n")
+    body.push("          <label class=\"lab-slider\"><span>Rim Width <strong id=\"lab-ring-val\">0.016</strong></span><input type=\"range\" id=\"lab-ring\" min=\"0.008\" max=\"0.040\" step=\"0.002\" value=\"0.016\"></label>\n")
+    body.push("          <label class=\"lab-slider\"><span>Edge Wave Bend <strong id=\"lab-rim-val\">0.18</strong></span><input type=\"range\" id=\"lab-rim\" min=\"0.00\" max=\"0.32\" step=\"0.02\" value=\"0.18\"></label>\n")
+    body.push("        </div>\n")
+    body.push("      </article>\n\n")
+
+    // Lab 02: Live 14-Bot Voice & Expression Studio
+    body.push("      <article class=\"lab-card\" data-lab-cat=\"bots\" data-reveal-item>\n")
+    body.push("        <div class=\"lab-card-head\"><div><span class=\"work-card-num\">02 · 14 CRISP BOT-AVATARS</span><h2>Sakhi &amp; Sakha Expression Lab</h2><p>Switch between all 14 Ashta Sakhis &amp; Priya Sakhas and trigger word-by-word animated speech.</p></div></div>\n")
+    body.push("        <div class=\"lab-bot-stage\">\n")
+    body.push("          <svg class=\"bot-svg\" id=\"lab-bot-svg\" viewBox=\"0 0 100 100\" style=\"width:72px;height:72px;flex:none;\" aria-hidden=\"true\"></svg>\n")
+    body.push("          <p class=\"bot-say\" id=\"lab-bot-say\" style=\"max-width:42ch;\"><span class=\"said\">Select a Sakhi or Sakha below and press Speak!</span></p>\n")
+    body.push("        </div>\n")
+    body.push("        <div class=\"lab-bot-controls\">\n")
+    body.push("          <select id=\"lab-bot-select\" class=\"lab-input\" aria-label=\"Choose companion\"></select>\n")
+    body.push("          <input type=\"text\" id=\"lab-bot-input\" class=\"lab-input\" placeholder=\"Type a Braj line for your companion to speak...\">\n")
+    body.push("          <button type=\"button\" class=\"btn-primary\" id=\"lab-bot-speak\">Speak</button>\n")
+    body.push("        </div>\n")
+    body.push("      </article>\n\n")
+
+    // Lab 03: Live Acoustic Naad & Bell Studio
+    body.push("      <article class=\"lab-card\" data-lab-cat=\"naad\" data-reveal-item>\n")
+    body.push("        <div class=\"lab-card-head\"><div><span class=\"work-card-num\">03 · WEB AUDIO SYNTHESIS</span><h2>Acoustic Naad &amp; Bronze Ghanta Lab</h2><p>Zero audio downloads — 4-string C# Just-Intonation Tanpura, harmonic bronze temple bell, and pentatonic chimes.</p></div></div>\n")
+    body.push("        <div class=\"lab-naad-row\">\n")
+    body.push("          <button type=\"button\" class=\"btn-primary\" id=\"lab-ghanta\">Ring Bronze Ghanta</button>\n")
+    body.push("          <button type=\"button\" class=\"btn-chip\" id=\"lab-tanpura\" aria-pressed=\"false\">Play Tanpura (C#)</button>\n")
+    body.push("          <button type=\"button\" class=\"btn-chip\" data-chime-idx=\"0\">Sa</button>\n")
+    body.push("          <button type=\"button\" class=\"btn-chip\" data-chime-idx=\"1\">Re</button>\n")
+    body.push("          <button type=\"button\" class=\"btn-chip\" data-chime-idx=\"2\">Ga</button>\n")
+    body.push("          <button type=\"button\" class=\"btn-chip\" data-chime-idx=\"3\">Pa</button>\n")
+    body.push("          <button type=\"button\" class=\"btn-chip\" data-chime-idx=\"4\">Dha</button>\n")
+    body.push("          <button type=\"button\" class=\"btn-chip\" data-chime-idx=\"5\">Sa'</button>\n")
+    body.push("        </div>\n")
+    body.push("      </article>\n")
+    body.push("    </section>\n")
+    render_subpage_shell("../", "/playground/", "Sanctuary Lab (Playground) — Vrindopnishad", "Live WebGL curved-glass slider studio, 14-Bot voice lab, and Web Audio acoustic instruments.", "/assets/real-prem-mandir-dusk.webp", "", body)
+}

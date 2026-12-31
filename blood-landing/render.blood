@@ -1,0 +1,626 @@
+namespace vrindopnishad_landing
+
+/// Emits V6 Editorial Kinetic Sanctuary HTML with:
+/// - All 8 real Wikimedia Commons photographs & PD museum paintings (zero AI plates)
+/// - 14 real Vrindopnisad crisp bot-avatars Sakhis & Sakhas (Lalita & Vishakha hero duo)
+/// - Zero luminous liquid metal effects
+/// - All 9 reverse-engineered adamperlis.com waypoints & motion hooks
+pub fn build_manifest_json() -> str {
+    let watches = ashtayama_watches()
+    let granthas = grantha_entries()
+    let gal = gallery_items()
+
+    let out = "{\"watches\":["
+    let i: u64 = 0
+    while i < watches.len() {
+        let w = watches[i]
+        if i > 0 { out.push(",") }
+        out.push("{\"seq\":${w.seq},\"id\":\"${escape_json(w.id)}\",\"nameDev\":\"${escape_json(w.name_dev)}\",\"nameEn\":\"${escape_json(w.name_en)}\",\"timeRange\":\"${escape_json(w.time_range)}\",\"skyHex\":\"${escape_json(w.sky_hex)}\",\"raga\":\"${escape_json(w.raga)}\",\"bhava\":\"${escape_json(w.bhava)}\",\"description\":\"${escape_json(w.description)}\",\"image\":\"${escape_json(w.image)}\",\"imageAlt\":\"${escape_json(w.image_alt)}\",\"objectPos\":\"${escape_json(w.object_pos)}\"}")
+        i += 1
+    }
+
+    out.push("],\"granthas\":[")
+    i = 0
+    while i < granthas.len() {
+        let g = granthas[i]
+        if i > 0 { out.push(",") }
+        out.push("{\"id\":\"${escape_json(g.id)}\",\"titleDev\":\"${escape_json(g.title_dev)}\",\"titleEn\":\"${escape_json(g.title_en)}\",\"author\":\"${escape_json(g.author)}\",\"countLabel\":\"${escape_json(g.count_label)}\",\"verse1\":\"${escape_json(g.verse_line_1)}\",\"verse2\":\"${escape_json(g.verse_line_2)}\",\"translit\":\"${escape_json(g.translit)}\",\"meaning\":\"${escape_json(g.meaning)}\",\"portalUrl\":\"${escape_json(safe_url_attr(g.portal_url))}\",\"image\":\"${escape_json(g.image)}\",\"imageAlt\":\"${escape_json(g.image_alt)}\"}")
+        i += 1
+    }
+
+    out.push("],\"gallery\":[")
+    i = 0
+    while i < gal.len() {
+        let g = gal[i]
+        if i > 0 { out.push(",") }
+        out.push("{\"id\":\"${escape_json(g.id)}\",\"title\":\"${escape_json(g.title)}\",\"subtitle\":\"${escape_json(g.subtitle)}\",\"image\":\"${escape_json(g.image)}\",\"imageAlt\":\"${escape_json(g.image_alt)}\"}")
+        i += 1
+    }
+
+    // 8 verified real photographs & public-domain museum artworks (zero AI) + live /work/<slug>/ showcase links!
+    out.push("],\"museum\":[")
+    out.push("{\"src\":\"./assets/real-prem-mandir-dusk.webp\",\"title\":\"Prem Mandir at Dusk\",\"meta\":\"Vrindavan · Photo: Parfen Rogozhin (CC BY 2.0)\",\"pos\":\"center 45%\",\"href\":\"./work/prem-mandir/\"},")
+    out.push("{\"src\":\"./assets/real-govind-dev-wide.webp\",\"title\":\"Govind Dev Ji Temple, 1590\",\"meta\":\"Red sandstone landmark · Photo: Aman.arch (CC BY-SA 4.0)\",\"pos\":\"center 38%\",\"href\":\"./work/govind-dev/\"},")
+    out.push("{\"src\":\"./assets/real-kusum-sarovar.webp\",\"title\":\"Kusum Sarovar\",\"meta\":\"Govardhan Hill · Photo: Aman.arch (CC BY-SA 4.0)\",\"pos\":\"center 50%\",\"href\":\"./work/kusum-sarovar/\"},")
+    out.push("{\"src\":\"./assets/real-nainsukh-bihari.webp\",\"title\":\"The Poet Bihari Offers Homage\",\"meta\":\"attr. Nainsukh, c. 1760–65 · Public Domain\",\"pos\":\"center 22%\",\"href\":\"./work/nainsukh-bihari/\"},")
+    out.push("{\"src\":\"./assets/real-aarti-flame.webp\",\"title\":\"Temple Aarti Flame\",\"meta\":\"Evening Jyoti · Photo: Philip Nalangan (CC BY-SA 4.0)\",\"pos\":\"center 48%\",\"href\":\"./work/prem-mandir/\"},")
+    out.push("{\"src\":\"./assets/real-govind-dev-detail.webp\",\"title\":\"Govind Dev Sandstone Arch\",\"meta\":\"16th-century craft · Photo: Sharvarism (CC BY-SA 4.0)\",\"pos\":\"center 42%\",\"href\":\"./work/govind-dev/\"},")
+    out.push("{\"src\":\"./assets/real-museum-bower.webp\",\"title\":\"Radha Awaiting Reconciliation\",\"meta\":\"Pahari Miniature · Public Domain\",\"pos\":\"center 25%\",\"href\":\"./work/nainsukh-bihari/\"},")
+    out.push("{\"src\":\"./assets/real-museum-vermilion.webp\",\"title\":\"Krishna and Radha\",\"meta\":\"Albright–Knox Art Gallery · Public Domain\",\"pos\":\"center 25%\",\"href\":\"./work/bhagavad-gita/\"}")
+    out.push("]}")
+    out
+}
+
+/// Renders one crisp inline SVG character bot using authentic bot-avatars geometry (zero luminous metal).
+fn render_bot_seat_html(waypoint: str, line: str, centered: bool) -> str {
+    let cls = if centered { "bot-seat bot-seat--center" } else { "bot-seat" }
+    let inner = "<span class=\"bot-seat-spot\" data-bot-spot=\"${escape_html(waypoint)}\"></span><p class=\"bot-say\" data-bot-say=\"${escape_html(waypoint)}\">${escape_html(line)}</p>"
+    if centered {
+        "<div class=\"${cls}\" data-bot-seat=\"${escape_html(waypoint)}\" aria-hidden=\"true\"><div class=\"bot-seat-row\">${inner}</div></div>\n"
+    } else {
+        "<div class=\"${cls}\" data-bot-seat=\"${escape_html(waypoint)}\" aria-hidden=\"true\">${inner}</div>\n"
+    }
+}
+
+pub fn render_index_html() -> str {
+    let stats = site_stats()
+    let watches = ashtayama_watches()
+    let granthas = grantha_entries()
+    let raw_manifest = build_manifest_json()
+
+    // Build real museum carousel cards (01)
+    let museum_cards = "<button type=\"button\" class=\"carousel-card\" data-pos=\"center\" data-idx=\"0\" data-lb-src=\"./assets/real-prem-mandir-dusk.webp\" data-lb-title=\"Prem Mandir at Dusk\" data-lb-sub=\"Photo: Parfen Rogozhin (CC BY 2.0)\" aria-label=\"Open Prem Mandir at Dusk\"><img src=\"./assets/real-prem-mandir-dusk.webp\" alt=\"Prem Mandir temple illuminated at dusk in Vrindavan\" loading=\"eager\" style=\"object-position:center 45%\"></button>\n"
+    museum_cards.push("<button type=\"button\" class=\"carousel-card\" data-pos=\"next\" data-idx=\"1\" data-lb-src=\"./assets/real-govind-dev-wide.webp\" data-lb-title=\"Govind Dev Ji Temple, 1590\" data-lb-sub=\"Photo: Aman.arch (CC BY-SA 4.0)\" aria-label=\"Open Govind Dev Ji Temple\"><img src=\"./assets/real-govind-dev-wide.webp\" alt=\"Historic red sandstone Govind Dev Ji Temple in Vrindavan\" loading=\"eager\" style=\"object-position:center 38%\"></button>\n")
+    museum_cards.push("<button type=\"button\" class=\"carousel-card\" data-pos=\"hidden\" data-idx=\"2\" data-lb-src=\"./assets/real-kusum-sarovar.webp\" data-lb-title=\"Kusum Sarovar\" data-lb-sub=\"Photo: Aman.arch (CC BY-SA 4.0)\" aria-label=\"Open Kusum Sarovar\"><img src=\"./assets/real-kusum-sarovar.webp\" alt=\"Sandstone pavilions and calm waters of Kusum Sarovar\" loading=\"eager\" style=\"object-position:center 50%\"></button>\n")
+    museum_cards.push("<button type=\"button\" class=\"carousel-card\" data-pos=\"hidden\" data-idx=\"3\" data-lb-src=\"./assets/real-nainsukh-bihari.webp\" data-lb-title=\"The Poet Bihari Offers Homage\" data-lb-sub=\"attr. Nainsukh, c. 1760–65 · Public Domain\" aria-label=\"Open Nainsukh miniature painting\"><img src=\"./assets/real-nainsukh-bihari.webp\" alt=\"Pahari painting of poet Bihari offering homage to Radha and Krishna\" loading=\"eager\" style=\"object-position:center 22%\"></button>\n")
+    museum_cards.push("<button type=\"button\" class=\"carousel-card\" data-pos=\"hidden\" data-idx=\"4\" data-lb-src=\"./assets/real-aarti-flame.webp\" data-lb-title=\"Temple Aarti Flame\" data-lb-sub=\"Photo: Philip Nalangan (CC BY-SA 4.0)\" aria-label=\"Open Temple Aarti Flame\"><img src=\"./assets/real-aarti-flame.webp\" alt=\"Glowing evening temple aarti flame\" loading=\"eager\" style=\"object-position:center 48%\"></button>\n")
+    museum_cards.push("<button type=\"button\" class=\"carousel-card\" data-pos=\"hidden\" data-idx=\"5\" data-lb-src=\"./assets/real-govind-dev-detail.webp\" data-lb-title=\"Govind Dev Sandstone Arch\" data-lb-sub=\"Photo: Sharvarism (CC BY-SA 4.0)\" aria-label=\"Open Govind Dev arch detail\"><img src=\"./assets/real-govind-dev-detail.webp\" alt=\"Carved red sandstone arch detail at Govind Dev Ji\" loading=\"eager\" style=\"object-position:center 42%\"></button>\n")
+    museum_cards.push("<button type=\"button\" class=\"carousel-card\" data-pos=\"hidden\" data-idx=\"6\" data-lb-src=\"./assets/real-museum-bower.webp\" data-lb-title=\"Radha Awaiting Reconciliation\" data-lb-sub=\"Pahari Miniature · Public Domain\" aria-label=\"Open Radha Awaiting Reconciliation\"><img src=\"./assets/real-museum-bower.webp\" alt=\"Pahari miniature painting of Radha awaiting reconciliation\" loading=\"eager\" style=\"object-position:center 25%\"></button>\n")
+    museum_cards.push("<button type=\"button\" class=\"carousel-card\" data-pos=\"prev\" data-idx=\"7\" data-lb-src=\"./assets/real-museum-vermilion.webp\" data-lb-title=\"Krishna and Radha\" data-lb-sub=\"Albright–Knox Art Gallery · Public Domain\" aria-label=\"Open Krishna and Radha painting\"><img src=\"./assets/real-museum-vermilion.webp\" alt=\"Classical Indian painting of Krishna and Radha\" loading=\"eager\" style=\"object-position:center 25%\"></button>\n")
+
+    // Build saint/grantha carousel cards (02)
+    let voice_cards = ""
+    let gi: u64 = 0
+    while gi < granthas.len() {
+        let g = granthas[gi]
+        let pos = if gi == 0 { "center" } else if gi == 1 { "next" } else if gi == granthas.len() - 1 { "prev" } else { "hidden" }
+        voice_cards.push("<button type=\"button\" class=\"carousel-card carousel-card--portrait\" data-pos=\"${pos}\" data-idx=\"${gi}\" data-lb-src=\"${safe_url_attr(g.image)}\" data-lb-title=\"${escape_html(g.title_en)}\" data-lb-sub=\"${escape_html(g.author)}\" aria-label=\"${escape_html(g.title_en)}\"><img src=\"${safe_url_attr(g.image)}\" alt=\"${escape_html(g.image_alt)}\" loading=\"eager\" style=\"object-position:${escape_html(g.object_pos)}\"></button>\n")
+        gi += 1
+    }
+
+    // Build rotary dial rim items + major index ticks (8 Ashtayama watches — zero redundant pill wall!)
+    let dial_items_html = ""
+    let dial_ticks_html = ""
+    let wi: u64 = 0
+    while wi < watches.len() {
+        let w = watches[wi]
+        dial_items_html.push("<button type=\"button\" class=\"dial-item\" data-dial-item=\"${wi}\">${escape_html(w.name_en)}</button>\n")
+        dial_ticks_html.push("<span class=\"dial-tick-mark\" data-dial-tick=\"${wi}\" aria-hidden=\"true\"></span>\n")
+        wi += 1
+    }
+
+    // Velocity-coupled collection train (doubled for seamless modulo loop)
+    let train_labels = [
+        "Hit Chaurasi", "Kelimal", "Bhagavad Gita", "Ramcharitmanas",
+        "Shrimad Bhagavatam", "Valmiki Ramayana", "Durga Saptashati",
+        "Radhavallabh", "Haridasi", "Gaudiya", "Vallabh",
+        "Ashtachhap", "Prem Vatika", "Yamunashtakam"
+    ]
+    let train_dev = [
+        "हित चौरासी", "केलिमाल", "भगवद्गीता", "रामचरितमानस",
+        "श्रीमद्भागवत", "वाल्मीकि रामायण", "दुर्गा सप्तशती",
+        "राधावल्लभ", "हरिदासी", "गौड़ीय", "वल्लभ",
+        "अष्टछाप", "प्रेम वाटिका", "यमुनाष्टकम्"
+    ]
+    let train_html = ""
+    let pass: u64 = 0
+    while pass < 2 {
+        let ti: u64 = 0
+        while ti < train_labels.len() {
+            train_html.push("<li class=\"train-item\"><span>${escape_html(train_labels[ti])}</span><span class=\"train-dev\">${escape_html(train_dev[ti])}</span></li>\n")
+            ti += 1
+        }
+        pass += 1
+    }
+
+    let first_grantha = granthas[0]
+    let first_watch = watches[0]
+
+    let _stats_check = stats.total_verses
+    let doc = r##"<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#FBF9F6">
+  <title>Vrindopnishad — Sacred Braj Ras &amp; Sanatan Wisdom Sanctuary</title>
+  <meta name="description" content="Vrindopnishad unites 53,315+ verified Braj Ras padas and Sanatan Mahagranth shlokas, 29 collections, 128 Rasik saints, live 8-watch Ashtayama rhythm, and living Vrindavan portals.">
+  <link rel="canonical" href="https://vrindopnishad.in/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Vrindopnishad">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:url" content="https://vrindopnishad.in/">
+  <meta property="og:title" content="Vrindopnishad — Sacred Braj Ras &amp; Sanatan Wisdom Sanctuary">
+  <meta property="og:description" content="53,315+ verified Braj &amp; Sanskrit verses, 29 granthas, 128 Rasik saints, live Ashtayama temple rhythm, and sacred Vrindavan darshan.">
+  <meta property="og:image" content="https://vrindopnishad.in/assets/krishna/govardhan-storm.webp">
+  <meta property="og:image:alt" content="Bal Krishna lifting Giriraj Govardhan amidst golden rays — Vrindopnishad">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Vrindopnishad — Sacred Braj Ras &amp; Sanatan Wisdom Sanctuary">
+  <meta name="twitter:description" content="Verified canonical editions, live Ashtayama temple rhythm, and sacred Vrindavan darshan across Vrindopnishad.">
+  <meta name="twitter:image" content="https://vrindopnishad.in/assets/krishna/govardhan-storm.webp">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://vrindopnishad.in/#organization","name":"Vrindopnishad","alternateName":"वृन्दोपनिषद्","url":"https://vrindopnishad.in/","email":"connect@vrindopnishad.in","logo":{"@type":"ImageObject","url":"https://vrindopnishad.in/android-chrome-512x512.png","width":512,"height":512},"address":{"@type":"PostalAddress","streetAddress":"Lohia Bazar Road, Near Radhavallabh Temple","addressLocality":"Vrindavan","addressRegion":"Uttar Pradesh","postalCode":"281121","addressCountry":"IN"},"sameAs":["https://www.youtube.com/@vrindopnishad/","https://www.instagram.com/vrindopnishad/","https://www.facebook.com/vrindopnishad/","https://www.pinterest.com/vrindopnishad/","https://whatsapp.com/channel/0029Vb6UR3Z9mrGcDXbHzA1Q"]},{"@type":"WebSite","@id":"https://vrindopnishad.in/#website","url":"https://vrindopnishad.in/","name":"Vrindopnishad","description":"Sacred Braj Ras & Sanatan Wisdom Sanctuary — 53,315+ verified verses, 29 granthas, 128 Rasik saints, and live Ashtayama rhythm.","publisher":{"@id":"https://vrindopnishad.in/#organization"},"inLanguage":["en","hi"],"potentialAction":{"@type":"SearchAction","target":"https://bhav.vrindopnishad.in/?tab=padavali&q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"WebPage","@id":"https://vrindopnishad.in/#webpage","url":"https://vrindopnishad.in/","name":"Vrindopnishad — Sacred Braj Ras & Sanatan Wisdom Sanctuary","isPartOf":{"@id":"https://vrindopnishad.in/#website"},"about":{"@id":"https://vrindopnishad.in/#organization"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://vrindopnishad.in/assets/krishna/govardhan-storm.webp"}}]}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Laila:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="./styles.css">
+  <script>
+    (function(){
+      var d = document.documentElement;
+      try {
+        var t = localStorage.getItem('vrind_v6_theme');
+        if (t === 'dark') { d.classList.remove('light'); d.classList.add('dark'); }
+      } catch(e){}
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce) { d.classList.add('no-motion'); return; }
+      var seen = false;
+      try { seen = localStorage.getItem('vrind_intro_seen') === '1'; } catch(e){}
+      if (!seen && !location.hash) {
+        try { localStorage.setItem('vrind_intro_seen', '1'); } catch(e){}
+        d.classList.add('intro-on');
+        setTimeout(function(){
+          if (!d.dataset.introDone) d.classList.remove('intro-on');
+        }, 4200);
+      }
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- INTRO TERMINAL BOOT SEQUENCE (Non-luminous porcelain card, matches adamperlis flow) -->
+  <div class="intro-overlay" id="intro-overlay" data-intro role="dialog" aria-modal="true" aria-label="Vrindopnishad Sanctuary Intro">
+    <div class="intro-card" id="intro-card">
+      <div>
+        <div class="intro-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="intro-term-body">
+          <div class="intro-dim">sakhi@vrindopnishad ~ zsh</div>
+          <div class="intro-dim"># best with sound on · press return</div>
+          <div><span class="intro-prompt">~ $</span><span id="intro-typed" data-cmd="blood run @vrindopnishad/sanctuary"></span><span class="intro-caret" aria-hidden="true"></span></div>
+          <ul class="intro-lines" id="intro-lines">
+            <li><span class="tag is-ok">✔ granthas</span><span class="val">53,315+ verified verses · 29 collections</span></li>
+            <li><span class="tag is-ok">✔ rasik-saints</span><span class="val">128 lineages · verbatim Braj &amp; Sanskrit</span></li>
+            <li><span class="tag is-ok">✔ ashtayama</span><span class="val">8 live IST watches · rotary temple dial</span></li>
+            <li><span class="tag is-ok">✔ real-media</span><span class="val">8 CC/PD photographs &amp; museum plates · 0 AI</span></li>
+            <li><span class="tag is-bot">+ lalita &amp; vishakha</span><span class="val">14 Sakhi &amp; Sakha guides ready</span></li>
+            <li><span class="tag">➜ ready</span><span class="val">vrindopnishad.in</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="intro-action-row" id="intro-action-row">
+        <button type="button" class="intro-run-btn" id="intro-run-btn">Tap to enter ⏎</button>
+        <span class="intro-run-hint">Enter ⏎</span>
+      </div>
+    </div>
+
+    <div class="intro-footer-bar">
+      <span class="intro-sound-spacer" aria-hidden="true"></span>
+      <div class="seg-track" role="group" aria-label="Sound" data-seg-group="intro-sound">
+        <span class="seg-slider" aria-hidden="true"></span>
+        <span class="seg-label">Sound</span>
+        <button type="button" class="seg-btn" data-sound-choice="on" aria-pressed="true">On</button>
+        <button type="button" class="seg-btn" data-sound-choice="off" aria-pressed="false">Off</button>
+      </div>
+      <button type="button" class="intro-skip" id="intro-skip">Skip intro</button>
+    </div>
+  </div>
+
+  <!-- FLOATING CENTERED PILL HEADER (ZERO backdrop-filter) -->
+  <header class="site-header" id="site-header" data-site-header data-menu="closed">
+    <a href="#top" class="hdr-pill hdr-pill--icon" id="hdr-home" aria-label="Vrindopnishad Home" data-hover-tick>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5 12 4.5l7.5 6"/><path d="M6.5 9.5v9h11v-9"/><path d="M10.25 18.5v-4.25h3.5v4.25"/></svg>
+    </a>
+    <button type="button" class="hdr-pill hdr-pill--icon" id="hdr-sound" data-sound-state="on" aria-pressed="true" aria-label="Toggle Sanctuary Sound" data-hover-tick>
+      <svg class="ico-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3l4.5-4v13L7 14.5H4z" fill="currentColor" stroke="none"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+      <svg class="ico-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3l4.5-4v13L7 14.5H4z" fill="currentColor" stroke="none"/><path d="M16 9l5 6"/><path d="M21 9l-5 6"/></svg>
+    </button>
+    <button type="button" class="hdr-pill" id="menu-toggle" aria-expanded="false" aria-controls="site-menu" data-hover-tick>
+      <span class="hdr-menu-bars" aria-hidden="true"><i></i><i></i></span>
+      <span id="menu-label">Menu</span>
+    </button>
+    <span class="hdr-perch" id="hdr-perch" aria-hidden="true"></span>
+  </header>
+
+  <!-- MORPHING FULL-CARD NAVIGATION PANEL -->
+"##
+    doc.push(render_site_menu("./", true))
+    doc.push(r##"  <!-- TRAVELLING REAL CRISP CHARACTER BOT (Lalita by default, swappable to any of 14 bots) -->
+  <div class="bot-companion" id="bot-companion" aria-hidden="true">
+    <button type="button" class="bot-btn" id="bot-btn" title="Tap to switch companion or open 14-Bot Fleet" aria-label="Open 14-Bot Fleet">
+      <svg class="bot-svg" id="bot-svg" viewBox="0 0 100 100" aria-hidden="true"></svg>
+    </button>
+  </div>
+
+  <main id="top">
+
+    <!-- WAYPOINT 0: HERO (Awwwards Monograph Asymmetric Composition + Full-Width 3-Plate Real Photography Triptych) -->
+    <section class="wrap hero" id="intro" data-waypoint="Intro">
+      <div class="hero-top">
+        <div class="hero-brand">
+          <span class="hero-avatar">
+            <img src="./assets/shriJiMukut.svg" alt="Vrindopnishad Mukut emblem" loading="eager">
+          </span>
+          <span class="hero-brand-label"><strong>वृन्दोपनिषद्</strong> · Vrindavan</span>
+        </div>
+
+        <div class="hero-duo">
+          <div class="bot-seat" data-bot-seat="Intro" aria-hidden="true">
+            <p class="bot-say" data-bot-say="Intro">Jai Shri Radhe! I'm Lalita — let's walk Vrindavan.</p>
+            <span class="bot-seat-spot" data-bot-spot="Intro"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-editorial">
+        <h1 class="hero-display" data-motion-text>
+          Sacred Braj,<br><span class="muted">kept whole.</span>
+        </h1>
+        <div class="hero-aside">
+          <p class="hero-bio">
+            Verified canonical editions, live temple rhythm, and sacred Vrindavan darshan.
+          </p>
+          <div class="hero-actions">
+            <a href="https://bhav.vrindopnishad.in/" target="_blank" rel="noopener" class="btn-primary" data-hover-tick>Enter Sanctuary</a>
+            <a href="#sanctuary" class="link-quiet" data-hover-tick>Explore <span class="arrow">→</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-triptych" id="hero-frame">
+        <button type="button" class="hero-plate hero-plate--lead" data-lb-src="./assets/krishna/govardhan-storm.webp" data-lb-title="Giriraj Govardhan Leela" data-lb-sub="Shri Krishna · Vrindopnishad Original" data-cursor-label="Giriraj Govardhan" data-hover-tick>
+          <img src="./assets/krishna/govardhan-storm.webp" alt="Bal Krishna lifting Giriraj Govardhan amidst golden rays and Brajwasis" loading="eager" id="hero-main-img" style="object-position:center 32%">
+        </button>
+        <div class="hero-plate-col">
+          <button type="button" class="hero-plate hero-plate--sub" data-lb-src="./assets/krishna/flute-at-sunrise.webp" data-lb-title="Prabhat Bansuri" data-lb-sub="Shri Krishna · Vrindopnishad Original" data-cursor-label="Prabhat Bansuri" data-hover-tick>
+            <img src="./assets/krishna/flute-at-sunrise.webp" alt="Bal Krishna playing Bansuri at golden sunrise in Vrindavan" loading="eager" style="object-position:center 35%">
+          </button>
+          <button type="button" class="hero-plate hero-plate--sub" data-lb-src="./assets/krishna/monsoon-joy.webp" data-lb-title="Savan Varsha Anand" data-lb-sub="Shri Krishna · Vrindopnishad Original" data-cursor-label="Savan Varsha Anand" data-hover-tick>
+            <img src="./assets/krishna/monsoon-joy.webp" alt="Joyful Bal Krishna catching golden monsoon raindrops in Vrindavan" loading="eager" style="object-position:center 26%">
+          </button>
+        </div>
+      </div>
+
+      <dl class="hero-ledger" aria-label="Verified catalog metrics">
+        <div class="hero-ledger-item"><dd data-count="53315" data-suffix="+">53,315+</dd><dt>Verses</dt></div>
+        <div class="hero-ledger-item"><dd data-count="29">29</dd><dt>Granthas</dt></div>
+        <div class="hero-ledger-item"><dd data-count="128">128</dd><dt>Rasik Saints</dt></div>
+        <div class="hero-ledger-item"><dd data-count="8">08</dd><dt>Ashtayama</dt></div>
+      </dl>
+    </section>
+
+    <!-- WAYPOINT 1: 01 REAL PHOTOGRAPHY & MUSEUM CAROUSEL -->
+    <section class="moment-section" id="sanctuary" data-waypoint="Sacred sanctuary" data-scroll-section>
+      <div class="wrap carousel-shell">
+        "##)
+
+    doc.push(render_bot_seat_html("Sacred sanctuary", "Eight real Vrindavan scenes and museum plates.", true))
+
+    doc.push(r##"
+        <span class="moment-pill"><span class="moment-num">01</span><span>Real photography</span></span>
+
+        <div class="carousel-head" id="museum-carousel-head">
+          <p class="carousel-title" id="museum-title">Prem Mandir at Dusk</p>
+          <p class="carousel-meta" id="museum-meta">Vrindavan · Parfen Rogozhin</p>
+        </div>
+      </div>
+
+      <div class="carousel-stage carousel-stage--webgl" id="museum-carousel" style="margin-top:1rem;" aria-roledescription="carousel" aria-label="Real Vrindavan photography and museum paintings">
+        "##)
+    doc.push(museum_cards)
+    doc.push(r##"
+      </div>
+
+      <div class="wrap carousel-shell" style="margin-top:1.5rem;">
+        <div class="carousel-controls">
+          <button type="button" class="circle-btn" id="museum-prev" aria-label="Previous plate" data-hover-tick>←</button>
+          <a href="./work/prem-mandir/" class="carousel-open-btn" id="museum-open" aria-label="Open full showcase page" data-hover-tick>
+            <span class="carousel-open-ring"><span class="carousel-open-dot"></span></span>
+          </a>
+          <button type="button" class="circle-btn" id="museum-next" aria-label="Next plate" data-hover-tick>→</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- WAYPOINT 2: STICKY SCROLL-SCRUBBED BOUNCING-BINDU MANIFESTO -->
+    <section class="manifesto-section" id="manifesto" data-waypoint="Eternal Braj">
+      <div class="manifesto-sticky">
+      <div class="manifesto-inner" id="manifesto-inner">
+        <span class="bounce-dot" id="bounce-dot" aria-hidden="true"></span>
+        "##)
+
+    doc.push(render_bot_seat_html("Eternal Braj", "Every verse kept whole from original editions.", true))
+
+    doc.push(r##"
+        <p class="lyric-line" data-lyric>You don’t need scattered verses anymore.</p>
+        <p class="lyric-line" data-lyric>Every pad, stotra, and prahar lives whole.</p>
+        <p class="lyric-line" data-lyric>Read slowly. Listen deeply. Walk the Dham.</p>
+
+        <div class="manifesto-card-wrap" id="manifesto-card">
+          <button type="button" class="feature-card" data-lb-src="./assets/real-museum-bower.webp" data-lb-title="Radha Awaiting Reconciliation" data-lb-sub="Pahari Miniature · Public Domain" data-hover-tick>
+            <span class="feature-thumb"><img src="./assets/real-museum-bower.webp" alt="Pahari miniature of Radha in a bower" loading="eager"></span>
+            <span class="feature-meta">
+              <span class="feature-title" style="display:block;">Canonical 1..N editions</span>
+              <span class="feature-sub" style="display:block;">Public Domain Pahari Folio</span>
+            </span>
+            <span class="feature-arrow" aria-hidden="true">↗</span>
+          </button>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- WAYPOINT 3: FULL-BLEED SCROLL CLIP-PATH BENTO REEL -->
+    <section class="reel-section" id="reel" data-waypoint="Darshan in motion">
+      <div class="reel-clip" id="reel-clip">
+        <div class="reel-grid">
+          <div class="reel-col" data-reel-col="0">
+            <button type="button" class="reel-tile reel-tile--tall" data-lb-src="./assets/real-govind-dev-detail.webp" data-lb-title="Govind Dev Sandstone Arch" data-lb-sub="Photo: Sharvarism (CC BY-SA 4.0)">
+              <img src="./assets/real-govind-dev-detail.webp" alt="Govind Dev Ji carved red sandstone detail" loading="eager" style="object-position:center 40%">
+            </button>
+            <button type="button" class="reel-tile reel-tile--sq" data-lb-src="./assets/aarti-lamp.webp" data-lb-title="Mangala Aarti Lamp" data-lb-sub="Vrindavan Temple Seva">
+              <img src="./assets/aarti-lamp.webp" alt="Warm Mangala aarti lamp flame" loading="eager">
+            </button>
+          </div>
+          <div class="reel-col" data-reel-col="1">
+            <button type="button" class="reel-tile reel-tile--wide" data-lb-src="./assets/real-kusum-sarovar.webp" data-lb-title="Kusum Sarovar" data-lb-sub="Photo: Aman.arch (CC BY-SA 4.0)">
+              <img src="./assets/real-kusum-sarovar.webp" alt="Kusum Sarovar sandstone steps and reflection" loading="eager">
+            </button>
+            <button type="button" class="reel-tile reel-tile--tall" data-lb-src="./assets/banke-bihari-v2.webp" data-lb-title="Shri Banke Bihari Ji" data-lb-sub="Vrindavan Dham">
+              <img src="./assets/banke-bihari-v2.webp" alt="Shri Banke Bihari Ji temple view" loading="eager" style="object-position:center 20%">
+            </button>
+          </div>
+          <div class="reel-col" data-reel-col="2">
+            <button type="button" class="reel-tile reel-tile--tall" data-lb-src="./assets/real-nainsukh-bihari.webp" data-lb-title="The Poet Bihari Offers Homage" data-lb-sub="attr. Nainsukh, c. 1760–65 · Public Domain">
+              <img src="./assets/real-nainsukh-bihari.webp" alt="Nainsukh painting of poet Bihari bowing" loading="eager" style="object-position:center 20%">
+            </button>
+            <button type="button" class="reel-tile reel-tile--sq" data-lb-src="./assets/radha-raman.webp" data-lb-title="Shri Radharaman Ji" data-lb-sub="Swayambhu Darshan">
+              <img src="./assets/radha-raman.webp" alt="Shri Radharaman Ji darshan" loading="eager" style="object-position:center 20%">
+            </button>
+          </div>
+          <div class="reel-col" data-reel-col="3">
+            <button type="button" class="reel-tile reel-tile--wide" data-lb-src="./assets/real-aarti-flame.webp" data-lb-title="Evening Aarti Jyoti" data-lb-sub="Photo: Philip Nalangan (CC BY-SA 4.0)">
+              <img src="./assets/real-aarti-flame.webp" alt="Evening temple aarti flame" loading="eager">
+            </button>
+            <button type="button" class="reel-tile reel-tile--tall" data-lb-src="./assets/real-museum-vermilion.webp" data-lb-title="Krishna and Radha" data-lb-sub="Albright–Knox Art Gallery · Public Domain">
+              <img src="./assets/real-museum-vermilion.webp" alt="Krishna and Radha miniature painting" loading="eager" style="object-position:center 20%">
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="reel-sticky-chat">
+        <div class="reel-chat-pill">
+          <span class="bot-seat-spot" data-bot-spot="Darshan in motion" style="width:48px;height:48px;" aria-hidden="true"></span>
+          <p class="bot-say" data-bot-say="Darshan in motion" style="font-size:0.84rem;">Real Vrindavan photography. Zero AI.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- WAYPOINT 4: GIANT STICKY ROTARY ASHTAYAMA DIAL (Ultra-light 1:1 adamperlis.com calm!) -->
+    <section class="dial-section" id="ashtayama" data-waypoint="Ashtayama" aria-label="Interactive Ashtayama 24-hour rotary dial">
+      <div class="dial-flying-dot" id="dial-flying-dot" aria-hidden="true"></div>
+      <div class="dial-sticky" id="dial-stage">
+        <div class="dial-disc-wrap" id="dial-wheel" aria-hidden="true">
+          <div class="dial-face" id="dial-face"></div>
+          <svg class="dial-ticks" id="dial-ticks" viewBox="0 0 100 100"><circle id="dial-ring-circle" fill="none" stroke="currentColor" stroke-opacity="0.28"/></svg>
+          "##)
+    doc.push(dial_ticks_html)
+    doc.push(dial_items_html)
+    doc.push(r##"
+        </div>
+        <div class="dial-needle" id="dial-needle" aria-hidden="true"></div>
+        <div class="dial-knob" id="dial-knob" aria-hidden="true"></div>
+        <svg class="dial-twinkle" id="dial-twinkle" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
+
+        <div class="dial-center-content">
+          "##)
+
+    doc.push(render_bot_seat_html("Ashtayama", "Keep scrolling — or drag the wheel.", true))
+
+    doc.push(r##"
+          <div class="dial-webgl-stage" id="dial-webgl-mount" aria-label="Interactive 24-hour Ashtayama darshan wheel">
+            <div class="dial-stage-img" id="dial-fallback-box">
+              <img id="dial-img" src=""##)
+    doc.push(safe_url_attr(first_watch.image))
+    doc.push(r##"" alt=""##)
+    doc.push(escape_html(first_watch.image_alt))
+    doc.push(r##"" loading="eager" style="object-position:"##)
+    doc.push(escape_html(first_watch.object_pos))
+    doc.push(r##"">
+            </div>
+          </div>
+          <p class="dial-kicker">Ashtayama</p>
+          <h2 class="dial-title" id="dial-title">"##)
+    doc.push(escape_html(first_watch.name_dev))
+    doc.push(r##"</h2>
+          <p class="dial-detail" id="dial-detail">"##)
+    doc.push(escape_html(first_watch.time_range))
+    doc.push(r##" · "##)
+    doc.push(escape_html(first_watch.raga))
+    doc.push(r##"</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- WAYPOINT 5: VELOCITY-COUPLED COLLECTION TRAIN -->
+    <section class="train-section" id="collections" data-waypoint="Collections" aria-label="Canonical granthas and lineages">
+      "##)
+    doc.push(render_bot_seat_html("Collections", "Twenty-nine granthas across Braj.", true))
+    doc.push(r##"
+      <div class="train-viewport">
+        <ul class="train-track" id="train-track">
+          "##)
+    doc.push(train_html)
+    doc.push(r##"
+        </ul>
+      </div>
+    </section>
+
+    <!-- WAYPOINT 6: 02 RASIK VOICES & VERBATIM VERSES CAROUSEL -->
+    <section class="moment-section" id="voices" data-waypoint="Rasik voices" data-scroll-section>
+      <div class="wrap carousel-shell">
+        "##)
+    doc.push(render_bot_seat_html("Rasik voices", "Verbatim verses from Braj rasik saints.", true))
+    doc.push(r##"
+        <span class="moment-pill"><span class="moment-num">02</span><span>Rasik voices</span></span>
+      </div>
+
+      <div class="carousel-stage carousel-stage--webgl" id="voice-carousel" style="margin-top:1.5rem;" aria-roledescription="carousel" aria-label="Rasik saints and canonical verses">
+        "##)
+    doc.push(voice_cards)
+    doc.push(r##"
+      </div>
+
+      <div class="wrap" style="margin-top:1.5rem;">
+        <div class="quote-stage-wrap">
+          <p class="quote-dev" id="voice-v1">"##)
+    doc.push(escape_html(first_grantha.verse_line_1))
+    doc.push(r##"<br>"##)
+    doc.push(escape_html(first_grantha.verse_line_2))
+    doc.push(r##"</p>
+          <p class="quote-mean" id="voice-mean">"##)
+    doc.push(escape_html(first_grantha.meaning))
+    doc.push(r##"</p>
+          <span class="quote-author" id="voice-author">"##)
+    doc.push(escape_html(first_grantha.author))
+    doc.push(r##"</span>
+          <div class="quote-actions">
+            <button type="button" class="circle-btn" id="voice-prev" aria-label="Previous saint" data-hover-tick>←</button>
+            <button type="button" class="btn-chip" id="copy-shloka-btn" data-hover-tick>Copy</button>
+            <button type="button" class="circle-btn" id="voice-next" aria-label="Next saint" data-hover-tick>→</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WAYPOINT 7: 03 EXPLORE OFFICIAL VRINDOPNISHAD ECOSYSTEM GRID (Balanced 4x2) -->
+    <section class="moment-section" id="explore" data-waypoint="Explore" data-scroll-section>
+      <div class="wrap">
+        <div style="display:flex;flex-direction:column;align-items:center;">
+          "##)
+    doc.push(render_bot_seat_html("Explore", "Every living Vrindopnishad portal in one calm place.", true))
+    doc.push(r##"
+          <span class="moment-pill"><span class="moment-num">03</span><span>Explore</span></span>
+        </div>
+
+        <div class="explore-grid">
+          <a href="https://bhav.vrindopnishad.in/" target="_blank" rel="noopener" class="explore-card" data-hover-tick>
+            <div class="explore-well"><div class="explore-frame"><img src="./assets/barsana-radharani.webp" alt="Barsana Radha Rani temple hill" loading="eager"></div></div>
+            <p class="explore-name">Bhav Sanctuary</p>
+            <p class="explore-desc">Rasik vanis, 128 saints &amp; ragas.</p>
+          </a>
+
+          <a href="https://path.vrindopnishad.in/" target="_blank" rel="noopener" class="explore-card" data-hover-tick>
+            <div class="explore-well"><div class="explore-frame"><img src="./assets/parchment-cover.webp" alt="Sacred scripture parchment edition cover" loading="eager"></div></div>
+            <p class="explore-name">Path Library</p>
+            <p class="explore-desc">Gita, Bhagavatam &amp; Ramcharitmanas.</p>
+          </a>
+
+          <a href="https://din.vrindopnishad.in/" target="_blank" rel="noopener" class="explore-card" data-hover-tick>
+            <div class="explore-well"><div class="explore-frame"><img src="./assets/keshi-ghat.webp" alt="Historic Keshi Ghat along Yamuna river" loading="eager" style="object-position:center 45%"></div></div>
+            <p class="explore-name">Dinank · Din</p>
+            <p class="explore-desc">Live Braj IST &amp; utsav rhythm.</p>
+          </a>
+
+          <a href="https://pic.vrindopnishad.in/" target="_blank" rel="noopener" class="explore-card" data-hover-tick>
+            <div class="explore-well"><div class="explore-frame"><img src="./assets/krishna/krishna-04.webp" alt="Shri Krishna artwork for Chitra Vrinda" loading="eager" style="object-position:center 24%"></div></div>
+            <p class="explore-name">Chitra Vrinda</p>
+            <p class="explore-desc">Krishna art &amp; temple jhanki.</p>
+          </a>
+
+          <a href="https://to.vrindopnishad.in/" target="_blank" rel="noopener" class="explore-card" data-hover-tick>
+            <div class="explore-well"><div class="explore-frame"><img src="./assets/real-kusum-sarovar.webp" alt="Kusum Sarovar along Govardhan Parikrama for Vrinda Tours" loading="eager" style="object-position:center 48%"></div></div>
+            <p class="explore-name">Vrinda Tours</p>
+            <p class="explore-desc">84 Kos Braj Parikrama &amp; stays.</p>
+          </a>
+
+          <a href="https://eat.vrindopnishad.in/" target="_blank" rel="noopener" class="explore-card" data-hover-tick>
+            <div class="explore-well"><div class="explore-frame"><img src="./assets/krishna/golden-sunset.webp" alt="Golden Vrindavan sunset for Foody Vrinda satvik kitchen" loading="eager" style="object-position:center 30%"></div></div>
+            <p class="explore-name">Foody Vrinda</p>
+            <p class="explore-desc">Satvik Braj meals &amp; prasadam.</p>
+          </a>
+
+          <a href="./work/" class="explore-card" data-hover-tick>
+            <div class="explore-well"><div class="explore-frame"><img src="./assets/real-prem-mandir-dusk.webp" alt="Prem Mandir Vrindavan illuminated at dusk" loading="eager" style="object-position:center 45%"></div></div>
+            <p class="explore-name">Works &amp; Archive</p>
+            <p class="explore-desc">Real photography &amp; verified folios.</p>
+          </a>
+
+          <button type="button" class="explore-card" id="explore-bots-card" data-hover-tick>
+            <div class="explore-well"><div class="explore-frame"><div class="explore-bot-collage" id="explore-bot-collage" aria-hidden="true"></div></div></div>
+            <p class="explore-name">14 Sakhi Guides</p>
+            <p class="explore-desc">Ashta Sakhis &amp; Priya Sakhas.</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- WAYPOINT 8: CLOSING CTA -->
+    <section class="wrap closing-section" id="begin" data-waypoint="Begin" data-scroll-section>
+      "##)
+    doc.push(render_bot_seat_html("Begin", "Tap me anytime to swap guides.", false))
+    doc.push(r##"
+      <h2 class="closing-title" style="margin-top:0.75rem;">Walk Vrindavan, calmly.</h2>
+      <div class="closing-actions">
+        <a href="https://bhav.vrindopnishad.in/" target="_blank" rel="noopener" class="btn-primary" data-magnetic="0.18" data-hover-tick>Enter Sanctuary</a>
+        <a href="./services/" class="btn-chip" data-hover-tick>All Services &amp; Portals</a>
+        <button type="button" class="btn-chip" id="closing-tanpura-btn" aria-pressed="false" data-hover-tick>Tanpura ♪</button>
+      </div>
+    </section>
+  </main>
+
+"##)
+    doc.push(render_site_footer("./", true))
+    doc.push(r##"
+  <!-- 14-BOT FLEET DRAWER (Sliding matte category filter) -->
+  <div class="drawer-backdrop" id="bot-drawer" hidden>
+    <div class="drawer-sheet" role="dialog" aria-modal="true" aria-labelledby="bot-drawer-title">
+      <div class="drawer-head">
+        <div>
+          <h2 id="bot-drawer-title">Shri Ji Ashta Sakhis &amp; Thakur Ji Sakhas (14)</h2>
+          <p>Tap any companion to switch your live travelling sanctuary guide.</p>
+        </div>
+        <button type="button" class="circle-btn" id="bot-drawer-close" aria-label="Close bot fleet">✕</button>
+      </div>
+
+      <div class="seg-track seg-track--soft" role="tablist" aria-label="Filter bots" data-seg-group="bot-filter">
+        <span class="seg-slider" aria-hidden="true"></span>
+        <button type="button" class="seg-btn" role="tab" data-bot-cat="all" aria-selected="true">All (14)</button>
+        <button type="button" class="seg-btn" role="tab" data-bot-cat="sakhi" aria-selected="false">Ashta Sakhis (8)</button>
+        <button type="button" class="seg-btn" role="tab" data-bot-cat="sakha" aria-selected="false">Priya Sakhas (6)</button>
+      </div>
+
+      <div class="bot-grid" id="bot-grid"></div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Full photograph view">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close viewer">✕</button>
+    <img id="lightbox-img" alt="">
+    <div class="lightbox-cap"><strong id="lightbox-title"></strong><span id="lightbox-sub"></span></div>
+  </div>
+
+  <script type="application/json" id="vrind-manifest">"##)
+    doc.push(raw_manifest)
+    doc.push(r##"</script>
+  <script src="./app.js" defer></script>
+</body>
+</html>
+"##)
+    doc
+}

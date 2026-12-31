@@ -1,0 +1,940 @@
+{
+  "account": "vrindopnishad (PLUS)",
+  "model": "Lyria 4",
+  "updatedAt": "2026-12-29T20:52:30+05:30",
+  "creditsLastObserved": 8758,
+  "totalGeneratedTracks": 112,
+  "tracks": [
+    {
+      "registryId": "w11-01-ruchi-ke-prakaas-kelimal",
+      "flowTitle": "Samaj Gayan",
+      "duration": "3:25",
+      "songUrl": "https://www.flowmusic.app/song/5aa6623b-3220-4bb9-b6d4-044cb32983de",
+      "status": "generated",
+      "note": "alt take"
+    },
+    {
+      "registryId": "w11-02-aisei-dekhat-rahau-kelimal",
+      "flowTitle": "Jugal Kishor",
+      "duration": "3:13",
+      "songUrl": "https://www.flowmusic.app/song/f53bfc4c-e626-4e7e-b6fb-b090b69f7043",
+      "status": "generated",
+      "note": "alt take"
+    },
+    {
+      "registryId": "mm-naam108-001",
+      "flowTitle": "Cosmic Naam",
+      "duration": "1:38",
+      "songUrl": "https://www.flowmusic.app/song/03d07388-009a-4a51-b616-8b178ee9d348",
+      "status": "generated",
+      "poster": "scratch/making-music/posters/mm-naam108-001-16x9.webp"
+    },
+    {
+      "registryId": "mm-naam108-002",
+      "flowTitle": "Naam Sankirtan",
+      "duration": "1:00",
+      "songUrl": "https://www.flowmusic.app/song/b36ad503-8b14-4ece-a3df-44ad62530d31",
+      "status": "generated"
+    },
+    {
+      "registryId": "mm-naam108-003",
+      "flowTitle": null,
+      "duration": null,
+      "songUrl": null,
+      "status": "skipped_moderation"
+    },
+    {
+      "registryId": "mm-raag-001",
+      "flowTitle": "Brahma Dawn",
+      "duration": "3:21",
+      "songUrl": "https://www.flowmusic.app/song/72a437ea-fa51-411f-ac93-86bab02dac43",
+      "status": "generated",
+      "mode": "pure_instrumental",
+      "poster": "scratch/making-music/posters/mm-raag-001-16x9.webp"
+    },
+    {
+      "registryId": "mm-braj-d-001",
+      "flowTitle": "चिरजीवो",
+      "duration": "1:32",
+      "songUrl": "https://www.flowmusic.app/song/e6491189-0bcd-4a44-806b-2eeb5e1f2cfc",
+      "status": "generated"
+    },
+    {
+      "registryId": "mm-braj-d-002",
+      "flowTitle": "Braj Rang (A/B)",
+      "duration": "2:08 / 1:39",
+      "songUrl": "https://www.flowmusic.app/song/f3789c09-6cb5-4aaa-b655-fc4482d815ba",
+      "altSongUrl": "https://www.flowmusic.app/song/e0527e57-448b-4d48-a369-7d823d2151b7",
+      "status": "generated"
+    },
+    {
+      "registryId": "mm-lofi-001",
+      "flowTitle": "Sahaj Jori",
+      "duration": "1:30",
+      "songUrl": "https://www.flowmusic.app/song/b34d45ca-2ed4-47b4-9ba4-3819dab89e3d",
+      "status": "generated",
+      "poster": "scratch/making-music/posters/mm-lofi-001-9x16.webp"
+    },
+    {
+      "registryId": "mm-raag-002",
+      "flowTitle": "Dawn of Bhairav",
+      "duration": "3:32",
+      "songUrl": "https://www.flowmusic.app/song/7624ebd3-a8b2-466a-9865-97fa855d5352",
+      "status": "generated",
+      "mode": "pure_instrumental"
+    },
+    {
+      "registryId": "mm-raag-003",
+      "flowTitle": "Dawn of Bhairavi",
+      "duration": "3:37",
+      "songUrl": "https://www.flowmusic.app/song/4c397ea1-8108-432f-a960-5d195aa01c4f",
+      "status": "generated",
+      "mode": "pure_instrumental"
+    },
+    {
+      "registryId": "mm-sympho-001",
+      "flowTitle": "Kripa Kataksha",
+      "duration": "1:47",
+      "songUrl": "https://www.flowmusic.app/song/02050ec3-ac3d-4a9e-b0b0-ec3f86897b24",
+      "status": "generated",
+      "poster": "scratch/making-music/posters/mm-sympho-001-9x16.webp"
+    },
+    {
+      "registryId": "mm-raag-004",
+      "flowTitle": "Brahma Muhurta Dawn (A/B)",
+      "duration": "1:49 / 3:34",
+      "songUrl": "https://www.flowmusic.app/song/ba4c187d-2fe6-433c-b454-05a5f04f0a70",
+      "altSongUrl": "https://www.flowmusic.app/song/985349d0-068c-4914-96cb-f2d7c0da0005",
+      "status": "generated",
+      "mode": "pure_instrumental"
+    },
+    {
+      "registryId": "mm-raag-005",
+      "flowTitle": "Brahma Dawn",
+      "duration": "2:13",
+      "songUrl": "https://www.flowmusic.app/song/6b2a51ec-ba86-4081-a37d-15e8f4303cb0",
+      "status": "generated",
+      "mode": "pure_instrumental"
+    },
+    {
+      "registryId": "mm-raag-006",
+      "flowTitle": "Brahma Dawn",
+      "duration": "3:22",
+      "songUrl": "https://www.flowmusic.app/song/85f318d2-bcb5-4972-b4d1-faa97ac406d2",
+      "status": "generated",
+      "mode": "pure_instrumental"
+    },
+    {
+      "registryId": "mm-raag-007",
+      "flowTitle": "Pahadi Dawn",
+      "duration": "3:09",
+      "songUrl": "https://www.flowmusic.app/song/cb7d6bc3-f169-4966-8134-8c94baa38b3e",
+      "status": "generated",
+      "mode": "pure_instrumental"
+    },
+    {
+      "registryId": "mm-bal-le-001",
+      "flowTitle": "Ankhiyan Hari Darshan",
+      "duration": "3:17",
+      "songUrl": "https://www.flowmusic.app/song/7544941c-a9d6-4a79-9bd2-705760e95f16",
+      "status": "generated",
+      "voice": "female_lead_sangat",
+      "poster": "scratch/making-music/posters/mm-bal-le-001-9x16.webp"
+    },
+    {
+      "registryId": "mm-bal-le-002",
+      "flowTitle": "Bal Leela",
+      "duration": "3:22",
+      "songUrl": "https://www.flowmusic.app/song/963a9a6d-9b7a-40e0-905f-53b237d8f533",
+      "status": "generated",
+      "voice": "female_lead_sangat"
+    },
+    {
+      "registryId": "mm-braj-d-003",
+      "flowTitle": "Avadhbasi Hori",
+      "duration": "2:54",
+      "songUrl": "https://www.flowmusic.app/song/7149e86e-5846-443b-8f00-1873145bcb6d",
+      "status": "generated",
+      "voice": "female_lead_sangat"
+    },
+    {
+      "registryId": "mm-naam108-004",
+      "flowTitle": "Naam Dhun",
+      "duration": "2:12",
+      "songUrl": "https://www.flowmusic.app/song/45f080db-07f5-4917-9b4d-48c74dcb0d38",
+      "status": "generated",
+      "voice": "female_lead_sangat"
+    },
+    {
+      "registryId": "mm-naam108-005",
+      "flowTitle": "Govind Bolo",
+      "duration": "3:21",
+      "songUrl": "https://www.flowmusic.app/song/fe158309-b590-443c-b64e-1e33e0685f7a",
+      "status": "generated",
+      "voice": "female_lead_sangat"
+    },
+    {
+      "registryId": "mm-braj-d-006",
+      "flowTitle": "Braj Dhamal Hori",
+      "duration": "3:08",
+      "songUrl": "https://www.flowmusic.app/song/2e2fbe11-f087-4572-b7d3-af3e538ac104",
+      "status": "generated",
+      "voice": "female_lead_sangat"
+    },
+    {
+      "registryId": "mm-jugalb-001",
+      "flowTitle": "Chit Na Dharo",
+      "duration": "3:15",
+      "songUrl": "https://www.flowmusic.app/song/794dd6f8-93f8-463d-bb53-1a2e125cb130",
+      "status": "generated",
+      "voice": "female_lead_sangat"
+    },
+    {
+      "registryId": "mm-epic-r-001",
+      "flowTitle": "Ramayana Stotra",
+      "duration": "1:45",
+      "songUrl": "https://www.flowmusic.app/song/d67311a1-d4b0-41ec-b181-97fe769ae620",
+      "status": "generated",
+      "voice": "female_lead_sangat",
+      "poster": "scratch/making-music/posters/mm-epic-r-001-16x9.webp"
+    },
+    {
+      "registryId": "mm-gita-w-002",
+      "flowTitle": "Shankha Dhwani (A/B)",
+      "duration": "2:02 / 2:14",
+      "songUrl": "https://www.flowmusic.app/song/f7506675-127d-4991-9d04-007fb0a849d6",
+      "altSongUrl": "https://www.flowmusic.app/song/1f731de5-d5f2-473a-8b21-e8daf175487c",
+      "status": "generated",
+      "voice": "female_lead_sangat"
+    },
+    {
+      "registryId": "mm-raag-008",
+      "flowTitle": "Brahma Dawn",
+      "duration": "2:55",
+      "songUrl": "https://www.flowmusic.app/song/d7b9d1d0-faa0-45fd-b9a2-26984f8154d6",
+      "status": "generated",
+      "voice": "pure_instrumental"
+    },
+    {
+      "registryId": "mm-sympho-002",
+      "flowTitle": null,
+      "duration": null,
+      "songUrl": null,
+      "status": "skipped_moderation",
+      "note": "Flow Music content moderation rejected verbatim Hanuman Chalisa lyrics — skipped without retry"
+    },
+    {
+      "registryId": "mm-jugalb-002",
+      "flowTitle": "Braj Jugalbandi",
+      "duration": "3:33",
+      "songUrl": "https://www.flowmusic.app/song/76ca1900-3297-4e2e-a1cf-161177630512",
+      "status": "generated",
+      "voice": "female_lead_sangat"
+    },
+    {
+      "registryId": "mm-epic-r-002",
+      "flowTitle": "Tat Preetamana Raja",
+      "duration": "3:03",
+      "songUrl": "https://www.flowmusic.app/song/312a72ea-68d9-4b33-b6ee-ea1d74c1ad6d",
+      "status": "generated",
+      "voice": "female_lead_sangat"
+    },
+    {
+      "registryId": "mm-raag-009",
+      "flowTitle": "Brahma Dawn",
+      "duration": "3:10",
+      "songUrl": "https://www.flowmusic.app/song/c0dcdc8e-681c-4f39-9962-ca7db53c4625",
+      "status": "generated",
+      "voice": "pure_instrumental"
+    },
+    {
+      "registryId": "mm-raag-010",
+      "flowTitle": "Dawn of Brahma",
+      "duration": "2:03",
+      "songUrl": "https://www.flowmusic.app/song/e15e68f1-a78f-44fd-b109-9d4d3e812708",
+      "status": "generated",
+      "voice": "pure_instrumental"
+    },
+    {
+      "registryId": "mm-braj-d-009",
+      "flowTitle": "Braj Dhamal Hori",
+      "duration": "3:12",
+      "songUrl": "https://www.flowmusic.app/song/0a6e440b-d334-4c98-8df5-1b8126062d43",
+      "status": "generated",
+      "voice": "female_lead_sangat"
+    },
+    {
+      "registryId": "mm-sympho-004",
+      "flowTitle": "Din Nihore",
+      "duration": "3:04",
+      "songUrl": "https://www.flowmusic.app/song/e559984c-2a7c-41ba-ab5e-d00ac5c08ce9",
+      "status": "generated",
+      "voice": "female_lead_sangat"
+    },
+    {
+      "registryId": "mm-raag-011",
+      "flowTitle": "Dawn Awakening",
+      "duration": "3:28",
+      "songUrl": "https://www.flowmusic.app/song/3381f218-287f-4996-b5eb-178ad621729c",
+      "status": "generated",
+      "voice": "pure_instrumental"
+    },
+    {
+      "registryId": "mm-raag-012",
+      "flowTitle": "Dawn Raga",
+      "duration": "3:18",
+      "songUrl": "https://www.flowmusic.app/song/5dd097af-1d87-4f10-acce-d7cce3a345c7",
+      "status": "generated",
+      "voice": "pure_instrumental"
+    },
+    {
+      "registryId": "mm-raag-013",
+      "flowTitle": "Brahma Dawn",
+      "duration": "2:32",
+      "songUrl": "https://www.flowmusic.app/song/8772cc0c-64ee-45c3-b879-c804063f4f7e",
+      "status": "generated",
+      "voice": "pure_instrumental"
+    },
+    {
+      "registryId": "mm-sympho-005",
+      "flowTitle": "Mangalacharan (A/B)",
+      "duration": "3:18 / 4:05",
+      "songUrl": "https://www.flowmusic.app/song/026ff61f-8bdb-4e55-8090-eec73092a73c",
+      "altSongUrl": "https://www.flowmusic.app/song/cccfbade-847f-4652-934e-a93fc7562a43",
+      "status": "generated",
+      "voice": "female_lead_sangat"
+    },
+    {
+      "registryId": "mm-sympho-006",
+      "flowTitle": "Vrindavan Dham",
+      "duration": "2:57",
+      "songUrl": "https://www.flowmusic.app/song/d1d6897c-c67b-4d5a-8ab5-524a8c0e0173",
+      "status": "generated",
+      "voice": "female_lead_sangat"
+    },
+    {
+      "registryId": "mm-sympho-007",
+      "flowTitle": "Jai Shri Janki",
+      "duration": "2:10",
+      "songUrl": "https://www.flowmusic.app/song/3d4a4c85-26a1-4b28-b378-91080f6764d0",
+      "status": "generated",
+      "voice": "female_lead_sangat"
+    },
+    {
+      "registryId": "mm-epic-r-003",
+      "flowTitle": "Antascharasi",
+      "duration": "3:27",
+      "songUrl": "https://www.flowmusic.app/song/3c8dc776-5461-461a-9a9f-e542c66d2ad3",
+      "status": "generated",
+      "voice": "female_lead_sangat"
+    },
+    {
+      "registryId": "mm-raag-014",
+      "flowTitle": "Dawn of Ahir Bhairav",
+      "duration": "2:25",
+      "songUrl": "https://www.flowmusic.app/song/a91e30fa-16f7-4286-9251-f607457165da",
+      "status": "generated",
+      "voice": "pure_instrumental"
+    },
+    {
+      "registryId": "mm-sympho-008",
+      "flowTitle": "Radhe Manmohan",
+      "duration": "3:05",
+      "songUrl": "https://www.flowmusic.app/song/f06d435d-851e-4b89-b4d8-a977fb1aa2ed",
+      "status": "generated",
+      "voice": "female_lead_sangat"
+    },
+    {
+      "registryId": "mm-sympho-009",
+      "flowTitle": "Mangalacharan",
+      "duration": "3:18",
+      "songUrl": "https://www.flowmusic.app/song/22e5de46-ec21-4b52-97e9-ad53a344376a",
+      "status": "generated",
+      "voice": "female_lead_sangat"
+    },
+    {
+      "registryId": "mm-sympho-010",
+      "flowTitle": "Mo Sam Kaun",
+      "duration": "2:15",
+      "songUrl": "https://www.flowmusic.app/song/987c8200-562e-4203-bb88-5acb828e54fa",
+      "status": "generated",
+      "voice": "female_lead_sangat"
+    },
+    {
+      "registryId": "mm-raag-015",
+      "flowTitle": "Dawn of Brahma",
+      "duration": "3:07",
+      "songUrl": "https://www.flowmusic.app/song/033688db-beff-49f1-b37a-092a3031fe48",
+      "status": "generated",
+      "voice": "pure_instrumental"
+    },
+    {
+      "registryId": "mm-raag-016",
+      "flowTitle": "Brahma Dawn",
+      "duration": "2:46",
+      "songUrl": "https://www.flowmusic.app/song/cd5aff8e-2566-4f3b-b6f5-a1bd02132275",
+      "status": "generated",
+      "voice": "pure_instrumental"
+    },
+    {
+      "registryId": "mm-sympho-011",
+      "flowTitle": "Radha Sudha Nidhi",
+      "duration": "3:18",
+      "songUrl": "https://www.flowmusic.app/song/c88f37a9-1e2a-4290-9547-90312ee5c8ea",
+      "status": "generated",
+      "voice": "female_lead_sangat"
+    },
+    {
+      "registryId": "mm-sympho-013",
+      "flowTitle": "Mangalacharan",
+      "duration": "2:31",
+      "songUrl": "https://www.flowmusic.app/song/ba2ca9f7-04be-457a-a724-0b21b29dd14a",
+      "status": "generated",
+      "voice": "female_lead_sangat"
+    },
+    {
+      "registryId": "mm-raag-017",
+      "flowTitle": "Brahma Dawn",
+      "duration": "2:09",
+      "songUrl": "https://www.flowmusic.app/song/071b98d5-3e8a-4efd-9c84-a5cd54a37ca7",
+      "status": "generated",
+      "voice": "pure_instrumental"
+    },
+    {
+      "registryId": "mm-raag-018",
+      "flowTitle": "Dawn Raga",
+      "duration": "3:51",
+      "songUrl": "https://www.flowmusic.app/song/38805730-854f-4a60-ab92-a7ff7a688896",
+      "status": "generated",
+      "voice": "pure_instrumental"
+    },
+    {
+      "registryId": "mm-raag-019",
+      "flowTitle": "Brahma Muhurta Dawn",
+      "duration": "3:20",
+      "songUrl": "https://www.flowmusic.app/song/6f02d290-cda9-49ae-a783-3d700eeb49a7",
+      "status": "generated",
+      "voice": "pure_instrumental"
+    },
+    {
+      "registryId": "mm-raag-020",
+      "flowTitle": "Brahma Dawn",
+      "duration": "2:30",
+      "songUrl": "https://www.flowmusic.app/song/54162d00-0b09-4eb5-b427-6d9606d4570c",
+      "status": "generated",
+      "voice": "pure_instrumental"
+    },
+    {
+      "registryId": "mm-sympho-015",
+      "flowTitle": "Vinay Pad",
+      "duration": "3:01",
+      "songUrl": "https://www.flowmusic.app/song/7924752b-69d0-4388-9d9d-cd0382a3fb85",
+      "status": "generated",
+      "voice": "female_lead_sangat"
+    },
+    {
+      "registryId": "mm-braj-d-011",
+      "flowTitle": "Virah Rasiya",
+      "duration": "3:00",
+      "songUrl": "https://www.flowmusic.app/song/11e201a2-df0a-41bf-b738-2af90776239b",
+      "status": "generated",
+      "voice": "female_lead_sangat"
+    },
+    {
+      "registryId": "mm-braj-d-012",
+      "flowTitle": "Rasiya Mohe",
+      "duration": "2:21",
+      "songUrl": "https://www.flowmusic.app/song/5ae48d6d-5e47-487d-8941-1df89d0364e9",
+      "status": "generated",
+      "voice": "female_lead_sangat"
+    },
+    {
+      "registryId": "mm-raag-021",
+      "flowTitle": "Yamuna Rain Courtyard",
+      "duration": "3:07",
+      "songUrl": "https://www.flowmusic.app/song/8180dcf2-7c95-4394-8a1a-924505f42ed7",
+      "status": "generated",
+      "voice": "pure_instrumental"
+    },
+    {
+      "registryId": "mm-raag-022",
+      "flowTitle": "Yamuna Rain",
+      "duration": "2:07",
+      "songUrl": "https://www.flowmusic.app/song/ab6b6238-5e05-4a77-b86e-ec86bb9aada8",
+      "status": "generated",
+      "voice": "pure_instrumental"
+    },
+    {
+      "registryId": "mm-raag-023",
+      "flowTitle": "Yamuna Rain",
+      "duration": "3:48",
+      "songUrl": "https://www.flowmusic.app/song/e2ae9cb4-7870-450e-837e-5b322ca49b45",
+      "status": "generated",
+      "voice": "pure_instrumental"
+    },
+    {
+      "registryId": "mm-sympho-018",
+      "flowTitle": "Vinay Pad",
+      "duration": "3:24",
+      "songUrl": "https://www.flowmusic.app/song/715ee416-d723-4b07-be98-3a3004abd10b",
+      "status": "generated",
+      "voice": "female_lead_sangat"
+    },
+    {
+      "registryId": "mm-sympho-019",
+      "flowTitle": "Sevakunj Sharan",
+      "duration": "2:10",
+      "songUrl": "https://www.flowmusic.app/song/31d0fab1-8b18-41f3-a8c9-e2b6840c1dde",
+      "status": "generated",
+      "voice": "female_lead_sangat"
+    },
+    {
+      "registryId": "mm-braj-d-013",
+      "flowTitle": "Yugalvar Rasiya",
+      "duration": "2:03",
+      "songUrl": "https://www.flowmusic.app/song/178e116f-cd27-4aa2-9a31-af7d79514487",
+      "status": "generated",
+      "voice": "female_lead_sangat"
+    },
+    {
+      "registryId": "mm-raag-024",
+      "flowTitle": "Yamuna Rain",
+      "duration": "2:07",
+      "songUrl": "https://www.flowmusic.app/song/490f9f5c-9f7c-4504-8dba-4bce4ba70f0d",
+      "status": "generated",
+      "voice": "pure_instrumental"
+    },
+    {
+      "registryId": "mm-raag-025",
+      "flowTitle": "Yamuna Rain",
+      "duration": "3:00",
+      "songUrl": "https://www.flowmusic.app/song/ad5c2cb0-392a-44c3-8454-98d06a282511",
+      "status": "generated",
+      "voice": "pure_instrumental"
+    },
+    {
+      "registryId": "mm-raag-026",
+      "flowTitle": "Yamuna Rain",
+      "duration": "3:46",
+      "songUrl": "https://www.flowmusic.app/song/1e11224e-8579-48c8-aac4-09e92e9812d9",
+      "status": "generated",
+      "voice": "pure_instrumental"
+    },
+    {
+      "registryId": "mm-sympho-021",
+      "flowTitle": "Yamuna Vinay",
+      "duration": "2:19",
+      "songUrl": "https://www.flowmusic.app/song/46f6b5b1-d682-4408-b74a-735f9eb8428b",
+      "status": "generated",
+      "voice": "female_lead_sangat"
+    },
+    {
+      "registryId": "mm-sympho-022",
+      "flowTitle": "Vairagya Pad",
+      "duration": "2:39",
+      "songUrl": "https://www.flowmusic.app/song/785bf56d-bce3-496f-adaf-c88916641271",
+      "status": "generated",
+      "voice": "female_lead_sangat"
+    },
+    {
+      "registryId": "mm-braj-d-015",
+      "flowTitle": "Sharan Tihari",
+      "duration": "3:09",
+      "songUrl": "https://www.flowmusic.app/song/c923982e-ab8f-4d29-a1ee-bcd72cb9322c",
+      "status": "generated",
+      "voice": "female_lead_sangat"
+    },
+    {
+      "registryId": "mm-raag-027",
+      "flowTitle": "Yamuna Rain",
+      "duration": "3:33",
+      "songUrl": "https://www.flowmusic.app/song/8b9372f1-5fc2-4913-bcad-e27cb8fcdf72",
+      "status": "generated",
+      "voice": "pure_instrumental"
+    },
+    {
+      "registryId": "mm-raag-028",
+      "flowTitle": "Yamuna Courtyard",
+      "duration": "3:43",
+      "songUrl": "https://www.flowmusic.app/song/a8c954da-2e2c-4487-b9d0-1ecf891a4410",
+      "status": "generated",
+      "voice": "pure_instrumental"
+    },
+    {
+      "registryId": "mm-raag-029",
+      "flowTitle": "Yamuna Rain",
+      "duration": "2:34",
+      "songUrl": "https://www.flowmusic.app/song/3f31b228-56b7-4e29-ae6f-6e6003227c80",
+      "status": "generated",
+      "voice": "pure_instrumental"
+    },
+    {
+      "registryId": "mm-sympho-023",
+      "flowTitle": "Radha Vinay",
+      "duration": "2:11",
+      "songUrl": "https://www.flowmusic.app/song/caa74754-f823-483a-a07a-163d62cbdb77",
+      "status": "generated",
+      "voice": "female_lead_sangat"
+    },
+    {
+      "registryId": "mm-sympho-024",
+      "flowTitle": "Vrindavan Dhyana",
+      "duration": "2:19",
+      "songUrl": "https://www.flowmusic.app/song/d6e19198-4b81-4f1b-a26a-8d5918256930",
+      "status": "generated",
+      "voice": "female_lead_sangat"
+    },
+    {
+      "registryId": "mm-braj-d-016",
+      "flowTitle": "Rang Rasiya",
+      "duration": "2:53",
+      "songUrl": "https://www.flowmusic.app/song/6b1a3cef-cebe-44f7-8ede-4487d2a4193a",
+      "status": "generated",
+      "voice": "female_lead_sangat"
+    },
+    {
+      "registryId": "mm-raag-030",
+      "flowTitle": "Yamuna Rain Courtyard",
+      "duration": "2:25",
+      "songUrl": "https://www.flowmusic.app/song/e29fbccd-9c66-4b65-9b4b-261ed60a9f1c",
+      "status": "generated",
+      "voice": "pure_instrumental"
+    },
+    {
+      "registryId": "mm-raag-031",
+      "flowTitle": "Yamuna Rain Courtyard",
+      "duration": "3:26",
+      "songUrl": "https://www.flowmusic.app/song/8c66bb6f-331d-4039-ae5a-d598e6941b9e",
+      "status": "generated",
+      "voice": "pure_instrumental"
+    },
+    {
+      "registryId": "mm-raag-032",
+      "flowTitle": "Yamuna Rain Courtyard",
+      "duration": "3:34",
+      "songUrl": "https://www.flowmusic.app/song/92a9f2d2-4987-4310-a001-b89948917ae8",
+      "status": "generated",
+      "voice": "pure_instrumental"
+    },
+    {
+      "registryId": "mm-sympho-025",
+      "flowTitle": "Vrindavan Anand",
+      "duration": "2:58",
+      "songUrl": "https://www.flowmusic.app/song/fdac1f6e-0215-4adb-aecc-c9dba85c53e2",
+      "status": "generated",
+      "voice": "female_lead_sangat"
+    },
+    {
+      "registryId": "mm-sympho-026",
+      "flowTitle": "Karuna Karahu",
+      "duration": "2:51",
+      "songUrl": "https://www.flowmusic.app/song/89573978-af1f-4282-a4a1-dddd77c12e63",
+      "status": "generated",
+      "voice": "female_lead_sangat"
+    },
+    {
+      "registryId": "mm-braj-d-019",
+      "flowTitle": "Rasiya Ko Naari",
+      "duration": "2:26",
+      "songUrl": "https://www.flowmusic.app/song/3bb0bb52-3f04-40a0-9128-ba2bacb54ed0",
+      "status": "generated",
+      "voice": "female_lead_sangat"
+    },
+    {
+      "registryId": "mm-raag-033",
+      "flowTitle": "Yamuna Rain",
+      "duration": "2:34",
+      "songUrl": "https://www.flowmusic.app/song/8e05e469-6ced-4a78-b244-f15b6553dd72",
+      "status": "generated",
+      "voice": "pure_instrumental"
+    },
+    {
+      "registryId": "mm-raag-034",
+      "flowTitle": "Yamuna Rain Courtyard",
+      "duration": "3:15",
+      "songUrl": "https://www.flowmusic.app/song/362a6778-8ed7-43c4-aed1-9b76288efd07",
+      "status": "generated",
+      "voice": "pure_instrumental"
+    },
+    {
+      "registryId": "mm-raag-035",
+      "flowTitle": "Yamuna Rain Courtyard",
+      "duration": "3:23",
+      "songUrl": "https://www.flowmusic.app/song/f1a3ec19-3e5a-4dd9-83b9-0c6c9b301835",
+      "status": "generated",
+      "voice": "pure_instrumental"
+    },
+    {
+      "registryId": "mm-sympho-028",
+      "flowTitle": "Brajraj Vandana",
+      "duration": "2:48",
+      "songUrl": "https://www.flowmusic.app/song/5face4c0-c7c5-418f-ba5c-6e063b53501e",
+      "status": "generated",
+      "voice": "female_lead_sangat"
+    },
+    {
+      "registryId": "mm-raag-036",
+      "flowTitle": "Yamuna Rain",
+      "duration": "2:13",
+      "songUrl": "https://www.flowmusic.app/song/43401a0c-178a-4bf4-b2f4-534d80e10faf",
+      "status": "generated",
+      "voice": "pure_instrumental"
+    },
+    {
+      "registryId": "mm-raag-037",
+      "flowTitle": "Yamuna Rain Courtyard",
+      "duration": "2:03",
+      "songUrl": "https://www.flowmusic.app/song/45eebb6e-945a-45ef-9c8b-bac5d7bfc1e0",
+      "status": "generated",
+      "voice": "pure_instrumental"
+    },
+    {
+      "registryId": "mm-raag-038",
+      "flowTitle": "Yamuna Rain",
+      "duration": "3:16",
+      "songUrl": "https://www.flowmusic.app/song/8a9976f1-aa41-4c29-bcbb-5bbeb13c291f",
+      "status": "generated",
+      "voice": "pure_instrumental"
+    },
+    {
+      "registryId": "mm-raag-039",
+      "flowTitle": "Yamuna Rain Courtyard",
+      "duration": "3:40",
+      "songUrl": "https://www.flowmusic.app/song/51c8f296-63ee-466e-a94e-8cc2fe97e955",
+      "status": "generated",
+      "voice": "pure_instrumental"
+    },
+    {
+      "registryId": "mm-raag-040",
+      "flowTitle": "Yamuna Rain Courtyard",
+      "duration": "4:02",
+      "songUrl": "https://www.flowmusic.app/song/e4518ced-db47-405e-8b24-727a5cd4d14d",
+      "status": "generated",
+      "voice": "pure_instrumental"
+    },
+    {
+      "registryId": "mm-sympho-030",
+      "flowTitle": "Nandlal Vinay Pad",
+      "duration": "3:03",
+      "songUrl": "https://www.flowmusic.app/song/d1a73410-4b48-445e-bcf1-c40090e611fd",
+      "status": "generated",
+      "voice": "female_lead_sangat"
+    },
+    {
+      "registryId": "mm-sympho-031",
+      "flowTitle": "Bhanunandini Kripa",
+      "duration": "3:18",
+      "songUrl": "https://www.flowmusic.app/song/48a8e1d5-b239-4332-a211-f7b10051ec75",
+      "status": "generated",
+      "voice": "female_lead_sangat"
+    },
+    {
+      "registryId": "mm-sympho-032",
+      "flowTitle": "Charan Aas",
+      "duration": "2:37",
+      "songUrl": "https://www.flowmusic.app/song/933472b3-9537-4517-9401-e8d97039bd92",
+      "status": "generated",
+      "voice": "female_lead_sangat"
+    },
+    {
+      "registryId": "mm-raag-041",
+      "flowTitle": "Sandhya Ghantanaad",
+      "duration": "2:32",
+      "songUrl": "https://www.flowmusic.app/song/8b39942f-6ebb-40f3-a29d-3df62a6dc7ca",
+      "status": "generated",
+      "voice": "pure_instrumental"
+    },
+    {
+      "registryId": "mm-raag-042",
+      "flowTitle": "Sandhya Ghantanaad",
+      "duration": "3:14",
+      "songUrl": "https://www.flowmusic.app/song/a9d6d4c6-0450-4387-9a8e-bb5b5b6723f2",
+      "status": "generated",
+      "voice": "pure_instrumental"
+    },
+    {
+      "registryId": "mm-raag-043",
+      "flowTitle": "Sandhya Ghantanaad (A/B)",
+      "duration": "2:42 / 2:44",
+      "songUrl": "https://www.flowmusic.app/song/23704c6f-d0fc-4d7e-8211-e8cf848f1b00",
+      "altSongUrl": "https://www.flowmusic.app/song/a379e619-29c1-4756-9b62-6b5f6993ad94",
+      "status": "generated",
+      "voice": "pure_instrumental"
+    },
+    {
+      "registryId": "mm-sympho-034",
+      "flowTitle": "Kishori Vinay Pad",
+      "duration": "2:42",
+      "songUrl": "https://www.flowmusic.app/song/6b50b759-e5f3-4dd9-9515-667b22357a80",
+      "status": "generated",
+      "voice": "female_lead_sangat"
+    },
+    {
+      "registryId": "mm-sympho-035",
+      "flowTitle": "Yugal Naam",
+      "duration": "2:55",
+      "songUrl": "https://www.flowmusic.app/song/d98dd5de-d788-449a-9517-0b22a74efb43",
+      "status": "generated",
+      "voice": "female_lead_sangat"
+    },
+    {
+      "registryId": "mm-sympho-036",
+      "flowTitle": "Shyama Lagan",
+      "duration": "3:45",
+      "songUrl": "https://www.flowmusic.app/song/68ba8aa6-763f-4644-a5c2-bd22f7b3ed18",
+      "status": "generated",
+      "voice": "female_lead_sangat"
+    },
+    {
+      "registryId": "mm-raag-044",
+      "flowTitle": "Darbari Bells (A/B)",
+      "duration": "3:19 / 3:17",
+      "songUrl": "https://www.flowmusic.app/song/ad1a92f0-0cad-481e-8345-25335941de3b",
+      "altSongUrl": "https://www.flowmusic.app/song/e03ce9fc-d061-430f-860a-28420892eeba",
+      "status": "generated",
+      "voice": "pure_instrumental"
+    },
+    {
+      "registryId": "mm-raag-045",
+      "flowTitle": "Sandhya Twilight",
+      "duration": "3:29",
+      "songUrl": "https://www.flowmusic.app/song/ba21eb21-1a9d-4533-aebc-6d99763f4d8c",
+      "status": "generated",
+      "voice": "pure_instrumental"
+    },
+    {
+      "registryId": "mm-raag-046",
+      "flowTitle": "Sandhya Ghantanaad",
+      "duration": "2:34",
+      "songUrl": "https://www.flowmusic.app/song/e07ca806-1916-4fa8-bf6f-56d024bf5e85",
+      "status": "generated",
+      "voice": "pure_instrumental"
+    },
+    {
+      "registryId": "mm-raag-047",
+      "flowTitle": "Sandhya Ghantanaad",
+      "duration": "3:21",
+      "songUrl": "https://www.flowmusic.app/song/6ad8729d-ac9f-4d5d-a740-6b2598354bde",
+      "status": "generated",
+      "voice": "pure_instrumental"
+    },
+    {
+      "registryId": "mm-raag-048",
+      "flowTitle": "Sandhya Ghantanaad",
+      "duration": "3:37",
+      "songUrl": "https://www.flowmusic.app/song/6f5eb743-9e9d-43b7-bd96-e24f7376d707",
+      "status": "generated",
+      "voice": "pure_instrumental"
+    },
+    {
+      "registryId": "mm-raag-049",
+      "flowTitle": "Twilight Ghantanaad",
+      "duration": "2:31",
+      "songUrl": "https://www.flowmusic.app/song/0fa0a158-d933-4bb9-80a9-60b7d86c2153",
+      "status": "generated",
+      "voice": "pure_instrumental"
+    },
+    {
+      "registryId": "mm-raag-050",
+      "flowTitle": "Twilight Temple",
+      "duration": "3:42",
+      "songUrl": "https://www.flowmusic.app/song/0522e24b-050d-4253-8e06-939aa98ebc80",
+      "status": "generated",
+      "voice": "pure_instrumental"
+    },
+    {
+      "registryId": "mm-raag-051",
+      "flowTitle": "Sandhya Malkauns",
+      "duration": "3:21",
+      "songUrl": "https://www.flowmusic.app/song/5d927a5b-869b-4b47-809c-0f4fe52ebd11",
+      "status": "generated",
+      "voice": "pure_instrumental"
+    },
+    {
+      "registryId": "mm-raag-052",
+      "flowTitle": "Twilight Bells",
+      "duration": "3:18",
+      "songUrl": "https://www.flowmusic.app/song/98f18f52-fffd-45aa-9cde-12da1a546c71",
+      "status": "generated",
+      "voice": "pure_instrumental"
+    },
+    {
+      "registryId": "mm-raag-053",
+      "flowTitle": "Sandhya Ghantanaad",
+      "duration": "3:20",
+      "songUrl": "https://www.flowmusic.app/song/cc035b75-c593-4255-99c9-10711d08cd04",
+      "status": "generated",
+      "voice": "pure_instrumental"
+    },
+    {
+      "registryId": "mm-raag-054",
+      "flowTitle": "Twilight Ghantanaad",
+      "duration": "2:11",
+      "songUrl": "https://www.flowmusic.app/song/2528d381-74c3-441c-8a7b-4c965f8b304e",
+      "status": "generated",
+      "voice": "pure_instrumental"
+    },
+    {
+      "registryId": "mm-raag-055",
+      "flowTitle": "Sandhya Ghantanaad",
+      "duration": "3:06",
+      "songUrl": "https://www.flowmusic.app/song/fe177256-2cb1-4145-8501-57ace3d47ff2",
+      "status": "generated",
+      "voice": "pure_instrumental"
+    },
+    {
+      "registryId": "mm-raag-056",
+      "flowTitle": "Sandhya Ghantanaad",
+      "duration": "3:26",
+      "songUrl": "https://www.flowmusic.app/song/b99db0a5-269c-4fb8-93bf-1749b06a3203",
+      "status": "generated",
+      "voice": "pure_instrumental"
+    },
+    {
+      "registryId": "mm-raag-057",
+      "flowTitle": "Kirwani Twilight",
+      "duration": "3:27",
+      "songUrl": "https://www.flowmusic.app/song/d9b3db1d-ea4e-4afc-a15c-62b8bd38ca77",
+      "status": "generated",
+      "voice": "pure_instrumental"
+    },
+    {
+      "registryId": "mm-raag-058",
+      "flowTitle": "Sandhya Ghantanaad",
+      "duration": "3:54",
+      "songUrl": "https://www.flowmusic.app/song/6f91deeb-b634-4041-b9fc-da8c7a080991",
+      "status": "generated",
+      "voice": "pure_instrumental"
+    },
+    {
+      "registryId": "mm-raag-059",
+      "flowTitle": "Sandhya Ghantanaad",
+      "duration": "3:02",
+      "songUrl": "https://www.flowmusic.app/song/83cc4d15-0c8d-407c-99bd-deb91dce4c73",
+      "status": "generated",
+      "voice": "pure_instrumental"
+    },
+    {
+      "registryId": "mm-raag-060",
+      "flowTitle": "Twilight Bell Resonance",
+      "duration": "3:25",
+      "songUrl": "https://www.flowmusic.app/song/691db523-88d7-4d45-a0fe-90dc8f789efe",
+      "status": "generated",
+      "voice": "pure_instrumental"
+    }
+  ],
+  "totalTakesInclAB": 118,
+  "avgCreditsPerEntry": 4.67,
+  "estRemainingSongs": 1875,
+  "totalSkippedModeration": 2,
+  "resumeCursor": {
+    "instrumentalSuites": "60/60 COMPLETE (Brahma Muhurta Dawn 20/20, Yamuna Rain Courtyard 20/20, Sandhya Ghantanaad 20/20)",
+    "nextVocalQueues": [
+      "mm-sympho-033",
+      "mm-sympho-037..080",
+      "mm-braj-d-020..070",
+      "mm-jugalb-003..100",
+      "mm-epic-r-004..110"
+    ]
+  }
+}

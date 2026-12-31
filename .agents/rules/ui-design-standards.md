@@ -30,3 +30,8 @@ description: Enforce Warm Sanctuary UI craft standards including mandatory slidi
    - **Never** evaluate `prefers-color-scheme` or emit inline `style={{ background: ... }}` / hardcoded cream sticky-header gradients (`bg-[#FDFBF7]/92`) onto `#root > div` or sticky/scrim overlays inside React SSR components (`App.tsx`, `MobileReaderHeader.tsx`, `PadavaliReader.tsx`).
    - Always drive light and dark surfaces exclusively via CSS classes and CSS variables bound to `html` / `html.dark` (e.g., `.vrind-app-canvas`, `.vrind-sticky-veil`, `.vrind-bottom-scrim` with `color-scheme: dark` on `html.dark`) so WebKit, Chromium, and Firefox stay visually unified in both dark and light OS modes.
 
+7. **Zero Sharp Shadow Edges (Universal Editing, Video, Poster & UI Rule)**:
+   - **Hard, clipped, or sharp-edged shadows must NEVER appear anywhere** — in CSS/UI components, posters, vinyl/CD mockups, SVG filters, video composites, or image edits.
+   - Always use **generous feathered blur & wide negative spread / smooth radial falloff** (`0 -> 0.55 -> 0.25 -> 0` multi-stop alpha gradients instead of abrupt `rgba(...,0.4) 60%, transparent 100%` cutoffs), and **never clip drop shadows or SVG `<feDropShadow>`/`<filter>` blurs against container bounds (`overflow: hidden` / tight SVG filter viewBox)**. Always expand SVG filter boxes generously (e.g., `x="-60%" y="-60%" width="220%" height="220%"`) and keep container padding wider than shadow blur radius so every shadow dissolves invisibly into the canvas with zero visible seam, band, or box cutoff.
+   - In video/image editing (Python/PIL/FFmpeg), feather all vignettes, scrims, masks, and drop shadows with wide Gaussian blurs and dither (`noise=alls=2:allf=t`) to eliminate harsh edge lines and 8-bit banding.
+

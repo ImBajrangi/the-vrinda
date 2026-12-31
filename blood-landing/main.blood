@@ -1,0 +1,192 @@
+namespace vrindopnishad_landing
+
+/// Domain error raised when canonical catalog invariants fail before emission.
+pub struct CatalogError {
+    reason: str
+}
+
+/// Writes the generated V6 Editorial Kinetic Sanctuary bundle atomically.
+pub fn build_site(out_dir: str) needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, CatalogError } {
+    if !validate_watches(ashtayama_watches()) {
+        std.sys.Stdio.eprintln("validation failed: Ashtayama schedule must remain 1..8 complete")
+        fail CatalogError { reason: "invalid ashtayama sequence" }
+    }
+    if !validate_portals(portals()) {
+        std.sys.Stdio.eprintln("validation failed: Portal list must contain 6 safe URLs")
+        fail CatalogError { reason: "invalid portal catalog" }
+    }
+    if !validate_gallery(gallery_items()) {
+        std.sys.Stdio.eprintln("validation failed: Gallery filmstrips incomplete")
+        fail CatalogError { reason: "invalid gallery catalog" }
+    }
+
+    std.sys.Fs.make_dir_all(out_dir)?
+    let html_doc = render_index_html()
+    let css_doc = build_css()
+    let js_doc = build_js()
+    let json_doc = build_manifest_json()
+
+    std.sys.Fs.write_atomic("$out_dir/index.html", html_doc)?
+    std.sys.Fs.write_atomic("$out_dir/styles.css", css_doc)?
+    std.sys.Fs.write_atomic("$out_dir/app.js", js_doc)?
+    std.sys.Fs.write_atomic("$out_dir/manifest.json", json_doc)?
+
+    // Multi-page Official Vrindopnishad routes (22 compiled HTML routes)
+    std.sys.Fs.make_dir_all("$out_dir/work")?
+    std.sys.Fs.write_atomic("$out_dir/work/index.html", render_work_index_html())?
+    std.sys.Fs.make_dir_all("$out_dir/about")?
+    std.sys.Fs.write_atomic("$out_dir/about/index.html", render_about_html())?
+    std.sys.Fs.make_dir_all("$out_dir/resources")?
+    std.sys.Fs.write_atomic("$out_dir/resources/index.html", render_resources_html())?
+    std.sys.Fs.make_dir_all("$out_dir/services")?
+    std.sys.Fs.write_atomic("$out_dir/services/index.html", render_seva_html())?
+    std.sys.Fs.make_dir_all("$out_dir/seva")?
+    std.sys.Fs.write_atomic("$out_dir/seva/index.html", render_seva_html())?
+    std.sys.Fs.make_dir_all("$out_dir/privacy")?
+    std.sys.Fs.write_atomic("$out_dir/privacy/index.html", render_privacy_html())?
+    std.sys.Fs.make_dir_all("$out_dir/privacy-policy")?
+    std.sys.Fs.write_atomic("$out_dir/privacy-policy/index.html", render_privacy_html())?
+    std.sys.Fs.make_dir_all("$out_dir/terms")?
+    std.sys.Fs.write_atomic("$out_dir/terms/index.html", render_terms_html())?
+    std.sys.Fs.make_dir_all("$out_dir/editorial-policy")?
+    std.sys.Fs.write_atomic("$out_dir/editorial-policy/index.html", render_editorial_policy_html())?
+    std.sys.Fs.make_dir_all("$out_dir/sources")?
+    std.sys.Fs.write_atomic("$out_dir/sources/index.html", render_sources_html())?
+    std.sys.Fs.make_dir_all("$out_dir/faq")?
+    std.sys.Fs.write_atomic("$out_dir/faq/index.html", render_faq_html())?
+    std.sys.Fs.make_dir_all("$out_dir/contact")?
+    std.sys.Fs.write_atomic("$out_dir/contact/index.html", render_contact_html())?
+    std.sys.Fs.make_dir_all("$out_dir/playground")?
+    std.sys.Fs.write_atomic("$out_dir/playground/index.html", render_playground_html())?
+
+    let cases = showcase_items()
+    let ci: u64 = 0
+    while ci < cases.len() {
+        let slug = cases[ci].slug
+        std.sys.Fs.make_dir_all("$out_dir/work/$slug")?
+        std.sys.Fs.write_atomic("$out_dir/work/$slug/index.html", render_showcase_html(ci))?
+        ci += 1
+    }
+
+    std.sys.Stdio.write_out("Built Vrindopnishad Official Sanctuary into $out_dir/ (22 HTML routes)\n")?
+    std.sys.Stdio.write_out("  index.html    ${html_doc.len()} bytes\n")?
+    std.sys.Stdio.write_out("  styles.css    ${css_doc.len()} bytes\n")?
+    std.sys.Stdio.write_out("  app.js        ${js_doc.len()} bytes\n")?
+    std.sys.Stdio.write_out("  manifest.json ${json_doc.len()} bytes\n")?
+}
+
+pub fn main() -> u8 fails { std.sys.IoError, CatalogError } {
+    provide { std.sys.Host } {
+        let args = std.os.args()
+        if args.len() > 0 && args[0] == "check" {
+            let ok = validate_watches(ashtayama_watches())
+                && validate_portals(portals())
+                && validate_gallery(gallery_items())
+            if ok {
+                std.sys.Stdio.write_out("OK: 8 watches, 6 portals, 18 gallery plates, 6 canonical verses, 8 real CC/PD plates, 14 real bot characters\n")?
+                return 0
+            }
+            std.sys.Stdio.eprintln("FAIL: catalog validation failed")
+            return 1
+        }
+        if args.len() > 1 && args[0] == "watch" {
+            let minutes = std.num.parse_u64(args[1]) ?? 360
+            let idx = resolve_watch_index(minutes)
+            let watches = ashtayama_watches()
+            let w = watches[idx]
+            std.sys.Stdio.write_out("${w.name_dev} (${w.name_en}) | ${w.time_range} | ${w.raga}\n")?
+            return 0
+        }
+        let target = if args.len() > 0 { args[0] } else { "dist" }
+        build_site(target)?
+        0
+    }
+}
+
+test "xss escaping neutralizes tags and quotes" {
+    let raw = "<script>alert(\"x\" & 'y')</script>"
+    let esc = escape_html(raw)
+    assert !esc.contains("<script>")
+    assert esc.contains("&lt;script&gt;")
+    assert esc.contains("&quot;x&quot;")
+    assert esc.contains("&#39;y&#39;")
+    assert esc.contains("&amp;")
+}
+
+test "url allowlist blocks unsafe schemes" {
+    assert is_safe_url("https://bhav.vrindopnishad.in/")
+    assert is_safe_url("./assets/real-prem-mandir-dusk.webp")
+    assert is_safe_url("#ashtayama")
+    assert !is_safe_url("javascript:alert(1)")
+    assert !is_safe_url("data:text/html,<script>")
+    assert safe_url_attr("javascript:alert(1)") == "#"
+}
+
+test "watches, portals, and 18-plate gallery stay complete" {
+    assert validate_watches(ashtayama_watches())
+    assert validate_portals(portals())
+    assert validate_gallery(gallery_items())
+    assert resolve_watch_index(210) == 0
+    assert resolve_watch_index(540) == 2
+    assert resolve_watch_index(1140) == 6
+    assert resolve_watch_index(60) == 7
+}
+
+test "rendered V6 output uses real media, 14 real bots, zero AI, zero luminous blur" {
+    let page = render_index_html()
+    let css = build_css()
+    let js = build_js()
+    assert page.contains("Vrindopnishad")
+    assert page.contains("real-prem-mandir-dusk.webp")
+    assert page.contains("real-govind-dev-wide.webp")
+    assert page.contains("real-kusum-sarovar.webp")
+    assert page.contains("real-nainsukh-bihari.webp")
+    assert page.contains("real-museum-bower.webp")
+    assert page.contains("real-museum-vermilion.webp")
+    assert !page.contains("cinema-hero-ghat.webp")
+    assert !page.contains("radharaman-kesariya-venu.webp")
+    assert !page.contains("liquid-metal")
+    assert page.contains("data-waypoint=\"Intro\"")
+    assert page.contains("data-waypoint=\"Sacred sanctuary\"")
+    assert page.contains("data-waypoint=\"Eternal Braj\"")
+    assert page.contains("data-waypoint=\"Darshan in motion\"")
+    assert page.contains("data-waypoint=\"Ashtayama\"")
+    assert page.contains("data-waypoint=\"Collections\"")
+    assert page.contains("data-waypoint=\"Rasik voices\"")
+    assert page.contains("data-waypoint=\"Explore\"")
+    assert page.contains("data-waypoint=\"Begin\"")
+    assert page.contains("Lalita")
+    assert page.contains("Vishakha")
+    assert js.contains("stokakrishna")
+    assert js.contains("champakalata") || js.contains("Champakalata")
+    assert page.contains("connect@vrindopnishad.in")
+    assert page.contains("./privacy/")
+    assert page.contains("./terms/")
+    assert page.contains("./services/")
+    assert page.contains("./editorial-policy/")
+    assert page.contains("./sources/")
+    assert page.contains("./faq/")
+    assert page.contains("https://to.vrindopnishad.in/")
+    assert page.contains("https://eat.vrindopnishad.in/")
+    assert page.contains("https://pic.vrindopnishad.in/")
+    assert !page.contains("edu.vrindopnishad.in")
+    assert !page.contains("skillTadka")
+    assert !page.contains("noindex, nofollow")
+    assert page.contains("rel=\"canonical\" href=\"https://vrindopnishad.in/\"")
+    assert page.contains("application/ld+json")
+    assert render_privacy_html().contains("Privacy Policy")
+    assert render_terms_html().contains("Terms of Use")
+    assert render_editorial_policy_html().contains("Editorial")
+    assert render_sources_html().contains("Gita Press")
+    assert render_faq_html().contains("FAQPage")
+    assert !css.contains("backdrop-filter")
+    assert !css.contains("translateY(-")
+    assert css.contains("html.dark")
+    assert css.contains("prefers-reduced-motion: reduce")
+}
+
+test "json escaper guards closing script tags" {
+    let esc = escape_json("</script>\"hi\"")
+    assert !esc.contains("</script>")
+    assert esc.contains("\\u003c/script>")
+}

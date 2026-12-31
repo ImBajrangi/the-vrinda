@@ -157,6 +157,12 @@ export default defineConfig(({ isSsrBuild }) => ({
               if (id.includes('src/services/sacredDatabase.ts')) {
                 return 'service-database';
               }
+              if (
+                id.includes('src/components/smaran/AshtayamaTimelineDeck.tsx') ||
+                id.includes('src/components/smaran/DateStrip.tsx')
+              ) {
+                return 'ui-smaran';
+              }
               if (id.includes('src/data/legacySlugRedirects.json')) {
                 return 'legacy-slugs';
               }

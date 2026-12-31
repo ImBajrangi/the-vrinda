@@ -15,7 +15,7 @@ const ASHTAYAMA_ARTWORKS: Record<string, string> = {
   mangala: '/assets/darshan/radharaman-panch-aarti.webp',
   shringar: '/assets/darshan/radharaman-kesar-shringar.webp',
   gwal: '/assets/darshan/radharaman-swarna-murali.webp',
-  rajbhog: '/assets/darshan/radharaman-rajat-singhasan.webp',
+  rajbhog: '/assets/museum/real-govind-dev-wide.webp',
   utthan: '/assets/darshan/barsana-ladili-lal.webp',
   utthapan: '/assets/darshan/barsana-ladili-lal.webp',
   bhog: '/assets/darshan/radharaman-neel-kamal.webp',
