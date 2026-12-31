@@ -413,7 +413,7 @@ pub fn render_subpage_shell(
     doc.push("  <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n")
     doc.push("  <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n")
     doc.push("  <link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Laila:wght@400;500;600&display=swap\">\n")
-    doc.push("  <link rel=\"stylesheet\" href=\"${root_prefix}styles.css\">\n")
+    doc.push("  <link rel=\"stylesheet\" href=\"${root_prefix}styles.css?v=20261231\">\n")
     doc.push("  <script>(function(){var d=document.documentElement;try{if(localStorage.getItem('vrind_v6_theme')==='dark'){d.classList.remove('light');d.classList.add('dark');}}catch(e){}})();</script>\n")
     doc.push("</head>\n<body>\n")
 
@@ -470,7 +470,7 @@ pub fn render_subpage_shell(
     doc.push("    <div class=\"lightbox-cap\"><strong id=\"lightbox-title\"></strong><span id=\"lightbox-sub\"></span></div>\n")
     doc.push("  </div>\n")
     doc.push("  <script type=\"application/json\" id=\"vrind-manifest\">${raw_manifest}</script>\n")
-    doc.push("  <script src=\"${root_prefix}app.js\" defer></script>\n")
+    doc.push("  <script src=\"${root_prefix}app.js?v=20261231\" defer></script>\n")
     doc.push("</body>\n</html>\n")
     doc
 }

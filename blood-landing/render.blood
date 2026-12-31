@@ -158,7 +158,7 @@ pub fn render_index_html() -> str {
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Laila:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=20261231">
   <script>
     (function(){
       var d = document.documentElement;
@@ -618,7 +618,7 @@ pub fn render_index_html() -> str {
   <script type="application/json" id="vrind-manifest">"##)
     doc.push(raw_manifest)
     doc.push(r##"</script>
-  <script src="./app.js" defer></script>
+  <script src="./app.js?v=20261231" defer></script>
 </body>
 </html>
 "##)
