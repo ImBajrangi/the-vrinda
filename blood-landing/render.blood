@@ -158,7 +158,7 @@ pub fn render_index_html() -> str {
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Laila:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="./styles.css?v=20261231b">
+  <link rel="stylesheet" href="./styles.css?v=20261231e">
   <script>
     (function(){
       var d = document.documentElement;
@@ -174,7 +174,7 @@ pub fn render_index_html() -> str {
         try { localStorage.setItem('vrind_intro_seen', '1'); } catch(e){}
         d.classList.add('intro-on');
         setTimeout(function(){
-          if (!d.dataset.introDone) d.classList.remove('intro-on');
+          if (!d.dataset.introReady && !d.dataset.introDone) d.classList.remove('intro-on');
         }, 4200);
       }
     })();
@@ -182,28 +182,19 @@ pub fn render_index_html() -> str {
 </head>
 <body>
 
-  <!-- INTRO TERMINAL BOOT SEQUENCE (Non-luminous porcelain card, matches adamperlis flow) -->
-  <div class="intro-overlay" id="intro-overlay" data-intro role="dialog" aria-modal="true" aria-label="Vrindopnishad Sanctuary Intro">
-    <div class="intro-card" id="intro-card">
-      <div>
-        <div class="intro-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-        <div class="intro-term-body">
-          <div class="intro-dim">sakhi@vrindopnishad ~ zsh</div>
-          <div class="intro-dim"># best with sound on · press return</div>
-          <div><span class="intro-prompt">~ $</span><span id="intro-typed" data-cmd="blood run @vrindopnishad/sanctuary"></span><span class="intro-caret" aria-hidden="true"></span></div>
-          <ul class="intro-lines" id="intro-lines">
-            <li><span class="tag is-ok">✔ granthas</span><span class="val">53,315+ verified verses · 29 collections</span></li>
-            <li><span class="tag is-ok">✔ rasik-saints</span><span class="val">128 lineages · verbatim Braj &amp; Sanskrit</span></li>
-            <li><span class="tag is-ok">✔ ashtayama</span><span class="val">8 live IST watches · rotary temple dial</span></li>
-            <li><span class="tag is-ok">✔ real-media</span><span class="val">8 CC/PD photographs &amp; museum plates · 0 AI</span></li>
-            <li><span class="tag is-bot">+ lalita &amp; vishakha</span><span class="val">14 Sakhi &amp; Sakha guides ready</span></li>
-            <li><span class="tag">➜ ready</span><span class="val">vrindopnishad.in</span></li>
-          </ul>
-        </div>
+  <!-- SERENE ONE-TIME DARSHAN THRESHOLD (No terminal — calm sacred editorial opening) -->
+  <div class="intro-overlay" id="intro-overlay" data-intro role="dialog" aria-modal="true" aria-label="Welcome to Vrindopnishad">
+    <div class="intro-sanctum" id="intro-card">
+      <div class="intro-aura" aria-hidden="true"></div>
+      <div class="intro-emblem" aria-hidden="true">
+        <img src="./assets/shriJiMukut.svg" alt="" loading="eager">
       </div>
-      <div class="intro-action-row" id="intro-action-row">
-        <button type="button" class="intro-run-btn" id="intro-run-btn">Tap to enter ⏎</button>
-        <span class="intro-run-hint">Enter ⏎</span>
+      <p class="intro-eyebrow">Vrindavan Dham · Est. Canonical Archive</p>
+      <h2 class="intro-wordmark" id="intro-title">वृन्दोपनिषद्</h2>
+      <p class="intro-tagline" id="intro-sub">Sacred Braj, kept whole.</p>
+      <span class="intro-rule" aria-hidden="true"></span>
+      <div class="intro-cta-row">
+        <button type="button" class="intro-enter-btn" id="intro-run-btn" data-hover-tick>Enter Sanctuary <span aria-hidden="true">→</span></button>
       </div>
     </div>
 
@@ -215,7 +206,7 @@ pub fn render_index_html() -> str {
         <button type="button" class="seg-btn" data-sound-choice="on" aria-pressed="true">On</button>
         <button type="button" class="seg-btn" data-sound-choice="off" aria-pressed="false">Off</button>
       </div>
-      <button type="button" class="intro-skip" id="intro-skip">Skip intro</button>
+      <button type="button" class="intro-skip" id="intro-skip">Skip</button>
     </div>
   </div>
 
@@ -617,8 +608,8 @@ pub fn render_index_html() -> str {
   <script type="application/json" id="vrind-manifest">"##)
     doc.push(raw_manifest)
     doc.push(r##"</script>
-  <script src="./bot-avatars-core.js?v=20261231b" defer></script>
-  <script src="./app.js?v=20261231b" defer></script>
+  <script src="./bot-avatars-core.js?v=20261231d" defer></script>
+  <script src="./app.js?v=20261231d" defer></script>
 </body>
 </html>
 "##)

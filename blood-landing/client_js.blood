@@ -42,24 +42,24 @@ pub fn build_js() -> str {
   const ALLOWED_SHADINGS = ['flat', 'crisp']; // Strictly skip plastic, fabric, and smooth!
   const BOT_SETTINGS = {
     face: 'eyes',
-    depth: 0.5,
-    roundness: 0.85,
-    shadow: 0.95,
-    highlight: 1.5,
-    rim: 1,
-    spread: 2.2,
-    light: 200,
+    depth: 0.65,
+    roundness: 1,
+    shadow: 2,
+    highlight: 1.25,
+    rim: 2,
+    spread: 2.4,
+    light: 360,
     brightness: 1,
     saturation: 1.5,
-    vivid: 0.9,
-    speed: 0.8,
-    turn: 0.2,
-    whirl: 0.2,
-    jumpHeight: 38,
-    jumpSquash: 1.5,
-    jumpStretch: 1.35,
+    vivid: 1,
+    speed: 1,
+    turn: 0.75,
+    whirl: 0.8,
+    jumpHeight: 26,
+    jumpSquash: 1.15,
+    jumpStretch: 1,
     jumpSpin: 1,
-    jumpEvery: 4,
+    jumpEvery: 0,
     jumpSquashEase: 'pulse',
     jumpRiseEase: 'pulse'
   };
@@ -97,13 +97,14 @@ pub fn build_js() -> str {
     { id: 'stokakrishna', name: 'Stoka-Krishna', cat: 'sakha', role: 'Sadhana & Privacy', type: 'puddle', color: '#FACC15', fy: 54 }
   ];
 
-  // Linear RGB-Circumference Hue Roamer (pure outer perimeter S=0.98..1.0, never dull center grays!)
-  // Smoothly dwells ~78% of the cycle inside vivid Blue (195–250°) & bright Yellow (40–62°).
-  function hslToHex(h, s, l) {
+  // Exact 2D HSV Color-Picker Square PERIMETER Walker (matches uploaded screenshot — 4 edges & corners ONLY, NEVER muddy center!)
+  // Light Mode: dwells smoothly in obsidian #212121, vivid Electric Blue, and sunlit Yellow along pure outer edges.
+  // Dark Mode: stays crisply visible around vivid Blue, crisp White/Charcoal (#2A2D36 + soft rim halo), and Yellow!
+  function hsvToHex(h, s, v) {
     h = ((h % 360) + 360) % 360;
-    const c = (1 - Math.abs(2 * l - 1)) * s;
+    const c = v * s;
     const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
-    const m = l - c / 2;
+    const m = v - c;
     let r = 0, g = 0, b = 0;
     if (h < 60) { r = c; g = x; }
     else if (h < 120) { r = x; g = c; }
@@ -111,25 +112,54 @@ pub fn build_js() -> str {
     else if (h < 240) { g = x; b = c; }
     else if (h < 300) { r = x; b = c; }
     else { r = c; b = x; }
-    const toH = (v) => Math.round((v + m) * 255).toString(16).padStart(2, '0');
+    const toH = (n) => Math.round((n + m) * 255).toString(16).padStart(2, '0');
     return '#' + toH(r) + toH(g) + toH(b);
   }
-  const colorSeed = Math.random() * 1000;
-  function sampleRimColor(tSec) {
-    // Pure linear clock swept across perimeter with gentle blue/yellow dwell zones
-    const u = ((tSec * 0.032 + colorSeed) % 1 + 1) % 1; // ~31s full vivid loop
-    // Piecewise linear perimeter anchors: mostly vivid Blue (205-248°) & bright Yellow/Gold (42-62°)
-    let hue;
-    if (u < 0.36) {
-      hue = 198 + (u / 0.36) * 48;          // vivid Cyan -> Electric Blue (dwell)
-    } else if (u < 0.50) {
-      hue = 246 + ((u - 0.36) / 0.14) * 144; // sweep outer RGB rim smoothly (blue -> magenta -> orange)
-    } else if (u < 0.86) {
-      hue = 38 + ((u - 0.50) / 0.36) * 26;  // vivid Amber -> Bright Yellow (dwell)
+  const colorSeed = Math.random() * 0.22; // gently start near cool charcoal / blue corner
+  function sampleRimColor(tSec, isDark) {
+    // Slow serene linear glide around the 4 outer edges of the HSV Saturation-Value square (~38s cycle)
+    const p = ((tSec * 0.026 + colorSeed) % 1 + 1) % 1;
+    // Hue subtly favors vivid Electric Blue (212°) and bright Sunlit Yellow (48°)
+    const hWave = 0.5 + 0.5 * Math.sin(tSec * 0.11);
+    const hue = hWave > 0.35 ? 208 + (hWave - 0.35) * 32 : 44 + (hWave / 0.35) * 14;
+    let s = 0, v = 1;
+    if (!isDark) {
+      // Exact 4 sides of the HSV square on Light Porcelain (coolest hero look = obsidian #212121 -> royal blue -> bright vivid corner!)
+      if (p < 0.28) {
+        // Bottom edge (obsidian left #212121 -> deep blue-black right)
+        const k = p / 0.28;
+        s = k; v = 0.13;
+      } else if (p < 0.58) {
+        // Right edge ascending (deep blue-black -> pure vivid electric blue/yellow corner!)
+        const k = (p - 0.28) / 0.30;
+        s = 1.0; v = 0.13 + k * 0.87;
+      } else if (p < 0.78) {
+        // Hold vivid outer edge -> sweep smoothly along right edge back down
+        const k = (p - 0.58) / 0.20;
+        s = 1.0; v = 1.0 - k * 0.87;
+      } else {
+        // Bottom edge returning right -> obsidian charcoal #212121 left corner
+        const k = (p - 0.78) / 0.22;
+        s = 1.0 - k; v = 0.13;
+      }
+      return hsvToHex(hue, s, v);
     } else {
-      hue = 64 + ((u - 0.86) / 0.14) * 134; // outer rim (yellow -> lime -> cyan -> blue)
+      // Dark Mode perimeter: crisp Slate-Charcoal #262930 <-> Electric Blue <-> Bright White <-> Sunlit Yellow (never lost in darkness!)
+      if (p < 0.26) {
+        const k = p / 0.26;
+        s = k; v = 0.18 + k * 0.80; // cool charcoal edge -> vivid bright corner
+      } else if (p < 0.52) {
+        const k = (p - 0.26) / 0.26;
+        s = 1.0; v = 0.98; // pure vivid top-right corner (Blue <-> Yellow sweep!)
+      } else if (p < 0.76) {
+        const k = (p - 0.52) / 0.24;
+        s = 1.0 - k; v = 0.96; // top edge right -> crisp Porcelain White top-left corner!
+      } else {
+        const k = (p - 0.76) / 0.24;
+        s = 0.04; v = 0.96 - k * 0.78; // left edge gently descending to crisp Charcoal #2A2D34
+      }
+      return hsvToHex(hue, s, v);
     }
-    return hslToHex(hue, 0.98, 0.54);
   }
 
   function botSvgMarkup(bot) {
@@ -146,11 +176,11 @@ pub fn build_js() -> str {
       + '</g>';
   }
 
-  // Randomly pick an approved curated shape & flat/crisp shading on load
+  // Default to Cloud (from user's settled JSON!) when no stored companion
   let activeShading = ALLOWED_SHADINGS[Math.floor(Math.random() * ALLOWED_SHADINGS.length)];
   let activeBotId = lsGet(KEYS.bot);
   if (!activeBotId || !BOTS.some(b => b.id === activeBotId)) {
-    activeBotId = BOTS[Math.floor(Math.random() * BOTS.length)].id;
+    activeBotId = 'tungavidya'; // Cloud silhouette default!
   }
   const mainBotCanvas = document.getElementById('bot-canvas');
   const mainBotCtx = mainBotCanvas ? mainBotCanvas.getContext('2d') : null;
@@ -424,11 +454,8 @@ pub fn build_js() -> str {
     });
   }
 
-  /* ── Intro Terminal Boot Sequence (45-115ms jitter, chimes, smooth handoff) ── */
+  /* ── Serene One-Time Darshan Threshold (Zero terminal — calm sacred fade into hero) ── */
   const introEl = document.getElementById('intro-overlay');
-  const introTyped = document.getElementById('intro-typed');
-  const introLines = [...document.querySelectorAll('#intro-lines li')];
-  const introAct = document.getElementById('intro-action-row');
   const introRunBtn = document.getElementById('intro-run-btn');
   const introSkip = document.getElementById('intro-skip');
   let introState = 'idle';
@@ -439,54 +466,26 @@ pub fn build_js() -> str {
     lsSet('vrind_intro_seen', '1');
     document.documentElement.dataset.introDone = '1';
     if (!introEl) { revealHeroWords(); return; }
+    ensureAudio();
+    sfxChime(2);
     revealHeroWords();
     introEl.classList.add('is-leaving');
     setTimeout(() => {
       document.documentElement.classList.remove('intro-on');
       introEl.remove();
       startBotEngine();
-    }, reduced ? 0 : 420);
-  }
-
-  function runIntroLines() {
-    if (introState === 'running' || introState === 'done') return;
-    introState = 'running';
-    ensureAudio();
-    if (introTyped) introTyped.textContent = introTyped.dataset.cmd || '';
-    introLines.forEach((li, i) => {
-      const wait = i < 4 ? i * 115 : 520 + (i - 4) * 190;
-      setTimeout(() => {
-        if (introState !== 'running') return;
-        li.classList.add('is-on');
-        if (i < 4) sfxChime(i); else sfxSparkle();
-      }, wait);
-    });
-    setTimeout(finishIntro, 1320);
+    }, reduced ? 0 : 480);
   }
 
   if (introEl && document.documentElement.classList.contains('intro-on') && !reduced) {
-    introState = 'typing';
-    const cmd = introTyped?.dataset.cmd || '';
-    let ci = 0;
-    const typeNext = () => {
-      if (introState !== 'typing') return;
-      if (introTyped) introTyped.textContent = cmd.slice(0, ++ci);
-      sfxKey();
-      if (ci < cmd.length) {
-        setTimeout(typeNext, 40 + Math.random() * 62);
-      } else {
-        introState = 'ready';
-        introAct?.classList.add('is-ready');
-      }
-    };
-    setTimeout(typeNext, 340);
-    introRunBtn?.addEventListener('click', (e) => { e.stopPropagation(); runIntroLines(); });
-    document.getElementById('intro-card')?.addEventListener('click', () => runIntroLines());
+    document.documentElement.dataset.introReady = '1';
+    introState = 'ready';
+    introRunBtn?.addEventListener('click', (e) => { e.stopPropagation(); finishIntro(); });
+    document.getElementById('intro-card')?.addEventListener('click', () => finishIntro());
     introSkip?.addEventListener('click', () => finishIntro());
     window.addEventListener('keydown', (e) => {
       if (introState === 'done') return;
-      if (e.key === 'Escape') finishIntro();
-      if (e.key === 'Enter') runIntroLines();
+      if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') finishIntro();
     });
   } else {
     document.documentElement.dataset.introDone = '1';
@@ -693,18 +692,21 @@ pub fn build_js() -> str {
       botSim.update(dt * BOT_SETTINGS.speed);
     }
 
-    // Render real bot-avatars@0.2.2 frame with linear RGB-circumference hue (Blue <-> Yellow focus)
+    // Render real bot-avatars@0.2.2 frame with 2D HSV-square perimeter color (obsidian #212121 / blue / yellow / crisp white in dark!)
     if (BA && mainBotCtx && botSim) {
       const b = BOTS.find(x => x.id === activeBotId) || BOTS[0];
-      const preset = BA.botAvatarPresets[b.type] || BA.botAvatarPresets.cat;
-      const liveColor = sampleRimColor(now / 1000);
+      const preset = BA.botAvatarPresets[b.type] || BA.botAvatarPresets.cloud;
+      const isDark = document.documentElement.classList.contains('dark');
+      const liveColor = sampleRimColor(now / 1000, isDark);
+      const lum = BA.luminance ? BA.luminance(liveColor) : 0.5;
+      if (isDark && lum < 0.16) mainBotCanvas.setAttribute('data-dark-rim', '1');
+      else mainBotCanvas.removeAttribute('data-dark-rim');
       const bodyBox = Math.max(36, Math.min(76, spring.s));
       const ovCss = bodyBox * BA.BOT_AVATAR_OVERSCAN;
-      // Extra +10px downward shift inside 204x204 canvas gives huge top headroom for jumpHeight=38 + stretch=1.35!
       const padX = (CANVAS_CSS - ovCss) / 2;
       const padY = (CANVAS_CSS - ovCss) / 2 + 12;
       const pose = reduced ? BA.restPose('default') : botSim.pose;
-      const theme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+      const theme = isDark ? 'dark' : 'light';
 
       mainBotCtx.setTransform(1, 0, 0, 1, 0, 0);
       mainBotCtx.clearRect(0, 0, mainBotCanvas.width, mainBotCanvas.height);
@@ -1021,12 +1023,14 @@ void main() {
   float ringAura = exp(-pow((dC - uRingRadius) / (rW * 6.0), 2.0)) * 0.28 * (uBlueRing * uLensBloom) * (uGlow / 17.0);
   vec3 off = abs(col - uInkRef);
   float onContent = smoothstep(0.03, 0.35, max(off.r, max(off.g, off.b)));
-  float aura = (ring + ringAura) * onContent;
+  float edgeSoftX = smoothstep(0.0, 0.14, vUv.x) * smoothstep(1.0, 0.86, vUv.x);
+  float aura = (ring + ringAura) * onContent * edgeSoftX;
   float lum = dot(col, vec3(0.299, 0.587, 0.114));
   vec3 addGlow = col + uBlueColor * aura;
   vec3 brightGlass = mix(col, uBlueColor * 0.95 + vec3(0.22, 0.35, 0.42), clamp(aura * 0.26, 0.0, 0.42)) + uBlueColor * aura * 0.45;
   col = mix(addGlow, brightGlass, smoothstep(0.62, 0.95, lum));
-  gl_FragColor = vec4(mix(uInkRef, col, smoothstep(1.0, 0.91, shapeND)), 1.0);
+  float alpha = smoothstep(1.0, 0.88, shapeND) * edgeSoftX;
+  gl_FragColor = vec4(mix(uInkRef, col, alpha), 1.0);
 }`;
 
   function mountWebGLLensCarousel(container, items, cfg) {
