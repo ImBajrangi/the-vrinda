@@ -4,7 +4,7 @@ pages_build_output_dir = "dist"
 
 [[kv_namespaces]]
 binding = "TTS_CACHE"
-id = "76c8df582585429d90a7e7ce5bdb0f56"
+id = "27ffb6d36ae54fedb309d9b98c295d9e"
 
 [ai]
 binding = "AI"
@@ -13,7 +13,7 @@ binding = "AI"
 binding = "VECTORIZE"
 index_name = "vrindopnisad-semantic"
 
-# Cloudflare R2 Bucket for unlimited TTS audio, MP3s, WebP darshan media & epic JSON offloading:
-[[r2_buckets]]
-binding = "VRIND_R2"
-bucket_name = "vrindopnishad-media"
+# R2 bucket disabled on Account B until R2 is enabled via Dashboard:
+# [[r2_buckets]]
+# binding = "VRIND_R2"
+# bucket_name = "vrindopnishad-media"
