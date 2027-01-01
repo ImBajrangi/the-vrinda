@@ -50,3 +50,4 @@ screenshots/*
 graphify-out/
 .vectorize-cache/
 .dev.vars
+telemyr-clone/
