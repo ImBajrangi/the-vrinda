@@ -136,7 +136,7 @@ def main() -> int:
     ap.add_argument("--srt", required=True)
     ap.add_argument("--clip-start", type=float, default=32.0, help="Audio start time of the Short relative to SRT")
     ap.add_argument("--min-offset", type=float, default=2.6, help="Delay first caption so opener title clears first")
-    ap.add_argument("--bottom", type=int, default=215, help="Bottom safe-zone padding (px)")
+    ap.add_argument("--bottom", type=int, default=560, help="Bottom safe-zone padding (px) — clears BOTH YT Shorts & IG Reels bottom UI")
     ap.add_argument("--size", type=int, default=48, help="Devanagari caption font size (px)")
     ap.add_argument("--mode", choices=["lyric", "phrase", "word"], default="lyric", help="lyric=FROZEN pill, phrase=no-bg balanced long line, word=no-bg hero chant")
     ap.add_argument("--vibe", choices=["auto", "ecstatic", "serene", "tandav"], default="auto", help="Matches caption glide axis, blur softness, and speed to transition vibe")
@@ -223,8 +223,8 @@ def main() -> int:
             fo_st = max(t0 + in_d, t1 - out_d)
             png_path = cards_dir / f"{c['id']}.png"
 
-            # Crop ONLY the active caption band (word mode sits higher -> 700px tall; lyric/phrase -> 500px tall)
-            band_h = 720 if args.mode == "word" else 520
+            # Crop the active caption band dynamically so lifted safe-zone (--bottom >= 520) is NEVER cropped out!
+            band_h = min(1920, max(720 if args.mode == "word" else 520, args.bottom + 360))
             band_y = 1920 - band_h
             png_crisp = cards_dir / f"{c['id']}_crisp.png"
             png_med = cards_dir / f"{c['id']}_med.png"

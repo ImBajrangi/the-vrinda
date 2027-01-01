@@ -94,7 +94,8 @@ const THUMBNAILS = [
     bg: path.join(BG_DIR, 'darshan-hq-07-55537389317.webp'),
     pos: 'center 20%',
     svg: 'shri_harivansh/5_gpt_flute_lotus.svg',
-    badge: '108 JAAP · 10 MIN',
+    metaTop: '10 MIN',
+    metaBot: '108 नाम जप',
     sub: 'जय जय राधावल्लभ श्री हरिवंश',
     caption: 'राजेन्द्रदास जी महाराज × हित अम्बरीष जी',
     layout: 'bottom-right',
@@ -106,7 +107,8 @@ const THUMBNAILS = [
     bg: path.join(BG_DIR, 'darshan-hq-25-55560308220.webp'),
     pos: 'center 22%',
     svg: 'jai_shri_radhe/jai_shri_radhe_1.svg',
-    badge: '30 MIN AKHAND KIRTAN',
+    metaTop: '30 MIN',
+    metaBot: 'अखण्ड कीर्तन',
     sub: 'अखण्ड राधा युगल नाम महाकीर्तन',
     caption: '8 पावन ब्रज कीर्तन · निरंतर पाठ',
     layout: 'bottom-right',
@@ -118,7 +120,8 @@ const THUMBNAILS = [
     bg: path.join(BG_DIR, 'bg-radha-vallabh-laal.webp'),
     pos: 'center 18%',
     svg: 'holi_rasiya/holi_rasiya_1.svg',
-    badge: '40 MIN NONSTOP HOLI',
+    metaTop: '39 MIN',
+    metaBot: 'निरंतर धमाल',
     sub: 'ब्रज होली व फाग रसिया महासंकलन',
     caption: '12 पारंपरिक धमाल · बरसाना व वृन्दावन',
     layout: 'bottom-left',
@@ -130,9 +133,10 @@ const THUMBNAILS = [
     bg: path.join(BG_DIR, 'darshan-hq-10-55613500097.webp'),
     pos: 'center 20%',
     svg: 'shri_radha/shri_radha_1.svg',
-    badge: '4× CYCLES · LYRICS',
+    metaTop: '12 MIN',
+    metaBot: '4 आवृत्ति',
     sub: 'श्री राधा कृपा कटाक्ष स्तोत्रम्',
-    caption: 'संपूर्ण अर्थ व भाव सहित · 12 मिनट ध्यान',
+    caption: 'संपूर्ण स्तोत्र · 4 आवृत्ति · 12 मिनट ध्यान',
     layout: 'bottom-right',
     svgWidth: 640,
     scrim: 'br-rich',
@@ -142,7 +146,8 @@ const THUMBNAILS = [
     bg: path.join(PIN_BG, 'pin-keshighat-golden.webp'),
     pos: 'center 42%',
     svg: 'ashtakam/ashtakam_1.svg',
-    badge: '6 STOTRAS · 23 MIN',
+    metaTop: '23 MIN',
+    metaBot: '6 स्तोत्र पाठ',
     sub: 'दिव्य अष्टकम् महासंकलन',
     caption: 'युगलाष्टक · यमुनाष्टक · गोविन्दाष्टक · राधाष्टक',
     layout: 'center-left',
@@ -154,7 +159,8 @@ const THUMBNAILS = [
     bg: path.join(BG_DIR, 'darshan-hq-12-55692243419.webp'),
     pos: 'center 18%',
     svg: 'shri_radhavallabh/shri_radhavallabh_1.svg',
-    badge: '1 HOUR NONSTOP',
+    metaTop: '1 HOUR',
+    metaBot: 'अखण्ड संकीर्तन',
     sub: 'अखण्ड नाम संकीर्तन · गहरा ध्यान',
     caption: 'प्रातः स्मरण व शांति हेतु · राजेन्द्रदास जी महाराज',
     layout: 'bottom-right',
@@ -237,15 +243,20 @@ function thumbHtml(t) {
     html, body { width: 1920px; height: 1080px; overflow: hidden; background: #140904; }
     .hero { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: ${t.pos}; filter: brightness(0.96) contrast(1.06) saturate(1.10); }
     .scrim { position: absolute; inset: 0; ${scrimCss} }
-    .corner { position: absolute; width: 64px; height: 64px; border-color: rgba(247,214,128,0.45); border-style: solid; }
-    .tl { top: 38px; left: 38px; border-width: 2px 0 0 2px; border-top-left-radius: 10px; }
-    .tr { top: 38px; right: 38px; border-width: 2px 2px 0 0; border-top-right-radius: 10px; }
-    .bl { bottom: 38px; left: 38px; border-width: 0 0 2px 2px; border-bottom-left-radius: 10px; }
-    .br { bottom: 38px; right: 38px; border-width: 0 2px 2px 0; border-bottom-right-radius: 10px; }
-    .brand { position: absolute; top: 54px; left: 62px; display: flex; align-items: center; gap: 14px; }
-    .brand img { width: 50px; height: 50px; object-fit: contain; filter: drop-shadow(0 6px 22px rgba(0,0,0,0.65)); }
-    .brand span { font-family: 'Laila', serif; font-weight: 700; font-size: 28px; color: rgba(255,245,215,0.92); letter-spacing: 0; text-shadow: 0 4px 20px rgba(0,0,0,0.85); }
-    .badge { position: absolute; top: 54px; right: 62px; padding: 14px 30px; border-radius: 999px; background: linear-gradient(135deg, rgba(242,196,94,0.96), rgba(196,132,32,0.96)); color: #1c0c02; font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif; font-weight: 800; font-size: 30px; letter-spacing: 0.08em; box-shadow: 0 12px 44px rgba(0,0,0,0.52); border: 1.5px solid rgba(255,248,218,0.68); }
+    .top-scrim { position: absolute; top: 0; left: 0; right: 0; height: 260px; background: linear-gradient(180deg, rgba(14,7,3,0.52) 0%, rgba(14,7,3,0.18) 48%, rgba(14,7,3,0) 100%); }
+    .corner { position: absolute; width: 52px; height: 52px; border-color: rgba(247,214,128,0.42); border-style: solid; }
+    .tl { top: 36px; left: 36px; border-width: 1.5px 0 0 1.5px; border-top-left-radius: 6px; }
+    .tr { top: 36px; right: 36px; border-width: 1.5px 1.5px 0 0; border-top-right-radius: 6px; }
+    .bl { bottom: 36px; left: 36px; border-width: 0 0 1.5px 1.5px; border-bottom-left-radius: 6px; }
+    .br { bottom: 36px; right: 36px; border-width: 0 1.5px 1.5px 0; border-bottom-right-radius: 6px; }
+    .brand { position: absolute; top: 64px; left: 74px; display: flex; align-items: center; gap: 14px; }
+    .brand img { width: 46px; height: 46px; object-fit: contain; filter: drop-shadow(0 6px 22px rgba(0,0,0,0.68)); }
+    .brand span { font-family: 'Laila', serif; font-weight: 700; font-size: 26px; color: rgba(255,245,215,0.92); letter-spacing: 0; text-shadow: 0 2px 6px rgba(0,0,0,0.92), 0 8px 26px rgba(0,0,0,0.72); }
+    .ed-meta { position: absolute; top: 62px; right: 78px; display: flex; align-items: center; gap: 16px; }
+    .ed-line { width: 1.5px; height: 40px; background: linear-gradient(180deg, rgba(247,214,128,0), rgba(247,214,128,0.82), rgba(247,214,128,0)); }
+    .ed-text { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+    .ed-top { font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif; font-weight: 600; font-size: 30px; letter-spacing: 0.22em; color: #FBE6A4; line-height: 1.05; text-shadow: 0 2px 8px rgba(0,0,0,0.92), 0 10px 30px rgba(0,0,0,0.74); margin-right: -0.22em; }
+    .ed-bot { font-family: 'Laila', serif; font-weight: 700; font-size: 23px; letter-spacing: 0; color: rgba(255,247,226,0.92); line-height: 1.1; text-shadow: 0 2px 6px rgba(0,0,0,0.94), 0 8px 26px rgba(0,0,0,0.72); }
     .lockup { position: absolute; ${blockPos} display: flex; flex-direction: column; gap: 14px; max-width: 820px; }
     .svgwrap { width: ${t.svgWidth}px; filter: drop-shadow(0 12px 34px rgba(0,0,0,0.72)) drop-shadow(0 2px 10px rgba(0,0,0,0.55)); }
     .sub { font-family: 'Laila', serif; font-weight: 700; font-size: 46px; line-height: 1.2; color: #FFF5D8; letter-spacing: 0; text-shadow: 0 2px 6px rgba(0,0,0,0.95), 0 10px 32px rgba(0,0,0,0.82), 0 22px 60px rgba(0,0,0,0.65); }
@@ -253,9 +264,10 @@ function thumbHtml(t) {
   </style></head><body>
     <img class="hero" src="${dataUrl(t.bg)}" />
     <div class="scrim"></div>
+    <div class="top-scrim"></div>
     <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
     <div class="brand"><img src="${logoUri}" /><span>वृन्दोपनिषद् · वाणी</span></div>
-    <div class="badge">${t.badge}</div>
+    <div class="ed-meta"><div class="ed-text"><div class="ed-top">${t.metaTop}</div><div class="ed-bot">${t.metaBot}</div></div><div class="ed-line"></div></div>
     <div class="lockup">
       <div class="svgwrap">${svgMarkup}</div>
       <div class="sub">${t.sub}</div>
@@ -278,11 +290,11 @@ function overlayHtml(ov) {
       text-shadow: 0 2px 8px rgba(0,0,0,0.96), 0 12px 34px rgba(0,0,0,0.82), 0 24px 62px rgba(0,0,0,0.62); }
     .sub { font-family: 'Laila', serif; font-weight: 700; font-size: 29px; line-height: 1.25; color: rgba(255,238,195,0.90); letter-spacing: 0; margin-top: 6px;
       text-shadow: 0 2px 8px rgba(0,0,0,0.95), 0 10px 26px rgba(0,0,0,0.75); }
-    .badge { position: absolute; top: 52px; right: 64px; padding: 12px 26px; border-radius: 999px;
-      background: rgba(20,10,4,0.52); border: 1px solid rgba(244,201,93,0.42);
-      font-family: 'Laila', serif; font-weight: 700; font-size: 26px; color: #F7D982; letter-spacing: 0;
-      text-shadow: 0 2px 10px rgba(0,0,0,0.85); }
-    .brand { position: absolute; top: 54px; left: 64px; display: flex; align-items: center; gap: 12px; opacity: 0.88; }
+    .badge { position: absolute; top: 56px; right: 72px; display: flex; align-items: center; gap: 14px;
+      font-family: 'Laila', serif; font-weight: 700; font-size: 25px; color: rgba(252,226,148,0.92); letter-spacing: 0;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.94), 0 8px 26px rgba(0,0,0,0.72); }
+    .badge::after { content: ''; width: 1.5px; height: 24px; background: linear-gradient(180deg, rgba(247,214,128,0), rgba(247,214,128,0.78), rgba(247,214,128,0)); }
+    .brand { position: absolute; top: 56px; left: 72px; display: flex; align-items: center; gap: 12px; opacity: 0.90; }
     .brand img { width: 42px; height: 42px; filter: drop-shadow(0 4px 16px rgba(0,0,0,0.7)); }
     .brand span { font-family: 'Laila', serif; font-weight: 700; font-size: 24px; color: #FFF3CF; letter-spacing: 0; text-shadow: 0 3px 16px rgba(0,0,0,0.85); }
   </style></head><body>

@@ -3635,14 +3635,6 @@ export function App({
           </Suspense>
         )}
 
-        {/* Mobile Floating Bottom Ambient Scrim: Whisper-light theme-synced fade (Zero GPU blur overhead) */}
-        <div
-          className={`md:hidden fixed bottom-0 left-0 right-0 ${showPlayer ? 'h-24' : 'h-14'} vrind-bottom-scrim pointer-events-none z-30 transition-opacity duration-300 ${
-            showChrome || showPlayer ? 'opacity-100' : 'opacity-0'
-          }`}
-          aria-hidden="true"
-        />
-
         {/* Floating Navbar (Mobile Only < md, with Auto-Hide on Scroll) */}
         <FloatingNavbar
           activeTab={activeTab}

@@ -74,7 +74,7 @@ if (splitDir) {
     },
     {
       file: 'layer_sub.png',
-      body: `<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 84px;padding-top:118px;text-align:center;font-family:'Laila',sans-serif;font-size:34px;font-weight:600;line-height:1.3;color:${subColor};letter-spacing:0.04em;text-shadow:0 3px 16px rgba(0,0,0,0.88);white-space:pre-line;">${escHtml(hookSub)}</div>`,
+      body: `<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 84px;padding-top:118px;text-align:center;font-family:'Laila',sans-serif;font-size:34px;font-weight:600;line-height:1.3;color:${subColor};letter-spacing:0;text-shadow:0 3px 16px rgba(0,0,0,0.88);white-space:pre-line;">${escHtml(hookSub)}</div>`,
     },
     {
       file: 'layer_line.png',
@@ -82,7 +82,7 @@ if (splitDir) {
     },
     {
       file: 'layer_wm.png',
-      body: `<div style="position:absolute;bottom:86px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:14px;opacity:0.88;font-family:'Laila',sans-serif;">${logoDataUri ? `<img src="${logoDataUri}" style="width:42px;height:42px;object-fit:contain;filter:drop-shadow(0 2px 8px rgba(0,0,0,0.75));" />` : ''}<span style="font-size:26px;font-weight:600;color:#FFF8E1;text-shadow:0 2px 12px rgba(0,0,0,0.85);">वृन्दोपनिषद् वाणी · ${escHtml(handle)}</span></div>`,
+      body: `<div style="position:absolute;top:178px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:12px;opacity:0.86;font-family:'Laila',sans-serif;">${logoDataUri ? `<img src="${logoDataUri}" style="width:36px;height:36px;object-fit:contain;filter:drop-shadow(0 2px 8px rgba(0,0,0,0.75));" />` : ''}<span style="font-size:24px;font-weight:600;color:#FFF8E1;letter-spacing:0;text-shadow:0 2px 12px rgba(0,0,0,0.88);">वृन्दोपनिषद् वाणी · ${escHtml(handle)}</span></div>`,
     },
     {
       file: 'layer_vignette.png',

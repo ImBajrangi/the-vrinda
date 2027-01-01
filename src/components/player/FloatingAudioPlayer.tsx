@@ -405,7 +405,15 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
     : 'translate-y-0 opacity-100 duration-[260ms] ease-[cubic-bezier(0.22,1,0.36,1)]';
 
   return (
-    // Relative GPU anchor: strict top-navbar (68px+) & bottom-dock (74px) clearance so expanded sheet NEVER clips at top
+    <>
+      {isQueueOpen && (
+        <div
+          aria-hidden="true"
+          onClick={() => setIsQueueOpen(false)}
+          className="md:hidden fixed inset-0 bg-black/45 z-[44] vrind-sheet-backdrop"
+        />
+      )}
+    {/* Relative GPU anchor: strict top-navbar (68px+) & bottom-dock (74px) clearance so expanded sheet NEVER clips at top */}
     <aside
       aria-label="Floating Audio Player"
       data-nosnippet="true"
@@ -414,7 +422,7 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
       className={`fixed ${dockBottomClass} left-2.5 right-2.5 sm:left-4 sm:right-4 md:left-auto md:right-5 max-w-[388px] md:max-w-[404px] md:w-[404px] mx-auto md:mx-0 z-[45] pointer-events-none transform-gpu will-change-transform ${effectiveDockOffsetClass} transition-[bottom,transform,opacity]`}
     >
       <div
-        className={`${hideCollapsedForKeyboard ? 'pointer-events-none md:pointer-events-auto' : 'pointer-events-auto'} relative bg-white dark:bg-[#1E1914] border border-neutral-900/[0.08] dark:border-[#3A3024] shadow-[0_12px_34px_rgba(24,24,27,0.14),0_2px_8px_rgba(0,0,0,0.04)] text-[#18181B] dark:text-[#F5EFE6] overflow-hidden p-[6px] transition-[opacity,transform] duration-[180ms] ease-out ${
+        className={`${hideCollapsedForKeyboard ? 'pointer-events-none md:pointer-events-auto' : 'pointer-events-auto'} relative bg-white dark:bg-[#1E1914] border border-neutral-900/[0.08] dark:border-[#3A3024] shadow-[0_8px_28px_rgba(24,24,27,0.08),0_1px_4px_rgba(0,0,0,0.03)] dark:shadow-[0_10px_28px_rgba(0,0,0,0.32)] text-[#18181B] dark:text-[#F5EFE6] overflow-hidden p-[6px] transition-[opacity,transform] duration-[180ms] ease-out ${
           isQueueOpen ? `rounded-[26px] ${expandedSheetHeightClass} md:max-h-[min(78dvh,580px)] flex flex-col` : 'rounded-full'
         } ${isClosing ? 'opacity-0 translate-y-2 pointer-events-none' : 'opacity-100 translate-y-0'}`}
       >
@@ -749,7 +757,7 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
                   aria-selected={selectedRaga === 'ALL'}
                   onClick={() => setSelectedRaga('ALL')}
                   className={`relative z-10 px-2.5 py-1 rounded-full text-[10.5px] font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                    selectedRaga === 'ALL' ? 'text-[#FFFDF9] dark:text-[#422006] vrind-on-obsidian' : 'text-[#5C4B3B] dark:text-[#C7BBAE]'
+                    selectedRaga === 'ALL' ? 'text-[#FFFDF9] dark:text-[#422006]' : 'text-[#5C4B3B] dark:text-[#C7BBAE]'
                   }`}
                 >
                   सभी ({toDevanagariDigits(totalQueued)})
@@ -780,7 +788,7 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
                     aria-selected={selectedRaga === raga}
                     onClick={() => setSelectedRaga((prev) => (prev === raga ? 'ALL' : raga))}
                     className={`relative z-10 px-2.5 py-1 rounded-full text-[10.5px] font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                      selectedRaga === raga ? 'text-[#FFFDF9] dark:text-[#422006] font-semibold vrind-on-obsidian' : 'text-[#5C4B3B] dark:text-[#C7BBAE]'
+                      selectedRaga === raga ? 'text-[#FFFDF9] dark:text-[#422006] font-semibold' : 'text-[#5C4B3B] dark:text-[#C7BBAE]'
                     }`}
                   >
                     {raga} · {toDevanagariDigits(count)}
@@ -1037,5 +1045,6 @@ export const FloatingAudioPlayer: React.FC<FloatingAudioPlayerProps> = ({
         </div>
       </div>
     </aside>
+    </>
   );
 };
